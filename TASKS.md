@@ -7,13 +7,20 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 > planifiées · `STATUS.md` : l'état actuel · `VALIDATION.md` : jugement humain (N2) en attente.
 
 ## Convention
-
 **Non planifiée** : `- [ ] T-ID — titre · modèle: X, effort: Y`.
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
+## Plan P4 — L2 « Agir » de l'app patient (en cours)
+- P4-S1-T1 — Contenu du protocole et du mémo · → plans/P4/S1.md
+- P4-S2-T1 — Lecture du carnet validée et exportée · → plans/P4/S2.md
+- P4-S2-T2 — Fiches et règles du compagnon · → plans/P4/S2.md
+- P4-S3-T1 — `TitrationPatch` paramétrable, consultation figée par test · → plans/P4/S3.md
+- P4-S3-T2 — Le protocole dans Comprendre, écran « Ajuster mon patch » · → plans/P4/S3.md
+- P4-S4-T1 — Compagnon sur Aujourd'hui, fiches ouvertes et listées · → plans/P4/S4.md
+- P4-S4-T2 — « À propos », brief et carte du projet · → plans/P4/S4.md
 
+## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
 - [ ] Texte de la consigne du Horn (« Entourez le chiffre… », reprise du papier) à adapter à l'interface · modèle: Sonnet, effort: low
 - [ ] Message d'aide des tests : liste des prescripteurs et remboursement à sourcer · modèle: Sonnet, effort: low
 - [ ] `reponses.ts` : remonter l'échec d'écriture (l'accusé « c'est noté » s'affiche même sans stockage) ; « Pour vous » non rafraîchi avant la visite suivante · modèle: Sonnet, effort: medium
@@ -21,7 +28,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] N1 navigateur non joué (S2 à S4) : `/verif-visuelle` sur Mes motivations, Mon profil, tests, carte Aujourd'hui, « Pour vous » · env: Desktop
 
 ## Revue du plan P2 (clos 2026-12-09) — 0 bloquant, backlog versé
-
 - [ ] `donnees.ts` : après un échec d'écriture rétabli, `notifierChangementDonnees()` n'est pas appelé ; `exporterDonnees` rend une sauvegarde vide si le stockage est indisponible, indiscernable d'un carnet vide · modèle: Sonnet, effort: medium
 - [ ] `storage.ts` : `effacerDonneesPatient` appelle `localStorage.removeItem` direct (pas `supprimerBrut`) ; alias `surEffacementDonnees` à retirer après migration de `usePatientStore` · modèle: Sonnet, effort: low
 - [ ] `PatientCarnet.tsx:68` : abonnement `surChangementDonnees` inopérant tant que le carnet est démonté pendant « Mes données » ; `MesDonnees.tsx` sans test (N1 seul) · modèle: Sonnet, effort: low
@@ -29,7 +35,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] `package-lock.json` a perdu les champs `libc` (régénération avec un autre npm) : à régénérer avec le npm de l'équipe · modèle: Sonnet, effort: low
 
 ## Backlog — contenu à fournir par Thibault (non bloquant)
-
 - [ ] Références de sources par module dans `registry.ts` (HAS / Tabac Info Service) — vérifié
   2026-08-06 : diabète 10/10 complet, **tabac 3/10** (manque addiction, nicotine, nicotine-toxique,
   soulagement, substituts, plan-arret, motivation), **cardio 0/12** · modèle: Sonnet, effort: low
@@ -38,7 +43,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
   leurs sources exactes · modèle: Sonnet, effort: medium
 
 ## Revue du plan P1 (clos 2026-10-08) — bloquant et backlog versés
-
 - [ ] **BLOQUANT** — Nicotine : la bulle de légende n'a pas de bouton de fermeture (Échap seul ; tactile sans issue), `NicotineModule.tsx:378` · modèle: Sonnet, effort: medium
 - [ ] Focus visible : `outline: none` sans remplacement subsiste (cardio Traitements, Soulagement, Cholesterol, Manger…) et écrase le `:focus-visible` global · modèle: Sonnet, effort: low
 - [ ] Doublons à factoriser : curseurs clavier nicotine/soulagement et assiettes diabète/cardio, panneau d'effet des deux Traitements, `NIVEAU_LABELS` · modèle: Sonnet, effort: medium
@@ -47,11 +51,9 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
 
 ## Backlog (Phases suivantes — non cadré)
-
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
 
 ## Archivage
-
 Supprimer la ligne d'une tâche dès que son plan est clos — historique dans `git log` +
 `plans/<chantier>/index.md`. Purge du 2026-07-29 (migration workflow) : liste des chantiers dans `git log`.
