@@ -8,7 +8,7 @@ Application web interactive servant de **support d'éducation thérapeutique du 
 
 - Usage personnel : oui (outil professionnel du soignant)
 - Usage local : oui (hors-ligne, poste/tablette de consultation)
-- Déploiement prévu : oui — consultation déployée en statique sur Vercel (`etp-interactif.vercel.app`) ; hébergement de l'app patient non encore fixé
+- Déploiement prévu : oui — consultation déployée en statique sur Vercel (`etp-interactif.vercel.app`) ; app patient servie en test sous `/patient/` (adresse à remettre aux patients à décider)
 - Utilisateurs autres que moi : oui (les patients regardent en consultation et utilisent seuls l'app patient ; potentiellement d'autres soignants)
 
 ## Fonctionnalités MVP
@@ -17,7 +17,7 @@ Application web interactive servant de **support d'éducation thérapeutique du 
 2. **Modules interactifs visuels** (bacs à sable temps réel, courbes, silhouettes et artères illustrées, cartes cliquables) — le soignant commente, l'écran illustre.
 3. **Saisies éphémères en consultation** : boîte à outils tabac (14 outils, dont tirelire, SI… ALORS…, checklists, 4D, respiration), motivation, plan d'arrêt — mémorisées en session (`SelectionContext`), jamais persistées.
 4. **Fiches à emporter** imprimables A4 et **livret d'accompagnement** tabac, composés à partir des choix de la séance, sans stockage.
-5. **App patient autonome** (`patient.html`, bundle séparé) : mes substituts (fiches), agir face à une situation (outils interactifs), carnet de suivi avec synthèse — données conservées sur l'appareil du patient uniquement.
+5. **App patient autonome** (`patient/index.html`, bundle séparé) : mes substituts (fiches), agir face à une situation (outils interactifs), carnet de suivi avec synthèse — données conservées sur l'appareil du patient uniquement.
 
 ## Hors périmètre v1
 
@@ -31,7 +31,7 @@ Application web interactive servant de **support d'éducation thérapeutique du 
 
 ## Stack technique
 
-- Frontend : **Vite + React + TypeScript**, deux entrées Vite (`consultation.html`, `patient.html`) ; icônes `lucide-react`
+- Frontend : **Vite + React + TypeScript**, deux entrées Vite (`consultation.html`, `patient/index.html`) ; icônes `lucide-react`
 - Backend : aucun (local-first, full statique)
 - Base de données : aucune — consultation sans persistance ; app patient en `localStorage` sur l'appareil
 - Authentification : aucune
@@ -53,7 +53,7 @@ Application web interactive servant de **support d'éducation thérapeutique du 
 - **Exactitude médicale du contenu** : nombreuses valeurs nutritionnelles/cliniques encore `// à revalider (Thibault)` ; sources affichées incomplètes (tabac 3/10 modules, cardio 0/12).
 - **Tentation de surcharger** : retomber dans un « diaporama riche » ou dépasser l'écran (débordements résiduels à 1024×768) ; garder l'interactivité et la sobriété visuelle.
 - **Validation humaine en retard** : plusieurs chantiers récents vérifiés au navigateur mais pas encore vus par Thibault en usage réel.
-- **App patient non déployée** : l'URL encodée dans le QR des fiches et du livret est un placeholder — QR non fonctionnel tant que l'hébergement n'est pas fixé.
+- **App patient en adresse de test** : le QR des fiches et du livret mène à `etp-interactif.vercel.app/patient/` ; l'adresse à remettre aux patients reste à décider (régénérer le QR si elle change).
 - **Duplication entre thèmes** : composants dupliqués par thème assumés (illustrations, artère, silhouette) ; la généralisation différée peut rendre les retouches transverses coûteuses.
 
 ---
@@ -83,7 +83,7 @@ Un **support d'ETP interactif et non-linéaire** pour la consultation, sobre et 
 - [x] Thème prévention cardiovasculaire (12 modules)
 - [x] App patient autonome (substituts, situations, carnet de suivi)
 - [ ] Sources médicales affichées pour chaque module (diabète complet ; tabac et cardio partiels)
-- [ ] Déploiement de l'app patient (URL définitive + QR régénéré)
+- [ ] Diffusion de l'app patient (adresse définitive pour les patients + QR régénéré) — adresse de test et QR réels en place
 
 ### Version 2 / idées futures
 

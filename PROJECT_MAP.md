@@ -109,11 +109,15 @@ Fichiers clés : `src/state/SelectionContext.tsx`.
 Vigilance : **zéro persistance** (Context React uniquement, se réinitialise au rechargement).
 
 ### App d'aide patient autonome
-Rôle : 2e surface applicative (bundle Vite séparé, `patient.html`), atteinte par QR, offrant au
-patient seul « Mes substituts » et « Agir face à une situation ». Contenu générique via
-`src/content/tabac/` (source unique, partagée avec la consultation).
-Fichiers clés : `patient.html`, `src/patient/**`, `src/patient/situations/usePatientStore.ts`
-(persistance `localStorage`, propre au patient).
+Rôle : 2e surface applicative (bundle Vite séparé, `patient/index.html`, servie sous `/patient/`),
+installable et hors-ligne, atteinte par QR ; quatre espaces (Aujourd'hui · Comprendre · Mes outils ·
+Mon parcours) et « Mes données » (sauvegarde, restauration, effacement). Contenu générique via
+`src/content/tabac/` (source unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`.
+Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
+`src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
+`src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
+(manifest + service worker), `src/patient/identite.ts` (nom provisoire), `src/content/patientAppUrl.ts`
++ `scripts/generer-qr-patient.mjs` (`npm run qr:patient` régénère `public/qr/patient.png`).
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
