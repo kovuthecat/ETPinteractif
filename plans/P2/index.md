@@ -32,7 +32,7 @@ Aucun contenu médical nouveau dans ce lot.
 | [S1](S1.md) | T1-T2 | Magasin de données versionné | Sonnet | medium | — | — | `src/patient/lib/storage.ts` `src/patient/lib/storage.test.ts` `src/patient/lib/donnees.ts` `src/patient/lib/donnees.test.ts` | [x] 2026-12-09 |
 | [S2](S2.md) | T1-T2 | Navigation à quatre espaces et « Mes données » | Sonnet | high | — | S1, S3 | `src/patient/PatientApp.tsx` `src/patient/PatientApp.module.css` `src/patient/Home.tsx` `src/patient/Home.module.css` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/espaces/` `src/patient/carnet/PatientCarnet.tsx` `src/patient/situations/PatientSituations.tsx` `src/patient/substituts/PatientSubstituts.tsx` | [x] 2026-12-09 |
 | [S3](S3.md) | T1-T2 | App installable et hors-ligne | Sonnet | high | — | — | `patient.html` `patient/index.html` `vite.config.ts` `tsconfig.node.json` `vite/` `src/patient/main.tsx` `src/patient/identite.ts` `src/patient/pwa/` `public/patient/` | [x] 2026-12-09 |
-| [S4](S4.md) | T1-T2 | Adresse de test, QR réel et brief | Sonnet | medium | — | S3 | `src/content/patientAppUrl.ts` `public/qr/patient.png` `scripts/generer-qr-patient.mjs` `package.json` `package-lock.json` `docs/patient/BRIEF.md` `PROJECT_MAP.md` `PROJECT_BRIEF.md` | [ ] |
+| [S4](S4.md) | T1-T2 | Adresse de test, QR réel et brief | Sonnet | medium | — | S3 | `src/content/patientAppUrl.ts` `public/qr/patient.png` `scripts/generer-qr-patient.mjs` `package.json` `package-lock.json` `docs/patient/BRIEF.md` `PROJECT_MAP.md` `PROJECT_BRIEF.md` | [x] 2026-12-09 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
