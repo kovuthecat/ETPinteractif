@@ -31,7 +31,7 @@ L'exercice des valeurs est reporté à L4.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [S1](S1.md) | T1-T2 | Banque d'items, moteur et magasin des réponses | Sonnet | high | — | — | `src/patient/tests/` | [x] 2026-12-09 |
 | [S2](S2.md) | T1-T2 | « Mes motivations » et ouverture directe d'un outil | Sonnet | medium | — | — | `src/patient/motivations/` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/PatientSituations.module.css` | [x] 2026-12-09 |
-| [S3](S3.md) | T1-T2 | « Mon profil » et tests passés en entier | Sonnet | high | — | S1, S2 | `src/patient/profil/` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/espaces/MonParcours.tsx` `src/patient/espaces/MonParcours.module.css` | [ ] |
+| [S3](S3.md) | T1-T2 | « Mon profil » et tests passés en entier | Sonnet | high | — | S1, S2 | `src/patient/profil/` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/espaces/MonParcours.tsx` `src/patient/espaces/MonParcours.module.css` | [x] 2026-12-09 |
 | [S4](S4.md) | T1-T2 | Questions réparties et outils mis en avant | Sonnet | high | — | S1, S2 | `src/patient/questions/` `src/patient/espaces/Aujourdhui.tsx` `src/patient/espaces/Aujourdhui.module.css` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/PatientSituations.module.css` `src/patient/substituts/PatientSubstituts.tsx` `src/patient/substituts/PatientSubstituts.module.css` `src/patient/motivations/` `docs/patient/BRIEF.md` `PROJECT_MAP.md` | [ ] |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
