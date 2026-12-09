@@ -104,6 +104,7 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
         onOpenForme: rien,
         onCloseForme: rien,
         onOpenSection: rien,
+        onOpenFiche: rien,
       }),
     );
     expect(rendu).toMatch(/<button[^>]*>cf\. titration<\/button>\)/);
@@ -117,6 +118,7 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
         onOpenForme: rien,
         onCloseForme: rien,
         onOpenSection: rien,
+        onOpenFiche: rien,
       }),
     );
     expect(rendu).not.toContain('titration');

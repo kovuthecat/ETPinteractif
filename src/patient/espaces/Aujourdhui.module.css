@@ -31,6 +31,11 @@
   gap: 14px;
 }
 
+/* Vide quand le compagnon n'a rien à proposer : pas de marge fantôme. */
+.compagnon:not(:empty) {
+  margin-top: 24px;
+}
+
 /* Vide quand il n'y a plus de question : pas de marge fantôme. */
 .question:not(:empty) {
   margin-top: 24px;

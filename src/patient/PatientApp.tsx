@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
+import Fiche from './compagnon/Fiche';
 import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
@@ -16,6 +17,7 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirEspace,
+  ouvrirFiche,
   ouvrirOutil,
   ouvrirSousEcran,
   titrePage,
@@ -93,7 +95,12 @@ function PatientApp() {
       )}
       <main className={styles.contenu}>
         {nav.espace === 'aujourdhui' && (
-          <Aujourdhui onEnvie={() => aller('outils')} onNoter={() => aller('parcours')} />
+          <Aujourdhui
+            onEnvie={() => aller('outils')}
+            onNoter={() => aller('parcours')}
+            onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
+            onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+          />
         )}
         {nav.espace === 'comprendre' &&
           (nav.section ? (
@@ -102,12 +109,20 @@ function PatientApp() {
               onBack={() => back(1)}
               onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             />
+          ) : nav.fiche ? (
+            <Fiche
+              ficheId={nav.fiche}
+              onBack={() => back(1)}
+              onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+              onOuvrirSection={(section) => ouvrir({ section })}
+            />
           ) : (
             <PatientSubstituts
               forme={nav.forme ?? null}
               onOpenForme={(forme) => ouvrir({ forme })}
               onCloseForme={() => back(1)}
               onOpenSection={(section) => ouvrir({ section })}
+              onOpenFiche={(fiche) => ouvrir({ fiche })}
             />
           ))}
         {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}

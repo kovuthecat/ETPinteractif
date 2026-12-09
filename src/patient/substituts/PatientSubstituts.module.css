@@ -175,7 +175,8 @@
   cursor: pointer;
 }
 
-/* Bloc « Bien utiliser mes substituts » : six entrées, sous la grille des formes. */
+/* Blocs « Bien utiliser mes substituts » (six entrées, sous la grille des formes) puis
+   « Toutes les fiches » (sept entrées) : même gabarit de liste de cartes. */
 .protocole {
   display: flex;
   flex-direction: column;

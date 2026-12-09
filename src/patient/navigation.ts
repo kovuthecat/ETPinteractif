@@ -6,6 +6,7 @@
  * base, celle que « précédent » quitte).
  */
 import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
+import { trouverFiche } from './compagnon/fiches';
 import { NOM_APP } from './identite';
 import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
@@ -20,6 +21,9 @@ export interface Nav {
   forme?: string;
   /** Comprendre : section du protocole (« Bien utiliser mes substituts ») ouverte. Exclusive de `forme`. */
   section?: SectionId;
+  /** Comprendre : fiche du compagnon ouverte (identifiant de `fiches.ts`). Exclusive de `forme` ;
+   *  une `section` ouverte depuis la fiche la remplace (« précédent » ramène à la fiche). */
+  fiche?: string;
   /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
   situation?: string;
   outil?: string;
@@ -36,7 +40,7 @@ export interface Nav {
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
 export type SousEcran = Partial<
-  Pick<Nav, 'forme' | 'section' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
+  Pick<Nav, 'forme' | 'section' | 'fiche' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
 >;
 
 const TESTS: readonly TestId[] = ['cds', 'horn', 'qmat'];
@@ -47,6 +51,10 @@ function estTest(x: unknown): x is TestId {
 
 function estSection(x: unknown): x is SectionId {
   return typeof x === 'string' && SECTIONS_PROTOCOLE.some((s) => s.id === x);
+}
+
+function estFiche(x: unknown): x is string {
+  return typeof x === 'string' && trouverFiche(x) !== undefined;
 }
 
 /** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
@@ -62,9 +70,11 @@ function normaliser(nav: Nav): Nav {
   const { espace, idx } = nav;
   switch (espace) {
     case 'comprendre':
-      // Un seul sous-écran à la fois : une section du protocole prime sur la fiche d'une forme
-      // (ouverte depuis cette fiche, « précédent » ramène à la fiche).
+      // Un seul sous-écran à la fois : une section du protocole prime sur une fiche du compagnon,
+      // qui prime sur la fiche d'une forme (la section est ouverte depuis l'une ou l'autre,
+      // « précédent » ramène à l'écran d'où l'on vient).
       if (estSection(nav.section)) return { espace, idx, section: nav.section };
+      if (estFiche(nav.fiche)) return { espace, idx, fiche: nav.fiche };
       return nav.forme ? { espace, idx, forme: nav.forme } : { espace, idx };
     case 'outils':
       if (nav.motivations) return { espace, idx, motivations: true };
@@ -97,6 +107,8 @@ export function lireEtat(state: unknown): Nav | null {
     forme: typeof s.forme === 'string' && s.forme ? s.forme : undefined,
     // Identifiant de section inconnu : écarté, on retombe sur la fiche ou la racine de Comprendre.
     section: estSection(s.section) ? s.section : undefined,
+    // Identifiant de fiche inconnu : écarté, on retombe sur la fiche d'une forme ou la racine.
+    fiche: estFiche(s.fiche) ? s.fiche : undefined,
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
@@ -117,6 +129,7 @@ export function estRacine(nav: Nav): boolean {
   return (
     nav.forme === undefined &&
     nav.section === undefined &&
+    nav.fiche === undefined &&
     nav.situation === undefined &&
     nav.outil === undefined &&
     !nav.motivations &&
@@ -137,6 +150,15 @@ export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
  */
 export function ouvrirOutil(nav: Nav, outil: string): Nav {
   return normaliser({ espace: 'outils', outil, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre une fiche du compagnon (Comprendre) depuis n'importe quel espace : EMPILE
+ * `{ espace: 'comprendre', fiche }`, pour que « précédent » ramène d'où l'on vient (Aujourd'hui).
+ * Un identifiant inconnu donne la racine de Comprendre.
+ */
+export function ouvrirFiche(nav: Nav, fiche: string): Nav {
+  return normaliser({ espace: 'comprendre', fiche, idx: nav.idx + 1 });
 }
 
 /**
@@ -169,6 +191,10 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 export function titrePage(nav: Nav): string {
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
   if (nav.section !== undefined) return `${titreEcranSection(nav.section)} — ${NOM_APP}`;
+  if (nav.fiche !== undefined) {
+    const fiche = trouverFiche(nav.fiche);
+    if (fiche) return `${fiche.titre} — ${NOM_APP}`;
+  }
   if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;

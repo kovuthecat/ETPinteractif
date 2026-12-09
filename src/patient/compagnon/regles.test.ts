@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
+import { controlerTexte } from '../../content/tabac/controleTextes';
 import { OUTILS } from '../../content/tabac/outils';
 import { itemsDuTest, type Valeurs } from '../tests/banque';
 import { observations } from '../tests/moteur';
@@ -94,21 +95,9 @@ function hornToujours(dimension: string): Valeurs {
   return Object.fromEntries(horn(dimension).map((i) => [i.id, 0]));
 }
 
-// Motifs recopiés de `plans/P4/S1.md`, étape 3 : le module de S1 n'existe pas encore. S4 remplacera
-// cette copie par l'import de `src/content/tabac/controleTextes.ts`.
-const INTERDITS: { nom: string; motif: RegExp }[] = [
-  { nom: 'dose en mg', motif: /\bmg\b/i },
-  { nom: 'pourcentage', motif: /\d\s*%/ },
-  { nom: 'marque', motif: /nicopatch|niquitin|nicorette|nicopass|nicotinell/i },
-  { nom: "tournure d'observation", motif: /\bvos?\s+(envies?|cigarettes?|dose|patchs?|traitement)\b/i },
-  { nom: "tournure d'observation (besoin)", motif: /dont vous avez besoin/i },
-  { nom: "tournure d'observation (votre)", motif: /\bvotre\s+(envie|cigarette|dose|patch|traitement)/i },
-  { nom: 'seuil de consommation', motif: /cig\/j|cigarettes par jour/i },
-  { nom: 'warfarine', motif: /warfarine/i },
-];
-
+/** Règles violées par un texte, d'après le contrôle partagé du protocole (`controleTextes.ts`). */
 function interditsDans(texte: string): string[] {
-  return INTERDITS.filter(({ motif }) => motif.test(texte)).map(({ nom }) => nom);
+  return controlerTexte(texte).map((i) => i.regle);
 }
 
 // ---------------------------------------------------------------------------------------
@@ -414,8 +403,8 @@ describe('fiches', () => {
   });
 
   it('le contrôle des interdits rougit sur un texte fautif (anti-raccourci)', () => {
-    expect(interditsDans('Un patch de 21 mg le matin')).toContain('dose en mg');
-    expect(interditsDans('Vos envies montrent un manque')).toContain("tournure d'observation");
+    expect(interditsDans('Un patch de 21 mg le matin')).toContain('valeur en mg');
+    expect(interditsDans('Vos envies montrent un manque')).toContain('tournure d’observation');
     expect(interditsDans('Moins de dix cigarettes par jour')).toContain('seuil de consommation');
     expect(interditsDans('Avec du Nicorette')).toContain('marque');
     expect(interditsDans('Les envies du matin sont fréquentes.')).toEqual([]);

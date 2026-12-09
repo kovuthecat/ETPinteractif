@@ -6,6 +6,7 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirEspace,
+  ouvrirFiche,
   ouvrirOutil,
   ouvrirSousEcran,
   racine,
@@ -175,6 +176,74 @@ describe('Sections du protocole — sous-écrans de Comprendre', () => {
       if (id === 'ajuster') continue;
       expect(titrePage({ espace: 'comprendre', section: id, idx: 1 })).toBe(`${titre} — ${NOM_APP}`);
     }
+  });
+});
+
+describe('Fiches du compagnon — sous-écrans de Comprendre', () => {
+  const FICHE = 'fiche-envies-matin';
+  const TITRE_FICHE = 'Les envies du matin';
+
+  it('ouverture depuis Aujourd\'hui : EMPILE une entrée dans Comprendre, survit à un aller-retour JSON', () => {
+    const ouvert = ouvrirFiche(ACCUEIL, FICHE);
+    expect(ouvert).toEqual({ espace: 'comprendre', fiche: FICHE, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+  });
+
+  it('ouverture depuis la liste de Comprendre : EMPILE aussi, même état', () => {
+    const ouvert = ouvrirSousEcran(racine('comprendre'), { fiche: FICHE });
+    expect(ouvert).toEqual({ espace: 'comprendre', fiche: FICHE, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+  });
+
+  it('retour : « précédent » ramène à Aujourd\'hui, y compris après un renvoi vers un outil ou une section', () => {
+    const fiche = ouvrirFiche(ACCUEIL, FICHE);
+    // Depuis la fiche, un renvoi EMPILE : idx 2, deux « précédent » ramènent à l'entrée de base.
+    expect(ouvrirOutil(fiche, 'outil-si-alors')).toEqual({ espace: 'outils', outil: 'outil-si-alors', idx: 2 });
+    expect(ouvrirSousEcran(fiche, { section: 'associer' })).toEqual({
+      espace: 'comprendre',
+      section: 'associer',
+      idx: 2,
+    });
+    // Un onglet depuis la fiche remonte jusqu'à l'entrée de base.
+    expect(changerEspace(fiche, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('identifiant inconnu ou invalide : écarté, retour à la racine de Comprendre', () => {
+    expect(lireEtat({ espace: 'comprendre', fiche: 'fiche-inconnue', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', fiche: 42, idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', fiche: '', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(estRacine(lireEtat({ espace: 'comprendre', fiche: 'inconnue', idx: 1 })!)).toBe(true);
+    expect(ouvrirFiche(ACCUEIL, 'inconnue')).toEqual({ espace: 'comprendre', idx: 1 });
+    // une fiche inconnue n'écrase pas la fiche d'une forme valide
+    expect(lireEtat({ espace: 'comprendre', fiche: 'inconnue', forme: 'patch', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      forme: 'patch',
+      idx: 1,
+    });
+  });
+
+  it('exclusive de forme ; une section l\'emporte sur la fiche', () => {
+    expect(lireEtat({ espace: 'comprendre', fiche: FICHE, forme: 'patch', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      fiche: FICHE,
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'comprendre', fiche: FICHE, section: 'ajuster', idx: 2 })).toEqual({
+      espace: 'comprendre',
+      section: 'ajuster',
+      idx: 2,
+    });
+  });
+
+  it('n\'existe que dans Comprendre', () => {
+    expect(lireEtat({ espace: 'aujourdhui', fiche: FICHE, idx: 0 })).toEqual({ espace: 'aujourdhui', idx: 0 });
+    expect(lireEtat({ espace: 'outils', fiche: FICHE, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', fiche: FICHE, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('titre de page : le titre de la fiche, puis le nom de l\'app', () => {
+    expect(titrePage({ espace: 'comprendre', fiche: FICHE, idx: 1 })).toBe(`${TITRE_FICHE} — ${NOM_APP}`);
   });
 });
 

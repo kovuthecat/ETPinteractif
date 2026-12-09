@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
+import { toutesLesFiches } from '../compagnon/fiches';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './PatientSubstituts.module.css';
 
@@ -33,6 +34,8 @@ interface PatientSubstitutsProps {
   onCloseForme: () => void;
   /** Ouvre une section du protocole (état porté par PatientApp, pour l'historique du navigateur). */
   onOpenSection: (section: SectionId) => void;
+  /** Ouvre une fiche du compagnon (état porté par PatientApp, pour l'historique du navigateur). */
+  onOpenFiche: (ficheId: string) => void;
 }
 
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
@@ -89,6 +92,7 @@ export default function PatientSubstituts({
   onOpenForme,
   onCloseForme,
   onOpenSection,
+  onOpenFiche,
 }: PatientSubstitutsProps) {
   const selectedForme = FORME_IDS.find((f) => f === formeOuverte) ?? null;
 
@@ -166,6 +170,24 @@ export default function PatientSubstituts({
                 <span className={styles.sectionTexte}>
                   <span className={styles.sectionTitre}>{section.titre}</span>
                   <span className={styles.sectionAccroche}>{section.accroche}</span>
+                </span>
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {/* Toutes les fiches du compagnon, pour tout le monde : ce que la carte d'Aujourd'hui met en
+          avant n'est jamais réservé. */}
+      <section className={styles.protocole}>
+        {/* à revalider (Thibault) : titre du bloc */}
+        <h2 className={styles.protocoleTitre}>Toutes les fiches</h2>
+        <ul className={styles.protocoleListe}>
+          {toutesLesFiches().map((fiche) => (
+            <li key={fiche.id}>
+              <button type="button" className={styles.sectionCard} onClick={() => onOpenFiche(fiche.id)}>
+                <span className={styles.sectionTexte}>
+                  <span className={styles.sectionTitre}>{fiche.titre}</span>
                 </span>
                 <ChevronRight size={20} aria-hidden="true" />
               </button>
