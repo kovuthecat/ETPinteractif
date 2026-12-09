@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import type { Plugin } from 'vite'
 import {
   CHEMIN_APP,
@@ -15,6 +18,18 @@ export const ICONES = [
 
 export const URL_APPLE_TOUCH_ICON = `${CHEMIN_APP}icons/apple-touch-icon.png`
 export const URL_MANIFEST = `${CHEMIN_APP}manifest.webmanifest`
+export const URL_ENTREE_HTML = `${CHEMIN_APP}index.html`
+export const URL_SW = `${CHEMIN_APP}sw.js`
+
+/** Dossiers de public/ copiés tels quels dans le précache (ni cardio ni diabète : hors app patient). */
+export const DOSSIERS_PUBLICS_PRECACHE = ['fonts', 'illustrations/tabac'] as const
+
+/** Nom de l'entrée Rollup de l'app patient (clé de `build.rollupOptions.input`). */
+export const ENTREE_PATIENT = 'patient'
+
+const MARQUEUR_LISTE = '__PRECACHE_LISTE__'
+const MARQUEUR_VERSION = '__PRECACHE_VERSION__'
+
 /** Contenu du manifest d'installation, tiré de identite.ts. */
 export function genererManifest() {
   return {
@@ -39,9 +54,132 @@ export function injecterTitre(html: string): string {
   return html.replace(/<title>[^<]*<\/title>/, `<title>${echapperHtml(NOM_APP)}</title>`)
 }
 
+/** Forme minimale d'un bundle Rollup : seul ce que lit `listePrecache`. */
+export type PieceBundle =
+  | { type: 'asset'; fileName: string }
+  | {
+      type: 'chunk'
+      fileName: string
+      name: string
+      isEntry: boolean
+      imports: string[]
+      dynamicImports: string[]
+      viteMetadata?: { importedCss?: Set<string>; importedAssets?: Set<string> }
+    }
+
+/**
+ * Liste des URL précachées : le chunk d'entrée patient, tous ses imports (récursivement,
+ * dynamiques compris) avec leurs CSS et assets, plus les fichiers fixes de l'app
+ * (`publics` : contenu de public/ à précacher). Jamais l'entrée consultation.
+ */
+export function listePrecache(
+  bundle: Record<string, PieceBundle>,
+  publics: readonly string[],
+): string[] {
+  const fichiers = new Set<string>()
+  const aVisiter: string[] = Object.values(bundle)
+    .filter((piece) => piece.type === 'chunk' && piece.isEntry && piece.name === ENTREE_PATIENT)
+    .map((piece) => piece.fileName)
+
+  while (aVisiter.length > 0) {
+    const nom = aVisiter.pop()!
+    if (fichiers.has(nom)) continue
+    const piece = bundle[nom]
+    if (!piece) continue
+    fichiers.add(nom)
+    if (piece.type !== 'chunk') continue
+    aVisiter.push(...piece.imports, ...piece.dynamicImports)
+    for (const css of piece.viteMetadata?.importedCss ?? []) fichiers.add(css)
+    for (const actif of piece.viteMetadata?.importedAssets ?? []) fichiers.add(actif)
+  }
+
+  const urls = [
+    ...[...fichiers].map((nom) => `/${nom}`),
+    URL_ENTREE_HTML,
+    URL_MANIFEST,
+    ...ICONES.map((icone) => icone.src),
+    URL_APPLE_TOUCH_ICON,
+    '/favicon.svg',
+    ...publics,
+  ]
+  return [...new Set(urls)].sort()
+}
+
+/** Version du précache : change dès que la liste ou le gabarit du service worker change. */
+export function versionPrecache(liste: readonly string[], gabarit: string): string {
+  return createHash('sha256')
+    .update(JSON.stringify(liste))
+    .update('\0')
+    .update(gabarit)
+    .digest('hex')
+    .slice(0, 12)
+}
+
+/** Source du service worker : le gabarit dont les deux marqueurs sont remplacés. */
+export function genererSW(gabarit: string, liste: readonly string[]): string {
+  for (const marqueur of [MARQUEUR_LISTE, MARQUEUR_VERSION]) {
+    if (gabarit.split(marqueur).length !== 2) {
+      throw new Error(`pwa-patient : le gabarit du service worker doit contenir ${marqueur} exactement une fois`)
+    }
+  }
+  return gabarit
+    .split(MARQUEUR_LISTE)
+    .join(JSON.stringify(liste, null, 2))
+    .split(MARQUEUR_VERSION)
+    .join(versionPrecache(liste, gabarit))
+}
+
+/**
+ * Contrôle de cohérence du précache : renvoie les écarts (vide = cohérent).
+ * - chaque URL de la liste existe dans dist ;
+ * - chaque script / lien de même origine de la page d'entrée est dans la liste.
+ */
+export function controlerPrecache(
+  liste: readonly string[],
+  html: string,
+  existe: (url: string) => boolean,
+): string[] {
+  const ecarts: string[] = []
+  for (const url of liste) {
+    if (!existe(url)) ecarts.push(`absent de dist : ${url}`)
+  }
+  const references = [
+    ...[...html.matchAll(/<script\b[^>]*?\bsrc="([^"]*)"/g)].map((m) => m[1]),
+    ...[...html.matchAll(/<link\b[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1]),
+  ]
+  const dansLaListe = new Set(liste)
+  for (const reference of references) {
+    // même origine : chemin absolu (pas d'URL avec schéma, pas de //hôte)
+    if (!reference.startsWith('/') || reference.startsWith('//')) continue
+    const url = reference.split(/[?#]/)[0]
+    if (!dansLaListe.has(url)) ecarts.push(`référencé par ${URL_ENTREE_HTML} mais absent de la liste : ${url}`)
+  }
+  return ecarts
+}
+
+function listerFichiers(dossierPublic: string, sousDossier: string): string[] {
+  const dossier = join(dossierPublic, sousDossier)
+  if (!existsSync(dossier)) return []
+  return readdirSync(dossier, { recursive: true, withFileTypes: true })
+    .filter((entree) => entree.isFile())
+    .map((entree) => `/${sousDossier}/${relative(dossier, join(entree.parentPath, entree.name))}`.replace(/\\/g, '/'))
+}
+
 export function pwaPatient(): Plugin {
+  let racine = process.cwd()
+  let dossierPublic = join(racine, 'public')
+  let dossierDist = join(racine, 'dist')
+  let ecrireDist = true
+  let listeCalculee: string[] | null = null
+
   return {
     name: 'pwa-patient',
+    configResolved(config) {
+      racine = config.root
+      dossierPublic = config.publicDir || join(racine, 'public')
+      dossierDist = join(racine, config.build.outDir)
+      ecrireDist = config.build.write !== false
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
@@ -58,12 +196,35 @@ export function pwaPatient(): Plugin {
         res.end(JSON.stringify(genererManifest()))
       })
     },
-    generateBundle() {
+    generateBundle(_options, bundle) {
+      const publics = DOSSIERS_PUBLICS_PRECACHE.flatMap((dossier) => listerFichiers(dossierPublic, dossier))
+      const liste = listePrecache(bundle as Record<string, PieceBundle>, publics)
+      const gabarit = readFileSync(join(racine, 'vite', 'sw-patient.js'), 'utf8')
+      listeCalculee = liste
+
       this.emitFile({
         type: 'asset',
         fileName: URL_MANIFEST.slice(1),
         source: JSON.stringify(genererManifest(), null, 2),
       })
+      this.emitFile({ type: 'asset', fileName: URL_SW.slice(1), source: genererSW(gabarit, liste) })
+    },
+    closeBundle() {
+      // listeCalculee est vide hors build (dev) ou si le build a échoué avant generateBundle.
+      if (!listeCalculee || !ecrireDist) return
+      const liste = listeCalculee
+      const pageEntree = join(dossierDist, URL_ENTREE_HTML)
+      if (!existsSync(pageEntree)) {
+        throw new Error(`pwa-patient : ${pageEntree} introuvable, précache non vérifiable`)
+      }
+      const ecarts = controlerPrecache(
+        liste,
+        readFileSync(pageEntree, 'utf8'),
+        (url) => existsSync(join(dossierDist, url)),
+      )
+      if (ecarts.length > 0) {
+        throw new Error(`pwa-patient : précache incohérent\n- ${ecarts.join('\n- ')}`)
+      }
     },
   }
 }

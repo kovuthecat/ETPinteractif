@@ -3,28 +3,25 @@
   "session": "P2/S3",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "2a4887560ae11dc78a7efdbf14fd3915339931a1667ff59200a1a65d088cd79c",
+  "empreinte": "2bf77da0287d9b56b3d15d2f64045d4145b6b75fc4122d982c8dabebfe6c0d22",
   "nonSuivis": [
-    "public/patient/icons/apple-touch-icon.png",
-    "public/patient/icons/icone-192.png",
-    "public/patient/icons/icone-512.png",
-    "public/patient/icons/icone-maskable-512.png",
-    "src/patient/identite.ts",
-    "vite/pwaPatient.ts"
+    "src/patient/pwa/enregistrerSW.ts",
+    "vite/pwaPatient.test.ts",
+    "vite/sw-patient.js"
   ],
-  "date": "2026-12-09T15:13:15.948Z",
+  "date": "2026-12-09T15:15:29.496Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 6718
+      "dureeMs": 7268
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 1257
+      "dureeMs": 1380
     }
   ]
 }
