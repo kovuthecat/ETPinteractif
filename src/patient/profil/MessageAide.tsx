@@ -11,7 +11,7 @@ export default function MessageAide() {
   return (
     // à revalider (Thibault) : tout le texte. La liste des prescripteurs et le remboursement n'ont
     // pas de référence dans la source (rapport Q3), à confirmer avant diffusion.
-    <aside className={`${styles.aide} card`} aria-labelledby="message-aide-titre">
+    <aside className={styles.aide} aria-labelledby="message-aide-titre">
       <HeartHandshake size={22} aria-hidden="true" className={styles.aideIcone} />
       <div className={styles.aideCorps}>
         <h2 id="message-aide-titre" className={styles.aideTitre}>

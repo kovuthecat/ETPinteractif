@@ -5,6 +5,7 @@ import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
 import EcranTest from './profil/EcranTest';
+import MonProfil from './profil/MonProfil';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
@@ -14,6 +15,7 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirEspace,
+  ouvrirOutil,
   ouvrirSousEcran,
   titrePage,
   type Espace,
@@ -118,10 +120,19 @@ function PatientApp() {
         {nav.espace === 'parcours' &&
           (nav.test ? (
             <EcranTest test={nav.test} onBack={() => back(1)} />
+          ) : nav.profil ? (
+            <MonProfil
+              onBack={() => back(1)}
+              onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+              onOuvrirTest={(test) => ouvrir({ test })}
+            />
           ) : nav.donnees ? (
             <MesDonnees onBack={() => back(1)} />
           ) : (
-            <MonParcours onOuvrirDonnees={() => ouvrir({ donnees: true })} />
+            <MonParcours
+              onOuvrirDonnees={() => ouvrir({ donnees: true })}
+              onOuvrirProfil={() => ouvrir({ profil: true })}
+            />
           ))}
       </main>
       <BarreOnglets actif={nav.espace} onChange={choisirEspace} />
