@@ -12,9 +12,16 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Plan refonte-audit-2026-07 — 8/8 sessions faites
+## Plan P2 — L0 : socle de l'app patient sevrage
 
-## Plan enrichissement-visuel-2026-07 — 6/6 sessions faites (S5+S6 non commités, cf. STATUS.md)
+- T-L0-1 — Magasin versionné (version, migrations, profil) · → plans/P2/S1.md
+- T-L0-2 — Sauvegarde et restauration, tout ou rien · → plans/P2/S1.md
+- T-L0-3 — App à /patient/, identité, manifest, icônes · → plans/P2/S3.md
+- T-L0-4 — Service worker et précache contrôlé au build · → plans/P2/S3.md
+- T-L0-5 — Navigation à quatre espaces · → plans/P2/S2.md
+- T-L0-6 — Écran « Mes données » · → plans/P2/S2.md
+- T-L0-7 — Adresse de test et QR régénérable · → plans/P2/S4.md
+- T-L0-8 — Brief de l'app patient et cartes à jour · → plans/P2/S4.md
 
 ## Backlog — contenu à fournir par Thibault (non bloquant)
 

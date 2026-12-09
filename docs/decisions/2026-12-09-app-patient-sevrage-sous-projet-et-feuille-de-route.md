@@ -98,3 +98,20 @@ sous `src/content/tabac/`. Le bundle patient n'importe toujours aucun module de 
    rester à des repères généraux et à l'auto-observation l'évite probablement — *recherche* puis
    *décision* (Thibault), à lever avant le plan L2.
 3. **Nom de l'app et hébergement/URL** — *décision* et *tâche* (Thibault), à lever pendant L0.
+
+### Amendement du 2026-12-09 — arbitrages rendus au découpage de L0 (plan `plans/P2/`)
+
+La `OPEN` n° 3 (nom et hébergement) est levée ainsi, par Thibault :
+
+- **Hébergement : sous-chemin du déploiement existant**, `https://etp-interactif.vercel.app/patient/`,
+  pour le développement et le test par des collègues. L'adresse à remettre à de vrais patients se
+  décidera au moment de la diffusion (une app publiée sur un store sera peut-être plus simple). L0 ne
+  livre donc pas une « URL définitive » mais une **adresse de test réelle**, et un QR qui y mène.
+- **Nom : provisoire.** « Mon aide à l'arrêt » reste en place en attendant un nom plus accrocheur ; il
+  vit dans un seul fichier (`src/patient/identite.ts`) pour se changer en une édition.
+- **Import d'une sauvegarde : remplacement** des données présentes, après confirmation — pas de fusion.
+- **Mise à jour de l'app installée : au prochain lancement** (jamais en cours d'usage).
+- **Outil `qrcode` en devDependency** : il sert au seul script qui régénère l'image du QR, et n'entre
+  jamais dans l'app livrée (exception d'outillage de l'invariant 3).
+- **Entrée déplacée** : `patient.html` devient `patient/index.html`, pour que le mode hors-ligne se
+  limite au dossier `/patient/` et ne touche jamais la consultation.
