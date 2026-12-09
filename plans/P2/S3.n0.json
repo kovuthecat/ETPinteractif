@@ -3,25 +3,21 @@
   "session": "P2/S3",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "2bf77da0287d9b56b3d15d2f64045d4145b6b75fc4122d982c8dabebfe6c0d22",
-  "nonSuivis": [
-    "src/patient/pwa/enregistrerSW.ts",
-    "vite/pwaPatient.test.ts",
-    "vite/sw-patient.js"
-  ],
-  "date": "2026-12-09T15:15:29.496Z",
+  "empreinte": "af3fbcdb399755880752ffe8dbb57ded8e1facb65bb85e5fcdd8a80b0d15075c",
+  "nonSuivis": [],
+  "date": "2026-12-09T15:16:22.708Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7268
+      "dureeMs": 8291
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 1380
+      "dureeMs": 1309
     }
   ]
 }
