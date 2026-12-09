@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "session": "P2/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "2a4887560ae11dc78a7efdbf14fd3915339931a1667ff59200a1a65d088cd79c",
+  "nonSuivis": [
+    "public/patient/icons/apple-touch-icon.png",
+    "public/patient/icons/icone-192.png",
+    "public/patient/icons/icone-512.png",
+    "public/patient/icons/icone-maskable-512.png",
+    "src/patient/identite.ts",
+    "vite/pwaPatient.ts"
+  ],
+  "date": "2026-12-09T15:13:15.948Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6718
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 1257
+    }
+  ]
+}
