@@ -71,7 +71,8 @@ Lots L1 à L5 : voir la décision du 2026-12-09 (elle seule fait foi, rien n'est
 
 ## Points ouverts
 
-- Statut réglementaire du « protocole d'exploration » (dispositif médical logiciel) : à lever avant L2.
+- Statut réglementaire du « protocole d'exploration » : levé le 2026-12-09 — l'outil ne suggère pas
+  de dose, il explique seulement comment la moduler (décision du 2026-12-09, point 2).
 - Nom et adresse définitifs : avant diffusion.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

@@ -47,7 +47,7 @@ avant le premier appel d'une session, il fait autorité sur les points ci-dessou
 compte OE et son budget. Annoncer le nombre de questions prévues.
 
 ```bash
-node "C:/Users/kovu/SynologyDrive/Thibault/Projets/Interface-OE/out/cli/index.js" demander "<prompt>" --output "docs/<theme>/evidence-<theme>/<date>-rapport-openevidence-<sujet>.md" --json
+node "C:/Users/Kovu/Projets/Interface-OE/out/cli/index.js" demander "<prompt>" --output "docs/<theme>/evidence-<theme>/<date>-rapport-openevidence-<sujet>.md" --json
 ```
 
 - Une question à la fois, **jamais deux appels en parallèle**. Un appel peut attendre plusieurs

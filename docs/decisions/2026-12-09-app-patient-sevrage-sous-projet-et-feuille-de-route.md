@@ -111,6 +111,15 @@ sous `src/content/tabac/`. Le bundle patient n'importe toujours aucun module de 
    personnalisée peut relever du règlement européen sur les dispositifs médicaux (logiciel DM). En
    rester à des repères généraux et à l'auto-observation l'évite probablement — *recherche* puis
    *décision* (Thibault), à lever avant le plan L2.
+   **Levé le 2026-12-09 par décision de Thibault** : l'outil ne suggère pas de dose, il explique
+   seulement comment la moduler. À tenir au plan L2 : aucun calcul, aucune dose proposée, aucune règle
+   du compagnon qui aboutisse à un chiffre.
+   **Précisé le même soir, après la collecte de preuve** (`docs/patient/L2-agir.md` §H) : l'app
+   explique l'ajustement par quart ou demi-patch et le retrait ou la diminution du patch au coucher
+   en cas de mauvaise tolérance nocturne — des recommandations de modulation dans un sens ou dans
+   l'autre, jamais une dose. Thibault juge les RCP trop restrictifs et déconnectés de l'usage réel et
+   des recommandations (HAS 2014) ; la découpe est hors AMM, assumée sous sa responsabilité. Les règles
+   du compagnon font remonter des fiches et des outils génériques, sans constat sur la personne.
 3. **Nom de l'app et hébergement/URL** — *décision* et *tâche* (Thibault), à lever pendant L0.
 
 ### Amendement du 2026-12-09 — arbitrages rendus au découpage de L0 (plan `plans/P2/`)

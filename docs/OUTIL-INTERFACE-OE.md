@@ -1,7 +1,7 @@
 # OUTIL-INTERFACE-OE.md — interroger OpenEvidence en ligne de commande
 
 > **Interface-OE** est une application Electron séparée
-> (`C:\Users\kovu\SynologyDrive\Thibault\Projets\Interface-OE`) qui tient une session
+> (`C:\Users\Kovu\Projets\Interface-OE`) qui tient une session
 > OpenEvidence derrière un routage hors UE cloisonné, et expose un CLI. Ce fichier est son mode
 > d'emploi **côté ETP interactif** : ce qu'on peut faire, à quel prix, et ce qu'on ne fait pas.
 >
@@ -31,7 +31,7 @@ alimente la rédaction des docs d'autorité, qui passent ensuite la **relecture 
 ## La commande
 
 ```bash
-node "C:/Users/kovu/SynologyDrive/Thibault/Projets/Interface-OE/out/cli/index.js" demander "<question>" --output "docs/<theme>/evidence-<theme>/<date>-rapport-openevidence-<sujet>.md" --json
+node "C:/Users/Kovu/Projets/Interface-OE/out/cli/index.js" demander "<question>" --output "docs/<theme>/evidence-<theme>/<date>-rapport-openevidence-<sujet>.md" --json
 ```
 
 Le binaire `interface-oe` n'est **pas** sur le `PATH` : appeler `node` + le chemin absolu. Attention
