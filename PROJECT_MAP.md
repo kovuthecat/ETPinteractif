@@ -43,7 +43,9 @@ src/
   content/
     repas-types.ts            # presets « repas-types » partagés (14 repas, moteur de proportions),
                                # consommés par MangerModule (cardio) + AlimentationModule (diabète)
-    tabac/                     # contenu partagé consultation + app patient (substituts/situations/outils)
+    tabac/                     # contenu partagé consultation + app patient (substituts/situations/outils) ;
+                               # modulation.ts = protocole de modulation en voix patient (six sections,
+                               # listes de signes), controleTextes.ts = contrôle des textes (dose, marque…)
   features/
     types.ts / registry.ts    # ModuleId/FamilleId génériques ; THEMES: ThemeDef[] (tabac/diabete/cardio)
     tabac/
@@ -67,7 +69,8 @@ src/
       traitements · suivi (« mes 3 chiffres »)
 docs/
   architecture.md · BRIEF_TABAC.md · contenu-modules-tabac.md (autorité contenu tabac)
-  patient/                   # app patient : BRIEF.md · L1-se-comprendre.md (autorité) · L1-banque-items.md
+  patient/                   # app patient : BRIEF.md · L1-se-comprendre.md (autorité) · L1-banque-items.md ·
+                              # L2-agir.md (autorité du lot L2 : §H arbitrages, §I corrige les §A à §G)
   diabete/                   # autorité contenu diabète : 00-global.md (grammaire commune) +
                               # un fichier par module (dont 09/10-insuline validés Thibault) + VALIDATION.md
   cardio/                    # autorité contenu cardio : CONTENU_cardio.md (validé gate G1) +
@@ -119,6 +122,12 @@ pur, magasin des réponses `reponses.ts`, composant `Question`), `src/patient/pr
 tests passés en entier, dans Mon parcours), `src/patient/questions/` (`QuestionRepartie` : une question
 à la fois, sur Aujourd'hui et en contexte), `src/patient/motivations/` (« Mes motivations », dans Mes
 outils). Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
+Lot L2 « Agir » : le protocole des substituts (`src/content/tabac/modulation.ts`, écrans
+`src/patient/substituts/Protocole.tsx`, dont « Ajuster mon patch » = `TitrationPatch` en variante
+patient) ; le compagnon (`src/patient/compagnon/` : `fiches.ts` les sept fiches, `regles.ts` les cinq
+règles et `proposer`, `Compagnon.tsx` la carte d'Aujourd'hui, `Fiche.tsx` l'écran d'une fiche,
+`aPropos.ts` le bloc « À propos ») ; lecture sûre du carnet : `src/patient/carnet/lireCarnet.ts`.
+Autorité : `docs/patient/L2-agir.md`.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
@@ -129,6 +138,8 @@ consultation (exception assumée : le registre partagé `outils-interactifs/`, c
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
 Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; les règles de
 sélection (question suivante, outils mis en avant) vivent dans `tests/moteur.ts` seulement.
+Vigilance L2 : jamais de dose, de marque ni de constat sur la personne (`controleTextes.ts`) ; les
+règles du compagnon vivent dans `compagnon/regles.ts` seulement et ne lisent du carnet que l'heure.
 
 ### Thème diabète
 Rôle : 2e thème, 10 modules opérationnels. Contenu clinique dans `docs/diabete/` (fichier par

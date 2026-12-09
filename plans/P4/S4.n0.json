@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P4/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "a68055a14b70f32ea9b394ee3c85361454681e0cd2120262fa14224691945dc2",
+  "nonSuivis": [
+    "src/patient/compagnon/aPropos.ts"
+  ],
+  "date": "2026-12-09T21:49:42.996Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7775
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3938
+    }
+  ]
+}

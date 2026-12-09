@@ -11,13 +11,29 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   ce qui a été vu ensemble ;
 - **être remise à un patient jamais vu** par un autre soignant : elle doit se comprendre seule.
 
-## Ce qu'elle fait aujourd'hui (fin du lot L1)
+## Ce qu'elle fait aujourd'hui (fin du lot L2)
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
-- Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, une question à la fois) ·
-  **Comprendre** (les substituts) · **Mes outils** (les situations et leurs outils, « Mes motivations »,
-  un bloc « Pour vous ») · **Mon parcours** (le carnet, « Mon profil », « Mes données »).
+- Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, la carte du compagnon, une
+  question à la fois) · **Comprendre** (les substituts, le protocole « Bien utiliser mes substituts »,
+  toutes les fiches du compagnon) · **Mes outils** (les situations et leurs outils, « Mes motivations »,
+  un bloc « Pour vous ») · **Mon parcours** (le carnet, « Mon profil », « Mes données », « À propos »).
+- **Le protocole « Bien utiliser mes substituts »** (L2), six écrans dans Comprendre : pourquoi
+  associer deux formes ; reconnaître un manque ou un excès de nicotine (les listes de la HAS, jamais un
+  signe seul comme preuve) ; ajuster ; ce qui se passe dans la durée (une cigarette, la durée, diminuer,
+  reprendre) ; les limites (quand demander conseil, médicaments dont l'effet change à l'arrêt, signes
+  d'alerte) ; les idées fausses.
+- **Ajuster son patch** : l'écran montre un patch entier et quatre boutons (+ ¼, + ½, − ¼, − ½) ;
+  cocher « l'envie persiste » ou « signes d'excès » dit dans quel sens aller. L'app ne retient rien
+  de ce réglage. L'ajustement par quart ou demi-patch est contraire aux notices (découpe hors AMM) :
+  décision assumée par Thibault, rappelée dans `L2-agir.md` §H.
+- **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches ou
+  outils, choisis par cinq règles (réponses de L1, confiance, heure des cigarettes notées sur sept
+  jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
+  restent toutes lisibles dans Comprendre, pour tout le monde.
+- **À propos** : trois phrases, repliées en bas de Mon parcours. L'app s'y dit d'information et
+  d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone.
 - **Se comprendre** : trois questionnaires (dépendance CDS-12, raisons de fumer de Horn, motivation Q-MAT),
   que l'on peut passer **en entier** depuis « Mon profil » ou dont on répond aux questions **une à une**,
   là où elles tombent à propos (Aujourd'hui, Mes outils, Comprendre, Mes motivations). Une réponse vaut
@@ -36,7 +52,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 
 ## Ce qu'elle ne fait pas
 
-- Pas d'IA conversationnelle (reportée, `PROJECT_BRIEF.md`, Version 2) : le compagnon sera scripté.
+- Pas d'IA conversationnelle (reportée, `PROJECT_BRIEF.md`, Version 2) : le compagnon est scripté.
 - Pas de vidéo : les futurs dossiers sont des récits animés intégrés, sans fichier ni lien externe.
 - Pas de réseau, pas de compte, rien ne quitte l'appareil.
 - Pas de balance décisionnelle (R9).
@@ -45,6 +61,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - **Ce que L1 n'affiche jamais** : un palier ou une catégorie de dépendance ou de motivation, un
   pronostic (« vos chances de réussir »), un « type de fumeur », une dose ou une forme de substitut
   conseillée, une courbe de score dans le temps.
+- **Ce que L2 n'affiche jamais** : une dose en mg, une dose de départ ou cible, un plafond ; un constat
+  sur la personne ou son traitement (« vos envies persistent malgré le patch ») : l'app ne le connaît
+  pas et ne le demande pas ; une marque de substitut ; une phrase qui dit pourquoi une fiche est
+  proposée. Le compagnon ne lit du carnet que l'heure des cigarettes notées.
 - Pas d'exercice des valeurs en L1 : reporté à L4, devant le dossier sur les risques.
 
 ## Invariants (repris de `CLAUDE.md`)
@@ -71,8 +91,12 @@ Lots L1 à L5 : voir la décision du 2026-12-09 (elle seule fait foi, rien n'est
 
 ## Points ouverts
 
-- Statut réglementaire du « protocole d'exploration » : levé le 2026-12-09 — l'outil ne suggère pas
-  de dose, il explique seulement comment la moduler (décision du 2026-12-09, point 2).
+- Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si
+  la personne a arrêté, d'où les règles du compagnon qui ne lisent que l'heure des saisies, et les
+  fiches sur l'écart ou le sommeil qu'aucune règle ne déclenche.
+- Relecture des textes de présentation de l'app (nom, exergue d'Aujourd'hui, introductions, manifeste
+  d'installation) : jamais « traitement », jamais « supprime l'envie de fumer », jamais une promesse
+  de résultat (`L2-agir.md` §I) ; relevé fait en fin de L2, c'est Thibault qui tranche.
 - Nom et adresse définitifs : avant diffusion.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

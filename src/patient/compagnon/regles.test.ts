@@ -5,6 +5,7 @@ import { itemsDuTest, type Valeurs } from '../tests/banque';
 import { observations } from '../tests/moteur';
 import { CLE_CARNET, lireCarnet } from '../carnet/lireCarnet';
 import type { CarnetEntry } from '../lib/carnetSynthese';
+import { A_PROPOS, TITRE_A_PROPOS } from './aPropos';
 import { FICHES, SECTIONS_PROTOCOLE } from './fiches';
 import {
   CONFIANCE_BASSE_MAX,
@@ -408,5 +409,35 @@ describe('fiches', () => {
     expect(interditsDans('Moins de dix cigarettes par jour')).toContain('seuil de consommation');
     expect(interditsDans('Avec du Nicorette')).toContain('marque');
     expect(interditsDans('Les envies du matin sont fréquentes.')).toEqual([]);
+  });
+});
+
+describe('« À propos »', () => {
+  it('compte trois phrases, non vides', () => {
+    expect(A_PROPOS).toHaveLength(3);
+    for (const phrase of A_PROPOS) expect(phrase.trim()).not.toBe('');
+  });
+
+  it('passe le contrôle des interdits (aucune dose, marque, promesse de traitement, observation)', () => {
+    for (const phrase of [TITRE_A_PROPOS, ...A_PROPOS]) expect(interditsDans(phrase), phrase).toEqual([]);
+  });
+
+  it('ne contient ni « traitement », ni « mg », ni marque (anti-raccourci : contrôle direct, sans le module partagé)', () => {
+    const tout = [TITRE_A_PROPOS, ...A_PROPOS].join(' ');
+    expect(tout).not.toMatch(/traitement/i);
+    expect(tout).not.toMatch(/\bmg\b|milligramme/i);
+    expect(tout).not.toMatch(/nicopatch|niquitin|nicorette|nicopass|nicotinell/i);
+  });
+
+  it("dit l'honnêteté sur l'essai, et que rien ne quitte le téléphone", () => {
+    const tout = A_PROPOS.join(' ');
+    expect(tout).toMatch(/pas fait l'objet d'un essai/);
+    expect(tout).toMatch(/n'ont pas d'efficacité démontrée/);
+    expect(tout).toMatch(/Rien ne quitte/);
+  });
+
+  it('le contrôle rougit sur une phrase de promesse (anti-raccourci)', () => {
+    expect(interditsDans('Cette application vous aide à arrêter de fumer.')).toContain('promesse de traitement');
+    expect(interditsDans('Ce traitement supprime l’envie de fumer.')).toContain('promesse de traitement');
   });
 });
