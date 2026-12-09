@@ -1,7 +1,12 @@
 # L1 « Se comprendre » — doc d'autorité (app patient sevrage)
 
 > **Statut : brouillon soumis à la gate G1 (relecture clinique de Thibault). Aucun code, aucun plan
-> avant validation.** Rédigé le 2026-12-09 à partir de trois rapports OpenEvidence bruts, non retouchés :
+> avant validation.** Rédigé le 2026-12-09 à partir de trois rapports OpenEvidence bruts, non retouchés.
+> **Mise à jour du 2026-12-09 (soir)** : Thibault a rendu ses arbitrages sur la première version (voir §G) ;
+> les textes d'origine des items et les barèmes ont été retrouvés en ligne et sont versés dans
+> `docs/patient/L1-banque-items.md`. Les arbitrages et les sources primaires prennent le pas sur les
+> rapports OpenEvidence quand ils divergent (écarts signalés in situ).
+> Rapports :
 > - `docs/evidence-tabac/2026-12-09-rapport-openevidence-app-patient-L1-q1.md` (**Q1** — CDS, écran A)
 > - `docs/evidence-tabac/2026-12-09-rapport-openevidence-app-patient-L1-q2.md` (**Q2** — Horn et Q-MAT, écrans B et C)
 > - `docs/evidence-tabac/2026-12-09-rapport-openevidence-app-patient-L1-q3.md` (**Q3** — profil, motivations, reprise partielle, écrans D, E, F)
@@ -34,10 +39,10 @@
 
 | # | Constat | Conséquence pour L1 |
 | --- | --- | --- |
-| 1 | **Le barème de recodage du CDS (bornes de chaque item) est donné « de mémoire » par OpenEvidence** (Q1 §1, dernier paragraphe : « à vérifier avant de coder »). L'attribution « items 1 à 5 = CDS-5 » dans son tableau n'est pas non plus sourcée, et je n'ai pas pu la vérifier ici. | **Ne pas coder le CDS sur ce rapport.** Il faut le texte français des 12 items, leur recodage et la composition du CDS-5, tels que dans l'annexe d'Etter, Le Houezec, Perneger 2003 (Q1 réf. 1). |
-| 2 | **Les formulations d'origine des items (CDS, Horn 18 items, Q-MAT) ne figurent dans aucun des trois rapports.** | Contrainte 4 inapplicable tant qu'on n'a pas les textes. À fournir (sources primaires) avant le plan L1. |
-| 3 | **Q-MAT : OpenEvidence n'a pas pu dire lequel des deux jeux de bornes est celui de la publication** (voir §C). | Aucun palier Q-MAT affiché (cohérent avec la contrainte 3 ; recommandé aussi par Q2). |
-| 4 | **Horn français à 18 items : aucune validation psychométrique publiée trouvée** (Q2 §1). La version française validée est la MRSS (Berlin 2003), autre outil, population lourdement dépendante. | Horn présenté comme aide à la réflexion uniquement (§B). |
+| 1 | ~~Barème de recodage du CDS « de mémoire » (Q1 §1).~~ **Levé le 2026-12-09** : vérifié sur Etter 2003, Table 5 (version française). Le recodage d'OpenEvidence est **exact** ; la composition du CDS-5 (items 1 à 5) est **exacte** ; ses libellés d'items sont **approximatifs** (« assez facile » au lieu de « plutôt facile »). | Le texte et le recodage de `docs/patient/L1-banque-items.md` §1 font foi. |
+| 2 | ~~Formulations d'origine absentes des rapports.~~ **Levé** : textes versés dans `docs/patient/L1-banque-items.md` (CDS-12 : Etter 2003 ; Horn : annexe HAS 2014 / Tabac Info Service ; Q-MAT : document SPLF 2023). | **Reste** : relecture visuelle des PDF avant codage ; texte intégral de l'article Q-MAT de 2004 non obtenu (§C). |
+| 3 | **Q-MAT : bornes.** Le jeu **≤ 6 / 7–13 / > 13** est celui du document émis par le groupe d'auteurs (SPLF) ; un autre jeu (< 6 / 7–12 / > 12) apparaît dans une étude marocaine. **Non tranchable sur le texte de 2004** (résumé seul consulté, sans bornes). Le document SPLF dit lui-même que ces bornes viennent « de la seule expérience des experts » et que la valeur prédictive est « en cours d'étude ». | Aucune borne Q-MAT n'est affichée ni utilisée (décision G1 n° 5). Voir §C. |
+| 4 | **Horn français à 18 items : aucune validation psychométrique publiée trouvée** (Q2 §1) ; la version circulant en France est un texte INPES / Tabac Info Service (annexe HAS 2014), sans traducteur ni validation identifiés. La version française validée est la MRSS (Berlin 2003), autre outil, population lourdement dépendante. | Horn présenté comme aide à la réflexion uniquement (§B). |
 | 5 | **Aucun essai n'a isolé l'effet d'un score restitué au patient** ni comparé des formulations de restitution (Q3 §1, §2). | Les consignes de formulation (§D) sont des principes de communication, pas des résultats d'essai. |
 | 6 | **Q3 est le rapport le plus dense (7 sous-questions)** : sa ligne « Profil de Horn » du tableau d'ouverture n'a pas de référence (colonne vide). | Le contenu sur le Horn repose sur Q2, pas sur Q3. |
 
@@ -81,10 +86,9 @@ Source : Q3 §6. **[proposition]** pour la structure ; les faits sont sourcés.
   Des réponses éparses, même complètes, n'en produisent jamais.
 - Les **réponses éparses alimentent le profil** (contrainte 2). Une réponse issue du mode test les
   alimente de la même façon.
-- **Points à trancher en G1** : (a) une personne qui a déjà répondu à un item en mode éparpillé
-  retrouve-t-elle sa réponse préremplie en mode test ? (Je propose **non** : préremplir fausserait le
-  passage d'un seul tenant et la date de la réponse.) (b) Un item manquant en mode test : score non
-  calculé, sans règle d'imputation (aucune source ne permet d'en fixer une).
+- **Arbitrages rendus (Thibault, 2026-12-09)** : (a) **pas de préremplissage** en mode test : le
+  passage se fait d'un seul tenant, sur des réponses fraîches et datées. (b) **Item manquant en mode
+  test : score non calculé**, sans imputation (aucune source ne permet d'en fixer une).
 
 ## A. Auto-test « ma dépendance » (CDS-12, CDS-5)
 
@@ -97,8 +101,8 @@ Source principale : Q1. Compléments : Q3 §1, §3, §5, §6.
   en France ; 44,4 ± 8,4 patients psychiatriques à Genève ; 43,3 ± 11,6 visiteurs d'un site francophone ;
   36,9 ± 12,3 population générale genevoise) (Q1 §2 [2]). **Les paliers affichés par certains sites sont
   des conventions dont l'origine n'est pas traçable** (Q1 §2 [9]).
-- **Étendue** : CDS-12 de 12 à 60, CDS-5 de 5 à 25, chaque item de 1 à 5 (Q1 §1 — **recodage à vérifier**,
-  voir §1 n° 1).
+- **Étendue** : CDS-12 de 12 à 60, CDS-5 de 5 à 25, chaque item de 1 à 5 (Q1 §1 — **recodage vérifié**
+  sur Etter 2003, Table 5 : voir `L1-banque-items.md` §1).
 - **Prédiction de l'arrêt : nulle ou paradoxale**, ≤ 2 % de la variance de l'abstinence à 31 jours pour
   toutes les échelles testées (Q1 §3 [3-4]). **Un score élevé ne doit jamais être présenté comme un
   pronostic d'échec.**
@@ -111,6 +115,11 @@ Source principale : Q1. Compléments : Q3 §1, §3, §5, §6.
 - **CDS-5** : fidélité plus faible (alpha 0,77, « marginale » en trouble de l'usage de substances, 0,62
   chez la femme enceinte), perd les items de perte de contrôle, de temps consacré et de persistance malgré
   les risques (Q1 §4 [3][12-13]).
+- **Paliers qui circulent : leur origine est maintenant retracée** (Q1 §2 disait ne pas pouvoir la retracer).
+  Ce sont les paliers de **Stop-tabac.ch** (site d'Etter, © 2016), repris par le RESPADD et par Tabac Info
+  Service pro : ≤ 24 « dépendance modérée » ; 25 à 44 « moyenne » ; ≥ 45 « forte ». **Ils ne figurent pas
+  dans l'article de 2003**, qui ne donne aucun seuil et conclut que les scores de dépendance ne prédisent
+  pas l'abstinence. C'est une convention d'un site, non une validation (`L1-banque-items.md` §1).
 - **Aucune des recommandations demandées ne retient le CDS** : HAS 2014 s'appuie sur le Fagerström
   (6 items ou 2 items) ; aucune position de la SFT n'est documentée ; la guideline 2008 et l'USPSTF 2021
   n'imposent aucune mesure formelle ; l'ACC privilégie le HSI (Q1 §6 [5-7][17]).
@@ -119,10 +128,10 @@ Source principale : Q1. Compléments : Q3 §1, §3, §5, §6.
 
 | Recommandation OE (Q1) | Retenue ? |
 | --- | --- |
-| CDS-12 plutôt que CDS-5 pour un écran qui oriente vers des contenus (Q1 §4) | **Oui** : proposer le CDS-12 comme test complet. Le CDS-5 n'ajoute rien en auto-passation (moins fiable, perd les items qui orientent le mieux) **[proposition : ne pas le proposer]**. |
-| Retour qualitatif par dimension (craving, automatismes, perte de contrôle, ambivalence) : **oui** | **Oui**, mais voir l'alerte : **la correspondance items → dimensions n'est dans aucun rapport** ; à établir à partir de l'article d'Etter 2003 **[à sourcer]**. |
-| Score brut 12–60 avec phrase neutre (« plus le score est élevé, plus la cigarette tient de place ») : **possible** | **En mode test uniquement** (contrainte 3). Phrase neutre à relire en G1. |
-| Paliers faible / modérée / forte : seulement comme repères de conception, **sans le mot « dépendance »** ni prétention diagnostique | **Non affichés.** Cohérent avec l'absence de seuil validé. Un éventuel usage interne (ordonner des contenus) reposerait sur les réponses, pas sur le score (contrainte 2). |
+| CDS-12 plutôt que CDS-5 pour un écran qui oriente vers des contenus (Q1 §4) | **Décidé (Thibault, 2026-12-09) : CDS-12 seul, pas de CDS-5.** |
+| Retour qualitatif par dimension (craving, automatismes, perte de contrôle, ambivalence) : **oui** | **Oui.** La correspondance items → composantes vient d'Etter 2003, Table 3 (`L1-banque-items.md` §1) ; ses composantes sont celles du DSM-IV/CIM-10 (compulsion, sevrage, perte de contrôle, désir persistant, temps consacré, abandon d'activités, persistance malgré les dommages). Les libellés « craving / automatismes / ambivalence » d'OpenEvidence ne sont **pas** ceux de l'article ; à reformuler en G1 pour le patient. **Lecture de la Table 3 à confirmer visuellement.** |
+| Score brut 12–60 avec phrase neutre (« plus le score est élevé, plus la cigarette tient de place ») : **possible** | **Décidé : score affiché en mode test seulement**, avec phrase neutre (« plus le score est élevé, plus la cigarette tient de place », relue et validée en G1). |
+| Paliers faible / modérée / forte : seulement comme repères de conception, **sans le mot « dépendance »** ni prétention diagnostique | **Non affichés.** Ni les paliers de Stop-tabac.ch (≤ 24 / 25–44 / ≥ 45, convention de site non validée), ni d'autres. Un éventuel usage interne (ordonner des contenus) reposerait sur les réponses, pas sur le score (contrainte 2). |
 | Comparaison à la population : **non** ; pronostic : **non** ; « dépendant / non dépendant » : **non** ; lien vers un dosage de substitut : **non** | **Oui, tous exclus.** |
 | Évolution dans le temps : **possible avec prudence** (« tendance »), sans seuil de changement | **Reporté** : aucune différence minimale cliniquement importante n'est établie ; voir §D, refaire un test. |
 | Message rassurant si score bas chez un fumeur occasionnel : **non** | **Oui, exclu** (Q1 §3 [6]). |
@@ -134,9 +143,10 @@ Source principale : Q1. Compléments : Q3 §1, §3, §5, §6.
 - **Cigarette électronique** : versions adaptées existent mais **pas de validation psychométrique complète,
   ni de version française**. **Tabac à rouler** : aucune donnée. **Sous substitut nicotinique** : aucune
   validation ; la baisse de consommation peut baisser le score sans baisse réelle de dépendance (Q1 §5).
-  **[proposition]** : prévoir, avant le test, une question de **conditions de validité** (« fumez-vous
-  des cigarettes manufacturées, tous les jours ? ») qui conduit, sinon, à restituer *sans score* ; la
-  formulation de cette question est la mienne (elle n'est pas une formulation d'origine d'un test).
+  **Décidé (Thibault, 2026-12-09)** : une question de **conditions de validité** avant le test
+  (« fumez-vous des cigarettes manufacturées, tous les jours ? »), qui conduit, sinon, à restituer *sans
+  score*. Sa formulation est de nous : elle n'est pas une formulation d'origine d'un test, elle est à
+  rédiger et à relire en G1.
 - **Usage clinique → auto-passation** : le CDS a été conçu pour l'auto-passation sur internet : **ce n'est
   pas ici une transposition hasardeuse** (Q1 synthèse).
 
@@ -159,12 +169,16 @@ Source principale : Q2 §1 à §4. Compléments : Q3 (tableau d'ouverture, « Tr
 
 ### Ce que disent les sources
 
-- **Dimensions (Horn et Waingrow, 23 items, 6 facteurs ; version dérivée à 18 items)** : manipulation,
-  plaisir, habitude/automatisme, stimulation, réduction de la tension/relaxation, dépendance (Q2 §1).
-- **Barème de la brochure « Why do you smoke? »** : 18 items notés de 1 (jamais) à 5 (toujours), 3 items
-  par dimension, score 3–15 ; « élevé » ≥ 11, « faible » ≤ 7. **Ces bornes sont des conventions de
-  brochure grand public, sans dérivation empirique publiée** (Q2 §1) — et **sans référence** dans le
-  rapport : **non vérifié**.
+- **Dimensions** : Q2 §1 donne celles de la Reasons for Smoking Scale de Horn et Waingrow (23 items,
+  6 facteurs : manipulation, plaisir, habitude, stimulation, tension/relaxation, dépendance). **La version
+  française à 18 items qui circule (HAS 2014 / Tabac Info Service) a d'autres intitulés**, retrouvés en
+  ligne : **Stimulation, Plaisir du geste, Relaxation, Anxiété-soutien, Besoin absolu, Habitude acquise**
+  (`L1-banque-items.md` §2). Ce sont ceux de l'app.
+- **Barème** : 18 items notés de 1 (jamais) à 5 (toujours), 3 items par dimension, sous-score de 3 à 15
+  (**vérifié** sur l'annexe HAS). Convention relayée par la Fédération Addiction, LoireAdd et SRAE :
+  « plus de 10 sur une ligne = une raison qui pousse à fumer, une base de travail pour dire où agir en
+  priorité ». La borne « ≤ 7 = faible » donnée par OpenEvidence **n'a été retrouvée dans aucune source
+  française**. **La borne 10 est une convention de brochure, sans dérivation empirique publiée** (Q2 §1).
 - **Qualité psychométrique faible** : six facteurs instables (confirmatoire échoué chez des étudiants :
   RMSEA 0,123, CFI 0,793) ; fidélités de 0,615 à 0,912 (étudiants), 0,53 à 0,76 dans la MRSS française ;
   face à l'auto-observation de 164 fumeurs, seul le facteur « sédatif / réduction de la tension » est
@@ -181,7 +195,7 @@ Source principale : Q2 §1 à §4. Compléments : Q3 (tableau d'ouverture, « Tr
 
 | Recommandation OE (Q2) | Retenue ? |
 | --- | --- |
-| « Aide à la réflexion » défendable **à condition** : pas de « type » attribué, **pas de chiffres affichés**, résultat formulé comme « situations à explorer » | **Oui, tel quel.** Cela reste vrai **même en mode test** : le Horn n'a pas de score global à afficher (il n'y en a pas : 6 sous-scores de brochure). **[proposition]** : le mode test du Horn affiche des réponses par situation, jamais de sous-scores. |
+| « Aide à la réflexion » défendable **à condition** : pas de « type » attribué, **pas de chiffres affichés**, résultat formulé comme « situations à explorer » | **Partiellement suivi — écart assumé.** **Décidé (Thibault, 2026-12-09) : en mode test, les 6 sous-scores (3 à 15) sont affichés**, contre la recommandation d'OpenEvidence (Q2 §2, tableau : « Non — seuils de convention, structure instable »). Garde-fous que je propose de conserver : **jamais de « type de fumeur »**, mention « ce classement n'est pas une prédiction », formulation « situations à explorer » ; la borne de 10 de la brochure est **présentée comme repère de brochure**, non comme seuil ; **aucun sous-score hors mode test** (réponses éparses : par situation seulement). |
 | Utiliser les réponses pour **ordonner** les outils, **jamais en masquer aucun** ; mention « ce classement n'est pas une prédiction » | **Oui.** Correspondances proposées par OE : tension élevée → gestion du stress ; manipulation → gestes de remplacement ; habitude → modification des routines. À valider en G1 comme pistes d'ordonnancement. |
 | Ne pas afficher « habitude/dépendance élevée → moins de chances » (seul lien prédictif) ; préférer « un traitement aide » | **Oui.** |
 
@@ -196,7 +210,8 @@ Source principale : Q2 §1 à §4. Compléments : Q3 (tableau d'ouverture, « Tr
 
 ### Chiffres non affichables
 
-Tous (RMSEA, CFI, alphas, OR 1,44, bornes 11/7).
+RMSEA, CFI, alphas, OR 1,44, borne « faible ≤ 7 » (introuvable). **Affichables en mode test** : les six
+sous-scores 3–15 (décision du 2026-12-09, ci-dessus).
 
 ### Non trouvé par OpenEvidence
 
@@ -208,8 +223,9 @@ Tous (RMSEA, CFI, alphas, OR 1,44, bornes 11/7).
 
 Le **choix du Horn est déjà arrêté** par Thibault. Q2 montre que ce test est le moins étayé des trois.
 **Ce n'est pas une raison de le retirer** (usage comme aide à la réflexion, défendable), mais c'est une
-raison de ne lui faire porter **aucune** suggestion forte. Points pour la relecture : voulez-vous le
-nommer « test de Horn » dans l'app (nom d'origine, mais promesse de test) ou le présenter autrement ?
+raison de ne lui faire porter **aucune** suggestion forte. **Nom** : « test de Horn » est **gardé dans la
+section dédiée (mode test)** (décision du 2026-12-09) ; dans les écrans où les questions sont réparties,
+elles sont posées sans nommer le test.
 
 ## C. Auto-test « ma motivation » (Q-MAT)
 
@@ -219,17 +235,22 @@ Source principale : Q2 §5 à §8. Compléments : Q3 §6a, §6d.
 
 - **Barème (« usuel », 0–20, 4 items)** : « fumerez-vous toujours dans 6 mois ? » 0 / 2 / 4 / 8 ; « envie
   d'arrêter ? » 0 à 3 ; « fumerez-vous toujours dans 4 semaines ? » 0 / 2 / 4 / 6 ; « pas content(e) de
-  fumer ? » 0 à 3 (Q2 §5). **Barème donné sans référence ; non vérifié sur l'article d'origine.**
-- **Bornes : lequel des deux jeux est celui de la publication ? — OpenEvidence ne peut pas le dire.**
-  La publication originale (Alcoologie et Addictologie, 2004) **n'est pas indexée** dans les bases
-  internationales (Q2 §5). Le jeu **≤ 6 / 7–13 / > 13** « est le plus reproduit dans les documents
-  français » (c'est aussi celui que j'ai lu dans le document SPLF 2023 : `droits-questionnaires.md`, qui
-  précise que ce guide est « donné à titre indicatif », fondé sur l'expérience des experts). L'autre jeu
-  (< 6 / 6–12 / > 12, attribué à Tabac Info Service) **n'a pas été lu en source**. OE conclut à des
-  **bornes de convention**, pas d'un étalonnage sur critère externe.
-  **Réponse à la question posée : indéterminé.** Aucun des deux ne peut être dit « celui de la
-  publication ». Pour trancher il faut l'article de 2004 lui-même (**Thibault**, ou un accès à la revue).
-  **Conséquence : aucune borne n'est affichée ni utilisée.**
+  fumer ? » 0 à 3 (Q2 §5). **Barème vérifié exact** sur le document SPLF 2023 (`L1-banque-items.md` §3).
+- **Bornes : lequel des deux jeux est celui de la publication ?** OpenEvidence ne pouvait pas le dire
+  (article de 2004 non indexé). **Recherche en ligne du 2026-12-09** : le jeu **≤ 6 / 7–13 / > 13** est
+  celui du **document émis par le groupe d'auteurs** (SPLF 2023, sous l'égide de Légeron et Lagrue), repris
+  par une étude parisienne qui cite Aubin 2004 ; l'autre jeu (**< 6 / 7–12 / > 12**) apparaît dans une
+  étude marocaine citant aussi Aubin 2004. (Le jeu « < 6 / 6–12 / > 12 » évoqué dans le cadrage n'a été
+  retrouvé sous cette forme nulle part ; la variante trouvée est « 7–12 ».) **Réponse : le jeu SPLF est le
+  plus probablement celui de la publication, mais non confirmé sur son texte** (le résumé de 2004, seul
+  consulté, ne donne aucune borne). Le document SPLF précise lui-même que les bornes viennent de
+  « la seule expérience des experts » et que la valeur prédictive est « en cours d'étude » : **ce ne
+  sont pas des seuils étalonnés sur un critère externe**. **Conséquence : aucune borne n'est affichée ni
+  utilisée.**
+- **Ce que l'article de 2004 a validé** (résumé) : 261 fumeurs, 30 centres de tabacologie, corrélation de
+  Spearman 0,75 avec la motivation jugée par l'investigateur (échelle visuelle analogique), sensibilité au
+  changement faible mais significative (p = 0,04). Les quatre items ont été retenus parmi sept par
+  régression multiple.
 - **Valeur prédictive : non établie** depuis 2004 ; la seule validation récente est arabe (2026,
   197 étudiants tunisiens, alpha 0,84, test-retest 0,83, 2 facteurs), sans seuils ni prédiction (Q2 §5,
   §6 [19]). La motivation prédit les tentatives, **pas l'abstinence** (Q2 §6 [4-5]).
@@ -243,7 +264,7 @@ Source principale : Q2 §5 à §8. Compléments : Q3 §6a, §6d.
 
 | Recommandation OE (Q2 §7-8, tableau) | Retenue ? |
 | --- | --- |
-| **Ne pas afficher de score ni d'étiquette** ; restituer les réponses elles-mêmes (« envie d'arrêter : un peu ») ; ouvrir l'accès à tous les contenus, avec des contenus 5 R pour qui ne se projette pas à court terme | **Oui**, y compris en mode test. **Écart à signaler** : la contrainte 3 autorise l'affichage du score en mode test ; **OE le déconseille pour le Q-MAT** (bornes non confirmées, valeur pronostique absente, restitution à un patient seul). **Je propose de ne jamais afficher le score Q-MAT total, même en mode test**, et d'afficher le détail réponse par réponse. **Décision à prendre en G1.** |
+| **Ne pas afficher de score ni d'étiquette** ; restituer les réponses elles-mêmes (« envie d'arrêter : un peu ») ; ouvrir l'accès à tous les contenus, avec des contenus 5 R pour qui ne se projette pas à court terme | **Décidé (Thibault, 2026-12-09) : score Q-MAT total jamais affiché, même en mode test** ; détail réponse par réponse, accès à tous les contenus. Écart assumé avec la lettre de la contrainte 3 (le score global n'est affiché que si la personne a choisi le test), justifié par : bornes non étalonnées, valeur pronostique absente, restitution à une personne seule. |
 | Réponses Q-MAT item par item sans total : « possible » | **Oui**, c'est la forme proposée. |
 | Curseurs importance/confiance sans palier, suivis de questions ouvertes, plus cohérents avec l'objectif éducatif que le Q-MAT | **Oui, déjà en place** (module 7). Le Q-MAT vient **en plus**, pas à la place. |
 
@@ -319,8 +340,9 @@ un professionnel** en cas de grossesse, maladie cardiovasculaire récente, trait
 | Dépendance perçue 0–100 | Oui, comme miroir (« vous estimez… »), sans interprétation | Q3 tableau [5][17] |
 | Score CDS-12 | **En mode test seulement**, avec phrase neutre, sans palier | contrainte 3 ; Q1 |
 | Score Fagerström / HSI chiffré | Non (outil abandonné) | décision ; Q3 tableau |
-| Horn : sous-scores, « type de fumeur » | **Jamais** | Q2 |
-| Q-MAT : total et palier | **Jamais** (proposition, voir §C) | Q2 |
+| Horn : sous-scores | **En mode test seulement** (décision du 2026-12-09), jamais hors mode test | Q2 (écart assumé, §B) |
+| Horn : « type de fumeur » | **Jamais** | Q2 |
+| Q-MAT : total et palier | **Jamais**, même en mode test (décision du 2026-12-09, §C) | Q2 |
 | Probabilité de réussite, comparaison à la population, « dépendant / non dépendant » | **Jamais** | Q1, Q2, Q3 |
 
 ### Suggestions fondées sur les réponses, jamais sur le score
@@ -342,9 +364,9 @@ clinique.
   suivre envies, symptômes de manque, confiance (Q3 §5).
 - **Risque du faux pas** : une remontée de score peut nourrir l'effet de violation de l'abstinence.
   **Plausible, non étudié** (Q3 §5).
-- **[proposition]** pour L1 : **aucune courbe de score**, ni de dépendance ni de motivation ; refaire un
-  test est possible, la nouvelle passation remplace l'ancienne dans le profil, sans comparaison affichée.
-  Évolution à rouvrir en L3 (jalons) avec ses propres sources.
+- **Décidé (Thibault, 2026-12-09)** pour L1 : **aucune courbe de score**, ni de dépendance ni de
+  motivation ; refaire un test est possible, la nouvelle passation remplace l'ancienne dans le profil,
+  sans comparaison affichée. Évolution à rouvrir en L3 (jalons) avec ses propres sources.
 
 ## E. Outil « mes motivations » (raisons, valeurs, importance/confiance)
 
@@ -373,7 +395,7 @@ Source principale : Q3 §4, §7. Compléments : Q2 §8. **Balance décisionnelle
   **la transposition vers l'auto-administration n'est pas démontrée** ; les outils « inspirés » de l'EM
   sont plausibles mais **non validés isolément pour l'arrêt** (Q3 §7).
 
-### Ce que j'en retiens **[proposition]**
+### Ce que j'en retiens (point 3 : **décidé** par Thibault le 2026-12-09 ; le reste = **[proposition]**)
 
 1. **Honnêteté d'abord** : l'outil « mes motivations » est un **outil de réflexion à efficacité propre non
    démontrée**. Aucune formulation du type « prouvé pour vous aider à arrêter ».
@@ -381,8 +403,8 @@ Source principale : Q3 §4, §7. Compléments : Q2 §8. **Balance décisionnelle
 3. **Valeurs** : exercice **facultatif**, placé **juste avant** un contenu sur les risques ou les
    bénéfices, **jamais seul et jamais en entrée** de l'app. **Écart à signaler** : le cadrage de L1 prévoit
    un outil « raisons, valeurs, importance/confiance » *autonome* ; la preuve dit que les valeurs n'ont
-   d'intérêt qu'en amont d'un message sur le risque. **Décision de G1** : lier l'exercice des valeurs à
-   un contenu aval, ou le laisser autonome en assumant l'absence de support probant.
+   d'intérêt qu'en amont d'un message sur le risque. **Décidé : l'exercice est lié à un contenu aval**
+   (et facultatif), pas autonome.
 4. **Fumeur occasionnel** : OE signale un risque de défense accrue ; **à prendre en compte dans la
    proposition de l'exercice** (ne pas le proposer d'office).
 5. **Balance décisionnelle** : OE la cite dans les outils « inspirés » de l'EM (Q3 §7) ; **toujours
@@ -414,21 +436,35 @@ Voir §2 (moteur commun) pour les faits et la structure. Synthèse des **règles
 
 ## G. Synthèse pour la gate G1
 
-### À valider ou trancher par Thibault
+### Arbitrages rendus par Thibault le 2026-12-09
 
-1. **Bloquants avant plan L1** (§1 n° 1 et 2) : fournir ou valider les textes d'origine des items
-   (CDS-12, CDS-5, Horn 18, Q-MAT) et le recodage du CDS ; **le barème CDS d'OpenEvidence ne doit pas
-   être codé tel quel**.
-2. **Q-MAT** : accepter l'**absence de score total affiché, même en mode test**, contre la lettre de la
-   contrainte 3 (§C). Lequel des deux jeux de bornes est celui de la publication : **indéterminé** ; aucun
-   n'est utilisé.
-3. **Horn** : confirmer que **rien de chiffré** n'est affiché, mode test compris (§B).
-4. **CDS-12 seul** (pas de CDS-5) ; **question de conditions de validité** avant le test (§A).
-5. **Outil valeurs** : lié à un contenu aval ou autonome (§E).
-6. **Évolution dans le temps** : pas de courbe en L1 (§D).
-7. **Messages d'aide** (substituts, accompagnement, prescripteurs, remboursement) : relire les lignes d'OE
-   **non sourcées** (§D).
-8. **Mode test** : préremplissage des items déjà répondus, items manquants (§2).
+| # | Point | Décision |
+| --- | --- | --- |
+| 4 | Score CDS-12 | Affiché **en mode test seulement**, phrase neutre, **sans palier** |
+| 5 | Score Q-MAT total | **Jamais affiché**, même en mode test ; réponses une à une |
+| 6 | Sous-scores du Horn | **Affichés en mode test** (contre l'avis d'OpenEvidence ; garde-fous au §B) |
+| 7 | CDS-5 | **Non proposé** ; CDS-12 seul |
+| 8 | Conditions de validité avant le CDS | **Oui**, une question préalable ; sinon restitution sans score |
+| 9 | Outil « valeurs » | **Facultatif, lié à un contenu aval**, non proposé d'office aux fumeurs occasionnels |
+| 10 | Évolution dans le temps | **Aucune courbe** en L1 |
+| 11 | Mode test | **Pas de préremplissage** ; item manquant = score non calculé |
+| 12 | Nom « test de Horn » | **Gardé en mode test** ; pas nommé là où les questions sont réparties |
+| 13 à 18 | Phrase neutre du CDS, correspondances Horn → outils, messages d'aide, message « une aide peut vous être utile », formulations à proscrire, correspondance items → composantes | **Validés tels que rédigés** |
+
+### Ce qui reste ouvert (aucun n'est bloquant pour le plan L1)
+
+1. **Relecture visuelle des PDF et tableaux** avant codage : la Table 3 d'Etter (items → composantes) et
+   l'annexe HAS du Horn ont été lues par extraction de texte ; la borne « > 10 » du Horn est tirée des
+   reprises (Fédération Addiction, LoireAdd, SRAE), pas du texte HAS récupéré.
+2. **Article Q-MAT de 2004** (*Alcoologie et Addictologie* 26 : 311-316) : texte intégral non obtenu ; le
+   jeu de bornes de la publication reste « probablement SPLF », non confirmé. Sans incidence, aucune
+   borne n'étant affichée.
+3. **Libellés d'origine du CDS** : article de 2003 (sans marque du féminin) ou reprise Stop-tabac.ch 2016
+   (avec) — le doc retient l'article ; à confirmer.
+4. **Formulations nouvelles à rédiger** (non issues d'un test) : question de conditions de validité
+   (§A), intitulés patient des composantes du CDS (§A), textes des restitutions (§D).
+5. **Messages d'aide** (prescripteurs, remboursement) : validés par Thibault, mais restent **sans
+   référence** dans le rapport Q3 ; à sourcer (HAS, Assurance maladie) avant affichage si possible.
 
 ### Choix de conception que je n'ai pas à faire
 
@@ -439,9 +475,9 @@ le document.
 
 | Écran | Solidité |
 | --- | --- |
-| A — CDS | Outil bien étudié, **mais barème d'items non vérifié** ; pas de seuil validé ; pas de valeur prédictive ; sourcé sur le contenu des items, pas sur l'effet |
+| A — CDS | Outil bien étudié, **barème et textes vérifiés sur la source (Etter 2003)** ; pas de seuil validé ; pas de valeur prédictive ; sourcé sur le contenu des items, pas sur l'effet |
 | B — Horn | **Faible** (structure instable, pas de validation française, pas de prédiction) ; défendable comme aide à la réflexion seulement |
-| C — Q-MAT | **Faible et non vérifiable** (article d'origine non indexé, bornes indéterminées, pas de valeur prédictive) |
+| C — Q-MAT | **Faible** (bornes d'experts non étalonnées, jeu de la publication non confirmé, pas de valeur prédictive) ; barème et textes vérifiés sur le document SPLF |
 | D — Profil | Retour personnalisé : bénéfice **faible face à rien, nul à contact égal** ; formulation = principes de communication, sans essai |
 | E — Motivations | Importance/confiance : acquis. Valeurs : **effet faible, nul en conditions réelles sur le tabac**. EM auto-administré : **non démontré** |
 | F — Reprise partielle | Règles solides sur la **validité d'un score** (rien de calculable sur éparpillé) ; **aucune donnée** sur items espacés dans le temps |
