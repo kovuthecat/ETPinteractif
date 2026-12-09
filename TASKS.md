@@ -12,6 +12,17 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
+## Plan P3 — L1 : « Se comprendre » dans l'app patient
+
+- T-L1-1 — Banque des items et moteur de restitution · → plans/P3/S1.md
+- T-L1-2 — Magasin des réponses et composant de question · → plans/P3/S1.md
+- T-L1-3 — Écran « Mes motivations » · → plans/P3/S2.md
+- T-L1-4 — Ouverture directe d'un outil · → plans/P3/S2.md
+- T-L1-5 — Tests passés en entier et leur résultat · → plans/P3/S3.md
+- T-L1-6 — Page « Mon profil » · → plans/P3/S3.md
+- T-L1-7 — Questions réparties (Aujourd'hui et en contexte) · → plans/P3/S4.md
+- T-L1-8 — Bloc « Pour vous », brief et carte · → plans/P3/S4.md
+
 ## Revue du plan P2 (clos 2026-12-09) — 0 bloquant, backlog versé
 
 - [ ] `donnees.ts` : après un échec d'écriture rétabli, `notifierChangementDonnees()` n'est pas appelé ; `exporterDonnees` rend une sauvegarde vide si le stockage est indisponible, indiscernable d'un carnet vide · modèle: Sonnet, effort: medium
@@ -40,19 +51,10 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Backlog (Phases suivantes — non cadré)
 
-- [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à
-  Claude Design.
-- [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`,
-  `PlanArretModule.tsx`) — signalées, non bloquantes.
+- [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
+- [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
 
 ## Archivage
 
 Supprimer la ligne d'une tâche dès que son plan est clos — historique dans `git log` +
-`plans/<chantier>/index.md`. Purgé 2026-07-29 (migration workflow) : theme-diabete, boite-a-outils,
-extensions-tabac, illustrations-diabete, aide-patient, audit-diabete, illustrations-tabac,
-corrections-audit-tabac, corrections-visuelles-diabete (v1/v2/v3), corrections-revue-guidee,
-insuline-affinements-2026-07, outils-interactifs-2026-07, revue-prod-2026-07, revue-chrome-2026-07,
-theme-cardio-2026-07, M10/revue-prod-cardio (hors plan) — tous confirmés clos par `git log` (au moins
-un plan, `revue-chrome-2026-07`, était déjà terminé dans son propre `index.md` mais encore listé
-comme *à faire* ici : c'est exactement la désynchronisation que la règle « un statut, un seul
-endroit » élimine).
+`plans/<chantier>/index.md`. Purge du 2026-07-29 (migration workflow) : liste des chantiers dans `git log`.

@@ -30,6 +30,35 @@ Les items 1 à 5 (marqués d'un * dans l'article) forment le **CDS-5**. Score = 
 | 11 | Je fume tout le temps | idem | idem |
 | 12 | Je fume malgré les risques que cela entraîne pour ma santé | idem | idem |
 
+### Libellés retenus pour l'app (décision de Thibault, 2026-12-09) : reprise Stop-tabac.ch 2016
+
+Texte diffusé par le RESPADD (« © 2016 Stop-tabac.ch »,
+https://www.respadd.org/wp-content/uploads/2021/11/Test-CDS.pdf), avec marques du féminin. **C'est ce
+texte que l'app affiche** ; le recodage est celui du tableau ci-dessus, inchangé. Relevé sur extraction
+de texte : **à confronter au PDF avant codage**.
+
+1. Indiquez par un chiffre entre 0 et 100 quel est votre degré de dépendance des cigarettes :
+   0 = je ne suis absolument pas dépendant(e) des cigarettes ; 100 = je suis extrêmement dépendant(e)
+   des cigarettes
+2. Combien de cigarettes fumez-vous par jour en moyenne ?
+3. D'habitude, combien de temps (en minutes) après votre réveil fumez-vous votre première cigarette ?
+4. Pour vous, arrêter définitivement de fumer serait : Impossible · Très difficile · Plutôt difficile ·
+   Plutôt facile · Très facile
+5. Après quelques heures passées sans fumer, je ressens le besoin irrésistible de fumer.
+6. Je suis stressé(e) à l'idée de manquer de cigarettes.
+7. Avant de sortir, je m'assure toujours que j'ai des cigarettes sur moi.
+8. Je suis prisonnier(ère) des cigarettes.
+9. Je fume trop.
+10. Il m'arrive de tout laisser tomber pour aller chercher des cigarettes.
+11. Je fume tout le temps.
+12. Je fume malgré les risques que cela entraîne pour ma santé.
+
+Consigne des items 5 à 12 : « Veuillez indiquer si vous êtes d'accord avec les affirmations suivantes : »
+— Pas du tout d'accord · Plutôt pas d'accord · Plus ou moins d'accord · Plutôt d'accord · Tout à fait
+d'accord.
+
+### Texte de l'article de 2003 (pour mémoire)
+
 Introduction de l'item 5 à 12 : « Veuillez indiquer si vous êtes d'accord avec chacune des affirmations
 suivantes : ».
 

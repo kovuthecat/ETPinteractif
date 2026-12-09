@@ -451,6 +451,19 @@ Voir §2 (moteur commun) pour les faits et la structure. Synthèse des **règles
 | 12 | Nom « test de Horn » | **Gardé en mode test** ; pas nommé là où les questions sont réparties |
 | 13 à 18 | Phrase neutre du CDS, correspondances Horn → outils, messages d'aide, message « une aide peut vous être utile », formulations à proscrire, correspondance items → composantes | **Validés tels que rédigés** |
 
+### Arbitrages rendus au découpage du plan (Thibault, 2026-12-09)
+
+- **Libellés du CDS-12** : reprise Stop-tabac.ch 2016, avec marques du féminin (`L1-banque-items.md` §1).
+- **Questions réparties** : une carte sur **Aujourd'hui** (une question à la fois, passable) **et** des
+  questions posées en contexte (raisons de fumer dans Mes outils, dépendance dans Comprendre, motivation
+  dans « Mes motivations »).
+- **Emplacements** : **Mon parcours** reçoit « Mon profil », qui donne accès aux tests entiers ;
+  **Mes outils** reçoit « Mes motivations ».
+- **Exercice des valeurs : reporté à L4**, devant le dossier sur les risques. L1 livre les raisons et
+  les échelles importance/confiance.
+- **Textes nouveaux** (restitutions, question de validité, intitulés) : rédigés dans les sessions,
+  marqués `// à revalider (Thibault)`, relus à l'écran en fin de plan.
+
 ### Ce qui reste ouvert (aucun n'est bloquant pour le plan L1)
 
 1. **Relecture visuelle des PDF et tableaux** avant codage : la Table 3 d'Etter (items → composantes) et
@@ -459,8 +472,7 @@ Voir §2 (moteur commun) pour les faits et la structure. Synthèse des **règles
 2. **Article Q-MAT de 2004** (*Alcoologie et Addictologie* 26 : 311-316) : texte intégral non obtenu ; le
    jeu de bornes de la publication reste « probablement SPLF », non confirmé. Sans incidence, aucune
    borne n'étant affichée.
-3. **Libellés d'origine du CDS** : article de 2003 (sans marque du féminin) ou reprise Stop-tabac.ch 2016
-   (avec) — le doc retient l'article ; à confirmer.
+3. ~~Libellés du CDS~~ : tranché, reprise Stop-tabac.ch 2016.
 4. **Formulations nouvelles à rédiger** (non issues d'un test) : question de conditions de validité
    (§A), intitulés patient des composantes du CDS (§A), textes des restitutions (§D).
 5. **Messages d'aide** (prescripteurs, remboursement) : validés par Thibault, mais restent **sans
