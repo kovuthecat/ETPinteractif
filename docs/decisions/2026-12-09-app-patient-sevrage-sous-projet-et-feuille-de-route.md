@@ -102,6 +102,11 @@ sous `src/content/tabac/`. Le bundle patient n'importe toujours aucun module de 
    différents endroits de l'app, sous forme interactive. Conséquence à tenir au plan : un score validé
    n'existe que si tous les items d'un test sont posés dans leur formulation d'origine ; une reprise
    partielle donne des repères par réponse, pas un score.
+   **Forme arrêtée (Thibault, 2026-12-09) — mixte** : les questions des tests sont réparties dans
+   l'app, et la personne peut aussi choisir de passer un test en entier dans une section dédiée. Les
+   deux voies alimentent **le même moteur** (une réponse par item, d'où qu'elle vienne). Le score
+   global importe peu : il n'est affiché que si la personne a choisi de faire le test sous sa forme de
+   test. Le profil et les suggestions se fondent sur les réponses, pas sur le score.
 2. **Statut réglementaire du « protocole d'exploration »** : un outil qui suggère une dose
    personnalisée peut relever du règlement européen sur les dispositifs médicaux (logiciel DM). En
    rester à des repères généraux et à l'auto-observation l'évite probablement — *recherche* puis
