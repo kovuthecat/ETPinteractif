@@ -41,14 +41,60 @@ export function writeJSON<T>(key: string, value: T): void {
 /** Préfixe commun de toutes les clés de l'app patient (`etp.patient.*`, `etp.tabac.*`). */
 export const PREFIXE_DONNEES_PATIENT = 'etp.';
 
-const ecouteursEffacement = new Set<() => void>();
+/** `true` si `localStorage` existe (ne garantit pas que les accès réussiront). */
+export function stockageDisponible(): boolean {
+  return hasStorage();
+}
 
-/** Abonne un miroir en mémoire à l'effacement complet ; renvoie le désabonnement. */
-export function surEffacementDonnees(rappel: () => void): () => void {
-  ecouteursEffacement.add(rappel);
+/**
+ * Accès bruts, qui LÈVENT si le stockage est indisponible ou en erreur (contrairement à
+ * `readJSON`/`writeJSON`) : pour la sauvegarde/restauration, qui doivent savoir si ça a échoué.
+ */
+export function lireBrut(cle: string): string | null {
+  if (!hasStorage()) throw new Error('Stockage indisponible');
+  return localStorage.getItem(cle);
+}
+
+export function ecrireBrut(cle: string, valeur: string): void {
+  if (!hasStorage()) throw new Error('Stockage indisponible');
+  localStorage.setItem(cle, valeur);
+}
+
+export function supprimerBrut(cle: string): void {
+  if (!hasStorage()) throw new Error('Stockage indisponible');
+  localStorage.removeItem(cle);
+}
+
+/** Liste les clés `etp.*` présentes ; lève si le stockage est indisponible. */
+export function listerClesDonnees(): string[] {
+  if (!hasStorage()) throw new Error('Stockage indisponible');
+  const cles: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const cle = localStorage.key(i);
+    if (cle !== null && cle.startsWith(PREFIXE_DONNEES_PATIENT)) cles.push(cle);
+  }
+  return cles;
+}
+
+const ecouteursChangement = new Set<() => void>();
+
+/**
+ * Abonne un miroir en mémoire aux changements globaux des données (effacement complet ou
+ * restauration) : il doit se vider puis relire le disque. Renvoie le désabonnement.
+ */
+export function surChangementDonnees(rappel: () => void): () => void {
+  ecouteursChangement.add(rappel);
   return () => {
-    ecouteursEffacement.delete(rappel);
+    ecouteursChangement.delete(rappel);
   };
+}
+
+/** Ancien nom, conservé (utilisé par `usePatientStore` et les écrans). */
+export const surEffacementDonnees = surChangementDonnees;
+
+/** Prévient les miroirs en mémoire que les données du disque viennent de changer en bloc. */
+export function notifierChangementDonnees(): void {
+  ecouteursChangement.forEach((rappel) => rappel());
 }
 
 /**
@@ -57,17 +103,10 @@ export function surEffacementDonnees(rappel: () => void): () => void {
  * miroirs en mémoire (sinon leur prochain `setList` réécrirait les anciennes valeurs).
  */
 export function effacerDonneesPatient(): void {
-  if (hasStorage()) {
-    try {
-      const cles: string[] = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const cle = localStorage.key(i);
-        if (cle !== null && cle.startsWith(PREFIXE_DONNEES_PATIENT)) cles.push(cle);
-      }
-      cles.forEach((cle) => localStorage.removeItem(cle));
-    } catch {
-      // Stockage indisponible : rien à effacer côté disque, on continue.
-    }
+  try {
+    listerClesDonnees().forEach((cle) => localStorage.removeItem(cle));
+  } catch {
+    // Stockage indisponible : rien à effacer côté disque, on continue.
   }
-  ecouteursEffacement.forEach((rappel) => rappel());
+  notifierChangementDonnees();
 }

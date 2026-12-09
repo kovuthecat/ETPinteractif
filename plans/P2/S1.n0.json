@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P2/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "f5fff83d6cf82a9674426cf9f1d547a23b721f914b26428496b421a978f1e86f",
+  "nonSuivis": [
+    "src/patient/lib/donnees.test.ts",
+    "src/patient/lib/donnees.ts"
+  ],
+  "date": "2026-12-09T15:11:46.321Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7775
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 1328
+    }
+  ]
+}
