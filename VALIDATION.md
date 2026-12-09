@@ -3,19 +3,9 @@
 > Ce fichier ne contient que du N2 : jugement esthétique/UX/clinique. Ce qu'un navigateur peut
 > constater seul (rendu correct, élément présent/absent, comportement d'écran) est du **N1** —
 > vérifié par Claude via `/verif-visuelle`, jamais consigné ici. Cf. `WORKFLOW.md` §6.
-> Plafond racine : 120 lignes (appliqué par hook). Portée : transverse + thème **tabac**.
+> Plafond racine : 60 lignes (appliqué par hook). Portée : transverse + thème **tabac**.
 > Diabète → `docs/diabete/VALIDATION.md` · Cardio → `docs/cardio/VALIDATION.md`.
 > **Purge** : supprimer un bloc entièrement `[x]`. Un écran réécrit remplace ses anciens critères.
-
-## Purge du 2026-07-29 (migration workflow N0/N1/N2 + routage multi-thèmes)
-
-~1900 lignes de checklists de chantiers clos (theme-diabete, boite-a-outils, alimentation-v2,
-illustrations-diabete/tabac, corrections-visuelles-diabete v1/v2/v3, audit-diabete itération 2,
-corrections-audit-tabac, aide-patient, corrections-revue-guidee) purgées — tous ces écrans ont été
-réécrits au moins une fois depuis par un chantier plus récent (confirmé via `git log` et la fermeture
-des dossiers `plans/` correspondants). Détail entier : `git log -- VALIDATION.md` +
-`docs/decisions/`. Les checklists encore ouvertes des thèmes diabète/cardio sont routées vers
-`docs/diabete/VALIDATION.md` / `docs/cardio/VALIDATION.md`.
 
 ## Revue-prod-2026-07 (2026-07-21) — tabac + app patient
 
