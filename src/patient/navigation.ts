@@ -1,0 +1,119 @@
+/**
+ * Navigation de l'app patient : quatre espaces + sous-écrans, portés par `history.state`.
+ *
+ * Fonctions pures (testées) : l'état d'historique ne contient JAMAIS de donnée saisie, seulement
+ * des identifiants d'écran. `idx` = profondeur de l'entrée dans la pile de l'app (0 = entrée de
+ * base, celle que « précédent » quitte).
+ */
+import { NOM_APP } from './identite';
+
+export type Espace = 'aujourdhui' | 'comprendre' | 'outils' | 'parcours';
+
+export const ESPACES: readonly Espace[] = ['aujourdhui', 'comprendre', 'outils', 'parcours'];
+
+export interface Nav {
+  espace: Espace;
+  /** Comprendre : fiche d'une forme de substitut ouverte. */
+  forme?: string;
+  /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
+  situation?: string;
+  outil?: string;
+  /** Mon parcours : écran « Mes données » ouvert. */
+  donnees?: boolean;
+  idx: number;
+}
+
+/** Ce qu'un sous-écran ajoute à l'état courant. */
+export type SousEcran = Partial<Pick<Nav, 'forme' | 'situation' | 'outil' | 'donnees'>>;
+
+/** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
+export function racine(espace: Espace): Nav {
+  return { espace, idx: 0 };
+}
+
+/** Écran de départ : Aujourd'hui. */
+export const ACCUEIL: Nav = racine('aujourdhui');
+
+/** Garde, pour un espace donné, uniquement les champs de sous-écran qui lui appartiennent. */
+function normaliser(nav: Nav): Nav {
+  const { espace, idx } = nav;
+  switch (espace) {
+    case 'comprendre':
+      return nav.forme ? { espace, idx, forme: nav.forme } : { espace, idx };
+    case 'outils':
+      if (!nav.situation) return { espace, idx };
+      return nav.outil ? { espace, idx, situation: nav.situation, outil: nav.outil } : { espace, idx, situation: nav.situation };
+    case 'parcours':
+      return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
+    default:
+      return { espace, idx };
+  }
+}
+
+/**
+ * Lecture défensive de `history.state`. Renvoie `null` si l'état est absent, malformé ou d'un
+ * ancien format (`view: 'home'`, avant les quatre espaces) : l'appelant retombe alors sur
+ * Aujourd'hui. Les champs de sous-écran incohérents avec l'espace sont écartés.
+ */
+export function lireEtat(state: unknown): Nav | null {
+  if (!state || typeof state !== 'object') return null;
+  const s = state as Record<string, unknown>;
+  if (typeof s.espace !== 'string' || !ESPACES.includes(s.espace as Espace)) return null;
+  if (typeof s.idx !== 'number' || !Number.isInteger(s.idx) || s.idx < 0) return null;
+  return normaliser({
+    espace: s.espace as Espace,
+    idx: s.idx,
+    forme: typeof s.forme === 'string' && s.forme ? s.forme : undefined,
+    situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
+    outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
+    donnees: s.donnees === true ? true : undefined,
+  });
+}
+
+/** État à afficher pour un `history.state` donné : l'état lu, sinon Aujourd'hui. */
+export function etatOuAccueil(state: unknown): Nav {
+  return lireEtat(state) ?? ACCUEIL;
+}
+
+/** `true` si l'écran courant est la racine de son espace (aucun sous-écran ouvert). */
+export function estRacine(nav: Nav): boolean {
+  return nav.forme === undefined && nav.situation === undefined && nav.outil === undefined && !nav.donnees;
+}
+
+/** Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). */
+export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
+  return normaliser({ ...nav, ...sous, idx: nav.idx + 1 });
+}
+
+/**
+ * Raccourci vers la racine d'un autre espace (ex. « J'ai une envie de fumer ») : EMPILE une
+ * entrée, pour que « précédent » ramène à l'écran d'où l'on vient.
+ */
+export function ouvrirEspace(nav: Nav, espace: Espace): Nav {
+  return { espace, idx: nav.idx + 1 };
+}
+
+/**
+ * Changer d'onglet : on revient toujours à la racine de l'espace cible, en entrée de base.
+ * `retour` = nombre d'entrées à remonter dans l'historique avant de REMPLACER l'entrée de base
+ * par `cible` : 0 à la racine d'une entrée de base (simple remplacement), `nav.idx` sinon (le
+ * geste « précédent » depuis la racine d'un espace quitte alors l'app, jamais un sous-écran de
+ * l'espace d'avant).
+ */
+export function changerEspace(nav: Nav, espace: Espace): { retour: number; cible: Nav } {
+  return { retour: nav.idx, cible: racine(espace) };
+}
+
+const TITRES_ESPACE: Record<Espace, string | null> = {
+  aujourdhui: null,
+  comprendre: 'Comprendre',
+  outils: 'Mes outils',
+  parcours: 'Mon parcours',
+};
+
+/** Titre de page (`document.title`) : « <écran> — <nom de l'app> ». */
+export function titrePage(nav: Nav): string {
+  if (nav.donnees) return `Mes données — ${NOM_APP}`;
+  const titre = TITRES_ESPACE[nav.espace];
+  return titre ? `${titre} — ${NOM_APP}` : NOM_APP;
+}

@@ -1,105 +1,116 @@
-import { useCallback, useEffect, useState } from 'react';
-import Home from './Home';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Aujourdhui from './espaces/Aujourdhui';
+import BarreOnglets from './espaces/BarreOnglets';
+import MonParcours from './espaces/MonParcours';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import PatientSituations from './situations/PatientSituations';
-import PatientCarnet from './carnet/PatientCarnet';
+import { initialiserDonnees } from './lib/donnees';
+import {
+  ACCUEIL,
+  changerEspace,
+  etatOuAccueil,
+  lireEtat,
+  ouvrirEspace,
+  ouvrirSousEcran,
+  titrePage,
+  type Espace,
+  type Nav,
+  type SousEcran,
+} from './navigation';
 import styles from './PatientApp.module.css';
 
-type View = 'home' | 'substituts' | 'situations' | 'carnet';
-
-/**
- * État de navigation : uniquement des identifiants d'écran (jamais de donnée saisie),
- * stocké dans `history.state` pour que le geste « précédent » revienne à l'écran d'avant.
- * `idx` = profondeur de l'entrée dans la pile (0 = accueil).
- */
-interface Nav {
-  view: View;
-  forme?: string;
-  situation?: string;
-  outil?: string;
-  idx: number;
-}
-
-const HOME: Nav = { view: 'home', idx: 0 };
-const VIEWS: View[] = ['home', 'substituts', 'situations', 'carnet'];
-
-function lireEtat(state: unknown): Nav | null {
-  if (!state || typeof state !== 'object') return null;
-  const s = state as Partial<Nav>;
-  if (!s.view || !VIEWS.includes(s.view) || typeof s.idx !== 'number') return null;
-  return {
-    view: s.view,
-    idx: s.idx,
-    forme: typeof s.forme === 'string' ? s.forme : undefined,
-    situation: typeof s.situation === 'string' ? s.situation : undefined,
-    outil: typeof s.outil === 'string' ? s.outil : undefined,
-  };
-}
-
-const TITRES: Record<View, string> = {
-  home: "Mon aide à l'arrêt",
-  substituts: "Mes substituts — Mon aide à l'arrêt",
-  situations: "Agir face à une situation — Mon aide à l'arrêt",
-  carnet: "Mon carnet de suivi — Mon aide à l'arrêt",
-};
-
 function PatientApp() {
-  const [nav, setNav] = useState<Nav>(() => lireEtat(window.history.state) ?? HOME);
+  // Amorçage du magasin de données : UNE fois, synchrone, avant le premier rendu des écrans
+  // (qui lisent `localStorage` dans leurs propres initialiseurs). Idempotent, ne lève jamais.
+  const [etatDonnees] = useState(() => initialiserDonnees());
+  const [nav, setNav] = useState<Nav>(() => etatOuAccueil(window.history.state));
+  /** Entrée de base à écrire une fois revenu en arrière (changement d'onglet depuis un sous-écran). */
+  const enAttente = useRef<Nav | null>(null);
 
   useEffect(() => {
-    // Premier chargement : l'accueil est l'entrée de base (le premier « précédent » quitte l'app).
-    if (!lireEtat(window.history.state)) window.history.replaceState(HOME, '');
-    const onPop = (e: PopStateEvent) => setNav(lireEtat(e.state) ?? HOME);
+    // Premier chargement : état absent ou d'un ancien format → Aujourd'hui est l'entrée de base
+    // (le premier « précédent » quitte l'app).
+    if (!lireEtat(window.history.state)) window.history.replaceState(ACCUEIL, '');
+    const onPop = (e: PopStateEvent) => {
+      const cible = enAttente.current;
+      if (cible) {
+        enAttente.current = null;
+        window.history.replaceState(cible, '');
+        setNav(cible);
+        return;
+      }
+      setNav(etatOuAccueil(e.state));
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   useEffect(() => {
-    document.title = TITRES[nav.view];
+    document.title = titrePage(nav);
     window.scrollTo(0, 0);
   }, [nav]);
 
-  /** Ouvre un écran : une entrée d'historique par sous-état. */
-  const push = useCallback(
-    (next: Omit<Nav, 'idx'>) => {
-      const entry: Nav = { ...next, idx: nav.idx + 1 };
-      window.history.pushState(entry, '');
-      setNav(entry);
-    },
-    [nav.idx],
-  );
+  /** Empile une entrée d'historique (sous-écran ou raccourci vers un autre espace). */
+  const empiler = useCallback((entree: Nav) => {
+    window.history.pushState(entree, '');
+    setNav(entree);
+  }, []);
+
+  const ouvrir = useCallback((sous: SousEcran) => empiler(ouvrirSousEcran(nav, sous)), [empiler, nav]);
+  const aller = useCallback((espace: Espace) => empiler(ouvrirEspace(nav, espace)), [empiler, nav]);
 
   /** Remonte de `n` entrées. */
   const back = useCallback((n = 1) => window.history.go(-n), []);
 
-  const goHome = useCallback(() => {
-    if (nav.idx > 0) back(nav.idx);
-  }, [nav.idx, back]);
+  /** Onglet : revient à l'entrée de base, qu'on remplace par la racine de l'espace choisi. */
+  const choisirEspace = useCallback(
+    (espace: Espace) => {
+      const { retour, cible } = changerEspace(nav, espace);
+      if (retour === 0) {
+        window.history.replaceState(cible, '');
+        setNav(cible);
+      } else {
+        enAttente.current = cible;
+        back(retour);
+      }
+    },
+    [nav, back],
+  );
 
   return (
     <div className={styles.app}>
-      {nav.view === 'home' && <Home onNavigate={(v) => push({ view: v })} />}
-      {nav.view === 'substituts' && (
-        <PatientSubstituts
-          onBack={goHome}
-          forme={nav.forme ?? null}
-          onOpenForme={(forme) => push({ view: 'substituts', forme })}
-          onCloseForme={() => back(1)}
-        />
+      {etatDonnees.etat === 'donnees-plus-recentes' && (
+        // à revalider (Thibault)
+        <p role="status" className={styles.bandeau}>
+          Vos données viennent d'une version plus récente de l'application.
+        </p>
       )}
-      {nav.view === 'situations' && (
-        <PatientSituations
-          onBack={goHome}
-          onNavigate={(v) => push({ view: v })}
-          situation={nav.situation ?? null}
-          outil={nav.outil ?? null}
-          onOpenSituation={(situation) => push({ view: 'situations', situation })}
-          onOpenOutil={(outil) => push({ view: 'situations', situation: nav.situation, outil })}
-          onCloseOutil={() => back(1)}
-          onOtherSituation={() => back(nav.outil ? 2 : 1)}
-        />
-      )}
-      {nav.view === 'carnet' && <PatientCarnet onBack={goHome} />}
+      <main className={styles.contenu}>
+        {nav.espace === 'aujourdhui' && (
+          <Aujourdhui onEnvie={() => aller('outils')} onNoter={() => aller('parcours')} />
+        )}
+        {nav.espace === 'comprendre' && (
+          <PatientSubstituts
+            forme={nav.forme ?? null}
+            onOpenForme={(forme) => ouvrir({ forme })}
+            onCloseForme={() => back(1)}
+          />
+        )}
+        {nav.espace === 'outils' && (
+          <PatientSituations
+            onBack={() => choisirEspace('aujourdhui')}
+            onNavigate={() => aller('parcours')}
+            situation={nav.situation ?? null}
+            outil={nav.outil ?? null}
+            onOpenSituation={(situation) => ouvrir({ situation })}
+            onOpenOutil={(outil) => ouvrir({ outil })}
+            onCloseOutil={() => back(1)}
+            onOtherSituation={() => back(nav.outil ? 2 : 1)}
+          />
+        )}
+        {nav.espace === 'parcours' && <MonParcours />}
+      </main>
+      <BarreOnglets actif={nav.espace} onChange={choisirEspace} />
     </div>
   );
 }

@@ -1,0 +1,168 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ACCUEIL,
+  changerEspace,
+  estRacine,
+  etatOuAccueil,
+  lireEtat,
+  ouvrirEspace,
+  ouvrirSousEcran,
+  racine,
+  titrePage,
+} from './navigation';
+import { NOM_APP } from './identite';
+
+describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () => {
+  it('relit un état valide, sous-écran compris', () => {
+    expect(lireEtat({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toEqual({
+      espace: 'outils',
+      situation: 's1',
+      outil: 'o1',
+      idx: 2,
+    });
+    expect(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      donnees: true,
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'comprendre', forme: 'patch', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      forme: 'patch',
+      idx: 1,
+    });
+  });
+
+  it.each([
+    ['absent (null)', null],
+    ['absent (undefined)', undefined],
+    ['une chaîne', 'outils'],
+    ['un nombre', 3],
+    ['un tableau', []],
+    ['un objet vide', {}],
+    ['un espace inconnu', { espace: 'accueil', idx: 0 }],
+    ['un espace non textuel', { espace: 2, idx: 0 }],
+    ['sans idx', { espace: 'outils' }],
+    ['idx négatif', { espace: 'outils', idx: -1 }],
+    ['idx fractionnaire', { espace: 'outils', idx: 1.5 }],
+    ['idx non numérique', { espace: 'outils', idx: '1' }],
+    ['idx NaN', { espace: 'outils', idx: Number.NaN }],
+  ])('état %s → null, donc Aujourd\'hui', (_nom, state) => {
+    expect(lireEtat(state)).toBeNull();
+    expect(etatOuAccueil(state)).toEqual(ACCUEIL);
+  });
+
+  it("ancien format (avant les quatre espaces) : view 'home' et autres → Aujourd'hui, sans erreur", () => {
+    for (const view of ['home', 'substituts', 'situations', 'carnet']) {
+      const ancien = { view, idx: 1, situation: 's1', forme: 'patch' };
+      expect(() => lireEtat(ancien)).not.toThrow();
+      expect(lireEtat(ancien)).toBeNull();
+      expect(etatOuAccueil(ancien)).toEqual({ espace: 'aujourdhui', idx: 0 });
+    }
+  });
+
+  it('écarte les champs de sous-écran incohérents avec l\'espace', () => {
+    expect(lireEtat({ espace: 'aujourdhui', forme: 'patch', situation: 's1', donnees: true, idx: 0 })).toEqual({
+      espace: 'aujourdhui',
+      idx: 0,
+    });
+    expect(lireEtat({ espace: 'comprendre', situation: 's1', idx: 0 })).toEqual({ espace: 'comprendre', idx: 0 });
+    // un outil sans situation n'a pas de sens
+    expect(lireEtat({ espace: 'outils', outil: 'o1', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    // types invalides pour les champs optionnels : ignorés, l'état reste lisible
+    expect(lireEtat({ espace: 'outils', situation: 42, outil: {}, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', donnees: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'outils', situation: '', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+  });
+});
+
+describe('estRacine', () => {
+  it('distingue la racine d\'un espace de ses sous-écrans', () => {
+    expect(estRacine(racine('outils'))).toBe(true);
+    expect(estRacine({ espace: 'outils', situation: 's1', idx: 1 })).toBe(false);
+    expect(estRacine({ espace: 'comprendre', forme: 'patch', idx: 1 })).toBe(false);
+    expect(estRacine({ espace: 'parcours', donnees: true, idx: 1 })).toBe(false);
+  });
+});
+
+describe('ouvrirSousEcran — EMPILE une entrée', () => {
+  it('incrémente idx et ajoute le sous-écran', () => {
+    const situation = ouvrirSousEcran(racine('outils'), { situation: 's1' });
+    expect(situation).toEqual({ espace: 'outils', situation: 's1', idx: 1 });
+    const outil = ouvrirSousEcran(situation, { outil: 'o1' });
+    expect(outil).toEqual({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 });
+  });
+
+  it('fiche d\'une forme et écran Mes données', () => {
+    expect(ouvrirSousEcran(racine('comprendre'), { forme: 'patch' })).toEqual({
+      espace: 'comprendre',
+      forme: 'patch',
+      idx: 1,
+    });
+    expect(ouvrirSousEcran(racine('parcours'), { donnees: true })).toEqual({
+      espace: 'parcours',
+      donnees: true,
+      idx: 1,
+    });
+  });
+
+  it('ne modifie pas l\'état d\'origine', () => {
+    const avant = racine('outils');
+    ouvrirSousEcran(avant, { situation: 's1' });
+    expect(avant).toEqual({ espace: 'outils', idx: 0 });
+  });
+});
+
+describe('ouvrirEspace — raccourci qui EMPILE la racine d\'un autre espace', () => {
+  it('depuis Aujourd\'hui', () => {
+    expect(ouvrirEspace(ACCUEIL, 'outils')).toEqual({ espace: 'outils', idx: 1 });
+    expect(ouvrirEspace(ACCUEIL, 'parcours')).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('depuis un sous-écran (ex. journal → carnet) : n\'emporte pas le sous-écran', () => {
+    const outil = { espace: 'outils' as const, situation: 's1', outil: 'journal', idx: 2 };
+    expect(ouvrirEspace(outil, 'parcours')).toEqual({ espace: 'parcours', idx: 3 });
+  });
+});
+
+describe('changerEspace — changement d\'onglet', () => {
+  it('à la racine d\'une entrée de base : remplace, sans remonter', () => {
+    expect(changerEspace(ACCUEIL, 'comprendre')).toEqual({
+      retour: 0,
+      cible: { espace: 'comprendre', idx: 0 },
+    });
+  });
+
+  it('depuis un sous-écran : remonte jusqu\'à l\'entrée de base puis remplace, à la racine de la cible', () => {
+    const outil = { espace: 'outils' as const, situation: 's1', outil: 'o1', idx: 2 };
+    expect(changerEspace(outil, 'parcours')).toEqual({
+      retour: 2,
+      cible: { espace: 'parcours', idx: 0 },
+    });
+    const forme = { espace: 'comprendre' as const, forme: 'patch', idx: 1 };
+    expect(changerEspace(forme, 'comprendre')).toEqual({
+      retour: 1,
+      cible: { espace: 'comprendre', idx: 0 },
+    });
+  });
+
+  it('depuis la racine d\'un espace atteint par raccourci (idx > 0) : remonte aussi', () => {
+    const atteint = ouvrirEspace(ACCUEIL, 'outils');
+    expect(changerEspace(atteint, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('la cible est toujours une racine sans sous-écran', () => {
+    const { cible } = changerEspace({ espace: 'outils', situation: 's1', idx: 1 }, 'outils');
+    expect(estRacine(cible)).toBe(true);
+    expect(cible.idx).toBe(0);
+  });
+});
+
+describe('titrePage', () => {
+  it('construit le titre avec NOM_APP, sans nom en dur', () => {
+    expect(titrePage(ACCUEIL)).toBe(NOM_APP);
+    expect(titrePage(racine('comprendre'))).toBe(`Comprendre — ${NOM_APP}`);
+    expect(titrePage(racine('outils'))).toBe(`Mes outils — ${NOM_APP}`);
+    expect(titrePage(racine('parcours'))).toBe(`Mon parcours — ${NOM_APP}`);
+    expect(titrePage({ espace: 'parcours', donnees: true, idx: 1 })).toBe(`Mes données — ${NOM_APP}`);
+  });
+});

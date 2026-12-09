@@ -1,3 +1,20 @@
 .app {
   min-height: 100%;
 }
+
+/* Réserve la hauteur de la barre d'onglets fixe (≥ 56 px + bordure) : elle ne masque pas le
+   dernier élément de chaque écran. */
+.contenu {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.bandeau {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  background: var(--color-vigilance-soft);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-line);
+}

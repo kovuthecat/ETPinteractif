@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
+import { Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
 import { readJSON, writeJSON } from '../lib/storage';
 import {
   syntheseCarnet,
@@ -9,11 +9,6 @@ import {
   type CarnetEntry,
 } from '../lib/carnetSynthese';
 import styles from './PatientCarnet.module.css';
-
-interface PatientCarnetProps {
-  /** Retour à l'accueil de l'app patient (géré par PatientApp). */
-  onBack: () => void;
-}
 
 /** Clé localStorage dédiée (E7, revue-chrome-2026-07) — cf. `src/patient/lib/storage.ts`. */
 const STORAGE_KEY = 'etp.patient.carnetConso';
@@ -57,7 +52,7 @@ function formatDateHeure(value: string): string {
  * `writeJSON` retombent silencieusement : l'écran reste utilisable, l'état vit alors uniquement
  * en mémoire React le temps de la session (pas de crash, cf. S16 « Si bloqué »).
  */
-export default function PatientCarnet({ onBack }: PatientCarnetProps) {
+export default function PatientCarnet() {
   const [entries, setEntries] = useState<CarnetEntry[]>(() => readJSON<CarnetEntry[]>(STORAGE_KEY, []));
   const [form, setForm] = useState<FormState>(() => emptyForm());
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -124,10 +119,6 @@ export default function PatientCarnet({ onBack }: PatientCarnetProps) {
 
   return (
     <div className={styles.screen}>
-      <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
-        Accueil
-      </button>
       <h1 className={styles.titre}>Mon carnet de suivi</h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>

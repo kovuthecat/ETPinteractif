@@ -12,8 +12,6 @@ function sansRenvoiTitration(texte: string): string {
 }
 
 interface PatientSubstitutsProps {
-  /** Retour à l'accueil de l'app patient (géré par PatientApp). */
-  onBack: () => void;
   /** Fiche ouverte (état porté par PatientApp, pour l'historique du navigateur). */
   forme: string | null;
   onOpenForme: (forme: FormeId) => void;
@@ -70,7 +68,6 @@ function FormeIllustration({
  * `src/content/tabac/substituts.ts` ; seul l'habillage (intro, libellés de section) est ajouté ici.
  */
 export default function PatientSubstituts({
-  onBack,
   forme: formeOuverte,
   onOpenForme,
   onCloseForme,
@@ -115,10 +112,6 @@ export default function PatientSubstituts({
 
   return (
     <div className={styles.screen}>
-      <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
-        Accueil
-      </button>
       <h1 className={styles.titre}>Mes substituts</h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
       <p className={styles.intro}>

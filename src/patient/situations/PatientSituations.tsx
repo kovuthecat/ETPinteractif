@@ -12,12 +12,12 @@ import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
 interface PatientSituationsProps {
-  /** Retour à l'accueil de l'app patient (géré par PatientApp). */
+  /** Retour à Aujourd'hui, depuis un sous-écran (la racine de l'espace n'a pas de retour : la barre d'onglets le remplace). */
   onBack: () => void;
   /**
    * Navigation vers une autre vue de l'app patient (S7/OI11) : seul usage actuel, renvoyer
-   * vers le carnet existant (`PatientCarnet`) depuis l'outil « Une semaine d'observation »,
-   * sans dupliquer sa logique de persistance. Injectée par `PatientApp` (réutilise `go`).
+   * vers le carnet existant (`PatientCarnet`, dans Mon parcours) depuis l'outil « Une semaine
+   * d'observation », sans dupliquer sa logique de persistance. Injectée par `PatientApp`.
    */
   onNavigate: (vue: 'carnet') => void;
   /** Sous-état de navigation porté par PatientApp (historique du navigateur). */
@@ -279,10 +279,6 @@ export default function PatientSituations({
 
   return (
     <div className={styles.screen}>
-      <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
-        Accueil
-      </button>
       <h1 className={styles.titre}>Agir face à une situation</h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>Quelle situation vous donne le plus envie de fumer ?</p>
