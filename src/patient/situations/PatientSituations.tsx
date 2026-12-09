@@ -27,6 +27,8 @@ interface PatientSituationsProps {
   onOpenOutil: (id: string) => void;
   onCloseOutil: () => void;
   onOtherSituation: () => void;
+  /** Ouvre l'écran « Mes motivations » (sous-écran empilé de Mes outils). */
+  onOpenMotivations: () => void;
 }
 
 const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
@@ -129,6 +131,7 @@ export default function PatientSituations({
   onOpenOutil,
   onCloseOutil,
   onOtherSituation,
+  onOpenMotivations,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -141,11 +144,18 @@ export default function PatientSituations({
   const [selectedOutilId, setSelectedOutilId] = useState<string | null>(null);
   const patientStore = usePatientStore();
 
-  if (selectedSituation) {
-    const situation = SITUATIONS.find((s) => s.id === selectedSituation) ?? null;
+  // Outil ouvert directement, sans situation choisie (lien depuis un autre écran). Un identifiant
+  // inconnu n'ouvre rien : on retombe sur la racine de Mes outils, sans erreur.
+  const outilDirect =
+    !selectedSituation && activeOutilId ? (OUTILS.find((o) => o.id === activeOutilId) ?? null) : null;
+
+  if (selectedSituation || outilDirect) {
+    const situation = selectedSituation ? (SITUATIONS.find((s) => s.id === selectedSituation) ?? null) : null;
     // Pertinence par pilier (E4) : même fonction de sélection/tri que la consultation
     // (BoiteAOutilsModule) — repli sur `OUTILS` en entier si la situation est introuvable.
-    const outilsAdaptes = selectionnerOutilsPertinents(OUTILS, situation ? [situation] : []);
+    const outilsAdaptes = outilDirect
+      ? [outilDirect]
+      : selectionnerOutilsPertinents(OUTILS, situation ? [situation] : []);
     const displayedOutil =
       outilsAdaptes.find((o) => o.id === selectedOutilId) ?? outilsAdaptes[0] ?? null;
     const activeOutil = activeOutilId
@@ -157,9 +167,10 @@ export default function PatientSituations({
 
     const backRow = (
       <div className={styles.backRow}>
-        <button type="button" className="btn btn--ghost" onClick={onBack}>
+        {/* Outil direct : « précédent » ramène à l'écran d'où l'on vient (à revalider (Thibault)). */}
+        <button type="button" className="btn btn--ghost" onClick={outilDirect ? onCloseOutil : onBack}>
           <ArrowLeft size={16} aria-hidden="true" />
-          Accueil
+          {outilDirect ? 'Retour' : 'Accueil'}
         </button>
         <button
           type="button"
@@ -215,9 +226,13 @@ export default function PatientSituations({
     return (
       <div className={styles.screen}>
         {backRow}
-        <h1 className={styles.titre}>{situation?.label ?? 'Situation'}</h1>
-        {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
-        <p className={styles.intro}>Voici ce qui peut vous aider dans cette situation.</p>
+        {!outilDirect && (
+          <>
+            <h1 className={styles.titre}>{situation?.label ?? 'Situation'}</h1>
+            {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
+            <p className={styles.intro}>Voici ce qui peut vous aider dans cette situation.</p>
+          </>
+        )}
 
         {displayedOutil && (
           <article className={`${styles.card} card`}>
@@ -279,6 +294,12 @@ export default function PatientSituations({
 
   return (
     <div className={styles.screen}>
+      {/* à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations » */}
+      <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
+        <span className={styles.entreeTitre}>Mes motivations</span>
+        <span className={styles.entreeTexte}>Mes raisons d'arrêter, et où j'en suis.</span>
+      </button>
+
       <h1 className={styles.titre}>Agir face à une situation</h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>Quelle situation vous donne le plus envie de fumer ?</p>

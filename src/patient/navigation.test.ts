@@ -6,6 +6,7 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirEspace,
+  ouvrirOutil,
   ouvrirSousEcran,
   racine,
   titrePage,
@@ -66,12 +67,71 @@ describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () 
       idx: 0,
     });
     expect(lireEtat({ espace: 'comprendre', situation: 's1', idx: 0 })).toEqual({ espace: 'comprendre', idx: 0 });
-    // un outil sans situation n'a pas de sens
-    expect(lireEtat({ espace: 'outils', outil: 'o1', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    // un outil seul est valide dans Mes outils (ouverture directe), mais pas ailleurs
+    expect(lireEtat({ espace: 'outils', outil: 'o1', idx: 1 })).toEqual({ espace: 'outils', outil: 'o1', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', outil: 'o1', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', motivations: true, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
     // types invalides pour les champs optionnels : ignorés, l'état reste lisible
     expect(lireEtat({ espace: 'outils', situation: 42, outil: {}, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
     expect(lireEtat({ espace: 'parcours', donnees: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
     expect(lireEtat({ espace: 'outils', situation: '', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+  });
+});
+
+describe('Mes motivations — sous-écran de Mes outils', () => {
+  it('aller-retour par lireEtat(ouvrirSousEcran(...)) : survit au retour arrière et au rechargement', () => {
+    const ouvert = ouvrirSousEcran(racine('outils'), { motivations: true });
+    expect(ouvert).toEqual({ espace: 'outils', motivations: true, idx: 1 });
+    expect(lireEtat(ouvert)).toEqual(ouvert);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+  });
+
+  it('n\'est pas la racine, et son titre est « Mes motivations »', () => {
+    const ouvert = { espace: 'outils' as const, motivations: true, idx: 1 };
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mes motivations — ${NOM_APP}`);
+  });
+
+  it('écarte les sous-écrans de situation quand motivations est ouvert', () => {
+    expect(lireEtat({ espace: 'outils', motivations: true, situation: 's1', outil: 'o1', idx: 1 })).toEqual({
+      espace: 'outils',
+      motivations: true,
+      idx: 1,
+    });
+  });
+});
+
+describe('ouverture directe d\'un outil (sans situation)', () => {
+  it('outil seul : conservé par lireEtat, ouvrirSousEcran et un aller-retour JSON', () => {
+    const direct = ouvrirSousEcran(racine('outils'), { outil: 'outil-respiration' });
+    expect(direct).toEqual({ espace: 'outils', outil: 'outil-respiration', idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(direct)))).toEqual(direct);
+    expect(estRacine(direct)).toBe(false);
+  });
+
+  it('ouvrirOutil : EMPILE depuis n\'importe quel espace, sans emporter le sous-écran courant', () => {
+    expect(ouvrirOutil(ACCUEIL, 'o1')).toEqual({ espace: 'outils', outil: 'o1', idx: 1 });
+    expect(ouvrirOutil({ espace: 'parcours', donnees: true, idx: 2 }, 'o1')).toEqual({
+      espace: 'outils',
+      outil: 'o1',
+      idx: 3,
+    });
+  });
+
+  it('outil avec situation : inchangé', () => {
+    expect(lireEtat({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toEqual({
+      espace: 'outils',
+      situation: 's1',
+      outil: 'o1',
+      idx: 2,
+    });
+  });
+
+  it('un outil direct se quitte par changerEspace comme tout sous-écran', () => {
+    expect(changerEspace(ouvrirOutil({ espace: 'parcours', idx: 0 }, 'o1'), 'parcours')).toEqual({
+      retour: 1,
+      cible: { espace: 'parcours', idx: 0 },
+    });
   });
 });
 

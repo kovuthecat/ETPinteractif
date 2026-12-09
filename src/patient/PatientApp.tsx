@@ -3,6 +3,7 @@ import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
+import MesMotivations from './motivations/MesMotivations';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
@@ -97,7 +98,8 @@ function PatientApp() {
             onCloseForme={() => back(1)}
           />
         )}
-        {nav.espace === 'outils' && (
+        {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
+        {nav.espace === 'outils' && !nav.motivations && (
           <PatientSituations
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => aller('parcours')}
@@ -106,7 +108,10 @@ function PatientApp() {
             onOpenSituation={(situation) => ouvrir({ situation })}
             onOpenOutil={(outil) => ouvrir({ outil })}
             onCloseOutil={() => back(1)}
-            onOtherSituation={() => back(nav.outil ? 2 : 1)}
+            onOpenMotivations={() => ouvrir({ motivations: true })}
+            // Outil ouvert sans situation : pas d'entrée « situation » à remonter, on empile la
+            // liste des situations (racine de Mes outils) ; « précédent » ramène à l'outil.
+            onOtherSituation={() => (nav.situation ? back(nav.outil ? 2 : 1) : aller('outils'))}
           />
         )}
         {nav.espace === 'parcours' &&

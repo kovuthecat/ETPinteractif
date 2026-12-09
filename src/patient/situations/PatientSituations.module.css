@@ -260,3 +260,29 @@
     align-items: flex-start;
   }
 }
+
+/* --- Entrée « Mes motivations » (racine de Mes outils) --- */
+
+.entreeMotivations {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.entreeTitre {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.entreeTexte {
+  font-size: 15px;
+  color: var(--color-text-soft);
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P3/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "82758c1877b4e93ee774f8cfe613da647d3fd3818dd8c5299d6af9cdef6990c6",
+  "nonSuivis": [
+    "src/patient/motivations/MesMotivations.module.css",
+    "src/patient/motivations/MesMotivations.tsx",
+    "src/patient/motivations/motivations.test.ts",
+    "src/patient/motivations/motivations.ts"
+  ],
+  "date": "2026-12-09T17:45:08.578Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 9853
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 2896
+    }
+  ]
+}

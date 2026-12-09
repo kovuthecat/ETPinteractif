@@ -18,13 +18,15 @@ export interface Nav {
   /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
   situation?: string;
   outil?: string;
+  /** Mes outils : écran « Mes motivations » ouvert. */
+  motivations?: boolean;
   /** Mon parcours : écran « Mes données » ouvert. */
   donnees?: boolean;
   idx: number;
 }
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
-export type SousEcran = Partial<Pick<Nav, 'forme' | 'situation' | 'outil' | 'donnees'>>;
+export type SousEcran = Partial<Pick<Nav, 'forme' | 'situation' | 'outil' | 'motivations' | 'donnees'>>;
 
 /** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
 export function racine(espace: Espace): Nav {
@@ -41,7 +43,9 @@ function normaliser(nav: Nav): Nav {
     case 'comprendre':
       return nav.forme ? { espace, idx, forme: nav.forme } : { espace, idx };
     case 'outils':
-      if (!nav.situation) return { espace, idx };
+      if (nav.motivations) return { espace, idx, motivations: true };
+      // `outil` seul est valide (ouverture directe d'un outil, sans situation choisie).
+      if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil } : { espace, idx };
       return nav.outil ? { espace, idx, situation: nav.situation, outil: nav.outil } : { espace, idx, situation: nav.situation };
     case 'parcours':
       return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
@@ -66,6 +70,7 @@ export function lireEtat(state: unknown): Nav | null {
     forme: typeof s.forme === 'string' && s.forme ? s.forme : undefined,
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
+    motivations: s.motivations === true ? true : undefined,
     donnees: s.donnees === true ? true : undefined,
   });
 }
@@ -77,12 +82,20 @@ export function etatOuAccueil(state: unknown): Nav {
 
 /** `true` si l'écran courant est la racine de son espace (aucun sous-écran ouvert). */
 export function estRacine(nav: Nav): boolean {
-  return nav.forme === undefined && nav.situation === undefined && nav.outil === undefined && !nav.donnees;
+  return nav.forme === undefined && nav.situation === undefined && nav.outil === undefined && !nav.motivations && !nav.donnees;
 }
 
 /** Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). */
 export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
   return normaliser({ ...nav, ...sous, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre un outil de Mes outils directement, depuis n'importe quel espace, sans situation
+ * choisie : EMPILE `{ espace: 'outils', outil }`, pour que « précédent » ramène d'où l'on vient.
+ */
+export function ouvrirOutil(nav: Nav, outil: string): Nav {
+  return normaliser({ espace: 'outils', outil, idx: nav.idx + 1 });
 }
 
 /**
@@ -113,6 +126,7 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 
 /** Titre de page (`document.title`) : « <écran> — <nom de l'app> ». */
 export function titrePage(nav: Nav): string {
+  if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];
   return titre ? `${titre} — ${NOM_APP}` : NOM_APP;
