@@ -6,6 +6,7 @@
  * base, celle que « précédent » quitte).
  */
 import { NOM_APP } from './identite';
+import { NOMS_TESTS, type TestId } from './tests/banque';
 
 export type Espace = 'aujourdhui' | 'comprendre' | 'outils' | 'parcours';
 
@@ -22,11 +23,23 @@ export interface Nav {
   motivations?: boolean;
   /** Mon parcours : écran « Mes données » ouvert. */
   donnees?: boolean;
+  /** Mon parcours : écran « Mon profil » ouvert. */
+  profil?: boolean;
+  /** Mon parcours : test passé en entier (passation ou résultat) ouvert. */
+  test?: TestId;
   idx: number;
 }
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
-export type SousEcran = Partial<Pick<Nav, 'forme' | 'situation' | 'outil' | 'motivations' | 'donnees'>>;
+export type SousEcran = Partial<
+  Pick<Nav, 'forme' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
+>;
+
+const TESTS: readonly TestId[] = ['cds', 'horn', 'qmat'];
+
+function estTest(x: unknown): x is TestId {
+  return typeof x === 'string' && (TESTS as readonly string[]).includes(x);
+}
 
 /** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
 export function racine(espace: Espace): Nav {
@@ -48,6 +61,9 @@ function normaliser(nav: Nav): Nav {
       if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil } : { espace, idx };
       return nav.outil ? { espace, idx, situation: nav.situation, outil: nav.outil } : { espace, idx, situation: nav.situation };
     case 'parcours':
+      // Un seul sous-écran à la fois : un test prime sur le profil, qui prime sur « Mes données ».
+      if (estTest(nav.test)) return { espace, idx, test: nav.test };
+      if (nav.profil) return { espace, idx, profil: true };
       return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
     default:
       return { espace, idx };
@@ -72,6 +88,9 @@ export function lireEtat(state: unknown): Nav | null {
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
     donnees: s.donnees === true ? true : undefined,
+    profil: s.profil === true ? true : undefined,
+    // Identifiant de test inconnu : écarté, on retombe sur la racine de Mon parcours.
+    test: estTest(s.test) ? s.test : undefined,
   });
 }
 
@@ -82,7 +101,15 @@ export function etatOuAccueil(state: unknown): Nav {
 
 /** `true` si l'écran courant est la racine de son espace (aucun sous-écran ouvert). */
 export function estRacine(nav: Nav): boolean {
-  return nav.forme === undefined && nav.situation === undefined && nav.outil === undefined && !nav.motivations && !nav.donnees;
+  return (
+    nav.forme === undefined &&
+    nav.situation === undefined &&
+    nav.outil === undefined &&
+    !nav.motivations &&
+    !nav.donnees &&
+    !nav.profil &&
+    nav.test === undefined
+  );
 }
 
 /** Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). */
@@ -127,6 +154,8 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 /** Titre de page (`document.title`) : « <écran> — <nom de l'app> ». */
 export function titrePage(nav: Nav): string {
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
+  if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
+  if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];
   return titre ? `${titre} — ${NOM_APP}` : NOM_APP;

@@ -4,6 +4,7 @@ import BarreOnglets from './espaces/BarreOnglets';
 import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
+import EcranTest from './profil/EcranTest';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
@@ -115,7 +116,9 @@ function PatientApp() {
           />
         )}
         {nav.espace === 'parcours' &&
-          (nav.donnees ? (
+          (nav.test ? (
+            <EcranTest test={nav.test} onBack={() => back(1)} />
+          ) : nav.donnees ? (
             <MesDonnees onBack={() => back(1)} />
           ) : (
             <MonParcours onOuvrirDonnees={() => ouvrir({ donnees: true })} />

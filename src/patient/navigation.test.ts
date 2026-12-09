@@ -101,6 +101,66 @@ describe('Mes motivations — sous-écran de Mes outils', () => {
   });
 });
 
+describe('Mon profil et tests passés en entier — sous-écrans de Mon parcours', () => {
+  it('profil : aller-retour par lireEtat(ouvrirSousEcran(...)), survit au rechargement', () => {
+    const ouvert = ouvrirSousEcran(racine('parcours'), { profil: true });
+    expect(ouvert).toEqual({ espace: 'parcours', profil: true, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mon profil — ${NOM_APP}`);
+  });
+
+  it.each([
+    ['cds', 'CDS-12'],
+    ['horn', 'Test de Horn'],
+    ['qmat', 'Q-MAT'],
+  ] as const)('test %s : aller-retour, pas la racine, titre « %s »', (test, nom) => {
+    const profil = ouvrirSousEcran(racine('parcours'), { profil: true });
+    const ouvert = ouvrirSousEcran(profil, { test });
+    expect(ouvert).toEqual({ espace: 'parcours', test, idx: 2 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`${nom} — ${NOM_APP}`);
+  });
+
+  it('identifiant de test inconnu ou invalide : écarté, retour à la racine de Mon parcours', () => {
+    expect(lireEtat({ espace: 'parcours', test: 'fagerstrom', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', test: 42, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', test: '', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(estRacine(lireEtat({ espace: 'parcours', test: 'inconnu', idx: 1 })!)).toBe(true);
+    // un test inconnu n'écrase pas un autre sous-écran valide
+    expect(lireEtat({ espace: 'parcours', test: 'inconnu', profil: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      profil: true,
+      idx: 1,
+    });
+  });
+
+  it('un seul sous-écran à la fois : test avant profil avant données', () => {
+    expect(lireEtat({ espace: 'parcours', test: 'horn', profil: true, donnees: true, idx: 2 })).toEqual({
+      espace: 'parcours',
+      test: 'horn',
+      idx: 2,
+    });
+    expect(lireEtat({ espace: 'parcours', profil: true, donnees: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      profil: true,
+      idx: 1,
+    });
+  });
+
+  it('profil et test n\'existent que dans Mon parcours', () => {
+    expect(lireEtat({ espace: 'outils', profil: true, test: 'cds', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', test: 'cds', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'aujourdhui', profil: true, idx: 0 })).toEqual({ espace: 'aujourdhui', idx: 0 });
+  });
+
+  it('un test se quitte par changerEspace comme tout sous-écran', () => {
+    const ouvert = { espace: 'parcours' as const, test: 'cds' as const, idx: 2 };
+    expect(changerEspace(ouvert, 'outils')).toEqual({ retour: 2, cible: { espace: 'outils', idx: 0 } });
+  });
+});
+
 describe('ouverture directe d\'un outil (sans situation)', () => {
   it('outil seul : conservé par lireEtat, ouvrirSousEcran et un aller-retour JSON', () => {
     const direct = ouvrirSousEcran(racine('outils'), { outil: 'outil-respiration' });
