@@ -12,16 +12,13 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Plan P3 — L1 : « Se comprendre » dans l'app patient
+## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
 
-- T-L1-1 — Banque des items et moteur de restitution · → plans/P3/S1.md
-- T-L1-2 — Magasin des réponses et composant de question · → plans/P3/S1.md
-- T-L1-3 — Écran « Mes motivations » · → plans/P3/S2.md
-- T-L1-4 — Ouverture directe d'un outil · → plans/P3/S2.md
-- T-L1-5 — Tests passés en entier et leur résultat · → plans/P3/S3.md
-- T-L1-6 — Page « Mon profil » · → plans/P3/S3.md
-- T-L1-7 — Questions réparties (Aujourd'hui et en contexte) · → plans/P3/S4.md
-- T-L1-8 — Bloc « Pour vous », brief et carte · → plans/P3/S4.md
+- [ ] Texte de la consigne du Horn (« Entourez le chiffre… », reprise du papier) à adapter à l'interface · modèle: Sonnet, effort: low
+- [ ] Message d'aide des tests : liste des prescripteurs et remboursement à sourcer · modèle: Sonnet, effort: low
+- [ ] `reponses.ts` : remonter l'échec d'écriture (l'accusé « c'est noté » s'affiche même sans stockage) ; « Pour vous » non rafraîchi avant la visite suivante · modèle: Sonnet, effort: medium
+- [ ] Mineurs : `Question.tsx` `Nombre` vidé non propagé ; `SOUVENT_OU_TOUJOURS` non relié à `banque.ts` ; liste `cds/horn/qmat` dupliquée (`MonProfil`, `navigation`) ; `MesMotivations` clé `key={i}` et raison libre égale à une graine ; `QuestionRepartie.valider` ignore `ok: false` · modèle: Sonnet, effort: low
+- [ ] N1 navigateur non joué (S2 à S4) : `/verif-visuelle` sur Mes motivations, Mon profil, tests, carte Aujourd'hui, « Pour vous » · env: Desktop
 
 ## Revue du plan P2 (clos 2026-12-09) — 0 bloquant, backlog versé
 
