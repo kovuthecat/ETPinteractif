@@ -3,21 +3,23 @@
   "session": "P3/S1",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "a2dc543e6c498edf3a6729d65eacf4ac390b4c0014e019d2c87770dedb8fceed",
-  "nonSuivis": [],
-  "date": "2026-12-09T17:48:12.117Z",
+  "empreinte": "99f9fa77be9fe48e04a47152718249de7c456a89d81e01142ad79a6fb0fd2ccf",
+  "nonSuivis": [
+    ".claude/journal-modeles.jsonl.local-bak"
+  ],
+  "date": "2026-12-09T17:48:55.264Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 8991
+      "dureeMs": 8168
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 2851
+      "dureeMs": 2849
     }
   ]
 }
