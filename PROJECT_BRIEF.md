@@ -26,7 +26,7 @@ Application web interactive servant de **support d'éducation thérapeutique du 
 - Prévention cardiovasculaire secondaire (post-infarctus/AVC, réadaptation).
 - Porte de navigation inter-thèmes (cardio → diabète/tabac) : simple mention informative.
 - Balance décisionnelle (écartée au profit d'une motivation centrée sur le positif).
-- Questionnaire de profilage imposé / parcours auto-adaptatif (navigation = choix libre par centres d'intérêt).
+- Questionnaire de profilage imposé / parcours auto-adaptatif (navigation = choix libre par centres d'intérêt) — l'app patient propose des auto-tests **libres** dont le profil suggère sans rien verrouiller (décision 2026-12-09).
 - Authentification, comptes, suivi longitudinal côté soignant.
 
 ## Stack technique
@@ -91,6 +91,8 @@ Un **support d'ETP interactif et non-linéaire** pour la consultation, sobre et 
 - [ ] Prévention cardiovasculaire secondaire
 - [ ] Mode plein écran / présentation
 - [ ] Accessibilité renforcée (taille de police réglable)
+- [ ] **App patient sevrage enrichie** (sous-projet autonome du dépôt) — lots L0 socle installable · L1 se comprendre · L2 agir · L3 tenir · L4 apprendre · L5 diffuser : `docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md`
+- [ ] Compagnon IA cadré dans l'app patient — reporté le 2026-12-09 (réseau, coût, données de santé) ; signal : le compagnon scripté est en usage réel et montre ses limites, et un hébergement conforme données de santé est identifié
 - [ ] Titration du patch dans l'app patient (dose conservée sur l'appareil) — reportée le 2026-10-08 (le livret porte la dose) ; signal : un patient ou un soignant demande à retrouver la dose dans l'app
 
 ### Critères avant ajout de feature
@@ -105,5 +107,5 @@ Une feature ne doit être ajoutée que si :
 ### À éviter pour l'instant
 
 - Stockage de données patient côté consultation, comptes, suivi longitudinal.
-- Parcours auto-adaptatif / profilage imposé.
+- Parcours auto-adaptatif / profilage imposé (les auto-tests libres de l'app patient ne verrouillent rien).
 - Dépendances runtime (frameworks d'animation, routeur, lib de QR) tant que du CSS/SVG simple suffit.
