@@ -1,7 +1,8 @@
 # Droits d'usage des questionnaires — état de la recherche (2026-12-09)
 
 Point ouvert n° 1 de `docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md`,
-à lever avant le plan L1. **Non levé** : aucune source ne donne un droit écrit de reproduire un de ces
+à lever avant le plan L1. **Levé par décision de Thibault le 2026-12-09** (usage considéré admis, sous sa
+responsabilité ; voir la décision). Constat de la recherche, inchangé : aucune source ne donne un droit écrit de reproduire un de ces
 questionnaires dans une app. Ce fichier dit ce qui est écrit dans les sources, ce qui en est déduit,
 et ce qu'il reste à demander. Ce n'est pas un avis juridique.
 

@@ -93,6 +93,10 @@ sous `src/content/tabac/`. Le bundle patient n'importe toujours aucun module de 
 
 1. **Droits d'usage des questionnaires** (CDS, Horn, Q-MAT, versions françaises validées) —
    *recherche* (`lecteur-doc` / circuit de preuve), à lever avant le plan L1.
+   **Levé le 2026-12-09 par décision de Thibault** : la recherche n'a trouvé aucune autorisation écrite
+   (`docs/patient/droits-questionnaires.md`) ; Thibault décide de les utiliser en considérant l'usage
+   admis, et en prend la responsabilité. Tous ne seront pas retenus : le CDS est privilégié pour la
+   dépendance (il reprend les questions utiles d'autres tests). Choix des tests : au cadrage de L1.
 2. **Statut réglementaire du « protocole d'exploration »** : un outil qui suggère une dose
    personnalisée peut relever du règlement européen sur les dispositifs médicaux (logiciel DM). En
    rester à des repères généraux et à l'auto-observation l'évite probablement — *recherche* puis
