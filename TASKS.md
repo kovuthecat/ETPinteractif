@@ -13,7 +13,6 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
 ## Plan P2 — L0 : socle de l'app patient sevrage
-
 - T-L0-1 — Magasin versionné (version, migrations, profil) · → plans/P2/S1.md
 - T-L0-2 — Sauvegarde et restauration, tout ou rien · → plans/P2/S1.md
 - T-L0-3 — App à /patient/, identité, manifest, icônes · → plans/P2/S3.md
