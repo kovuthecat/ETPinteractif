@@ -4,26 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "a2dc543e6c498edf3a6729d65eacf4ac390b4c0014e019d2c87770dedb8fceed",
-  "nonSuivis": [
-    "src/patient/tests/Question.module.css",
-    "src/patient/tests/Question.tsx",
-    "src/patient/tests/reponses.test.ts",
-    "src/patient/tests/reponses.ts",
-    "src/patient/tests/useReponses.ts"
-  ],
-  "date": "2026-12-09T17:47:52.573Z",
+  "nonSuivis": [],
+  "date": "2026-12-09T17:48:12.117Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 9643
+      "dureeMs": 8991
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 3164
+      "dureeMs": 2851
     }
   ]
 }
