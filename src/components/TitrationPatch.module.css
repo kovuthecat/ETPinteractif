@@ -111,6 +111,12 @@
   min-height: var(--target-min);
 }
 
+/* Variante patient : quatre boutons (± ½, ± ¼) qui passent à la ligne plutôt que de déborder. */
+.doseControlsDemi {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .patchBlock {
   display: flex;
   flex-direction: column;

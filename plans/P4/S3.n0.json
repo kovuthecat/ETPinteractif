@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P4/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "536dcc349b706d720993b50f76057fb10cb1d170f24796af852768300e051407",
+  "nonSuivis": [
+    "src/components/TitrationPatch.test.ts",
+    "src/components/__snapshots__/TitrationPatch.test.ts.snap",
+    "src/patient/grapheImports.test.ts",
+    "src/patient/substituts/titrationPatient.ts"
+  ],
+  "date": "2026-12-09T21:33:08.724Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7673
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3746
+    }
+  ]
+}
