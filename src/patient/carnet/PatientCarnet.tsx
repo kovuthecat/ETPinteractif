@@ -8,15 +8,13 @@ import {
   TRANCHE_LABELS,
   type CarnetEntry,
 } from '../lib/carnetSynthese';
+import { CLE_CARNET as STORAGE_KEY } from './lireCarnet';
 import styles from './PatientCarnet.module.css';
 
 interface PatientCarnetProps {
   /** Emplacement en tête d'écran (ex. accès à « Mes données », fourni par l'espace Mon parcours). */
   entete?: ReactNode;
 }
-
-/** Clé localStorage dédiée (E7, revue-chrome-2026-07) — cf. `src/patient/lib/storage.ts`. */
-const STORAGE_KEY = 'etp.patient.carnetConso';
 
 interface FormState {
   dateHeure: string;
