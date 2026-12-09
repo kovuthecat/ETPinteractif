@@ -31,6 +31,11 @@
   gap: 14px;
 }
 
+/* Vide quand il n'y a plus de question : pas de marge fantôme. */
+.question:not(:empty) {
+  margin-top: 24px;
+}
+
 @media (max-width: 480px) {
   .container {
     padding: 24px 16px 32px;

@@ -286,3 +286,8 @@
   font-size: 15px;
   color: var(--color-text-soft);
 }
+
+/* Emplacement de la question répartie : vide quand il n'y en a plus, il ne laisse aucun espace. */
+.question:empty {
+  display: none;
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
+import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './PatientSubstituts.module.css';
 
 /**
@@ -131,6 +132,10 @@ export default function PatientSubstituts({
             <span className={styles.cardLabel}>{FORMES_DATA[forme].label}</span>
           </button>
         ))}
+      </div>
+      {/* Questions sur la dépendance, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
+      <div className={styles.question}>
+        <QuestionRepartie test="cds" />
       </div>
     </div>
   );

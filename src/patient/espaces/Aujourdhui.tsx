@@ -1,6 +1,7 @@
 import { Cigarette, Compass } from 'lucide-react';
 import ModuleCard from '../../components/ModuleCard';
 import { NOM_APP } from '../identite';
+import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './Aujourdhui.module.css';
 
 interface AujourdhuiProps {
@@ -39,6 +40,10 @@ export default function Aujourdhui({ onEnvie, onNoter }: AujourdhuiProps) {
           hue="vigilance"
           onClick={onNoter}
         />
+      </div>
+      {/* Une question à la fois, tous tests confondus ; ne rend rien quand il n'y en a plus. */}
+      <div className={styles.question}>
+        <QuestionRepartie />
       </div>
     </div>
   );

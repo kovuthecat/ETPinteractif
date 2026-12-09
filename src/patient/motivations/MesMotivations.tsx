@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, Plus, X } from 'lucide-react';
 import { MOTIVATION_SEED } from '../../features/tabac/motivation/data';
 import { surChangementDonnees } from '../lib/storage';
+import QuestionRepartie from '../questions/QuestionRepartie';
 import {
   ecrireMotivations,
   lireMotivations,
@@ -216,6 +217,11 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
           </section>
         );
       })}
+
+      {/* Questions sur la motivation, sous les échelles ; ne rend rien quand il n'y en a plus. */}
+      <div className={styles.question}>
+        <QuestionRepartie test="qmat" />
+      </div>
     </div>
   );
 }

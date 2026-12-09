@@ -8,6 +8,7 @@ import {
 import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
+import QuestionRepartie from '../questions/QuestionRepartie';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
@@ -322,6 +323,11 @@ export default function PatientSituations({
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Questions sur les raisons de fumer, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
+      <div className={styles.question}>
+        <QuestionRepartie test="horn" />
       </div>
     </div>
   );

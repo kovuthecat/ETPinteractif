@@ -168,3 +168,8 @@
     padding: 20px 16px 32px;
   }
 }
+
+/* Vide quand il n'y a plus de question : pas de marge fantôme (le gap du conteneur suffit sinon). */
+.question:empty {
+  display: none;
+}

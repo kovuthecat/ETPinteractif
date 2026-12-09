@@ -1,0 +1,33 @@
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+}
+
+.titre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.explication {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.accuse {
+  margin: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
