@@ -1,0 +1,199 @@
+import { describe, it, expect } from 'vitest';
+import * as modulation from './modulation';
+import {
+  SECTIONS_PROTOCOLE,
+  SIGNES_MANQUE,
+  SIGNES_EXCES,
+  SITUATIONS_RENVOI,
+  MEDICAMENTS_A_SIGNALER,
+  SIGNES_URGENCE,
+  IDEES_FAUSSES,
+} from './modulation';
+import { aplatirTextes, controlerTexte, controlerTextes } from './controleTextes';
+import { OUTILS } from './outils';
+
+/** Tout ce que le fichier exporte, sections et listes comprises : rien n'échappe au contrôle. */
+const TOUT_EXPORTE = Object.values(modulation);
+
+describe('modulation : structure', () => {
+  it('six sections, identifiants figés, dans l’ordre', () => {
+    expect(SECTIONS_PROTOCOLE.map((s) => s.id)).toEqual([
+      'associer',
+      'observer',
+      'ajuster',
+      'dans-le-temps',
+      'limites',
+      'idees-fausses',
+    ]);
+  });
+
+  it('chaque section a un titre, une accroche et un corps non vides', () => {
+    for (const s of SECTIONS_PROTOCOLE) {
+      expect(s.titre.trim(), s.id).not.toBe('');
+      expect(s.accroche.trim(), s.id).not.toBe('');
+      expect(s.corps.length, s.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('aucun texte vide, nulle part', () => {
+    const textes = aplatirTextes(TOUT_EXPORTE);
+    expect(textes.length).toBeGreaterThan(50);
+    for (const t of textes) expect(t.trim(), `texte vide`).not.toBe('');
+  });
+
+  it('les blocs sont de types connus et bien formés', () => {
+    for (const s of SECTIONS_PROTOCOLE) {
+      for (const bloc of s.corps) {
+        if (bloc.type === 'paragraphe') expect(bloc.texte.trim()).not.toBe('');
+        else if (bloc.type === 'liste') expect(bloc.items.length).toBeGreaterThan(0);
+        else if (bloc.type === 'renvoi-outil') {
+          expect(OUTILS.map((o) => o.id), `${s.id} : renvoi`).toContain(bloc.outilId);
+        } else throw new Error(`type de bloc inconnu dans ${s.id}`);
+      }
+    }
+  });
+
+  it('« dans-le-temps » renvoie à l’outil du faux pas', () => {
+    const renvois = SECTIONS_PROTOCOLE.find((s) => s.id === 'dans-le-temps')!.corps.filter(
+      (b) => b.type === 'renvoi-outil',
+    );
+    expect(renvois).toEqual([expect.objectContaining({ outilId: 'outil-faux-pas' })]);
+  });
+});
+
+describe('modulation : listes de signes (HAS 2014, p. 22)', () => {
+  const normalise = (items: string[]) => items.map((i) => i.toLowerCase());
+
+  it('libellés patient', () => {
+    expect(SIGNES_MANQUE.titre).toBe("Signes d'un manque de nicotine");
+    expect(SIGNES_EXCES.titre).toBe("Signes d'un excès de nicotine");
+  });
+
+  it('listes reprises mot pour mot de la HAS', () => {
+    expect(SIGNES_MANQUE.items).toEqual([
+      'troubles de l’humeur',
+      'insomnie',
+      'irritabilité',
+      'frustration',
+      'colère',
+      'anxiété',
+      'difficultés de concentration',
+      'augmentation de l’appétit',
+      'fébrilité',
+      'persistance des pulsions à fumer, voire prise persistante de cigarettes',
+    ]);
+    expect(SIGNES_EXCES.items).toEqual([
+      'palpitations',
+      'céphalées',
+      'bouche « pâteuse »',
+      'diarrhée',
+      'nausées',
+      'lipothymies',
+      'insomnie',
+    ]);
+  });
+
+  it('l’insomnie figure dans les deux listes', () => {
+    expect(normalise(SIGNES_MANQUE.items)).toContain('insomnie');
+    expect(normalise(SIGNES_EXCES.items)).toContain('insomnie');
+  });
+
+  it('la section « observer » affiche les deux listes et dit que l’insomnie est des deux côtés', () => {
+    const observer = SECTIONS_PROTOCOLE.find((s) => s.id === 'observer')!;
+    const listes = observer.corps.filter((b) => b.type === 'liste');
+    expect(listes.map((l) => (l.type === 'liste' ? l.items : []))).toEqual([
+      SIGNES_MANQUE.items,
+      SIGNES_EXCES.items,
+    ]);
+    const texte = aplatirTextes(observer).join(' ').toLowerCase();
+    expect(texte).toContain('insomnie');
+    expect(texte).toContain('un signe seul ne prouve rien');
+  });
+});
+
+describe('modulation : autres exports', () => {
+  it('médicaments : liste tirée des RCP, sans la warfarine', () => {
+    expect(MEDICAMENTS_A_SIGNALER.liste.map((m) => m.nom)).toEqual([
+      'théophylline',
+      'clozapine',
+      'olanzapine',
+      'insuline',
+    ]);
+  });
+
+  it('situations de renvoi, signes d’urgence et idées fausses sont renseignés', () => {
+    expect(SITUATIONS_RENVOI.length).toBe(6);
+    expect(SIGNES_URGENCE.urgence.items.length).toBeGreaterThan(0);
+    expect(SIGNES_URGENCE.rapidement.items.length).toBeGreaterThan(0);
+    expect(SIGNES_URGENCE.enfant.texte).toMatch(/enfant/);
+    expect(IDEES_FAUSSES).toHaveLength(3);
+  });
+
+  it('la section « ajuster » ne contient ni dose, ni plafond', () => {
+    const ajuster = aplatirTextes(SECTIONS_PROTOCOLE.find((s) => s.id === 'ajuster')).join(' ');
+    expect(ajuster).toMatch(/quart/);
+    expect(ajuster).toMatch(/voyez votre soignant/);
+    expect(ajuster).not.toMatch(/\d\s*mg|plafond|au-delà/i);
+  });
+});
+
+describe('modulation : interdits sur tous les textes exportés', () => {
+  it('aucun texte n’enfreint une règle (dose, %, marque, observation, seuil, warfarine…)', () => {
+    expect(controlerTextes(TOUT_EXPORTE)).toEqual([]);
+  });
+
+  it('le contrôle rougit sur chaque famille d’interdit', () => {
+    const fautifs = [
+      'un patch de 21 mg',
+      '21mg par jour',
+      'au-delà d’un patch entier',
+      'le plafond est atteint',
+      'efficace chez 30 % des personnes',
+      'RR 1,25',
+      'Nicorette',
+      'NIQUITIN',
+      'Nicopatch',
+      'Nicopass',
+      'Nicotinell',
+      'vos envies montrent un manque',
+      'votre dose est trop forte',
+      'votre patch ne suffit pas',
+      'votre traitement est insuffisant',
+      'la quantité dont vous avez besoin',
+      'plus de 20 cig/j',
+      'fumer 20 cigarettes par jour',
+      'avec la warfarine',
+      'prenez un patch et une gomme',
+      'ce traitement supprime l’envie de fumer',
+      'cette application vous aide à arrêter',
+    ];
+    for (const texte of fautifs) {
+      expect(controlerTexte(texte), texte).not.toEqual([]);
+    }
+  });
+
+  it('le contrôle laisse passer des formulations générales', () => {
+    const corrects = [
+      'Quand l’envie persiste, augmentez d’un quart ou d’un demi-patch.',
+      'En cas de doute, voyez votre soignant.',
+      'Parlez-en à votre pharmacien ou à votre médecin.',
+      'persistance des pulsions à fumer, voire prise persistante de cigarettes',
+    ];
+    for (const texte of corrects) expect(controlerTexte(texte), texte).toEqual([]);
+  });
+
+  it('anti-raccourci : une dose glissée dans une liste ou un corps de section est vue', () => {
+    const avecDoseDansListe = {
+      ...SIGNES_EXCES,
+      items: [...SIGNES_EXCES.items, 'un patch de 21 mg'],
+    };
+    expect(controlerTextes(avecDoseDansListe)).toHaveLength(1);
+
+    const sections = structuredClone(SECTIONS_PROTOCOLE);
+    const ajuster = sections.find((s) => s.id === 'ajuster')!;
+    const liste = ajuster.corps.find((b) => b.type === 'liste');
+    if (liste?.type !== 'liste') throw new Error('liste attendue');
+    liste.items.push('Commencez à 21 mg.');
+    expect(controlerTextes(sections)).toHaveLength(1);
+  });
+});
