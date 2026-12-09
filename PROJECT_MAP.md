@@ -67,6 +67,7 @@ src/
       traitements · suivi (« mes 3 chiffres »)
 docs/
   architecture.md · BRIEF_TABAC.md · contenu-modules-tabac.md (autorité contenu tabac)
+  patient/                   # app patient : BRIEF.md · L1-se-comprendre.md (autorité) · L1-banque-items.md
   diabete/                   # autorité contenu diabète : 00-global.md (grammaire commune) +
                               # un fichier par module (dont 09/10-insuline validés Thibault) + VALIDATION.md
   cardio/                    # autorité contenu cardio : CONTENU_cardio.md (validé gate G1) +
@@ -113,6 +114,11 @@ Rôle : 2e surface applicative (bundle Vite séparé, `patient/index.html`, serv
 installable et hors-ligne, atteinte par QR ; quatre espaces (Aujourd'hui · Comprendre · Mes outils ·
 Mon parcours) et « Mes données » (sauvegarde, restauration, effacement). Contenu générique via
 `src/content/tabac/` (source unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`.
+Lot L1 « Se comprendre » (CDS-12, test de Horn, Q-MAT) : `src/patient/tests/` (banque d'items, moteur
+pur, magasin des réponses `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon profil »,
+tests passés en entier, dans Mon parcours), `src/patient/questions/` (`QuestionRepartie` : une question
+à la fois, sur Aujourd'hui et en contexte), `src/patient/motivations/` (« Mes motivations », dans Mes
+outils). Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
@@ -121,6 +127,8 @@ Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patie
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
+Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; les règles de
+sélection (question suivante, outils mis en avant) vivent dans `tests/moteur.ts` seulement.
 
 ### Thème diabète
 Rôle : 2e thème, 10 modules opérationnels. Contenu clinique dans `docs/diabete/` (fichier par

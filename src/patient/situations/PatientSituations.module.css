@@ -291,3 +291,69 @@
 .question:empty {
   display: none;
 }
+
+/* --- Bloc « Pour vous » (racine de Mes outils) --- */
+
+.pourVous {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+}
+
+.pourVousTitre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pourVousTexte {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.pourVousListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pourVousOutil {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--color-nav-soft);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.pourVousOutil:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.pourVousOutilTitre {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pourVousOutilAccroche {
+  font-size: 15px;
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+}

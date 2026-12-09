@@ -9,6 +9,8 @@ import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from 
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
 import QuestionRepartie from '../questions/QuestionRepartie';
+import { observations, outilsMisEnAvant } from '../tests/moteur';
+import { useReponses } from '../tests/useReponses';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
@@ -144,6 +146,13 @@ export default function PatientSituations({
   // outils sont accessibles en un tap via la rangée de vignettes.
   const [selectedOutilId, setSelectedOutilId] = useState<string | null>(null);
   const patientStore = usePatientStore();
+
+  // « Pour vous » : outils liés à une observation tirée des réponses. L'ordre vient de `moteur.ts`
+  // (outils liés en tête) ; on ne garde ici que les liés, la liste des situations reste entière.
+  const { valeurs } = useReponses();
+  const observationsPatient = observations(valeurs);
+  const idsLies = new Set(observationsPatient.flatMap((o) => o.outils));
+  const pourVous = outilsMisEnAvant(observationsPatient).filter((o) => idsLies.has(o.id));
 
   // Outil ouvert directement, sans situation choisie (lien depuis un autre écran). Un identifiant
   // inconnu n'ouvre rien : on retombe sur la racine de Mes outils, sans erreur.
@@ -295,6 +304,29 @@ export default function PatientSituations({
 
   return (
     <div className={styles.screen}>
+      {pourVous.length > 0 && (
+        <section className={`${styles.pourVous} card`} aria-labelledby="pour-vous-titre">
+          <h2 id="pour-vous-titre" className={styles.pourVousTitre}>
+            Pour vous
+          </h2>
+          {/* à revalider (Thibault) : d'où vient la sélection, et ce qu'elle n'est pas */}
+          <p className={styles.pourVousTexte}>
+            D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous
+            les autres restent à votre disposition, juste en dessous.
+          </p>
+          <ul className={styles.pourVousListe}>
+            {pourVous.map((outil) => (
+              <li key={outil.id}>
+                <button type="button" className={styles.pourVousOutil} onClick={() => onOpenOutil(outil.id)}>
+                  <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
+                  <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations » */}
       <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
         <span className={styles.entreeTitre}>Mes motivations</span>
