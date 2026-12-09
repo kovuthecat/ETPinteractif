@@ -1,0 +1,132 @@
+.question {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.legende {
+  padding: 0;
+  margin-bottom: var(--space-md);
+}
+
+.consigne {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
+}
+
+.texte {
+  display: block;
+  font-size: var(--font-size-lead);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+/* --- Choix : boutons radio, cibles ≥ 44 px --- */
+
+.choix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--target-min);
+  padding: var(--space-sm) var(--space-md);
+  box-sizing: border-box;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.option[data-choisi='true'] {
+  border-color: var(--color-nav);
+  background: var(--color-nav-soft);
+  font-weight: 600;
+}
+
+.option:focus-within {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.radio {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-nav);
+}
+
+/* --- Curseur 0–100 --- */
+
+.curseur {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.range {
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  accent-color: var(--color-nav);
+}
+
+.bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
+}
+
+.valeur {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+/* --- Nombre --- */
+
+.nombre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.champ {
+  width: 8em;
+  min-height: var(--target-min);
+  padding: 0 var(--space-md);
+  box-sizing: border-box;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-lead);
+}
+
+.champ:focus-visible,
+.range:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.unite {
+  font-size: var(--font-size-base);
+  color: var(--color-text-soft);
+}
