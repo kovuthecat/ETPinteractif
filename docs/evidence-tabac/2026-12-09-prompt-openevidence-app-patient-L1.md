@@ -17,6 +17,7 @@
 | C | Auto-test « ma motivation » (Q-MAT) | barème, seuils (deux versions circulent), valeur prédictive | Q2 |
 | D | Page « mon profil » expliquée | comment restituer un score sans décourager ni étiqueter ; ce qu'un profil autorise à suggérer | Q3 |
 | E | Outil « mes motivations » (raisons, valeurs, importance/confiance) | apport de l'affirmation des valeurs | Q3 |
+| F | Questions des tests réparties dans l'app (reprise partielle, interactive) | ce qu'un item isolé vaut, ce qui fait perdre la validité d'un score | Q3 |
 
 **Déjà établi dans le projet, non redemandé** : échelles importance/confiance 0–10 et leurs relances
 (module 7, validées le 2026-07-08) ; balance décisionnelle écartée (R9) ; Fagerström abandonné au
@@ -90,5 +91,13 @@ Si la preuve manque, dis-le explicitement plutôt que d'extrapoler.
    étayée, et limites de la preuve.
 5. Refaire un auto-test au fil du sevrage : y a-t-il un intérêt démontré à montrer l'évolution d'un
    score de dépendance ou de motivation dans le temps, et un risque en cas de faux pas ?
-6. Preuve que l'entretien motivationnel **auto-administré** (sans soignant) garde un effet, ou
+6. **Reprise partielle des questionnaires.** L'app peut poser les questions du CDS, du Horn et du
+   Q-MAT séparément, à différents endroits et sous forme interactive, plutôt qu'en un test d'un bloc.
+   (a) Quels items isolés gardent une valeur propre démontrée (délai de la première cigarette,
+   nombre de cigarettes par jour, auto-évaluation de la dépendance de 0 à 100, intention à 4 semaines
+   et à 6 mois) ? (b) Un score reste-t-il valide si les items sont posés à des moments différents, dans
+   un autre ordre, ou avec un autre mode de réponse (curseur au lieu de cases) ? (c) Reformuler un
+   item fait-il perdre la validité du score ? (d) Risques connus à interpréter un sous-ensemble
+   d'items comme s'il s'agissait du test entier.
+7. Preuve que l'entretien motivationnel **auto-administré** (sans soignant) garde un effet, ou
    transposition non démontrée depuis l'entretien en face à face ?

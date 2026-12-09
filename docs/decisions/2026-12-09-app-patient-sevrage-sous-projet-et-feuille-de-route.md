@@ -97,6 +97,11 @@ sous `src/content/tabac/`. Le bundle patient n'importe toujours aucun module de 
    (`docs/patient/droits-questionnaires.md`) ; Thibault décide de les utiliser en considérant l'usage
    admis, et en prend la responsabilité. Tous ne seront pas retenus : le CDS est privilégié pour la
    dépendance (il reprend les questions utiles d'autres tests). Choix des tests : au cadrage de L1.
+   **Précision du même jour** : tests retenus CDS, Horn, Q-MAT (Fagerström abandonné). Ils ne sont
+   pas forcément repris tels quels : leurs questions peuvent être intégrées en tout ou en partie, à
+   différents endroits de l'app, sous forme interactive. Conséquence à tenir au plan : un score validé
+   n'existe que si tous les items d'un test sont posés dans leur formulation d'origine ; une reprise
+   partielle donne des repères par réponse, pas un score.
 2. **Statut réglementaire du « protocole d'exploration »** : un outil qui suggère une dose
    personnalisée peut relever du règlement européen sur les dispositifs médicaux (logiciel DM). En
    rester à des repères généraux et à l'auto-observation l'évite probablement — *recherche* puis
