@@ -6,7 +6,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 > **Frontières** — STATUS : état actuel · `TASKS.md` : backlog + tâches · `plans/` : plan d'une
 > tâche active · `VALIDATION.md` : jugement humain (N2) en attente.
 >
-> **Dernière mise à jour :** 2026-10-08
+> **Dernière mise à jour :** 2026-12-09
 
 ## Phase actuelle
 
@@ -39,6 +39,7 @@ pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues d
 
 ## Ce qui casse / n'est pas testé
 
+- **Plan P2 clos (2026-12-09, 4/4)** : socle de l'app patient (magasin versionné et sauvegarde, `/patient/` installable hors-ligne, quatre espaces, « Mes données », QR vers l'adresse de test). N1 et N2 en attente (`VALIDATION.md`).
 - **Plan P1 clos (2026-10-08, 9/9)** : corrections de la revue d'usage 2026-10-06 (clavier, dialogs à
   focus confiné, titres, onglets, 320 px, contraste). Reste : 1 bloquant et le backlog dans `TASKS.md`,
   courbes en plan B (T-C1), annonces non écoutées avec un vrai lecteur d'écran.

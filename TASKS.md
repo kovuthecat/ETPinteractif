@@ -12,15 +12,13 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Plan P2 — L0 : socle de l'app patient sevrage
-- T-L0-1 — Magasin versionné (version, migrations, profil) · → plans/P2/S1.md
-- T-L0-2 — Sauvegarde et restauration, tout ou rien · → plans/P2/S1.md
-- T-L0-3 — App à /patient/, identité, manifest, icônes · → plans/P2/S3.md
-- T-L0-4 — Service worker et précache contrôlé au build · → plans/P2/S3.md
-- T-L0-5 — Navigation à quatre espaces · → plans/P2/S2.md
-- T-L0-6 — Écran « Mes données » · → plans/P2/S2.md
-- T-L0-7 — Adresse de test et QR régénérable · → plans/P2/S4.md
-- T-L0-8 — Brief de l'app patient et cartes à jour · → plans/P2/S4.md
+## Revue du plan P2 (clos 2026-12-09) — 0 bloquant, backlog versé
+
+- [ ] `donnees.ts` : après un échec d'écriture rétabli, `notifierChangementDonnees()` n'est pas appelé ; `exporterDonnees` rend une sauvegarde vide si le stockage est indisponible, indiscernable d'un carnet vide · modèle: Sonnet, effort: medium
+- [ ] `storage.ts` : `effacerDonneesPatient` appelle `localStorage.removeItem` direct (pas `supprimerBrut`) ; alias `surEffacementDonnees` à retirer après migration de `usePatientStore` · modèle: Sonnet, effort: low
+- [ ] `PatientCarnet.tsx:68` : abonnement `surChangementDonnees` inopérant tant que le carnet est démonté pendant « Mes données » ; `MesDonnees.tsx` sans test (N1 seul) · modèle: Sonnet, effort: low
+- [ ] `vite/pwaPatient.ts` (`controlerPrecache`) et `scripts/generer-qr-patient.mjs` extraient par regex (page d'entrée, adresse) : fragile si la forme change · modèle: Sonnet, effort: low
+- [ ] `package-lock.json` a perdu les champs `libc` (régénération avec un autre npm) : à régénérer avec le npm de l'équipe · modèle: Sonnet, effort: low
 
 ## Backlog — contenu à fournir par Thibault (non bloquant)
 

@@ -19,7 +19,7 @@ des dossiers `plans/` correspondants). Détail entier : `git log -- VALIDATION.m
 
 ## Revue-prod-2026-07 (2026-07-21) — tabac + app patient
 
-- [ ] RP1 : dans `patient.html`, chaque archétype d'outil (SI-ALORS, tirelire, checklist, minuteur,
+- [ ] RP1 : dans `patient/index.html`, chaque archétype d'outil (SI-ALORS, tirelire, checklist, minuteur,
       plan de secours, phrase de refus, journal, 4D, respiration) s'affiche à la place de la liste
       (pas de scroll) et fonctionne ; mobile (~375px) sans casse de la barre de navigation.
 - [ ] RP2 : « Mon plan d'arrêt » réduit à stratégie/date + « Si j'ai un écart » ; le livret complet
@@ -55,3 +55,12 @@ des dossiers `plans/` correspondants). Détail entier : `git log -- VALIDATION.m
 - [ ] L'icône de repli de « L'horizon retrouvé » tient-elle à côté des illustrations des autres étapes ?
 - [ ] Récapitulatif du Plan d'arrêt : lisible à ~1 m, densité acceptable ?
 - [ ] App patient : place et formulation du bouton d'effacement des données, à l'accueil.
+
+## P2 — Socle de l'app patient (2026-12-09)
+
+Tous les textes ajoutés sont marqués `// à revalider (Thibault)`. N1 non fait (pas de navigateur in-app) : parcours (a)-(d) de S2 et 320 px, `/patient/` et `consultation.html` pour S3, bloc QR en consultation pour S4.
+
+- [ ] Barre de quatre onglets : libellés, icônes, répartition des écrans, sobriété d'« Aujourd'hui ».
+- [ ] « Mes données » : clarté des messages de restauration ; téléchargement du fichier sur Android et iPhone (onglet et app installée).
+- [ ] App installable : icônes (éclair violet, version « maskable »), protocole téléphone Android/iPhone décrit dans le bilan de `plans/P2/S3.md`, essai hors-ligne réel (aperçu puis arrêt du serveur).
+- [ ] QR d'une fiche imprimée : scanné, mène à l'app de test ; relecture de `docs/patient/BRIEF.md`.
