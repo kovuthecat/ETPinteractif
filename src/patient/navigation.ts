@@ -5,7 +5,9 @@
  * des identifiants d'écran. `idx` = profondeur de l'entrée dans la pile de l'app (0 = entrée de
  * base, celle que « précédent » quitte).
  */
+import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
+import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
 
 export type Espace = 'aujourdhui' | 'comprendre' | 'outils' | 'parcours';
@@ -16,6 +18,8 @@ export interface Nav {
   espace: Espace;
   /** Comprendre : fiche d'une forme de substitut ouverte. */
   forme?: string;
+  /** Comprendre : section du protocole (« Bien utiliser mes substituts ») ouverte. Exclusive de `forme`. */
+  section?: SectionId;
   /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
   situation?: string;
   outil?: string;
@@ -32,13 +36,17 @@ export interface Nav {
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
 export type SousEcran = Partial<
-  Pick<Nav, 'forme' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
+  Pick<Nav, 'forme' | 'section' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
 >;
 
 const TESTS: readonly TestId[] = ['cds', 'horn', 'qmat'];
 
 function estTest(x: unknown): x is TestId {
   return typeof x === 'string' && (TESTS as readonly string[]).includes(x);
+}
+
+function estSection(x: unknown): x is SectionId {
+  return typeof x === 'string' && SECTIONS_PROTOCOLE.some((s) => s.id === x);
 }
 
 /** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
@@ -54,6 +62,9 @@ function normaliser(nav: Nav): Nav {
   const { espace, idx } = nav;
   switch (espace) {
     case 'comprendre':
+      // Un seul sous-écran à la fois : une section du protocole prime sur la fiche d'une forme
+      // (ouverte depuis cette fiche, « précédent » ramène à la fiche).
+      if (estSection(nav.section)) return { espace, idx, section: nav.section };
       return nav.forme ? { espace, idx, forme: nav.forme } : { espace, idx };
     case 'outils':
       if (nav.motivations) return { espace, idx, motivations: true };
@@ -84,6 +95,8 @@ export function lireEtat(state: unknown): Nav | null {
     espace: s.espace as Espace,
     idx: s.idx,
     forme: typeof s.forme === 'string' && s.forme ? s.forme : undefined,
+    // Identifiant de section inconnu : écarté, on retombe sur la fiche ou la racine de Comprendre.
+    section: estSection(s.section) ? s.section : undefined,
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
@@ -103,6 +116,7 @@ export function etatOuAccueil(state: unknown): Nav {
 export function estRacine(nav: Nav): boolean {
   return (
     nav.forme === undefined &&
+    nav.section === undefined &&
     nav.situation === undefined &&
     nav.outil === undefined &&
     !nav.motivations &&
@@ -154,6 +168,7 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 /** Titre de page (`document.title`) : « <écran> — <nom de l'app> ». */
 export function titrePage(nav: Nav): string {
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
+  if (nav.section !== undefined) return `${titreEcranSection(nav.section)} — ${NOM_APP}`;
   if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;

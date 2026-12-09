@@ -11,6 +11,7 @@ import {
   racine,
   titrePage,
 } from './navigation';
+import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
 
 describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () => {
@@ -98,6 +99,82 @@ describe('Mes motivations — sous-écran de Mes outils', () => {
       motivations: true,
       idx: 1,
     });
+  });
+});
+
+describe('Sections du protocole — sous-écrans de Comprendre', () => {
+  it('ouverture : EMPILE une entrée, survit à un aller-retour JSON, n\'est pas la racine', () => {
+    const ouvert = ouvrirSousEcran(racine('comprendre'), { section: 'ajuster' });
+    expect(ouvert).toEqual({ espace: 'comprendre', section: 'ajuster', idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+  });
+
+  it.each(SECTIONS_PROTOCOLE.map((s) => s.id))('la section %s se relit', (section) => {
+    expect(lireEtat({ espace: 'comprendre', section, idx: 1 })).toEqual({
+      espace: 'comprendre',
+      section,
+      idx: 1,
+    });
+  });
+
+  it('retour : « précédent » depuis la section ramène à la racine de Comprendre (une entrée)', () => {
+    const ouvert = ouvrirSousEcran(racine('comprendre'), { section: 'observer' });
+    expect(changerEspace(ouvert, 'comprendre')).toEqual({
+      retour: 1,
+      cible: { espace: 'comprendre', idx: 0 },
+    });
+  });
+
+  it('identifiant de section inconnu ou invalide : écarté, retour à la racine de Comprendre', () => {
+    expect(lireEtat({ espace: 'comprendre', section: 'inconnue', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'comprendre', section: 42, idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', section: '', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(estRacine(lireEtat({ espace: 'comprendre', section: 'inconnue', idx: 1 })!)).toBe(true);
+    // une section inconnue n'écrase pas la fiche d'une forme valide
+    expect(lireEtat({ espace: 'comprendre', section: 'inconnue', forme: 'patch', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      forme: 'patch',
+      idx: 1,
+    });
+  });
+
+  it('exclusive de forme : un seul sous-écran à la fois, la section prime', () => {
+    expect(lireEtat({ espace: 'comprendre', section: 'ajuster', forme: 'patch', idx: 2 })).toEqual({
+      espace: 'comprendre',
+      section: 'ajuster',
+      idx: 2,
+    });
+  });
+
+  it('ouverte depuis la fiche du patch : empile (idx + 1) et ne garde pas la forme', () => {
+    const fiche = ouvrirSousEcran(racine('comprendre'), { forme: 'patch' });
+    expect(ouvrirSousEcran(fiche, { section: 'ajuster' })).toEqual({
+      espace: 'comprendre',
+      section: 'ajuster',
+      idx: 2,
+    });
+  });
+
+  it('n\'existe que dans Comprendre', () => {
+    expect(lireEtat({ espace: 'outils', section: 'ajuster', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', section: 'ajuster', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'aujourdhui', section: 'ajuster', idx: 0 })).toEqual({
+      espace: 'aujourdhui',
+      idx: 0,
+    });
+  });
+
+  it('titre de page : « Ajuster mon patch » pour ajuster, le titre de la section pour les autres', () => {
+    expect(titrePage({ espace: 'comprendre', section: 'ajuster', idx: 1 })).toBe(`Ajuster mon patch — ${NOM_APP}`);
+    expect(titrePage({ espace: 'comprendre', section: 'limites', idx: 1 })).toBe(`Les limites — ${NOM_APP}`);
+    for (const { id, titre } of SECTIONS_PROTOCOLE) {
+      if (id === 'ajuster') continue;
+      expect(titrePage({ espace: 'comprendre', section: id, idx: 1 })).toBe(`${titre} — ${NOM_APP}`);
+    }
   });
 });
 

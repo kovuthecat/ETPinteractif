@@ -59,7 +59,7 @@ export function PatchQuarts({
   const patchsAffiches = Math.max(Math.ceil(total / quartsParPatch), 1);
   const nomAccessible = afficherChiffres
     ? undefined
-    : `${label ? `${label} : ` : ''}${quarts} quart${quarts === 1 ? '' : 's'} sur ${patchsAffiches * quartsParPatch}`;
+    : `${label ? `${label} : ` : ''}${quarts} quart${quarts === 1 ? '' : 's'} pris`;
 
   return (
     <div className={styles.patchBlock}>

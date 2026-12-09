@@ -7,6 +7,7 @@ import MesMotivations from './motivations/MesMotivations';
 import EcranTest from './profil/EcranTest';
 import MonProfil from './profil/MonProfil';
 import PatientSubstituts from './substituts/PatientSubstituts';
+import Protocole from './substituts/Protocole';
 import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
 import {
@@ -94,13 +95,21 @@ function PatientApp() {
         {nav.espace === 'aujourdhui' && (
           <Aujourdhui onEnvie={() => aller('outils')} onNoter={() => aller('parcours')} />
         )}
-        {nav.espace === 'comprendre' && (
-          <PatientSubstituts
-            forme={nav.forme ?? null}
-            onOpenForme={(forme) => ouvrir({ forme })}
-            onCloseForme={() => back(1)}
-          />
-        )}
+        {nav.espace === 'comprendre' &&
+          (nav.section ? (
+            <Protocole
+              section={nav.section}
+              onBack={() => back(1)}
+              onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+            />
+          ) : (
+            <PatientSubstituts
+              forme={nav.forme ?? null}
+              onOpenForme={(forme) => ouvrir({ forme })}
+              onCloseForme={() => back(1)}
+              onOpenSection={(section) => ouvrir({ section })}
+            />
+          ))}
         {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
         {nav.espace === 'outils' && !nav.motivations && (
           <PatientSituations

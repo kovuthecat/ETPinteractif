@@ -163,6 +163,84 @@
   line-height: 1.6;
 }
 
+/* Renvoi « cf. titration » dans le texte d'une fiche : un lien dans la phrase. */
+.lien {
+  display: inline;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-nav);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Bloc « Bien utiliser mes substituts » : six entrées, sous la grille des formes. */
+.protocole {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.protocoleTitre {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.protocoleListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sectionCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.sectionCard:hover,
+.sectionCard:focus-visible {
+  border-color: var(--color-confort);
+  box-shadow: var(--shadow-2);
+}
+
+.sectionTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitre {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.sectionAccroche {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
 @media (max-width: 480px) {
   .screen {
     padding: 20px 16px 32px;

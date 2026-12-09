@@ -1,15 +1,29 @@
-import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './PatientSubstituts.module.css';
 
 /**
- * La titration n'existe pas côté patient (reportée en V2) : on retire seulement le renvoi
- * « , cf. titration » du texte partagé avec la consultation, sans rien ajouter (c-7-3).
+ * Le texte partagé avec la consultation renvoie à la titration (« , cf. titration) ») : côté patient,
+ * ce renvoi devient un lien vers l'écran « Ajuster mon patch ». Le texte lu reste le même.
  */
-function sansRenvoiTitration(texte: string): string {
-  return texte.replace(/,\s*cf\. titration\)/, ')');
+const RENVOI_TITRATION = /^(.*?,\s*)(cf\. titration)(\).*)$/s;
+
+function ItemAvecRenvoi({ texte, onOuvrirAjuster }: { texte: string; onOuvrirAjuster: () => void }): ReactNode {
+  const trouve = RENVOI_TITRATION.exec(texte);
+  if (!trouve) return texte;
+  const [, avant, lien, apres] = trouve;
+  return (
+    <>
+      {avant}
+      <button type="button" className={styles.lien} onClick={onOuvrirAjuster}>
+        {lien}
+      </button>
+      {apres}
+    </>
+  );
 }
 
 interface PatientSubstitutsProps {
@@ -17,6 +31,8 @@ interface PatientSubstitutsProps {
   forme: string | null;
   onOpenForme: (forme: FormeId) => void;
   onCloseForme: () => void;
+  /** Ouvre une section du protocole (état porté par PatientApp, pour l'historique du navigateur). */
+  onOpenSection: (section: SectionId) => void;
 }
 
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
@@ -72,6 +88,7 @@ export default function PatientSubstituts({
   forme: formeOuverte,
   onOpenForme,
   onCloseForme,
+  onOpenSection,
 }: PatientSubstitutsProps) {
   const selectedForme = FORME_IDS.find((f) => f === formeOuverte) ?? null;
 
@@ -103,7 +120,9 @@ export default function PatientSubstituts({
           <h2 className={styles.panelTitle}>À éviter</h2>
           <ul className={styles.panelList}>
             {forme.erreurs.map((item, idx) => (
-              <li key={idx}>{sansRenvoiTitration(item)}</li>
+              <li key={idx}>
+                <ItemAvecRenvoi texte={item} onOuvrirAjuster={() => onOpenSection('ajuster')} />
+              </li>
             ))}
           </ul>
         </section>
@@ -133,6 +152,27 @@ export default function PatientSubstituts({
           </button>
         ))}
       </div>
+      <section className={styles.protocole}>
+        {/* à revalider (Thibault) : titre du bloc */}
+        <h2 className={styles.protocoleTitre}>Bien utiliser mes substituts</h2>
+        <ul className={styles.protocoleListe}>
+          {SECTIONS_PROTOCOLE.map((section) => (
+            <li key={section.id}>
+              <button
+                type="button"
+                className={styles.sectionCard}
+                onClick={() => onOpenSection(section.id)}
+              >
+                <span className={styles.sectionTexte}>
+                  <span className={styles.sectionTitre}>{section.titre}</span>
+                  <span className={styles.sectionAccroche}>{section.accroche}</span>
+                </span>
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
       {/* Questions sur la dépendance, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>
         <QuestionRepartie test="cds" />
