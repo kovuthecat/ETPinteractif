@@ -3,25 +3,21 @@
   "session": "P4/S1",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "6c2ba4ffe6f5b5dac6c248b6c6ed6519a1ac1cfabc7346048c5b2918f7679d77",
-  "nonSuivis": [
-    "src/content/tabac/controleTextes.ts",
-    "src/content/tabac/modulation.test.ts",
-    "src/content/tabac/modulation.ts"
-  ],
-  "date": "2026-12-09T21:25:06.873Z",
+  "empreinte": "ee96aa382eee83f66e70fd92a59d88696f7be210f315aa1fd36b950f5055b78c",
+  "nonSuivis": [],
+  "date": "2026-12-09T21:27:18.491Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7555
+      "dureeMs": 8315
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 2661
+      "dureeMs": 2935
     }
   ]
 }
