@@ -42,8 +42,8 @@ git log -1 --format=%H -- STATUS.md     # dernier commit touchant STATUS.md
 Passer l'intervalle `<sha>..HEAD` — plus `git status` si l'arbre de travail est sale — à
 **`resumeur-git`**. Il rend une ligne par fichier changé et les signaux notables ; le diff brut ne
 remonte jamais dans la conversation. Si un chemin ou une feature citée reste à localiser :
-**`explorateur`**. Rien d'autre ne se délègue ici, et rien d'autre ne se lit. Tout appel `Agent`
-porte `run_in_background: false` — sans lui, l'agent part en arrière-plan (`WORKFLOW.md` §5).
+**`explorateur`**. Rien d'autre ne se délègue ici, et rien d'autre ne se lit. Tout agent
+part en arrière-plan et notifie à sa fin : attendre cette notification avant de s'en servir (`WORKFLOW.md` §5).
 
 ## Étape 3 — Croiser, et signaler les écarts sans les gommer
 
@@ -53,9 +53,8 @@ a menti. On la **nomme**, on ne la répare pas en silence.
 | Symptôme | Ce que ça veut dire | À proposer |
 | --- | --- | --- |
 | Commits depuis la dernière écriture de `STATUS.md` (résumé `resumeur-git`) | `STATUS.md` ne décrit plus l'état réel | mise à jour de `STATUS.md`, avant toute nouvelle tâche |
-| Tâche `[~]`/en cours dans l'`index.md` sans commit ni diff correspondant | travail annoncé jamais fait, ou perdu | rouvrir la tâche, ou la repasser à faire |
-| Diff non commité dans l'arbre de travail | session interrompue avant son commit, ou vague verrouillée en cours (`WORKFLOW.md` §4b) | `/fin-de-tache` de la session interrompue (repère : le `S<k>.md` dont la zone contient les fichiers) ; la fin de plan seulement une fois toutes les sessions commitées |
-| `.claude/wave.lock` présent | vague parallèle jamais close | vérifier les sessions de la vague, puis clore |
+| Session `[ ]` dont le `S<k>.md` porte un bilan, ou des commits `Plan: P<n>/S<k>/` sans coche dans l'`index.md` | travail fait sans statut, ou statut jamais posé | cocher à la main, ou relancer le moteur (`prochaine-action.mjs P<n> --appliquer`) |
+| Diff non commité dans l'arbre de travail | session interrompue avant son commit | `/fin-de-tache` de la session interrompue (repère : le `S<k>.md` dont la zone contient les fichiers) ; la fin de plan seulement une fois toutes les sessions commitées |
 | `plans/P<n>/S<k>.echec.md` présent | une session a échoué et n'a jamais été reprise | `/reprendre-echec <chemin>` — il passe avant toute nouvelle tâche |
 | Plafond dépassé (signalé par le hook) | fichier de contexte relu et payé à chaque session | `/purge-contexte`, avant de reprendre |
 | `VALIDATION.md` non vide | N2 en attente côté utilisateur | le lui rappeler, ne pas trancher à sa place |

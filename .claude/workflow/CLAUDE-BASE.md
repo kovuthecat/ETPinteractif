@@ -1,14 +1,15 @@
 # CLAUDE-BASE.md
 
-Règles communes à tous les projets — source unique, importée par le CLAUDE.md de chaque
-projet ; ne pas copier. Chargé à **chaque** session : rester court.
+Règles communes à tous les projets — source unique, injectée au démarrage de chaque session
+par le hook `SessionStart` ; ne pas copier. Chargé à **chaque** session : rester court.
 
 ## Règles générales
 
 - Modifier le minimum de fichiers, garder le style existant, simplicité > cosmétique ; pas de
   refactor global, changement de stack ou dépendance sans validation (`CONVENTIONS.md`).
-- **Cadrage uniquement** (pas de plan existant) : `PROJECT_BRIEF.md` (produit), `ARCHITECTURE.md`
-  (écrans, UI), `DECISIONS.md` (registre, détail dans `docs/decisions/`), `PROJECT_MAP.md` (localisation).
+- **Cadrage uniquement** (pas de plan existant) : `PROJECT_BRIEF.md` (produit), `DESIGN_SPEC.md`
+  (écrans, UI ; `ARCHITECTURE.md` en secours s'il n'existe pas), `ARCHITECTURE.md` (technique),
+  `DECISIONS.md` (registre, détail dans `docs/decisions/`), `PROJECT_MAP.md` (localisation).
 - Instruction utile seulement sur un sous-ensemble de fichiers d'un projet → `.claude/rules/` de CE
   projet (règle scopée), pas une ligne ajoutée à `CLAUDE.md` (voir `CONVENTIONS.md`).
 
@@ -19,6 +20,14 @@ d'abord **ce que ça change et à quoi il le verra**, ensuite comment ; un terme
 une fois ; une recommandation énonce son revers. Ce n'est pas un cours sur l'outil, et ce qui est
 déjà écrit dans un fichier ne se recopie pas ici (`docs/decisions/2026-08-30-ecrire-pour-qui-decide.md`).
 
+## Maquettes
+
+Toute maquette (écran, planche, variantes à départager) se **publie en Artifact** et s'ouvre pour
+l'utilisateur sans qu'il le demande : jamais un fichier local seul, ni une description dans la
+conversation. Elle porte **ses choix dans la page** : cases à cocher près de chaque planche,
+recommandation pré-cochée et dite, remarques libres, bouton « Copier mes choix » qui rend le texte à
+coller dans la conversation. Source dans `design/maquettes/`, lien noté dans `DESIGN_SPEC.md`.
+
 ## Dépendances
 
 Jamais de dépendance ajoutée seul : à trancher dans le plan (« Modifier »), sinon → **STOP**.
@@ -26,8 +35,8 @@ Jamais de dépendance ajoutée seul : à trancher dans le plan (« Modifier »),
 ## Validation — trois niveaux
 
 - **N0 auto (bloque le commit)** : `build` + `typecheck` + tests du périmètre, par le script
-  `node .claude/workflow/bin/n0.mjs` (`plugin/bin/n0.mjs` en dépôt source) — **au premier plan,
-  comme toute commande**, jamais un agent. À créer si la tâche introduit de la logique testable ;
+  `node .claude/workflow/bin/n0.mjs` (`plugin/bin/n0.mjs` en dépôt source) — **comme toute
+  commande**, jamais un agent. À créer si la tâche introduit de la logique testable ;
   `—` (aucun test) justifié dans le plan. Nouveaux plans : preuve complète `--session P<n>/S<k>`
   commitée avec le code, vérifiée par le moteur avant de valider le PASS (`EXECUTANT.md`) ; index `Preuve N0 : non requise` →
   N0 sauté, bilan `N0 : — (non requise : <motif de sansCommande>)` (`EXECUTANT.md`). Piège du typecheck qui ne compile aucun fichier : gabarit
@@ -49,7 +58,7 @@ Relecture (contexte : `docs/decisions/2026-09-07-revue-orpheline.md`).
 ## Avant de coder
 
 Plan court (max 5 lignes) : objectif, fichiers, étapes, risques. Recherche précise et courte en direct ; déléguer les explorations larges
-(table des agents, premier plan = `run_in_background: false` explicite, `fork`, mémoire d'agent) — `WORKFLOW.md` §5. `/clear`
+(table des agents, attendre la notification de l'agent avant d'en dépendre, `fork`, mémoire d'agent) — `WORKFLOW.md` §5. `/clear`
 entre deux sessions, pour ne pas traîner le contexte de l'une dans l'autre (voie et mécanique §5b).
 
 **Session de plan (`S<k>.md`) ?** Lire d'abord `.claude/workflow/EXECUTANT.md`.

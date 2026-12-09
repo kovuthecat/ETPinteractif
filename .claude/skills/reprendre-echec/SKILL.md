@@ -37,15 +37,17 @@ arrêter le plan. Même procédure, trois différences :
   | remédiation d'environnement qui élargit les permissions ou exige un humain présent (Étape 1) | `DECISION` | ce n'est pas au workflow d'élargir ce que l'utilisateur a borné |
 
   Le motif dit laquelle. Le `.echec.md` mis à jour reste en place dans tous les cas sauf `PASS`.
-- **Le modèle et le budget viennent de `prochaine-action.mjs` (C2)** — la table nature → modèle et
+- **Le modèle et le budget viennent de `prochaine-action.mjs`** — la table nature → modèle et
   le calcul des tentatives restantes y sont câblés, pas ici. L'orchestrateur les applique sans les
   recalculer ; le `model` de ce frontmatter ne s'applique qu'à l'invocation manuelle.
 
 **Une tentative, ici comme en manuel** — ne pas boucler pour éviter de rendre un mauvais verdict.
 Ce qui a changé le 2026-09-13, c'est ce qui suit la tentative : `FAIL` n'est plus un cul-de-sac
 humain, c'est une entrée de l'action `enqueter` tant que le budget de la session le permet
-(`Tentatives :` du rapport). Le comptage appartient à l'orchestrateur, pas à cette skill : rendre
-le verdict juste suffit.
+(`Tentatives :` du rapport). Le budget lui-même est calculé par le moteur : il prend le **maximum**
+des valeurs écrites dans `Tentatives :` sur l'arbre de travail et sur toutes les versions commitées
+du rapport. La session de reprise ou d'enquête **incrémente** donc `Tentatives :` dans le rapport
+qu'elle met à jour (étapes 3 et 5 ci-dessous) — une reprise qui l'oublie n'est pas comptée.
 
 ## Mode enquête
 
@@ -59,7 +61,8 @@ bornée qui remplace une hypothèse morte par une hypothèse vivante ou nomme le
 
 Une session qui échoue écrit `plans/P<n>/S<k>.echec.md` **avant** de renvoyer son verdict, au
 gabarit exact et aux lignes mécaniques qu'`/orchestrer-plan` lit — annexe :
-`references/gabarit-echec.md`.
+`references/gabarit-echec.md`. Un arrêt sur un **choix** n'est pas un échec : il s'écrit dans
+`S<k>.question.md`, `references/gabarit-question.md`.
 
 ---
 
@@ -70,7 +73,7 @@ concernée** (pas les autres tâches du fichier). Point de départ, pas un plafo
 ouverte pour diagnostiquer (`EXECUTANT.md`) — ni l'`index.md` du plan ni le code ne sont interdits
 en soi, seule l'écriture reste bornée à la zone de la tâche. Ce qui demande de balayer plusieurs
 fichiers ou l'historique se délègue (`explorateur`, `resumeur-git`) plutôt que de se lire en direct,
-toujours avec `run_in_background: false` (`EXECUTANT.md`).
+toujours en attendant leur notification de fin avant de s'en servir (`EXECUTANT.md`).
 
 Rapport absent ou vide (session tuée avant de l'écrire) → le dire, et repartir de la tâche du
 `S<k>.md` comme si elle n'avait jamais été lancée, après avoir fait l'Étape 2 avec d'autant plus
@@ -84,7 +87,7 @@ de soin : c'est le cas où l'état laissé derrière est le moins connu.
   de lancement porte alors la preuve. Traiter la session comme une nature `exécution`, en partant de
   cette preuve : la vraie cause est ailleurs que là où la session l'a cherchée. (2) le prompt de
   lancement porte `Nature : prémisse` + `Auto : oui · option <m>` : la prémisse **n'a pas été
-  vérifiée** — `remedier()` a fait passer l'option avant la nature (C5). Appliquer l'option <m> de
+  vérifiée** — `remedier()` a fait passer l'option avant la nature. Appliquer l'option <m> de
   la section `## Issues` du rapport, ne jamais la présumer réfutée. En invocation **manuelle**, à
   l'inverse, la prémisse n'a été vérifiée par personne : la confronter au dépôt (déléguer à
   `explorateur`) avant de conclure quoi que ce soit, et n'aiguiller vers `/nouveau-plan` Étape 0 que
@@ -99,7 +102,12 @@ de soin : c'est le cas où l'état laissé derrière est le moins connu.
     bac à sable, un humain requis : `VERDICT: DECISION`, motif = la remédiation nommée, telle
     quelle. Ce n'est pas au workflow d'élargir ce que l'utilisateur a borné, et corriger du code ne
     servirait à rien. **Plus de `FAIL` ici** : un `FAIL` laisse croire à un problème de code et
-    déclenche une enquête qui ne trouvera rien.
+    déclenche une enquête qui ne trouvera rien. **Ta reprise est la seule** : le moteur ne relance
+    pas un échec d'environnement deux fois (`Tentatives : reprise=1`, ou même `Blocage :` que la
+    version commitée précédente → question à options, jamais une 2ᵉ reprise). Écris donc dans
+    `Blocage :` la commande refusée **telle quelle**, et lance tes propres commandes comme
+    `EXECUTANT.md` le dit (racine du dépôt, chemins relatifs, sans `cd` ni `&&`) : un refus de
+    permission venu de ta propre commande mal écrite se corrige, il ne se rapporte pas.
 - `exécution` (ou ligne absente) → Étapes 2 à 5, comme ci-dessous.
 
 ## Étape 2 — Vérifier l'état réel avant de toucher à quoi que ce soit
@@ -110,8 +118,6 @@ Le rapport dit ce que la session **croyait** avoir laissé. Le constater :
 - Un écart entre les deux est en soi un signal : la session s'est arrêtée plus tôt ou plus tard
   qu'elle ne le pense.
 - Si le rapport signale quelque chose à annuler, le faire **maintenant**, avant tout diagnostic.
-- `.claude/wave.lock` présent → la vague n'est pas close ; ne pas la clore ici, c'est le rôle de
-  `/fin-de-tache`.
 
 **Gate** : si l'état à annuler dépasse un `git checkout` d'un fichier (migration jouée, données
 écrites, artefact publié), **s'arrêter et rendre la main** (mode orchestré : `VERDICT: DECISION`,
@@ -129,10 +135,10 @@ mais une hypothèse du plan qui est fausse : vérité de référence erronée, c
 qui contredit l'attendu d'une gate. Un défaut mesuré qu'un correctif localisé lève (`WORKFLOW.md`
 §9a) **n'en est pas un** : corriger à l'Étape 4, sans extension.
 
-**Amendement avant extension (C5).** Avant de rendre la main vers `/nouveau-plan`, vérifier si la
+**Amendement avant extension.** Avant de rendre la main vers `/nouveau-plan`, vérifier si la
 prémisse tombée qualifie pour un amendement plutôt qu'une extension : **mesure commitée** de sa
 fausseté, objectif du plan **inchangé**, remède **dans la zone** de la tâche d'origine, aucun
-critère d'arrêt de C5 déjà touché (budget d'hypothèses non épuisé, pas de répétition). Les quatre
+critère d'arrêt (`WORKFLOW.md` §9a) déjà touché (budget d'hypothèses non épuisé, pas de répétition). Les quatre
 tenues ⇒ ce n'est ni une reprise à l'identique ni une extension : écrire l'amendement dans « Écarts
 au plan » du `S<k>.md` (commit séparé, repère `Amendement :`), puis continuer directement à
 l'Étape 4 — le relecteur juge après, `VERDICT: PASS` normal en sortie.
@@ -161,7 +167,7 @@ plus qu'une enquête en lecture seule.
    servir le plan** est une nouvelle tâche : la noter dans `TASKS.md`, ne pas la faire ici. Si elle
    déborde **en servant le plan**, c'est l'aiguillage de l'Étape 3 : `/nouveau-plan` en extension.
 2. **N0** : `node .claude/workflow/bin/n0.mjs` (`build` + `typecheck` + tests du périmètre) — un
-   script, pas un agent (C1), lancé **au premier plan** comme toute commande : c'est son verdict qui
+   script, pas un agent, lancé **au premier plan** comme toute commande : c'est son verdict qui
    décide de committer à l'Étape 5, et une reprise qui rend la main avant de le lire consomme son
    budget (`Tentatives :`) pour rien. Sans N0 vert, la session est toujours en échec — on ne remonte
    pas un PASS sur une intuition. Index `Preuve N0 : non requise` → N0 sauté, bilan
@@ -170,8 +176,12 @@ plus qu'une enquête en lecture seule.
 
 ## Étape 5 — Clore l'échec
 
-1. **Supprimer `plans/P<n>/S<k>.echec.md`** : le problème est résolu, le rapport devient faux. Git
-   garde la trace (`STATUS.md` §Ce qui casse ne porte que l'actuel).
+1. **Committer la correction et la preuve N0** (staging explicite, repère `Plan: P<n>/S<k>/T<m>` ; sous
+   `.claude/wave.lock`, `EXECUTANT.md` « Fin de tâche »). **Mode orchestré : ne supprime pas
+   `plans/P<n>/S<k>.echec.md`** — le rapport résolu devient faux, et c'est le moteur qui le retire
+   (`prochaine-action.mjs --appliquer`, un commit) dès qu'un commit de tâche le suit : un agent
+   d'arrière-plan n'a pas la permission `git rm` sous les autorisations d'un projet (mesure P20/S13). Hors orchestration, tu
+   peux le supprimer toi-même. Git garde la trace (`STATUS.md` §Ce qui casse ne porte que l'actuel).
 2. Passer la session à `[x]` dans l'`index.md` du plan, avec la date — statut à un seul endroit
    (`WORKFLOW.md` §4a).
 3. Dérouler `/fin-de-tache` pour la suite (contexte, N2, enchaînement).

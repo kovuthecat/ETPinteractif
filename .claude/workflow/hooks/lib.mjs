@@ -6,6 +6,7 @@ import { readFileSync, existsSync, readdirSync, mkdirSync, writeFileSync, openSy
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { basename, dirname, join, resolve } from 'node:path';
+import { analyserIndex } from '../bin/lire-index.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 
@@ -216,8 +217,8 @@ export function worktreeLie(cwd) {
 /** Racine de l'arbre de travail principal du dépôt — même appelé depuis un worktree lié, même
  *  quand `.git` y est un FICHIER (gitdir déplacé, cas de ~20 projets depuis le 2026-09-15,
  *  `docs/decisions/2026-09-24-revue-finale-et-regime-pro.md` point 1). `null` si elle ne peut pas
- *  être établie avec certitude — jamais une racine devinée : c'est `vagueParallele` qui traduit
- *  ce `null` en refus par défaut, pas cette fonction.
+ *  être établie avec certitude — jamais une racine devinée : ce sont les hooks qui traduisent
+ *  ce `null` en refus par défaut (`racineIntrouvable`), pas cette fonction.
  *
  *  - Hors worktree lié (arbre principal, `.git` dossier OU fichier) : `--show-toplevel` suffit,
  *    et résout correctement le cas du gitdir déplacé (contrairement à `dirname(--git-common-dir)`,
@@ -242,19 +243,11 @@ export function racineDepot(cwd) {
 }
 
 /** Vrai si `racineDepot` ne peut pas établir la racine (worktree lié d'un dépôt à `.git`
- *  déplacé) — utilisé par `pretooluse-git.mjs` pour distinguer ce cas, dans son message de refus,
- *  d'une vague parallèle ordinaire. */
+ *  déplacé) : une racine inconnue ne peut rien garantir, donc refus par défaut de commit et de push
+ *  (`pretooluse-git.mjs`, décision du 2026-09-24, point 1), hooks de fin et d'ouverture de session
+ *  muets sur ce qui suppose un dépôt lisible. */
 export function racineIntrouvable(cwd) {
   return racineDepot(cwd) === null;
-}
-
-/** `true` aussi bien sous `.claude/wave.lock` que lorsque la racine du dépôt est introuvable : une
- *  racine inconnue ne peut pas être vérifiée pour un verrou, donc refus par défaut — comme si le
- *  verrou était posé (décision du 2026-09-24, point 1). */
-export function vagueParallele(cwd) {
-  const racine = racineDepot(cwd);
-  if (racine === null) return true;
-  return existsSync(join(racine, '.claude', 'wave.lock'));
 }
 
 /** Marqueur temporaire propre à une session (garde anti-boucle du Stop, repère HEAD du
@@ -357,15 +350,14 @@ export function familleModele(valeur) {
 }
 
 /** Table BRUTE de toutes les sessions déclarées dans `plans/P<n>/index.md`, cochées ou non :
- *  `[{plan, session, modele, effort, statutBrut}]`. Partagée par `sessionsOuvertes` (qui filtre
+ *  `[{plan, session, modele, effort, statutBrut, statut, zone, clos}]`. Partagée par `sessionsOuvertes` (qui filtre
  *  sur `[ ]`) et `revuesManquantes` (qui a besoin de l'Effort d'une session quel que soit son
  *  statut — une session `low` reste exemptée de revue même une fois cochée, T2/P10/S1) : une seule
  *  lecture de la table, jamais deux parseurs à tenir synchronisés.
  *
- *  Colonnes attendues : Session, Tâches, Titre, Modèle, Effort, Env., Dépend de, Zone, Statut ;
- *  une ligne qui n'a pas cette forme est ignorée. `effort` normalisé comme dans
- *  `plugin/bin/prochaine-action.mjs` (emphase markdown retirée, minuscules) — les deux scripts
- *  doivent lire le même effort pour la même cellule.
+ *  Lecture déléguée à `bin/lire-index.mjs`, le lecteur unique : une ligne qui n'a pas la forme du
+ *  squelette (neuf colonnes, Session en tête) est ignorée ; `effort` normalisé par lui (emphase
+ *  markdown retirée, minuscules) comme pour le moteur et le vérificateur.
  *
  *  Tolérant de bout en bout : racine introuvable, dossier absent, table mal formée, fichier
  *  illisible → tableau vide. Ce qui s'appuie dessus signale un écart, il n'invente jamais une
@@ -392,20 +384,19 @@ function toutesLesSessions(cwd) {
     } catch {
       continue;
     }
-    const clos = /^Clos\s*:/m.test(contenu);
-    for (const ligne of contenu.split('\n')) {
-      if (!ligne.trim().startsWith('|')) continue;
-      const cellules = ligne.split('|').slice(1, -1).map((c) => c.trim());
-      if (cellules.length < 9) continue;
-      const session = /\b(S\d+)\b/.exec(cellules[0]);
-      if (!session) continue;
+    // Le lecteur unique (`bin/lire-index.mjs`, vendoré à côté de hooks/) : même table, mêmes colonnes
+    // par position, même statut que le moteur et le vérificateur.
+    const lu = analyserIndex(contenu);
+    for (const l of lu.sessions) {
       out.push({
         plan,
-        session: session[1],
-        modele: cellules[3],
-        effort: cellules[4].replace(/[`*]/g, '').trim().toLowerCase(),
-        statutBrut: cellules[8],
-        clos,
+        session: l.session,
+        modele: l.modele,
+        effort: l.effort,
+        statutBrut: l.statutBrut,
+        statut: l.statut,
+        zone: l.zone,
+        clos: lu.aLigneClos,
       });
     }
   }
@@ -423,7 +414,7 @@ export function sessionsOuvertes(cwd) {
   return toutesLesSessions(cwd)
     // `[ ]` = reste à faire. `[x]`, `[x]!` (revue à bloquant, §4a), `[~]`, l'en-tête et le
     // séparateur sont hors sujet. Un plan `Clos :` n'a plus rien à faire, abandons compris.
-    .filter((s) => !s.clos && /\[\s\]/.test(s.statutBrut))
+    .filter((s) => !s.clos && s.statut === 'a-faire')
     .map(({ plan, session, modele, effort }) => ({ plan, session, modele, effort }));
 }
 
@@ -436,6 +427,81 @@ export function prochaineSession(cwd) {
   if (ouvertes.length === 0) return null;
   const plus = Math.max(...ouvertes.map((s) => Number(s.plan.slice(1))));
   return ouvertes.find((s) => s.plan === `P${plus}`) ?? null;
+}
+
+// ── Voie express (P20/S9/T13) ────────────────────────────────────────────────────────────────────
+// Un commit dont le message porte une ligne `Express : <cause en une ligne>` tient lieu de fichier
+// de suivi (hook Stop) ; le hook git le REFUSE au moment du commit quand le diff indexé sort des
+// bornes ci-dessous (décision du 2026-10-14, § Voie express). Seuils et listes : ceux de la décision.
+
+export const LIMITES_EXPRESS = { lignes: 150, fichiers: 8 };
+
+/** Cause d'une mention `Express : <cause>` dans un texte (message de commit, ou la commande qui le
+ *  porte : `-m "Express : …"`, heredoc, here-string), ou `null`. La mention commence une ligne — ou un
+ *  message cité (`-m "…"`) — : `fix: voir Express : x` n'en est pas une. */
+export function causeExpress(texte) {
+  const m = /(?:^|\n|["'])[ \t]*Express[ \t]*:[ \t]*(\S[^\n]*)/.exec(String(texte ?? ''));
+  if (!m) return null;
+  const cause = m[1].replace(/["'\s]+$/, '').trim();
+  return cause || null;
+}
+
+const MANIFESTES = new Set([
+  'package.json', 'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml',
+  'bun.lock', 'bun.lockb', 'deno.json', 'deno.lock',
+  'pyproject.toml', 'poetry.lock', 'pipfile', 'pipfile.lock', 'uv.lock', 'setup.py',
+  'cargo.toml', 'cargo.lock', 'go.mod', 'go.sum', 'gemfile', 'gemfile.lock',
+  'composer.json', 'composer.lock', 'pom.xml', 'build.gradle', 'build.gradle.kts',
+  'settings.gradle', 'settings.gradle.kts', 'gradle.lockfile', 'packages.config',
+  'packages.lock.json', 'directory.packages.props', 'mix.exs', 'mix.lock',
+  'pubspec.yaml', 'pubspec.lock', 'podfile', 'podfile.lock', 'package.swift', 'package.resolved',
+]);
+
+/** Manifeste ou lockfile de dépendances ? (par nom de fichier, quel que soit le dossier) */
+export function estManifesteDependances(chemin) {
+  const base = String(chemin).replaceAll('\\', '/').split('/').pop().toLowerCase();
+  return MANIFESTES.has(base) || /^requirements[\w.-]*\.txt$/.test(base) || /\.(?:cs|fs|vb)proj$/.test(base);
+}
+
+/** Zones « modifiées » des sessions NON cochées des plans SANS `Clos :` — la réunion des colonnes
+ *  « Zone modifiée » lues par le lecteur d'index (`lire-index.mjs`). Un chemin entre backticks par
+ *  entrée ; `—` ou une zone sans backtick n'en donne aucune. Tolérant : tout échec → `[]`. */
+export function zonesOuvertes(cwd) {
+  const zones = new Set();
+  for (const s of toutesLesSessions(cwd)) {
+    if (s.clos || s.statut === 'fait' || s.statut === 'fait-bloquant') continue;
+    for (const m of String(s.zone ?? '').matchAll(/`([^`]+)`/g)) {
+      const z = m[1].trim().replaceAll('\\', '/').replace(/^\.\//, '').replace(/\/\*{1,2}$/, '/');
+      if (z && !/[*?<>{}]/.test(z)) zones.add(z);
+    }
+  }
+  return [...zones];
+}
+
+/** Le fichier est-il couvert par une zone (fichier exact, ou répertoire qui le contient) ? */
+export function dansUneZone(fichier, zones) {
+  const f = String(fichier).replaceAll('\\', '/').replace(/^\.\//, '');
+  return zones.find((z) => (z.endsWith('/') ? f.startsWith(z) : f === z || f.startsWith(`${z}/`))) ?? null;
+}
+
+/** Cause express de la session : première mention `Express :` dans `depuis..HEAD` (repère HEAD du
+ *  SessionStart), à défaut de repère dans le seul commit HEAD. Rend `{ cause, fichiers }` — les
+ *  fichiers de TOUS les commits express — ou `null`. Ne lève jamais. */
+export function commitsExpress(cwd, depuis) {
+  const shas = (git(cwd, 'log', '--format=%H', depuis ? `${depuis}..HEAD` : '-1') || '')
+    .split('\n').map((l) => l.trim()).filter(Boolean);
+  let cause = null;
+  const fichiers = new Set();
+  for (const sha of shas) {
+    const c = causeExpress((git(cwd, 'log', '-1', '--format=%B', sha) || '')
+      .split('\n').filter((l) => /^\s*Express\s*:/.test(l)).join('\n'));
+    if (!c) continue;
+    cause ??= c;
+    for (const f of (git(cwd, 'diff-tree', '--no-commit-id', '--name-only', '-r', '--root', sha) || '').split('\n')) {
+      if (f.trim()) fichiers.add(f.trim().replaceAll('\\', '/'));
+    }
+  }
+  return cause ? { cause, fichiers: [...fichiers] } : null;
 }
 
 /** Session lancée par une tâche planifiée ? Le transcript porte, en tête, un enregistrement

@@ -1,5 +1,50 @@
 # MIGRATION.md — remplacé par la skill `/migrer-projet`
 
+## Vers 0.69.1
+
+Synchroniser via `/maj-workflow`. Rien à faire dans le projet : la règle « Maquettes » de
+`CLAUDE-BASE.md` (publication en Artifact, choix à cocher dans la page) s'applique dès la session
+suivante.
+
+## Vers 0.69.0
+
+Synchroniser via `/maj-workflow`, puis lire ce qui suit.
+
+- **Nouvelle question à chaque `/nouveau-plan`** : sessions parallèles activées ou désactivées. Ta
+  réponse s'inscrit en tête d'index (`Parallèle : oui | non`). Un plan sans cette ligne reste en série,
+  comme avant.
+- **Projets dont `.git` est un fichier** (déplacé dans `.gitdirs`) : le parallèle y repasse en série,
+  avec la raison au lancement, car la copie isolée est refusée. Pour l'avoir, lancer une fois depuis
+  Templates `node plugin/bin/rapatrier-git.mjs` (liste), puis `--appliquer <projet>`. L'original reste
+  dans `.gitdirs` comme sauvegarde. Le script ne se lance pas seul : la note le dit, il faut le lancer.
+- **Coût du parallèle** : chaque copie réinstalle ses dépendances, de l'ordre de 5 s et 100 Mo par
+  session sur un petit projet, à multiplier par le nombre de sessions de la vague.
+- **`validation-humaine` écrite hors du gras** : désormais lue et signalée par `verifier-plan`.
+- **Identifiants `T-063` reconnus** ; `--lever-bloquant` (lève un bloquant mécanique quand une décision
+  écrite le justifie) ; `incident.mjs` écrit l'en-tête d'un incident.
+- **Agents en arrière-plan** : le paramètre d'outil est retiré de l'outil `Agent` ; tout agent part en
+  arrière-plan, et on attend sa notification avant tout geste qui en dépend.
+- **Gabarit de permissions complété** : `.claude/settings.json` peut être signalé DÉRIVE au
+  `/maj-workflow` si tu l'as modifié localement.
+
+## Vers 0.67.0
+
+Synchroniser via `/maj-workflow`, puis lire ce qui suit. Rien d'autre à faire côté projet.
+
+- **Plus de parallèle** : un plan qui porte « parallélisable » s'exécute en séquentiel, une session
+  après l'autre. Le verrou de vague (`wave.lock`) n'existe plus.
+- **Plus d'agents `session-<effort>`** : supprimés au prochain `/maj-workflow`. Le moteur porte
+  l'effort directement dans l'appel d'agent.
+- **`pastille` ignoré avec avertissement** : le mot n'arrête plus rien. Un plan ouvert qui le porte
+  continue ; l'avertissement le signale. **ebm-msp-v2/P14** est le seul plan ouvert concerné (sessions
+  S3 à S13, lignes « en clair » et bandeaux « conversation principale ») : ses arrêts passent désormais
+  par l'arrêt relayé. Le plan n'a pas à être réécrit.
+- **Commandes sans `cd`, gabarit de permissions élargi aux lectures seules** : vérifier
+  `.claude/settings.json` au `/maj-workflow` ; il est signalé DÉRIVE s'il a été modifié localement.
+- **Voie express** : un petit changement (moins de 150 lignes et 8 fichiers, hors dépendances,
+  `n0.json` et zone d'un plan ouvert) se committe sans plan, avec la mention `Express :` dans le
+  message ; un script en tient le bilan.
+
 ## Vers 0.48.0
 
 Synchroniser le workflow via `/maj-workflow`. Les nouvelles sessions utilisent des listes
@@ -54,10 +99,10 @@ comportements de `prochaine-action.mjs`, qui arrivent par la synchronisation. Tr
 
 ## Vers 0.40.0
 
-Une mise à jour ordinaire pour tout projet vendoré : les quatre agents `session-<effort>` arrivent
-par `sync-workflow.mjs`, et chaque session tourne désormais à son effort écrit. **Réserve** : un
-projet qui exporte `CLAUDE_CODE_EFFORT_LEVEL` dans son environnement gardera la variable
-prioritaire sur le frontmatter des agents — le mécanisme y restera sans effet, sans erreur.
+Une mise à jour ordinaire pour tout projet vendoré : chaque session tourne désormais à son effort
+écrit. *Remplacé ensuite (P20/S2) : les agents `session-<effort>` sont retirés, le champ `agent` du
+moteur porte `{ subagent_type: "general-purpose", model, effort }` et l'effort se passe à l'outil
+`Agent` — plus de réserve sur le frontmatter.*
 
 ## Vers 0.39.0
 

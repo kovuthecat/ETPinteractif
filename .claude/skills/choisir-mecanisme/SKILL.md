@@ -95,8 +95,8 @@ oubliée une fois · le déclencheur est mécanique (avant commit, après éditi
 
 **Agent plutôt que le faire soi-même quand** : la tâche est mécanique et répétitive · sa sortie
 brute (logs, recherche large, lecture de code volumineuse) polluerait le contexte principal sans
-valeur ajoutée à y garder · le résultat attendu est un résumé court, pas le détail brut. Lancé
-avec `run_in_background: false` quand la suite attend sa conclusion (`WORKFLOW.md` §5).
+valeur ajoutée à y garder · le résultat attendu est un résumé court, pas le détail brut. Sa
+notification de fin s'attend avant tout geste qui dépend de sa conclusion (`WORKFLOW.md` §5).
 
 **NE PAS utiliser de MCP quand** : une simple CLI ou un appel API direct suffit · l'intégration est
 utilisée une seule fois · le service n'a pas besoin d'état ou de contexte structuré entre appels ·
@@ -119,7 +119,7 @@ un wrapper MCP ajouterait de la complexité sans bénéfice récurrent.
 7. Classer chaque proposition A (gain fort/complexité faible, à faire en premier) / B (gain
    net/complexité modérée, si l'usage le justifie) / C (gain marginal, ne pas implémenter par
    défaut) / D (sur-ingénierie, à rejeter explicitement).
-8. **Coût de contexte mesuré** (mesure A1) : `/context` dans une session neuve — part de
+8. **Coût de contexte mesuré** : `/context` dans une session neuve — part de
    `CLAUDE.md`, des skills, des serveurs MCP. Scoper les MCP au projet (`.mcp.json`, `/mcp`), couper
    ceux sans rapport ; `/doctor` (≥ 2.1.206) propose des coupes dans `CLAUDE.md`.
 

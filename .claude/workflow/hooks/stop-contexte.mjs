@@ -1,6 +1,8 @@
 // Hook Stop — garde-fou de fin de session.
 // Quatre vérifications mécaniques (cf. WORKFLOW.md §7, C3) :
 //   1. du code a été modifié mais aucun fichier de suivi ne l'a été → /fin-de-tache non déroulée ;
+//      Exception — voie express : un commit de la session portant `Express : <cause>` dispense de suivi
+//      les fichiers qu'il a livrés (P20/S9/T13) ; ses bornes sont refusées au commit, pas ici ;
 //   2. une session de plan a commité du code sans laisser trace de sa revue — aucun commit n'a
 //      ajouté S<k>.revue.md (git seul juge, plus de repère `Revues:`) → revue jamais lancée ;
 //   3. gate de push (C3) : commits d'avance sur l'amont, fichier suivi modifié non commité, ou
@@ -12,13 +14,11 @@
 // orchestrateur enchaîne des dizaines de tours, et le même rappel à chacun n'informait plus
 // personne, il polluait.
 //
-// Sous `.claude/wave.lock`, les vérifications 1 à 3 n'ont pas d'objet : les sessions d'une vague
-// parallèle laissent leur diff dans l'arbre sans committer (WORKFLOW.md §4b), et la revue ne peut
-// pas précéder des commits qui n'existent pas encore ; la règle de push elle-même est suspendue
-// (C3). Les signaler là était le fonctionnement normal relu comme un manquement, à chaque tour de
-// l'orchestrateur. Seuls les plafonds restent.
+// Racine du dépôt introuvable (worktree lié d'un dépôt à `.git` déplacé, `racineIntrouvable`) : les
+// vérifications 1 à 3 n'ont pas d'objet — commit et push y sont refusés par défaut
+// (`pretooluse-git.mjs`). Seuls les plafonds restent.
 //
-// Exemptions de la gate de push (C3) : pas de remote · vague en cours · remote injoignable (hors
+// Exemptions de la gate de push (C3) : pas de remote · racine introuvable · remote injoignable (hors
 // ligne, signalé en avertissement non bloquant, jamais un blocage).
 //
 // Session planifiée (lancée par une tâche planifiée — `estSessionPlanifiee`) : mêmes vérifications,
@@ -31,8 +31,8 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync, rmSync, statSync } 
 import {
   lireEntree, repertoireProjet, estUnDepot, fichiersModifies, fichiersSuivisModifies,
   depassements, estFichierDeSuivi, lirePlafonds, repondre, riendafaire,
-  vagueParallele, repereSession, revuesManquantes, estSessionPlanifiee,
-  git, etatAmont, aUnRemote, brancheCourante,
+  racineIntrouvable, repereSession, revuesManquantes, estSessionPlanifiee,
+  git, etatAmont, aUnRemote, brancheCourante, commitsExpress,
 } from './lib.mjs';
 
 const entree = await lireEntree();
@@ -40,36 +40,22 @@ const cwd = repertoireProjet(entree);
 
 if (!estUnDepot(cwd)) riendafaire();
 
-const sousVerrou = vagueParallele(cwd);
+const sansRacine = racineIntrouvable(cwd);
 const planifiee = estSessionPlanifiee(entree.transcript_path);
 const problemes = [];
 // Avertissements non bloquants : jamais de blocage dessus (réseau injoignable — exemption C3),
-// seulement un signal. Ne peut être peuplé que hors vague (le contrôle de push y est suspendu).
+// seulement un signal. Ne peut être peuplé que racine connue (le contrôle de push est suspendu sans elle).
 const avertissements = [];
 
-if (!sousVerrou) {
+if (!sansRacine) {
   const { fichiersDeSuivi } = lirePlafonds();
-  // `.claude/` n'est ni du code ni du suivi (wave.lock, settings, launch.json) : hors comptage.
+  // `.claude/` n'est ni du code ni du suivi (settings, launch.json) : hors comptage.
   const modifies = fichiersModifies(cwd).filter((f) => !f.startsWith('.claude/'));
   const code = modifies.filter((f) => !estFichierDeSuivi(f, fichiersDeSuivi));
   const suivi = modifies.filter((f) => estFichierDeSuivi(f, fichiersDeSuivi));
 
-  if (code.length > 0 && suivi.length === 0) {
-    const apercu = code.slice(0, 5).join(', ') + (code.length > 5 ? `, … (${code.length} au total)` : '');
-    problemes.push(
-      `**Fin de session non consignée.** ${code.length} fichier(s) modifié(s) (${apercu}) ` +
-      `sans qu'aucun fichier de suivi (statut dans plans/, STATUS.md, VALIDATION.md) ne soit touché. ` +
-      `Déroule la skill /fin-de-tache avant de rendre la main.`
-    );
-  }
-
-  // Revue de session : le dépôt du `.revue.md` est inconditionnel (`Bloquant : 0` quand il n'y a rien
-  // à dire), donc un fichier absent que rien ne justifie ne veut dire qu'une chose — la revue n'a pas
-  // tourné. Le mode d'échec est silencieux par construction : la revue lancée en arrière-plan en
-  // dernier geste tourne vraiment, mais son retour arrive dans un tour que plus personne ne lit
-  // (docs/decisions/2026-09-07-revue-orpheline.md). Sans ce contrôle, un plan entier se clôt sans
-  // qu'aucune relecture n'ait été déposée. La seule absence légitime est celle du tri de clôture, qui
-  // verse la revue dans TASKS.md puis la supprime — elle se déclare par un repère `Revues:`.
+  // Repère HEAD de la session (SessionStart) : sert à la voie express (règle 1) et au contrôle des
+  // revues (règle 2).
   let repereHead = null;
   let debutSession = null;
   try {
@@ -80,6 +66,30 @@ if (!sousVerrou) {
     }
   } catch { /* repère illisible : contrôle désactivé, jamais de faux positif */ }
 
+  // Voie express (P20/S9/T13) : un commit de la session portant `Express : <cause>` tient lieu de
+  // fichier de suivi pour les fichiers qu'il a livrés (ce qui en reste modifié : formatage après coup,
+  // retouche). Un autre fichier de code modifié, lui, reste à consigner. Les bornes de la voie
+  // (150 lignes, 8 fichiers, dépendances, zone de plan ouvert) sont refusées AU COMMIT, par
+  // `pretooluse-git.mjs` ; ici on n'accepte que la mention.
+  const express = commitsExpress(cwd, repereHead);
+  const codeSansExpress = express ? code.filter((f) => !express.fichiers.includes(f)) : code;
+
+  if (codeSansExpress.length > 0 && suivi.length === 0) {
+    const apercu = codeSansExpress.slice(0, 5).join(', ') + (codeSansExpress.length > 5 ? `, … (${codeSansExpress.length} au total)` : '');
+    problemes.push(
+      `**Fin de session non consignée.** ${codeSansExpress.length} fichier(s) modifié(s) (${apercu}) ` +
+      `sans qu'aucun fichier de suivi (statut dans plans/, STATUS.md, VALIDATION.md) ne soit touché. ` +
+      `Déroule la skill /fin-de-tache avant de rendre la main.`
+    );
+  }
+
+  // Revue de session : le dépôt du `.revue.md` est inconditionnel (`Bloquant : 0` quand il n'y a rien
+  // à dire), donc un fichier absent que rien ne justifie ne veut dire qu'une chose — la revue n'a pas
+  // tourné. Le mode d'échec est silencieux par construction : la revue lancée en arrière-plan en
+  // dernier geste tourne vraiment, mais son retour arrive dans un tour que plus personne ne lit
+  // (docs/decisions/2026-09-07-revue-orpheline.md). Sans ce contrôle, un plan entier se clôt sans
+  // qu'aucune relecture n'ait été déposée. Le tri de clôture verse la revue dans TASKS.md puis supprime le
+  // fichier : ce n'est pas une absence, git retrouve le commit qui l'avait ajouté (aucun repère `Revues:`).
   for (const ref of revuesManquantes(cwd, repereHead, debutSession)) {
     problemes.push(
       `**Revue de session absente ou incomplète — ${ref}.** Des commits de cette session portent du code sous ` +
@@ -87,7 +97,7 @@ if (!sousVerrou) {
       `Si la revue n'a pas tourné : lance l'agent \`relecteur-session\` AU PREMIER PLAN ` +
       `(/fin-de-tache, « Relecture de session ») — il dépose le fichier ; le parent le committe. Si ` +
       `cette session n'a pas l'outil Agent (sous-agent orchestré) : dis-le en une ligne, ` +
-      `l'orchestrateur la lance après collecte (/orchestrer-plan Étape 2).`
+      `l'orchestrateur la lance après collecte (/orchestrer-plan, action \`relire\`).`
     );
   }
 
@@ -207,17 +217,16 @@ const memoriser = () => {
   }
 };
 
-// Vague parallèle en cours : seuls les plafonds parviennent ici, et ils appartiennent à la fin de
-// plan (/fin-de-tache puis /purge-contexte), pas à la session courante — rappel non bloquant, une
-// fois. La condition est mécanique : ne pas la laisser à la charge du modèle, qui devrait sinon
-// plaider « c'est volontaire » en prose contre ce hook.
-if (sousVerrou) {
+// Racine introuvable : seuls les plafonds parviennent ici — rappel non bloquant, une fois. La
+// condition est mécanique : ne pas la laisser à la charge du modèle, qui devrait sinon plaider
+// « c'est volontaire » en prose contre ce hook.
+if (sansRacine) {
   if (dejaSignale === empreinte) riendafaire();
   memoriser();
   repondre({
     systemMessage:
-      `⚠ Vague parallèle en cours (\`.claude/wave.lock\`) — rappel NON bloquant :\n- ${problemes.join('\n- ')}\n` +
-      `À traiter en fin de plan, via /fin-de-tache puis /purge-contexte.${suffixeAvertissements}`,
+      `⚠ Racine du dépôt introuvable — rappel NON bloquant :\n- ${problemes.join('\n- ')}\n` +
+      `À traiter depuis l'arbre principal, via /fin-de-tache puis /purge-contexte.${suffixeAvertissements}`,
   });
 }
 
@@ -253,6 +262,6 @@ repondre({
   decision: 'block',
   reason:
     `Avant de rendre la main :\n- ${problemes.join('\n- ')}\n\n` +
-    `Si c'est volontaire (session d'exploration, vague parallèle en cours), dis-le explicitement ` +
+    `Si c'est volontaire (session d'exploration), dis-le explicitement ` +
     `et arrête-toi — ce garde-fou ne se redéclenchera pas.${suffixeAvertissements}`,
 });

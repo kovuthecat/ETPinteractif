@@ -42,7 +42,7 @@ serveur écoute : `preview_logs` montre son bandeau « ready », `read_network_r
 navigation refusée → mode B, une ligne N1 au bilan, et on continue** : un seul essai, puis basculer
 en mode B et écrire dans le bilan de session (`/fin-de-tache` point 3) la ligne « `N1 S<k> : à faire
 — <écran>` ». Une session orchestrée qui conclut `PASS` avec cette ligne l'ajoute aussi à son
-`MOTIF` final (« N1 S<k> : à faire — <écran> ») — c'est ce que `/orchestrer-plan` Étape 3 relaie.
+`MOTIF` final (« N1 S<k> : à faire — <écran> ») — c'est ce que le rapport final de `/orchestrer-plan` relaie.
 
 ## Mode A — Navigateur in-app (Desktop)
 
@@ -58,14 +58,29 @@ en mode B et écrire dans le bilan de session (`/fin-de-tache` point 3) la ligne
    }
    ```
 
-2. **Naviguer** vers l'écran concerné par la tâche (`navigate`).
+   **Refus « No server named … »** dont la liste de serveurs ne contient pas l'entrée du projet
+   (serveurs d'autres projets) : la session est ouverte sur le mauvais dossier, Desktop lit le
+   `launch.json` du **dossier ouvert**, pas celui du projet. Le dire en une ligne et **proposer à
+   l'utilisateur** l'entrée à ajouter au `launch.json` du dossier ouvert (nom, commande, port tirés du
+   `launch.json` du projet) — ne jamais écrire soi-même dans un `launch.json` hors du projet. Un seul
+   essai : sans réponse, mode B, une ligne N1 au bilan comme pour les autres refus
+   (shibari-player 2026-10-24, extension-firefox 2026-11-04).
+
+2. **Fixer la taille, puis naviguer** : `resize_window { width: 1280, height: 800 }`, puis
+   `navigate` vers l'écran concerné par la tâche. Volet du navigateur masqué (sous-agent, session
+   liée, Remote Control), la taille par défaut est nulle : `read_page` rend « Viewport: 0x0 » sur une
+   page pourtant chargée (incident `2026-10-18-read-page-vide-volet-masque`). L'app efface la taille
+   à chaque fin de tour : la reposer à chaque tour qui relève.
 3. **Relever** — dans cet ordre, en s'arrêtant au premier échec bloquant :
    - `read_console_messages` (`onlyErrors: true`) → **aucune erreur**.
    - `read_page` → les textes/éléments attendus de la tâche sont **présents** (c'est ce qui attrape
-     les écrans blancs et les composants qui ne montent pas).
+     les écrans blancs et les composants qui ne montent pas). **« Viewport: 0x0 » n'est pas un écran
+     blanc** : c'est une mesure impossible. Reposer la taille et relire une fois. Si c'est encore
+     0x0, juger la présence sur `get_page_text`, en le notant au bilan.
    - `read_network_requests` → **aucun 4xx/5xx** sur les appels de l'écran.
-   - `resize_window` mobile (375×812) puis desktop → **pas de débordement horizontal**,
-     à ne faire que si la tâche touchait la mise en page.
+   - `resize_window` mobile (375×812) puis retour à 1280×800 → **pas de débordement horizontal**,
+     à ne faire que si la tâche touchait la mise en page. En fin de relevé, `resize_window
+     { preset: "desktop" }` rend la taille du volet.
 4. **Interagir** seulement si la tâche portait sur une interaction : `computer` (clic/saisie) ou
    `form_input`, puis `read_page` pour confirmer l'effet.
 5. **Capture** (`computer` `screenshot`) **uniquement** si un constat visuel doit être montré à
@@ -102,9 +117,7 @@ N2 (jugement) :
 ```
 
 Puis **consigner uniquement la partie N2 dans `VALIDATION.md`** (bloc par écran, cf. l'en-tête du
-fichier) — **sous `.claude/wave.lock`, le N2 va dans le `S<k>.md`, pas dans `VALIDATION.md`**
-(`plugin/skills/fin-de-tache/references/vague-parallele.md`, point 2). La partie N1 reste dans la
-réponse : soit l'utilisateur la déroule tout de suite, soit la session est rejouée depuis Desktop.
+fichier). La partie N1 reste dans la réponse : soit l'utilisateur la déroule tout de suite, soit un navigateur in-app est ouvert (Claude Code Desktop) et l'écran est rejoué.
 
-> Une session dont la validation N1 est structurante (nouvel écran, refonte de mise en page) gagne
-> à être lancée depuis Desktop. C'est ce que déclare la colonne **Env.** de l'`index.md` du plan.
+> Une session dont la validation N1 est structurante (nouvel écran, refonte de mise en page) déclare
+> `Environnement : Desktop (navigateur requis)` dans le bandeau de sa fiche.

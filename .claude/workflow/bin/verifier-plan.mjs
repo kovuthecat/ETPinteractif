@@ -4,6 +4,13 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { analyserIndex, parseTaches, recoupementsDeZones } from './lire-index.mjs';
+
+// Plafonds de taille d'une fiche de session (P20/S9/T14 ; mesure sur P16-P19 : bandeaux de 12 à 16
+// lignes, fiches de 76 à 276 lignes, médiane 150). Des AVERTISSEMENTS, jamais un écart : une fiche
+// longue justifiée (P19/S6) reste valide.
+const BANDEAU_MAX = 6;
+const FICHE_MAX = 200;
 
 const racine = process.cwd();
 const plan = process.argv.find(x => /^P\d+$/.test(x));
@@ -11,20 +18,20 @@ const json = process.argv.includes('--json');
 const extension = process.argv.includes('--extension');
 const erreurs = [];
 const signaler = (session, controle, motif) => erreurs.push({ session, controle, motif });
+// Avertissements : jamais un écart, le plan reste valide.
+const avertissements = [];
 try {
   if (!plan) throw new Error('indiquer P<n>');
   // Fins de ligne CRLF (plan réécrit sous Windows) ramenées à LF : sans quoi `$` ne correspond plus
   // en fin de ligne et chaque déclaration est rejetée (incident trames-consultation 2026-09-29).
   const index = readFileSync(resolve(racine, 'plans', plan, 'index.md'), 'utf8').replace(/\r\n/g, '\n');
+  // Lecture de l'index : le module partagé (`lire-index.mjs`), le même que le moteur et les hooks.
+  const lu = analyserIndex(index);
   const sessions = [];
-  for (const ligne of index.split('\n')) {
-    if (!ligne.trim().startsWith('|')) continue;
-    const c = ligne.split('|').slice(1, -1).map(x => x.trim());
-    const id = /\bS\d+\b/.exec(c[0] ?? '')?.[0];
-    if (!id) continue;
-    if (c.length < 9) { signaler(id, 0, 'table de session incomplète'); continue; }
-    if (sessions.some(s => s.id === id)) signaler(id, 0, 'session dupliquée');
-    sessions.push({ id, terminee: /\[x\]/.test(c[8]), dependances: c[6].match(/S\d+/g) ?? [], fichiers: [] });
+  for (const id of lu.sessionsIncompletes) signaler(id, 0, 'table de session incomplète');
+  for (const l of lu.sessions) {
+    if (sessions.some(s => s.id === l.session)) signaler(l.session, 0, 'session dupliquée');
+    sessions.push({ id: l.session, terminee: l.coche, taches: l.taches, dependances: l.dependDe.match(/S\d+/g) ?? [], fichiers: [] });
   }
   if (sessions.length === 0) throw new Error('aucune session reconnue');
   if (!/^Workflow\s*:\s*v\S+/m.test(index)) signaler(plan, 7, 'Workflow : v absent');
@@ -32,7 +39,7 @@ try {
   // `.claude/n0.json` doit dire la même chose (commandes → requise ; `sansCommande` → non requise).
   let sansCommande = null; // motif de n0.json, si le projet est déclaré sans commande
   if (!extension) {
-    const declaree = /^Preuve N0\s*:\s*(non requise|requise)\s*$/m.exec(index)?.[1];
+    const declaree = lu.preuveN0 ?? undefined;
     let n0 = null;
     try { n0 = JSON.parse(readFileSync(resolve(racine, '.claude', 'n0.json'), 'utf8')); } catch { /* absent ou illisible */ }
     const motif = typeof n0?.sansCommande === 'string' ? n0.sansCommande.trim() : '';
@@ -45,21 +52,39 @@ try {
     else if (declaree === 'non requise' && etat !== 'sansCommande') signaler(plan, 7, "`non requise` exige `.claude/n0.json` avec `sansCommande`");
     else if (declaree === 'non requise') sansCommande = motif;
   }
-  const ordonnancement = /^## Ordonnancement\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(index)?.[1] ?? '';
   const vagues = [];
-  for (const ligne of ordonnancement.split('\n')) {
-    const m = /^(?:-\s*)?\*\*Vague\s+(\d+)(?:\s*—\s*([^*]+))?\*\*\s*:\s*(.+)/.exec(ligne.trim());
-    if (!m) continue;
-    const ids = m[3].replace(/\([^)]*\)/g, '').match(/S\d+/g) ?? [];
-    vagues.push({ numero: Number(m[1]), parallele: m[2]?.includes('parallélisable'), ids });
+  for (const v of lu.vagues) {
+    const ids = v.sessions;
+    vagues.push({ numero: v.numero, ids });
+    // « parallélisable » n'a plus de sens (les vagues s'exécutent une session après l'autre) : lu et
+    // ignoré dans un plan existant (`--extension`), signalé dans un plan neuf.
+    if (!extension && v.label?.includes('parallélisable')) {
+      avertissements.push(`Vague ${v.numero} : « parallélisable » est ignoré — les sessions s'exécutent l'une après l'autre`);
+    }
+    // Mot-clé de vague écrit après les deux-points : le lecteur le lit (le moteur s'arrête), mais la forme
+    // n'est pas canonique — écart mécanique, à corriger dans le plan (P21/S1/T1, incidents EBM-MSPv2
+    // 2026-10-25 et nova 2026-11-23). Une extension ne réécrit pas une vague déjà livrée.
+    if (v.labelHorsGras && !(extension && ids.length > 0 && ids.every(id => sessions.find(s => s.id === id)?.terminee))) {
+      signaler(plan, 4, `vague ${v.numero} : mot-clé de vague hors du gras (\`**Vague ${v.numero} — <mot>** :\` attendu, <mot> = validation-humaine ou reprise-manuelle)`);
+    }
     for (const id of ids) {
       const s = sessions.find(s => s.id === id);
       if (!s) { signaler(id, 4, 'session de vague inconnue'); continue; }
       if (s.vague !== undefined) signaler(id, 4, 'session dans plusieurs vagues');
-      s.vague = Number(m[1]);
+      s.vague = v.numero;
     }
   }
   if (!vagues.length) signaler(plan, 4, 'ordonnancement absent ou non reconnu');
+  // Plan `Parallèle : oui` (P21/S7/T15) : une vague dont deux zones se recoupent repassera en série au lancement.
+  // Un avertissement, pas un écart — le moteur sait la passer en série, avec le motif ; le dire dès la rédaction.
+  if (lu.parallele) {
+    for (const v of lu.vagues) {
+      const membres = lu.sessions.filter((s) => v.sessions.includes(s.session));
+      for (const r of recoupementsDeZones(membres)) {
+        avertissements.push(`Vague ${v.numero} (Parallèle : oui) : zones de ${r.a} et ${r.b} qui se recoupent (\`${r.cheminA}\` / \`${r.cheminB}\`) — le moteur lancera cette vague en série`);
+      }
+    }
+  }
   for (const s of sessions) {
     if (s.vague === undefined) signaler(s.id, 4, 'session sans vague');
     for (const id of s.dependances) {
@@ -67,9 +92,21 @@ try {
       if (!dep || !(dep.vague < s.vague)) signaler(s.id, 4, `dépendance ${id} absente ou non antérieure`);
     }
     if (extension && s.terminee) continue; // ancien travail livré : pas de réécriture du plan
+    // Champ Tâches illisible (`—`, `à voir`, `T-063 · T-197`) : le moteur ne verrait aucune tâche, la session
+    // ne serait jamais « faite » (P21/S1/T2, incidents nova 2026-11-22 et Journal-emotion 2026-11-07).
+    if (parseTaches(s.taches).length === 0) signaler(s.id, 3, `champ Tâches sans identifiant lisible (« ${s.taches} ») : T3, T1-T3 ou T-063, T-197 attendus, séparés par des virgules`);
     const chemin = resolve(racine, 'plans', plan, `${s.id}.md`);
     if (!existsSync(chemin)) { signaler(s.id, 1, 'fichier de session absent'); continue; }
     const texte = readFileSync(chemin, 'utf8').replace(/\r\n/g, '\n');
+    // Tailles : le bandeau est le premier bloc de lignes `>` AVANT le premier `## ` ; la fiche, ses lignes.
+    const lignesFiche = texte.replace(/\n$/, '').split('\n');
+    let bandeau = 0, dansBandeau = false;
+    for (const l of lignesFiche) {
+      if (/^## /.test(l)) break;
+      if (l.startsWith('>')) { bandeau++; dansBandeau = true; } else if (dansBandeau) break;
+    }
+    if (bandeau > BANDEAU_MAX) avertissements.push(`${s.id} : bandeau de ${bandeau} lignes (au plus ${BANDEAU_MAX} : les écarts au défaut seulement, modèle/effort/vague viennent de l'index)`);
+    if (lignesFiche.length > FICHE_MAX) avertissements.push(`${s.id} : fiche de ${lignesFiche.length} lignes (plafond ${FICHE_MAX})`);
     const taches = texte.split(/^## T\d+[^\n]*$/m).slice(1);
     for (const [i, tache] of (taches.length ? taches : [texte]).entries()) {
       if (!/^### Objectif/m.test(tache) || !/^### Validation/m.test(tache)) signaler(s.id, 3, `tâche ${i + 1} : Objectif ou Validation absent`);
@@ -109,21 +146,16 @@ try {
     vus.add(s.id);
     return s.dependances.some(d => d === id || (sessions.find(x => x.id === d) && antecedent(sessions.find(x => x.id === d), id, new Set(vus))));
   };
-  const recoupe = (a, b) => a === b || a.startsWith(b.replace(/\/$/, '') + '/') || b.startsWith(a.replace(/\/$/, '') + '/');
   for (const s of sessions) for (const f of s.fichiers) {
     if (!existsSync(f.absolu) && !(f.modifier && f.creer) && !sessions.some(d => antecedent(s, d.id) && d.fichiers.some(g => g.modifier && g.creer && g.chemin === f.chemin))) {
       signaler(s.id, 1, `chemin absent sans création préalable : ${f.chemin}`);
     }
   }
-  for (const v of vagues.filter(v => v.parallele)) {
-    const membres = sessions.filter(s => v.ids.includes(s.id));
-    for (let i = 0; i < membres.length; i++) for (let j = i + 1; j < membres.length; j++) {
-      for (const a of membres[i].fichiers.filter(f => f.modifier)) for (const b of membres[j].fichiers.filter(f => f.modifier)) {
-        if (recoupe(a.chemin, b.chemin)) signaler(`${membres[i].id}/${membres[j].id}`, 2, `écritures communes : ${a.chemin} / ${b.chemin}`);
-      }
-    }
-  }
 } catch (e) { signaler(plan ?? 'plan', 0, e.message); }
-const resultat = { resultat: erreurs.length ? 'ECART' : 'RAS', erreurs };
-console.log(json ? JSON.stringify(resultat) : erreurs.length ? erreurs.map(e => `${e.session} · ${e.controle} — ${e.motif}`).join('\n') : 'RAS — contrôles mécaniques du plan');
+const resultat = { resultat: erreurs.length ? 'ECART' : 'RAS', erreurs, avertissements };
+const texteAvertissements = avertissements.map(a => `avertissement — ${a}`).join('\n');
+console.log(json ? JSON.stringify(resultat) : [
+  erreurs.length ? erreurs.map(e => `${e.session} · ${e.controle} — ${e.motif}`).join('\n') : 'RAS — contrôles mécaniques du plan',
+  texteAvertissements,
+].filter(Boolean).join('\n'));
 process.exit(erreurs.length ? 1 : 0);

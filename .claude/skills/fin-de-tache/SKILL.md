@@ -14,12 +14,16 @@ description: Checklist de fin de tâche et de fin de session — statuts, fichie
   `[x]!`).
 - Échec : `.echec.md` commité **sur la branche courante**, jamais `wip/…` — l'orchestrateur partage
   ton arbre.
+- Tombée sur un **choix** que tu n'as pas reçu (`EXECUTANT.md`) : committe ton travail en cours (repère
+  `Plan: P<n>/S<k>/T<m>`), écris `plans/P<n>/S<k>.question.md` avec ton identifiant d'agent (gabarit :
+  `.claude/skills/reprendre-echec/references/gabarit-question.md`), committe-le, puis rends
+  `VERDICT: QUESTION · MOTIF: <la question> · RAPPORT: plans/P<n>/S<k>.question.md`. Ce n'est pas un échec :
+  aucun `.echec.md`. L'orchestrateur te transmet la réponse, tu reprends avec ton contexte.
 - Ta **dernière ligne** est `VERDICT: …`, exactement comme ton prompt la dicte.
 
 Hors mode orchestré, ce qui suit s'applique tel quel.
 
-`.claude/wave.lock` existe ? détermine le mode — pas le bandeau `parallèle`. Qui committe/pousse,
-quand, et l'exception : `WORKFLOW.md` §4b (domicile). Où vit le statut d'une tâche : §4a (domicile)
+Qui committe/pousse, et quand : `WORKFLOW.md` §4b (domicile). Où vit le statut d'une tâche : §4a (domicile)
 — jamais recopié dans un `S<k>.md` ni dans `TASKS.md`.
 
 ## Après chaque tâche
@@ -36,7 +40,7 @@ quand, et l'exception : `WORKFLOW.md` §4b (domicile). Où vit le statut d'une t
    prochaine action — **toujours**, même sans fichier durable. **Écarts au plan** seulement si le
    bandeau a déclaré une `Latitude`. **Correctif localisé** posé (`WORKFLOW.md` §9a) : en tête du
    bilan.
-4. **Commit de la tâche** — sauf `.claude/wave.lock` (§4b). Staging explicite (jamais `-A`, `-a`,
+4. **Commit de la tâche** (§4b). Staging explicite (jamais `-A`, `-a`,
    `commit -a`), `S<k>.md` inclus, repère `Plan: P<n>/S<k>/T<m>` en dernière ligne. Une tâche sans
    fichier de code committe quand même son `S<k>.md`.
 5. **Rapport court** dans la conversation : le même contenu que le bilan, en trois lignes.
@@ -44,23 +48,22 @@ quand, et l'exception : `WORKFLOW.md` §4b (domicile). Où vit le statut d'une t
    (jamais silencieusement). Un contrôle manuel revenu ≥2 fois → proposer `verif-<chose>` (point 1).
 7. **Fichier géré modifié** (`.claude/workflow/manifest.json`) ? → réparer dans le dépôt source,
    publier, `/maj-workflow` ici — pas un commit local.
-8. **Le workflow a cassé pendant la tâche** ? → `docs/workflow/incidents/<date>-<slug>.md` (gabarit
-   et règle : `WORKFLOW.md` §9b), stagé avec le commit de la tâche.
+8. **Le workflow a cassé pendant la tâche** ? → `node .claude/workflow/bin/incident.mjs <slug> --plan P<n>/S<k>/T<m>
+   --environnement "<…>" --etape "<…>" --nature <…>` (`plugin/bin/` dans ce dépôt) écrit l'en-tête de
+   `docs/workflow/incidents/<date>-<slug>.md` ; ne remplir que les trois sections (règle : `WORKFLOW.md` §9b),
+   puis le stager avec le commit de la tâche.
 
 Tâche qui touche `plugin/**` dans ce dépôt source (pas vendoré) → ouvrir `references/fin-de-plan.md`
 section « 8b », avant de committer.
 
 ## Fin de session
 
-`.claude/wave.lock` présent → ouvrir `references/vague-parallele.md` : c'est le verrou qui décide,
-pas le bandeau `parallèle`.
-
-Sinon :
-
 9. **Statut** : `index.md` du plan → `[x]`, avec la date, dans le commit du point 10 — cocher **sa
-   propre ligne**, et elle seule, si d'autres sessions de la vague restent à exécuter. Coche `[x]`.
+   propre ligne**, et elle seule. Coche `[x]`. **Sauf** si ton prompt dit que tu tournes dans une copie
+   isolée (vague parallèle) : ne coche pas l'index, le moteur le fait à la collecte.
    Seul qui lit `Bloquant : n` (l'étape Relecture, point 13) pose `[x]!`.
-10. **Contexte** : `STATUS.md` à jour ; les autres fichiers **seulement si leur contenu change**.
+10. **Contexte** : `STATUS.md` à jour ; les autres fichiers **seulement si leur contenu change**. **Sauf**
+    en copie isolée (vague parallèle) : ni `STATUS.md` ni `TASKS.md`, ils se fusionneraient en conflit.
 11. **N2** : `VALIDATION.md`, uniquement le jugement humain encore EN ATTENTE — supprimer ce qui
     est déjà tranché.
 12. **Plafonds** dépassés (hook) → `/purge-contexte` maintenant, pas plus tard.
@@ -68,15 +71,15 @@ Sinon :
     « Mode orchestré » en tête de ce fichier) :
     - session `low`, ou `Zone modifiée : aucune` dans l'`index.md` → sautée, une ligne au bilan
       (« Relecture : sautée (low/zone aucune) ») ;
-    - sinon, lancer `relecteur-session` **au premier plan** (`run_in_background: false`), avec la session à relire. Agent
+    - sinon, lancer `relecteur-session`, **notification de fin attendue avant de poursuivre** (`WORKFLOW.md` §5), avec la session à relire. Agent
       introuvable : repli `workflow:relecteur-session`, puis `general-purpose` tenant le rôle décrit
       dans `relecteur-session.md` ;
     - committer le `.revue.md` qu'il a déposé (`revue(P<n>): S<k> relue, <n> bloquant`, repère
       `Plan: P<n>/S<k>`), et poser `[x]!` dans l'index (point 9) si `Bloquant ≥ 1`.
-14. **Push (C3)** : `git pull --rebase` puis `git push` — arbre propre et poussé avant de rendre la
+14. **Push** : `git pull --rebase` puis `git push` — arbre propre et poussé avant de rendre la
     main. Branche `wip/`, cas cloud : `WORKFLOW.md` §4b (domicile). **En mode orchestré, jamais
     `wip/`** — cf. « Mode orchestré » en tête. Exemptions : pas de remote, remote injoignable
-    (signalé, non bloquant), `wave.lock` (couvert ci-dessus).
+    (signalé, non bloquant).
 
 Session suivante du plan prête, ou vague/plan à collecter → **bloc de relance obligatoire**, sans
 exception : ouvrir `references/bloc-de-relance.md`.

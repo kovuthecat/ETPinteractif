@@ -9,7 +9,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import {
-  lireEntree, repertoireProjet, estUnDepot, git, depassements, vagueParallele, worktreeLie,
+  lireEntree, repertoireProjet, estUnDepot, git, depassements, racineIntrouvable,
   repereSession, repondre, riendafaire, racineDepot,
   recupererAmont, etatAmont, aUnRemote, brancheCourante, brancheParDefaut,
   familleModele, prochaineSession, derniereVersionPubliee, versionSuperieure,
@@ -63,29 +63,18 @@ if (reprise) {
     '**Avertissement** : CLAUDE-BASE.md introuvable à la racine du plugin (.claude/workflow/CLAUDE-BASE.md).';
 }
 
-if (vagueParallele(cwd)) {
+if (racineIntrouvable(cwd)) {
   lignes.push(
-    '**Vague parallèle en cours** (`.claude/wave.lock`) : ne touche ni STATUS.md, ni TASKS.md, ' +
-    "ni plans/P*/index.md ; ni commit ni push (ils sont bloqués par hook)."
+    "**Racine du dépôt introuvable** (worktree lié d'un dépôt à `.git` déplacé) : ni commit ni push " +
+    "(ils sont bloqués par hook) — travaille depuis l'arbre principal."
   );
-  // Le PreToolUse ne voit que ce qui passe par un outil : une pastille lancée « avec worktree »
-  // crée l'arbre AVANT le premier tour, hors de sa portée. Ce contrôle-ci est le seul qui l'attrape,
-  // et il tombe au premier tour — pas après une session de travail perdue d'avance.
-  if (worktreeLie(cwd)) {
-    lignes.push(
-      "**STOP — session de vague ouverte dans un worktree.** Une vague partage un seul arbre de " +
-      "travail : le diff produit ici ne sera vu ni par l'orchestrateur ni par la consolidation, et " +
-      "le verrou interdit le commit qui permettrait de le rapatrier. Ne code pas : signale-le, et " +
-      "redemande la session dans l'arbre principal (pastille → « Démarrer localement »)."
-    );
-  }
 }
 
 // Retard sur l'amont, et branche d'atterrissage — les deux se constatent au démarrage, quand la
 // correction est encore gratuite. Un arbre en retard produit un conflit ou, sur un chemin qui pousse
 // en `--force`, écrase du travail déjà publié ; une branche autre que celle d'intégration produit du
-// travail que personne ne voit venir. Muet pendant une vague : ni pull ni push n'y sont permis.
-if (!vagueParallele(cwd) && aUnRemote(cwd)) {
+// travail que personne ne voit venir. Muet quand la racine est introuvable : ni pull ni push n'y sont permis.
+if (!racineIntrouvable(cwd) && aUnRemote(cwd)) {
   recupererAmont(cwd);
   const amont = etatAmont(cwd);
   if (amont && amont.retard > 0) {
@@ -125,9 +114,8 @@ if (!vagueParallele(cwd) && aUnRemote(cwd)) {
 // fait que **rappeler** : jusqu'ici rien ne vérifiait, et une session partie au hasard des réglages
 // de la veille ne se découvrait qu'au résultat. Le hook reçoit `model` — si la prochaine session du
 // plan en cours demande une autre famille, le dire maintenant, quand la correction est encore gratuite.
-// Muet pendant une vague (les sous-agents héritent du modèle de l'orchestrateur, pas du plan) et
-// dès qu'aucun plan ouvert ne déclare de modèle.
-if (!vagueParallele(cwd)) {
+// Muet quand la racine du dépôt est introuvable et dès qu'aucun plan ouvert ne déclare de modèle.
+if (!racineIntrouvable(cwd)) {
   const familleCourante = familleModele(entree.model);
   if (familleCourante) {
     // La prochaine session du plan le plus récent, pas toutes les sessions ouvertes : un vieux plan
@@ -187,6 +175,48 @@ try {
   }
 } catch { /* manifeste illisible ou JSON invalide : contrôle désactivé, jamais de faux positif */ }
 
+// Lignes de version : aussi écrites dans `systemMessage` (affiché à l'utilisateur d'après la doc des
+// hooks, champ commun « Warning message shown to the user »), alors que `additionalContext` ne va
+// qu'au modèle — le poste est resté en 0.55.0 face à une 0.65.0 sans que l'utilisateur voie rien
+// (constat du 2026-10-14 : le hook 0.55.0 joué à la main émet bien la ligne, mais en
+// `additionalContext` seulement).
+const lignesVersion = [];
+
+// Entrées `workflow@templates` de `installed_plugins.json` qui visent CE dépôt avec une version plus
+// ancienne que la source. Chemins comparés sans tenir compte de la casse SEULEMENT pour un chemin à
+// lettre de lecteur (Windows) : sur Linux, deux casses sont deux dossiers. Plusieurs entrées pour le
+// même dépôt (une par casse) : celle en retard est un DOUBLON, que `plugin update` ne met pas à jour
+// (il n'agit que sur l'entrée de la casse courante) — le remède la retire. Aucun processus lancé,
+// muet sur toute erreur de lecture.
+function signalerEntreesEnRetard(racineSource, cheminPluginSource) {
+  try {
+    const versionSource = JSON.parse(readFileSync(cheminPluginSource, 'utf8')).version;
+    const config = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
+    const plugins = JSON.parse(readFileSync(join(config, 'plugins', 'installed_plugins.json'), 'utf8')).plugins || {};
+    const norm = (p) => {
+      const n = String(p).replace(/\\/g, '/').replace(/\/+$/, '');
+      return /^[A-Za-z]:\//.test(n) ? n.toLowerCase() : n;
+    };
+    const racine = norm(racineSource);
+    const entrees = Object.entries(plugins)
+      .filter(([cle, liste]) => cle.startsWith('workflow@templates') && Array.isArray(liste))
+      .flatMap(([, liste]) => liste)
+      .filter((x) => x.scope === 'local' && x.projectPath && norm(x.projectPath) === racine && x.version);
+    for (const x of entrees) {
+      if (!versionSuperieure(versionSource, x.version)) continue;
+      const l = entrees.length > 1
+        ? `**Entrée en doublon et en retard : workflow@templates v${x.version}** (projectPath ` +
+          `\`${x.projectPath}\`, source v${versionSource}) — \`claude plugin update\` ne la met pas à ` +
+          'jour. La retirer : supprimer cette entrée de `installed_plugins.json` (aucune casse du ' +
+          'dossier ne la fait atteindre par `plugin uninstall`).'
+        : `**Plugin installé v${x.version}, source v${versionSource}** (projectPath ` +
+          `\`${x.projectPath}\`) : \`claude plugin update workflow@templates --scope local\`.`;
+      lignes.push(l);
+      lignesVersion.push(l);
+    }
+  } catch { /* fichier absent, illisible ou JSON invalide : contrôle désactivé, jamais de faux positif */ }
+}
+
 // Plugin CHARGÉ contre la copie de travail, dans le DÉPÔT SOURCE seulement (pas de manifeste vendoré,
 // et `plugin/.claude-plugin/plugin.json` présent — CE dépôt). Un incident du 2026-09-22 (rejoué le
 // 2026-09-23 sur Templates, le 2026-09-24 sur DrumsTraining) : le plugin local installé au cache
@@ -212,12 +242,13 @@ try {
       const versionChargee = JSON.parse(readFileSync(cheminPluginCharge, 'utf8')).version;
       const versionSource = JSON.parse(readFileSync(cheminPluginSource, 'utf8')).version;
       if (versionChargee && versionSource && versionChargee !== versionSource) {
-        lignes.push(
-          `**Plugin chargé v${versionChargee}, source v${versionSource}** : ` +
-          '`claude plugin update workflow@templates --scope local`.'
-        );
+        const l = `**Plugin chargé v${versionChargee}, source v${versionSource}** : ` +
+          '`claude plugin update workflow@templates --scope local`.';
+        lignes.push(l);
+        lignesVersion.push(l);
       }
     }
+    signalerEntreesEnRetard(racineSource, cheminPluginSource);
   }
 } catch { /* plugin.json illisible ou JSON invalide : contrôle désactivé, jamais de faux positif */ }
 
@@ -298,4 +329,5 @@ repondre({
     hookEventName: 'SessionStart',
     additionalContext: blocs.join('\n\n'),
   },
+  ...(lignesVersion.length ? { systemMessage: lignesVersion.join('\n') } : {}),
 });
