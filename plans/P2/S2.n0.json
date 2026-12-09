@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P2/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "ca591045ea8585fb2ec3ec2291d3d603ab9c4feb87e1470395a4e8f5b3adc795",
+  "nonSuivis": [
+    "src/patient/espaces/MesDonnees.module.css",
+    "src/patient/espaces/MesDonnees.tsx",
+    "src/patient/espaces/MonParcours.module.css"
+  ],
+  "date": "2026-12-09T15:22:22.924Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6571
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 1210
+    }
+  ]
+}

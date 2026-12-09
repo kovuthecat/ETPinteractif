@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
+import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import PatientSituations from './situations/PatientSituations';
@@ -108,7 +109,12 @@ function PatientApp() {
             onOtherSituation={() => back(nav.outil ? 2 : 1)}
           />
         )}
-        {nav.espace === 'parcours' && <MonParcours />}
+        {nav.espace === 'parcours' &&
+          (nav.donnees ? (
+            <MesDonnees onBack={() => back(1)} />
+          ) : (
+            <MonParcours onOuvrirDonnees={() => ouvrir({ donnees: true })} />
+          ))}
       </main>
       <BarreOnglets actif={nav.espace} onChange={choisirEspace} />
     </div>

@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
-import { readJSON, writeJSON } from '../lib/storage';
+import { readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
 import {
   syntheseCarnet,
   TRANCHE_ORDER,
@@ -9,6 +9,11 @@ import {
   type CarnetEntry,
 } from '../lib/carnetSynthese';
 import styles from './PatientCarnet.module.css';
+
+interface PatientCarnetProps {
+  /** Emplacement en tête d'écran (ex. accès à « Mes données », fourni par l'espace Mon parcours). */
+  entete?: ReactNode;
+}
 
 /** Clé localStorage dédiée (E7, revue-chrome-2026-07) — cf. `src/patient/lib/storage.ts`. */
 const STORAGE_KEY = 'etp.patient.carnetConso';
@@ -52,13 +57,26 @@ function formatDateHeure(value: string): string {
  * `writeJSON` retombent silencieusement : l'écran reste utilisable, l'état vit alors uniquement
  * en mémoire React le temps de la session (pas de crash, cf. S16 « Si bloqué »).
  */
-export default function PatientCarnet() {
+export default function PatientCarnet({ entete }: PatientCarnetProps) {
   const [entries, setEntries] = useState<CarnetEntry[]>(() => readJSON<CarnetEntry[]>(STORAGE_KEY, []));
   const [form, setForm] = useState<FormState>(() => emptyForm());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const premierChampRef = useRef<HTMLInputElement>(null);
+
+  // Effacement complet ou restauration d'une sauvegarde : le miroir en mémoire repart du disque,
+  // sinon la saisie suivante réécrirait les anciennes entrées (cf. `storage.ts`).
+  useEffect(
+    () =>
+      surChangementDonnees(() => {
+        setEntries(readJSON<CarnetEntry[]>(STORAGE_KEY, []));
+        setEditingId(null);
+        setConfirmClear(false);
+        setForm(emptyForm());
+      }),
+    [],
+  );
 
   function persist(next: CarnetEntry[]) {
     setEntries(next);
@@ -119,6 +137,7 @@ export default function PatientCarnet() {
 
   return (
     <div className={styles.screen}>
+      {entete}
       <h1 className={styles.titre}>Mon carnet de suivi</h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>
