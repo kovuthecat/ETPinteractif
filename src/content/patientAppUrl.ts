@@ -1,11 +1,10 @@
 /**
- * URL racine de l'app patient (S2-S4), encodée dans le QR statique posé sur les
- * fiches et le livret (S5). L'hébergement définitif est différable (cf.
- * plans/aide-patient/index.md §À trancher) : cette constante est un
- * placeholder documenté, à fixer par Thibault au déploiement.
+ * Adresse de TEST de l'app patient, encodée dans le QR statique posé sur les
+ * fiches et le livret. Elle permet à des collègues d'essayer l'app depuis un
+ * document remis en consultation.
  *
- * // à revalider (Thibault) : remplacer par l'URL définitive une fois l'hébergement
- * choisi, puis régénérer public/qr/patient.png (script hors-runtime, cf.
- * plans/aide-patient/S5.md).
+ * L'adresse à remettre aux patients se décidera à la diffusion (amendement du
+ * 2026-12-09). À chaque changement : relancer `npm run qr:patient` (le script
+ * lit cette constante, seule source) et commiter public/qr/patient.png.
  */
-export const PATIENT_APP_URL = 'https://<A-DEFINIR>.example/patient';
+export const PATIENT_APP_URL = 'https://etp-interactif.vercel.app/patient/';
