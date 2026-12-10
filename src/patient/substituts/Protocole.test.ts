@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { controlerTexte } from '../../content/tabac/controleTextes';
-import { SECTIONS_PROTOCOLE, SIGNES_EXCES, SIGNES_MANQUE, SIGNES_URGENCE } from '../../content/tabac/modulation';
+import { IDEES_FAUSSES, SECTIONS_PROTOCOLE, SIGNES_EXCES, SIGNES_MANQUE, SIGNES_URGENCE } from '../../content/tabac/modulation';
 import PatientSubstituts from './PatientSubstituts';
 import Protocole from './Protocole';
 
@@ -90,9 +90,9 @@ describe('Protocole — une section par écran', () => {
     expect(rendu).toMatch(/<button[^>]*>.*Si j.ai un écart — le plan de secours/s);
   });
 
-  it('idees-fausses : trois idées, chacune suivie de son fait', () => {
+  it('idees-fausses : une entrée par idée, chacune suivie de son fait', () => {
     const rendu = html('idees-fausses');
-    expect(rendu.match(/ideeTitre/g)).toHaveLength(3);
+    expect(rendu.match(/ideeTitre/g)).toHaveLength(IDEES_FAUSSES.length);
   });
 });
 

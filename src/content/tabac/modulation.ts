@@ -166,15 +166,23 @@ export const SIGNES_URGENCE = {
 export const IDEES_FAUSSES = [
   {
     idee: 'On devient dépendant aux substituts.',
-    fait: 'Cela arrive rarement. Même utilisés longtemps, les substituts n’ont pas montré de danger : ils sont moins nocifs que de continuer à fumer.',
+    fait: 'Cela arrive rarement. Même utilisés longtemps, les substituts n’ont pas montré de danger : ils sont moins nocifs que de continuer à fumer. Et la cigarette fonctionne par à-coups : un pic de nicotine, puis le manque, puis l’envie de rallumer. Une forme continue (le patch) associée à une forme ponctuelle (gomme, pastille…) casse ce cycle. Avec une nicotine présente en continu, ce fonctionnement s’apaise peu à peu, et la dépendance avec lui.',
   },
   {
-    idee: 'La nicotine donne le cancer.',
-    fait: 'Rien ne montre que les substituts nicotiniques causent un cancer.',
+    idee: 'La nicotine, c’est toxique.',
+    fait: 'La nicotine est ce qui entretient la dépendance à la cigarette, mais ce n’est pas elle qui rend le tabac dangereux : ce sont la combustion et les produits de la fumée. Fumer est dangereux pour la santé ; les substituts, utilisés comme prévu, n’apportent pas ces dangers.',
   },
   {
     idee: 'Il ne faut jamais fumer avec un patch.',
-    fait: 'Fumer sous substitut signale le plus souvent un manque, pas une faute. Une cigarette n’est pas une raison de retirer le patch : elle invite à regarder comment ajuster.',
+    fait: 'Fumer sous substitut signale le plus souvent un manque, pas une faute. Une cigarette n’est pas une raison de retirer le patch : elle invite à regarder comment ajuster. On peut même commencer son sevrage ainsi, en associant encore quelques cigarettes aux substituts (patch et formes orales), puis les réduire progressivement.',
+  },
+  {
+    idee: 'Il faut y arriver par la volonté, sans aide.',
+    fait: 'La volonté compte, mais la dépendance est aussi physique. Les substituts et l’accompagnement d’un soignant augmentent les chances d’arrêter : demander de l’aide n’est pas un aveu de faiblesse.',
+  },
+  {
+    idee: 'J’ai déjà rechuté, donc ça ne marchera pas.',
+    fait: 'Beaucoup de personnes arrêtent après plusieurs tentatives. Chaque essai apprend quelque chose : ce qui a aidé, ce qui était difficile, ce qui a fait reprendre.',
   },
 ];
 
@@ -283,7 +291,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
         type: 'paragraphe',
         // à revalider (Thibault)
         texte:
-          'Les substituts s’utilisent pendant plusieurs mois, au moins trois. La suite se décide avec le soignant.',
+          'Les substituts s’utilisent dans la durée : il n’y a jamais d’urgence à les arrêter. On prend le temps qu’il faut, et la suite se décide avec le soignant.',
       },
       {
         type: 'paragraphe',
@@ -294,7 +302,8 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
       {
         type: 'paragraphe',
         // à revalider (Thibault)
-        texte: 'Reprendre après une rechute fait partie du parcours.',
+        texte:
+          'Reprendre après une rechute fait partie du parcours, et c’est un apprentissage : on a appris à utiliser des outils, ce qui était difficile, ce qui a fait reprendre. On en tire des leçons et on s’adapte pour l’arrêt suivant.',
       },
     ],
   },

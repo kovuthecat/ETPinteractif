@@ -126,7 +126,7 @@ describe('modulation : autres exports', () => {
     expect(SIGNES_URGENCE.urgence.items.length).toBeGreaterThan(0);
     expect(SIGNES_URGENCE.rapidement.items.length).toBeGreaterThan(0);
     expect(SIGNES_URGENCE.enfant.texte).toMatch(/enfant/);
-    expect(IDEES_FAUSSES).toHaveLength(3);
+    expect(IDEES_FAUSSES.length).toBeGreaterThanOrEqual(3);
   });
 
   it('la section « ajuster » ne contient ni dose, ni plafond', () => {

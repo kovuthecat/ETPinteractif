@@ -43,7 +43,7 @@ export const FICHES: readonly Fiche[] = [
     titre: 'Les envies du matin',
     // à revalider (Thibault)
     corps:
-      "Les envies de fumer au réveil sont fréquentes. Un patch met du temps à agir : il ne répond pas à une envie qui arrive dès le lever. Des formes à action rapide existent, et c'est une question à poser à votre pharmacien ou à votre médecin.",
+      "Les envies de fumer au réveil sont fréquentes. Un patch met du temps à agir : il ne répond pas à une envie qui arrive dès le lever. Des formes à action rapide existent, et c'est une question à poser à votre pharmacien ou à votre médecin. Un patch porté la nuit sert aussi à cela : ne pas se réveiller en manque.",
     renvois: [{ type: 'section', id: 'associer' }],
   },
   {
