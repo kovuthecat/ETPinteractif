@@ -104,9 +104,11 @@ Mon parcours, la tendance des sept derniers jours d'abord et « noter » en un b
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
-plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne** (décision du
-2026-12-10, `docs/decisions/2026-12-10-app-patient-objectif-declare-et-cadrage-l3.md`, qui liste ce
-qui reste à trancher avant le plan de L3).
+plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne**, parmi les
+premières cartes d'Aujourd'hui : « je diminue », « je prépare un arrêt », « j'ai arrêté ». Qui
+diminue voit un chiffre qu'il donne lui-même chaque semaine et ses journées sans tabac, jamais un
+jalon de santé ni un pourcentage. Cadrage clos :
+`docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md` (elle seule fait foi).
 
 ## Points ouverts
 

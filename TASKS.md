@@ -13,7 +13,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## À planifier (arbitré le 2026-12-10)
 - [ ] Écrans existants de l'app patient revus selon la maquette (`docs/patient/BRIEF.md`, Feuille de route) : Aujourd'hui, question repliée, sommaire de Comprendre, Mon parcours « tendance d'abord » · `/nouveau-plan` · modèle: Opus, effort: high
-- [ ] L3 « Tenir » : finir le cadrage (`docs/decisions/2026-12-10-app-patient-objectif-declare-et-cadrage-l3.md`, quatre points ouverts) · `/cadrer` · modèle: Opus, effort: high
+- [ ] L3 « Tenir » : découper le chantier (`docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md`, cadrage clos ; doc d'autorité et maquette des états « je diminue » / « je prépare » d'abord) · `/nouveau-plan` · modèle: Opus, effort: high
 
 ## Revue du plan P4 (clos 2026-12-10) — 0 bloquant, backlog versé
 - [ ] Sourcer « une forme continue + une forme ponctuelle apaise la dépendance » (`IDEES_FAUSSES`, `modulation.ts`) via `/recherche-preuve-etp`, et décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources · modèle: Sonnet, effort: medium

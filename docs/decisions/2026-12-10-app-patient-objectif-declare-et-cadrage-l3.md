@@ -3,7 +3,8 @@
 Brief : inchangé (le brief de l'app patient, `docs/patient/BRIEF.md`, porte l'exigence et les choix)
 Règles : inchangées
 
-**État : cadrage non clos.** Ce fichier porte ce qui est tranché et ce qui reste ouvert, pour que la
+**État : cadrage clos le 2026-12-10** par `2026-12-10-app-patient-l3-tenir-cadrage-clos.md`, qui lève
+les quatre `OPEN` ci-dessous et fait foi. Ce fichier portait ce qui est tranché et ce qui reste ouvert, pour que la
 session suivante reparte d'ici sans relire la conversation.
 
 ### Ce que ça change
