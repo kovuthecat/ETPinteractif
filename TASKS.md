@@ -13,7 +13,11 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## À planifier (arbitré le 2026-12-10)
 - [ ] Écrans existants de l'app patient revus selon la maquette (`docs/patient/BRIEF.md`, Feuille de route) : Aujourd'hui, question repliée, sommaire de Comprendre, Mon parcours « tendance d'abord » · `/nouveau-plan` · modèle: Opus, effort: high
-- [ ] L3 « Tenir » : découper le chantier (`docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md`, cadrage clos ; doc d'autorité et maquette des états « je diminue » / « je prépare » d'abord) · `/nouveau-plan` · modèle: Opus, effort: high
+- [ ] L3 « Tenir » : plan du code (P6), à écrire après la gate G1 du doc d'autorité et les choix de maquette rendus à l'arrêt de P5 (`docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md`) · `/nouveau-plan` · modèle: Opus, effort: high
+
+## Plan P5 — L3 « Tenir » : doc d'autorité et maquette (statuts dans `plans/P5/index.md`)
+- T-P5-1 — Doc d'autorité de L3, soumis à la gate G1 · → plans/P5/S1.md
+- T-P5-2 — Maquette « je diminue », « je prépare », carte de l'objectif · → plans/P5/S2.md
 
 ## Revue du plan P4 (clos 2026-12-10) — 0 bloquant, backlog versé
 - [ ] Sourcer « une forme continue + une forme ponctuelle apaise la dépendance » (`IDEES_FAUSSES`, `modulation.ts`) via `/recherche-preuve-etp`, et décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources · modèle: Sonnet, effort: medium
