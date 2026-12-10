@@ -11,14 +11,10 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Plan P4 — L2 « Agir » de l'app patient (en cours)
-- P4-S1-T1 — Contenu du protocole et du mémo · → plans/P4/S1.md
-- P4-S2-T1 — Lecture du carnet validée et exportée · → plans/P4/S2.md
-- P4-S2-T2 — Fiches et règles du compagnon · → plans/P4/S2.md
-- P4-S3-T1 — `TitrationPatch` paramétrable, consultation figée par test · → plans/P4/S3.md
-- P4-S3-T2 — Le protocole dans Comprendre, écran « Ajuster mon patch » · → plans/P4/S3.md
-- P4-S4-T1 — Compagnon sur Aujourd'hui, fiches ouvertes et listées · → plans/P4/S4.md
-- P4-S4-T2 — « À propos », brief et carte du projet · → plans/P4/S4.md
+## Revue du plan P4 (clos 2026-12-10) — 0 bloquant, backlog versé
+- [ ] Sourcer « une forme continue + une forme ponctuelle apaise la dépendance » (`IDEES_FAUSSES`, `modulation.ts`) via `/recherche-preuve-etp`, et décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources · modèle: Sonnet, effort: medium
+- [ ] Textes de présentation à trancher (bilan `plans/P4/S4.md`) : nom « Mon aide à l'arrêt », mot « traitement » (fiche « faire le point »), exergue d'Aujourd'hui et intro de Comprendre qui supposent un soignant présent · modèle: Sonnet, effort: low
+- [ ] Mineurs : `TitrationPatch.tsx` boutons jour/nuit dupliqués (`pasDemi`) ; `labels.revenir` non surchargé côté patient ; gabarit bouton + chevron répété (`Compagnon.tsx`, `PatientSubstituts.tsx`) ; `Fiche.tsx` liste vide si renvois inconnus ; `lireCarnet.ts` `dateHeure` non parsable non testé ; types nommés pour `SITUATIONS_RENVOI` / `SIGNES_URGENCE` · modèle: Sonnet, effort: low
 
 ## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
 - [ ] Texte de la consigne du Horn (« Entourez le chiffre… », reprise du papier) à adapter à l'interface · modèle: Sonnet, effort: low

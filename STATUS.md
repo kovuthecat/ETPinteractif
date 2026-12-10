@@ -6,7 +6,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 > **Frontières** — STATUS : état actuel · `TASKS.md` : backlog + tâches · `plans/` : plan d'une
 > tâche active · `VALIDATION.md` : jugement humain (N2) en attente.
 >
-> **Dernière mise à jour :** 2026-12-09
+> **Dernière mise à jour :** 2026-12-10
 
 ## Phase actuelle
 
@@ -34,12 +34,12 @@ pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues d
   « repas-types » partagé cardio/diabète (5 presets), garde-manger enrichi (2 thèmes).
 - **Plan `recette-outils-2026-08` clos (8/8)** : fiche tabac auto-rattachée au contenu perso, analyse
   Manger croisée, synthèse du carnet patient, app patient en tuile + détail, 3 minuteurs pausables.
-- Gate systématique : `npx tsc -b --noEmit` ✓ · `npm run build` ✓ · `npm test` ✓ **365/365**, aucune dépendance runtime ajoutée depuis le scaffold initial.
+- Gate systématique : `npx tsc -b --noEmit` ✓ · `npm run build` ✓ · `npm test` ✓ **482/482**, aucune dépendance runtime ajoutée depuis le scaffold initial.
 
 ## Ce qui casse / n'est pas testé
 
-- **Plan P3 clos (2026-12-09, 4/4)** : lot L1 de l'app patient (« Mes motivations », tests CDS-12 / Horn / Q-MAT en entier ou question par question, « Mon profil », carte de question sur Aujourd'hui, bloc « Pour vous »). Textes relus par Thibault ; N1 navigateur non joué (backlog dans `TASKS.md`).
-- **Plan P2 clos (2026-12-09, 4/4)** : socle de l'app patient (magasin versionné et sauvegarde, `/patient/` installable hors-ligne, quatre espaces, « Mes données », QR vers l'adresse de test). N1 et N2 en attente (`VALIDATION.md`).
+- **Plan P4 clos (2026-12-10, 4/4)** : lot L2 « Agir » de l'app patient (protocole de modulation dans Comprendre, écran « Ajuster mon patch » sans chiffre ni persistance, compagnon scripté sur Aujourd'hui avec 7 fiches, « À propos »). Textes relus par Thibault ; consultation figée par test ; sources de deux affirmations à sourcer (`TASKS.md`).
+- **Plans P2 et P3 clos (2026-12-09, 8/8)** : socle de l'app patient (magasin versionné, `/patient/` hors-ligne, « Mes données », QR) puis lot L1 (motivations, tests CDS-12 / Horn / Q-MAT, « Mon profil », « Pour vous »). N1 navigateur non joué ; N2 en attente (`VALIDATION.md`).
 - **Plan P1 clos (2026-10-08, 9/9)** : corrections de la revue d'usage 2026-10-06 (clavier, dialogs à
   focus confiné, titres, onglets, 320 px, contraste). Reste : 1 bloquant et le backlog dans `TASKS.md`,
   courbes en plan B (T-C1), annonces non écoutées avec un vrai lecteur d'écran.
