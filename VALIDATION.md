@@ -4,7 +4,7 @@
 > constater seul (rendu correct, élément présent/absent, comportement d'écran) est du **N1** —
 > vérifié par Claude via `/verif-visuelle`, jamais consigné ici. Cf. `WORKFLOW.md` §6.
 > Plafond racine : 60 lignes (appliqué par hook). Portée : transverse + thème **tabac**.
-> Diabète → `docs/diabete/VALIDATION.md` · Cardio → `docs/cardio/VALIDATION.md`.
+> Diabète → `docs/diabete/VALIDATION.md` · Cardio → `docs/cardio/VALIDATION.md`. · App patient → `docs/patient/VALIDATION.md`
 > **Purge** : supprimer un bloc entièrement `[x]`. Un écran réécrit remplace ses anciens critères.
 
 ## Revue-prod-2026-07 (2026-07-21) — tabac + app patient
@@ -45,21 +45,3 @@
 - [ ] L'icône de repli de « L'horizon retrouvé » tient-elle à côté des illustrations des autres étapes ?
 - [ ] Récapitulatif du Plan d'arrêt : lisible à ~1 m, densité acceptable ?
 - [ ] App patient : place et formulation du bouton d'effacement des données, à l'accueil.
-
-## P2 — Socle de l'app patient (2026-12-09)
-
-Tous les textes ajoutés sont marqués `// à revalider (Thibault)`. N1 non fait (pas de navigateur in-app) : parcours (a)-(d) de S2 et 320 px, `/patient/` et `consultation.html` pour S3, bloc QR en consultation pour S4.
-
-- [ ] Barre de quatre onglets : libellés, icônes, répartition des écrans, sobriété d'« Aujourd'hui ».
-- [ ] « Mes données » : clarté des messages de restauration ; téléchargement du fichier sur Android et iPhone (onglet et app installée).
-- [ ] App installable : icônes (éclair violet, version « maskable »), protocole téléphone Android/iPhone décrit dans le bilan de `plans/P2/S3.md`, essai hors-ligne réel (aperçu puis arrêt du serveur).
-- [ ] QR d'une fiche imprimée : scanné, mène à l'app de test ; relecture de `docs/patient/BRIEF.md`.
-
-## P4/S4 — L2 « Agir » : compagnon, fiches, « À propos » (2026-12-09)
-
-Tous les textes du lot sont marqués `// à revalider (Thibault)` et se relisent à l'écran (fin de vague 3). N1 fait au navigateur in-app (carte, fiche, renvois, retour, 360 px, carnet abîmé, « À propos »).
-
-- [ ] Tableau « règle → fiche » de `plans/P4/S2.md`, relu ligne à ligne : chaque couple est-il juste avant comme après l'arrêt de la personne ?
-- [ ] Les sept fiches (`src/patient/compagnon/fiches.ts`), lues à l'écran dans Comprendre, « Toutes les fiches ». Écran « Ajuster mon patch » (S3) : se comprend-il seul, les deux listes de signes inquiètent-elles, « quand demander conseil » alarme-t-il trop ou pas assez ?
-- [ ] Titre de la carte « À lire aujourd'hui » ; la carte gêne-t-elle l'accueil (avec trois éléments, à 360 px) ?
-- [ ] Les trois phrases d'« À propos » (`src/patient/compagnon/aPropos.ts`) ; le relevé des textes de présentation et ce qu'il faut en changer (voir le bilan de `plans/P4/S4.md`) ; `docs/patient/BRIEF.md` relu.
