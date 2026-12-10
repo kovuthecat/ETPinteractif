@@ -162,6 +162,14 @@ export default function NicotineModule(_props: ModuleProps) {
   const [tool, setTool] = useState<NicotineEventType>('cigarette');
   const [markers, setMarkers] = useState<Marker[]>([]);
   const [hoverZone, setHoverZone] = useState<HoverZone | null>(null);
+  const bulleRef = useRef<HTMLDivElement>(null);
+  // Le pointeur qui passe de l'étiquette au bouton « Fermer » de la bulle ne la referme pas :
+  // sinon elle se démonte avant le clic, qui retombe sur le graphe et y pose un repère.
+  const quitterEtiquette = (e: React.MouseEvent) => {
+    const vers = e.relatedTarget;
+    if (vers instanceof Node && bulleRef.current?.contains(vers)) return;
+    setHoverZone(null);
+  };
   const [cursorTime, setCursorTime] = useState(0);
   const [cursorShown, setCursorShown] = useState(false);
   const [announce, setAnnounce] = useState({ text: '', n: 0 });
@@ -382,9 +390,13 @@ export default function NicotineModule(_props: ModuleProps) {
             onKeyDown={(e) => {
               if (e.key === 'Escape') setHoverZone(null);
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              // Tactile : un appui n'apporte pas toujours le focus (Safari iOS), il ouvre donc aussi.
+              setHoverZone('surdosage');
+            }}
             onMouseEnter={() => setHoverZone('surdosage')}
-            onMouseLeave={() => setHoverZone(null)}
+            onMouseLeave={quitterEtiquette}
             onFocus={() => setHoverZone('surdosage')}
             onBlur={() => setHoverZone(null)}
           >
@@ -432,9 +444,13 @@ export default function NicotineModule(_props: ModuleProps) {
             onKeyDown={(e) => {
               if (e.key === 'Escape') setHoverZone(null);
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              // Tactile : un appui n'apporte pas toujours le focus (Safari iOS), il ouvre donc aussi.
+              setHoverZone('manque');
+            }}
             onMouseEnter={() => setHoverZone('manque')}
-            onMouseLeave={() => setHoverZone(null)}
+            onMouseLeave={quitterEtiquette}
             onFocus={() => setHoverZone('manque')}
             onBlur={() => setHoverZone(null)}
           >
@@ -577,6 +593,7 @@ export default function NicotineModule(_props: ModuleProps) {
         </svg>
         {hoverZone && (
           <div
+            ref={bulleRef}
             className={styles.zoneTooltip}
             style={
               hoverZone === 'surdosage'
@@ -592,6 +609,23 @@ export default function NicotineModule(_props: ModuleProps) {
                   }
             }
           >
+            {/* Issue au tactile : Échap n'existe pas sur un écran sans clavier. Hors tabulation :
+                au clavier, quitter l'étiquette ferme déjà la bulle. */}
+            <button
+              type="button"
+              className={styles.zoneTooltipClose}
+              aria-label="Fermer"
+              tabIndex={-1}
+              // Sans cela l'appui retire le focus de l'étiquette : la bulle se démonte avant le clic,
+              // qui retombe alors sur le graphe et y pose un repère.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                e.stopPropagation();
+                setHoverZone(null);
+              }}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
             <p className={styles.zoneTooltipTitle}>{ZONE_TOOLTIP[hoverZone].title}</p>
             <ul className={styles.zoneTooltipList}>
               {ZONE_TOOLTIP[hoverZone].signs.map((sign) => (

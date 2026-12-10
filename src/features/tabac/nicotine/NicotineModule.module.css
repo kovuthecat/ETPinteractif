@@ -124,8 +124,25 @@
   pointer-events: none;
 }
 
+.zoneTooltipClose {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  /* la bulle laisse passer les clics (pointer-events: none) ; son bouton, lui, les reçoit */
+  pointer-events: auto;
+}
+
 .zoneTooltipTitle {
-  margin: 0 0 6px;
+  margin: 0 32px 6px 0;
   font-size: 13px;
   font-weight: 700;
   color: var(--color-text);
