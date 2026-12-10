@@ -96,13 +96,17 @@ la date d'arrêt · frise des jalons dans le temps · un seul défi à la fois �
 notée, une phrase et la fiche sur l'écart. Ces choix ont été faits avant l'exigence ci-dessous et
 sont à reprendre au cadrage de L3 pour la personne qui diminue.
 
-Maquette des écrans existants (cinq écrans à garder ou à revoir, non arbitrés au 2026-12-10) :
-https://claude.ai/artifact/9boePtkXVsqcud4UpEXTr6 · source `design/maquettes/patient-existant.html`.
+Maquette des écrans existants : https://claude.ai/artifact/9boePtkXVsqcud4UpEXTr6 · source
+`design/maquettes/patient-existant.html`. Choix de Thibault (2026-12-10), pas encore codés :
+Aujourd'hui, deux gestes côte à côte et question repliée · la question de test, une ligne repliée
+qui s'ouvre au toucher · Comprendre, un sommaire à trois entrées · Mes outils, écran actuel gardé ·
+Mon parcours, la tendance des sept derniers jours d'abord et « noter » en un bouton.
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
-plus que l'arrêt complet est le but de tous. Portée à instruire au cadrage de L3 (repère du temps,
-jalons, carnet, textes déjà écrits qui parlent d'« arrêt »).
+plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne** (décision du
+2026-12-10, `docs/decisions/2026-12-10-app-patient-objectif-declare-et-cadrage-l3.md`, qui liste ce
+qui reste à trancher avant le plan de L3).
 
 ## Points ouverts
 

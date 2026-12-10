@@ -75,6 +75,7 @@ aucune raison d'être en contexte tant que la décision n'est pas remise en jeu.
 - 2026-08-06 — **Clôture enrichissement-visuel-2026-07 (S5-S8)** — dépôt de 41 illustrations + G-familles tranchée (icônes Lucide, pas de nouvel asset) → [détail](docs/decisions/2026-08-06-cloture-enrichissement-visuel-2026-07-s5-s8-depot-illustrations-g-famil.md)
 - 2026-08-06 — **Chantier recette-outils-2026-08 clos (8/8)** — 6 gates tranchées, fiche auto + analyse croisée cardio + synthèse carnet + app patient en tuile → [détail](docs/decisions/2026-08-06-chantier-recette-outils-2026-08-clos-6-gates-tranchees-fiche-auto-analy.md)
 - 2026-10-08 — **Suites des revues d'usage et des courbes** — deux plans (usage puis courbes), courbes illustratives assumées, titration patient reportée → [détail](docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md)
+- 2026-12-10 — **App patient : objectif demandé à la personne (diminuer, préparer un arrêt, avoir arrêté) ; cadrage L3 en cours** (nom provisoire « Sans filtre ») → [détail](docs/decisions/2026-12-10-app-patient-objectif-declare-et-cadrage-l3.md)
 - 2026-12-09 — **App patient sevrage : sous-projet autonome du dépôt + feuille de route** (auto-tests libres, compagnon scripté, récits animés, IA reportée) → [détail](docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md)
 
 ---
