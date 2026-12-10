@@ -51,7 +51,7 @@ le livret et les écrans de L1 ne changent pas.
 - **Vague 2** : S3 (après S1).
   *Pourquoi maintenant* : le compagnon de la vague 3 renvoie vers les écrans du protocole ; ils doivent exister, avec leur place dans la navigation, avant qu'une fiche puisse y mener.
   - **S3** — Comprendre s'ouvre sur les substituts et six nouvelles entrées. « Ajuster mon patch » montre un patch entier, sans chiffre, avec quatre boutons : + ¼, + ½, − ¼, − ½ ; cocher « l'envie persiste » ou « signes d'excès » dit dans quel sens aller. L'app ne retient rien de ce réglage. La consultation garde exactement son écran actuel.
-- **Vague 3 — validation-humaine** : S4 (après S2 et S3).
+- **Vague 3 — validation-humaine · validée** : S4 (après S2 et S3).
   *Pourquoi maintenant* : c'est la dernière pièce, et la seule qui dépende des deux autres. L'arrêt sert ta relecture : tous les textes du lot se lisent à l'écran, et le tableau « règle → fiche » se relit ligne à ligne.
   - **S4** — Sur Aujourd'hui, une carte propose au plus trois fiches ou outils ; elle n'apparaît pas s'il n'y a rien à proposer. Chaque fiche s'ouvre, et mène à un outil ou à un écran du protocole. Comprendre liste toutes les fiches, pour tout le monde. Mon parcours gagne un « À propos » qui dit que l'app informe, ne traite pas, et n'a pas fait l'objet d'un essai.
 - **Vague 4 — clôture** : contexte (`STATUS.md`, `TASKS.md`, `VALIDATION.md`) et push. Pas de
