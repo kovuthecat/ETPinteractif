@@ -13,7 +13,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Revue du plan P4 (clos 2026-12-10) — 0 bloquant, backlog versé
 - [ ] Sourcer « une forme continue + une forme ponctuelle apaise la dépendance » (`IDEES_FAUSSES`, `modulation.ts`) via `/recherche-preuve-etp`, et décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources · modèle: Sonnet, effort: medium
-- [ ] Textes de présentation à trancher (bilan `plans/P4/S4.md`) : nom « Mon aide à l'arrêt », mot « traitement » (fiche « faire le point »), exergue d'Aujourd'hui et intro de Comprendre qui supposent un soignant présent · modèle: Sonnet, effort: low
+- [ ] Textes de présentation à trancher (bilan `plans/P4/S4.md`) : mot « traitement » (fiche « faire le point »), exergue d'Aujourd'hui et intro de Comprendre qui supposent un soignant présent · modèle: Sonnet, effort: low
 - [ ] Mineurs : `TitrationPatch.tsx` boutons jour/nuit dupliqués (`pasDemi`) ; `labels.revenir` non surchargé côté patient ; gabarit bouton + chevron répété (`Compagnon.tsx`, `PatientSubstituts.tsx`) ; `Fiche.tsx` liste vide si renvois inconnus ; `lireCarnet.ts` `dateHeure` non parsable non testé ; types nommés pour `SITUATIONS_RENVOI` / `SIGNES_URGENCE` · modèle: Sonnet, effort: low
 
 ## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
@@ -21,7 +21,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Message d'aide des tests : liste des prescripteurs et remboursement à sourcer · modèle: Sonnet, effort: low
 - [ ] `reponses.ts` : remonter l'échec d'écriture (l'accusé « c'est noté » s'affiche même sans stockage) ; « Pour vous » non rafraîchi avant la visite suivante · modèle: Sonnet, effort: medium
 - [ ] Mineurs : `Question.tsx` `Nombre` vidé non propagé ; `SOUVENT_OU_TOUJOURS` non relié à `banque.ts` ; liste `cds/horn/qmat` dupliquée (`MonProfil`, `navigation`) ; `MesMotivations` clé `key={i}` et raison libre égale à une graine ; `QuestionRepartie.valider` ignore `ok: false` · modèle: Sonnet, effort: low
-- [ ] N1 navigateur non joué (S2 à S4) : `/verif-visuelle` sur Mes motivations, Mon profil, tests, carte Aujourd'hui, « Pour vous » · env: Desktop
 
 ## Revue du plan P2 (clos 2026-12-09) — 0 bloquant, backlog versé
 - [ ] `donnees.ts` : après un échec d'écriture rétabli, `notifierChangementDonnees()` n'est pas appelé ; `exporterDonnees` rend une sauvegarde vide si le stockage est indisponible, indiscernable d'un carnet vide · modèle: Sonnet, effort: medium
@@ -38,8 +37,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
   câblage tabac dès que Thibault valide tout ou partie des 3 entrées de `docs/BRIEF_TABAC.md` §3.5 +
   leurs sources exactes · modèle: Sonnet, effort: medium
 
-## Revue du plan P1 (clos 2026-10-08) — bloquant et backlog versés
-- [ ] **BLOQUANT** — Nicotine : la bulle de légende n'a pas de bouton de fermeture (Échap seul ; tactile sans issue), `NicotineModule.tsx:378` · modèle: Sonnet, effort: medium
+## Revue du plan P1 (clos 2026-10-08) — backlog versé (bloquant levé le 2026-12-10)
 - [ ] Focus visible : `outline: none` sans remplacement subsiste (cardio Traitements, Soulagement, Cholesterol, Manger…) et écrase le `:focus-visible` global · modèle: Sonnet, effort: low
 - [ ] Doublons à factoriser : curseurs clavier nicotine/soulagement et assiettes diabète/cardio, panneau d'effet des deux Traitements, `NIVEAU_LABELS` · modèle: Sonnet, effort: medium
 - [ ] Notes mineures : titre vide Motivation hors bouton OK ; récapitulatif Plan d'arrêt dupliqué du livret ; `--color-text-soft` = `--color-text-faint` ; focus après effacement patient ; regex « cf. titration » ; `.texte-saisi` inutilisée ; « Fait » du Suivi conservé après changement de fréquence · modèle: Sonnet, effort: low

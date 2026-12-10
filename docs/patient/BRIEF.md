@@ -81,13 +81,25 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 
 - **Adresse de test** : `https://etp-interactif.vercel.app/patient/` (sous-chemin du déploiement de la
   consultation). L'adresse remise à de vrais patients se décidera à la diffusion.
-- **Nom provisoire** « Mon aide à l'arrêt » : un seul fichier, `src/patient/identite.ts`.
+- **Nom provisoire** « Sans filtre » (Thibault, 2026-12-10 ; à rediscuter à la diffusion) : un seul
+  fichier, `src/patient/identite.ts`.
 - **QR** : image statique `public/qr/patient.png`, encodant `PATIENT_APP_URL`
   (`src/content/patientAppUrl.ts`). Si l'adresse change : `npm run qr:patient`, puis commiter l'image.
 
 ## Feuille de route
 
 Lots L1 à L5 : voir la décision du 2026-12-09 (elle seule fait foi, rien n'est recopié ici).
+
+Maquette de L3 « Tenir » : https://claude.ai/artifact/BXEgQR9pmaUGQdWLbGMumy · source
+`design/maquettes/L3-tenir.html`. Choix de Thibault (2026-12-10), variante A partout : durée depuis
+la date d'arrêt · frise des jalons dans le temps · un seul défi à la fois · après une cigarette
+notée, une phrase et la fiche sur l'écart. Ces choix ont été faits avant l'exigence ci-dessous et
+sont à reprendre au cadrage de L3 pour la personne qui diminue.
+
+**Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
+consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
+plus que l'arrêt complet est le but de tous. Portée à instruire au cadrage de L3 (repère du temps,
+jalons, carnet, textes déjà écrits qui parlent d'« arrêt »).
 
 ## Points ouverts
 

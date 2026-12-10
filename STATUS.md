@@ -38,10 +38,10 @@ pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues d
 
 ## Ce qui casse / n'est pas testé
 
-- **Plan P4 clos (2026-12-10, 4/4)** : lot L2 « Agir » de l'app patient (protocole de modulation dans Comprendre, écran « Ajuster mon patch » sans chiffre ni persistance, compagnon scripté sur Aujourd'hui avec 7 fiches, « À propos »). Textes relus par Thibault ; consultation figée par test ; sources de deux affirmations à sourcer (`TASKS.md`).
-- **Plans P2 et P3 clos (2026-12-09, 8/8)** : socle de l'app patient (magasin versionné, `/patient/` hors-ligne, « Mes données », QR) puis lot L1 (motivations, tests CDS-12 / Horn / Q-MAT, « Mon profil », « Pour vous »). N1 navigateur non joué ; N2 en attente (`VALIDATION.md`).
+- **Plan P4 clos (2026-12-10, 4/4)** : lot L2 « Agir » de l'app patient (protocole de modulation dans Comprendre, écran « Ajuster mon patch » sans chiffre ni persistance, compagnon scripté sur Aujourd'hui avec 7 fiches, « À propos »). Textes relus par Thibault ; consultation figée par test ; sources de deux affirmations à sourcer (`TASKS.md`). Nom provisoire de l'app : « Sans filtre » (2026-12-10).
+- **Plans P2 et P3 clos (2026-12-09, 8/8)** : socle de l'app patient (magasin versionné, `/patient/` hors-ligne, « Mes données », QR) puis lot L1 (motivations, tests CDS-12 / Horn / Q-MAT, « Mon profil », « Pour vous »). N1 joué au navigateur le 2026-12-10 (Aujourd'hui, Mes outils, « Pour vous », Mes motivations, Mon profil, Q-MAT, 375 et 320 px) ; N2 en attente (`docs/patient/VALIDATION.md`).
 - **Plan P1 clos (2026-10-08, 9/9)** : corrections de la revue d'usage 2026-10-06 (clavier, dialogs à
-  focus confiné, titres, onglets, 320 px, contraste). Reste : 1 bloquant et le backlog dans `TASKS.md`,
+  focus confiné, titres, onglets, 320 px, contraste). Bloquant levé le 2026-12-10 (bulle de légende Nicotine : bouton « Fermer ») ; reste le backlog dans `TASKS.md`,
   courbes en plan B (T-C1), annonces non écoutées avec un vrai lecteur d'écran.
 
 - Débordement zéro-scroll persistant, Suivi et Traitements (diabète) à 1024×768 — breakpoints de
