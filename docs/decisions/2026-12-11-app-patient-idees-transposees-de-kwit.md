@@ -121,9 +121,11 @@ Aiguillage `references/protocoles.md` : `NONE`.
 
 `OPEN` restantes :
 
-1. **Plan P5 à raccorder** — *plan* : la session S1 de P5 (doc d'autorité de L3) n'est pas faite et
-   ne cite pas ce fichier ; elle doit le lire. Les maquettes de L3 ne montrent ni l'accueil à
-   indicateurs choisis, ni les niveaux, ni le point du jour : une maquette de plus est à prévoir.
+1. **Suite de P5** — *plan* : les sessions S1 (doc d'autorité `docs/patient/L3-tenir.md`) et S2
+   (maquette) de P5 ont été faites le 2026-12-11, avant cette décision, et ne la connaissent pas.
+   Le doc existant se relit tel quel (G1) : les huit ajouts s'y posent par-dessus sans le contredire.
+   Le plan suivant leur consacre un complément au doc d'autorité et une maquette (accueil à
+   indicateurs choisis, niveaux, point du jour), avant tout code.
 2. **Chiffres de la famille « écologie »** — *recherche* (skill `recherche-preuve-etp`) puis G1.
 3. **Approfondissement de « Surfer sur l'envie »** et **les deux outils candidats** — *recherche*
    (circuit de preuve) puis G1 ; pour les deux candidats, c'est G1 qui dit s'ils s'écrivent.
