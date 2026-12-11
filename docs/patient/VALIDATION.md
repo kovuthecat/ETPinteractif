@@ -21,3 +21,11 @@ Tous les textes du lot sont marqués `// à revalider (Thibault)` et se relisent
 - [ ] Les sept fiches (`src/patient/compagnon/fiches.ts`), lues à l'écran dans Comprendre, « Toutes les fiches ». Écran « Ajuster mon patch » (S3) : se comprend-il seul, les deux listes de signes inquiètent-elles, « quand demander conseil » alarme-t-il trop ou pas assez ?
 - [ ] Titre de la carte « À lire aujourd'hui » ; la carte gêne-t-elle l'accueil (avec trois éléments, à 360 px) ?
 - [ ] Les trois phrases d'« À propos » (`src/patient/compagnon/aPropos.ts`) ; le relevé des textes de présentation et ce qu'il faut en changer (voir le bilan de `plans/P4/S4.md`) ; `docs/patient/BRIEF.md` relu.
+
+## P7/S6 — L3 : règles de l'objectif déclaré (2026-12-11)
+
+Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui les montreront (vague 4).
+
+- [ ] Économies en euros : « par mois, au rythme de la semaine », arrondi à la dizaine, pour qui diminue ou prépare (suivi activé) ; cumul depuis la date d'arrêt, arrondi à l'euro, pour qui a arrêté (`src/patient/objectif/regles.ts`, `economies`). Le mode et les arrondis vous conviennent-ils ?
+- [ ] Après « Plus tard », la carte « Où en êtes-vous ? » revient le lendemain (seuil inventé, marqué `// à revalider (Thibault)`).
+- [ ] Le rappel de l'arrêt, une fois montré, reste visible le jour même jusqu'à une réponse, puis se tait 30 jours même sans réponse.
