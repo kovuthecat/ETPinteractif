@@ -78,7 +78,7 @@ ce fichier partagé n'est pas listé dans les zones (voir le dernier risque ci-d
 - **Vague 3** : S8 (après S1, S2, S3, S6).
   *Pourquoi maintenant* : choisir et changer d'objectif est le point de passage de tout le reste, et cette session prépare seule la navigation pour que les deux suivantes puissent tourner en même temps sans se marcher dessus.
   - **S8** — Sous les deux gestes d'Aujourd'hui, une carte demande « Où en êtes-vous ? ». Une fois la réponse donnée, un repère la remplace. Depuis Mon parcours, un écran « Mon objectif » permet d'en changer, avec une phrase qui dit ce qui est gardé.
-- **Vague 4 — validation-humaine** : S9 (après S5, S8) · S10 (après S8).
+- **Vague 4 — validation-humaine · validée** : S9 (après S5, S8) · S10 (après S8).
   *Pourquoi maintenant* : c'est le L3 de base, complet et utilisable ; tu le vois à l'écran, jalons compris, avant que les huit ajouts ne viennent s'y poser.
   - **S9** — Mon parcours change selon l'objectif. Qui a arrêté voit sa durée, la frise des jalons et ses euros non dépensés. Qui diminue voit ses deux chiffres, ses journées sans tabac et ce que dit la recherche, sans jalon. Qui prépare voit sa date. L'app demande le prix du paquet avant d'afficher le moindre euro.
   - **S10** — Aujourd'hui pose, quand c'est le moment, la question de la semaine (« combien par jour, à peu près ? »), la carte du jour choisi pour arrêter, ou le rappel qu'on peut préparer un arrêt. Chacune se passe d'un appui, sans conséquence.
