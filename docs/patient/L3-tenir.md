@@ -743,3 +743,13 @@ Réponses de Thibault aux arbitrages de la section Z. Chacune remplace la recomm
 13. **Tableau §H** : validé ligne à ligne, recommandations comprises.
 
 Validation de la vague 1 (S1 et S2) par Thibault, 2026-12-11.
+
+Compléments du 2026-12-11 (session de plan P7) :
+- **Seuils du rappel de l'arrêt** (réponse n° 8) : la carte peut apparaître à partir de **3 journées
+  sans tabac déclarées** ; « Pas maintenant » la fait taire **30 jours**. Les deux **[seuil inventé]**
+  de §B point 5 deviennent ces valeurs.
+- **Réponse n° 11 remplacée** par l'arbitrage n° 9 de `L3-tenir-ajouts.md` : les jalons non étayés sont
+  corrigés, une fois pour la consultation et l'app.
+- **Libellé pour passer la carte « Où en êtes-vous ? »** : « Plus tard » (§A point 4) ; le « Passer »
+  de la maquette est un exemple.
+

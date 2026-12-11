@@ -1,7 +1,9 @@
 # L3 « Tenir » — complément au doc d'autorité : les huit ajouts du 2026-12-11
 
-> **Statut : brouillon soumis à la gate G1 (relecture clinique de Thibault).** Aucun texte ni aucun
-> chiffre de ce document ne part au code avant ta réponse aux arbitrages numérotés de la fin (§Z).
+> **Statut : validé à la gate G1 le 2026-12-11** : les 15 arbitrages de §Z sont tranchés, réponses en
+> fin de doc (« Décisions tranchées »). Une réponse qui diffère de la recommandation la remplace
+> partout dans le doc (arbitrage n° 3 : écologie). Restent à faire avant affichage : la vérification
+> du 3114 sur une page officielle, et la relecture des jalons corrigés (arbitrage n° 9).
 >
 > Rédigé le 2026-12-11 (plan P6, session S4). Complète `docs/patient/L3-tenir.md` (validé à la G1 du
 > 2026-12-11) **sans en réécrire une phrase** : ce qui y est tranché reste tranché ; ce fichier traite
@@ -839,3 +841,48 @@ Chaque arbitrage a ses options ; ma recommandation est en gras, avec son revers.
    complément ne propose pas.
 7. **Délai de l'AVC** : si l'arbitrage n° 9 retient une correction, une source française récente qui
    tranche entre « 1 an » (pages françaises grand public) et « 5 à 15 ans » (OMS Europe).
+
+## Décisions tranchées (gate G1, 2026-12-11)
+
+Réponses de Thibault aux arbitrages de la section Z, données en session le 2026-12-11. Chacune
+remplace la recommandation du doc quand elle diffère.
+
+1. **Barème des niveaux et des points** : tranché sur maquette (`design/maquettes/L3-tenir-ajouts.html`,
+   planche 4, variante A, `docs/patient/BRIEF.md`) et non parmi les trois barèmes de §M. Envie
+   traversée, journée sans tabac déclarée, défi fait : 5 points ; outil essayé hors envie : 2 ; point
+   du jour, phrase « ce que j'ai remarqué » : 1 ; cigarette notée : 0. Niveaux à 0, 25, 75, 175 et
+   350 points, **sans limite de niveau** au-delà du cinquième. Les niveaux sont ceux du compagnon ; ce
+   qu'un passage débloque n'est pas cadré : le plan du code affiche les niveaux sans déblocage.
+2. **Familles de victoires** : les six familles (option a).
+3. **Écologie** : **cumul personnel calculé** (option a pour É5 et É6, contre la recommandation) :
+   « environ N litres d'eau » (cigarettes en moins × 3,7 L) et « environ N kg de CO2 » (× 14 g),
+   attribués à l'OMS ; plus les deux informations générales du ministère, É1 et É2. É3, É4, É7, É8 :
+   non retenus. Revers accepté : deux chiffres issus d'une division d'un total mondial, sans source
+   française. Pour « je diminue » et « je prépare », même règle que les économies : seulement quand le
+   chiffre a baissé, et c'est un comportement converti, jamais un bénéfice santé.
+4. **Outils candidats** : aucun outil nouveau ; la phrase de la planche 4 devient « C'est noté. Un
+   écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la
+   prochaine envie. » (psychologie positive b, auto-compassion b).
+5. **« Surfer sur l'envie »** : les changements du tableau §P en bloc (option a) ; l'outil « 4D » est
+   traité à part, plus tard.
+6. **Envie qui n'a pas baissé** : une seule phrase, la même quel que soit le résultat (option a).
+7. **Humeur très basse** : message fixe, et les numéros (3114, 15, 112, 39 89) aussi en permanence
+   dans « À propos » (option b). Le 3114 se vérifie sur une page officielle avant d'être écrit.
+8. **Renvoi vers un professionnel** : « Être accompagné par un professionnel augmente les chances de
+   réussir son arrêt : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou
+   appelez Tabac Info Service au 39 89. » (option a).
+9. **Jalons** : corriger une fois, pour la consultation et l'app, les jalons non étayés, dans un geste
+   à part avec relecture des textes par Thibault (option b). Remplace la réponse n° 11 de
+   `L3-tenir.md`.
+10. **Le mot « victoire »** : gardé, avec le sous-titre « Autant de fois où vous vous êtes entraîné(e)
+    à laisser passer une envie. » (option a).
+11. **Victoires de durée pour « j'ai arrêté »** : aucune (option a).
+12. **Économies en euros pour « je prépare un arrêt »** : oui, même règle que pour qui diminue
+    (option a).
+13. **Masquer points et niveaux** : un réglage, affichés par défaut (option a).
+14. **Médicaments et diminution** : ajouter « ou si vous fumez nettement moins » à la consigne, pour
+    tous (option b).
+15. **Historique du point du jour** : seule la réponse du jour est gardée (option a). Conséquence sur
+    le choix de maquette (planche 5, variante A) : la ligne repliée sur Aujourd'hui est gardée ; la
+    « liste des réponses dans Mon parcours » ne se code pas, faute d'historique.
+
