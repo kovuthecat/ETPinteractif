@@ -106,7 +106,28 @@ Maquette des états « je diminue » et « je prépare un arrêt » de L3 :
 https://claude.ai/artifact/Nk64UCXBfU5vjuYhJDF7Fi · source `design/maquettes/L3-tenir-etats.html`.
 Cinq planches : la carte « Où en êtes-vous ? », Mon parcours pour qui diminue, la question de la
 semaine, Mon parcours pour qui prépare un arrêt (hypothèse du cadrage, point ouvert n° 2), le
-changement d'objectif. Choix de Thibault : pas encore faits.
+changement d'objectif. Choix de Thibault (2026-12-11), variante A sur les cinq planches, sans
+remarque :
+1. **La carte « Où en êtes-vous ? »** : sous les deux gestes d'Aujourd'hui (envie, cigarette notée),
+   trois réponses visibles, choisies d'un appui sans quitter l'écran ; « passer » range la carte,
+   qui revient. Une fois l'objectif choisi, elle laisse un repère sur Aujourd'hui (pour qui diminue :
+   le chiffre de la semaine et celui du départ). L'ordre des réponses suit la réponse G1 n° 9 (je
+   prépare un arrêt, je diminue, j'ai arrêté), quel que soit l'ordre dessiné.
+2. **Mon parcours, « je diminue »** : les deux chiffres déclarés en tête, côte à côte (par jour au
+   départ, par jour cette semaine), puis une carte des journées sans tabac déclarées, avec de quoi en
+   ajouter une ; la tendance des sept derniers jours du carnet vient dessous, à côté des chiffres,
+   jamais leur source.
+3. **La question de la semaine** : une carte sur Aujourd'hui, une fois par semaine, « combien par
+   jour en ce moment ? », pré-remplie avec la dernière réponse, à valider ou à remettre à plus tard ;
+   une journée sans tabac se déclare à tout moment depuis Mon parcours (hier, aujourd'hui ou un autre
+   jour).
+4. **Mon parcours, « je prépare un arrêt »** : la date prévue et le temps qui reste, avec de quoi la
+   déplacer ; le chiffre de la semaine ; un défi de préparation à la fois, qui mène à un écran
+   existant, les défis faits rappelés dessous. Précision G1 n° 2 : le chiffre hebdomadaire est
+   **proposé**, activé par la personne, pas montré d'office comme sur la planche.
+5. **Changer d'objectif** : un écran « Mon objectif », à un appui de Mon parcours, qui réunit les
+   trois objectifs et la date (« depuis quand ? », aujourd'hui par défaut, pour « j'ai arrêté ») ; le
+   retour à « je diminue » dit que rien n'est effacé et redemande aussitôt le chiffre du moment.
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc

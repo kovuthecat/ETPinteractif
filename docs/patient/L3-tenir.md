@@ -56,7 +56,13 @@ Reprises de la décision du 2026-12-10, sauf mention :
    verrouillé ; le compagnon ne connaît pas le traitement de la personne.
 9. **Choix de maquette L3 du 2026-12-10** (variante A partout, pour « j'ai arrêté ») : durée depuis la
    date d'arrêt · frise des jalons dans le temps · un seul défi à la fois · après une cigarette notée,
-   une phrase et la fiche sur l'écart.
+   une phrase et la fiche sur l'écart. Pour les autres états, choix du 2026-12-11 (variante A
+   partout, `design/maquettes/L3-tenir-etats.html`, détail dans `docs/patient/BRIEF.md`) : la carte
+   de l'objectif sous les deux gestes d'Aujourd'hui, trois réponses visibles · pour qui diminue, les
+   deux chiffres en tête et la tendance du carnet dessous · la question de la semaine en carte sur
+   Aujourd'hui, une journée sans tabac déclarable à tout moment · pour qui prépare, la date, le
+   chiffre (proposé, G1 n° 2) et un défi de préparation à la fois · un écran « Mon objectif » pour
+   changer d'objectif.
 10. **État du code** : l'app ne connaît aujourd'hui ni objectif ni date d'arrêt. Les jalons n'existent
     que dans un fichier de la consultation (`src/features/tabac/benefices-arret/data.ts`), que l'app
     patient n'a pas le droit d'importer (§D). Chaque règle du compagnon porte la garde
