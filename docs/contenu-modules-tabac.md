@@ -289,9 +289,18 @@ entre parenthèses, **jamais affichés à l'écran**) :
    rappel utile — la cigarette ne réduit pas le stress, elle soulage le manque qu'elle a elle-même
    créé (*paradoxe tabac-stress, SMD −0,37 anxiété / −0,27 stress après l'arrêt*). Respiration 4-7-8
    (inspirer 4 s, retenir 7 s, souffler 8 s, ×3).
-5. **Surfer sur l'envie** : observer l'envie comme une vague qu'on regarde passer, sans lutter ni
-   céder, affaiblit peu à peu le lien situation-cigarette (pleine conscience informelle, niveau de
-   preuve faible à modéré selon Cochrane).
+5. **Surfer sur l'envie** (réécrit le 2026-12-11, plan P7/S4 ; autorité : `docs/patient/L3-tenir-ajouts.md`
+   §P, validé en bloc à la G1, n° 5) : une envie monte, atteint un pic, puis finit par redescendre,
+   même si elle peut revenir ; la laisser être là, sans lui obéir et sans chercher à la chasser, aide à
+   ne pas fumer (acceptation des sensations, des émotions et des pensées, ACT). Accroche : « Laisser
+   l'envie être là, sans lui obéir ni la chasser. » ; fiche : « Je nomme l'envie, je la sens dans le
+   corps, je la laisse être là sans fumer. » Aucune durée d'envie n'est affichée (« 2 à 3 minutes » et
+   « chaque envie surfée affaiblit la suivante » retirés : non étayés). Minuteur de 3 min inchangé,
+   **cinq invites** à 0, 30, 70, 110 et 150 s (la phrase d'ouverture, nommer ce qui vient avec l'envie,
+   la situer dans le corps, tenir une pensée à distance — « j'ai la pensée que… » —, laisser l'envie être
+   là) ; clôture : « Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir. » Preuve
+   inchangée : experts (l'acceptation est démontrée dans un programme complet, pas l'exercice de 3
+   minutes seul). L'outil « 4D » (n° 1) garde sa durée « 3 à 5 minutes » : traité à part.
 6. **Faire place nette** : chaque objet/lieu associé à la cigarette est un déclencheur ; les retirer du
    champ de vision désamorce l'automatisme (contrôle du stimulus, composante du counseling infirmier —
    *RR 1,29, IC 95 % 1,21–1,38, 44 essais*).
@@ -343,6 +352,9 @@ consultation et l'app patient) :
   signe d'excès : … » (règle d'ajustement, au lieu de « si des cigarettes sont encore fumées ») ;
   « Une cigarette fumée sous substituts n'est pas une raison de les retirer : on les garde et on
   continue. » ; « … on s'adapte pour la suite. ».
+- Consigne des médicaments à signaler (`MEDICAMENTS_A_SIGNALER.consigne`, `modulation.ts`, G1 n° 14 du
+  complément, pour tous) : « Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien
+  dans les jours qui suivent l'arrêt, ou si vous fumez nettement moins. »
 - Inchangés (validés « inchangé » ou « inchangé proposé ») : « les premières semaines », « sevrage
   comportemental », « après le sevrage », « pendant le sevrage », le Q-MAT, `MessageAide.tsx`, la
   fiche imprimée et le gabarit de journal en consultation.

@@ -115,14 +115,14 @@ export const OUTILS: Outil[] = [
   {
     id: 'outil-surfer',
     titre: "Surfer sur l'envie",
-    accroche: "Observer l'envie sans lutter ni céder — elle s'épuise d'elle-même.",
+    accroche: "Laisser l'envie être là, sans lui obéir ni la chasser.",
     situations: ['anxiete', 'craving', 'manque'],
     principe:
-      "Observer l'envie comme une vague qu'on regarde passer, sans la juger, affaiblit peu à peu le lien entre la situation et la cigarette.",
+      "Une envie monte, atteint un pic, puis finit par redescendre, même si elle peut revenir. La laisser être là, sans lui obéir et sans chercher à la chasser, aide à ne pas fumer.",
     proposition:
-      "Quand l'envie arrive, dites-vous : “Je ressens une envie. Elle est là. Je la laisse passer.” Observez ce qui se passe dans le corps — gorge serrée, mains agitées — sans réagir. En 2 à 3 minutes, elle redescend seule. Chaque envie surfée sans fumer affaiblit la suivante.",
+      "Quand l'envie arrive, arrêtez-vous un instant et dites-vous : “Je ressens une envie. Elle est là.” Nommez ce qui vient avec elle : de la tension, de l'ennui, de la colère, de la fatigue… Cherchez où elle se loge dans le corps — gorge serrée, mains agitées, poitrine — et laissez-la là, sans lutter et sans lui obéir. Si une pensée insiste, dites-vous : “j'ai la pensée que…”, sans discuter avec elle. Vous pouvez aussi faire autre chose pendant qu'elle est là. Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir.",
     preuve: 'experts',
-    consigneFiche: "J'observe l'envie comme une vague : elle monte, elle redescend seule.",
+    consigneFiche: "Je nomme l'envie, je la sens dans le corps, je la laisse être là sans fumer.",
     interactif: 'surfer',
   },
   {

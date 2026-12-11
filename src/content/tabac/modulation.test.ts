@@ -195,6 +195,13 @@ describe('modulation : interdits sur tous les textes exportés', () => {
     }
   });
 
+  it('consigne des médicaments : vaut aussi pour qui fume nettement moins (L3-tenir-ajouts.md, G1 n° 14)', () => {
+    const consigne =
+      'Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l’arrêt, ou si vous fumez nettement moins.';
+    expect(MEDICAMENTS_A_SIGNALER.consigne).toBe(consigne);
+    expect(controlerTexte(consigne)).toEqual([]);
+  });
+
   it('anti-raccourci : une dose glissée dans une liste ou un corps de section est vue', () => {
     const avecDoseDansListe = {
       ...SIGNES_EXCES,

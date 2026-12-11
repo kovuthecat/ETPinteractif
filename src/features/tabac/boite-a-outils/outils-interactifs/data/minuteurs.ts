@@ -36,11 +36,18 @@ export const MINUTEURS: Record<MinuteurOutilId, MinuteurDef> = {
   surfer: {
     dureeSec: 180,
     etapes: [
-      { aSec: 0, texte: '« Je ressens une envie. Elle est là. Je la laisse passer. »' },
-      { aSec: 45, texte: 'Où la sentez-vous dans le corps ? Gorge serrée, mains agitées…' },
-      { aSec: 90, texte: 'Observez ce qui se passe, sans lutter ni céder.' },
-      { aSec: 135, texte: "Laissez-la monter, puis redescendre d'elle-même." },
+      { aSec: 0, texte: "« Je ressens une envie. Elle est là. Je n'ai pas besoin de lui obéir. »" },
+      { aSec: 30, texte: "Qu'est-ce qui vient avec elle ? Tension, ennui, colère, fatigue… Nommez-le, simplement." },
+      { aSec: 70, texte: 'Où la sentez-vous dans le corps ? Gorge serrée, mains agitées, poitrine…' },
+      {
+        aSec: 110,
+        texte: "Si une pensée insiste, dites-vous : « j'ai la pensée que… ». Inutile de discuter avec elle.",
+      },
+      {
+        aSec: 150,
+        texte: "Laissez l'envie être là. Elle monte, puis finit par redescendre, même si elle peut revenir.",
+      },
     ],
-    clotureTexte: 'Chaque envie surfée sans fumer affaiblit la suivante.',
+    clotureTexte: "Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir.",
   },
 };

@@ -129,7 +129,7 @@ export const MEDICAMENTS_A_SIGNALER = {
     { nom: 'insuline', usage: 'diabète' },
   ],
   consigne:
-    'Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l’arrêt.',
+    'Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l’arrêt, ou si vous fumez nettement moins.',
 };
 
 /** Signes qui font consulter (§E ; enfant : notices et RCP, §I). */
