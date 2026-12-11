@@ -3,23 +3,21 @@
   "session": "P6/S4",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "d312fcf7afe4b145bb401cb7dde7b536b078d238d21f2091796231519458b49a",
-  "nonSuivis": [
-    "docs/patient/L3-tenir-ajouts.md"
-  ],
-  "date": "2026-12-11T12:06:28.239Z",
+  "empreinte": "b3c4651bb7305763eec62c6c5713ad0cdb4586b83db8ae62feee1164d249e5fc",
+  "nonSuivis": [],
+  "date": "2026-12-11T12:07:38.151Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7498
+      "dureeMs": 7938
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 4227
+      "dureeMs": 4368
     }
   ]
 }
