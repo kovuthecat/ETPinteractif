@@ -13,7 +13,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## À planifier (arbitré le 2026-12-10)
 - [ ] Écrans existants de l'app patient revus selon la maquette (`docs/patient/BRIEF.md`, Feuille de route) : Aujourd'hui, question repliée, sommaire de Comprendre, Mon parcours « tendance d'abord » · `/nouveau-plan` · modèle: Opus, effort: high
-- [ ] L3 « Tenir » : plan du code (P6), à écrire après la gate G1 du doc d'autorité et les choix de maquette rendus à l'arrêt de P5 (`docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md`) · `/nouveau-plan` · modèle: Opus, effort: high
+- P6 — L3 « Tenir », préparation sans code : S1 réponses G1 au doc · S2 sources publiques · S3 OpenEvidence · S4 complément des huit ajouts · S5 maquette · → plans/P6/index.md · puis plan du code (P7) via `/nouveau-plan`, après l'arrêt de la vague 2 (G1 du complément, choix de maquette, barème des niveaux)
 
 ## Revue du plan P5 (clos 2026-12-11) — 0 bloquant, backlog versé
 - [ ] Maquette L3 : CSS et script de copie dupliqués depuis `L3-tenir.html` (`design/maquettes/L3-tenir-etats.html`) ; police Google Fonts (réseau), à ne pas reprendre dans l'app · modèle: Sonnet, effort: low
