@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import PatientCarnet from '../carnet/PatientCarnet';
 import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import type { CibleComprendre } from '../navigation';
-import type { Objectif } from '../objectif/objectif';
-import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF } from '../objectif/textes';
+import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
+import RepereArrete from '../objectif/RepereArrete';
+import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import styles from './MonParcours.module.css';
 
@@ -21,12 +23,21 @@ interface MonParcoursProps {
 }
 
 /**
- * Espace Mon parcours : le lien vers « Mon objectif », le carnet de suivi, l'accès à « Mon profil »
- * et à « Mes données », puis, en bas, « À propos » : ce que l'app est et ne démontre pas, replié
- * par défaut (texte : `aPropos.ts`).
+ * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
+ * au-dessus de la tendance du carnet, le carnet de suivi, l'accès à « Mon profil » et à « Mes
+ * données », puis, en bas, « À propos » : ce que l'app est et ne démontre pas, replié par défaut
+ * (texte : `aPropos.ts`). Sans objectif : aucun repère, l'écran de la vague 1 plus le lien.
  */
 export default function MonParcours({ onOuvrirDonnees, onOuvrirProfil, onOuvrirMonObjectif }: MonParcoursProps) {
-  const { etat } = useObjectif();
+  const { etat, jour, ecritureImpossible, modifier } = useObjectif();
+  const [aEcrit, setAEcrit] = useState(false);
+  /** Toute écriture depuis un repère passe par ici : la ligne « pas enregistré » ne suit qu'un geste. */
+  const ecrire = (transformation: Parameters<typeof modifier>[0]) => {
+    modifier(transformation);
+    setAEcrit(true);
+  };
+  const enregistrerChiffres = (saisie: SaisiePrix) => ecrire((e) => enregistrerPrix(e, saisie));
+
   return (
     <>
       <PatientCarnet
@@ -47,6 +58,15 @@ export default function MonParcours({ onOuvrirDonnees, onOuvrirProfil, onOuvrirM
               {etat.objectif === null ? CHOISIR_MON_OBJECTIF : CHANGER_D_OBJECTIF}
               <ChevronRight size={16} aria-hidden="true" />
             </button>
+            {/* Le repère de l'objectif, au-dessus de la tendance du carnet (une seule branche montée). */}
+            {etat.objectif === 'arrete' && (
+              <RepereArrete etat={etat} jour={jour} onEnregistrerPrix={enregistrerChiffres} />
+            )}
+            {aEcrit && ecritureImpossible && (
+              <p className={styles.ecritureImpossible} role="status">
+                {ECRITURE_IMPOSSIBLE}
+              </p>
+            )}
           </>
         }
       />

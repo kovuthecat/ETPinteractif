@@ -1,0 +1,291 @@
+/* Repères de Mon parcours selon l'objectif (P7/S9), au-dessus de la tendance du carnet.
+   Maquettes : design/maquettes/L3-tenir.html, planches 1 et 2 (variante A) ;
+   design/maquettes/L3-tenir-etats.html, planches 2 et 4 (variante A). */
+
+.repere {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.texte {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.texteDoux {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.blocTitre {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.boutonGauche {
+  align-self: flex-start;
+}
+
+.lienDiscret {
+  align-self: flex-start;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--color-nav);
+}
+
+/* --- Deux chiffres côte à côte --- */
+
+.duo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chiffreCarte {
+  flex: 1 1 140px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-sm) var(--space-md);
+  box-sizing: border-box;
+}
+
+.chiffreConfort {
+  background: var(--color-confort-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.chiffreEuros {
+  background: var(--color-vigilance-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.chiffre {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chiffreGros {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.chiffreLegende {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-text-soft);
+}
+
+.chiffreDate {
+  font-size: 13.5px;
+  color: var(--color-text-soft);
+}
+
+.chiffreSeul {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* --- Euros --- */
+
+.economiesInvitation {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  box-sizing: border-box;
+}
+
+.economiesMois {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.champBloc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.champLibelle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.champ {
+  width: 100%;
+  max-width: 10em;
+  min-height: var(--target-min);
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 18px 'Work Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.champ:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 1px;
+}
+
+.champDate {
+  max-width: 16em;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.aide {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+}
+
+.formulaire button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* --- Frise des jalons (« j'ai arrêté » seulement) --- */
+
+.frise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.friseEntete {
+  margin: 0;
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.friseListe {
+  list-style: none;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jalon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+/* Le fil entre deux ronds. */
+.jalon::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 26px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--color-line);
+}
+
+.jalon:last-child {
+  padding-bottom: 0;
+}
+
+.jalon:last-child::before {
+  display: none;
+}
+
+.rond {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.jalon_atteint .rond {
+  background: var(--color-confort);
+  color: #fff;
+}
+
+.jalon_atteint::before {
+  background: var(--color-confort);
+}
+
+.jalon_prochain .rond {
+  background: var(--color-surface);
+  border: 3px solid var(--color-nav);
+}
+
+.jalon_avenir .rond {
+  background: var(--color-surface);
+  border: 2px dashed var(--color-text-soft);
+}
+
+.jalonCorps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.jalonEcheance {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.jalonTexte {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.jalon_avenir .jalonEcheance,
+.jalon_avenir .jalonTexte {
+  color: var(--color-text-soft);
+}

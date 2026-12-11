@@ -1,13 +1,31 @@
 import { describe, expect, it } from 'vitest';
 import { OBJECTIFS, type Objectif } from './objectif';
 import {
+  AIDE_CIGS_PAR_PAQUET,
+  CHAMP_CIGS_AVANT,
+  CHAMP_CIGS_PAR_PAQUET,
+  CHAMP_PRIX_PAQUET,
   CHANGER_D_OBJECTIF,
   CHOISIR_MON_OBJECTIF,
   C_EST_NOTE,
   dateEnLettres,
+  DONNER_MES_CHIFFRES,
+  dureeArretLegende,
+  dureeArretNombre,
   ECRITURE_IMPOSSIBLE,
+  economiesParMois,
   EN_CE_MOMENT,
+  ENREGISTRER_MES_CHIFFRES,
+  ENTETE_FRISE,
+  euros,
+  INVITATION_ECONOMIES_ARRETE,
+  INVITATION_ECONOMIES_DIMINUE,
+  JALON_A_VENIR,
+  JALON_ATTEINT,
+  JALON_PROCHAIN,
   JE_NE_SAIS_PAS_ENCORE,
+  MODIFIER_MES_CHIFFRES,
+  NON_DEPENSES,
   PAS_ENCORE_DE_DATE,
   PASSAGES,
   passage,
@@ -28,6 +46,7 @@ import {
   REPONSES,
   SOUS_TITRE_CARTE,
   TITRE_CARTE,
+  TITRE_FRISE,
   TITRE_MON_OBJECTIF,
   VALIDER,
 } from './textes';
@@ -139,6 +158,27 @@ describe('repère d\'accueil (L3-tenir-ajouts §N)', () => {
   });
 });
 
+describe('Mon parcours, « j\'ai arrêté » (P7/S9/T1)', () => {
+  it('la durée : « 13 jours depuis mon arrêt, le 28 novembre »', () => {
+    expect(`${dureeArretNombre(13)} ${dureeArretLegende('2026-11-28', JOUR)}`).toBe(
+      '13 jours depuis mon arrêt, le 28 novembre',
+    );
+    expect(dureeArretNombre(1)).toBe('1 jour');
+    expect(dureeArretLegende('2024-12-11', JOUR)).toBe('depuis mon arrêt, le 11 décembre 2024');
+  });
+
+  it('la phrase en tête de la frise, mot pour mot (L3 §D point 3, G1 n° 10)', () => {
+    expect(ENTETE_FRISE).toBe('Ces repères décrivent ce qui se passe quand on ne fume plus.');
+  });
+
+  it('les euros : « 132 € non dépensés », et la phrase « par mois » de L3 §B point 1', () => {
+    expect(`${euros(132)} ${NON_DEPENSES}`).toBe('132 € non dépensés');
+    expect(economiesParMois(110)).toBe("Au rythme de cette semaine, environ 110 € de moins par mois qu'au départ.");
+    // Séparateur des milliers à la française, jamais de décimale.
+    expect(euros(8760).replace(/\s/g, ' ')).toBe('8 760 €');
+  });
+});
+
 describe('dateEnLettres', () => {
   it('jour et mois, « 1er », année seulement si elle diffère', () => {
     expect(dateEnLettres('2026-12-20', JOUR)).toBe('20 décembre');
@@ -196,6 +236,26 @@ function phrases(): Array<{ texte: string; pour: Destination }> {
     { texte: reperePrepare('2026-12-20', 9, JOUR), pour: 'prepare' },
     { texte: reperePrepare('2026-12-11', 0, JOUR), pour: 'prepare' },
     { texte: reperesAPartirDu('2026-12-11', JOUR), pour: 'arrete' },
+    // P7/S9/T1 — « j'ai arrêté » (la frise et ses jalons ne servent qu'à cet objectif).
+    { texte: dureeArretNombre(13), pour: 'arrete' },
+    { texte: dureeArretLegende('2026-11-28', JOUR), pour: 'arrete' },
+    { texte: TITRE_FRISE, pour: 'arrete' },
+    { texte: ENTETE_FRISE, pour: 'arrete' },
+    { texte: JALON_ATTEINT, pour: 'arrete' },
+    { texte: JALON_PROCHAIN, pour: 'arrete' },
+    { texte: JALON_A_VENIR, pour: 'arrete' },
+    { texte: `${euros(132)} ${NON_DEPENSES}`, pour: 'arrete' },
+    { texte: INVITATION_ECONOMIES_ARRETE, pour: 'arrete' },
+    { texte: CHAMP_CIGS_AVANT, pour: 'arrete' },
+    // Les euros servent aussi à « je diminue » et « je prépare » (suivi activé).
+    { texte: economiesParMois(110), pour: 'diminue' },
+    { texte: INVITATION_ECONOMIES_DIMINUE, pour: 'diminue' },
+    { texte: CHAMP_PRIX_PAQUET, pour: 'diminue' },
+    { texte: CHAMP_CIGS_PAR_PAQUET, pour: 'diminue' },
+    { texte: AIDE_CIGS_PAR_PAQUET, pour: 'diminue' },
+    { texte: DONNER_MES_CHIFFRES, pour: 'diminue' },
+    { texte: ENREGISTRER_MES_CHIFFRES, pour: 'diminue' },
+    { texte: MODIFIER_MES_CHIFFRES, pour: 'diminue' },
   ];
   for (const o of OBJECTIFS) liste.push({ texte: REPONSES[o].libelle, pour: 'tous' }, { texte: REPONSES[o].explication, pour: 'tous' });
   for (const de of OBJECTIFS) {

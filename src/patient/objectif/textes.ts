@@ -223,6 +223,70 @@ export const CHOISIR_MON_OBJECTIF = 'Choisir mon objectif';
 export const EN_CE_MOMENT = 'En ce moment';
 
 // ---------------------------------------------------------------------------------------
+// Mon parcours, « j'ai arrêté » (P7/S9/T1) : la durée, la frise, les euros
+// Maquette : design/maquettes/L3-tenir.html, planches 1 et 2, variante A.
+// ---------------------------------------------------------------------------------------
+
+/** « 13 jours » : le grand chiffre de la durée (jamais pour le jour même : `repereArrete(0)`). */
+export function dureeArretNombre(jours: number): string {
+  return `${jours} ${jours === 1 ? 'jour' : 'jours'}`;
+}
+
+/** « depuis mon arrêt, le 28 novembre » : la suite du grand chiffre (forme de la maquette). */
+// à revalider (Thibault)
+export function dureeArretLegende(dateArret: Jour, jour: Jour): string {
+  return `depuis mon arrêt, le ${dateEnLettres(dateArret, jour)}`;
+}
+
+// à revalider (Thibault) : titre de la frise (celui de la maquette, planche 2)
+export const TITRE_FRISE = 'Mes repères';
+/** En tête de la frise (L3 §D point 3, tranché G1 n° 10). */
+export const ENTETE_FRISE = 'Ces repères décrivent ce qui se passe quand on ne fume plus.';
+/** État d'un jalon, lu au lecteur d'écran seulement (la frise le montre par la forme du rond). */
+// à revalider (Thibault)
+export const JALON_ATTEINT = 'Atteint';
+// à revalider (Thibault)
+export const JALON_PROCHAIN = 'Prochain repère';
+// à revalider (Thibault)
+export const JALON_A_VENIR = 'À venir';
+
+/** Un montant en euros, à la française (« 1 250 € »), arrondi en amont par `economies()`. */
+export function euros(montant: number): string {
+  return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(montant)} €`;
+}
+
+/** « 132 € » · « non dépensés » (`L3-tenir-ajouts.md` §N ; maquette L3, planche 2). */
+export const NON_DEPENSES = 'non dépensés';
+
+/** « je diminue », « je prépare » (suivi activé) : L3 §B point 1, mot pour mot. */
+export function economiesParMois(montant: number): string {
+  return `Au rythme de cette semaine, environ ${euros(montant)} de moins par mois qu'au départ.`;
+}
+
+// Invitation à donner ses chiffres (texte nouveau : `L3-tenir-ajouts.md`, compléments du 2026-12-11,
+// « son texte est à relire (N2) »). Jamais de valeur par défaut de la tirelire.
+// à revalider (Thibault)
+export const INVITATION_ECONOMIES_ARRETE =
+  "Pour calculer l'argent que vous ne dépensez plus, l'app a besoin de vos chiffres.";
+// à revalider (Thibault)
+export const INVITATION_ECONOMIES_DIMINUE =
+  "Pour traduire ces cigarettes en moins en euros, l'app a besoin du prix de votre paquet.";
+// à revalider (Thibault)
+export const CHAMP_CIGS_AVANT = "Cigarettes par jour, avant l'arrêt";
+// à revalider (Thibault)
+export const CHAMP_PRIX_PAQUET = 'Prix du paquet, en euros';
+// à revalider (Thibault)
+export const CHAMP_CIGS_PAR_PAQUET = 'Cigarettes par paquet';
+// à revalider (Thibault)
+export const AIDE_CIGS_PAR_PAQUET = 'Tabac à rouler : le nombre de cigarettes que vous roulez avec un paquet.';
+// à revalider (Thibault)
+export const ENREGISTRER_MES_CHIFFRES = 'Enregistrer mes chiffres';
+// à revalider (Thibault)
+export const MODIFIER_MES_CHIFFRES = 'Modifier mes chiffres';
+// à revalider (Thibault)
+export const DONNER_MES_CHIFFRES = 'Donner mes chiffres';
+
+// ---------------------------------------------------------------------------------------
 // Stockage impossible
 // ---------------------------------------------------------------------------------------
 

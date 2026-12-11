@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { JALONS_ARRET } from '../../content/tabac/jalons';
 import {
   CLE_TIRELIRE_PARAMS,
   OBJECTIF_VIDE,
@@ -9,12 +10,16 @@ import {
 import {
   carteJourJDue,
   carteObjectifDue,
+  chiffresManquantsEconomies,
   cigarettesDeMoinsParJour,
   cigarettesEnMoinsEstimees,
   dateArretParDefaut,
   economies,
+  jalonsAtteints,
   joursAvantDatePrevue,
   joursDepuisArret,
+  journeesCompteesDepuis,
+  MINUTES_PAR_JOUR,
   nombreJourneesSansTabac,
   noterRappelArretMontre,
   prixCigarette,
@@ -339,5 +344,100 @@ describe('garde-fous transverses', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2031, 5, 15));
     expect([questionSemaineDue(DIMINUE, J), economies(arrete, J), joursDepuisArret(arrete, J)]).toEqual(avant);
+  });
+});
+
+describe('jalons atteints (frise de « j\'ai arrêté », P7/S9)', () => {
+  const minutes = (jours: number) => jours * MINUTES_PAR_JOUR;
+  const echeances = (d: number) => jalonsAtteints(d, JALONS_ARRET).map((j) => j.echeance);
+
+  it('aucun jalon atteint à la date d\'arrêt même (durée nulle), ni pour une durée négative ou illisible', () => {
+    expect(jalonsAtteints(0, JALONS_ARRET)).toEqual([]);
+    expect(jalonsAtteints(-5, JALONS_ARRET)).toEqual([]);
+    expect(jalonsAtteints(Number.NaN, JALONS_ARRET)).toEqual([]);
+  });
+
+  it('le premier jalon est atteint à 20 minutes, pas avant', () => {
+    expect(echeances(19)).toEqual([]);
+    expect(echeances(20)).toEqual(['20 minutes']);
+  });
+
+  it('une fourchette est atteinte à son début (« 2 semaines à 3 mois » à 14 jours)', () => {
+    expect(echeances(minutes(13))).not.toContain('2 semaines à 3 mois');
+    expect(echeances(minutes(14))).toContain('2 semaines à 3 mois');
+    expect(echeances(minutes(10 * 365))).toContain('10 à 15 ans');
+  });
+
+  it('trois dates : aujourd\'hui (rien), 13 jours (cinq jalons), 2 ans (huit jalons)', () => {
+    const arrete = (dateArret: string) => vide({ objectif: 'arrete', dateArret });
+    const atteints = (dateArret: string) => echeances(minutes(joursDepuisArret(arrete(dateArret), J)!));
+    expect(atteints(J)).toEqual([]);
+    expect(atteints('2026-11-28')).toEqual(['20 minutes', '8 heures', '24 heures', '48 heures', '72 heures']);
+    expect(atteints('2024-12-11')).toEqual([
+      '20 minutes',
+      '8 heures',
+      '24 heures',
+      '48 heures',
+      '72 heures',
+      '2 semaines à 3 mois',
+      '1 à 9 mois',
+      '1 an',
+    ]);
+  });
+
+  it('les jalons atteints gardent l\'ordre du fichier et ne reculent jamais quand la durée grandit', () => {
+    let avant = 0;
+    for (let d = 0; d <= minutes(20 * 365); d += 997) {
+      const n = jalonsAtteints(d, JALONS_ARRET).length;
+      expect(n).toBeGreaterThanOrEqual(avant);
+      avant = n;
+    }
+    expect(jalonsAtteints(minutes(20 * 365), JALONS_ARRET)).toEqual([...JALONS_ARRET]);
+  });
+});
+
+describe('chiffres manquants des économies (P7/S9)', () => {
+  it('« j\'ai arrêté » sans rien : les trois chiffres', () => {
+    expect(chiffresManquantsEconomies(vide({ objectif: 'arrete', dateArret: '2026-11-28' }))).toEqual([
+      'cigsParJourAvant',
+      'prixPaquet',
+      'cigsParPaquet',
+    ]);
+  });
+
+  it('« j\'ai arrêté » avec un chiffre de départ : il tient lieu de cigarettes par jour d\'avant', () => {
+    expect(
+      chiffresManquantsEconomies(vide({ objectif: 'arrete', depart: { valeur: 15, date: '2026-11-01' }, prixPaquet: 12 })),
+    ).toEqual(['cigsParPaquet']);
+  });
+
+  it('« je diminue » : seulement si le chiffre a baissé ; alors le prix et le paquet', () => {
+    const sansPrix = { ...DIMINUE, prixPaquet: undefined, cigsParPaquet: undefined };
+    expect(chiffresManquantsEconomies(sansPrix)).toEqual(['prixPaquet', 'cigsParPaquet']);
+    expect(chiffresManquantsEconomies(DIMINUE)).toEqual([]);
+    for (const valeur of [15, 18]) {
+      expect(chiffresManquantsEconomies({ ...sansPrix, semaine: { valeur, date: J } })).toBeUndefined();
+    }
+    expect(chiffresManquantsEconomies({ ...sansPrix, semaine: undefined })).toBeUndefined();
+  });
+
+  it('« je prépare » : seulement avec le suivi activé (et un chiffre qui a baissé) ; sans objectif : rien', () => {
+    const prepare = { ...DIMINUE, objectif: 'prepare' as const };
+    expect(chiffresManquantsEconomies(prepare)).toBeUndefined();
+    expect(chiffresManquantsEconomies({ ...prepare, suiviHebdo: true })).toEqual([]);
+    expect(chiffresManquantsEconomies({ ...DIMINUE, objectif: null })).toBeUndefined();
+  });
+});
+
+describe('« depuis le … » des journées sans tabac (P7/S9)', () => {
+  it('le jour du choix de l\'objectif, ou la première journée si elle est plus ancienne', () => {
+    expect(journeesCompteesDepuis(vide({ choisiLe: '2026-11-18' }))).toBe('2026-11-18');
+    expect(journeesCompteesDepuis(vide({ choisiLe: '2026-11-18', journeesSansTabac: ['2026-11-20'] }))).toBe(
+      '2026-11-18',
+    );
+    expect(journeesCompteesDepuis(vide({ choisiLe: '2026-12-05', journeesSansTabac: ['2026-11-02', '2026-12-06'] }))).toBe(
+      '2026-11-02',
+    );
+    expect(journeesCompteesDepuis(vide())).toBeUndefined();
   });
 });
