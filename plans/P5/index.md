@@ -32,7 +32,7 @@ suivant, qui portera le code de L3. Ce plan-ci ne touche ni à `src/`, ni à la 
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1 | Doc d'autorité de L3 | Opus | high | — | — | `docs/patient/L3-tenir.md` | [ ] |
+| [S1](S1.md) | T1 | Doc d'autorité de L3 | Opus | high | — | — | `docs/patient/L3-tenir.md` | [x] 2026-12-11 |
 | [S2](S2.md) | T1 | Maquette « je diminue », « je prépare », carte de l'objectif | Opus | high | — | — | `design/maquettes/L3-tenir-etats.html` `docs/patient/BRIEF.md` | [ ] |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
