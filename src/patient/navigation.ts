@@ -55,6 +55,8 @@ export interface Nav {
   monObjectif?: boolean;
   /** « Mon objectif » : objectif ouvert d'emblée (un identifiant d'écran, pas une réponse). */
   vers?: Objectif;
+  /** Mon parcours : écran « Mes victoires » ouvert (P7/S14). */
+  victoires?: boolean;
   idx: number;
 }
 
@@ -74,6 +76,7 @@ export type SousEcran = Partial<
     | 'test'
     | 'monObjectif'
     | 'vers'
+    | 'victoires'
   >
 >;
 
@@ -130,12 +133,13 @@ function normaliser(nav: Nav): Nav {
         : { espace, idx, situation: nav.situation, ...envie };
     }
     case 'parcours':
-      // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur le
-      // profil, qui prime sur « Mes données ».
+      // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur « Mes
+      // victoires », qui prime sur le profil, qui prime sur « Mes données ».
       if (estTest(nav.test)) return { espace, idx, test: nav.test };
       if (nav.monObjectif) {
         return estObjectif(nav.vers) ? { espace, idx, monObjectif: true, vers: nav.vers } : { espace, idx, monObjectif: true };
       }
+      if (nav.victoires) return { espace, idx, victoires: true };
       if (nav.profil) return { espace, idx, profil: true };
       return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
     default:
@@ -174,6 +178,7 @@ export function lireEtat(state: unknown): Nav | null {
     monObjectif: s.monObjectif === true ? true : undefined,
     // Objectif inconnu : écarté, « Mon objectif » s'ouvre sans rien de pré-choisi.
     vers: estObjectif(s.vers) ? s.vers : undefined,
+    victoires: s.victoires === true ? true : undefined,
   });
 }
 
@@ -195,7 +200,8 @@ export function estRacine(nav: Nav): boolean {
     !nav.donnees &&
     !nav.profil &&
     nav.test === undefined &&
-    !nav.monObjectif
+    !nav.monObjectif &&
+    !nav.victoires
   );
 }
 
@@ -237,6 +243,15 @@ export function ouvrirComprendre(nav: Nav, cible: CibleComprendre): Nav {
  */
 export function ouvrirMonObjectif(nav: Nav, vers?: Objectif): Nav {
   return normaliser({ espace: 'parcours', monObjectif: true, vers, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre l'écran « Mes victoires » (sous-écran de Mon parcours) depuis n'importe quel espace
+ * (carte d'un nouveau niveau sur Aujourd'hui, S15) : EMPILE, pour que « précédent » ramène d'où
+ * l'on vient.
+ */
+export function ouvrirMesVictoires(nav: Nav): Nav {
+  return normaliser({ espace: 'parcours', victoires: true, idx: nav.idx + 1 });
 }
 
 /**
@@ -303,6 +318,7 @@ export function titrePage(nav: Nav): string {
   if (nav.liste !== undefined) return `${TITRES_LISTE[nav.liste]} — ${NOM_APP}`;
   if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
   if (nav.monObjectif) return `Mon objectif — ${NOM_APP}`;
+  if (nav.victoires) return `Mes victoires — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];

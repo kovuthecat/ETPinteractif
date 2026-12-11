@@ -6,6 +6,7 @@ import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
 import MonObjectif from './objectif/MonObjectif';
+import MesVictoires from './progression/MesVictoires';
 import EcranTest from './profil/EcranTest';
 import MonProfil from './profil/MonProfil';
 import PatientSubstituts from './substituts/PatientSubstituts';
@@ -170,6 +171,8 @@ function PatientApp() {
             <EcranTest test={nav.test} onBack={() => back(1)} />
           ) : nav.monObjectif ? (
             <MonObjectif vers={nav.vers} onBack={() => back(1)} />
+          ) : nav.victoires ? (
+            <MesVictoires onBack={() => back(1)} />
           ) : nav.profil ? (
             <MonProfil
               onBack={() => back(1)}
@@ -185,6 +188,7 @@ function PatientApp() {
               onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
               onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
               onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
+              onOuvrirVictoires={() => ouvrir({ victoires: true })}
             />
           ))}
       </main>

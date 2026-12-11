@@ -9,6 +9,7 @@ import {
   ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
+  ouvrirMesVictoires,
   ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
@@ -375,6 +376,54 @@ describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
   it('les états existants gardent leur forme (aucun champ ajouté)', () => {
     expect(ouvrirSousEcran(racine('parcours'), { profil: true })).toEqual({ espace: 'parcours', profil: true, idx: 1 });
     expect(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+  });
+});
+
+describe('« Mes victoires » — sous-écran de Mon parcours (P7/S14)', () => {
+  it('ouverture depuis Mon parcours : EMPILE, survit au rechargement, pas la racine, titre « Mes victoires »', () => {
+    const ouvert = ouvrirSousEcran(racine('parcours'), { victoires: true });
+    expect(ouvert).toEqual({ espace: 'parcours', victoires: true, idx: 1 });
+    expect(ouvrirMesVictoires(racine('parcours'))).toEqual(ouvert);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mes victoires — ${NOM_APP}`);
+  });
+
+  it('retour : « précédent » ramène à Mon parcours ; depuis Aujourd\'hui, « précédent » ramène à Aujourd\'hui', () => {
+    const ouvert = ouvrirSousEcran(racine('parcours'), { victoires: true });
+    expect(changerEspace(ouvert, 'parcours')).toEqual({ retour: 1, cible: racine('parcours') });
+    const depuisAccueil = ouvrirMesVictoires(ACCUEIL);
+    expect(depuisAccueil).toEqual({ espace: 'parcours', victoires: true, idx: 1 });
+    expect(changerEspace(depuisAccueil, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('un seul sous-écran à la fois : test et « Mon objectif » avant « Mes victoires », avant profil et données', () => {
+    expect(lireEtat({ espace: 'parcours', test: 'horn', victoires: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      test: 'horn',
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'parcours', monObjectif: true, victoires: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      monObjectif: true,
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'parcours', victoires: true, profil: true, donnees: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      victoires: true,
+      idx: 1,
+    });
+  });
+
+  it('n\'existe que dans Mon parcours, et seulement à `true`', () => {
+    expect(lireEtat({ espace: 'aujourdhui', victoires: true, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', victoires: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', victoires: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('les états existants gardent leur forme (aucun champ ajouté)', () => {
+    expect(ouvrirMonObjectif(racine('parcours'))).toEqual({ espace: 'parcours', monObjectif: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', idx: 0 })).toEqual({ espace: 'parcours', idx: 0 });
   });
 });
 

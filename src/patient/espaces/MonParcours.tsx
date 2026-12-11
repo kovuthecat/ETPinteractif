@@ -10,6 +10,11 @@ import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import CarteNiveau from '../progression/CarteNiveau';
+import { reglerAffichagePoints } from '../progression/gestes';
+import { CarteEnvies } from '../progression/MesVictoires';
+import { progression } from '../progression/points';
+import { useProgression } from '../progression/useProgression';
 import styles from './MonParcours.module.css';
 
 interface MonParcoursProps {
@@ -23,15 +28,18 @@ interface MonParcoursProps {
   onOuvrirOutil: (outilId: string) => void;
   /** Ouvre un écran de Comprendre : liste, forme, section ou fiche (posé pour les blocs de S9). */
   onOuvrirComprendre: (cible: CibleComprendre) => void;
+  /** Ouvre l'écran « Mes victoires » (sous-écran de Mon parcours, P7/S14) ; absent : pas d'entrée. */
+  onOuvrirVictoires?: () => void;
 }
 
 /**
  * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
- * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le carnet de suivi,
+ * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le niveau et le
+ * compteur d'envies traversées avec l'entrée vers « Mes victoires » (P7/S14), le carnet de suivi,
  * l'accès à « Mon profil » et à « Mes données », puis, en bas, « À propos » : ce que l'app est et ne
- * démontre pas, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi,
- * l'écran de la vague 1 plus le lien. Le carnet ouvre la fiche sur l'écart (`onOuvrirComprendre`)
- * après une cigarette notée par qui a arrêté.
+ * démontre pas, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi.
+ * Le carnet ouvre la fiche sur l'écart (`onOuvrirComprendre`) après une cigarette notée par qui a
+ * arrêté ; une cigarette notée ne change ni les points, ni le niveau, ni le compteur.
  */
 export default function MonParcours({
   onOuvrirDonnees,
@@ -39,8 +47,10 @@ export default function MonParcours({
   onOuvrirMonObjectif,
   onOuvrirOutil,
   onOuvrirComprendre,
+  onOuvrirVictoires,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
+  const { etat: gestes, contexte, modifier: modifierGestes } = useProgression();
   const [aEcrit, setAEcrit] = useState(false);
   /** Toute écriture depuis un repère passe par ici : la ligne « pas enregistré » ne suit qu'un geste. */
   const ecrire = (transformation: Parameters<typeof modifier>[0]) => {
@@ -87,6 +97,13 @@ export default function MonParcours({
                 onOuvrirComprendre={onOuvrirComprendre}
               />
             )}
+            {/* Niveau et envies traversées : avec ou sans objectif (les gestes valent pour tous). */}
+            <CarteNiveau
+              progression={progression(gestes, contexte.journeesSansTabac)}
+              afficher={gestes.afficherPoints}
+              onReglage={(afficher) => modifierGestes((e) => reglerAffichagePoints(e, afficher))}
+            />
+            <CarteEnvies onOuvrirVictoires={onOuvrirVictoires} />
             {aEcrit && ecritureImpossible && (
               <p className={styles.ecritureImpossible} role="status">
                 {ECRITURE_IMPOSSIBLE}

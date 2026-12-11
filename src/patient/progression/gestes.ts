@@ -186,14 +186,31 @@ export function lireProgression(): EtatProgression {
 
 export type ResultatEcriture = { ok: true } | { ok: false; motif: 'stockage' };
 
+/** Écrans prévenus de chaque écriture du registre (`useProgression.ts`), d'où qu'elle vienne. */
+const ecouteurs = new Set<(etat: EtatProgression, resultat: ResultatEcriture) => void>();
+
+/**
+ * S'abonne aux écritures du registre : un geste enregistré par un écran (défi, envie, point du
+ * jour) met à jour les autres écrans montés (niveau, compteur d'envies). Rend la désinscription.
+ */
+export function surEcritureProgression(rappel: (etat: EtatProgression, resultat: ResultatEcriture) => void): () => void {
+  ecouteurs.add(rappel);
+  return () => {
+    ecouteurs.delete(rappel);
+  };
+}
+
 /** Écrit l'état ; `{ ok: false }` si le stockage est indisponible ou plein (l'écran reste en mémoire). */
 export function ecrireProgression(etat: EtatProgression): ResultatEcriture {
+  let resultat: ResultatEcriture;
   try {
     ecrireBrut(CLE_PROGRESSION, JSON.stringify(etat));
-    return { ok: true };
+    resultat = { ok: true };
   } catch {
-    return { ok: false, motif: 'stockage' };
+    resultat = { ok: false, motif: 'stockage' };
   }
+  ecouteurs.forEach((rappel) => rappel(etat, resultat));
+  return resultat;
 }
 
 // ---------------------------------------------------------------------------------------

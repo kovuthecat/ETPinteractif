@@ -10,12 +10,19 @@ import {
   type EtatProgression,
 } from './gestes';
 import {
+  INFORMATIONS_ECOLOGIE,
+  INFORMATION_ECOLOGIE,
+  J_AI_LAISSE_PASSER,
   KG_CO2_PAR_CIGARETTE,
   LITRES_EAU_PAR_CIGARETTE,
   NOMS_FAMILLES,
+  SOUS_TITRE_ENVIES,
   VICTOIRES,
   aAnnoncer,
   ecologie,
+  libelleEnviesTraversees,
+  nombreFr,
+  textesEcologie,
   indicateurParDefaut,
   indicateursProposables,
   journeesProposees,
@@ -173,14 +180,43 @@ describe('par famille et par objectif', () => {
     expect(journeesProposees(null, true)).toBe(false);
   });
 
-  it('famille non proposée et vide : absente ; les cinq autres sont là', () => {
+  it('famille non proposée et vide : absente ; les autres sont là', () => {
     for (const objectif of [null, 'arrete', 'prepare'] as const) {
-      const familles = victoiresParFamille(etatVide(), { ...CTX, objectif });
+      const familles = victoiresParFamille(etatVide(), { ...CTX, objectif, cigarettesEnMoins: 40 });
       expect(familles.map((f) => f.id)).toEqual(['envies', 'outils', 'defis', 'recompense', 'ecologie']);
     }
-    const diminue = victoiresParFamille(etatVide(), { ...CTX, objectif: 'diminue' });
+    const diminue = victoiresParFamille(etatVide(), { ...CTX, objectif: 'diminue', cigarettesEnMoins: 40 });
     expect(diminue.map((f) => f.id)).toEqual(['envies', 'outils', 'defis', 'journees', 'recompense', 'ecologie']);
     expect(diminue.find((f) => f.id === 'journees')?.prochaine?.id).toBe('journees-1');
+  });
+
+  it('« Écologie » absente sans cigarettes en moins calculables (aucun chiffre, ou chiffre non baissé)', () => {
+    for (const objectif of OBJECTIFS) {
+      for (const cigarettesEnMoins of [null, 0, -12]) {
+        const familles = victoiresParFamille(etatVide(), { ...CTX, objectif, cigarettesEnMoins });
+        expect(familles.map((f) => f.id)).not.toContain('ecologie');
+      }
+    }
+    // Avec des cigarettes en moins : proposée, la prochaine victoire est la première du palier.
+    const avec = victoiresParFamille(etatVide(), { ...CTX, objectif: 'diminue', cigarettesEnMoins: 40 });
+    expect(avec.find((f) => f.id === 'ecologie')?.prochaine?.id).toBe('ecologie-100');
+  });
+
+  it('« Écologie » : une victoire déjà annoncée reste affichée sans chiffre, sans prochaine', () => {
+    const e = marquerVictoiresAnnoncees(etatVide(), ['ecologie-100']);
+    const famille = victoiresParFamille(e, { ...CTX, objectif: 'diminue', cigarettesEnMoins: null }).find(
+      (f) => f.id === 'ecologie',
+    );
+    expect(famille && ids(famille.obtenues)).toEqual(['ecologie-100']);
+    expect(famille?.prochaine).toBeNull();
+  });
+
+  it('nouvel utilisateur (zéro geste) : aucune victoire obtenue, une prochaine par famille montrée', () => {
+    const familles = victoiresParFamille(etatVide(), { ...CTX, objectif: 'diminue' });
+    for (const f of familles) {
+      expect(f.obtenues).toEqual([]);
+      expect(f.prochaine).not.toBeNull();
+    }
   });
 
   it('une victoire de journées déjà obtenue reste quand l\'objectif devient « j\'ai arrêté », sans prochaine', () => {
@@ -258,8 +294,59 @@ describe('écologie', () => {
     'cigarettes en moins %s : rien (ni zéro, ni négatif)',
     (c) => {
       expect(ecologie(c)).toBeNull();
+      expect(textesEcologie(c)).toBeNull();
     },
   );
+
+  it('les deux cumuls portent « environ » et « OMS », avec les nombres calculés', () => {
+    const t = textesEcologie(1234);
+    expect(t).not.toBeNull();
+    const [eau, co2] = t!.cumuls;
+    for (const cumul of [eau, co2]) {
+      expect(cumul).toContain('environ');
+      expect(cumul).toContain('OMS');
+    }
+    // Milliers séparés par une espace insécable (U+00A0), comme les libellés des victoires.
+    expect(eau).toContain("4 600 litres d'eau");
+    expect(co2).toContain('17 kg de CO2');
+    expect(t!.cigarettes).toContain('environ 1 234 cigarettes en moins');
+    expect(textesEcologie(100)!.cumuls[1]).toContain('environ 1,4 kg de CO2');
+  });
+
+  it('aucun texte « écologie » ne parle de santé, d\'arrêt ni de pourcentage', () => {
+    const t = textesEcologie(500)!;
+    const tout = [t.cigarettes, ...t.cumuls, ...INFORMATIONS_ECOLOGIE.map((i) => i.texte)].join(' ').toLowerCase();
+    for (const interdit of ['santé', 'poumon', 'arrêt', '%', 'bravo', '!']) expect(tout).not.toContain(interdit);
+  });
+
+  it('informations générales du ministère : É1 et É2 mot pour mot, avec leur source ; É2 s\'affiche', () => {
+    expect(INFORMATIONS_ECOLOGIE.map((i) => i.texte)).toEqual([
+      "Un mégot jeté par terre peut polluer jusqu'à 500 litres d'eau.",
+      'Un mégot peut mettre plus de dix ans à se dégrader.',
+    ]);
+    for (const i of INFORMATIONS_ECOLOGIE) expect(i.source).toBe("Ministère chargé de l'écologie");
+    expect(INFORMATION_ECOLOGIE).toBe(INFORMATIONS_ECOLOGIE[1]);
+  });
+
+  it('nombres à la française', () => {
+    expect(nombreFr(4600)).toBe('4 600');
+    expect(nombreFr(1.4)).toBe('1,4');
+    expect(nombreFr(0.014)).toBe('0,014');
+    expect(nombreFr(19000)).toBe('19 000');
+  });
+});
+
+describe('envies traversées (§J point 4)', () => {
+  it('libellé du total, au singulier comme au pluriel', () => {
+    expect(libelleEnviesTraversees(9)).toBe('9 envies traversées');
+    expect(libelleEnviesTraversees(1)).toBe('1 envie traversée');
+    expect(libelleEnviesTraversees(1200)).toBe('1 200 envies traversées');
+  });
+
+  it('sous-titre de la réponse G1 n° 10 et bouton du §J point 3, mot pour mot', () => {
+    expect(SOUS_TITRE_ENVIES).toBe('Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.');
+    expect(J_AI_LAISSE_PASSER).toBe("J'ai laissé passer une envie");
+  });
 });
 
 describe('indicateurs proposables (§N)', () => {

@@ -202,9 +202,19 @@ export interface Famille {
 }
 
 /**
+ * La famille « Écologie » se propose seulement quand des cigarettes en moins se calculent depuis
+ * les chiffres de la personne (P7/S14 : rien ne s'affiche sans eux, ni pour « je diminue » /
+ * « je prépare » quand le chiffre n'a pas baissé).
+ */
+export function ecologieProposee(cigarettesEnMoins: number | null): boolean {
+  return positif(cigarettesEnMoins) > 0;
+}
+
+/**
  * Les familles à montrer, dans l'ordre. Une famille non proposée (« Journées sans tabac » hors de
- * « je diminue » / « je prépare » avec suivi) n'apparaît que si elle a déjà une victoire, et sans
- * prochaine victoire. « Ma récompense est à portée » n'est proposée qu'une fois une somme fixée.
+ * « je diminue » / « je prépare » avec suivi ; « Écologie » sans cigarettes en moins calculables)
+ * n'apparaît que si elle a déjà une victoire, et sans prochaine victoire. « Ma récompense est à
+ * portée » n'est proposée qu'une fois une somme fixée.
  */
 export function victoiresParFamille(etat: EtatProgression, ctx: ContexteVictoires): Famille[] {
   const obtenues = victoiresObtenues(etat, ctx);
@@ -212,7 +222,12 @@ export function victoiresParFamille(etat: EtatProgression, ctx: ContexteVictoire
   const sommeFixee = positif(ctx.sommeVisee) > 0;
   const sortie: Famille[] = [];
   for (const famille of ORDRE_FAMILLES) {
-    const proposee = famille !== 'journees' || journeesProposees(ctx.objectif, ctx.suiviActive);
+    const proposee =
+      famille === 'journees'
+        ? journeesProposees(ctx.objectif, ctx.suiviActive)
+        : famille === 'ecologie'
+          ? ecologieProposee(ctx.cigarettesEnMoins)
+          : true;
     const deLaFamille = obtenues.filter((v) => v.famille === famille);
     if (!proposee && deLaFamille.length === 0) continue;
     const suivante = proposee
@@ -284,6 +299,71 @@ export function ecologie(cigarettesEnMoins: number | null): Ecologie | null {
     kgCO2: deuxChiffresSignificatifs(n * KG_CO2_PAR_CIGARETTE),
   };
 }
+
+/** Nombre écrit à la française pour l'écran : virgule décimale, espace entre les milliers. */
+export function nombreFr(x: number): string {
+  const [entier, decimales] = String(x).split('.');
+  return decimales === undefined ? enFrancais(Number(entier)) : `${enFrancais(Number(entier))},${decimales}`;
+}
+
+export interface TextesEcologie {
+  /** Les cigarettes en moins, rappelées comme une estimation tirée des chiffres de la personne. */
+  cigarettes: string;
+  /** Les deux cumuls, ordres de grandeur (« environ »), attribués à l'OMS : eau, puis CO2. */
+  cumuls: [string, string];
+}
+
+/**
+ * Textes des deux cumuls « écologie » (réponse G1 n° 3 : « environ N litres d'eau », « environ N
+ * kg de CO2 », attribués à l'OMS). Toujours « environ » : ce sont des ordres de grandeur issus
+ * d'une division d'un total mondial, jamais une mesure ni un bénéfice santé. `null` sans
+ * cigarettes en moins calculables (aucun chiffre donné, ou chiffre qui n'a pas baissé).
+ * à revalider (Thibault) : la tournure des phrases autour des mots du doc.
+ */
+export function textesEcologie(cigarettesEnMoins: number | null): TextesEcologie | null {
+  const e = ecologie(cigarettesEnMoins);
+  if (e === null) return null;
+  return {
+    cigarettes: `D'après vos chiffres, environ ${nombreFr(e.cigarettesEnMoins)} ${
+      e.cigarettesEnMoins === 1 ? 'cigarette' : 'cigarettes'
+    } en moins.`,
+    cumuls: [
+      `Soit environ ${nombreFr(e.litresEau)} litres d'eau, d'après l'estimation de l'OMS (3,7 litres par cigarette, sur tout son cycle de vie).`,
+      `Et environ ${nombreFr(e.kgCO2)} kg de CO2, d'après l'estimation de l'OMS (14 grammes par cigarette, sur tout son cycle de vie).`,
+    ],
+  };
+}
+
+/**
+ * Les deux informations générales du ministère retenues (§L, É1 et É2 ; réponse G1 n° 3), avec
+ * leur source. Jamais multipliées par un nombre de cigarettes.
+ */
+export const INFORMATIONS_ECOLOGIE = [
+  { texte: "Un mégot jeté par terre peut polluer jusqu'à 500 litres d'eau.", source: "Ministère chargé de l'écologie" },
+  { texte: 'Un mégot peut mettre plus de dix ans à se dégrader.', source: "Ministère chargé de l'écologie" },
+] as const;
+
+/**
+ * Celle qui s'affiche (le doc en demande une des deux) : É2. É1 parle aussi de litres d'eau ; à
+ * côté du cumul « environ N litres d'eau », elle se lirait comme un troisième chiffre à additionner.
+ * à revalider (Thibault).
+ */
+export const INFORMATION_ECOLOGIE = INFORMATIONS_ECOLOGIE[1];
+
+// ---------------------------------------------------------------------------------------
+// Envies traversées (§J point 4, réponse G1 n° 10)
+// ---------------------------------------------------------------------------------------
+
+/** « 9 envies traversées » : le total cumulé, jamais par jour ni par semaine. */
+export function libelleEnviesTraversees(n: number): string {
+  return n === 1 ? '1 envie traversée' : `${enFrancais(n)} envies traversées`;
+}
+
+/** Sous-titre fixe du compteur (réponse G1 n° 10). */
+export const SOUS_TITRE_ENVIES = 'Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.';
+
+/** Déclarer une envie sans outil, depuis Mon parcours (§J point 3). */
+export const J_AI_LAISSE_PASSER = "J'ai laissé passer une envie";
 
 // ---------------------------------------------------------------------------------------
 // Indicateurs proposables pour l'accueil (§N)
