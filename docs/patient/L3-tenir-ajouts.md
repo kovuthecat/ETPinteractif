@@ -2,8 +2,9 @@
 
 > **Statut : validé à la gate G1 le 2026-12-11** : les 15 arbitrages de §Z sont tranchés, réponses en
 > fin de doc (« Décisions tranchées »). Une réponse qui diffère de la recommandation la remplace
-> partout dans le doc (arbitrage n° 3 : écologie). Restent à faire avant affichage : la vérification
-> du 3114 sur une page officielle, et la relecture des jalons corrigés (arbitrage n° 9).
+> partout dans le doc (arbitrage n° 3 : écologie). Reste à faire avant affichage : la relecture des
+> jalons corrigés (arbitrage n° 9, textes écrits en P7/S5, §R). Le 3114 est vérifié (P7/S5, §Z
+> « Ce qui reste à chercher », point 1).
 >
 > Rédigé le 2026-12-11 (plan P6, session S4). Complète `docs/patient/L3-tenir.md` (validé à la G1 du
 > 2026-12-11) **sans en réécrire une phrase** : ce qui y est tranché reste tranché ; ce fichier traite
@@ -864,6 +865,12 @@ Chaque arbitrage a ses options ; ma recommandation est en gras, avec son revers.
 
 1. **Le 3114** : vérifier sur une page officielle française (ministère de la Santé ou site du numéro)
    le numéro, sa gratuité et ses horaires, avant qu'il soit écrit dans l'app. Recherche documentaire.
+   **Levé** (P7/S5, 2026-12-11) : `docs/evidence-tabac/2026-12-11-sources-officielles-numeros-aide.md`.
+   Le 3114 est vérifié sur son site (gratuit, 24 h/24, 7 j/7) ; le 15 et le 112 sur Service-Public.fr,
+   source de repli hors des sites prévus (gratuits, 24 h/24) ; le 39 89 sur Tabac Info Service
+   (service gratuit, appel au prix d'un appel local hors forfait illimité, du lundi au samedi de
+   8 h à 20 h). Citations issues d'une extraction automatique, à revérifier mot à mot avant d'en
+   recopier une.
 2. **Médicaments et diminution** : « Les RCP français de la clozapine, de l'olanzapine et de la
    théophylline disent-ils qu'une réduction de la consommation de tabac, sans arrêt, peut modifier les
    taux, et faut-il prévenir le prescripteur ? » (le rapport Q2 n'a qu'une synthèse, sources non
