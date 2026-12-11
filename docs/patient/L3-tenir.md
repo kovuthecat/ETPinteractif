@@ -648,3 +648,23 @@ jour ».
    pourrait changer la place de la réduction.
 8. **Pages Tabac Info Service lues en extrait** (D14, D15) : à rouvrir avant de s'en servir comme
    autorité (« fumer avec un patch n'est pas dangereux », « patchs posés la veille »).
+
+## Décisions tranchées (gate G1, 2026-12-11)
+
+Réponses de Thibault aux arbitrages de la section Z. Chacune remplace la recommandation du doc quand elle diffère.
+
+1. **Textes partagés avec la consultation** : réécrire une fois pour les deux (option a).
+2. **« Je prépare un arrêt »** : date et défis ; chiffre hebdomadaire proposé et activé par la personne (option b).
+3. **Renvoi vers un professionnel** : valable pour **tous les objectifs**, et non seulement pour la réduction. Formulation : un suivi par un professionnel est un outil supplémentaire qui renforce les chances de succès. Pour l'arrêt et la préparation, la source n'a pas encore été relevée : formulation à confirmer, « un suivi peut aider » à défaut.
+4. **Règle du carnet** : ne vaut que pour le carnet (option a).
+5. **Économies en euros** : aussi pour qui diminue, calculées depuis le chiffre déclaré (option b).
+6. **« Ajuster » pour qui diminue** : « si vous fumez plus que vous ne le souhaitez », pour tous (option b).
+7. **Réaction au chiffre de la semaine** : une seule phrase, neutre (option a).
+8. **Rappel de l'arrêt** : au plus une fois par mois, seuils à fixer (option a).
+9. **Ordre des réponses de la carte** : je prépare un arrêt, je diminue, j'ai arrêté (option b).
+10. **Jalons après un écart** : on garde la frise depuis la date d'arrêt, avec la phrase en tête (option a).
+11. **Textes des jalons** : mot pour mot, après lecture de la page Tabac Info Service avant le code (option a).
+12. **Liste des défis** : la liste proposée, « prévenir l'entourage » gardé. Ce défi n'a **aucune source** dans les documents lus : à marquer comme tel.
+13. **Tableau §H** : validé ligne à ligne, recommandations comprises.
+
+Validation de la vague 1 (S1 et S2) par Thibault, 2026-12-11.

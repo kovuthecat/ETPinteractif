@@ -38,7 +38,7 @@ suivant, qui portera le code de L3. Ce plan-ci ne touche ni à `src/`, ni à la 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
 ## Ordonnancement
-- **Vague 1 — validation-humaine** : S1 · S2 (aucune dépendance, fichiers disjoints).
+- **Vague 1 — validation-humaine · validée** : S1 · S2 (aucune dépendance, fichiers disjoints).
   *Pourquoi maintenant* : le plan du code ne peut pas s'écrire avant tes deux réponses. Les lancer ensemble te donne un seul arrêt : tu relis les textes avec les écrans sous les yeux.
   - **S1** — Un document que tu relis en clinicien : pour chaque état, ce que disent les sources, les phrases proposées pour l'app, et ce qui ne doit jamais s'afficher (pourcentage, risque chiffré, jalon de santé pour qui diminue). Il se termine par la liste numérotée des arbitrages qu'il te demande, dont le sort des textes partagés avec la consultation qui parlent d'« arrêt ».
   - **S2** — Une page de maquette publiée, avec cinq planches à variantes : la carte « Où en êtes-vous ? », Mon parcours pour qui diminue (deux chiffres et les journées sans tabac), la question de la semaine, Mon parcours pour qui prépare un arrêt, le changement d'objectif. Tu coches, tu annotes, tu copies tes choix.
