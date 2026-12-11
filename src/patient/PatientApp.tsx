@@ -100,6 +100,7 @@ function PatientApp() {
             onNoter={() => aller('parcours')}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+            onOuvrirParcours={() => aller('parcours')}
           />
         )}
         {nav.espace === 'comprendre' &&

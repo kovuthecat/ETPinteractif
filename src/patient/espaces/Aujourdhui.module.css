@@ -90,6 +90,14 @@
   border: 0;
 }
 
+/* Carte « Où en êtes-vous ? » ou repère de l'objectif ; vide sans objectif, carte passée. */
+.objectif:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 /* Vide quand le compagnon n'a rien à proposer : pas de marge fantôme. */
 .compagnon:not(:empty) {
   margin-top: 24px;

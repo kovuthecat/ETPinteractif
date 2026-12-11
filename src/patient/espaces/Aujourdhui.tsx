@@ -1,6 +1,12 @@
+import { useState } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
+import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
+import type { Objectif } from '../objectif/objectif';
+import RepereAccueil from '../objectif/RepereAccueil';
+import { carteObjectifDue } from '../objectif/regles';
+import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './Aujourdhui.module.css';
 
@@ -13,10 +19,20 @@ interface AujourdhuiProps {
   onOuvrirFiche: (ficheId: string) => void;
   /** Un outil proposé par le compagnon : ouvre l'outil directement dans Mes outils. */
   onOuvrirOutil: (outilId: string) => void;
+  /** Le repère d'accueil : ouvre Mon parcours. */
+  onOuvrirParcours: () => void;
 }
 
-/** Espace Aujourd'hui : l'accueil, avec deux raccourcis et la carte du compagnon. */
-export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOutil }: AujourdhuiProps) {
+/**
+ * Espace Aujourd'hui : l'accueil, avec deux raccourcis, la carte « Où en êtes-vous ? » (ou, une
+ * fois l'objectif choisi, son repère), la carte du compagnon et la question. Sans objectif et
+ * carte passée, l'accueil est celui d'avant L3.
+ */
+export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOutil, onOuvrirParcours }: AujourdhuiProps) {
+  const { etat, jour, ecritureImpossible, choisir, passerCarte } = useObjectif();
+  /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
+  const [reponse, setReponse] = useState<Objectif | null>(null);
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -42,6 +58,36 @@ export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOu
           <span className={styles.libelle}>Noter une cigarette</span>
           <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
         </button>
+      </div>
+      {/* L'objectif : la carte tant qu'elle est due, puis le repère. Vide si la carte est passée
+          sans objectif : pas de marge fantôme. */}
+      <div className={styles.objectif}>
+        {carteObjectifDue(etat, jour) ? (
+          <ChoixObjectif
+            etat={etat}
+            jour={jour}
+            variante="carte"
+            onValider={(objectif, saisie) => {
+              choisir(objectif, saisie);
+              setReponse(objectif);
+            }}
+            onPlusTard={passerCarte}
+          />
+        ) : (
+          etat.objectif !== null && (
+            <>
+              {reponse === etat.objectif && (
+                <ConfirmationObjectif
+                  objectif={reponse}
+                  de={null}
+                  jour={jour}
+                  ecritureImpossible={ecritureImpossible}
+                />
+              )}
+              <RepereAccueil etat={etat} jour={jour} onOuvrirParcours={onOuvrirParcours} />
+            </>
+          )
+        )}
       </div>
       {/* Ce que le compagnon met en avant ; ne rend rien quand il n'y a rien à proposer. */}
       <div className={styles.compagnon}>
