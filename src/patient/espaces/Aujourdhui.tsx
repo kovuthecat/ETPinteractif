@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
+// Extension explicite : `cartesSuivi.ts` (les règles) et `CartesSuivi.tsx` (l'écran) ne diffèrent que par
+// la casse, et sur un système de fichiers insensible à la casse `./CartesSuivi` retomberait sur le `.ts`.
+import CartesSuivi from '../objectif/CartesSuivi.tsx';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
 import type { Objectif } from '../objectif/objectif';
 import RepereAccueil from '../objectif/RepereAccueil';
@@ -23,20 +26,29 @@ interface AujourdhuiProps {
   onOuvrirParcours: () => void;
   /**
    * Ouvre « Mon objectif » (dans Mon parcours), avec un objectif ouvert d'emblée si `vers` est
-   * donné. Posé pour S10 (rappel de l'arrêt, jour choisi) ; pas encore utilisé ici.
+   * donné : le rappel de l'arrêt (« Préparer un arrêt ») et le jour choisi (« Je diminue pour
+   * l'instant »).
    */
   onOuvrirMonObjectif: (vers?: Objectif) => void;
 }
 
 /**
  * Espace Aujourd'hui : l'accueil, avec deux raccourcis, la carte « Où en êtes-vous ? » (ou, une
- * fois l'objectif choisi, son repère), la carte du compagnon et la question. Sans objectif et
- * carte passée, l'accueil est celui d'avant L3.
+ * fois l'objectif choisi, son repère et, quand c'est le moment, une carte de suivi : le jour
+ * choisi, la question de la semaine ou le rappel de l'arrêt), la carte du compagnon et la
+ * question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
  */
-export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOutil, onOuvrirParcours }: AujourdhuiProps) {
-  const { etat, jour, ecritureImpossible, choisir, passerCarte } = useObjectif();
+export default function Aujourdhui({
+  onEnvie,
+  onNoter,
+  onOuvrirFiche,
+  onOuvrirOutil,
+  onOuvrirParcours,
+  onOuvrirMonObjectif,
+}: AujourdhuiProps) {
+  const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
-  const [reponse, setReponse] = useState<Objectif | null>(null);
+  const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(null);
 
   return (
     <div className={styles.container}>
@@ -74,22 +86,33 @@ export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOu
             variante="carte"
             onValider={(objectif, saisie) => {
               choisir(objectif, saisie);
-              setReponse(objectif);
+              setReponse({ objectif, de: null });
             }}
             onPlusTard={passerCarte}
           />
         ) : (
           etat.objectif !== null && (
             <>
-              {reponse === etat.objectif && (
+              {reponse !== null && reponse.objectif === etat.objectif && (
                 <ConfirmationObjectif
-                  objectif={reponse}
-                  de={null}
+                  objectif={reponse.objectif}
+                  de={reponse.de}
+                  dateArret={etat.dateArret}
                   jour={jour}
                   ecritureImpossible={ecritureImpossible}
                 />
               )}
               <RepereAccueil etat={etat} jour={jour} onOuvrirParcours={onOuvrirParcours} />
+              {/* Une seule carte de suivi à la fois, quand sa règle le dit ; sinon rien. */}
+              <CartesSuivi
+                etat={etat}
+                jour={jour}
+                ecritureImpossible={ecritureImpossible}
+                modifier={modifier}
+                choisir={choisir}
+                onOuvrirMonObjectif={onOuvrirMonObjectif}
+                onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
+              />
             </>
           )
         )}

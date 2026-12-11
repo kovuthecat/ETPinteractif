@@ -155,9 +155,9 @@ describe('dateEnLettres', () => {
 // ---------------------------------------------------------------------------------------
 
 /** Interdits pour toute phrase de l'objectif. */
-const INTERDITS_TOUS = ['%', 'bravo', 'rechute', 'échec', "d'affilée"];
+export const INTERDITS_TOUS = ['%', 'bravo', 'rechute', 'échec', "d'affilée"];
 /** Interdits de plus pour une phrase destinée à « je diminue » ou « je prépare un arrêt ». */
-const INTERDITS_DIMINUE_PREPARE = ['risque', 'santé', 'poumon', 'cœur', 'coeur'];
+export const INTERDITS_DIMINUE_PREPARE = ['risque', 'santé', 'poumon', 'cœur', 'coeur'];
 
 /**
  * Phrases exemptées nommément de `INTERDITS_DIMINUE_PREPARE`. Le plan prévoyait d'y mettre la

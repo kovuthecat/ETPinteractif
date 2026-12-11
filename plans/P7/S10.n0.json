@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P7/S10",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "8184550a3f067ff788628080e61be6c2f5046364a3b9ea4615edbdccc998aac7",
+  "nonSuivis": [
+    "src/patient/objectif/CartesSuivi.module.css",
+    "src/patient/objectif/CartesSuivi.tsx",
+    "src/patient/objectif/cartesSuivi.test.ts",
+    "src/patient/objectif/cartesSuivi.ts"
+  ],
+  "date": "2026-12-11T14:01:14.404Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8371
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 6972
+    }
+  ]
+}

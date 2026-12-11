@@ -57,3 +57,14 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] Le lien « Changer d'objectif » au-dessus du carnet : se trouve-t-il sans se faire remarquer ?
 - [ ] Formes écrites hors du doc : « Mon arrêt : aujourd'hui » (repère, le jour de l'arrêt), « …, aujourd'hui » / « dans 1 jour » (date prévue), « En ce moment » (écran Mon objectif), la ligne « Votre réponse n'a pas pu être enregistrée sur cet appareil : elle compte jusqu'à ce que vous fermiez l'app. ».
 - [ ] « Depuis quand ? » propose la date d'arrêt déjà donnée quand il y en a une (aller-retour arrêté → diminue → arrêté), sinon aujourd'hui ; depuis « je prépare », la date prévue si elle est passée (§E). Le doc dit « aujourd'hui par défaut » pour « je diminue → j'ai arrêté » : garder la date d'origine, ou proposer aujourd'hui ?
+
+## P7/S10 — Aujourd'hui prend l'initiative : la semaine, le jour choisi, le rappel (2026-12-11)
+
+À l'écran : Aujourd'hui, sous le repère d'accueil, une seule carte à la fois (jour choisi, puis question de la semaine, puis rappel de l'arrêt). Textes : `src/patient/objectif/cartesSuivi.ts`, recopiés du doc, marqués `// à revalider (Thibault)`. N1 pas joué au navigateur (voir le bilan de `plans/P7/S10.md`).
+
+- [ ] Le rappel de l'arrêt après 3 journées sans tabac déclarées : insistant ou juste ? (carte « Des journées sans tabac, c'est déjà s'entraîner… », « Préparer un arrêt » · « Pas maintenant »)
+- [ ] La carte du jour choisi, date passée sans réponse : la même carte, sans un mot de plus. Pèse-t-elle ?
+- [ ] Les trois réponses du jour choisi sont empilées pleine largeur, « J'arrête aujourd'hui » en bouton plein : cela pousse-t-il vers l'arrêt ? Faut-il trois boutons de même poids ?
+- [ ] « Choisir une autre date » ouvre sur place le champ de date (avec « Je ne sais pas encore ») ; « Je diminue pour l'instant » ouvre « Mon objectif » sur « je diminue », qui redemande le chiffre.
+- [ ] Question de la semaine : une seule question, pré-remplie avec la dernière réponse ; la phrase « C'est noté. Le dire chaque semaine… » reste affichée jusqu'à la sortie de l'écran, puis la carte disparaît. Le chiffre vaut au moins 1 (comme à la carte « Où en êtes-vous ? ») : une personne à 0 par jour passe par « J'ai arrêté ».
+- [ ] Garde ajoutée hors de la règle de S6 : le rappel de l'arrêt ne se montre pas le jour même où « je diminue » vient d'être choisi (journées déjà déclarées, retour de « j'ai arrêté »), il vient dès le lendemain. À garder ?

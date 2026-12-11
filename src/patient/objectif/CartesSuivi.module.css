@@ -1,0 +1,138 @@
+/* Les cartes de suivi d'Aujourd'hui : question de la semaine, jour choisi, rappel de l'arrêt.
+   Même famille que la carte « Où en êtes-vous ? » (ChoixObjectif.module.css) : fond doux, rien
+   qui presse. Une seule est affichée à la fois. */
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+  background: var(--color-nav-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.titre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.texte {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.question {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* --- Chiffre par jour : − / nombre / + --- */
+
+.pas {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.pasBouton {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 1.5px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-nav);
+  cursor: pointer;
+}
+
+.pasBouton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pasBouton:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.champNombre {
+  width: 5.5em;
+  min-height: var(--target-min);
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 700 22px 'Work Sans', sans-serif;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.champNombre:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 1px;
+}
+
+/* --- Boutons --- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Les trois réponses du jour choisi : pleine largeur à 360 px, de même taille. */
+.reponses {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.autreDate {
+  width: 100%;
+}
+
+/* --- Après la réponse à la question de la semaine --- */
+
+.notee {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-confort-soft);
+}
+
+.noteePhrase {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
