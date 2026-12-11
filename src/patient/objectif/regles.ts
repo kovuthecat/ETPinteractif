@@ -3,6 +3,9 @@
  * (`objectif.ts`) et de la date du jour, quelle carte est due et quels nombres afficher. Les
  * écrans (S8, S9, S10) lisent ces fonctions et ne décident plus rien.
  *
+ * P7/S9 ajoute les jalons atteints de la frise, les chiffres manquants des économies et le
+ * « depuis le … » des journées sans tabac.
+ *
  * Pièges cliniques tenus ici, une fois :
  * - **la date du jour est toujours un paramètre** (jamais `new Date()` dans une règle) ;
  * - **aucun nombre négatif ne sort**, ni zéro là où il voudrait dire « rien à montrer » : une
@@ -222,6 +225,59 @@ export function economies(etat: EtatObjectif, jour: Jour): Economies | undefined
   if (enMoins === undefined) return undefined;
   const montant = Math.round((enMoins * prix * JOURS_PAR_MOIS) / 10) * 10;
   return montant > 0 ? { mode: 'parMois', montant } : undefined;
+}
+
+/** Un chiffre que la personne doit donner pour que les économies se calculent. */
+export type ChiffreEconomies = 'cigsParJourAvant' | 'prixPaquet' | 'cigsParPaquet';
+
+/**
+ * Les économies ont-elles un sens pour cet objectif, et quels chiffres manquent ? (P7/S9)
+ *
+ * - « j'ai arrêté » : toujours concerné ; manquent ceux des trois chiffres (cigarettes par jour
+ *   d'avant, prix du paquet, cigarettes par paquet) que la personne n'a pas donnés — le chiffre de
+ *   départ, s'il existe, tient lieu de cigarettes par jour d'avant ;
+ * - « je diminue », « je prépare » (suivi activé) : concerné **seulement si le chiffre a baissé**
+ *   (même condition que la ligne « cigarettes de moins ») ; manquent le prix et/ou le contenu du
+ *   paquet ;
+ * - sinon : `undefined` (rien à montrer, pas même l'invitation à donner ses chiffres).
+ *
+ * Liste vide = tout est donné : `economies()` dit le montant (ou rien s'il est nul).
+ */
+export function chiffresManquantsEconomies(etat: EtatObjectif): ChiffreEconomies[] | undefined {
+  const manquePaquet: ChiffreEconomies[] = [];
+  if (etat.prixPaquet === undefined) manquePaquet.push('prixPaquet');
+  if (etat.cigsParPaquet === undefined) manquePaquet.push('cigsParPaquet');
+  if (etat.objectif === 'arrete') {
+    return cigarettesParJourAvant(etat) === undefined ? ['cigsParJourAvant', ...manquePaquet] : manquePaquet;
+  }
+  return cigarettesDeMoinsParJour(etat) === undefined ? undefined : manquePaquet;
+}
+
+// ---------------------------------------------------------------------------------------
+// Jalons de l'arrêt (frise de « j'ai arrêté », P7/S9)
+// ---------------------------------------------------------------------------------------
+
+export const MINUTES_PAR_JOUR = 24 * 60;
+
+/**
+ * Les jalons atteints après `dureeMinutes` depuis l'arrêt, dans l'ordre reçu : un jalon est
+ * atteint quand la durée atteint son délai ; pour une fourchette, ce délai est son **début**
+ * (Thibault, 2026-12-11 ; `delaiMinutes` de `src/content/tabac/jalons.ts`). Durée nulle, négative
+ * ou illisible → aucun. Ne lit ni le carnet ni l'horloge (G1 n° 10 : une cigarette notée ne fait
+ * reculer aucun jalon).
+ */
+export function jalonsAtteints<T extends { delaiMinutes: number }>(dureeMinutes: number, jalons: readonly T[]): T[] {
+  if (!Number.isFinite(dureeMinutes) || dureeMinutes <= 0) return [];
+  return jalons.filter((j) => j.delaiMinutes <= dureeMinutes);
+}
+
+/**
+ * Jour depuis lequel les journées sans tabac sont comptées, pour « depuis le … » (L3 §B point 1) :
+ * le jour du choix de l'objectif, ou la première journée déclarée si elle est plus ancienne
+ * (changer d'objectif garde les journées : « depuis » ne doit jamais dire moins que le compteur).
+ */
+export function journeesCompteesDepuis(etat: EtatObjectif): Jour | undefined {
+  return [etat.choisiLe, etat.journeesSansTabac[0]].filter((j): j is Jour => j !== undefined).sort()[0];
 }
 
 /**

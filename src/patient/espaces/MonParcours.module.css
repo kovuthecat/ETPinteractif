@@ -13,6 +13,14 @@
   color: var(--color-nav);
 }
 
+/* Écriture refusée par l'appareil après un geste sur un repère (P7/S9). */
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
 /* « À propos » : sous le carnet, même largeur que l'écran, replié par défaut. */
 .apropos {
   width: 100%;

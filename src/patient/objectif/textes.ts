@@ -223,6 +223,173 @@ export const CHOISIR_MON_OBJECTIF = 'Choisir mon objectif';
 export const EN_CE_MOMENT = 'En ce moment';
 
 // ---------------------------------------------------------------------------------------
+// Mon parcours, « j'ai arrêté » (P7/S9/T1) : la durée, la frise, les euros
+// Maquette : design/maquettes/L3-tenir.html, planches 1 et 2, variante A.
+// ---------------------------------------------------------------------------------------
+
+/** « 13 jours » : le grand chiffre de la durée (jamais pour le jour même : `repereArrete(0)`). */
+export function dureeArretNombre(jours: number): string {
+  return `${jours} ${jours === 1 ? 'jour' : 'jours'}`;
+}
+
+/** « depuis mon arrêt, le 28 novembre » : la suite du grand chiffre (forme de la maquette). */
+// à revalider (Thibault)
+export function dureeArretLegende(dateArret: Jour, jour: Jour): string {
+  return `depuis mon arrêt, le ${dateEnLettres(dateArret, jour)}`;
+}
+
+// à revalider (Thibault) : titre de la frise (celui de la maquette, planche 2)
+export const TITRE_FRISE = 'Mes repères';
+/** En tête de la frise (L3 §D point 3, tranché G1 n° 10). */
+export const ENTETE_FRISE = 'Ces repères décrivent ce qui se passe quand on ne fume plus.';
+/** État d'un jalon, lu au lecteur d'écran seulement (la frise le montre par la forme du rond). */
+// à revalider (Thibault)
+export const JALON_ATTEINT = 'Atteint';
+// à revalider (Thibault)
+export const JALON_PROCHAIN = 'Prochain repère';
+// à revalider (Thibault)
+export const JALON_A_VENIR = 'À venir';
+
+/** Un montant en euros, à la française (« 1 250 € »), arrondi en amont par `economies()`. */
+export function euros(montant: number): string {
+  return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(montant)} €`;
+}
+
+/** « 132 € » · « non dépensés » (`L3-tenir-ajouts.md` §N ; maquette L3, planche 2). */
+export const NON_DEPENSES = 'non dépensés';
+
+/** « je diminue », « je prépare » (suivi activé) : L3 §B point 1, mot pour mot. */
+export function economiesParMois(montant: number): string {
+  return `Au rythme de cette semaine, environ ${euros(montant)} de moins par mois qu'au départ.`;
+}
+
+// Invitation à donner ses chiffres (texte nouveau : `L3-tenir-ajouts.md`, compléments du 2026-12-11,
+// « son texte est à relire (N2) »). Jamais de valeur par défaut de la tirelire.
+// à revalider (Thibault)
+export const INVITATION_ECONOMIES_ARRETE =
+  "Pour calculer l'argent que vous ne dépensez plus, l'app a besoin de vos chiffres.";
+// à revalider (Thibault)
+export const INVITATION_ECONOMIES_DIMINUE =
+  "Pour traduire ces cigarettes en moins en euros, l'app a besoin du prix de votre paquet.";
+// à revalider (Thibault)
+export const CHAMP_CIGS_AVANT = "Cigarettes par jour, avant l'arrêt";
+// à revalider (Thibault)
+export const CHAMP_PRIX_PAQUET = 'Prix du paquet, en euros';
+// à revalider (Thibault)
+export const CHAMP_CIGS_PAR_PAQUET = 'Cigarettes par paquet';
+// à revalider (Thibault)
+export const AIDE_CIGS_PAR_PAQUET = 'Tabac à rouler : le nombre de cigarettes que vous roulez avec un paquet.';
+// à revalider (Thibault)
+export const ENREGISTRER_MES_CHIFFRES = 'Enregistrer mes chiffres';
+// à revalider (Thibault)
+export const MODIFIER_MES_CHIFFRES = 'Modifier mes chiffres';
+// à revalider (Thibault)
+export const DONNER_MES_CHIFFRES = 'Donner mes chiffres';
+
+// ---------------------------------------------------------------------------------------
+// Mon parcours, « je diminue » (P7/S9/T2) : L3 §B points 1, 3, 4 ; maquette des états, planche 2-A
+// Aucune de ces phrases ne parle de santé, sauf le bloc « Ce que montre la recherche » (validé,
+// replié, ouvert seulement à la demande) — exempté nommément dans `textes.test.ts`.
+// ---------------------------------------------------------------------------------------
+
+/** Sous le chiffre de départ (maquette des états, planche 2-A). */
+// à revalider (Thibault)
+export const PAR_JOUR_AU_DEPART = 'par jour au départ';
+/** Sous le chiffre de la semaine (maquette des états, planche 2-A). */
+// à revalider (Thibault)
+export const PAR_JOUR_CETTE_SEMAINE = 'par jour cette semaine';
+
+/** La date sous chacun des deux chiffres : « le 2 décembre » (L3 §B point 1). */
+export function leJour(j: Jour, jour: Jour): string {
+  return `le ${dateEnLettres(j, jour)}`;
+}
+
+/** « 6 cigarettes de moins par jour qu'au départ » — seulement si le chiffre a baissé (G1 n° 7). */
+export function cigarettesDeMoins(n: number): string {
+  return `${n} ${n === 1 ? 'cigarette' : 'cigarettes'} de moins par jour qu'au départ`;
+}
+
+/** « 4 journées sans tabac » (L3 §B point 1). */
+export function journeesSansTabac(n: number): string {
+  return `${n} ${n <= 1 ? 'journée' : 'journées'} sans tabac`;
+}
+
+/** « depuis le 18 novembre » (L3 §B point 1). */
+export function depuisLe(j: Jour, jour: Jour): string {
+  return `depuis le ${dateEnLettres(j, jour)}`;
+}
+
+/** La définition, une fois, sous le compteur (L3 §B point 1). */
+export const DEFINITION_JOURNEE = 'Une journée sans tabac : du lever au coucher, aucune cigarette.';
+
+/** Le bouton de Mon parcours (L3 §B point 2). */
+export const AJOUTER_JOURNEE = 'Ajouter une journée sans tabac';
+// à revalider (Thibault) : les trois choix de date (BRIEF, planche 3 : « hier, aujourd'hui ou un autre jour »)
+export const AUJOURD_HUI = "Aujourd'hui";
+// à revalider (Thibault)
+export const HIER = 'Hier';
+// à revalider (Thibault)
+export const UN_AUTRE_JOUR = 'Un autre jour';
+// à revalider (Thibault)
+export const QUELLE_JOURNEE = 'Quelle journée ?';
+
+/** La phrase fixe, la même pour tous et quel que soit le chiffre (L3 §B point 1). */
+export const CHIFFRES_VOTRES =
+  "Ces chiffres sont les vôtres : l'app compte des cigarettes, pas ce qu'elles font au corps.";
+
+/** Bloc replié, ouvert seulement si la personne le demande (L3 §B point 3). */
+export const TITRE_RECHERCHE = 'Ce que montre la recherche';
+export const RECHERCHE_DIMINUE: readonly string[] = [
+  "Fumer moins est un vrai changement. Ce peut être une étape vers l'arrêt, le jour où vous le déciderez.",
+  "Pour le cœur et les vaisseaux, même quelques cigarettes par jour restent risquées. C'est l'arrêt complet qui protège vraiment.",
+  'Quand on fume moins, le corps cherche souvent sa nicotine autrement : des bouffées plus profondes, une cigarette fumée plus loin. Les substituts aident à éviter cela.',
+];
+
+/** Bloc ouvert, dans le même écran (L3 §B point 4) ; la phrase de renvoi (`RENVOI_DIMINUE`) le clôt. */
+// à revalider (Thibault) : le titre du bloc (celui de la section du doc)
+export const TITRE_SUBSTITUTS_EN_FUMANT = "Les substituts pendant qu'on fume encore";
+export const SUBSTITUTS_EN_FUMANT: readonly string[] = [
+  "Les substituts peuvent s'utiliser en même temps que vous fumez encore. Fumer avec un patch n'est pas dangereux.",
+  'La nicotine des substituts est bien moins nocive que la fumée.',
+  "Diminuer avec des substituts aide davantage de personnes à arrêter plus tard, surtout avec l'aide d'un professionnel.",
+  'Toutes les formes de substituts ne sont pas prévues pour être utilisées en fumant encore : la notice le dit, et votre pharmacien aussi.',
+];
+/** Le lien vers le protocole de L2 (L3 §B point 4) : le nom de l'écran de Comprendre. */
+export const BIEN_UTILISER_MES_SUBSTITUTS = 'Bien utiliser mes substituts';
+
+// ---------------------------------------------------------------------------------------
+// Mon parcours, « je prépare un arrêt » (P7/S9/T2) : L3 §C points 1, 2, 6 ; maquette des états,
+// planche 4-A, avec la précision G1 n° 2 (le suivi des cigarettes est proposé, jamais d'office)
+// ---------------------------------------------------------------------------------------
+
+/** « Mon arrêt est prévu le 20 décembre » (L3 §C point 1). */
+export function arretPrevuLe(datePrevue: Jour, jour: Jour): string {
+  return `Mon arrêt est prévu le ${dateEnLettres(datePrevue, jour)}`;
+}
+
+/**
+ * « dans 9 jours » (L3 §C point 1) : en jours, jamais en heures (§C point 6) ; « aujourd'hui » le
+ * jour même. Date passée : rien du tout (§C point 5 : aucun « vous deviez arrêter le… »).
+ */
+// à revalider (Thibault) : « aujourd'hui » le jour même
+export function dansNJours(n: number): string {
+  if (n === 0) return "aujourd'hui";
+  return `dans ${n} ${n === 1 ? 'jour' : 'jours'}`;
+}
+
+/** Sans date : `PAS_ENCORE_DE_DATE`, puis ce bouton (L3 §C point 1). */
+export const CHOISIR_UNE_DATE = 'Choisir une date';
+/** Avec une date (maquette des états, planche 4-A ; BRIEF : « avec de quoi la déplacer »). */
+// à revalider (Thibault)
+export const DEPLACER_LA_DATE = 'Déplacer la date';
+/** Sous la date (L3 §C point 1, HAS FR D1 p. 30 (B)). */
+export const PHRASE_SOUS_DATE = 'Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.';
+/** L3 §C point 2. */
+export const DIMINUER_OU_PAS = "Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.";
+/** Le lien qui active le suivi des cigarettes (L3 §C point 2, G1 n° 2). */
+export const SUIVRE_MES_CIGARETTES = "Suivre mes cigarettes jusqu'à la date";
+
+// ---------------------------------------------------------------------------------------
 // Stockage impossible
 // ---------------------------------------------------------------------------------------
 
