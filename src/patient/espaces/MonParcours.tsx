@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import PatientCarnet from '../carnet/PatientCarnet';
 import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
+import Defis from '../defis/Defis.tsx';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';
@@ -34,6 +35,7 @@ export default function MonParcours({
   onOuvrirDonnees,
   onOuvrirProfil,
   onOuvrirMonObjectif,
+  onOuvrirOutil,
   onOuvrirComprendre,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
@@ -73,6 +75,15 @@ export default function MonParcours({
               <RepereDiminue etat={etat} jour={jour} modifier={ecrire} onOuvrirComprendre={onOuvrirComprendre} />
             )}
             {etat.objectif === 'prepare' && <ReperePrepare etat={etat} jour={jour} modifier={ecrire} />}
+            {/* Un défi à la fois, sous le repère (P7/S12) ; sans objectif, aucun défi. */}
+            {etat.objectif !== null && (
+              <Defis
+                key={etat.objectif}
+                objectif={etat.objectif}
+                onOuvrirOutil={onOuvrirOutil}
+                onOuvrirComprendre={onOuvrirComprendre}
+              />
+            )}
             {aEcrit && ecritureImpossible && (
               <p className={styles.ecritureImpossible} role="status">
                 {ECRITURE_IMPOSSIBLE}
