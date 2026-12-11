@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P6/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "55f7283fc43ab4efe5647223edd9897600119863101bd06ec0bd1da224759804",
+  "nonSuivis": [
+    "design/maquettes/L3-tenir-ajouts.html"
+  ],
+  "date": "2026-12-11T12:03:21.064Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6962
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3782
+    }
+  ]
+}

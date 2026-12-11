@@ -129,6 +129,12 @@ remarque :
    trois objectifs et la date (« depuis quand ? », aujourd'hui par défaut, pour « j'ai arrêté ») ; le
    retour à « je diminue » dit que rien n'est effacé et redemande aussitôt le chiffre du moment.
 
+Maquette des huit ajouts du 2026-12-11 : https://claude.ai/artifact/1sp9AYBeUEX5mAurCVXpD8 · source
+`design/maquettes/L3-tenir-ajouts.html`. Six planches : l'accueil composé, l'envie mesurée avant et
+après, les victoires par familles, les niveaux et points (barème complet sous chaque variante : la
+planche qui porte une décision), le point du jour, « Surfer sur l'envie » approfondi. Les mots sont
+ceux de `docs/patient/L3-tenir-ajouts.md`. Choix de Thibault : pas encore faits.
+
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
 plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne**, parmi les
