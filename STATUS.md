@@ -6,12 +6,12 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 > **Frontières** — STATUS : état actuel · `TASKS.md` : backlog + tâches · `plans/` : plan d'une
 > tâche active · `VALIDATION.md` : jugement humain (N2) en attente.
 >
-> **Dernière mise à jour :** 2026-12-10
+> **Dernière mise à jour :** 2026-12-11
 
 ## Phase actuelle
 
 Consolidation multi-thèmes (3 thèmes : tabac, diabète, cardio) — enrichissement du contenu
-pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production.
+pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. L3 « Tenir » (app patient) : doc d'autorité et maquette validés le 2026-12-11, décisions dans `docs/patient/L3-tenir.md` ; code à planifier (P6).
 
 ## Ce qui fonctionne
 
