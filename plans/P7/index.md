@@ -64,7 +64,7 @@ ce fichier partagé n'est pas listé dans les zones (voir le dernier risque ci-d
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
 ## Ordonnancement
-- **Vague 1 — validation-humaine** : S1 · S2 · S3 · S4 (aucune dépendance, fichiers disjoints).
+- **Vague 1 — validation-humaine · validée** : S1 · S2 · S3 · S4 (aucune dépendance, fichiers disjoints).
   *Pourquoi maintenant* : les cartes de L3 se posent sur Aujourd'hui et Mon parcours ; les coder sur l'ancienne mise en page obligerait à tout déplacer ensuite. Et les textes doivent déjà valoir pour qui diminue quand l'app commencera à poser la question.
   - **S1** — Sur Aujourd'hui, « J'ai une envie de fumer » et « Noter une cigarette » sont côte à côte, et tout l'accueil tient sur un écran de téléphone. Partout dans l'app, la question de test n'est plus qu'une ligne, qui s'ouvre quand on la touche.
   - **S2** — Comprendre s'ouvre sur trois entrées : Mes substituts, Bien utiliser mes substituts, Les fiches. Tu le verras en ouvrant l'onglet : plus de longue page à faire défiler, et le bouton retour ramène au sommaire.
