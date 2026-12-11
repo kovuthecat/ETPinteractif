@@ -87,3 +87,4 @@ aucune raison d'être en contexte tant que la décision n'est pas remise en jeu.
 > Une ligne par décision caduque : `YYYY-MM-DD — Titre — remplacée par <décision/date>`.
 
 - 2026-07-10 — Décision ③ « Modèle nicotine réaliste, API gelée, invariants testés » (chantier approfondissement-tabac) — remplacée par 2026-10-08 (suites des revues d'usage et des courbes : modèle illustratif assumé)
+- 2026-12-12 — **App patient : un compagnon choisi, qui grandit avec les niveaux** (trois familles au choix, cinq stades puis un détail choisi par niveau, pas de voix propre, changer ne fait rien perdre ; à maquetter) → [détail](docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md)
