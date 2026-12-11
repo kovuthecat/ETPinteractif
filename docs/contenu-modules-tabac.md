@@ -448,21 +448,26 @@ modules Substituts, Addiction, Stratégies & outils et Motivation).
 | --- | --- | --- | --- |
 | 1 | 20 minutes | cœur | La pression artérielle et la fréquence cardiaque redeviennent normales. |
 | 2 | 8 heures | sang | Le monoxyde de carbone dans le sang diminue de moitié. L'oxygénation des cellules redevient normale. |
-| 3 | 24 heures | poumons, cœur | Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. Le risque d'infarctus commence déjà à baisser. |
-| 4 | 48 heures | bouche | Le goût et l'odorat s'améliorent : les terminaisons nerveuses du goût commencent à repousser. |
-| 5 | 72 heures | poumons | Respirer devient plus facile : les bronches se relâchent, l'énergie augmente. |
+| 3 | 24 heures | poumons, cœur | Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. *(corrigé 2026-12-11)* |
+| 4 | 48 heures | bouche | Le goût et l'odorat reviennent peu à peu. *(corrigé 2026-12-11)* |
+| 5 | 72 heures | poumons | Respirer devient plus facile : les bronches se relâchent. *(corrigé 2026-12-11)* |
 | 6 | 2 semaines à 3 mois | jambes, peau | La circulation sanguine s'améliore, la marche et l'effort deviennent plus faciles. Le teint s'éclaircit. |
 | 7 | 1 à 9 mois | poumons | La toux et la fatigue diminuent. Les cils bronchiques repoussent, le souffle revient. |
 | 8 | 1 an | cœur | Le risque d'infarctus du myocarde diminue de moitié. |
-| 9 | 5 ans | cerveau, bouche | Le risque d'accident vasculaire cérébral rejoint celui d'une personne n'ayant jamais fumé. Le risque de cancers de la bouche, de la gorge et de l'œsophage diminue de moitié. |
-| 10 | 10 à 15 ans | poumons, cœur | Le risque de cancer du poumon diminue de moitié. Le risque de maladie cardiaque et l'espérance de vie rejoignent ceux des personnes n'ayant jamais fumé. |
+| 9 | 5 ans | cerveau, bouche | Le risque d'accident vasculaire cérébral se rapproche de celui d'une personne n'ayant jamais fumé. Le risque de cancers de la bouche, de la gorge et de l'œsophage diminue. *(corrigé 2026-12-11, à revalider : proposition et alternative)* |
+| 10 | 10 à 15 ans | poumons, cœur | Le risque de cancer du poumon diminue de moitié. Le risque de maladie cardiaque et l'espérance de vie se rapprochent de ceux des personnes n'ayant jamais fumé. *(corrigé 2026-12-11, à revalider : proposition et alternative)* |
 
-*(Chiffres à revalider par Thibault — source : Tabac Info Service / OMS.)*
+*(Les cinq jalons marqués « corrigé 2026-12-11 » ont été ramenés à ce que les sources étayent
+(arbitrage n° 9 de `docs/patient/L3-tenir-ajouts.md`, plan P7/S5) : avant / après, source de chaque
+affirmation gardée et alternative pour 5 ans et 10 à 15 ans dans `docs/patient/L3-tenir-ajouts.md`
+§R ; relecture clinique en attente (`docs/patient/VALIDATION.md`, « Jalons corrigés »). Les cinq
+autres sont inchangés. Le texte commun vit dans `src/content/tabac/jalons.ts`, lu aussi par l'app
+patient ; les textes par zone (jambes, peau), sans source, restent propres à la consultation.)*
 
 **Message transverse permanent** : « Ces étapes se déclenchent quel que soit l'âge, le nombre d'années de tabac ou de tentatives précédentes. Il n'est jamais trop tard — ni trop tôt. »
 
 **Vigilance** : ton positivement frais (aucune menace, aucun organe malade, aucun compte à rebours anxiogène). Renvois → Module Motivation, Plan d'arrêt (portes fin de module, `ModuleFooterNav`).
-**Sources** : Tabac Info Service — Les bénéfices de l'arrêt du tabac · OMS — Sevrage tabagique.
+**Sources** : Tabac Info Service — « Les bienfaits de l'arrêt du tabac » (E1, mise à jour le 5 octobre 2026) et réponse « Bénéfice arrêt tabac » (E2, non datée, porteuse des dix échéances) · OMS Bureau régional de l'Europe, communiqué du 30 mai 2018 (E5) · rapport OpenEvidence Q2 §1 (`docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md`). Relevé : `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` §1.
 
 ---
 

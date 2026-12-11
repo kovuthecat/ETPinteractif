@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P7/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "91600404e3d40f42afecc5b89338f4d6ec5d545e8d6c5b4293327fd9d98803ea",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-11-sources-officielles-numeros-aide.md"
+  ],
+  "date": "2026-12-11T13:32:12.856Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6950
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 4131
+    }
+  ]
+}
