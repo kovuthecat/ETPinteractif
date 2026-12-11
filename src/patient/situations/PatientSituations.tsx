@@ -8,6 +8,7 @@ import {
 import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
+import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
@@ -219,6 +220,23 @@ export default function PatientSituations({
       );
     }
 
+    // Plan de secours : câblage direct, pour renvoyer vers « Mes motivations » (le module
+    // « Mon plan d'arrêt » du texte par défaut n'existe que dans la consultation).
+    if (activeOutil && activeOutil.interactif === 'plan-secours') {
+      return (
+        <div className={styles.screen}>
+          {backRow}
+          <PlanSecours
+            outil={activeOutil}
+            store={patientStore}
+            contexte={{ situationsActives: situation ? [situation] : [] }}
+            onClose={onCloseOutil}
+            texteRaisonsVides="Notez vos raisons dans « Mes motivations »."
+          />
+        </div>
+      );
+    }
+
     if (activeOutil && ActiveOutilComponent) {
       return (
         <div className={styles.screen}>
@@ -330,7 +348,7 @@ export default function PatientSituations({
       {/* à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations » */}
       <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
         <span className={styles.entreeTitre}>Mes motivations</span>
-        <span className={styles.entreeTexte}>Mes raisons d'arrêter, et où j'en suis.</span>
+        <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
       </button>
 
       <h1 className={styles.titre}>Agir face à une situation</h1>

@@ -12,7 +12,7 @@ export const TITRE_A_PROPOS = 'À propos';
 
 // à revalider (Thibault)
 export const A_PROPOS: readonly string[] = [
-  "Cette application réunit des informations et des outils pour accompagner l'arrêt du tabac, sans remplacer un professionnel de santé.",
+  "Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.",
   "Elle n'a pas fait l'objet d'un essai : les applications utilisées seules n'ont pas d'efficacité démontrée sur l'arrêt du tabac, alors que les substituts nicotiniques et l'accompagnement par un professionnel en ont une.",
   "Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.",
 ];

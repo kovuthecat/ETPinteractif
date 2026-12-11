@@ -254,7 +254,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
           // à revalider (Thibault)
           'Après un changement, attendez deux à trois jours avant de juger.',
           // à revalider (Thibault)
-          'Si l’envie de fumer persiste, ou si des cigarettes sont encore fumées, sans signe d’excès : augmentez d’un quart ou d’un demi-patch. Le plus souvent, cela traduit un manque.',
+          'Si l’envie de fumer persiste, ou si vous fumez plus que vous ne le souhaitez, sans signe d’excès : augmentez d’un quart ou d’un demi-patch. Le plus souvent, cela traduit un manque.',
           // à revalider (Thibault)
           'Si des signes d’excès apparaissent : revenez à l’étape précédente.',
           // à revalider (Thibault)
@@ -280,7 +280,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
         type: 'paragraphe',
         // à revalider (Thibault)
         texte:
-          'Une cigarette fumée sous substituts n’arrête pas la tentative : on garde ses substituts et on continue.',
+          'Une cigarette fumée sous substituts n’est pas une raison de les retirer : on les garde et on continue.',
       },
       {
         type: 'renvoi-outil',
@@ -303,7 +303,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
         type: 'paragraphe',
         // à revalider (Thibault)
         texte:
-          'Reprendre après une rechute fait partie du parcours, et c’est un apprentissage : on a appris à utiliser des outils, ce qui était difficile, ce qui a fait reprendre. On en tire des leçons et on s’adapte pour l’arrêt suivant.',
+          'Reprendre après une rechute fait partie du parcours, et c’est un apprentissage : on a appris à utiliser des outils, ce qui était difficile, ce qui a fait reprendre. On en tire des leçons et on s’adapte pour la suite.',
       },
     ],
   },

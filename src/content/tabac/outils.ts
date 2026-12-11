@@ -11,7 +11,7 @@ export type Preuve = 'demontree' | 'experts';
 
 export const PREUVE_LABELS: Record<Preuve, string> = {
   demontree: 'Efficacité démontrée dans les études',
-  experts: 'Recommandé par les experts du sevrage',
+  experts: 'Recommandé par les experts en tabacologie',
 };
 
 export interface Outil {
@@ -79,7 +79,7 @@ export const OUTILS: Outil[] = [
     principe:
       "Pré-programmer une réponse précise pour chaque situation à risque court-circuite la décision au moment où l'envie frappe. C'est la technique la mieux démontrée du sevrage comportemental.",
     proposition:
-      "Formulez 3 à 5 plans précis : “SI un collègue me propose une cigarette, ALORS je réponds : non merci, j'ai arrêté — et je prends un verre d'eau.” “SI l'envie monte après le repas, ALORS je sors marcher 5 minutes.” Écrivez-les, et relisez-les chaque matin les premières semaines.",
+      "Formulez 3 à 5 plans précis : “SI un collègue me propose une cigarette, ALORS je réponds : non merci — et je prends un verre d'eau.” “SI l'envie monte après le repas, ALORS je sors marcher 5 minutes.” Écrivez-les, et relisez-les chaque matin les premières semaines.",
     preuve: 'demontree',
     consigneFiche: "J'écris 3 à 5 plans “SI… ALORS…” et je les relis chaque matin.",
     interactif: 'si-alors',
@@ -134,7 +134,7 @@ export const OUTILS: Outil[] = [
     principe:
       "Chaque objet ou lieu associé à la cigarette est un déclencheur. Les retirer du champ de vision désamorce l'automatisme avant qu'il ne se lance.",
     proposition:
-      "Avant le jour J : rangez cendriers et briquets hors de vue, ne gardez plus de cigarettes à la maison, videz la voiture (cendrier, boîte à gants) et mettez des pastilles à la menthe à la place. L'objectif est que la situation ne “propose” plus la cigarette.",
+      "Rangez cendriers et briquets hors de vue, videz la voiture (cendrier, boîte à gants) et mettez des pastilles à la menthe à la place. Le jour de l'arrêt, ne gardez plus de cigarettes à la maison. L'objectif est que la situation ne “propose” plus la cigarette.",
     preuve: 'experts',
     consigneFiche: 'Cendriers, briquets, paquets : hors de vue — maison et voiture.',
     interactif: 'place-nette',
@@ -169,15 +169,15 @@ export const OUTILS: Outil[] = [
   {
     id: 'outil-journal',
     titre: "Une semaine d'observation",
-    accroche: "Avant d'arrêter : repérer ses automatismes pour préparer ses parades.",
+    accroche: 'Repérer ses automatismes pour préparer ses parades.',
     situations: [],
     transverse: true,
     principe:
       "Noter chaque cigarette avec son contexte fait apparaître les schémas répétitifs — c'est la première étape recommandée pour planifier des alternatives ciblées.",
     proposition:
-      "Pendant la semaine qui précède l'arrêt, notez chaque cigarette : l'heure, où vous êtes, ce que vous faites, ce que vous ressentez. Vous verrez vos situations à risque se dessiner — ce sont elles qu'on équipera d'une parade.",
+      "Pendant une semaine, avant un arrêt ou pour fumer moins, notez chaque cigarette : l'heure, où vous êtes, ce que vous faites, ce que vous ressentez. Vous verrez vos situations à risque se dessiner — ce sont elles qu'on équipera d'une parade.",
     preuve: 'experts',
-    consigneFiche: "Avant l'arrêt : je note chaque cigarette (quand, où, avec quoi, en ressentant quoi).",
+    consigneFiche: 'Une semaine : je note chaque cigarette (quand, où, avec quoi, en ressentant quoi).',
     interactif: 'journal',
   },
   {
@@ -189,9 +189,9 @@ export const OUTILS: Outil[] = [
     principe:
       "La pression sociale — l'offre de cigarette, l'ambiance festive — est un déclencheur majeur. Une phrase de refus préparée évite d'avoir à improviser au moment vulnérable. Vigilance particulière avec l'alcool, qui baisse la garde : les premières semaines, mieux vaut le limiter.",
     proposition:
-      "Préparez votre réponse avant la soirée : “Non merci, j'ai arrêté.” Courte, ferme, sans justification. Gardez un verre non alcoolisé en main — ça occupe le geste. Si l'envie monte, éloignez-vous quelques minutes. Chaque soirée tenue affaiblit l'association.",
+      "Préparez votre réponse avant la soirée : “Non merci, j'ai arrêté”, ou “non merci, je fume moins en ce moment”. Courte, ferme, sans justification. Gardez un verre non alcoolisé en main — ça occupe le geste. Si l'envie monte, éloignez-vous quelques minutes. Chaque soirée tenue affaiblit l'association.",
     preuve: 'experts',
-    consigneFiche: "“Non merci, j'ai arrêté.” Court, ferme, préparé à l'avance.",
+    consigneFiche: '“Non merci.” Court, ferme, préparé à l\'avance.',
     interactif: 'refus',
   },
   {
@@ -230,7 +230,7 @@ export const OUTILS: Outil[] = [
     principe:
       "Fumer une cigarette pendant le sevrage n'efface rien de ce qui est acquis. Ce qui transforme un écart en rechute, c'est la pensée “tout est foutu”. La plupart des ex-fumeurs ont connu des faux pas en chemin ; ce qui compte, c'est le geste d'après.",
     proposition:
-      "Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je jette immédiatement le paquet et le briquet. 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89. 3. Je relis mes raisons d'arrêter. Puis je continue mes substituts exactement comme avant : les 24 heures qui suivent sont décisives, et une cigarette ne fait pas de vous un fumeur — c'est acheter un paquet qui le ferait. Comprendre ce qui a déclenché l'écart, sans se blâmer, prépare la suite.",
+      "Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je jette immédiatement le paquet et le briquet. 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89. 3. Je relis mes raisons. Puis je continue mes substituts exactement comme avant : les 24 heures qui suivent sont décisives, et une cigarette ne fait pas de vous un fumeur — c'est acheter un paquet qui le ferait. Comprendre ce qui a déclenché l'écart, sans se blâmer, prépare la suite.",
     preuve: 'experts',
     consigneFiche: "Un écart n'est pas une rechute : je jette le paquet, j'appelle, je relis mes raisons.",
     interactif: 'plan-secours',

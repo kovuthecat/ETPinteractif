@@ -81,7 +81,7 @@ export const FICHES: readonly Fiche[] = [
   },
   {
     id: 'fiche-apres-cigarette',
-    titre: 'Après une cigarette',
+    titre: "Un écart après l'arrêt",
     // à revalider (Thibault)
     corps:
       "En général, on ne s'arrête pas après une cigarette : ni la tentative, ni les substituts. On garde ses substituts et on continue. Fumer sous substitut signale le plus souvent un manque, pas une faute. Si les écarts se répètent, faites le point avec un soignant.",

@@ -45,7 +45,7 @@ export default function MesDonnees({ onBack }: MesDonneesProps) {
     setMessage(null);
     try {
       const contenu = JSON.stringify(exporterDonnees(), null, 2);
-      const nom = `mon-aide-arret-${dateDuJour()}.json`;
+      const nom = `mes-donnees-tabac-${dateDuJour()}.json`;
       const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
       const lien = document.createElement('a');
       lien.href = url;

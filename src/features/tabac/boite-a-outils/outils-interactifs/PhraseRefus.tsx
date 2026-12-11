@@ -21,6 +21,7 @@ const VARIANTES: string[] = [
   'Non merci, je ne fume plus.',
   'Non merci, plus pour moi.',
   'Non, ça va, merci.',
+  'Non merci, je fume moins en ce moment.',
 ];
 
 // Astuces comportementales, extraites verbatim (sans reformulation) de `outil.proposition` :

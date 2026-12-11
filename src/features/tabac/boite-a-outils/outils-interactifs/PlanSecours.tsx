@@ -16,15 +16,29 @@ type GesteKey = 'jeter' | 'appeler' | 'relire';
 // Verbatim, extrait (sans reformulation) de `outil.proposition` (outils.ts, l.233) :
 // « Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je jette immédiatement
 // le paquet et le briquet. 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89.
-// 3. Je relis mes raisons d'arrêter. » — isolés en 3 items cochables (même texte, mise en
+// 3. Je relis mes raisons. » — isolés en 3 items cochables (même texte, mise en
 // forme différente).
 const GESTES: { id: GesteKey; texte: string }[] = [
   { id: 'jeter', texte: 'Je jette immédiatement le paquet et le briquet.' },
   { id: 'appeler', texte: "J'appelle quelqu'un — un proche, mon soignant, le 39 89." },
-  { id: 'relire', texte: "Je relis mes raisons d'arrêter." },
+  { id: 'relire', texte: 'Je relis mes raisons.' },
 ];
 
-export default function PlanSecours({ outil, contexte, onClose }: OutilInteractifProps) {
+/** Texte de la consultation quand aucune raison n'est notée ; l'app patient passe le sien
+ *  (le module « Mon plan d'arrêt » n'y existe pas) — le composant ne détecte pas le bundle. */
+const TEXTE_RAISONS_VIDES_CONSULTATION = "Notez vos raisons dans « Mon plan d'arrêt ».";
+
+interface PlanSecoursProps extends OutilInteractifProps {
+  /** Phrase affichée tant qu'aucune raison n'est transmise. */
+  texteRaisonsVides?: string;
+}
+
+export default function PlanSecours({
+  outil,
+  contexte,
+  onClose,
+  texteRaisonsVides = TEXTE_RAISONS_VIDES_CONSULTATION,
+}: PlanSecoursProps) {
   // Non persistant à dessein (cf. décision S6/OI9) : cocher « fait » est un geste
   // d'urgence du moment, pas une donnée à conserver entre deux ouvertures de l'outil.
   const [faits, setFaits] = useState<Set<GesteKey>>(new Set());
@@ -81,7 +95,7 @@ export default function PlanSecours({ outil, contexte, onClose }: OutilInteracti
       </div>
 
       <div className={styles.raisonsBlock}>
-        <span className="eyebrow">Mes raisons d'arrêter</span>
+        <span className="eyebrow">Mes raisons</span>
         {raisons.length > 0 ? (
           <ul className={styles.raisonsList}>
             {raisons.map((raison) => (
@@ -89,9 +103,7 @@ export default function PlanSecours({ outil, contexte, onClose }: OutilInteracti
             ))}
           </ul>
         ) : (
-          <p className={styles.raisonsVide}>
-            Notez vos raisons dans « Mon plan d'arrêt ».
-          </p>
+          <p className={styles.raisonsVide}>{texteRaisonsVides}</p>
         )}
       </div>
     </div>

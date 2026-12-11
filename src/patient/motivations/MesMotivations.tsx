@@ -28,14 +28,14 @@ interface EchelleDef {
 const ECHELLES: EchelleDef[] = [
   {
     id: 'importance',
-    question: "À quel point est-ce important pour vous d'arrêter ?",
-    label: "Importance d'arrêter, de 0 à 10",
+    question: "À quel point est-ce important pour vous de fumer moins ou d'arrêter ?",
+    label: 'Importance de changer, de 0 à 10',
     note: 'noteImportance',
   },
   {
     id: 'confiance',
     question: 'À quel point vous sentez-vous capable / confiant(e) ?',
-    label: "Confiance en sa capacité d'arrêter, de 0 à 10",
+    label: 'Confiance en sa capacité de changer, de 0 à 10',
     note: 'noteConfiance',
   },
 ];
@@ -95,7 +95,7 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
       <h1 className={styles.titre}>Mes motivations</h1>
       {/* à revalider (Thibault) : phrase d'introduction */}
       <p className={styles.intro}>
-        Vos raisons d'arrêter, et où vous en êtes aujourd'hui. À votre rythme, sans jugement : vous pouvez
+        Vos raisons de changer, et où vous en êtes aujourd'hui. À votre rythme, sans jugement : vous pouvez
         revenir ici quand les choses changent.
       </p>
 

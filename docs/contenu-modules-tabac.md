@@ -230,7 +230,7 @@ sélectionnées au Module 1 — et permettre de composer une fiche « Ma boîte 
 **Autorité chiffrée** : les niveaux de preuve numériques ci-dessous (OR, SMD, RR) proviennent de
 `docs/evidence-tabac/2026-07-10-rapport-openevidence-sevrage.md` — **ils ne vivent que dans cette
 documentation** ; l'écran patient n'affiche jamais qu'une des 2 mentions qualitatives
-« Efficacité démontrée dans les études » / « Recommandé par les experts du sevrage » (cf. décision
+« Efficacité démontrée dans les études » / « Recommandé par les experts en tabacologie » (cf. décision
 transverse « Niveaux de preuve à l'écran », `DECISIONS.md` 2026-07-10).
 
 **Structure interactive (`boite-a-outils/`)** :
@@ -300,8 +300,9 @@ entre parenthèses, **jamais affichés à l'écran**) :
    *B = 0,041, p < 0,05*).
 8. **Occuper les mains et la bouche** : un geste de remplacement incompatible avec la cigarette comble
    le vide sensoriel pendant que l'envie redescend (substitution comportementale, consensus ACC).
-9. **Une semaine d'observation** : noter chaque cigarette avec son contexte avant l'arrêt fait
-   apparaître les schémas répétitifs — première étape recommandée pour planifier des parades ciblées.
+9. **Une semaine d'observation** : noter chaque cigarette avec son contexte pendant une semaine, avant
+   un arrêt ou pour fumer moins, fait apparaître les schémas répétitifs — première étape recommandée
+   pour planifier des parades ciblées.
 10. **Ma phrase de refus** : une réponse courte et préparée évite d'improviser au moment vulnérable ;
     vigilance particulière avec l'alcool, qui baisse la garde (revue de 27 études : consommation
     d'alcool associée à des taux de sevrage plus faibles dans 20/27 études).
@@ -318,6 +319,33 @@ entre parenthèses, **jamais affichés à l'écran**) :
 14. **Traiter le manque — les substituts** : les signes physiques du manque (irritabilité, nervosité,
     concentration, sommeil, fringales) se traitent avec des substituts bien dosés — patch pour le fond,
     forme orale pour les pics d'envie (association recommandée, HAS/Cochrane).
+
+**Textes valables pour qui arrête comme pour qui diminue** (2026-12-11, plan P7/S4 ; autorité :
+`docs/patient/L3-tenir.md` §H, validé ligne à ligne à la G1, n° 1 et 13 — les mêmes textes pour la
+consultation et l'app patient) :
+
+- Mention de preuve : « Recommandé par les experts en tabacologie » (au lieu de « … du sevrage »).
+- `outil-si-alors` : « … ALORS je réponds : non merci — et je prends un verre d'eau. » (sans « j'ai arrêté »).
+- `outil-place-nette` : « Rangez cendriers et briquets hors de vue, videz la voiture (cendrier, boîte à
+  gants) et mettez des pastilles à la menthe à la place. Le jour de l'arrêt, ne gardez plus de
+  cigarettes à la maison. … » (au lieu de « Avant le jour J : … »).
+- `outil-journal` : accroche « Repérer ses automatismes pour préparer ses parades. » ; « Pendant une
+  semaine, avant un arrêt ou pour fumer moins, notez chaque cigarette : … » ; fiche « Une semaine : je
+  note chaque cigarette (quand, où, avec quoi, en ressentant quoi). ».
+- `outil-refus` : « Préparez votre réponse avant la soirée : “Non merci, j'ai arrêté”, ou “non merci,
+  je fume moins en ce moment”. Courte, ferme, sans justification. … » ; fiche « “Non merci.” Court,
+  ferme, préparé à l'avance. » ; l'outil interactif propose une cinquième phrase, « Non merci, je fume
+  moins en ce moment. » (les quatre autres ne bougent pas).
+- `outil-faux-pas` et plan de secours interactif : « Je relis mes raisons. » ; bloc « Mes raisons » ;
+  quand aucune raison n'est notée, la consultation renvoie à « Mon plan d'arrêt », l'app patient à
+  « Mes motivations » (texte passé au composant par l'app patient).
+- Protocole de substituts (`modulation.ts`) : « … ou si vous fumez plus que vous ne le souhaitez, sans
+  signe d'excès : … » (règle d'ajustement, au lieu de « si des cigarettes sont encore fumées ») ;
+  « Une cigarette fumée sous substituts n'est pas une raison de les retirer : on les garde et on
+  continue. » ; « … on s'adapte pour la suite. ».
+- Inchangés (validés « inchangé » ou « inchangé proposé ») : « les premières semaines », « sevrage
+  comportemental », « après le sevrage », « pendant le sevrage », le Q-MAT, `MessageAide.tsx`, la
+  fiche imprimée et le gabarit de journal en consultation.
 
 **Outil interactif vague/4D** (`VagueCraving.tsx`, déplacé quasi tel quel depuis l'ancien module
 Craving) : courbe en cloche (tracé Bézier) ; bouton → **compte à rebours réel de 3 min** (`3:00 →
