@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ajouterPhrase,
+  compterJourneesSansTabac,
   deposerSomme,
   effacerPhrase,
   etatVide,
@@ -110,6 +111,35 @@ describe('niveaux', () => {
   it('points négatifs ou invalides : niveau 1', () => {
     expect(niveauPour(-10)).toBe(1);
     expect(niveauPour(Number.NaN)).toBe(1);
+  });
+});
+
+describe('plancher des journées sans tabac (revue de P7)', () => {
+  it("le nombre de journées qui redescend ne retire aucun point, ni aucun niveau", () => {
+    // 8 journées comptées (40 points, niveau 2), puis le magasin de l'objectif relu vide.
+    const e = compterJourneesSansTabac(etatVide(), 8);
+    expect(totalPoints(e, 8)).toBe(40);
+    expect(totalPoints(e, 0)).toBe(40);
+    expect(totalPoints(e, 3)).toBe(40);
+    expect(progression(e, 0).niveau).toBe(progression(e, 8).niveau);
+  });
+
+  it('une journée de plus que le plancher compte tout de suite', () => {
+    expect(totalPoints(compterJourneesSansTabac(etatVide(), 8), 9)).toBe(45);
+  });
+
+  it('le plancher ne redescend jamais et ignore un nombre invalide', () => {
+    const e = compterJourneesSansTabac(etatVide(), 8);
+    for (const n of [7, 0, -1, 2.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(compterJourneesSansTabac(e, n)).toBe(e);
+    }
+    expect(compterJourneesSansTabac(e, 9).journeesSansTabacComptees).toBe(9);
+  });
+
+  it('survit à un aller-retour par le disque', () => {
+    const e = compterJourneesSansTabac(etatVide(), 8);
+    expect(normaliserProgression(JSON.parse(JSON.stringify(e))).journeesSansTabacComptees).toBe(8);
+    expect(normaliserProgression({ journeesSansTabacComptees: -3 }).journeesSansTabacComptees).toBe(0);
   });
 });
 

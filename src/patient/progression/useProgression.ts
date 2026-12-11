@@ -4,6 +4,7 @@ import type { EtatObjectif, Jour } from '../objectif/objectif';
 import { cigarettesEnMoinsEstimees, nombreJourneesSansTabac } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
 import {
+  compterJourneesSansTabac,
   ecrireProgression,
   jourLocal,
   lireProgression,
@@ -94,5 +95,14 @@ export function useProgression() {
     [],
   );
 
-  return { etat, contexte: contexteVictoires(objectif, jour), ecritureImpossible, modifier };
+  const contexte = contexteVictoires(objectif, jour);
+
+  // Plancher des points : le plus grand nombre de journées sans tabac vu est gardé au registre,
+  // pour qu'un magasin de l'objectif abîmé ne retire aucun point (`points.ts`, `totalPoints`).
+  const journees = contexte.journeesSansTabac;
+  useEffect(() => {
+    if (journees > etat.journeesSansTabacComptees) modifier((e) => compterJourneesSansTabac(e, journees));
+  }, [journees, etat.journeesSansTabacComptees, modifier]);
+
+  return { etat, contexte, ecritureImpossible, modifier };
 }

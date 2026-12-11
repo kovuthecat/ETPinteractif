@@ -359,6 +359,7 @@ describe('lecture tolérante', () => {
       outils: { 'outil-surfer': 3 },
       outilsHorsEnvie: 0,
       defisFaits: 2,
+      journeesSansTabacComptees: 0,
       pointsDuJour: 0,
       phrases: [{ id: 'p1', texte: 'bien', date: J1 }],
       phrasesEcrites: 1,

@@ -1,6 +1,8 @@
 /**
  * Points et niveaux, CALCULÉS depuis les compteurs de `gestes.ts` (jamais gardés à côté) :
- * comme aucun compteur cumulatif ne baisse, ni le total ni le niveau ne peuvent baisser.
+ * comme aucun compteur cumulatif ne baisse, ni le total ni le niveau ne peuvent baisser. Les
+ * journées sans tabac viennent de l'objectif, un autre magasin : leur nombre est borné par le bas
+ * par le plus grand déjà compté (`journeesSansTabacComptees`), pour tenir la même promesse.
  *
  * Barème : maquette `design/maquettes/L3-tenir-ajouts.html`, planche 4, variante A (G1 du
  * 2026-12-11, réponse n° 1), et compléments du 2026-12-11 en fin de
@@ -35,11 +37,15 @@ function entierPositif(n: number): number {
   return Number.isInteger(n) && n > 0 ? n : 0;
 }
 
-/** Total des points. `journeesSansTabac` : nombre de journées déclarées (S6). */
+/**
+ * Total des points. `journeesSansTabac` : nombre de journées déclarées (S6) ; s'il est plus petit
+ * que le plus grand déjà compté (magasin de l'objectif abîmé), c'est ce dernier qui vaut.
+ */
 export function totalPoints(etat: EtatProgression, journeesSansTabac: number): number {
+  const journees = Math.max(entierPositif(journeesSansTabac), etat.journeesSansTabacComptees);
   return (
     etat.enviesAyantRapporte * POINTS_ENVIE +
-    entierPositif(journeesSansTabac) * POINTS_JOURNEE_SANS_TABAC +
+    journees * POINTS_JOURNEE_SANS_TABAC +
     etat.defisFaits * POINTS_DEFI +
     etat.outilsHorsEnvie * POINTS_OUTIL_HORS_ENVIE +
     etat.pointsDuJour * POINTS_POINT_DU_JOUR +

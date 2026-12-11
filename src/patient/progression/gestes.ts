@@ -11,7 +11,9 @@
  *  - seul le nombre d'envies DU JOUR ayant rapporté des points redescend, au changement de jour ;
  *    il sert au plafond de points et n'est jamais affiché ;
  *  - les journées sans tabac ne sont pas recopiées ici : leur nombre vient de l'objectif (S6),
- *    passé en paramètre aux calculs ;
+ *    passé en paramètre aux calculs. Seul le plus grand nombre déjà compté est gardé
+ *    (`journeesSansTabacComptees`), comme plancher : si le magasin de l'objectif est abîmé ou
+ *    relu partiellement, les points de ces journées ne sont pas retirés ;
  *  - les deux chiffres du curseur d'envie ne sont jamais enregistrés.
  *
  * Une seule clé, `etp.patient.progression` : sous le préfixe `etp.`, elle est exportée, restaurée
@@ -60,6 +62,8 @@ export interface EtatProgression {
   outilsHorsEnvie: number;
   /** Défis faits (la liste des défis appartient à S12). */
   defisFaits: number;
+  /** Plus grand nombre de journées sans tabac déjà compté dans les points : un plancher, jamais affiché. */
+  journeesSansTabacComptees: number;
   /** Points du jour répondus, sans dates. */
   pointsDuJour: number;
   /** Phrases « ce que j'ai remarqué » encore présentes, dans l'ordre d'écriture. */
@@ -89,6 +93,7 @@ export function etatVide(): EtatProgression {
     outils: {},
     outilsHorsEnvie: 0,
     defisFaits: 0,
+    journeesSansTabacComptees: 0,
     pointsDuJour: 0,
     phrases: [],
     phrasesEcrites: 0,
@@ -173,6 +178,7 @@ export function normaliserProgression(brut: unknown): EtatProgression {
     outils: lireOutils(brut.outils),
     outilsHorsEnvie: compteur(brut.outilsHorsEnvie),
     defisFaits: compteur(brut.defisFaits),
+    journeesSansTabacComptees: compteur(brut.journeesSansTabacComptees),
     pointsDuJour: compteur(brut.pointsDuJour),
     phrases,
     // Une phrase présente a forcément été écrite : le compte ne peut pas être plus petit.
@@ -263,6 +269,16 @@ export function terminerOutil(
 /** Un défi marqué « Je l'ai fait ». */
 export function releverDefi(etat: EtatProgression): EtatProgression {
   return { ...etat, defisFaits: etat.defisFaits + 1 };
+}
+
+/**
+ * Note le nombre de journées sans tabac que l'objectif déclare (S6), s'il dépasse le plus grand
+ * déjà compté. Un nombre plus petit, ou qui n'est pas un entier positif, ne change rien : le
+ * plancher ne redescend jamais.
+ */
+export function compterJourneesSansTabac(etat: EtatProgression, nombre: number): EtatProgression {
+  if (!Number.isInteger(nombre) || nombre <= etat.journeesSansTabacComptees) return etat;
+  return { ...etat, journeesSansTabacComptees: nombre };
 }
 
 /** Un point du jour répondu (une seule fois par jour : c'est l'écran du point du jour qui le garantit). */
