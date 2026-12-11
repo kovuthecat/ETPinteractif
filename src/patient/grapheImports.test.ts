@@ -91,8 +91,8 @@ describe('graphe d\'imports du bundle patient', () => {
 
   it('suit les imports transitifs (PatientApp → composants partagés → contenu)', () => {
     const tous = atteints(ENTREE);
-    // `ModuleCard` est importé par Aujourd'hui : un parcours limité à src/patient/ ne le verrait pas.
-    expect(tous.has('/src/components/ModuleCard.tsx')).toBe(true);
+    // `TitrationPatch` est importé par Protocole : un parcours limité à src/patient/ ne le verrait pas.
+    expect(tous.has('/src/components/TitrationPatch.tsx')).toBe(true);
   });
 
   it("aucun fichier de src/features/ hors de la liste figée n'est atteint (la liste ne grandit pas)", () => {

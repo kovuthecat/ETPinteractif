@@ -1,5 +1,4 @@
 import { Cigarette, Compass } from 'lucide-react';
-import ModuleCard from '../../components/ModuleCard';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
 import QuestionRepartie from '../questions/QuestionRepartie';
@@ -23,28 +22,26 @@ export default function Aujourdhui({ onEnvie, onNoter, onOuvrirFiche, onOuvrirOu
       <div className={styles.header}>
         <span className="eyebrow">Mon accompagnement</span>
         <h1 className={styles.title}>{NOM_APP}</h1>
-        {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
-        <p className={styles.exergue}>
-          Retrouvez ici, à votre rythme, de quoi vous accompagner entre deux consultations.
-        </p>
+        {/* La phrase d'accueil n'est plus affichée (P7/S1) ; sa réécriture reste au backlog. */}
       </div>
+      {/* Deux gestes de même poids, côte à côte ; leur explication reste lisible au lecteur d'écran. */}
       <div className={styles.grid}>
-        <ModuleCard
-          titre="J'ai une envie de fumer"
-          // à revalider (Thibault) : libellé et résumé du raccourci
-          resume="Choisissez votre situation pour trouver quoi faire maintenant."
-          Icon={Compass}
-          hue="nav"
-          onClick={onEnvie}
-        />
-        <ModuleCard
-          titre="Noter une cigarette"
-          // à revalider (Thibault) : libellé et résumé du raccourci
-          resume="Ajoutez-la à votre carnet de suivi en quelques secondes."
-          Icon={Cigarette}
-          hue="vigilance"
-          onClick={onNoter}
-        />
+        {/* à revalider (Thibault) : libellé et résumé du raccourci */}
+        <button type="button" className={`card ${styles.geste}`} onClick={onEnvie}>
+          <span className={`${styles.pastille} ${styles.nav}`} aria-hidden="true">
+            <Compass size={22} strokeWidth={2} />
+          </span>
+          <span className={styles.libelle}>J'ai une envie de fumer</span>
+          <span className={styles.masque}>Choisissez votre situation pour trouver quoi faire maintenant.</span>
+        </button>
+        {/* à revalider (Thibault) : libellé et résumé du raccourci */}
+        <button type="button" className={`card ${styles.geste}`} onClick={onNoter}>
+          <span className={`${styles.pastille} ${styles.vigilance}`} aria-hidden="true">
+            <Cigarette size={22} strokeWidth={2} />
+          </span>
+          <span className={styles.libelle}>Noter une cigarette</span>
+          <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
+        </button>
       </div>
       {/* Ce que le compagnon met en avant ; ne rend rien quand il n'y a rien à proposer. */}
       <div className={styles.compagnon}>

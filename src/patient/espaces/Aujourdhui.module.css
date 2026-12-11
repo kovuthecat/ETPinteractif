@@ -16,19 +16,78 @@
   font-size: 30px;
 }
 
-.exergue {
-  margin: 12px 0 0;
-  max-width: 60ch;
-  font-family: 'Source Serif 4', serif;
-  font-style: italic;
-  font-size: 17px;
-  color: var(--color-text-soft);
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.grid {
+.geste {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 16px 14px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: box-shadow 0.15s ease;
+}
+
+.geste:hover,
+.geste:focus-visible {
+  box-shadow: var(--shadow-2);
+}
+
+.geste:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.pastille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+}
+
+.vigilance {
+  background: var(--color-vigilance-soft);
+  color: var(--color-vigilance);
+}
+
+.libelle {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+/* Lisible par un lecteur d'écran, absent de l'affichage. */
+.masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Vide quand le compagnon n'a rien à proposer : pas de marge fantôme. */
