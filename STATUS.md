@@ -11,7 +11,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 ## Phase actuelle
 
 Consolidation multi-thèmes (3 thèmes : tabac, diabète, cardio) — enrichissement du contenu
-pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. L3 « Tenir » (app patient) : plan P6 clos le 2026-12-11 (doc d'autorité, sources et maquette validés, choix dans `docs/patient/BRIEF.md`) ; code à planifier.
+pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. App patient : plan P7 clos le 2026-12-11 (écrans refaits puis L3 « Tenir » codé : objectif, envie, défis, point du jour, victoires, accueil composé) ; reste le N2 (`docs/patient/VALIDATION.md`), le contrôle hors ligne sur téléphone, les déblocages du compagnon par niveau et l'outil « 4D » (`docs/patient/BRIEF.md`).
 
 ## Ce qui fonctionne
 

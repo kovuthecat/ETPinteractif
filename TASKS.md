@@ -11,22 +11,12 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Plan P7 — app patient : écrans existants refaits, puis L3 « Tenir » (avancement : `plans/P7/index.md`)
-- P7/S1 — Aujourd'hui resserré, question de test repliée (T1-T2) · → plans/P7/S1.md
-- P7/S2 — Comprendre s'ouvre sur un sommaire (T1) · → plans/P7/S2.md
-- P7/S3 — Mon parcours : la tendance d'abord (T1) · → plans/P7/S3.md
-- P7/S4 — Textes validés à la G1 reportés dans le code (T1-T2) · → plans/P7/S4.md
-- P7/S5 — Jalons de l'arrêt corrigés et partagés, numéros d'aide vérifiés (T1-T3) · → plans/P7/S5.md
-- P7/S6 — L'objectif déclaré : données et calculs (T1-T2) · → plans/P7/S6.md
-- P7/S7 — Gestes, points, niveaux et victoires : les règles (T1-T2) · → plans/P7/S7.md
-- P7/S8 — Choisir et changer son objectif (T1-T2) · → plans/P7/S8.md
-- P7/S9 — Mon parcours selon l'objectif (T1-T2) · → plans/P7/S9.md
-- P7/S10 — Aujourd'hui : la semaine, le jour choisi, le rappel (T1) · → plans/P7/S10.md
-- P7/S11 — Le parcours d'une envie (T1-T2) · → plans/P7/S11.md
-- P7/S12 — Un défi à la fois ; le compagnon après un écart (T1-T2) · → plans/P7/S12.md
-- P7/S13 — Le point du jour (T1) · → plans/P7/S13.md
-- P7/S14 — Mes victoires, mon niveau, ce que j'ai remarqué (T1-T2) · → plans/P7/S14.md
-- P7/S15 — L'accueil composé, et la passe d'ensemble (T1-T2) · → plans/P7/S15.md
+## Revue du plan P7 (clos 2026-12-11) — 0 bloquant, backlog versé
+- [ ] Renommer les trois paires de fichiers qui ne diffèrent que par la casse (`Defis`/`defis`, `CartesSuivi`/`cartesSuivi`, `PointDuJour`/`pointDuJour`) et retirer les imports à extension explicite qui les contournent · modèle: Sonnet, effort: low
+- [ ] Câbler la règle `ecart-apres-arret` dans `Compagnon.tsx` (`lirePropositions` doit recevoir `objectif` et `dateArret`, sinon la règle reste inerte) · modèle: Sonnet, effort: low
+- [ ] `totalPoints` (`progression/points.ts`) baisse si `journeesSansTabac` redescend : poser un plancher pour tenir « jamais un point retiré » · modèle: Sonnet, effort: medium
+- [ ] Revérifier mot à mot les citations des numéros d'aide (`docs/evidence-tabac/2026-12-11-sources-officielles-numeros-aide.md`, extraction par modèle) avant recopie dans l'app · modèle: Sonnet, effort: low
+- Mineurs de P7 (S1 à S15), N1 non joués, textes « à revalider » → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
 
 ## Revue du plan P5 (clos 2026-12-11) — 0 bloquant, backlog versé
 - [ ] Maquette L3 : CSS et script de copie dupliqués depuis `L3-tenir.html` (`design/maquettes/L3-tenir-etats.html`) ; police Google Fonts (réseau), à ne pas reprendre dans l'app · modèle: Sonnet, effort: low
