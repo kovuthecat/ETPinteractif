@@ -42,7 +42,7 @@ niveaux) sont l'entrée du plan suivant, qui portera le code de L3. Ce plan-ci n
 | [S2](S2.md) | T1 | Sources publiques : jalons, écologie, pages à rouvrir | Sonnet | high | — | — | `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` | [x] 2026-12-11 |
 | [S3](S3.md) | T1-T2 | Deux requêtes OpenEvidence | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-11-prompt-openevidence-app-patient-L3-ajouts.md` `docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q1.md` `docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md` | [x] 2026-12-11 |
 | [S4](S4.md) | T1 | Complément au doc d'autorité : les huit ajouts | Opus | high | — | S1, S2, S3 | `docs/patient/L3-tenir-ajouts.md` `docs/patient/L3-tenir.md` | [x] 2026-12-11 |
-| [S5](S5.md) | T1 | Maquette des écrans nouveaux | Opus | high | — | S1 | `design/maquettes/L3-tenir-ajouts.html` `docs/patient/BRIEF.md` | [ ] |
+| [S5](S5.md) | T1 | Maquette des écrans nouveaux | Opus | high | — | S1 | `design/maquettes/L3-tenir-ajouts.html` `docs/patient/BRIEF.md` | [x] 2026-12-11 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
