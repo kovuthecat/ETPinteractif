@@ -23,7 +23,7 @@ import {
   repondreEtGarder,
   type EtatPointDuJour,
   type SegmentAide,
-} from './pointDuJour';
+} from './etatPointDuJour';
 
 /** Faux `localStorage` minimal (même forme que dans `gestes.test.ts`) ; `plein` fait lever `setItem`. */
 class FakeStorage {

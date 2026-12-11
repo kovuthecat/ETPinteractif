@@ -1,4 +1,4 @@
-import { defiEnCours, lireDefis } from '../defis/defis.ts';
+import { defiEnCours, lireDefis } from '../defis/registreDefis';
 import { lireMotivations } from '../motivations/motivations';
 import type { EtatObjectif, Jour } from '../objectif/objectif';
 import { useProgression } from './useProgression';

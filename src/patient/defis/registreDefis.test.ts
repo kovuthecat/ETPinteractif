@@ -8,7 +8,7 @@ import { effacerDonneesPatient } from '../lib/storage';
 import { OBJECTIFS } from '../objectif/objectif';
 import { etatVide as progressionVide } from '../progression/gestes';
 import docL3 from '../../../docs/patient/L3-tenir.md?raw';
-import Defis from './Defis.tsx';
+import Defis from './Defis';
 import {
   CLE_DEFIS,
   DEFIS,
@@ -25,7 +25,7 @@ import {
   ordreDePropositions,
   tousLesDefis,
   type EtatDefis,
-} from './defis.ts';
+} from './registreDefis';
 
 /** Faux `localStorage` minimal (même forme que dans `gestes.test.ts`) ; `plein` fait lever `setItem`. */
 class FakeStorage {

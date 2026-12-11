@@ -9,7 +9,7 @@
  * `controleTextes.ts` dans `regles.test.ts`.
  */
 
-import { lignesAide, type SegmentAide } from '../pointDuJour/pointDuJour';
+import { lignesAide, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 
 export const TITRE_A_PROPOS = 'À propos';
 
@@ -23,7 +23,7 @@ export const A_PROPOS: readonly string[] = [
 /**
  * Les numéros d'aide, en permanence dans « À propos » (`L3-tenir-ajouts.md` §O point 3, réponse G1
  * n° 7, P7/S14) : les mêmes phrases et les mêmes numéros que devant « Très mal » sur le point du
- * jour, repris des constantes de `pointDuJour.ts` (vérifiés en P7/S5 ; un numéro non vérifié est
+ * jour, repris des constantes de `etatPointDuJour.ts` (vérifiés en P7/S5 ; un numéro non vérifié est
  * omis). Chaque numéro est un lien d'appel (`tel:`).
  */
 export const NUMEROS_A_PROPOS: readonly SegmentAide[][] = lignesAide();

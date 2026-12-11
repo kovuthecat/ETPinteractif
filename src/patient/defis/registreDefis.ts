@@ -19,8 +19,6 @@
  *   points et leur affichage ne sont pas d'ici (P7/S14).
  * - Fonctions de transition PURES `(état, …) → état` ; aucune horloge.
  */
-// Les modules voisins `defis.ts` et `Defis.tsx` ne diffèrent que par la casse : sous Windows, `./Defis`
-// se résout en `defis.ts`. Toujours importer l'un et l'autre avec leur extension.
 import type { CibleComprendre } from '../navigation';
 import { OBJECTIFS, type Objectif } from '../objectif/objectif';
 import { releverDefi, type EtatProgression } from '../progression/gestes';

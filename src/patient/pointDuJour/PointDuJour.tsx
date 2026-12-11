@@ -23,7 +23,7 @@ import {
   repondreEtGarder,
   type EtatPointDuJour,
   type SegmentAide,
-} from './pointDuJour';
+} from './etatPointDuJour';
 import styles from './PointDuJour.module.css';
 
 /**

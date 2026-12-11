@@ -13,7 +13,7 @@ import {
   QUESTION_SEMAINE,
   RAPPEL_ARRET,
   SEMAINE_NOTEE,
-} from './cartesSuivi';
+} from './textesCartesSuivi';
 import {
   enregistrerChiffreSemaine,
   noterSilence,

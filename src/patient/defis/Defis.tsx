@@ -17,7 +17,7 @@ import {
   lireDefis,
   type Defi,
   type EtatDefis,
-} from './defis.ts';
+} from './registreDefis';
 import styles from './Defis.module.css';
 
 interface DefisProps {

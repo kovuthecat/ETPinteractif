@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import PatientCarnet from '../carnet/PatientCarnet';
 import { A_PROPOS, NUMEROS_A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
-import Defis from '../defis/Defis.tsx';
+import Defis from '../defis/Defis';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';

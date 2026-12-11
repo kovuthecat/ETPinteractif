@@ -2,15 +2,12 @@ import { useState } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
-// Extension explicite : `cartesSuivi.ts` (les règles) et `CartesSuivi.tsx` (l'écran) ne diffèrent que par
-// la casse, et sur un système de fichiers insensible à la casse `./CartesSuivi` retomberait sur le `.ts`.
-import CartesSuivi from '../objectif/CartesSuivi.tsx';
+import CartesSuivi from '../objectif/CartesSuivi';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
 import type { Objectif } from '../objectif/objectif';
 import { carteObjectifDue } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
-// Extension explicite : `pointDuJour.ts` (les règles) et `PointDuJour.tsx` (l'écran) ne diffèrent que par la casse.
-import PointDuJour from '../pointDuJour/PointDuJour.tsx';
+import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
 import { demanderChoixReperes } from '../progression/ChoixReperes';
 import Indicateurs from '../progression/Indicateurs';

@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import Aujourdhui from '../espaces/Aujourdhui';
-import CartesSuivi from './CartesSuivi.tsx'; // extension explicite : voir Aujourdhui.tsx
+import CartesSuivi from './CartesSuivi';
 import {
   CHOISIR_UNE_AUTRE_DATE,
   carteSuiviDue,
@@ -15,7 +15,7 @@ import {
   QUESTION_SEMAINE,
   RAPPEL_ARRET,
   SEMAINE_NOTEE,
-} from './cartesSuivi';
+} from './textesCartesSuivi';
 import {
   ajouterJourneeSansTabac,
   changerObjectif,
