@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P5/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "004e71a47802d5f746b93d4cb04cf173d7297e15591ba61ada450dab299fc07c",
+  "nonSuivis": [
+    "docs/patient/L3-tenir.md"
+  ],
+  "date": "2026-12-11T10:23:59.781Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7144
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3779
+    }
+  ]
+}
