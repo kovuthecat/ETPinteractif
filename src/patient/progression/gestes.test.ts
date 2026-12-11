@@ -255,6 +255,18 @@ describe('annonces, réglage, indicateurs', () => {
     e = retirerIndicateur(plein, 'b');
     expect(epinglerIndicateur(e, 'd').indicateurs).toEqual(['a', 'c', 'd']);
   });
+
+  it('indicateurs : seuls ceux que l\'objectif propose comptent dans les trois, aucun choix gardé n\'est effacé', () => {
+    const choix = { ...etatVide(), indicateurs: ['a', 'b', 'c'] };
+    // « a » et « b » ne sont plus proposés : « c » est seul à l'écran, deux places restent libres.
+    const proposes = ['c', 'd', 'e', 'f'];
+    const un = epinglerIndicateur(choix, 'd', proposes);
+    expect(un.indicateurs).toEqual(['a', 'b', 'c', 'd']);
+    const deux = epinglerIndicateur(un, 'e', proposes);
+    expect(deux.indicateurs).toEqual(['a', 'b', 'c', 'd', 'e']);
+    // Trois proposés épinglés : le quatrième est refusé.
+    expect(epinglerIndicateur(deux, 'f', proposes)).toBe(deux);
+  });
 });
 
 describe('propriété : aucun compteur cumulatif ne diminue', () => {
@@ -355,7 +367,7 @@ describe('lecture tolérante', () => {
       victoiresAnnoncees: ['envies-1'],
       dernierNiveauAnnonce: 1,
       afficherPoints: true,
-      indicateurs: ['a', 'b', 'c'],
+      indicateurs: ['a', 'b', 'c', 'd'],
     });
   });
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_INDICATEURS,
   deposerSomme,
+  epinglerIndicateur,
   etatVide,
   marquerNiveauAnnonce,
   marquerVictoiresAnnoncees,
@@ -20,11 +22,15 @@ import {
   SOUS_TITRE_ENVIES,
   VICTOIRES,
   aAnnoncer,
+  derniereVictoire,
   ecologie,
   enEuros,
+  gestesDuNiveau,
   libelleEnviesTraversees,
   montantSaisi,
   nombreFr,
+  phraseNiveau,
+  reperesAffiches,
   textesEcologie,
   indicateurParDefaut,
   indicateursProposables,
@@ -475,5 +481,99 @@ describe('indicateurs proposables (§N)', () => {
       expect(defaut).not.toBeNull();
       expect(indicateursProposables(objectif, false, false)).toContain(defaut);
     }
+  });
+});
+
+describe('repères affichés sur l\'accueil (P7/S15)', () => {
+  const propose = (objectif: Objectif | null, points = true) => indicateursProposables(objectif, true, points);
+
+  it('le choix est filtré par l\'objectif, dans l\'ordre où il a été fait', () => {
+    const choix = ['envies-traversees', 'prochain-repere', 'duree-arret'];
+    expect(reperesAffiches(choix, propose('arrete'))).toEqual(['envies-traversees', 'prochain-repere', 'duree-arret']);
+    expect(reperesAffiches(choix, propose('diminue'))).toEqual(['envies-traversees']);
+    expect(reperesAffiches(choix, propose('prepare'))).toEqual(['envies-traversees']);
+    expect(reperesAffiches(choix, propose(null))).toEqual([]);
+  });
+
+  it('jamais « prochain repère » ni durée de l\'arrêt pour qui diminue ou prépare, même épinglés', () => {
+    for (const objectif of ['diminue', 'prepare'] as const) {
+      const affiches = reperesAffiches(['prochain-repere', 'duree-arret', 'date-arret', 'euros'], propose(objectif));
+      expect(affiches).not.toContain('prochain-repere');
+      expect(affiches).not.toContain('duree-arret');
+    }
+  });
+
+  it('l\'objectif d\'avant revenu retrouve les repères : le choix n\'a jamais été effacé', () => {
+    let e = etatVide();
+    const arrete = propose('arrete');
+    for (const id of ['duree-arret', 'prochain-repere', 'envies-traversees']) e = epinglerIndicateur(e, id, arrete);
+    const choix = e.indicateurs;
+    expect(reperesAffiches(choix, arrete)).toEqual(['duree-arret', 'prochain-repere', 'envies-traversees']);
+    // Arrêté → je diminue : deux repères disparaissent de l'écran, le choix gardé est inchangé.
+    expect(reperesAffiches(choix, propose('diminue'))).toEqual(['envies-traversees']);
+    expect(e.indicateurs).toEqual(['duree-arret', 'prochain-repere', 'envies-traversees']);
+    // Je diminue → arrêté : ils reviennent.
+    expect(reperesAffiches(choix, arrete)).toEqual(['duree-arret', 'prochain-repere', 'envies-traversees']);
+  });
+
+  it('trois au plus, et le quatrième est refusé sans rien retirer', () => {
+    const arrete = propose('arrete');
+    let e = etatVide();
+    for (const id of ['duree-arret', 'euros', 'envies-traversees']) e = epinglerIndicateur(e, id, arrete);
+    expect(reperesAffiches(e.indicateurs, arrete)).toHaveLength(MAX_INDICATEURS);
+    const refuse = epinglerIndicateur(e, 'niveau', arrete);
+    expect(refuse).toBe(e);
+    expect(reperesAffiches(refuse.indicateurs, arrete)).toEqual(['duree-arret', 'euros', 'envies-traversees']);
+    // Un choix plus long que trois (repères masqués par l'objectif qui reviennent) n'en montre que trois.
+    expect(reperesAffiches(['duree-arret', 'euros', 'envies-traversees', 'niveau'], arrete)).toHaveLength(MAX_INDICATEURS);
+  });
+
+  it('les places libres se comptent sur ce que l\'objectif propose : on peut épingler en diminuant', () => {
+    let e = etatVide();
+    for (const id of ['duree-arret', 'prochain-repere', 'euros']) e = epinglerIndicateur(e, id, propose('arrete'));
+    const diminue = propose('diminue');
+    // « euros » est seul visible en diminuant : deux places libres.
+    const plus = epinglerIndicateur(epinglerIndicateur(e, 'envies-traversees', diminue), 'deux-chiffres', diminue);
+    expect(reperesAffiches(plus.indicateurs, diminue)).toEqual(['euros', 'envies-traversees', 'deux-chiffres']);
+    expect(epinglerIndicateur(plus, 'niveau', diminue)).toBe(plus);
+    // Les deux repères de l'arrêt sont toujours gardés.
+    expect(plus.indicateurs.slice(0, 2)).toEqual(['duree-arret', 'prochain-repere']);
+  });
+
+  it('« Mon niveau » épinglé disparaît quand les points sont masqués, et revient', () => {
+    expect(reperesAffiches(['niveau', 'envies-traversees'], propose('arrete', false))).toEqual(['envies-traversees']);
+    expect(reperesAffiches(['niveau', 'envies-traversees'], propose('arrete', true))).toEqual(['niveau', 'envies-traversees']);
+  });
+});
+
+describe('annonces de l\'accueil (P7/S15)', () => {
+  it('la phrase du niveau cite les gestes de l\'exemple de la maquette (planche 4-A)', () => {
+    let e = envies(9);
+    for (const outil of ['a', 'b', 'c', 'd', 'e', 'f']) e = terminerOutil(e, outil, true);
+    for (let i = 0; i < 3; i++) e = releverDefi(e);
+    expect(gestesDuNiveau(e)).toBe('9 envies traversées, 6 outils essayés, 3 défis');
+    expect(phraseNiveau(e)).toBe('Gagné par vos gestes : 9 envies traversées, 6 outils essayés, 3 défis.');
+  });
+
+  it('une seule envie, un seul outil, un seul défi : les singuliers ; aucun geste à citer : la phrase seule', () => {
+    expect(gestesDuNiveau(releverDefi(terminerOutil(envies(1), 'a', true)))).toBe('1 envie traversée, 1 outil essayé, 1 défi');
+    expect(phraseNiveau(etatVide())).toBe('Gagné par vos gestes.');
+  });
+
+  it('une annonce fermée ne revient pas : marquée, elle sort de ce qui reste à annoncer', () => {
+    const e = envies(10);
+    const avant = aAnnoncer(e, CTX);
+    expect(ids(avant.victoires)).toContain('envies-10');
+    const ferme = marquerVictoiresAnnoncees(e, ['envies-10']);
+    expect(ids(aAnnoncer(ferme, CTX).victoires)).not.toContain('envies-10');
+    const niveau = avant.niveau;
+    expect(niveau).not.toBeNull();
+    expect(aAnnoncer(marquerNiveauAnnonce(e, niveau as number), CTX).niveau).toBeNull();
+  });
+
+  it('la dernière victoire est la dernière annoncée', () => {
+    expect(derniereVictoire(envies(10), CTX)).toBeNull();
+    const e = marquerVictoiresAnnoncees(envies(10), ['envies-1', 'envies-5', 'envies-10']);
+    expect(derniereVictoire(e, CTX)?.id).toBe('envies-10');
   });
 });

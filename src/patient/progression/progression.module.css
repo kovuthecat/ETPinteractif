@@ -333,3 +333,177 @@
     padding: 16px 16px 32px;
   }
 }
+
+/* --- Accueil composé (P7/S15) : repères épinglés, annonce --- */
+
+/* Les repères épinglés, sous les deux gestes : un libellé à gauche, sa valeur à droite. */
+.reperes {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.reperesListe {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.repereLigne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-md);
+  row-gap: 2px;
+  padding: 10px 0;
+}
+
+.repereLigne + .repereLigne {
+  border-top: 1px solid var(--color-line);
+}
+
+.repereLibelle {
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.repereValeur {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* « Choisir mes repères » : un lien discret sous les repères. */
+.lienReperes {
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-nav);
+}
+
+/* L'annonce : une carte verte, une fois (planche 4, variante A). */
+.annonce {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-md);
+  background: var(--color-confort-soft);
+}
+
+.annonceEntete {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-confort-strong);
+}
+
+.annonceGros {
+  font-family: 'Source Serif 4', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.annonceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* --- Choix des repères, dans Mon parcours --- */
+
+.choix {
+  padding: 0;
+}
+
+.choixTitre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--target-min);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.choixTitre::-webkit-details-marker {
+  display: none;
+}
+
+.choixChevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.choix[open] .choixChevron {
+  transform: rotate(180deg);
+}
+
+.choixCorps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.choixListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.choixLigne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 10px 0;
+}
+
+.choixLigne + .choixLigne {
+  border-top: 1px solid var(--color-line);
+}
+
+.choixTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.choixLibelle {
+  font-size: 14.5px;
+  color: var(--color-text-soft);
+}
+
+.choixValeur {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.choixVide {
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.epingle {
+  flex: none;
+}
+
+.refus {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text);
+}

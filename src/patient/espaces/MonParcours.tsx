@@ -11,6 +11,7 @@ import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import CarteNiveau from '../progression/CarteNiveau';
+import ChoixReperes from '../progression/ChoixReperes';
 import { reglerAffichagePoints } from '../progression/gestes';
 import MesRemarques from '../progression/MesRemarques';
 import { CarteEnvies } from '../progression/MesVictoires';
@@ -36,7 +37,8 @@ interface MonParcoursProps {
 /**
  * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
  * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le niveau et le
- * compteur d'envies traversées avec l'entrée vers « Mes victoires » (P7/S14), le carnet de suivi,
+ * compteur d'envies traversées avec l'entrée vers « Mes victoires » (P7/S14), le choix des repères
+ * de l'accueil (P7/S15), le carnet de suivi,
  * l'accès à « Mon profil » et à « Mes données », puis, en bas, « Ce que j'ai remarqué » (les phrases
  * gardées en fin d'envie) et « À propos » : ce que l'app est et ne démontre pas, et les numéros
  * d'aide, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi.
@@ -106,6 +108,8 @@ export default function MonParcours({
               onReglage={(afficher) => modifierGestes((e) => reglerAffichagePoints(e, afficher))}
             />
             <CarteEnvies onOuvrirVictoires={onOuvrirVictoires} />
+            {/* Les repères de l'accueil, à épingler (P7/S15) ; sans objectif, rien. */}
+            <ChoixReperes objectif={etat} jour={jour} />
             {aEcrit && ecritureImpossible && (
               <p className={styles.ecritureImpossible} role="status">
                 {ECRITURE_IMPOSSIBLE}

@@ -22,6 +22,7 @@ import {
   ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
+  ouvrirMesVictoires,
   ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
@@ -108,6 +109,7 @@ function PatientApp() {
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             onOuvrirParcours={() => aller('parcours')}
             onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
+            onOuvrirVictoires={() => empiler(ouvrirMesVictoires(nav))}
           />
         )}
         {nav.espace === 'comprendre' &&

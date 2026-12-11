@@ -16,7 +16,7 @@
  *  - « Journées sans tabac » ne se PROPOSE qu'à « je diminue » et à « je prépare » avec suivi ; une
  *    victoire déjà obtenue reste dans la liste quel que soit l'objectif courant.
  */
-import type { EtatProgression } from './gestes';
+import { MAX_INDICATEURS, type EtatProgression } from './gestes';
 import { progression } from './points';
 
 /** Objectif déclaré (S6) ; `null` = aucun objectif choisi. */
@@ -448,3 +448,83 @@ export function indicateursProposables(
   ];
   return liste.filter(([, propose]) => propose).map(([id]) => id);
 }
+
+// ---------------------------------------------------------------------------------------
+// L'accueil composé (P7/S15) : repères épinglés, annonces
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Ce que l'accueil montre du choix gardé : les repères épinglés que l'objectif courant propose,
+ * dans l'ordre où la personne les a épinglés, trois au plus. **Le choix n'est jamais modifié** :
+ * un repère que le nouvel objectif ne propose pas disparaît de l'écran sans un mot (il reste gardé)
+ * et revient avec l'objectif d'avant. `proposes` vient de `indicateursProposables`, qui porte déjà
+ * la règle « jamais de prochain repère de la frise pour qui diminue ou prépare ».
+ */
+export function reperesAffiches(choix: readonly string[], proposes: readonly IndicateurId[]): IndicateurId[] {
+  const sortie: IndicateurId[] = [];
+  for (const id of choix) {
+    const propose = proposes.find((p) => p === id);
+    if (propose !== undefined && !sortie.includes(propose)) sortie.push(propose);
+    if (sortie.length === MAX_INDICATEURS) break;
+  }
+  return sortie;
+}
+
+/** Libellé de chaque repère épinglable : sur Aujourd'hui (ligne du repère) et dans Mon parcours (liste). */
+export const LIBELLES_INDICATEURS: Record<IndicateurId, string> = {
+  'duree-arret': 'Depuis mon arrêt',
+  'prochain-repere': 'Prochain repère',
+  'deux-chiffres': 'Au départ · cette semaine',
+  'journees-sans-tabac': 'Journées sans tabac',
+  'date-arret': 'Mon arrêt',
+  euros: 'Non dépensés',
+  'envies-traversees': 'Envies traversées',
+  'defi-en-cours': 'Mon défi',
+  'une-raison': 'Une de mes raisons',
+  niveau: 'Mon niveau',
+  'derniere-victoire': 'Dernière victoire',
+};
+
+// `L3-tenir-ajouts.md` §N : titre et sous-titre de l'écran de choix, mot pour mot.
+export const TITRE_CHOIX_REPERES = "Ce que je veux voir en ouvrant l'app";
+export const SOUS_TITRE_CHOIX_REPERES = 'Choisissez jusqu’à trois repères. Vous pourrez changer quand vous voulez.';
+/** Le lien de l'accueil vers ce choix (plan P7/S15). */
+export const CHOISIR_MES_REPERES = 'Choisir mes repères';
+// à revalider (Thibault) : boutons et phrase de refus de la liste (§N ne les écrit pas).
+export const EPINGLER = 'Épingler';
+export const SUR_L_ACCUEIL = "Sur l'accueil";
+export const TROIS_REPERES_AU_PLUS = 'Trois repères au plus sur l’accueil : retirez-en un pour en ajouter un autre.';
+export const PAS_ENCORE_DE_VALEUR = 'pas encore de valeur';
+
+/** Le repère « dernière victoire » : la dernière annoncée qui est encore obtenue ; `null` s'il n'y en a pas. */
+export function derniereVictoire(etat: EtatProgression, ctx: ContexteVictoires): Victoire | null {
+  const obtenues = victoiresObtenues(etat, ctx);
+  for (let i = etat.victoiresAnnoncees.length - 1; i >= 0; i--) {
+    const v = obtenues.find((o) => o.id === etat.victoiresAnnoncees[i]);
+    if (v !== undefined) return v;
+  }
+  return null;
+}
+
+/** « 9 envies traversées, 6 outils essayés, 3 défis » : ce qui, parmi les gestes, a compté pour le niveau. */
+export function gestesDuNiveau(etat: EtatProgression): string {
+  const outils = Object.keys(etat.outils).length;
+  const parties: string[] = [];
+  if (etat.enviesTraversees > 0) parties.push(libelleEnviesTraversees(etat.enviesTraversees));
+  if (outils > 0) parties.push(`${enFrancais(outils)} ${outils === 1 ? 'outil essayé' : 'outils essayés'}`);
+  if (etat.defisFaits > 0) {
+    parties.push(`${enFrancais(etat.defisFaits)} ${etat.defisFaits === 1 ? 'défi' : 'défis'}`);
+  }
+  return parties.join(', ');
+}
+
+/** La phrase de la carte d'un nouveau niveau (planche 4-A) ; sans geste à citer, la phrase seule. */
+export function phraseNiveau(etat: EtatProgression): string {
+  const gestes = gestesDuNiveau(etat);
+  return gestes === '' ? 'Gagné par vos gestes.' : `Gagné par vos gestes : ${gestes}.`;
+}
+
+export const NOUVELLE_VICTOIRE = 'Nouvelle victoire';
+export const NOUVEAU_NIVEAU = 'Nouveau niveau';
+export const MES_VICTOIRES = 'Mes victoires';
+export const OK = 'OK';

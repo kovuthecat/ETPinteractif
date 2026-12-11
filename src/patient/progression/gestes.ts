@@ -30,6 +30,13 @@ export const PLAFOND_ENVIES_PAR_JOUR = 3;
 /** Au plus 3 indicateurs sur l'accueil (§N). */
 export const MAX_INDICATEURS = 3;
 
+/**
+ * Indicateurs gardés au total dans le choix : ceux que l'objectif courant ne propose pas restent
+ * gardés (ils reviennent avec l'objectif d'avant) et ne comptent pas dans les trois de l'accueil.
+ * Borne de lecture défensive seulement : il n'y a pas plus d'indicateurs que cela.
+ */
+export const MAX_INDICATEURS_GARDES = 16;
+
 export interface Phrase {
   /** Identifiant stable : jamais réutilisé, même après effacement d'une autre phrase. */
   id: string;
@@ -175,7 +182,7 @@ export function normaliserProgression(brut: unknown): EtatProgression {
     victoiresAnnoncees: listeDeChaines(brut.victoiresAnnoncees),
     dernierNiveauAnnonce: Math.max(1, compteur(brut.dernierNiveauAnnonce)),
     afficherPoints: typeof brut.afficherPoints === 'boolean' ? brut.afficherPoints : vide.afficherPoints,
-    indicateurs: listeDeChaines(brut.indicateurs).slice(0, MAX_INDICATEURS),
+    indicateurs: listeDeChaines(brut.indicateurs).slice(0, MAX_INDICATEURS_GARDES),
   };
 }
 
@@ -324,9 +331,19 @@ export function reglerAffichagePoints(etat: EtatProgression, afficher: boolean):
 /**
  * Épingle un indicateur sur l'accueil. Déjà épinglé, ou trois déjà épinglés → rien : l'app dit
  * qu'il faut en retirer un, elle ne le fait pas à la place de la personne.
+ *
+ * `proposes` : les indicateurs que l'objectif courant propose. Seuls ceux-là comptent dans les
+ * trois (un choix gardé que l'objectif ne propose pas n'occupe pas de place à l'écran, et ne
+ * s'efface jamais). Sans `proposes`, tout le choix compte.
  */
-export function epinglerIndicateur(etat: EtatProgression, id: string): EtatProgression {
-  if (id === '' || etat.indicateurs.includes(id) || etat.indicateurs.length >= MAX_INDICATEURS) return etat;
+export function epinglerIndicateur(
+  etat: EtatProgression,
+  id: string,
+  proposes?: readonly string[],
+): EtatProgression {
+  if (id === '' || etat.indicateurs.includes(id)) return etat;
+  const visibles = proposes === undefined ? etat.indicateurs : etat.indicateurs.filter((i) => proposes.includes(i));
+  if (visibles.length >= MAX_INDICATEURS || etat.indicateurs.length >= MAX_INDICATEURS_GARDES) return etat;
   return { ...etat, indicateurs: [...etat.indicateurs, id] };
 }
 

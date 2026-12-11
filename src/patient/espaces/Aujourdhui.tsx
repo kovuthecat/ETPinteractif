@@ -7,11 +7,13 @@ import { NOM_APP } from '../identite';
 import CartesSuivi from '../objectif/CartesSuivi.tsx';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
 import type { Objectif } from '../objectif/objectif';
-import RepereAccueil from '../objectif/RepereAccueil';
 import { carteObjectifDue } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
 // Extension explicite : `pointDuJour.ts` (les règles) et `PointDuJour.tsx` (l'écran) ne diffèrent que par la casse.
 import PointDuJour from '../pointDuJour/PointDuJour.tsx';
+import Annonce from '../progression/Annonce';
+import { demanderChoixReperes } from '../progression/ChoixReperes';
+import Indicateurs from '../progression/Indicateurs';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './Aujourdhui.module.css';
 
@@ -32,13 +34,17 @@ interface AujourdhuiProps {
    * l'instant »).
    */
   onOuvrirMonObjectif: (vers?: Objectif) => void;
+  /** « Mes victoires » (carte d'annonce) : ouvre l'écran des victoires ; absent : pas de lien. */
+  onOuvrirVictoires?: () => void;
 }
 
 /**
- * Espace Aujourd'hui : l'accueil, avec deux raccourcis, la carte « Où en êtes-vous ? » (ou, une
- * fois l'objectif choisi, son repère et, quand c'est le moment, une carte de suivi : le jour
- * choisi, la question de la semaine ou le rappel de l'arrêt), la carte du compagnon et la
- * question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
+ * Espace Aujourd'hui : l'accueil. De haut en bas : les deux raccourcis (ils ne quittent jamais le
+ * haut) · les repères de l'objectif choisi, ceux que la personne a épinglés ou, à défaut, le repère
+ * par défaut (P7/S15) · une annonce de victoire ou de niveau, une fois · la carte « Où en
+ * êtes-vous ? » tant qu'elle est due, ou, quand c'est le moment, une carte de suivi (le jour
+ * choisi, la question de la semaine, le rappel de l'arrêt) · le point du jour · la carte du
+ * compagnon · la question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
  */
 export default function Aujourdhui({
   onEnvie,
@@ -47,10 +53,12 @@ export default function Aujourdhui({
   onOuvrirOutil,
   onOuvrirParcours,
   onOuvrirMonObjectif,
+  onOuvrirVictoires,
 }: AujourdhuiProps) {
   const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
   const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(null);
+  const due = carteObjectifDue(etat, jour);
 
   return (
     <div className={styles.container}>
@@ -78,10 +86,38 @@ export default function Aujourdhui({
           <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
         </button>
       </div>
-      {/* L'objectif : la carte tant qu'elle est due, puis le repère. Vide si la carte est passée
-          sans objectif : pas de marge fantôme. */}
+      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. Vide sinon : pas de marge fantôme. */}
+      <div className={styles.reperes}>
+        {!due && etat.objectif !== null && (
+          <>
+            {reponse !== null && reponse.objectif === etat.objectif && (
+              <ConfirmationObjectif
+                objectif={reponse.objectif}
+                de={reponse.de}
+                dateArret={etat.dateArret}
+                jour={jour}
+                ecritureImpossible={ecritureImpossible}
+              />
+            )}
+            <Indicateurs
+              etat={etat}
+              jour={jour}
+              onOuvrirParcours={onOuvrirParcours}
+              onChoisirReperes={() => {
+                demanderChoixReperes();
+                onOuvrirParcours();
+              }}
+            />
+          </>
+        )}
+      </div>
+      {/* Une annonce à la fois (nouveau niveau, sinon nouvelle victoire) ; ne rend rien quand il n'y en a pas. */}
+      <div className={styles.annonce}>
+        <Annonce onOuvrirVictoires={onOuvrirVictoires} />
+      </div>
+      {/* L'objectif : la carte tant qu'elle est due, puis, quand sa règle le dit, une seule carte de suivi. */}
       <div className={styles.objectif}>
-        {carteObjectifDue(etat, jour) ? (
+        {due ? (
           <ChoixObjectif
             etat={etat}
             jour={jour}
@@ -94,28 +130,15 @@ export default function Aujourdhui({
           />
         ) : (
           etat.objectif !== null && (
-            <>
-              {reponse !== null && reponse.objectif === etat.objectif && (
-                <ConfirmationObjectif
-                  objectif={reponse.objectif}
-                  de={reponse.de}
-                  dateArret={etat.dateArret}
-                  jour={jour}
-                  ecritureImpossible={ecritureImpossible}
-                />
-              )}
-              <RepereAccueil etat={etat} jour={jour} onOuvrirParcours={onOuvrirParcours} />
-              {/* Une seule carte de suivi à la fois, quand sa règle le dit ; sinon rien. */}
-              <CartesSuivi
-                etat={etat}
-                jour={jour}
-                ecritureImpossible={ecritureImpossible}
-                modifier={modifier}
-                choisir={choisir}
-                onOuvrirMonObjectif={onOuvrirMonObjectif}
-                onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
-              />
-            </>
+            <CartesSuivi
+              etat={etat}
+              jour={jour}
+              ecritureImpossible={ecritureImpossible}
+              modifier={modifier}
+              choisir={choisir}
+              onOuvrirMonObjectif={onOuvrirMonObjectif}
+              onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
+            />
           )
         )}
       </div>

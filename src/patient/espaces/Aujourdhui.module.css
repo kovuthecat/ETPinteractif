@@ -90,7 +90,10 @@
   border: 0;
 }
 
-/* Carte « Où en êtes-vous ? » ou repère de l'objectif ; vide sans objectif, carte passée. */
+/* Repères de l'objectif choisi, puis annonce, puis carte « Où en êtes-vous ? » ou carte de suivi :
+   chaque bloc est vide quand il n'a rien à montrer (pas de marge fantôme). */
+.reperes:not(:empty),
+.annonce:not(:empty),
 .objectif:not(:empty) {
   display: flex;
   flex-direction: column;
