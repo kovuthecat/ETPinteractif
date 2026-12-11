@@ -11,7 +11,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 ## Phase actuelle
 
 Consolidation multi-thèmes (3 thèmes : tabac, diabète, cardio) — enrichissement du contenu
-pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. L3 « Tenir » (app patient) : doc d'autorité et maquette validés le 2026-12-11, décisions dans `docs/patient/L3-tenir.md` ; code à planifier (P6).
+pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. L3 « Tenir » (app patient) : plan P6 clos le 2026-12-11 (doc d'autorité, sources et maquette validés, choix dans `docs/patient/BRIEF.md`) ; code à planifier.
 
 ## Ce qui fonctionne
 

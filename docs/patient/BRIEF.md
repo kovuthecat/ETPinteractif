@@ -133,7 +133,13 @@ Maquette des huit ajouts du 2026-12-11 : https://claude.ai/artifact/1sp9AYBeUEX5
 `design/maquettes/L3-tenir-ajouts.html`. Six planches : l'accueil composé, l'envie mesurée avant et
 après, les victoires par familles, les niveaux et points (barème complet sous chaque variante : la
 planche qui porte une décision), le point du jour, « Surfer sur l'envie » approfondi. Les mots sont
-ceux de `docs/patient/L3-tenir-ajouts.md`. Choix de Thibault : pas encore faits.
+ceux de `docs/patient/L3-tenir-ajouts.md`. Choix de Thibault (2026-12-11) : planche 1, C (épinglé
+depuis Mon parcours) ; planche 2, A (curseur en tête de Mes outils, retour à la fin de l'outil) ;
+planche 3, B (familles en rangées dans Mon parcours, avec un badge SVG par victoire) ; planche 4, A
+(cinq niveaux, les gestes qui coûtent pèsent plus), **sans limite de niveau** ; planche 5, A (ligne
+repliée sur Aujourd'hui, liste des réponses dans Mon parcours) ; planche 6, A (nommer d'abord, puis le
+minuteur qui reprend le mot). Les niveaux sont ceux **du compagnon**, pas de la personne ; le passage
+de niveau débloque des bonus ou des évolutions du compagnon, à cadrer (voir `TASKS.md`).
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc

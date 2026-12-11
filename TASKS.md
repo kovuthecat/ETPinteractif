@@ -60,6 +60,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Q2 OpenEvidence (`docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md`) ne répond pas aux sous-questions 3 (entourage), 4 (tabac à rouler), 5 (SFT et HAS sous substituts) ; la 2 n'a qu'une synthèse. Requête complémentaire à décider, ou ne pas citer ces points · modèle: Sonnet, effort: low
 
 ## Backlog (Phases suivantes — non cadré)
+- [ ] App patient, compagnon (choix de maquette du 2026-12-11, planche 4) : les niveaux sont ceux du compagnon choisi au début, pas de la personne ; cadrer ce que débloque un passage de niveau (bonus, évolutions du compagnon), puis maquetter ses designs. Sans limite de niveau.
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
 
