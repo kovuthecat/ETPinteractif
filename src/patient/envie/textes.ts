@@ -25,8 +25,54 @@ export const BORNE_MIN = "0 · pas d'envie";
 export const BORNE_MAX = '10 · très forte';
 export const PASSER = 'Passer';
 
+// --- Compléments du 2026-12-11 : la sortie d'un outil ----------------------------------------
+
+/** Seule sortie qui compte l'outil comme mené au bout ; le retour ne compte pas. */
+export const J_AI_TERMINE = "J'ai terminé";
+
+// --- §J point 2 : le curseur après ----------------------------------------------------------
+
+export const QUESTION_APRES = 'Et maintenant ?';
+/** Une seule phrase, la même quel que soit le résultat (G1 n° 6) ; seulement avec la flèche. */
+export const PHRASE_ENVIE = "Le but n'est pas que l'envie disparaisse : c'est de la laisser être là sans lui obéir.";
+
+// --- §J point 3 : l'envie traversée ---------------------------------------------------------
+
+export const QUESTION_TRAVERSEE = "Cette envie, vous l'avez laissée passer sans fumer ?";
+export const OUI = 'Oui';
+export const PAS_CETTE_FOIS = 'Pas cette fois';
+export const PHRASE_OUI = "C'est noté. Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir.";
+export const PHRASE_PAS_CETTE_FOIS =
+  "C'est noté. Ce que vous venez d'essayer compte aussi : vous pourrez le refaire à la prochaine envie.";
+
+// --- §K point 2 : la phrase après l'épisode -------------------------------------------------
+
+export const REMARQUE_TITRE = "Ce que j'ai remarqué";
+export const REMARQUE_SOUS_TITRE = "Une phrase, si vous voulez. Personne d'autre ne la lira.";
+/** Trois débuts de phrase ; un appui en place un dans le champ. */
+export const DEBUTS_DE_PHRASE: readonly string[] = [
+  "Dans mon corps, j'ai senti…",
+  "Ce qui m'a aidé(e)…",
+  'La prochaine fois, je…',
+];
+export const GARDER = 'Garder';
+export const PAS_MAINTENANT = 'Pas maintenant';
+
+// --- §P et planche 6-A : « Surfer sur l'envie », nommer d'abord ------------------------------
+
+/** Mots de l'invite validée (§P), proposés à l'appui ; la personne peut aussi écrire le sien. */
+export const NOMMER_QUESTION = "Qu'est-ce qui vient avec elle ?";
+export const NOMMER_CONSIGNE = 'Nommez-le, simplement.';
+export const MOTS_A_NOMMER: readonly string[] = ['tension', 'ennui', 'colère', 'fatigue'];
+/** à revalider (Thibault) : invite du champ libre, boutons (mots de la maquette, planche 6-A). */
+export const NOMMER_CHAMP = 'Ou avec vos mots…';
+export const COMMENCER = 'Commencer';
+export const JE_NE_SAIS_PAS = 'Je ne sais pas';
+/** à revalider (Thibault) : rappel du mot au-dessus du minuteur (le mot n'est pas enregistré). */
+export const RAPPEL_MOT = "Ce qui vient avec l'envie :";
+
 /**
  * Exports qui ne viennent pas du doc d'autorité : à revalider (Thibault). Le test vérifie que
  * tous les autres textes figurent mot pour mot dans `L3-tenir-ajouts.md`.
  */
-export const TEXTES_A_REVALIDER: readonly string[] = [];
+export const TEXTES_A_REVALIDER: readonly string[] = ['NOMMER_CHAMP', 'COMMENCER', 'JE_NE_SAIS_PAS', 'RAPPEL_MOT'];

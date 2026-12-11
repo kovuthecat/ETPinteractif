@@ -24,6 +24,7 @@ import {
   ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
+  retourFinEnvie,
   titrePage,
   type Espace,
   type Nav,
@@ -140,6 +141,13 @@ function PatientApp() {
             // sans valeur, rien d'un parcours ne passe au suivant.
             key={nav.envie ? 'envie' : 'outils'}
             envie={nav.envie === true}
+            // Fin du parcours d'une envie : retour à l'écran du raccourci (le mode s'arrête) ;
+            // entrée de départ introuvable → Aujourd'hui, comme un changement d'onglet.
+            onFinEnvie={() => {
+              const retour = retourFinEnvie(nav);
+              if (retour > 0) back(retour);
+              else choisirEspace('aujourdhui');
+            }}
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => aller('parcours')}
             situation={nav.situation ?? null}

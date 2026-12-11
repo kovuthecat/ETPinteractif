@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowLeft, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Check, Play } from 'lucide-react';
 import {
   SITUATIONS,
   type PilierId,
@@ -10,7 +10,10 @@ import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-i
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import EnteteEnvie from '../envie/EnteteEnvie';
-import { NOTER_MES_RAISONS } from '../envie/textes';
+import FinEnvie from '../envie/FinEnvie';
+import NommerDabord from '../envie/NommerDabord';
+import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
+import { J_AI_TERMINE, NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
 import envieStyles from '../envie/envie.module.css';
 import { lireMotivations } from '../motivations/motivations';
 import QuestionRepartie from '../questions/QuestionRepartie';
@@ -42,6 +45,8 @@ interface PatientSituationsProps {
    * tête de la racine. Faux par l'onglet Mes outils : l'écran est celui d'avant.
    */
   envie?: boolean;
+  /** Fin du parcours d'une envie (« Garder » ou « Pas maintenant ») : retour d'où l'on vient. */
+  onFinEnvie?: () => void;
 }
 
 const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
@@ -146,6 +151,7 @@ export default function PatientSituations({
   onOtherSituation,
   onOpenMotivations,
   envie = false,
+  onFinEnvie,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -163,6 +169,14 @@ export default function PatientSituations({
   const [raisons] = useState<string[]>(() => (envie ? lireMotivations().raisons : []));
   const [avant, setAvant] = useState<number | null>(null);
   const [avantPasse, setAvantPasse] = useState(false);
+  // Fin d'une envie en cours (après la sortie d'un outil ouvert en mode envie), et mot nommé
+  // avant « Surfer sur l'envie » : en mémoire le temps de l'écran, jamais enregistrés.
+  const [fin, setFin] = useState<EtatFin | null>(null);
+  const [nomme, setNomme] = useState<{ outil: string; mot: string | null } | null>(null);
+  // Outil quitté par le geste « précédent » du navigateur : le mot nommé part avec lui.
+  useEffect(() => {
+    if (activeOutilId === null) setNomme(null);
+  }, [activeOutilId]);
 
   // « Pour vous » : outils liés à une observation tirée des réponses. L'ordre vient de `moteur.ts`
   // (outils liés en tête) ; on ne garde ici que les liés, la liste des situations reste entière.
@@ -175,6 +189,22 @@ export default function PatientSituations({
   // inconnu n'ouvre rien : on retombe sur la racine de Mes outils, sans erreur.
   const outilDirect =
     !selectedSituation && activeOutilId ? (OUTILS.find((o) => o.id === activeOutilId) ?? null) : null;
+
+  // Fin d'une envie : remplace l'outil jusqu'au bout du parcours, puis ramène la personne d'où
+  // elle est partie (PatientApp) — le mode envie s'arrête là.
+  if (envie && fin) {
+    return (
+      <div className={styles.screen}>
+        <FinEnvie
+          depart={fin}
+          onFini={() => {
+            setFin(null);
+            onFinEnvie?.();
+          }}
+        />
+      </div>
+    );
+  }
 
   if (selectedSituation || outilDirect) {
     const situation = selectedSituation ? (SITUATIONS.find((s) => s.id === selectedSituation) ?? null) : null;
@@ -213,23 +243,52 @@ export default function PatientSituations({
       </div>
     );
 
+    /**
+     * Sortie d'un outil (P7/S11) : « J'ai terminé » (l'outil compte) ou le retour (ne compte pas).
+     * Hors envie, on revient à la liste ; en mode envie, la fin d'envie remplace l'outil.
+     */
+    const sortir = (termine: boolean) => {
+      if (!activeOutil) return;
+      const pas = sortirOutil({ outilId: activeOutil.id, termine, envie, avant: avantPasse ? null : avant });
+      enregistrerGestes(pas.gestes);
+      setNomme(null);
+      if (pas.etat.etape === 'fini') onCloseOutil();
+      else setFin(pas.etat);
+    };
+
+    // Barre de l'outil, dans l'app patient : deux sorties, le retour et « J'ai terminé »
+    // (compléments du 2026-12-11). Les composants d'outils partagés ne changent pas : leur propre
+    // bouton de retour (`onClose`) vaut le retour.
+    const barreOutil = (
+      <div className={styles.backRow}>
+        <button type="button" className="btn btn--ghost" onClick={() => sortir(false)}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          Retour
+        </button>
+        <button type="button" className="btn btn--primary" onClick={() => sortir(true)}>
+          <Check size={16} aria-hidden="true" />
+          {J_AI_TERMINE}
+        </button>
+      </div>
+    );
+    const fermer = () => sortir(false);
+
     // Outil actif (S1/RP1, parité consultation) : l'outil REMPLACE la vue de la situation
     // (early return), au lieu de se monter sous la liste — sinon il finissait hors écran et
     // « Démarrer » semblait ne rien faire (cf. BoiteAOutilsModule.tsx, même schéma). La barre
-    // de retour (Accueil / Autre situation) reste affichée : c'est la seule nav de premier
-    // niveau du bundle patient (absente du module consultation).
+    // de l'outil reste affichée au-dessus (absente du module consultation).
     // Journal (S7/OI11, Gate G5) : câblage direct plutôt que via `ActiveOutilComponent` (typé
     // `OutilInteractifProps` par le registre, sans `onOuvrirCarnet`) — c'est le seul outil qui
     // a besoin de naviguer vers une autre vue de l'app patient plutôt que de rester ici.
     if (activeOutil && activeOutil.interactif === 'journal') {
       return (
         <div className={styles.screen}>
-          {backRow}
+          {barreOutil}
           <GabaritJournal
             outil={activeOutil}
             store={patientStore}
             contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={onCloseOutil}
+            onClose={fermer}
             onOuvrirCarnet={() => onNavigate('carnet')}
           />
         </div>
@@ -241,14 +300,46 @@ export default function PatientSituations({
     if (activeOutil && activeOutil.interactif === 'plan-secours') {
       return (
         <div className={styles.screen}>
-          {backRow}
+          {barreOutil}
           <PlanSecours
             outil={activeOutil}
             store={patientStore}
             contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={onCloseOutil}
+            onClose={fermer}
             texteRaisonsVides="Notez vos raisons dans « Mes motivations »."
           />
+        </div>
+      );
+    }
+
+    // « Surfer sur l'envie » (planche 6-A) : nommer d'abord, puis le minuteur partagé, inchangé,
+    // avec le mot rappelé au-dessus de lui. Le mot vit le temps de l'outil, jamais enregistré.
+    if (activeOutil && activeOutil.interactif === 'surfer' && ActiveOutilComponent) {
+      const motNomme = nomme?.outil === activeOutil.id ? nomme : null;
+      return (
+        <div className={styles.screen}>
+          {barreOutil}
+          {motNomme === null ? (
+            <NommerDabord
+              titre={activeOutil.titre}
+              onCommencer={(mot) => setNomme({ outil: activeOutil.id, mot })}
+              onPasser={() => setNomme({ outil: activeOutil.id, mot: null })}
+            />
+          ) : (
+            <>
+              {motNomme.mot !== null && (
+                <p className={`${envieStyles.rappelMot} texte-saisi`}>
+                  {RAPPEL_MOT} <strong>{motNomme.mot}</strong>
+                </p>
+              )}
+              <ActiveOutilComponent
+                outil={activeOutil}
+                store={patientStore}
+                contexte={{ situationsActives: situation ? [situation] : [] }}
+                onClose={fermer}
+              />
+            </>
+          )}
         </div>
       );
     }
@@ -256,12 +347,12 @@ export default function PatientSituations({
     if (activeOutil && ActiveOutilComponent) {
       return (
         <div className={styles.screen}>
-          {backRow}
+          {barreOutil}
           <ActiveOutilComponent
             outil={activeOutil}
             store={patientStore}
             contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={onCloseOutil}
+            onClose={fermer}
           />
         </div>
       );

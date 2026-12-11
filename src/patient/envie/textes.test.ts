@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import * as TEXTES from './textes';
 
-/** Le doc d'autorité, lu tel quel : chaque phrase reprise doit s'y trouver mot pour mot. */
+/**
+ * Le doc d'autorité : chaque phrase reprise doit s'y trouver mot pour mot. Les retours à la ligne
+ * du Markdown (et l'indentation des listes) comptent pour une espace.
+ */
 const DOC = Object.values(
   import.meta.glob<string>('/docs/patient/L3-tenir-ajouts.md', { query: '?raw', import: 'default', eager: true }),
-)[0];
+)[0].replace(/\s+/g, ' ');
 
 /** Exports qui ne viennent pas du doc (marqués « à revalider (Thibault) » dans `textes.ts`). */
 const HORS_DOC = new Set<string>(TEXTES.TEXTES_A_REVALIDER);
