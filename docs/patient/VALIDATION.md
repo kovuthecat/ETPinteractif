@@ -69,6 +69,18 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] Question de la semaine : une seule question, pré-remplie avec la dernière réponse ; la phrase « C'est noté. Le dire chaque semaine… » reste affichée jusqu'à la sortie de l'écran, puis la carte disparaît. Le chiffre vaut au moins 1 (comme à la carte « Où en êtes-vous ? ») : une personne à 0 par jour passe par « J'ai arrêté ».
 - [ ] Garde ajoutée hors de la règle de S6 : le rappel de l'arrêt ne se montre pas le jour même où « je diminue » vient d'être choisi (journées déjà déclarées, retour de « j'ai arrêté »), il vient dès le lendemain. À garder ?
 
+## P7/S11 — Le parcours d'une envie (2026-12-11)
+
+À l'écran : Aujourd'hui → « J'ai une envie de fumer » → Mes outils en mode envie ; puis un outil, sa barre « Retour » · « J'ai terminé », et la fin d'envie. Textes : `src/patient/envie/textes.ts`, recopiés du doc (un test le vérifie) ; ceux écrits hors du doc sont listés dans `TEXTES_A_REVALIDER`. N1 pas joué au navigateur (voir le bilan de `plans/P7/S11.md`).
+
+- [ ] En pleine envie, la raison (« Vous avez noté : « … » ») puis le curseur « Votre envie, en ce moment ? » retardent-ils l'accès aux situations ? (« Pour vous » et « Mes motivations » restent entre eux et les situations.)
+- [ ] Le curseur sans valeur : tant qu'on n'a pas touché, la piste est vide (pas de bouton, pas de chiffre). Se comprend-il comme « à régler » ?
+- [ ] La barre d'un outil, dans l'app patient : « Retour » et « J'ai terminé » (bouton plein) remplacent « Accueil » / « Autre situation » sur l'écran de l'outil (ils restent sur l'écran de la situation). « J'ai terminé » à côté du retour se comprend-il ?
+- [ ] Le nombre d'écrans entre la fin de l'outil et le retour, en mode envie : 1) « Et maintenant ? », « 6 → 3 » et sa phrase, puis la question « vous l'avez laissée passer ? » sur le même écran ; 2) la phrase de la réponse et « Ce que j'ai remarqué ». Puis retour à Aujourd'hui (l'écran du raccourci) : est-ce la bonne destination ?
+- [ ] « Oui » et « Pas cette fois » ont le même poids (deux boutons à contour) : voulu, pour que « Pas cette fois » ne se lise pas comme un échec.
+- [ ] « Surfer sur l'envie » : l'écran « nommer d'abord » (« Qu'est-ce qui vient avec elle ? », « Nommez-le, simplement. », tension · ennui · colère · fatigue, ou un mot écrit), puis le minuteur partagé, inchangé, avec « Ce qui vient avec l'envie : <mot> » au-dessus. Il faut encore appuyer sur « Démarrer » après « Commencer » (le minuteur partagé ne démarre pas seul), et les invites ne reprennent pas le mot (planche 6-A non réalisable sans modifier `MinuteurGuide.tsx`). Acceptable ?
+- [ ] Formes écrites hors du doc : « Ou avec vos mots… », « Commencer », « Je ne sais pas » (maquette, planche 6-A), « Ce qui vient avec l'envie : ».
+
 ## P7/S9 — Mon parcours selon l'objectif (2026-12-11)
 
 À l'écran : Mon parcours, au-dessus du carnet, après avoir choisi un objectif (Aujourd'hui → « Où en êtes-vous ? », ou Mon parcours → « Choisir mon objectif »). Textes : `src/patient/objectif/textes.ts` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360 px (voir le bilan de `plans/P7/S9.md`).
