@@ -366,6 +366,32 @@ export const SOUS_TITRE_ENVIES = 'Autant de fois où vous vous êtes entraîné(
 export const J_AI_LAISSE_PASSER = "J'ai laissé passer une envie";
 
 // ---------------------------------------------------------------------------------------
+// Se récompenser : déclarer une somme mise de côté (P7/S14, T2)
+// ---------------------------------------------------------------------------------------
+
+/** à revalider (Thibault) : bouton de la rangée « Se récompenser » (mots du plan P7/S14). */
+export const J_AI_MIS_DE_COTE = "J'ai mis de l'argent de côté";
+
+/** Montant le plus grand accepté pour un dépôt : au-delà, une faute de frappe plus qu'une somme. */
+export const DEPOT_MAX = 10000;
+
+/**
+ * Montant saisi par la personne (« 5 », « 12,50 », « 7.5 € ») → euros au centime ; vide, nul,
+ * négatif, illisible ou au-delà de `DEPOT_MAX` → `null` (rien n'est enregistré).
+ */
+export function montantSaisi(saisie: string): number | null {
+  const propre = saisie.replace(/€/g, '').replace(/[\s  ]/g, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(propre)) return null;
+  const n = Number(propre);
+  return n > 0 && n <= DEPOT_MAX ? Math.round(n * 100) / 100 : null;
+}
+
+/** Une somme en euros à la française : « 5 € », « 12,50 € ». */
+export function enEuros(n: number): string {
+  return Number.isInteger(n) ? `${enFrancais(n)} €` : `${enFrancais(Math.trunc(n))},${n.toFixed(2).split('.')[1]} €`;
+}
+
+// ---------------------------------------------------------------------------------------
 // Indicateurs proposables pour l'accueil (§N)
 // ---------------------------------------------------------------------------------------
 

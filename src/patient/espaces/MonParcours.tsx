@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import PatientCarnet from '../carnet/PatientCarnet';
-import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
+import { A_PROPOS, NUMEROS_A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import Defis from '../defis/Defis.tsx';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
@@ -12,6 +12,7 @@ import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '.
 import { useObjectif } from '../objectif/useObjectif';
 import CarteNiveau from '../progression/CarteNiveau';
 import { reglerAffichagePoints } from '../progression/gestes';
+import MesRemarques from '../progression/MesRemarques';
 import { CarteEnvies } from '../progression/MesVictoires';
 import { progression } from '../progression/points';
 import { useProgression } from '../progression/useProgression';
@@ -36,8 +37,9 @@ interface MonParcoursProps {
  * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
  * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le niveau et le
  * compteur d'envies traversées avec l'entrée vers « Mes victoires » (P7/S14), le carnet de suivi,
- * l'accès à « Mon profil » et à « Mes données », puis, en bas, « À propos » : ce que l'app est et ne
- * démontre pas, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi.
+ * l'accès à « Mon profil » et à « Mes données », puis, en bas, « Ce que j'ai remarqué » (les phrases
+ * gardées en fin d'envie) et « À propos » : ce que l'app est et ne démontre pas, et les numéros
+ * d'aide, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi.
  * Le carnet ouvre la fiche sur l'écart (`onOuvrirComprendre`) après une cigarette notée par qui a
  * arrêté ; une cigarette notée ne change ni les points, ni le niveau, ni le compteur.
  */
@@ -113,6 +115,8 @@ export default function MonParcours({
         }
       />
       <div className={styles.apropos}>
+        {/* Les phrases « Ce que j'ai remarqué », sous le carnet ; rien tant qu'il n'y en a aucune. */}
+        <MesRemarques />
         <details className={styles.aproposBloc}>
           <summary className={styles.aproposTitre}>
             <span>{TITRE_A_PROPOS}</span>
@@ -122,6 +126,20 @@ export default function MonParcours({
             {A_PROPOS.map((phrase) => (
               <p key={phrase} className={styles.aproposPhrase}>
                 {phrase}
+              </p>
+            ))}
+            {/* Les numéros d'aide, en permanence (réponse G1 n° 7) : chacun s'appelle d'un appui. */}
+            {NUMEROS_A_PROPOS.map((ligne, i) => (
+              <p key={i} className={styles.aproposPhrase}>
+                {ligne.map((segment, j) =>
+                  typeof segment === 'string' ? (
+                    segment
+                  ) : (
+                    <a key={j} className={styles.numero} href={segment.tel}>
+                      {segment.affichage}
+                    </a>
+                  ),
+                )}
               </p>
             ))}
           </div>

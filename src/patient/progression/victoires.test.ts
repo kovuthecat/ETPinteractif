@@ -13,6 +13,7 @@ import {
   INFORMATIONS_ECOLOGIE,
   INFORMATION_ECOLOGIE,
   J_AI_LAISSE_PASSER,
+  J_AI_MIS_DE_COTE,
   KG_CO2_PAR_CIGARETTE,
   LITRES_EAU_PAR_CIGARETTE,
   NOMS_FAMILLES,
@@ -20,7 +21,9 @@ import {
   VICTOIRES,
   aAnnoncer,
   ecologie,
+  enEuros,
   libelleEnviesTraversees,
+  montantSaisi,
   nombreFr,
   textesEcologie,
   indicateurParDefaut,
@@ -333,6 +336,49 @@ describe('écologie', () => {
     expect(nombreFr(1.4)).toBe('1,4');
     expect(nombreFr(0.014)).toBe('0,014');
     expect(nombreFr(19000)).toBe('19 000');
+  });
+});
+
+describe('se récompenser : somme mise de côté (P7/S14, T2)', () => {
+  it('aucune somme fixée par la personne dans la tirelire : jamais « Ma récompense est à portée », quel que soit le total déposé', () => {
+    for (const sommeVisee of [null, 0, -50, Number.NaN]) {
+      for (const total of [0.5, 5, 50, 500, 10000]) {
+        const e = deposerSomme(etatVide(), total);
+        const ctx = { ...CTX, sommeVisee };
+        expect(ids(victoiresObtenues(e, ctx))).toEqual(['recompense-premiere']);
+        const recompense = victoiresParFamille(e, ctx).find((f) => f.id === 'recompense');
+        expect(recompense?.prochaine).toBeNull();
+        expect(aAnnoncer(e, ctx).victoires.map((v) => v.id)).not.toContain('recompense-a-portee');
+      }
+    }
+  });
+
+  it('un dépôt de 5 € : « Première somme mise de côté »', () => {
+    expect(ids(victoiresObtenues(deposerSomme(etatVide(), 5), CTX))).toEqual(['recompense-premiere']);
+  });
+
+  it.each([
+    ['5', 5],
+    ['12,50', 12.5],
+    ['7.5', 7.5],
+    [' 20 € ', 20],
+    ['1 000', 1000],
+  ])('montant saisi « %s » → %s €', (saisie, attendu) => {
+    expect(montantSaisi(saisie)).toBe(attendu);
+  });
+
+  it.each(['', '0', '-5', 'abc', '5,123', '12 euros', '20000', '1e3'])('montant saisi « %s » → rien', (saisie) => {
+    expect(montantSaisi(saisie)).toBeNull();
+  });
+
+  it('euros à la française', () => {
+    expect(enEuros(5)).toBe('5 €');
+    expect(enEuros(12.5)).toBe('12,50 €');
+    expect(enEuros(1250)).toBe('1 250 €');
+  });
+
+  it('bouton de dépôt : les mots du plan', () => {
+    expect(J_AI_MIS_DE_COTE).toBe("J'ai mis de l'argent de côté");
   });
 });
 

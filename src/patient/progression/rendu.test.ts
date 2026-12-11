@@ -152,6 +152,68 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
   });
 });
 
+describe('T2 — « Ce que j\'ai remarqué », somme mise de côté, « À propos »', () => {
+  it('les phrases sous leur titre, la plus récente en tête, avec leur date ; chacune se modifie ou s\'efface', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE);
+    const t = texte(parcours());
+    expect(t).toContain("Ce que j'ai remarqué");
+    const ordre = ["Ce qui m'a aidé : appeler", "La prochaine fois, je bois un verre d'eau", 'Dans mon corps, une tension', "Ce qui m'a aidé : marcher"].map(
+      (p) => t.indexOf(p),
+    );
+    expect(ordre.every((i) => i >= 0)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    expect(t).toContain('10 décembre 2026');
+    expect(t.split('Modifier').length - 1).toBe(4);
+    expect(t.split('Effacer').length - 1).toBe(4);
+  });
+
+  it('aucune phrase : rien ne s\'affiche (ni titre, ni liste vide)', () => {
+    aujourdhui();
+    simulerStockage({ ...EXEMPLE, phrases: [] });
+    const t = texte(parcours());
+    expect(t).not.toContain("Ce que j'ai remarqué");
+    // La phrase effacée garde son point : 86 points avec 4 phrases écrites et aucune présente.
+    expect(t).toContain('Niveau 3 86 points');
+  });
+
+  it('« À propos » : les numéros d\'aide, chacun en lien d\'appel', () => {
+    simulerStockage(null);
+    const html = parcours();
+    for (const [tel, affichage] of [
+      ['tel:3114', '3114'],
+      ['tel:15', '15'],
+      ['tel:112', '112'],
+      ['tel:3989', '39 89'],
+    ]) {
+      expect(html).toContain(`href="${tel}">${affichage}</a>`);
+    }
+    const t = texte(html);
+    expect(t).toContain('Si vous avez des idées de mort : appelez le 3114');
+    expect(t).toContain('En cas de danger immédiat : le 15 ou le 112');
+    expect(t).toContain('Pour parler de votre tabac : Tabac Info Service, 39 89');
+  });
+
+  it('« Se récompenser » : le bouton de dépôt, et le total déclaré une fois un dépôt fait', () => {
+    aujourdhui();
+    simulerStockage(null);
+    expect(texte(victoires())).toContain("J'ai mis de l'argent de côté");
+    expect(texte(victoires())).not.toContain('Mis de côté en tout');
+    simulerStockage({ ...etatVide(), sommeMiseDeCote: 5, depots: 1 });
+    const html = victoires();
+    expect(texte(html)).toContain('Mis de côté en tout : 5 €');
+    expect(html).toContain('aria-label="Première somme mise de côté"');
+    expect(html).not.toContain('Ma récompense est à portée');
+  });
+
+  it('une récompense écrite dans la tirelire, même chiffrée, ne fixe aucune somme : jamais « à portée »', () => {
+    aujourdhui();
+    const m = simulerStockage({ ...etatVide(), sommeMiseDeCote: 9000, depots: 12 });
+    m.set('etp.tabac.outil-recompense.params', JSON.stringify(['10', '12', '20', 'Un vélo à 300 €']));
+    expect(texte(victoires())).not.toContain('Ma récompense est à portée');
+  });
+});
+
 describe('T1 — « Mes victoires », familles en rangées', () => {
   it("l'exemple : victoires obtenues en badges pleins, la prochaine en badge vide, libellés en aria-label", () => {
     aujourdhui();

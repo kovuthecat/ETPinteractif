@@ -114,3 +114,18 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] La phrase juste après une cigarette notée par qui a arrêté : « C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie. » et le lien « Lire « Un écart après l'arrêt » ». Se lit-elle bien à chaud ?
 - [ ] « Au plus une fois par jour » est appliqué par jour de la cigarette notée : la première cigarette d'un jour donné après l'arrêt dit la phrase, les suivantes du même jour se taisent. À garder, ou une fois par jour de calendrier quel que soit le jour noté ?
 - [ ] Une cigarette notée le jour même de l'arrêt n'est jamais un écart (la comparaison est au jour, pas à l'heure). À garder ?
+
+## P7/S14 — Mes victoires, niveau et points ; ce que j'ai remarqué ; la somme mise de côté (2026-12-11)
+
+À l'écran : Mon parcours (carte du niveau, carte des envies traversées, « Ce que j'ai remarqué » sous le carnet, numéros dans « À propos ») et Mon parcours → « Mes victoires ». Textes : `src/patient/progression/victoires.ts`, `CarteNiveau.tsx`, `MesVictoires.tsx`, `MesRemarques.tsx` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360-375 px (voir le bilan de `plans/P7/S14.md`).
+
+- [ ] Les badges (dessins simples au trait, un par famille : vague, boîte à outils, fanion, soleil, cadeau, feuille) : lisibles, assez distincts, pas enfantins ? Badge vide en pointillés pour « Prochaine ».
+- [ ] Les libellés et les seuils des victoires, lus dans « Mes victoires » (ceux de §L recopiés) ; le mot « Prochaine » au-dessus du badge vide.
+- [ ] La famille « Écologie » et ses deux cumuls : « D'après vos chiffres, environ N cigarettes en moins. », « Soit environ X litres d'eau, d'après l'estimation de l'OMS (3,7 litres par cigarette, sur tout son cycle de vie). », « Et environ Y kg de CO2, d'après l'estimation de l'OMS (14 grammes par cigarette, sur tout son cycle de vie). » ; puis l'information du ministère retenue : « Un mégot peut mettre plus de dix ans à se dégrader. » (l'autre, « jusqu'à 500 litres d'eau », écartée : elle se lirait comme un troisième chiffre en litres). Ton juste, ou trop de chiffres ?
+- [ ] Le niveau : « Niveau 3 », « 86 points », jauge vers le suivant, « Prochain niveau à 175 points ». Trop « froid » (un score) ? Le réglage « Afficher mes points et niveaux » sous la carte suffit-il à qui n'en veut pas ?
+- [ ] Sans aucun geste : « Niveau 1 », « 0 point », jauge vide, « Prochain niveau à 25 points » ; la carte des envies titrée « Envies traversées » avec le bouton, sans « 0 envie ». Le « 0 point » culpabilise-t-il ?
+- [ ] Écrit hors du doc : le sous-titre « Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie. », le lien « Mes victoires › ».
+- [ ] Déclarer une somme depuis « Mes victoires » (rangée « Se récompenser », bouton « J'ai mis de l'argent de côté » → « Montant mis de côté » → « Garder » → « C'est noté. », puis « Mis de côté en tout : 5 € ») plutôt que depuis la tirelire : compréhensible ?
+- [ ] « Ma récompense est à portée » n'est jamais proposée : la tirelire ne garde aucune somme à atteindre (sa récompense est un texte libre), et le plan interdit toute valeur par défaut. À ajouter plus tard un champ « somme visée » dans la tirelire ?
+- [ ] « Ce que j'ai remarqué » : la plus récente en tête, avec sa date ; « Modifier » / « Effacer » (effacement confirmé dans la ligne : « Effacer cette phrase ? »). Placé sous le carnet, au-dessus d'« À propos » : le bon endroit ?
+- [ ] « À propos » : les deux phrases d'aide du point du jour, avec 3114, 15, 112, 39 89 en liens d'appel, après les trois phrases existantes.

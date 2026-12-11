@@ -1,13 +1,17 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { enregistrerGestes } from '../envie/parcours';
 import { PHRASE_OUI } from '../envie/textes';
 import { ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import Badge from './Badge';
+import { deposerSomme } from './gestes';
 import { useProgression } from './useProgression';
 import {
   INFORMATION_ECOLOGIE,
   J_AI_LAISSE_PASSER,
+  J_AI_MIS_DE_COTE,
+  enEuros,
+  montantSaisi,
   NOMS_FAMILLES,
   SOUS_TITRE_ENVIES,
   libelleEnviesTraversees,
@@ -112,6 +116,96 @@ function RangeeFamille({ famille, enDessous }: { famille: Famille; enDessous?: R
   );
 }
 
+/**
+ * Déclarer une somme mise de côté, dans la rangée « Se récompenser » (P7/S14, T2) : autour de la
+ * tirelire sans la modifier (`Tirelire.tsx` est partagé avec la consultation). « J'ai mis de
+ * l'argent de côté » → un montant → un dépôt enregistré (`deposerSomme` : le total grandit, un
+ * dépôt de plus, 1 point). « Ma récompense est à portée » n'est jamais proposée : la tirelire ne
+ * garde aucune somme à atteindre (voir `contexteVictoires`).
+ */
+function DeclarerDepot() {
+  const { etat, ecritureImpossible, modifier } = useProgression();
+  const [ouvert, setOuvert] = useState(false);
+  const [saisie, setSaisie] = useState('');
+  const [note, setNote] = useState(false);
+  const idChamp = useId();
+  const montant = montantSaisi(saisie);
+
+  function garder() {
+    if (montant === null) return;
+    modifier((e) => deposerSomme(e, montant));
+    setSaisie('');
+    setOuvert(false);
+    setNote(true);
+  }
+
+  return (
+    <div className={styles.depot}>
+      {/* à revalider (Thibault) : total déclaré, libellé du champ, boutons */}
+      {etat.sommeMiseDeCote > 0 && <p className={styles.petit}>Mis de côté en tout : {enEuros(etat.sommeMiseDeCote)}</p>}
+      {ouvert ? (
+        <form
+          className={styles.depotForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            garder();
+          }}
+        >
+          <label className={styles.depotLabel} htmlFor={idChamp}>
+            Montant mis de côté
+          </label>
+          <div className={styles.depotLigne}>
+            <input
+              id={idChamp}
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              className={`${styles.depotChamp} texte-saisi`}
+              value={saisie}
+              onChange={(e) => setSaisie(e.target.value)}
+            />
+            <span aria-hidden="true">€</span>
+          </div>
+          <div className={styles.actions}>
+            <button type="submit" className="btn btn--primary" disabled={montant === null}>
+              Garder
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => {
+                setOuvert(false);
+                setSaisie('');
+              }}
+            >
+              Annuler
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => {
+              setOuvert(true);
+              setNote(false);
+            }}
+          >
+            {J_AI_MIS_DE_COTE}
+          </button>
+        </div>
+      )}
+      {note && (
+        <p className={styles.phrase} role="status">
+          C'est noté.
+        </p>
+      )}
+      {note && ecritureImpossible && <p className={styles.ecritureImpossible}>{ECRITURE_IMPOSSIBLE}</p>}
+    </div>
+  );
+}
+
 interface MesVictoiresProps {
   /** Retour (« précédent »). */
   onBack: () => void;
@@ -147,7 +241,9 @@ export default function MesVictoires({ onBack }: MesVictoiresProps) {
           key={famille.id}
           famille={famille}
           enDessous={
-            famille.id === 'ecologie' && eco !== null ? (
+            famille.id === 'recompense' ? (
+              <DeclarerDepot />
+            ) : famille.id === 'ecologie' && eco !== null ? (
               <div className={styles.ecologie}>
                 <p className={styles.petit}>{eco.cigarettes}</p>
                 {eco.cumuls.map((cumul) => (

@@ -21,13 +21,24 @@
   color: var(--color-text-soft);
 }
 
-/* « À propos » : sous le carnet, même largeur que l'écran, replié par défaut. */
+/* Sous le carnet, même largeur que l'écran : « Ce que j'ai remarqué » (P7/S14), puis « À propos »,
+   replié par défaut. */
 .apropos {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
   padding: 0 24px 40px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Un numéro d'aide, lien d'appel (`tel:`), dans « À propos ». */
+.numero {
+  font-weight: 700;
+  color: var(--color-nav);
+  white-space: nowrap;
 }
 
 .aproposBloc {
