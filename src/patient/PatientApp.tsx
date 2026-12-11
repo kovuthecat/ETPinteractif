@@ -18,6 +18,7 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirComprendre,
+  ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
   ouvrirMonObjectif,
@@ -99,7 +100,7 @@ function PatientApp() {
       <main className={styles.contenu}>
         {nav.espace === 'aujourdhui' && (
           <Aujourdhui
-            onEnvie={() => aller('outils')}
+            onEnvie={() => empiler(ouvrirEnvie(nav))}
             onNoter={() => aller('parcours')}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
@@ -135,6 +136,10 @@ function PatientApp() {
         {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
         {nav.espace === 'outils' && !nav.motivations && (
           <PatientSituations
+            // Le mode envie remonte l'écran à chaque entrée ou sortie du mode : le curseur repart
+            // sans valeur, rien d'un parcours ne passe au suivant.
+            key={nav.envie ? 'envie' : 'outils'}
+            envie={nav.envie === true}
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => aller('parcours')}
             situation={nav.situation ?? null}
@@ -145,7 +150,11 @@ function PatientApp() {
             onOpenMotivations={() => ouvrir({ motivations: true })}
             // Outil ouvert sans situation : pas d'entrée « situation » à remonter, on empile la
             // liste des situations (racine de Mes outils) ; « précédent » ramène à l'outil.
-            onOtherSituation={() => (nav.situation ? back(nav.outil ? 2 : 1) : aller('outils'))}
+            // En mode envie, un outil sans situation vient de la racine en mode envie (« Pour
+            // vous ») : on y remonte, le mode reste.
+            onOtherSituation={() =>
+              nav.situation ? back(nav.outil ? 2 : 1) : nav.envie ? back(1) : aller('outils')
+            }
           />
         )}
         {nav.espace === 'parcours' &&

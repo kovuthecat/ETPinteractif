@@ -9,6 +9,10 @@ import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from 
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
+import EnteteEnvie from '../envie/EnteteEnvie';
+import { NOTER_MES_RAISONS } from '../envie/textes';
+import envieStyles from '../envie/envie.module.css';
+import { lireMotivations } from '../motivations/motivations';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
@@ -33,6 +37,11 @@ interface PatientSituationsProps {
   onOtherSituation: () => void;
   /** Ouvre l'écran « Mes motivations » (sous-écran empilé de Mes outils). */
   onOpenMotivations: () => void;
+  /**
+   * Mode envie (arrivée par « J'ai une envie de fumer », P7/S11) : une raison et le curseur en
+   * tête de la racine. Faux par l'onglet Mes outils : l'écran est celui d'avant.
+   */
+  envie?: boolean;
 }
 
 const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
@@ -136,6 +145,7 @@ export default function PatientSituations({
   onCloseOutil,
   onOtherSituation,
   onOpenMotivations,
+  envie = false,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -147,6 +157,12 @@ export default function PatientSituations({
   // outils sont accessibles en un tap via la rangée de vignettes.
   const [selectedOutilId, setSelectedOutilId] = useState<string | null>(null);
   const patientStore = usePatientStore();
+
+  // Mode envie (P7/S11) : raisons lues dans Mes motivations (lecture seule) ; chiffre du curseur
+  // d'avant gardé en mémoire le temps du parcours, jamais enregistré (L3-tenir-ajouts.md §S).
+  const [raisons] = useState<string[]>(() => (envie ? lireMotivations().raisons : []));
+  const [avant, setAvant] = useState<number | null>(null);
+  const [avantPasse, setAvantPasse] = useState(false);
 
   // « Pour vous » : outils liés à une observation tirée des réponses. L'ordre vient de `moteur.ts`
   // (outils liés en tête) ; on ne garde ici que les liés, la liste des situations reste entière.
@@ -322,6 +338,19 @@ export default function PatientSituations({
 
   return (
     <div className={styles.screen}>
+      {envie && (
+        <EnteteEnvie
+          raisons={raisons}
+          avant={avant}
+          avantPasse={avantPasse}
+          onAvant={setAvant}
+          onPasserAvant={() => {
+            setAvant(null);
+            setAvantPasse(true);
+          }}
+        />
+      )}
+
       {pourVous.length > 0 && (
         <section className={`${styles.pourVous} card`} aria-labelledby="pour-vous-titre">
           <h2 id="pour-vous-titre" className={styles.pourVousTitre}>
@@ -374,6 +403,15 @@ export default function PatientSituations({
           </div>
         ))}
       </div>
+
+      {/* Mode envie sans raison notée : une ligne discrète, rien de plus (L3-tenir-ajouts.md §K). */}
+      {envie && raisons.length === 0 && (
+        <p className={envieStyles.ligneBas}>
+          <button type="button" className={envieStyles.lien} onClick={onOpenMotivations}>
+            {NOTER_MES_RAISONS}
+          </button>
+        </p>
+      )}
 
       {/* Questions sur les raisons de fumer, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>

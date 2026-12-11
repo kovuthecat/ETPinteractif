@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P7/S11",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "43674dc48d4b6c30793940878a1d8dfb54b469162edb2d35ff4ea3450b62c114",
+  "nonSuivis": [
+    "src/patient/envie/EnteteEnvie.tsx",
+    "src/patient/envie/envie.module.css",
+    "src/patient/envie/textes.test.ts",
+    "src/patient/envie/textes.ts"
+  ],
+  "date": "2026-12-11T14:43:30.647Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 10276
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 6905
+    }
+  ]
+}

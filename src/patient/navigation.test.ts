@@ -6,12 +6,14 @@ import {
   etatOuAccueil,
   lireEtat,
   ouvrirComprendre,
+  ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
   ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
   racine,
+  retourFinEnvie,
   titrePage,
 } from './navigation';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
@@ -561,6 +563,77 @@ describe('changerEspace — changement d\'onglet', () => {
     const { cible } = changerEspace({ espace: 'outils', situation: 's1', idx: 1 }, 'outils');
     expect(estRacine(cible)).toBe(true);
     expect(cible.idx).toBe(0);
+  });
+});
+
+describe('mode envie — arrivée par « J\'ai une envie de fumer » (P7/S11)', () => {
+  it('le raccourci ouvre Mes outils en mode envie : EMPILE, survit au rechargement, reste la racine', () => {
+    const envie = ouvrirEnvie(ACCUEIL);
+    expect(envie).toEqual({ espace: 'outils', envie: true, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(envie)))).toEqual(envie);
+    expect(estRacine(envie)).toBe(true);
+    expect(titrePage(envie)).toBe(`Mes outils — ${NOM_APP}`);
+  });
+
+  it("l'onglet Mes outils n'ouvre pas le mode envie, ni un outil ouvert depuis un autre espace", () => {
+    expect(changerEspace(ACCUEIL, 'outils').cible).toEqual({ espace: 'outils', idx: 0 });
+    expect(ouvrirEspace(ACCUEIL, 'outils')).toEqual({ espace: 'outils', idx: 1 });
+    expect(ouvrirOutil(ACCUEIL, 'o1')).toEqual({ espace: 'outils', outil: 'o1', idx: 1 });
+  });
+
+  it('les sous-écrans de Mes outils gardent le mode : situation, outil, outil de « Pour vous »', () => {
+    const envie = ouvrirEnvie(ACCUEIL);
+    const situation = ouvrirSousEcran(envie, { situation: 's1' });
+    expect(situation).toEqual({ espace: 'outils', situation: 's1', envie: true, idx: 2 });
+    const outil = ouvrirSousEcran(situation, { outil: 'o1' });
+    expect(outil).toEqual({ espace: 'outils', situation: 's1', outil: 'o1', envie: true, idx: 3 });
+    expect(lireEtat(JSON.parse(JSON.stringify(outil)))).toEqual(outil);
+    expect(ouvrirSousEcran(envie, { outil: 'o1' })).toEqual({ espace: 'outils', outil: 'o1', envie: true, idx: 2 });
+  });
+
+  it("changer d'onglet met fin au mode : la cible est une racine sans mode envie", () => {
+    const outil = ouvrirSousEcran(ouvrirSousEcran(ouvrirEnvie(ACCUEIL), { situation: 's1' }), { outil: 'o1' });
+    expect(changerEspace(outil, 'outils')).toEqual({ retour: 3, cible: { espace: 'outils', idx: 0 } });
+    expect(changerEspace(ouvrirEnvie(ACCUEIL), 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('« Mes motivations » ouvert depuis le mode envie ne porte pas le mode (« précédent » le retrouve)', () => {
+    expect(ouvrirSousEcran(ouvrirEnvie(ACCUEIL), { motivations: true })).toEqual({
+      espace: 'outils',
+      motivations: true,
+      idx: 2,
+    });
+  });
+
+  it("le mode n'existe que dans Mes outils ; une valeur non booléenne est écartée", () => {
+    expect(lireEtat({ espace: 'aujourdhui', envie: true, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'parcours', envie: true, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'outils', envie: 'oui', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'outils', envie: false, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+  });
+
+  it('les états hors envie gardent leur forme (aucun champ ajouté)', () => {
+    expect(ouvrirSousEcran(racine('outils'), { situation: 's1' })).toEqual({ espace: 'outils', situation: 's1', idx: 1 });
+    expect(lireEtat({ espace: 'outils', outil: 'o1', idx: 1 })).toEqual({ espace: 'outils', outil: 'o1', idx: 1 });
+  });
+
+  it("fin du parcours : remonte jusqu'à l'écran du raccourci, quelle que soit la profondeur", () => {
+    const envie = ouvrirEnvie(ACCUEIL);
+    const situation = ouvrirSousEcran(envie, { situation: 's1' });
+    const outil = ouvrirSousEcran(situation, { outil: 'o1' });
+    expect(retourFinEnvie(envie)).toBe(1);
+    expect(retourFinEnvie(situation)).toBe(2);
+    expect(retourFinEnvie(outil)).toBe(3);
+    expect(retourFinEnvie(ouvrirSousEcran(envie, { outil: 'o1' }))).toBe(2);
+    // Depuis un sous-écran plus profond (Aujourd'hui → fiche → … ), le compte reste relatif.
+    expect(retourFinEnvie(ouvrirEnvie({ espace: 'parcours', idx: 4 }))).toBe(1);
+  });
+
+  it('fin du parcours hors mode envie, ou entrée de départ introuvable : 0 (retour par onglet)', () => {
+    expect(retourFinEnvie({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toBe(0);
+    expect(retourFinEnvie(ACCUEIL)).toBe(0);
+    expect(retourFinEnvie({ espace: 'outils', envie: true, idx: 0 })).toBe(0);
+    expect(retourFinEnvie({ espace: 'outils', situation: 's1', outil: 'o1', envie: true, idx: 1 })).toBe(0);
   });
 });
 

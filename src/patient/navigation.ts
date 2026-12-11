@@ -42,6 +42,9 @@ export interface Nav {
   outil?: string;
   /** Mes outils : écran « Mes motivations » ouvert. */
   motivations?: boolean;
+  /** Mes outils : « mode envie » — arrivée par le raccourci « J'ai une envie de fumer » (P7/S11).
+   *  Gardé par les sous-écrans de Mes outils (situation, outil), perdu au changement d'onglet. */
+  envie?: boolean;
   /** Mon parcours : écran « Mes données » ouvert. */
   donnees?: boolean;
   /** Mon parcours : écran « Mon profil » ouvert. */
@@ -115,11 +118,17 @@ function normaliser(nav: Nav): Nav {
       if (estFiche(nav.fiche)) return { espace, idx, fiche: nav.fiche };
       if (nav.forme) return { espace, idx, forme: nav.forme };
       return estListe(nav.liste) ? { espace, idx, liste: nav.liste } : { espace, idx };
-    case 'outils':
+    case 'outils': {
       if (nav.motivations) return { espace, idx, motivations: true };
+      // Mode envie : ajouté seulement quand il est vrai, pour que les états hors envie gardent
+      // exactement leur forme d'avant (aucun champ ajouté).
+      const envie = nav.envie === true ? { envie: true } : {};
       // `outil` seul est valide (ouverture directe d'un outil, sans situation choisie).
-      if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil } : { espace, idx };
-      return nav.outil ? { espace, idx, situation: nav.situation, outil: nav.outil } : { espace, idx, situation: nav.situation };
+      if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil, ...envie } : { espace, idx, ...envie };
+      return nav.outil
+        ? { espace, idx, situation: nav.situation, outil: nav.outil, ...envie }
+        : { espace, idx, situation: nav.situation, ...envie };
+    }
     case 'parcours':
       // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur le
       // profil, qui prime sur « Mes données ».
@@ -157,6 +166,7 @@ export function lireEtat(state: unknown): Nav | null {
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
+    envie: s.envie === true ? true : undefined,
     donnees: s.donnees === true ? true : undefined,
     profil: s.profil === true ? true : undefined,
     // Identifiant de test inconnu : écarté, on retombe sur la racine de Mon parcours.
@@ -235,6 +245,27 @@ export function ouvrirMonObjectif(nav: Nav, vers?: Objectif): Nav {
  */
 export function ouvrirEspace(nav: Nav, espace: Espace): Nav {
   return { espace, idx: nav.idx + 1 };
+}
+
+/**
+ * Raccourci « J'ai une envie de fumer » : EMPILE la racine de Mes outils en mode envie (une raison
+ * de la personne et le curseur en tête, P7/S11). L'onglet Mes outils, lui, n'ouvre jamais ce mode.
+ */
+export function ouvrirEnvie(nav: Nav): Nav {
+  return { espace: 'outils', envie: true, idx: nav.idx + 1 };
+}
+
+/**
+ * Fin du parcours d'une envie : nombre d'entrées à remonter pour revenir à l'écran d'où la
+ * personne est partie (celui du raccourci). L'entrée « mode envie » est à `1 + profondeur` :
+ * une situation et un outil ouverts depuis elle ajoutent chacun une entrée. Jamais plus que
+ * `nav.idx` (on ne quitte pas l'app). `0` hors mode envie, ou si l'entrée de départ est
+ * introuvable : l'appelant revient alors à Aujourd'hui par un changement d'onglet.
+ */
+export function retourFinEnvie(nav: Nav): number {
+  if (nav.espace !== 'outils' || !nav.envie) return 0;
+  const profondeur = 1 + (nav.situation !== undefined ? 1 : 0) + (nav.outil !== undefined ? 1 : 0);
+  return profondeur <= nav.idx ? profondeur : 0;
 }
 
 /**
