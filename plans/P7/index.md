@@ -90,7 +90,7 @@ ce fichier partagé n'est pas listé dans les zones (voir le dernier risque ci-d
 - **Vague 6** : S14 (après S11, S12, S13).
   *Pourquoi maintenant* : les gestes existent et se comptent ; on peut les montrer. Cette session est seule parce qu'elle occupe tout Mon parcours.
   - **S14** — Dans Mon parcours : le niveau et sa jauge, le nombre d'envies traversées, un écran « Mes victoires » rangé en six familles avec leurs badges, les phrases « Ce que j'ai remarqué », de quoi déclarer une somme mise de côté. Les numéros d'aide sont en permanence dans « À propos ».
-- **Vague 7 — validation-humaine** : S15 (après S14).
+- **Vague 7 — validation-humaine · validée** : S15 (après S14).
   *Pourquoi maintenant* : l'accueil composé a besoin que tous les repères existent ; et c'est le moment de parcourir l'app entière, une fois tout posé.
   - **S15** — La personne épingle jusqu'à trois repères, qui s'affichent sur Aujourd'hui ; une nouvelle victoire ou un nouveau niveau s'annonce une fois. Puis un parcours complet de l'app pour chaque objectif, à 360 et 320 px, hors ligne compris : son compte rendu te dit ce qui reste à juger.
 - **Vague 8 — clôture** : contexte (`STATUS.md`, `TASKS.md`, `VALIDATION.md`) et push. Pas de
