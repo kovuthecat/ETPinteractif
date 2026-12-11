@@ -1,0 +1,373 @@
+/**
+ * Magasin de l'objectif déclaré (L3 « Tenir », P7/S6/T1) : tout ce que la personne déclare —
+ * son objectif, ses dates, ses chiffres, ses journées sans tabac — sous UNE clé
+ * (`etp.patient.objectif`). Doc d'autorité : `docs/patient/L3-tenir.md` (§0, §A, §B, §C, §E) et
+ * `docs/patient/L3-tenir-ajouts.md` (compléments du 2026-12-11).
+ *
+ * - Une seule clé `etp.*` : la sauvegarde, la restauration et « tout effacer » (`donnees.ts`,
+ *   `storage.ts`) la prennent sans rien ajouter. `VERSION_COURANTE` ne bouge pas : aucune clé
+ *   existante ne change.
+ * - Lecture tolérante (modèle : `motivations.ts`) : une donnée abîmée ou d'une forme inconnue se
+ *   lit comme « pas d'objectif » ; un champ invalide est écarté, les champs valides sont gardés.
+ *   Jamais d'exception.
+ * - Toutes les fonctions de transformation sont PURES `(état, …, jour) → état` : la date du jour
+ *   est toujours un paramètre (jamais `new Date()` ici, sauf `jourLocal` qui la reçoit).
+ * - **Changer d'objectif n'efface rien** (L3 §0 n° 6, §E) : aucune fonction de ce fichier ne
+ *   supprime un champ, à une exception près, voulue par la personne : « Je ne sais pas encore »
+ *   comme date prévue (`datePrevue: null`), qui est sa réponse et remplace l'ancienne date.
+ * - Pas d'historique des semaines : deux chiffres seulement, départ et semaine (G1 n° 4).
+ * - Les journées sans tabac déclarées sont un ensemble de dates, seule source du compteur ; il
+ *   ne raccourcit jamais par une action de l'app.
+ * - Aucun texte affiché ici : les phrases vivent dans les docs et seront posées par les écrans.
+ */
+import { lireBrut, readJSON, writeJSON } from '../lib/storage';
+
+export const CLE_OBJECTIF = 'etp.patient.objectif';
+
+// ---------------------------------------------------------------------------------------
+// Jours civils locaux
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Un jour civil local, `AAAA-MM-JJ`. C'est le même « jour » que celui du carnet : une saisie du
+ * carnet (`dateHeure`, `AAAA-MM-JJTHH:mm` en heure locale, `carnetSynthese.ts`) tombe le jour
+ * `dateHeure.slice(0, 10)`. Aucun second calcul de « jour » (pas de fuseau, pas d'UTC).
+ */
+export type Jour = string;
+
+const FORME_JOUR = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Jour civil local d'une date (heure locale de l'appareil), même calcul que le carnet. */
+export function jourLocal(d: Date): Jour {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Numéro de jour (jours depuis 1970-01-01) d'un `Jour` valide ; `undefined` sinon. */
+function numeroJour(j: unknown): number | undefined {
+  if (typeof j !== 'string') return undefined;
+  const m = FORME_JOUR.exec(j);
+  if (!m) return undefined;
+  const a = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const t = Date.UTC(a, mo - 1, d);
+  const verif = new Date(t);
+  // Rejette 2026-02-31, 2026-13-01… (Date.UTC les ferait glisser au mois suivant).
+  if (verif.getUTCFullYear() !== a || verif.getUTCMonth() !== mo - 1 || verif.getUTCDate() !== d) {
+    return undefined;
+  }
+  return t / 86_400_000;
+}
+
+/** `true` si `j` est un jour civil `AAAA-MM-JJ` qui existe au calendrier. */
+export function estJour(j: unknown): j is Jour {
+  return numeroJour(j) !== undefined;
+}
+
+/**
+ * Nombre de jours civils de `de` à `a` (positif si `a` est après `de`, 0 le même jour). Calcul
+ * sur le calendrier, insensible aux changements d'heure. `NaN` si l'un des deux est invalide.
+ */
+export function joursEntre(de: Jour, a: Jour): number {
+  const x = numeroJour(de);
+  const y = numeroJour(a);
+  return x === undefined || y === undefined ? Number.NaN : y - x;
+}
+
+// ---------------------------------------------------------------------------------------
+// Forme de la donnée
+// ---------------------------------------------------------------------------------------
+
+/** L'ordre suit la HAS et la carte « Où en êtes-vous ? » (G1 n° 9). */
+export const OBJECTIFS = ['prepare', 'diminue', 'arrete'] as const;
+/** « je prépare un arrêt » · « je diminue » · « j'ai arrêté ». */
+export type Objectif = (typeof OBJECTIFS)[number];
+
+/** Un chiffre de cigarettes par jour, avec le jour où il a été donné. */
+export interface ChiffreDate {
+  valeur: number;
+  date: Jour;
+}
+
+/** Les trois « passer » de L3, chacun avec le jour où il a été choisi. */
+export interface Silences {
+  /** Carte de l'objectif : « Plus tard ». */
+  carteObjectif?: Jour;
+  /** Question de la semaine : « Pas cette semaine ». */
+  questionSemaine?: Jour;
+  /** Rappel de l'arrêt : « Pas maintenant ». */
+  rappelArret?: Jour;
+}
+
+export type Silence = keyof Silences;
+
+export interface EtatObjectif {
+  /** Objectif courant ; `null` = aucun (l'app se comporte comme avant L3). */
+  objectif: Objectif | null;
+  /** Jour du choix de l'objectif courant. */
+  choisiLe?: Jour;
+  /** Date d'arrêt (« j'ai arrêté ») ; gardée quand l'objectif change. */
+  dateArret?: Jour;
+  /** Date prévue (« je prépare ») ; absente = « je ne sais pas encore » ; gardée quand l'objectif change. */
+  datePrevue?: Jour;
+  /** Chiffre de départ (cigarettes par jour) et son jour. */
+  depart?: ChiffreDate;
+  /** Dernier chiffre de la semaine et son jour. Pas d'historique (G1 n° 4). */
+  semaine?: ChiffreDate;
+  /** Journées sans tabac déclarées : dates triées, sans doublon. Seule source du compteur. */
+  journeesSansTabac: Jour[];
+  /** Cigarettes par jour avant l'arrêt, demandé à qui a arrêté sans chiffre de départ (économies). */
+  cigsParJourAvant?: number;
+  /** Prix du paquet, en euros, donné par la personne (économies). */
+  prixPaquet?: number;
+  /** Cigarettes par paquet, données par la personne (économies). */
+  cigsParPaquet?: number;
+  /** « Je prépare » : suivi hebdomadaire activé par la personne (proposé, jamais d'office, G1 n° 2). */
+  suiviHebdo: boolean;
+  /** Dernier jour où le rappel de l'arrêt a commencé à être montré (règle des 30 jours). */
+  rappelArretMontreLe?: Jour;
+  silences: Silences;
+}
+
+export const OBJECTIF_VIDE: EtatObjectif = {
+  objectif: null,
+  journeesSansTabac: [],
+  suiviHebdo: false,
+  silences: {},
+};
+
+function etatVide(): EtatObjectif {
+  return { ...OBJECTIF_VIDE, journeesSansTabac: [], silences: {} };
+}
+
+// ---------------------------------------------------------------------------------------
+// Lecture tolérante
+// ---------------------------------------------------------------------------------------
+
+function estObjet(x: unknown): x is Record<string, unknown> {
+  return typeof x === 'object' && x !== null && !Array.isArray(x);
+}
+
+/** Nombre de cigarettes par jour : fini, ≥ 0. */
+function cigarettes(v: unknown): number | undefined {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined;
+}
+
+/** Prix ou contenu d'un paquet : fini, > 0 (un paquet à 0 € ou de 0 cigarette n'a pas de sens). */
+function strictementPositif(v: unknown): number | undefined {
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined;
+}
+
+function jourOuRien(v: unknown): Jour | undefined {
+  return estJour(v) ? v : undefined;
+}
+
+function chiffreDate(v: unknown): ChiffreDate | undefined {
+  if (!estObjet(v)) return undefined;
+  const valeur = cigarettes(v.valeur);
+  const date = jourOuRien(v.date);
+  return valeur !== undefined && date !== undefined ? { valeur, date } : undefined;
+}
+
+/** Ensemble de jours : valides, sans doublon, triés. */
+function ensembleDeJours(v: unknown): Jour[] {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.filter(estJour))].sort();
+}
+
+/** Copie sans les champs `undefined` (aucune clé `undefined` dans l'état stocké ni comparé). */
+function sansIndefinis<T extends object>(o: T): T {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+}
+
+/**
+ * Lecture défensive : toute forme inattendue donne l'état vide (« pas d'objectif ») ; les champs
+ * valides sont gardés, les autres écartés. Ne lève jamais.
+ */
+export function normaliserObjectif(brut: unknown): EtatObjectif {
+  if (!estObjet(brut)) return etatVide();
+  const objectif = (OBJECTIFS as readonly unknown[]).includes(brut.objectif)
+    ? (brut.objectif as Objectif)
+    : null;
+  const s = estObjet(brut.silences) ? brut.silences : {};
+  return sansIndefinis({
+    objectif,
+    choisiLe: jourOuRien(brut.choisiLe),
+    dateArret: jourOuRien(brut.dateArret),
+    datePrevue: jourOuRien(brut.datePrevue),
+    depart: chiffreDate(brut.depart),
+    semaine: chiffreDate(brut.semaine),
+    journeesSansTabac: ensembleDeJours(brut.journeesSansTabac),
+    cigsParJourAvant: cigarettes(brut.cigsParJourAvant),
+    prixPaquet: strictementPositif(brut.prixPaquet),
+    cigsParPaquet: strictementPositif(brut.cigsParPaquet),
+    suiviHebdo: brut.suiviHebdo === true,
+    rappelArretMontreLe: jourOuRien(brut.rappelArretMontreLe),
+    silences: sansIndefinis({
+      carteObjectif: jourOuRien(s.carteObjectif),
+      questionSemaine: jourOuRien(s.questionSemaine),
+      rappelArret: jourOuRien(s.rappelArret),
+    }),
+  });
+}
+
+/** Lit l'objectif sur l'appareil ; stockage indisponible ou donnée abîmée → « pas d'objectif ». */
+export function lireObjectif(): EtatObjectif {
+  return normaliserObjectif(readJSON<unknown>(CLE_OBJECTIF, null));
+}
+
+// ---------------------------------------------------------------------------------------
+// Écriture
+// ---------------------------------------------------------------------------------------
+
+export type ResultatEcriture = { ok: true } | { ok: false };
+
+/**
+ * Écrit l'état par `writeJSON` (silencieux par conception), puis relit la valeur brute pour
+ * savoir si l'écriture a tenu : stockage indisponible ou plein → `{ ok: false }`, que l'écran
+ * pourra lire. Dans ce cas l'état passé reste utilisable en mémoire pour la session (repli de
+ * l'invariant n° 1). Ne lève jamais.
+ */
+export function ecrireObjectif(etat: EtatObjectif): ResultatEcriture {
+  const attendu = JSON.stringify(etat);
+  writeJSON(CLE_OBJECTIF, etat);
+  try {
+    return lireBrut(CLE_OBJECTIF) === attendu ? { ok: true } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+// ---------------------------------------------------------------------------------------
+// Transformations pures
+// ---------------------------------------------------------------------------------------
+
+/** Ce que la personne donne en choisissant un objectif (tout est facultatif). */
+export interface SaisieObjectif {
+  /** « J'ai arrêté » : « Depuis quand ? ». Absente → le jour même. */
+  dateArret?: Jour;
+  /**
+   * « Je prépare » : « Quelle date choisissez-vous ? ». Un jour = la date ; `null` = « Je ne sais
+   * pas encore » (la date prévue devient absente) ; absente = l'ancienne date est gardée.
+   */
+  datePrevue?: Jour | null;
+  /**
+   * « Je diminue » : « En ce moment, combien de cigarettes par jour, à peu près ? ». Devient le
+   * chiffre de départ s'il n'y en a pas encore ; sinon le départ est gardé et ce chiffre devient
+   * celui de la semaine (c'est le chiffre « en ce moment »).
+   */
+  cigsParJour?: number;
+}
+
+/** Enregistre un chiffre « combien par jour en ce moment » : départ s'il manque, sinon semaine. */
+function avecChiffre(etat: EtatObjectif, valeur: number, jour: Jour): EtatObjectif {
+  const chiffre: ChiffreDate = { valeur, date: jour };
+  return etat.depart === undefined ? { ...etat, depart: chiffre } : { ...etat, semaine: chiffre };
+}
+
+/**
+ * Changer d'objectif : `(état, nouvel objectif, jour, saisie) → état`. Ne supprime **aucun**
+ * champ : revenir à « je diminue » garde la date d'arrêt, le chiffre de départ, celui de la
+ * semaine et les journées sans tabac ; passer à « je prépare » garde la date d'arrêt ; etc.
+ * Seule exception, voulue par la personne : `saisie.datePrevue === null` (« je ne sais pas
+ * encore »). Une saisie invalide (jour inexistant, nombre négatif) est ignorée.
+ *
+ * Le même objectif que l'objectif courant : le jour du choix ne bouge pas, seule la saisie
+ * s'applique (L3 §E : « on ne propose pas un objectif déjà choisi »).
+ */
+export function changerObjectif(
+  etat: EtatObjectif,
+  nouvel: Objectif,
+  jour: Jour,
+  saisie: SaisieObjectif = {},
+): EtatObjectif {
+  let suivant: EtatObjectif = {
+    ...etat,
+    journeesSansTabac: [...etat.journeesSansTabac],
+    silences: { ...etat.silences },
+  };
+  if (etat.objectif !== nouvel) {
+    suivant.objectif = nouvel;
+    suivant.choisiLe = jour;
+  }
+
+  if (nouvel === 'arrete') {
+    // « Passer à j'ai arrêté demande la date (aujourd'hui par défaut) » (L3 §0 n° 6).
+    // Une nouvelle date d'arrêt remplace l'ancienne (nouvel arrêt) ; rester à « j'ai arrêté »
+    // sans saisie la garde.
+    if (estJour(saisie.dateArret)) suivant.dateArret = saisie.dateArret;
+    else if (etat.objectif !== nouvel) suivant.dateArret = jour;
+  }
+
+  if (nouvel === 'prepare') {
+    if (saisie.datePrevue === null) {
+      delete suivant.datePrevue;
+    } else if (estJour(saisie.datePrevue)) {
+      suivant.datePrevue = saisie.datePrevue;
+    }
+  }
+
+  if (nouvel === 'diminue' || nouvel === 'prepare') {
+    const n = cigarettes(saisie.cigsParJour);
+    if (n !== undefined) suivant = avecChiffre(suivant, n, jour);
+  }
+
+  return suivant;
+}
+
+/** « Choisir une autre date » (je prépare) : remplace la date prévue ; jour invalide → inchangé. */
+export function fixerDatePrevue(etat: EtatObjectif, datePrevue: Jour): EtatObjectif {
+  return estJour(datePrevue) ? { ...etat, datePrevue } : etat;
+}
+
+/**
+ * Déclare une journée sans tabac. Redéclarer une date déjà notée ne change rien ; une date
+ * invalide ou postérieure au jour même est ignorée (une journée se déclare une fois vécue, ou le
+ * jour même). L'ensemble ne fait que grandir.
+ */
+export function ajouterJourneeSansTabac(etat: EtatObjectif, date: Jour, jour: Jour): EtatObjectif {
+  if (!estJour(date) || !estJour(jour) || joursEntre(date, jour) < 0) return etat;
+  if (etat.journeesSansTabac.includes(date)) return etat;
+  return { ...etat, journeesSansTabac: [...etat.journeesSansTabac, date].sort() };
+}
+
+/**
+ * Réponse à la question de la semaine (« combien par jour, à peu près ? ») : devient le chiffre
+ * de la semaine, daté du jour ; s'il n'y a pas encore de chiffre de départ, il devient le départ.
+ * Le chiffre précédent de la semaine est remplacé (pas d'historique, G1 n° 4). Nombre invalide
+ * (négatif, non fini) → inchangé.
+ */
+export function enregistrerChiffreSemaine(etat: EtatObjectif, valeur: number, jour: Jour): EtatObjectif {
+  const n = cigarettes(valeur);
+  if (n === undefined || !estJour(jour)) return etat;
+  return avecChiffre(etat, n, jour);
+}
+
+/** Les chiffres des économies, donnés par la personne. Chaque champ absent est laissé tel quel. */
+export interface SaisiePrix {
+  prixPaquet?: number;
+  cigsParPaquet?: number;
+  cigsParJourAvant?: number;
+}
+
+/** Enregistre les chiffres des économies ; une valeur invalide est ignorée, jamais remplacée par un défaut. */
+export function enregistrerPrix(etat: EtatObjectif, saisie: SaisiePrix): EtatObjectif {
+  return sansIndefinis({
+    ...etat,
+    prixPaquet: strictementPositif(saisie.prixPaquet) ?? etat.prixPaquet,
+    cigsParPaquet: strictementPositif(saisie.cigsParPaquet) ?? etat.cigsParPaquet,
+    cigsParJourAvant: cigarettes(saisie.cigsParJourAvant) ?? etat.cigsParJourAvant,
+  });
+}
+
+/** « Suivre mes cigarettes jusqu'à la date » (je prépare) : activé ou non, par la personne. */
+export function activerSuiviHebdo(etat: EtatObjectif, actif: boolean): EtatObjectif {
+  return { ...etat, suiviHebdo: actif };
+}
+
+/** Enregistre un « passer » (« Plus tard », « Pas cette semaine », « Pas maintenant ») au jour donné. */
+export function noterSilence(etat: EtatObjectif, silence: Silence, jour: Jour): EtatObjectif {
+  if (!estJour(jour)) return etat;
+  return { ...etat, silences: { ...etat.silences, [silence]: jour } };
+}
