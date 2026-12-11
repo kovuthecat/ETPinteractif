@@ -37,3 +37,4 @@ test-results/
 
 # Copies isolées des sessions parallèles (workflow) : jamais des entrées du build
 .claude/worktrees/
+.claude/vague-en-cours.json
