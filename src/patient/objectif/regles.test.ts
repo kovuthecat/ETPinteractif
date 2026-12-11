@@ -1,0 +1,343 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  CLE_TIRELIRE_PARAMS,
+  OBJECTIF_VIDE,
+  lirePreremplissagePrix,
+  preremplissageDepuisTirelire,
+  type EtatObjectif,
+} from './objectif';
+import {
+  carteJourJDue,
+  carteObjectifDue,
+  cigarettesDeMoinsParJour,
+  cigarettesEnMoinsEstimees,
+  dateArretParDefaut,
+  economies,
+  joursAvantDatePrevue,
+  joursDepuisArret,
+  nombreJourneesSansTabac,
+  noterRappelArretMontre,
+  prixCigarette,
+  questionSemaineDue,
+  rappelArretDu,
+} from './regles';
+
+/** Toutes les dates sont injectées : aucune règle ne lit l'horloge. */
+const J = '2026-12-11';
+
+const vide = (patch: Partial<EtatObjectif> = {}): EtatObjectif => ({
+  ...OBJECTIF_VIDE,
+  journeesSansTabac: [],
+  silences: {},
+  ...patch,
+});
+
+/** « Je diminue » : 15 au départ le 18 novembre, 9 la semaine du 2 décembre, paquet de 20 à 12,50 €. */
+const DIMINUE = vide({
+  objectif: 'diminue',
+  choisiLe: '2026-11-18',
+  depart: { valeur: 15, date: '2026-11-18' },
+  semaine: { valeur: 9, date: '2026-12-02' },
+  prixPaquet: 12.5,
+  cigsParPaquet: 20,
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  delete (globalThis as unknown as { localStorage?: unknown }).localStorage;
+});
+
+describe('carte de l\'objectif', () => {
+  it('due sans objectif ; « Plus tard » la fait taire le jour même, elle revient le lendemain', () => {
+    expect(carteObjectifDue(vide(), J)).toBe(true);
+    expect(carteObjectifDue(vide({ silences: { carteObjectif: J } }), J)).toBe(false);
+    expect(carteObjectifDue(vide({ silences: { carteObjectif: '2026-12-10' } }), J)).toBe(true);
+  });
+
+  it('jamais due une fois un objectif choisi', () => {
+    for (const objectif of ['prepare', 'diminue', 'arrete'] as const) {
+      expect(carteObjectifDue(vide({ objectif }), J)).toBe(false);
+    }
+  });
+});
+
+describe('question de la semaine', () => {
+  it('6 jours après la dernière réponse : pas due ; 7 jours : due', () => {
+    const e = { ...DIMINUE, semaine: { valeur: 9, date: '2026-12-05' } };
+    expect(questionSemaineDue(e, '2026-12-11')).toBe(false);
+    expect(questionSemaineDue(e, '2026-12-12')).toBe(true);
+  });
+
+  it('« Pas cette semaine » repousse de sept jours (6 / 7)', () => {
+    const e = { ...DIMINUE, silences: { questionSemaine: '2026-12-08' } };
+    expect(questionSemaineDue(e, '2026-12-14')).toBe(false);
+    expect(questionSemaineDue(e, '2026-12-15')).toBe(true);
+  });
+
+  it('le chiffre de départ compte comme une réponse (pas de question le jour du choix)', () => {
+    const e = vide({ objectif: 'diminue', depart: { valeur: 15, date: J } });
+    expect(questionSemaineDue(e, J)).toBe(false);
+    expect(questionSemaineDue(e, '2026-12-17')).toBe(false);
+    expect(questionSemaineDue(e, '2026-12-18')).toBe(true);
+  });
+
+  it('aucun chiffre du tout : due', () => {
+    expect(questionSemaineDue(vide({ objectif: 'diminue' }), J)).toBe(true);
+  });
+
+  it('« je prépare » : seulement si le suivi est activé ; jamais pour « j\'ai arrêté » ni sans objectif', () => {
+    const prepare = { ...DIMINUE, objectif: 'prepare' as const };
+    expect(questionSemaineDue({ ...prepare, suiviHebdo: false }, '2027-01-30')).toBe(false);
+    expect(questionSemaineDue({ ...prepare, suiviHebdo: true }, '2027-01-30')).toBe(true);
+    expect(questionSemaineDue({ ...DIMINUE, objectif: 'arrete' }, '2027-01-30')).toBe(false);
+    expect(questionSemaineDue({ ...DIMINUE, objectif: null }, '2027-01-30')).toBe(false);
+  });
+});
+
+describe('carte du jour choisi', () => {
+  const prepare = (datePrevue?: string) => vide({ objectif: 'prepare', ...(datePrevue ? { datePrevue } : {}) });
+
+  it('date prévue hier : due ; aujourd\'hui : due ; demain : pas due', () => {
+    expect(carteJourJDue(prepare('2026-12-10'), J)).toBe(true);
+    expect(carteJourJDue(prepare(J), J)).toBe(true);
+    expect(carteJourJDue(prepare('2026-12-12'), J)).toBe(false);
+  });
+
+  it('date passée depuis longtemps : la carte reste ; sans date ou autre objectif : jamais', () => {
+    expect(carteJourJDue(prepare('2026-10-01'), J)).toBe(true);
+    expect(carteJourJDue(prepare(), J)).toBe(false);
+    expect(carteJourJDue(vide({ objectif: 'diminue', datePrevue: '2026-12-01' }), J)).toBe(false);
+  });
+});
+
+describe('rappel de l\'arrêt', () => {
+  const journees = (n: number) => Array.from({ length: n }, (_, i) => `2026-11-${String(10 + i).padStart(2, '0')}`);
+  const diminue = (patch: Partial<EtatObjectif> = {}) => ({ ...DIMINUE, journeesSansTabac: journees(3), ...patch });
+
+  it('2 journées sans tabac : pas dû ; 3 journées : dû', () => {
+    expect(rappelArretDu(diminue({ journeesSansTabac: journees(2) }), J)).toBe(false);
+    expect(rappelArretDu(diminue(), J)).toBe(true);
+  });
+
+  it('« Pas maintenant » il y a 29 jours : pas dû ; il y a 30 jours : dû', () => {
+    expect(rappelArretDu(diminue({ silences: { rappelArret: '2026-11-12' } }), J)).toBe(false);
+    expect(rappelArretDu(diminue({ silences: { rappelArret: '2026-11-11' } }), J)).toBe(true);
+  });
+
+  it('montré il y a 29 jours : pas dû ; il y a 30 jours : dû ; montré aujourd\'hui : reste visible', () => {
+    expect(rappelArretDu(diminue({ rappelArretMontreLe: '2026-11-12' }), J)).toBe(false);
+    expect(rappelArretDu(diminue({ rappelArretMontreLe: '2026-11-11' }), J)).toBe(true);
+    expect(rappelArretDu(diminue({ rappelArretMontreLe: J }), J)).toBe(true);
+    expect(rappelArretDu(diminue({ rappelArretMontreLe: J, silences: { rappelArret: J } }), J)).toBe(false);
+  });
+
+  it('seulement pour « je diminue »', () => {
+    for (const objectif of ['prepare', 'arrete', null] as const) {
+      expect(rappelArretDu(diminue({ objectif, suiviHebdo: true }), J)).toBe(false);
+    }
+  });
+
+  it('noter « montré » est idempotent dans la fenêtre de 30 jours', () => {
+    const une = noterRappelArretMontre(diminue(), J);
+    expect(une.rappelArretMontreLe).toBe(J);
+    expect(noterRappelArretMontre(une, J)).toBe(une);
+    expect(noterRappelArretMontre(une, '2026-12-20')).toBe(une);
+    expect(noterRappelArretMontre(une, '2027-01-10').rappelArretMontreLe).toBe('2027-01-10');
+    // Le lendemain du jour montré, il n'est plus dû (au plus une fois par mois).
+    expect(rappelArretDu(une, '2026-12-12')).toBe(false);
+  });
+});
+
+describe('dates et durées', () => {
+  it('date d\'arrêt par défaut : la date prévue si elle est passée ou aujourd\'hui, sinon aujourd\'hui', () => {
+    expect(dateArretParDefaut(vide({ datePrevue: '2026-12-08' }), J)).toBe('2026-12-08');
+    expect(dateArretParDefaut(vide({ datePrevue: J }), J)).toBe(J);
+    expect(dateArretParDefaut(vide({ datePrevue: '2026-12-20' }), J)).toBe(J);
+    expect(dateArretParDefaut(vide(), J)).toBe(J);
+  });
+
+  it('durée depuis l\'arrêt en jours civils ; date à venir ou autre objectif → aucun nombre', () => {
+    const arrete = vide({ objectif: 'arrete', dateArret: '2026-11-29' });
+    expect(joursDepuisArret(arrete, J)).toBe(12);
+    expect(joursDepuisArret({ ...arrete, dateArret: J }, J)).toBe(0);
+    expect(joursDepuisArret({ ...arrete, dateArret: '2026-12-12' }, J)).toBeUndefined();
+    expect(joursDepuisArret({ ...arrete, objectif: 'diminue' }, J)).toBeUndefined();
+  });
+
+  it('temps avant la date prévue : hier → rien ; aujourd\'hui → 0 ; demain → 1', () => {
+    const prepare = (datePrevue: string) => vide({ objectif: 'prepare', datePrevue });
+    expect(joursAvantDatePrevue(prepare('2026-12-10'), J)).toBeUndefined();
+    expect(joursAvantDatePrevue(prepare(J), J)).toBe(0);
+    expect(joursAvantDatePrevue(prepare('2026-12-12'), J)).toBe(1);
+    expect(joursAvantDatePrevue(prepare('2026-12-20'), J)).toBe(9);
+    expect(joursAvantDatePrevue(vide({ objectif: 'prepare' }), J)).toBeUndefined();
+  });
+
+  it('journées sans tabac : le nombre de dates', () => {
+    expect(nombreJourneesSansTabac(vide())).toBe(0);
+    expect(nombreJourneesSansTabac(vide({ journeesSansTabac: ['2026-11-30', '2026-12-04'] }))).toBe(2);
+  });
+});
+
+describe('cigarettes de moins par jour', () => {
+  it('chiffre plus bas : la différence ; égal : rien ; plus haut : rien', () => {
+    expect(cigarettesDeMoinsParJour(DIMINUE)).toBe(6);
+    expect(cigarettesDeMoinsParJour({ ...DIMINUE, semaine: { valeur: 15, date: '2026-12-02' } })).toBeUndefined();
+    expect(cigarettesDeMoinsParJour({ ...DIMINUE, semaine: { valeur: 18, date: '2026-12-02' } })).toBeUndefined();
+  });
+
+  it('seulement pour qui suit son chiffre ; pas de chiffre de la semaine : rien', () => {
+    expect(cigarettesDeMoinsParJour({ ...DIMINUE, objectif: 'prepare', suiviHebdo: true })).toBe(6);
+    expect(cigarettesDeMoinsParJour({ ...DIMINUE, objectif: 'prepare', suiviHebdo: false })).toBeUndefined();
+    expect(cigarettesDeMoinsParJour({ ...DIMINUE, objectif: 'arrete' })).toBeUndefined();
+    expect(cigarettesDeMoinsParJour(vide({ objectif: 'diminue', depart: { valeur: 15, date: J } }))).toBeUndefined();
+  });
+});
+
+describe('économies', () => {
+  it('l\'exemple du doc : 15 puis 9 par jour, paquet de 20 à 12,50 € → environ 110 € par mois', () => {
+    expect(prixCigarette(DIMINUE)).toBe(0.625);
+    expect(economies(DIMINUE, J)).toEqual({ mode: 'parMois', montant: 110 });
+  });
+
+  it('« je prépare » avec suivi : même calcul ; sans suivi : rien', () => {
+    expect(economies({ ...DIMINUE, objectif: 'prepare', suiviHebdo: true }, J)).toEqual({ mode: 'parMois', montant: 110 });
+    expect(economies({ ...DIMINUE, objectif: 'prepare', suiviHebdo: false }, J)).toBeUndefined();
+  });
+
+  it('chiffre égal ou plus haut : aucun montant (jamais négatif, jamais zéro)', () => {
+    expect(economies({ ...DIMINUE, semaine: { valeur: 15, date: '2026-12-02' } }, J)).toBeUndefined();
+    expect(economies({ ...DIMINUE, semaine: { valeur: 20, date: '2026-12-02' } }, J)).toBeUndefined();
+  });
+
+  it('arrondi à la dizaine : un montant qui s\'arrondit à 0 n\'est pas affiché', () => {
+    // 1 cigarette de moins à 0,10 € → 3 € par mois → 0 à la dizaine.
+    const petit = { ...DIMINUE, semaine: { valeur: 14, date: '2026-12-02' }, prixPaquet: 2, cigsParPaquet: 20 };
+    expect(economies(petit, J)).toBeUndefined();
+    // 1 de moins à 0,625 € → 18,75 € → 20 €.
+    expect(economies({ ...DIMINUE, semaine: { valeur: 14, date: '2026-12-02' } }, J)).toEqual({ mode: 'parMois', montant: 20 });
+  });
+
+  it('« j\'ai arrêté » : cumul depuis la date d\'arrêt, arrondi à l\'euro', () => {
+    const arrete = { ...DIMINUE, objectif: 'arrete' as const, dateArret: '2026-11-29' };
+    // 12 jours × 15 (départ) × 0,625 € = 112,50 € → 113 €.
+    expect(economies(arrete, J)).toEqual({ mode: 'cumul', montant: 113 });
+    // Le jour même : 0 € → rien.
+    expect(economies({ ...arrete, dateArret: J }, J)).toBeUndefined();
+    // Date d'arrêt à venir : rien.
+    expect(economies({ ...arrete, dateArret: '2026-12-20' }, J)).toBeUndefined();
+  });
+
+  it('« j\'ai arrêté » sans chiffre de départ : le chiffre d\'avant donné par la personne, sinon rien', () => {
+    const base = vide({ objectif: 'arrete', dateArret: '2026-12-01', prixPaquet: 12.5, cigsParPaquet: 20 });
+    expect(economies(base, J)).toBeUndefined();
+    // 10 jours × 20 × 0,625 = 125 €.
+    expect(economies({ ...base, cigsParJourAvant: 20 }, J)).toEqual({ mode: 'cumul', montant: 125 });
+  });
+
+  it('prix absent : aucune économie, aucune cigarette par défaut (jamais les 10 cigarettes / 12 € de la tirelire)', () => {
+    const sansPrix = { ...DIMINUE, prixPaquet: undefined, cigsParPaquet: undefined };
+    expect(prixCigarette(sansPrix)).toBeUndefined();
+    expect(economies(sansPrix, J)).toBeUndefined();
+    expect(economies({ ...DIMINUE, cigsParPaquet: undefined }, J)).toBeUndefined();
+    expect(economies({ ...DIMINUE, prixPaquet: undefined }, J)).toBeUndefined();
+    const arreteSansChiffres = vide({ objectif: 'arrete', dateArret: '2026-11-01' });
+    expect(economies(arreteSansChiffres, J)).toBeUndefined();
+    expect(cigarettesEnMoinsEstimees(arreteSansChiffres, J)).toBeUndefined();
+  });
+
+  it('réglages de la tirelire présents sur l\'appareil : les règles ne les lisent pas', () => {
+    const fake = new Map<string, string>([[CLE_TIRELIRE_PARAMS, '["10","12","20",""]']]);
+    (globalThis as unknown as { localStorage: unknown }).localStorage = {
+      getItem: (k: string) => fake.get(k) ?? null,
+      setItem: (k: string, v: string) => void fake.set(k, v),
+    };
+    const sansPrix = { ...DIMINUE, prixPaquet: undefined, cigsParPaquet: undefined };
+    expect(economies(sansPrix, J)).toBeUndefined();
+    expect(lirePreremplissagePrix()).toEqual({ cigsParJour: 10, prixPaquet: 12, cigsParPaquet: 20 });
+  });
+});
+
+describe('pré-remplissage depuis la tirelire', () => {
+  it('absent ou d\'une autre forme : rien, jamais les valeurs par défaut', () => {
+    expect(preremplissageDepuisTirelire(null)).toBeUndefined();
+    expect(preremplissageDepuisTirelire(['6.5'])).toBeUndefined();
+    expect(preremplissageDepuisTirelire('10,12,20')).toBeUndefined();
+    expect(preremplissageDepuisTirelire(['', 'x', '0', 'récompense'])).toBeUndefined();
+    expect(lirePreremplissagePrix()).toBeUndefined(); // aucun stockage
+  });
+
+  it('présent : ses valeurs, virgule acceptée ; une valeur illisible est omise', () => {
+    expect(preremplissageDepuisTirelire(['15', '12,50', '20', 'un vélo'])).toEqual({
+      cigsParJour: 15,
+      prixPaquet: 12.5,
+      cigsParPaquet: 20,
+    });
+    expect(preremplissageDepuisTirelire(['abc', '11', '-3', ''])).toEqual({ prixPaquet: 11 });
+  });
+});
+
+describe('cigarettes en moins (estimation)', () => {
+  it('« j\'ai arrêté » : jours × cigarettes par jour d\'avant', () => {
+    const arrete = { ...DIMINUE, objectif: 'arrete' as const, dateArret: '2026-11-29' };
+    expect(cigarettesEnMoinsEstimees(arrete, J)).toBe(12 * 15);
+    expect(cigarettesEnMoinsEstimees({ ...arrete, dateArret: J }, J)).toBeUndefined();
+  });
+
+  it('« je diminue » : (départ − semaine) × jours depuis le chiffre de départ, seulement si positif', () => {
+    // 6 de moins × 23 jours (18 novembre → 11 décembre).
+    expect(cigarettesEnMoinsEstimees(DIMINUE, J)).toBe(6 * 23);
+    expect(cigarettesEnMoinsEstimees({ ...DIMINUE, semaine: { valeur: 16, date: '2026-12-02' } }, J)).toBeUndefined();
+    expect(cigarettesEnMoinsEstimees({ ...DIMINUE, objectif: 'prepare', suiviHebdo: false }, J)).toBeUndefined();
+  });
+});
+
+describe('garde-fous transverses', () => {
+  it('aucun nombre négatif ne sort d\'aucune fonction', () => {
+    const jours = ['2020-01-01', '2026-11-01', '2026-11-18', J, '2026-12-25', '2030-06-30'];
+    const etats: EtatObjectif[] = [];
+    for (const objectif of ['prepare', 'diminue', 'arrete', null] as const) {
+      for (const semaine of [3, 15, 40]) {
+        for (const date of ['2019-01-01', '2026-11-18', '2027-03-01']) {
+          etats.push({
+            ...DIMINUE,
+            objectif,
+            suiviHebdo: true,
+            dateArret: date,
+            datePrevue: date,
+            depart: { valeur: 15, date },
+            semaine: { valeur: semaine, date },
+            cigsParJourAvant: 20,
+          });
+        }
+      }
+    }
+    for (const e of etats) {
+      for (const jour of jours) {
+        const nombres = [
+          joursDepuisArret(e, jour),
+          joursAvantDatePrevue(e, jour),
+          cigarettesDeMoinsParJour(e),
+          nombreJourneesSansTabac(e),
+          prixCigarette(e),
+          economies(e, jour)?.montant,
+          cigarettesEnMoinsEstimees(e, jour),
+        ];
+        for (const n of nombres) {
+          if (n !== undefined) {
+            expect(Number.isFinite(n)).toBe(true);
+            expect(n).toBeGreaterThanOrEqual(0);
+          }
+        }
+      }
+    }
+  });
+
+  it('les règles ne lisent pas l\'horloge : même résultat quelle que soit la date système', () => {
+    const arrete = { ...DIMINUE, objectif: 'arrete' as const, dateArret: '2026-11-29' };
+    const avant = [questionSemaineDue(DIMINUE, J), economies(arrete, J), joursDepuisArret(arrete, J)];
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2031, 5, 15));
+    expect([questionSemaineDue(DIMINUE, J), economies(arrete, J), joursDepuisArret(arrete, J)]).toEqual(avant);
+  });
+});

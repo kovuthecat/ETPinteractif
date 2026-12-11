@@ -38,3 +38,11 @@ Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour
 - [ ] 72 heures : « Respirer devient plus facile : les bronches se relâchent. » (énergie retirée). Garder « se relâchent », écrire « commencent à se relâcher » (Tabac Info Service), ou retirer la seconde moitié ?
 - [ ] 5 ans : proposition (« … se rapproche de celui d'une personne n'ayant jamais fumé … diminue. », dans le code) ou alternative (« Entre 5 et 15 ans après l'arrêt, le risque d'accident vasculaire cérébral rejoint … », OMS Europe) ?
 - [ ] 10 à 15 ans : proposition (« … se rapprochent de ceux des personnes n'ayant jamais fumé. », dans le code) ou alternative (« À 15 ans, le risque de maladie coronarienne rejoint … ; l'espérance de vie se rapproche peu à peu … ») ? Et « de moitié » pour le poumon, ou « environ de moitié » (OMS, rapport Q2) ?
+
+## P7/S6 — L3 : règles de l'objectif déclaré (2026-12-11)
+
+Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui les montreront (vague 4).
+
+- [ ] Économies en euros : « par mois, au rythme de la semaine », arrondi à la dizaine, pour qui diminue ou prépare (suivi activé) ; cumul depuis la date d'arrêt, arrondi à l'euro, pour qui a arrêté (`src/patient/objectif/regles.ts`, `economies`). Le mode et les arrondis vous conviennent-ils ?
+- [ ] Après « Plus tard », la carte « Où en êtes-vous ? » revient le lendemain (seuil inventé, marqué `// à revalider (Thibault)`).
+- [ ] Le rappel de l'arrêt, une fois montré, reste visible le jour même jusqu'à une réponse, puis se tait 30 jours même sans réponse.

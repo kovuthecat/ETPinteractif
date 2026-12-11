@@ -1,0 +1,357 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  CLE_OBJECTIF,
+  OBJECTIF_VIDE,
+  activerSuiviHebdo,
+  ajouterJourneeSansTabac,
+  changerObjectif,
+  ecrireObjectif,
+  enregistrerChiffreSemaine,
+  enregistrerPrix,
+  estJour,
+  fixerDatePrevue,
+  jourLocal,
+  joursEntre,
+  lireObjectif,
+  normaliserObjectif,
+  noterSilence,
+  type EtatObjectif,
+  type Objectif,
+} from './objectif';
+import { exporterDonnees, importerDonnees } from '../lib/donnees';
+import { effacerDonneesPatient } from '../lib/storage';
+
+/** Faux `localStorage` ; `setItem` lève si `plein` (quota, mode privé). */
+class FakeStorage {
+  store = new Map<string, string>();
+  plein = false;
+  getItem(key: string): string | null {
+    return this.store.has(key) ? this.store.get(key)! : null;
+  }
+  setItem(key: string, value: string): void {
+    if (this.plein) throw new Error('QuotaExceededError');
+    this.store.set(key, value);
+  }
+  removeItem(key: string): void {
+    this.store.delete(key);
+  }
+  get length(): number {
+    return this.store.size;
+  }
+  key(i: number): string | null {
+    return [...this.store.keys()][i] ?? null;
+  }
+}
+
+const g = globalThis as unknown as { localStorage?: unknown };
+const original = g.localStorage;
+
+function installer(): FakeStorage {
+  const fake = new FakeStorage();
+  g.localStorage = fake;
+  return fake;
+}
+
+afterEach(() => {
+  if (original === undefined) delete g.localStorage;
+  else g.localStorage = original;
+});
+
+/** État plein : date d'arrêt, date prévue, chiffres, journées, prix, suivi, silences. */
+const PLEIN: EtatObjectif = {
+  objectif: 'diminue',
+  choisiLe: '2026-11-18',
+  dateArret: '2026-10-01',
+  datePrevue: '2026-12-20',
+  depart: { valeur: 15, date: '2026-11-18' },
+  semaine: { valeur: 9, date: '2026-12-02' },
+  journeesSansTabac: ['2026-11-25', '2026-11-30', '2026-12-04', '2026-12-08'],
+  cigsParJourAvant: 20,
+  prixPaquet: 12.5,
+  cigsParPaquet: 20,
+  suiviHebdo: true,
+  rappelArretMontreLe: '2026-12-05',
+  silences: { carteObjectif: '2026-11-10', questionSemaine: '2026-11-25', rappelArret: '2026-12-05' },
+};
+
+/** Aucun champ défini avant ne disparaît ni ne se vide ; les journées ne raccourcissent pas. */
+function aucunChampPerdu(avant: EtatObjectif, apres: EtatObjectif): void {
+  for (const [cle, valeur] of Object.entries(avant)) {
+    if (valeur === undefined) continue;
+    expect(apres, `champ ${cle}`).toHaveProperty(cle);
+    expect((apres as unknown as Record<string, unknown>)[cle], `champ ${cle}`).not.toBeUndefined();
+  }
+  for (const s of Object.keys(avant.silences)) expect(apres.silences).toHaveProperty(s);
+  for (const j of avant.journeesSansTabac) expect(apres.journeesSansTabac).toContain(j);
+  expect(apres.depart).toEqual(avant.depart);
+}
+
+describe('jours civils', () => {
+  it('jourLocal rend AAAA-MM-JJ en heure locale', () => {
+    expect(jourLocal(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+    expect(jourLocal(new Date(2026, 11, 11, 0, 1))).toBe('2026-12-11');
+  });
+
+  it('joursEntre compte des jours civils, y compris à travers un changement d\'heure et un mois', () => {
+    expect(joursEntre('2026-12-11', '2026-12-11')).toBe(0);
+    expect(joursEntre('2026-12-11', '2026-12-18')).toBe(7);
+    expect(joursEntre('2026-12-18', '2026-12-11')).toBe(-7);
+    expect(joursEntre('2026-03-28', '2026-03-30')).toBe(2); // passage à l'heure d'été
+    expect(joursEntre('2026-10-24', '2026-10-26')).toBe(2); // passage à l'heure d'hiver
+    expect(joursEntre('2026-02-28', '2026-03-01')).toBe(1);
+    expect(joursEntre('2026-12-31', '2027-01-01')).toBe(1);
+  });
+
+  it('estJour refuse les jours inexistants ou mal formés', () => {
+    expect(estJour('2026-12-11')).toBe(true);
+    for (const x of ['2026-02-30', '2026-13-01', '2026-1-01', '11/12/2026', '', 20261211, null]) {
+      expect(estJour(x)).toBe(false);
+    }
+    expect(joursEntre('2026-02-30', '2026-03-01')).toBeNaN();
+  });
+});
+
+describe('normaliserObjectif — lecture tolérante', () => {
+  it.each([null, undefined, 'x', 3, [], true])('forme inconnue %j → pas d\'objectif', (brut) => {
+    expect(normaliserObjectif(brut)).toEqual(OBJECTIF_VIDE);
+  });
+
+  it('objectif inconnu → pas d\'objectif, champs valides gardés', () => {
+    const e = normaliserObjectif({ objectif: 'fumer', dateArret: '2026-10-01' });
+    expect(e.objectif).toBeNull();
+    expect(e.dateArret).toBe('2026-10-01');
+  });
+
+  it('donnée abîmée : champs invalides écartés, jamais d\'exception', () => {
+    const e = normaliserObjectif({
+      objectif: 'arrete',
+      choisiLe: '2026-02-31',
+      dateArret: 'hier',
+      depart: { valeur: -3, date: '2026-11-18' },
+      semaine: { valeur: 9 },
+      journeesSansTabac: ['2026-12-04', 'x', '2026-12-04', 7, '2026-11-25'],
+      cigsParJourAvant: Number.NaN,
+      prixPaquet: 0,
+      cigsParPaquet: '20',
+      suiviHebdo: 'oui',
+      silences: { carteObjectif: '2026-12-01', rappelArret: 12 },
+    });
+    expect(e).toEqual({
+      objectif: 'arrete',
+      journeesSansTabac: ['2026-11-25', '2026-12-04'],
+      suiviHebdo: false,
+      silences: { carteObjectif: '2026-12-01' },
+    });
+  });
+
+  it('un état plein se relit à l\'identique', () => {
+    expect(normaliserObjectif(JSON.parse(JSON.stringify(PLEIN)))).toEqual(PLEIN);
+  });
+});
+
+describe('changerObjectif — les six passages de L3 §E ne perdent aucun champ', () => {
+  const J = '2026-12-11';
+  const passages: Array<[Objectif, Objectif]> = [
+    ['diminue', 'prepare'],
+    ['diminue', 'arrete'],
+    ['prepare', 'arrete'],
+    ['prepare', 'diminue'],
+    ['arrete', 'diminue'],
+    ['arrete', 'prepare'],
+  ];
+
+  it.each(passages)('%s → %s, sur un état plein', (de, vers) => {
+    const avant: EtatObjectif = { ...PLEIN, objectif: de };
+    const apres = changerObjectif(avant, vers, J);
+    aucunChampPerdu(avant, apres);
+    expect(apres.objectif).toBe(vers);
+    expect(apres.choisiLe).toBe(J);
+  });
+
+  it('l\'état plein traverse les trois objectifs et revient : tout est gardé', () => {
+    let e = changerObjectif(PLEIN, 'prepare', '2026-12-11', { datePrevue: '2026-12-24' });
+    e = changerObjectif(e, 'arrete', '2026-12-24', { dateArret: '2026-12-24' });
+    e = changerObjectif(e, 'diminue', '2027-01-10');
+    e = changerObjectif(e, 'prepare', '2027-01-20');
+    e = changerObjectif(e, 'diminue', '2027-02-01');
+    aucunChampPerdu(PLEIN, e);
+    expect(e).toEqual({
+      ...PLEIN,
+      objectif: 'diminue',
+      choisiLe: '2027-02-01',
+      dateArret: '2026-12-24',
+      datePrevue: '2026-12-24',
+    });
+  });
+
+  it('revenir à « je diminue » garde date d\'arrêt, chiffre de départ et journées', () => {
+    const arrete = changerObjectif(PLEIN, 'arrete', '2026-12-11');
+    const retour = changerObjectif(arrete, 'diminue', '2026-12-15');
+    expect(retour.dateArret).toBe('2026-12-11');
+    expect(retour.depart).toEqual(PLEIN.depart);
+    expect(retour.semaine).toEqual(PLEIN.semaine);
+    expect(retour.journeesSansTabac).toEqual(PLEIN.journeesSansTabac);
+  });
+
+  it('« j\'ai arrêté » : date d\'arrêt donnée, sinon le jour même', () => {
+    expect(changerObjectif(OBJECTIF_VIDE, 'arrete', '2026-12-11').dateArret).toBe('2026-12-11');
+    expect(changerObjectif(OBJECTIF_VIDE, 'arrete', '2026-12-11', { dateArret: '2026-12-01' }).dateArret).toBe(
+      '2026-12-01',
+    );
+    expect(changerObjectif(OBJECTIF_VIDE, 'arrete', '2026-12-11', { dateArret: '2026-02-30' }).dateArret).toBe(
+      '2026-12-11',
+    );
+  });
+
+  it('« je prépare » : date gardée sans saisie, remplacée par une date, retirée par « je ne sais pas encore »', () => {
+    const avecDate = { ...PLEIN, objectif: 'diminue' as const };
+    expect(changerObjectif(avecDate, 'prepare', '2026-12-11').datePrevue).toBe('2026-12-20');
+    expect(changerObjectif(avecDate, 'prepare', '2026-12-11', { datePrevue: '2027-01-05' }).datePrevue).toBe(
+      '2027-01-05',
+    );
+    const sansDate = changerObjectif(avecDate, 'prepare', '2026-12-11', { datePrevue: null });
+    expect(sansDate).not.toHaveProperty('datePrevue');
+    expect(sansDate.dateArret).toBe(PLEIN.dateArret);
+  });
+
+  it('« je diminue » : le chiffre devient le départ s\'il manque, sinon le chiffre de la semaine', () => {
+    const premier = changerObjectif(OBJECTIF_VIDE, 'diminue', '2026-11-18', { cigsParJour: 15 });
+    expect(premier.depart).toEqual({ valeur: 15, date: '2026-11-18' });
+    expect(premier.semaine).toBeUndefined();
+    const retour = changerObjectif({ ...premier, objectif: 'arrete' }, 'diminue', '2027-01-10', { cigsParJour: 6 });
+    expect(retour.depart).toEqual({ valeur: 15, date: '2026-11-18' });
+    expect(retour.semaine).toEqual({ valeur: 6, date: '2027-01-10' });
+    expect(changerObjectif(OBJECTIF_VIDE, 'diminue', '2026-11-18', { cigsParJour: -1 })).not.toHaveProperty('depart');
+  });
+
+  it('même objectif : le jour du choix ne bouge pas, seule la saisie s\'applique', () => {
+    const e = changerObjectif(PLEIN, 'diminue', '2026-12-11');
+    expect(e).toEqual(PLEIN);
+  });
+
+  it('ne modifie pas l\'état reçu', () => {
+    const copie = JSON.parse(JSON.stringify(PLEIN));
+    changerObjectif(PLEIN, 'prepare', '2026-12-11', { datePrevue: null });
+    ajouterJourneeSansTabac(PLEIN, '2026-12-10', '2026-12-11');
+    expect(PLEIN).toEqual(copie);
+  });
+});
+
+describe('journées sans tabac', () => {
+  it('redéclarer une date ne change rien (aucun doublon)', () => {
+    const une = ajouterJourneeSansTabac(OBJECTIF_VIDE, '2026-12-10', '2026-12-11');
+    const deux = ajouterJourneeSansTabac(une, '2026-12-10', '2026-12-11');
+    expect(deux.journeesSansTabac).toEqual(['2026-12-10']);
+    expect(deux).toBe(une);
+  });
+
+  it('l\'ensemble est trié et ne fait que grandir', () => {
+    let e = OBJECTIF_VIDE;
+    for (const d of ['2026-12-08', '2026-11-30', '2026-12-11', '2026-12-01']) e = ajouterJourneeSansTabac(e, d, '2026-12-11');
+    expect(e.journeesSansTabac).toEqual(['2026-11-30', '2026-12-01', '2026-12-08', '2026-12-11']);
+  });
+
+  it('une date future ou invalide est ignorée', () => {
+    expect(ajouterJourneeSansTabac(OBJECTIF_VIDE, '2026-12-12', '2026-12-11').journeesSansTabac).toEqual([]);
+    expect(ajouterJourneeSansTabac(OBJECTIF_VIDE, '2026-02-30', '2026-12-11').journeesSansTabac).toEqual([]);
+  });
+});
+
+describe('chiffres, prix, suivi, silences', () => {
+  it('le chiffre de la semaine remplace le précédent (pas d\'historique), le départ reste', () => {
+    const e = enregistrerChiffreSemaine(PLEIN, 7, '2026-12-09');
+    expect(e.semaine).toEqual({ valeur: 7, date: '2026-12-09' });
+    expect(e.depart).toEqual(PLEIN.depart);
+    expect(JSON.stringify(e)).not.toContain('"valeur":9');
+  });
+
+  it('sans départ, le premier chiffre de la semaine devient le départ ; nombre invalide ignoré', () => {
+    expect(enregistrerChiffreSemaine(OBJECTIF_VIDE, 12, '2026-12-11').depart).toEqual({ valeur: 12, date: '2026-12-11' });
+    expect(enregistrerChiffreSemaine(PLEIN, -2, '2026-12-11')).toBe(PLEIN);
+    expect(enregistrerChiffreSemaine(PLEIN, Number.POSITIVE_INFINITY, '2026-12-11')).toBe(PLEIN);
+  });
+
+  it('prix : valeurs invalides ignorées, jamais remplacées par un défaut', () => {
+    expect(enregistrerPrix(OBJECTIF_VIDE, { prixPaquet: 0, cigsParPaquet: -20 })).toEqual(OBJECTIF_VIDE);
+    expect(enregistrerPrix(OBJECTIF_VIDE, { prixPaquet: 12.5, cigsParPaquet: 20, cigsParJourAvant: 15 })).toEqual({
+      ...OBJECTIF_VIDE,
+      prixPaquet: 12.5,
+      cigsParPaquet: 20,
+      cigsParJourAvant: 15,
+    });
+    expect(enregistrerPrix(PLEIN, { prixPaquet: 13 }).cigsParPaquet).toBe(20);
+  });
+
+  it('suivi hebdomadaire et silences', () => {
+    expect(activerSuiviHebdo(OBJECTIF_VIDE, true).suiviHebdo).toBe(true);
+    const e = noterSilence(OBJECTIF_VIDE, 'questionSemaine', '2026-12-11');
+    expect(e.silences).toEqual({ questionSemaine: '2026-12-11' });
+    expect(noterSilence(e, 'rappelArret', '2026-12-12').silences).toEqual({
+      questionSemaine: '2026-12-11',
+      rappelArret: '2026-12-12',
+    });
+  });
+
+  it('« choisir une autre date » remplace la date prévue', () => {
+    expect(fixerDatePrevue(PLEIN, '2027-01-02').datePrevue).toBe('2027-01-02');
+    expect(fixerDatePrevue(PLEIN, 'demain')).toBe(PLEIN);
+  });
+});
+
+describe('stockage : une seule clé etp.patient.objectif', () => {
+  let fake: FakeStorage;
+  beforeEach(() => {
+    fake = installer();
+  });
+
+  it('écrit puis relit l\'état ; rien sur le disque → pas d\'objectif', () => {
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+    expect(ecrireObjectif(PLEIN)).toEqual({ ok: true });
+    expect([...fake.store.keys()]).toEqual([CLE_OBJECTIF]);
+    expect(lireObjectif()).toEqual(PLEIN);
+  });
+
+  it('donnée abîmée sur le disque → pas d\'objectif, sans exception', () => {
+    fake.setItem(CLE_OBJECTIF, '{pas du json');
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+    fake.setItem(CLE_OBJECTIF, '"une chaîne"');
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+  });
+
+  it('échec d\'écriture → { ok: false }, l\'état reste utilisable en mémoire', () => {
+    fake.plein = true;
+    const e = changerObjectif(OBJECTIF_VIDE, 'arrete', '2026-12-11');
+    expect(ecrireObjectif(e)).toEqual({ ok: false });
+    expect(e.objectif).toBe('arrete');
+    expect(changerObjectif(e, 'diminue', '2026-12-12').dateArret).toBe('2026-12-11');
+  });
+
+  it('stockage absent ou qui lève → { ok: false } et lecture « pas d\'objectif »', () => {
+    delete g.localStorage;
+    expect(ecrireObjectif(PLEIN)).toEqual({ ok: false });
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+    g.localStorage = {
+      getItem: () => {
+        throw new Error('SecurityError');
+      },
+      setItem: () => {
+        throw new Error('SecurityError');
+      },
+    };
+    expect(ecrireObjectif(PLEIN)).toEqual({ ok: false });
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+  });
+
+  it('la clé est exportée, restaurée et effacée par donnees.ts / storage.ts', () => {
+    ecrireObjectif(PLEIN);
+    const sauvegarde = JSON.parse(JSON.stringify(exporterDonnees()));
+    expect(Object.keys(sauvegarde.donnees)).toContain(CLE_OBJECTIF);
+
+    effacerDonneesPatient();
+    expect(fake.getItem(CLE_OBJECTIF)).toBeNull();
+    expect(lireObjectif()).toEqual(OBJECTIF_VIDE);
+
+    expect(importerDonnees(sauvegarde)).toEqual({ ok: true });
+    expect(lireObjectif()).toEqual(PLEIN);
+  });
+});
