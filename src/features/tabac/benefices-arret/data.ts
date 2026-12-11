@@ -4,6 +4,8 @@
  * va mieux. Zones passées à SilhouetteCorps + chronologie des jalons de l'arrêt.
  */
 
+import { JALONS_ARRET, type JalonArret } from '../../../content/tabac/jalons';
+
 export type ZoneId = 'cerveau' | 'bouche' | 'coeur' | 'poumons' | 'sang' | 'peau' | 'jambes';
 
 export interface ZoneDef {
@@ -38,86 +40,48 @@ export const ZONES_BY_ID: Record<ZoneId, ZoneDef> = Object.fromEntries(
   ZONES.map((z) => [z.id, z]),
 ) as Record<ZoneId, ZoneDef>;
 
-export interface Jalon {
-  echeance: string;
+export interface Jalon extends JalonArret {
   zones: ZoneId[];
-  /** Texte affiché sur la vue d'ensemble du jalon (registre commun aux zones concernées). */
-  texte: string;
   /** Override par zone pour le panneau de détail (A4) : évite le doublon quand un même jalon
    *  concerne plusieurs zones dont le bénéfice diffère (ex. peau vs jambes). Si absent pour
    *  une zone, `beneficesDeZone` retombe sur `texte`. */
   textesParZone?: Partial<Record<ZoneId, string>>;
 }
 
-// chiffres à revalider (Thibault) — source : Tabac Info Service / OMS. Contenu verbatim du
-// plan S5 (§Les jalons) : ne pas reformuler le texte des bénéfices.
-export const JALONS: Jalon[] = [
-  {
-    echeance: '20 minutes',
-    zones: ['coeur'],
-    texte: 'La pression artérielle et la fréquence cardiaque redeviennent normales.',
+// Échéances et textes communs : contenu partagé `src/content/tabac/jalons.ts` (P7/S5), lu aussi
+// par l'app patient. Ici, seulement ce qui est propre à la consultation, rattaché par échéance :
+// les zones de la silhouette et les textes par zone.
+const ZONES_PAR_ECHEANCE: Record<string, ZoneId[]> = {
+  '20 minutes': ['coeur'],
+  '8 heures': ['sang'],
+  '24 heures': ['poumons', 'coeur'],
+  '48 heures': ['bouche'],
+  '72 heures': ['poumons'],
+  '2 semaines à 3 mois': ['jambes', 'peau'],
+  '1 à 9 mois': ['poumons'],
+  '1 an': ['coeur'],
+  '5 ans': ['cerveau', 'bouche'],
+  '10 à 15 ans': ['poumons', 'coeur'],
+};
+
+const TEXTES_PAR_ZONE_PAR_ECHEANCE: Record<string, Partial<Record<ZoneId, string>>> = {
+  // A4 — doublon Peau/Jambes : le panneau de détail de chaque zone affichait le même texte
+  // (jalon partagé). Textes distincts par zone, au-delà de la phrase sourcée du jalon
+  // // à revalider (Thibault) — source Tabac Info Service / OMS non trouvée pour le détail
+  // par zone, à confirmer avant mise en prod. Consultation seule : l'app patient ne les lit pas.
+  '2 semaines à 3 mois': {
+    jambes:
+      'La circulation sanguine périphérique s’améliore : la marche et l’effort prolongé deviennent plus faciles, le risque vasculaire diminue.',
+    peau: 'Le teint s’éclaircit, la peau retrouve de l’éclat et la cicatrisation redevient plus rapide.',
   },
-  {
-    echeance: '8 heures',
-    zones: ['sang'],
-    texte:
-      "Le monoxyde de carbone dans le sang diminue de moitié. L'oxygénation des cellules redevient normale.",
-  },
-  {
-    echeance: '24 heures',
-    zones: ['poumons', 'coeur'],
-    texte:
-      "Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. Le risque d'infarctus commence déjà à baisser.",
-  },
-  {
-    echeance: '48 heures',
-    zones: ['bouche'],
-    texte:
-      "Le goût et l'odorat s'améliorent : les terminaisons nerveuses du goût commencent à repousser.",
-  },
-  {
-    echeance: '72 heures',
-    zones: ['poumons'],
-    texte: "Respirer devient plus facile : les bronches se relâchent, l'énergie augmente.",
-  },
-  {
-    echeance: '2 semaines à 3 mois',
-    zones: ['jambes', 'peau'],
-    texte:
-      'La circulation sanguine s’améliore, la marche et l’effort deviennent plus faciles. Le teint s’éclaircit.',
-    // A4 — doublon Peau/Jambes : le panneau de détail de chaque zone affichait le même texte
-    // (jalon partagé). Textes distincts par zone, au-delà de la phrase sourcée ci-dessus
-    // // à revalider (Thibault) — source Tabac Info Service / OMS non trouvée pour le détail
-    // par zone, à confirmer avant mise en prod.
-    textesParZone: {
-      jambes:
-        'La circulation sanguine périphérique s’améliore : la marche et l’effort prolongé deviennent plus faciles, le risque vasculaire diminue.',
-      peau: 'Le teint s’éclaircit, la peau retrouve de l’éclat et la cicatrisation redevient plus rapide.',
-    },
-  },
-  {
-    echeance: '1 à 9 mois',
-    zones: ['poumons'],
-    texte: 'La toux et la fatigue diminuent. Les cils bronchiques repoussent, le souffle revient.',
-  },
-  {
-    echeance: '1 an',
-    zones: ['coeur'],
-    texte: "Le risque d'infarctus du myocarde diminue de moitié.",
-  },
-  {
-    echeance: '5 ans',
-    zones: ['cerveau', 'bouche'],
-    texte:
-      "Le risque d'accident vasculaire cérébral rejoint celui d'une personne n'ayant jamais fumé. Le risque de cancers de la bouche, de la gorge et de l'œsophage diminue de moitié.",
-  },
-  {
-    echeance: '10 à 15 ans',
-    zones: ['poumons', 'coeur'],
-    texte:
-      "Le risque de cancer du poumon diminue de moitié. Le risque de maladie cardiaque et l'espérance de vie rejoignent ceux des personnes n'ayant jamais fumé.",
-  },
-];
+};
+
+export const JALONS: Jalon[] = JALONS_ARRET.map((jalon) => {
+  const zones = ZONES_PAR_ECHEANCE[jalon.echeance];
+  if (!zones) throw new Error(`Jalon sans zone de silhouette : « ${jalon.echeance} »`);
+  const textesParZone = TEXTES_PAR_ZONE_PAR_ECHEANCE[jalon.echeance];
+  return textesParZone ? { ...jalon, zones, textesParZone } : { ...jalon, zones };
+});
 
 export const DERNIER_JALON_INDEX = JALONS.length - 1;
 

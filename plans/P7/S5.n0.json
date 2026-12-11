@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P7/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "9e1dbd7974fa99474592852fe4de89dbdb71348703810e18eee19ce13cc1b13f",
+  "nonSuivis": [
+    "src/content/tabac/jalons.test.ts",
+    "src/content/tabac/jalons.ts"
+  ],
+  "date": "2026-12-11T13:25:37.264Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6601
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3425
+    }
+  ]
+}
