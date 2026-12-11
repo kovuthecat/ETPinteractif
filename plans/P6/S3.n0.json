@@ -3,24 +3,21 @@
   "session": "P6/S3",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "f671294ad4ddd3ed585c6f5f8c6b017b575949ed84985908d81eb57dff20b9cc",
-  "nonSuivis": [
-    "docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q1.md",
-    "docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md"
-  ],
-  "date": "2026-12-11T11:51:30.923Z",
+  "empreinte": "092750c8cfd591a5d05c7fb43e0d0ae9107bbc984b3bca60da9c6ff90246c340",
+  "nonSuivis": [],
+  "date": "2026-12-11T11:52:38.681Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 6518
+      "dureeMs": 6290
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 3846
+      "dureeMs": 3508
     }
   ]
 }
