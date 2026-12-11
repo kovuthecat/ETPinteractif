@@ -60,6 +60,8 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
   const [form, setForm] = useState<FormState>(() => emptyForm());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  // Formulaire replié par défaut : l'écran s'ouvre sur la tendance, « Noter » est un bouton.
+  const [ouvert, setOuvert] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const premierChampRef = useRef<HTMLInputElement>(null);
 
@@ -71,10 +73,19 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
         setEntries(readJSON<CarnetEntry[]>(STORAGE_KEY, []));
         setEditingId(null);
         setConfirmClear(false);
+        setOuvert(false);
         setForm(emptyForm());
       }),
     [],
   );
+
+  // Le formulaire d'édition n'existe dans le DOM qu'une fois ouvert : on le ramène dans la vue et
+  // on y place le focus après le rendu qui le monte.
+  useEffect(() => {
+    if (!editingId) return;
+    formRef.current?.scrollIntoView({ block: 'center' });
+    premierChampRef.current?.focus({ preventScroll: true });
+  }, [editingId]);
 
   function persist(next: CarnetEntry[]) {
     setEntries(next);
@@ -84,6 +95,12 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
   function resetForm() {
     setForm(emptyForm());
     setEditingId(null);
+    setOuvert(false);
+  }
+
+  function ouvrirSaisie() {
+    setConfirmClear(false);
+    setOuvert(true);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -109,9 +126,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
     setConfirmClear(false);
     setEditingId(entry.id);
     setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti });
-    // Le formulaire est en haut de l'écran : on le ramène dans la vue et on y place le focus.
-    formRef.current?.scrollIntoView({ block: 'center' });
-    premierChampRef.current?.focus({ preventScroll: true });
+    setOuvert(true);
   }
 
   function removeEntry(id: string) {
@@ -149,6 +164,44 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
         </p>
       </div>
 
+      {synthese ? (
+        <div className={`${styles.synthese} card`} aria-live="polite">
+          <p className={styles.syntheseTitre}>Vos tendances — 7 derniers jours</p>
+          <p className={styles.syntheseTotal}>
+            {synthese.total7Jours} consommation{synthese.total7Jours > 1 ? 's' : ''} notée
+            {synthese.total7Jours > 1 ? 's' : ''}.
+          </p>
+          <div className={styles.syntheseTranches}>
+            {TRANCHE_ORDER.map((tranche) => (
+              <div key={tranche} className={styles.trancheItem}>
+                <span className={styles.trancheLabel}>{TRANCHE_LABELS[tranche]}</span>
+                <span className={styles.trancheValeur}>{synthese.parTranche[tranche]}</span>
+              </div>
+            ))}
+          </div>
+          {synthese.topContextes.length > 0 && (
+            <p className={styles.syntheseContextes}>
+              Contextes les plus fréquents :{' '}
+              {synthese.topContextes
+                .map((c) => `${c.libelle} (${c.count})`)
+                .join(' · ')}
+            </p>
+          )}
+        </div>
+      ) : (
+        entries.length === 0 && (
+          <p className={styles.empty}>Aucune entrée pour l'instant. Notez votre première consommation avec le bouton ci-dessous.</p>
+        )
+      )}
+
+      {!ouvert && (
+        <button type="button" className={`btn btn--primary ${styles.noter}`} onClick={ouvrirSaisie}>
+          <Plus size={16} aria-hidden="true" />
+          Noter une cigarette
+        </button>
+      )}
+
+      {ouvert && (
       <form ref={formRef} className={`${styles.form} card`} onSubmit={handleSubmit}>
         <p className={styles.formTitle}>{editingId ? "Modifier l'entrée" : 'Ajouter une consommation'}</p>
         <label className={styles.field}>
@@ -187,39 +240,12 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
             <Plus size={16} aria-hidden="true" />
             {editingId ? 'Enregistrer' : 'Ajouter'}
           </button>
-          {editingId && (
-            <button type="button" className="btn btn--ghost" onClick={resetForm}>
-              <X size={16} aria-hidden="true" />
-              Annuler
-            </button>
-          )}
+          <button type="button" className="btn btn--ghost" onClick={resetForm}>
+            <X size={16} aria-hidden="true" />
+            Annuler
+          </button>
         </div>
       </form>
-
-      {synthese && (
-        <div className={`${styles.synthese} card`} aria-live="polite">
-          <p className={styles.syntheseTitre}>Vos tendances — 7 derniers jours</p>
-          <p className={styles.syntheseTotal}>
-            {synthese.total7Jours} consommation{synthese.total7Jours > 1 ? 's' : ''} notée
-            {synthese.total7Jours > 1 ? 's' : ''}.
-          </p>
-          <div className={styles.syntheseTranches}>
-            {TRANCHE_ORDER.map((tranche) => (
-              <div key={tranche} className={styles.trancheItem}>
-                <span className={styles.trancheLabel}>{TRANCHE_LABELS[tranche]}</span>
-                <span className={styles.trancheValeur}>{synthese.parTranche[tranche]}</span>
-              </div>
-            ))}
-          </div>
-          {synthese.topContextes.length > 0 && (
-            <p className={styles.syntheseContextes}>
-              Contextes les plus fréquents :{' '}
-              {synthese.topContextes
-                .map((c) => `${c.libelle} (${c.count})`)
-                .join(' · ')}
-            </p>
-          )}
-        </div>
       )}
 
       <div className={styles.listHead}>
@@ -247,9 +273,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
           ))}
       </div>
 
-      {triees.length === 0 ? (
-        <p className={styles.empty}>Aucune entrée pour l'instant. Ajoutez votre première consommation ci-dessus.</p>
-      ) : (
+      {triees.length === 0 ? null : (
         <ul className={styles.list}>
           {triees.map((entry) => (
             <li key={entry.id} className={`${styles.entry} card`}>
