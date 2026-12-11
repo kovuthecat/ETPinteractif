@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P6/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "6fab1304693f8992a9e7dde00ff4ec4b99a1eae67af5b0492099c3820e8d2954",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-11-prompt-openevidence-app-patient-L3-ajouts.md"
+  ],
+  "date": "2026-12-11T11:28:42.116Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7947
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3710
+    }
+  ]
+}
