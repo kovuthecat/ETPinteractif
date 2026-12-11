@@ -11,9 +11,22 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## À planifier (arbitré le 2026-12-10)
-- [ ] Écrans existants de l'app patient revus selon la maquette (`docs/patient/BRIEF.md`, Feuille de route) : Aujourd'hui, question repliée, sommaire de Comprendre, Mon parcours « tendance d'abord » · `/nouveau-plan` · modèle: Opus, effort: high
-- [ ] P7 — code de L3 « Tenir » (app patient) : entrées = `docs/patient/L3-tenir.md`, `docs/patient/L3-tenir-ajouts.md`, choix de maquette dans `docs/patient/BRIEF.md`, réponses de la vague 2 de P6 (G1 du complément, barème des niveaux) · `/nouveau-plan` · modèle: Opus, effort: high
+## Plan P7 — app patient : écrans existants refaits, puis L3 « Tenir » (avancement : `plans/P7/index.md`)
+- P7/S1 — Aujourd'hui resserré, question de test repliée (T1-T2) · → plans/P7/S1.md
+- P7/S2 — Comprendre s'ouvre sur un sommaire (T1) · → plans/P7/S2.md
+- P7/S3 — Mon parcours : la tendance d'abord (T1) · → plans/P7/S3.md
+- P7/S4 — Textes validés à la G1 reportés dans le code (T1-T2) · → plans/P7/S4.md
+- P7/S5 — Jalons de l'arrêt corrigés et partagés, numéros d'aide vérifiés (T1-T3) · → plans/P7/S5.md
+- P7/S6 — L'objectif déclaré : données et calculs (T1-T2) · → plans/P7/S6.md
+- P7/S7 — Gestes, points, niveaux et victoires : les règles (T1-T2) · → plans/P7/S7.md
+- P7/S8 — Choisir et changer son objectif (T1-T2) · → plans/P7/S8.md
+- P7/S9 — Mon parcours selon l'objectif (T1-T2) · → plans/P7/S9.md
+- P7/S10 — Aujourd'hui : la semaine, le jour choisi, le rappel (T1) · → plans/P7/S10.md
+- P7/S11 — Le parcours d'une envie (T1-T2) · → plans/P7/S11.md
+- P7/S12 — Un défi à la fois ; le compagnon après un écart (T1-T2) · → plans/P7/S12.md
+- P7/S13 — Le point du jour (T1) · → plans/P7/S13.md
+- P7/S14 — Mes victoires, mon niveau, ce que j'ai remarqué (T1-T2) · → plans/P7/S14.md
+- P7/S15 — L'accueil composé, et la passe d'ensemble (T1-T2) · → plans/P7/S15.md
 
 ## Revue du plan P5 (clos 2026-12-11) — 0 bloquant, backlog versé
 - [ ] Maquette L3 : CSS et script de copie dupliqués depuis `L3-tenir.html` (`design/maquettes/L3-tenir-etats.html`) ; police Google Fonts (réseau), à ne pas reprendre dans l'app · modèle: Sonnet, effort: low
@@ -36,8 +49,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Revue du plan P6 (clos 2026-12-11) — backlog versé
 - [ ] `docs/patient/L3-tenir.md` l. 228-236 : l'exemple d'économies fixe « par mois » alors que la ligne suivante renvoie le mode de calcul au plan du code ; retour à la ligne l. 232-233 décousu · modèle: Sonnet, effort: low
-- [ ] `docs/patient/BRIEF.md` (choix n° 1) : la maquette dit « Passer », le doc d'autorité §A point 4 dit « Plus tard » ; libellé à l'écran à trancher au plan du code · modèle: Sonnet, effort: low
-- [ ] `docs/patient/L3-tenir.md` l. 286-294 : la fréquence « au plus une fois par mois » est-elle une valeur validée ou un seuil ? À clarifier quand Thibault fixera les seuils · modèle: Opus, effort: medium
 - [ ] `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` l. 1b : le verdict « identique » de la ligne 1 an ne porte que sur l'infarctus ; un verdict par phrase serait plus net · modèle: Sonnet, effort: low
 - [ ] Q2 OpenEvidence (`docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md`) ne répond pas aux sous-questions 3 (entourage), 4 (tabac à rouler), 5 (SFT et HAS sous substituts) ; la 2 n'a qu'une synthèse. Requête complémentaire à décider, ou ne pas citer ces points · modèle: Sonnet, effort: low
 
