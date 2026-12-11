@@ -12,7 +12,6 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
 ## Revue du plan P7 (clos 2026-12-11) — 0 bloquant, backlog versé
-- [ ] Câbler la règle `ecart-apres-arret` dans `Compagnon.tsx` (`lirePropositions` doit recevoir `objectif` et `dateArret`, sinon la règle reste inerte) · modèle: Sonnet, effort: low
 - [ ] `totalPoints` (`progression/points.ts`) baisse si `journeesSansTabac` redescend : poser un plancher pour tenir « jamais un point retiré » · modèle: Sonnet, effort: medium
 - [ ] Revérifier mot à mot les citations des numéros d'aide (`docs/evidence-tabac/2026-12-11-sources-officielles-numeros-aide.md`, extraction par modèle) avant recopie dans l'app · modèle: Sonnet, effort: low
 - Mineurs de P7 (S1 à S15), N1 non joués, textes « à revalider » → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`

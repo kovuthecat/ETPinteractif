@@ -145,7 +145,12 @@ export default function Aujourdhui({
       </div>
       {/* Ce que le compagnon met en avant ; ne rend rien quand il n'y a rien à proposer. */}
       <div className={styles.compagnon}>
-        <Compagnon onOuvrirFiche={onOuvrirFiche} onOuvrirOutil={onOuvrirOutil} />
+        <Compagnon
+          onOuvrirFiche={onOuvrirFiche}
+          onOuvrirOutil={onOuvrirOutil}
+          objectif={etat.objectif}
+          dateArret={etat.dateArret}
+        />
       </div>
       {/* Une question à la fois, tous tests confondus ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>
