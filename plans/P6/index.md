@@ -38,7 +38,7 @@ niveaux) sont l'entrée du plan suivant, qui portera le code de L3. Ce plan-ci n
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1-T2 | Réponses G1 et choix de maquette intégrés au doc | Opus | high | — | — | `docs/patient/L3-tenir.md` `docs/patient/BRIEF.md` | [ ] |
+| [S1](S1.md) | T1-T2 | Réponses G1 et choix de maquette intégrés au doc | Opus | high | — | — | `docs/patient/L3-tenir.md` `docs/patient/BRIEF.md` | [x] 2026-12-11 |
 | [S2](S2.md) | T1 | Sources publiques : jalons, écologie, pages à rouvrir | Sonnet | high | — | — | `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` | [ ] |
 | [S3](S3.md) | T1-T2 | Deux requêtes OpenEvidence | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-11-prompt-openevidence-app-patient-L3-ajouts.md` `docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q1.md` `docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md` | [ ] |
 | [S4](S4.md) | T1 | Complément au doc d'autorité : les huit ajouts | Opus | high | — | S1, S2, S3 | `docs/patient/L3-tenir-ajouts.md` `docs/patient/L3-tenir.md` | [ ] |
