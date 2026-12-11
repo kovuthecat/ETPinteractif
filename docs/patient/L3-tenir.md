@@ -1,7 +1,12 @@
 # L3 « Tenir » — doc d'autorité (app patient sevrage)
 
-> **Statut : brouillon soumis à la gate G1 (relecture clinique de Thibault). Aucun texte au code
-> avant validation.** Rédigé le 2026-12-11 (plan P5, session S1) à partir d'un rapport OpenEvidence
+> **Statut : validé à la gate G1 le 2026-12-11 (réponses en fin de doc, reportées dans les
+> sections).** Restent ouverts : la formulation du renvoi vers un professionnel pour l'arrêt et la
+> préparation (réponse n° 3), la lecture de la page Tabac Info Service des jalons (réponse n° 11), les
+> seuils du rappel de l'arrêt (réponse n° 8). Complément pour les ajouts du 2026-12-11 :
+> `docs/patient/L3-tenir-ajouts.md` (P6/S4).
+>
+> Rédigé le 2026-12-11 (plan P5, session S1) à partir d'un rapport OpenEvidence
 > brut, non retouché, recoupé avec les sources françaises déjà lues pour L2.
 >
 > Sources :
@@ -74,13 +79,14 @@ réellement sans tabac » et il faut « les rattacher au compteur « depuis votr
 d'arrêt**, et une cigarette notée ne la change pas. Après un écart, la frise montrerait donc comme
 « passés » des jalons comme « 24 heures : le monoxyde de carbone est totalement éliminé », qui ne sont
 plus vrais ce jour-là. Je ne corrige pas ce choix : il protège la personne d'un compteur qui punit, et
-c'est à toi de dégeler ou non. Options à l'arbitrage n° 10 (§Z).
+c'est à toi de dégeler ou non. Tranché (G1, n° 10) : la frise reste ancrée sur la date d'arrêt, avec
+en tête la phrase « Ces repères décrivent ce qui se passe quand on ne fume plus. » (§D point 3).
 
 ### Le reste
 
 | # | Constat | Conséquence pour L3 |
 | --- | --- | --- |
-| 1 | **Les essais positifs ont été menés avec un soignant ; l'app s'utilise seule.** L'effet « réduire avec des substituts aide à arrêter plus tard » vient d'essais où « la plupart comportaient un soutien et un suivi réguliers, et on ignore si l'effet persiste sans contact » (rapport §3 [7]) ; la réduction semble plus efficace avec un soutien comportemental qu'avec du matériel d'auto-assistance (rapport §3 [19]). Sans aide, aucune preuve randomisée (rapport §3 [9][20-21]). La HAS demande que la réduction soit « accompagnée d'un soutien thérapeutique par un professionnel de santé » (FR D1 p. 37 (B)). | L'app ne promet rien sur l'arrêt ultérieur sans renvoyer vers un professionnel (§B, arbitrage n° 3). Les taux des essais ne s'affichent pas. |
+| 1 | **Les essais positifs ont été menés avec un soignant ; l'app s'utilise seule.** L'effet « réduire avec des substituts aide à arrêter plus tard » vient d'essais où « la plupart comportaient un soutien et un suivi réguliers, et on ignore si l'effet persiste sans contact » (rapport §3 [7]) ; la réduction semble plus efficace avec un soutien comportemental qu'avec du matériel d'auto-assistance (rapport §3 [19]). Sans aide, aucune preuve randomisée (rapport §3 [9][20-21]). La HAS demande que la réduction soit « accompagnée d'un soutien thérapeutique par un professionnel de santé » (FR D1 p. 37 (B)). | L'app ne promet rien sur l'arrêt ultérieur sans renvoyer vers un professionnel (§B ; renvoi étendu aux trois objectifs, tranché G1 n° 3 : §A, §C, §D). Les taux des essais ne s'affichent pas. |
 | 2 | **Les cohortes portent sur de gros fumeurs** (15 cigarettes ou plus par jour, réduction de moitié ou plus) : pour qui fume déjà peu, aucune donnée ne montre qu'un passage de 5 à 2 cigarettes réduise le risque, et les données sur les très faibles consommations plaident même contre (rapport, « Transpositions hasardeuses » [1-2][12-13]). Ces études reposent sur une consommation déclarée, avec un biais de sélection probable (même section [3]). | Aucune phrase ne relie un nombre de cigarettes à la santé, dans un sens ou dans l'autre. Le chiffre reste un comportement. |
 | 3 | **Le tabac à rouler n'a pas été étudié** : les cohortes portent sur des cigarettes manufacturées (rapport, « Transpositions hasardeuses »). | La question hebdomadaire compte les roulées comme les autres (§B), sans rien en dire de plus. |
 | 4 | **Les passages du rapport sur la HAS, les RCP français et Tabac Info Service ne portent pas de référence** (rapport §4, paragraphes « HAS 2014 », « RCP français » ; §6 pour les jalons « Tabac Info Service / OMS », qui viennent du prompt). | Recoupés un à un au §I. Ce qui ne s'y retrouve pas est marqué « non recoupé ». |
@@ -115,7 +121,8 @@ Source : décision (§0 n° 1 et 2) ; rapport §7, §8 ; FR D1 p. 23 (AE).
    - « J'ai arrêté » — « Je ne fume plus depuis une date. »
 
    L'ordre suit la HAS (l'arrêt d'abord, la réduction ensuite) plutôt que l'ordre de la décision, qui
-   se lit comme une échelle (diminuer, puis préparer, puis arrêter). Arbitrage n° 9.
+   se lit comme une échelle (diminuer, puis préparer, puis arrêter). Tranché (G1, n° 9) : je prépare
+   un arrêt, je diminue, j'ai arrêté.
 4. **Le bouton pour passer** : « Plus tard ». Phrase dessous : « Cette question reviendra. Vous pouvez
    aussi répondre dans Mon parcours. »
 5. **Juste après la réponse** :
@@ -126,6 +133,13 @@ Source : décision (§0 n° 1 et 2) ; rapport §7, §8 ; FR D1 p. 23 (AE).
    - « J'ai arrêté » → « Depuis quand ? », aujourd'hui par défaut (décision).
 6. Aucune réponse n'est présentée comme meilleure qu'une autre, et aucune ne verrouille quoi que ce
    soit.
+7. **Le renvoi vers un professionnel, au choix de l'objectif, quel qu'il soit** (tranché G1, n° 3) :
+   présenté comme un outil de plus, jamais comme une condition.
+   - « Je diminue » → la phrase de §B point 4, sourcée (FR D1 p. 37 (B)).
+   - « Je prépare un arrêt » et « J'ai arrêté » → « Un suivi par un professionnel renforce les chances
+     de succès : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien. »
+     **Formulation à confirmer** : source pour l'arrêt et la préparation en cours (P6/S4) ; à défaut,
+     « un suivi peut aider ».
 
 ### Non affichable
 
@@ -203,7 +217,16 @@ Source : rapport §1, §2, §4, §5, §7 ; FR D1 p. 37-38 ; RCP § 2 ; décision
   sa date : « le 2 décembre ». Le chiffre de départ porte la date du choix de l'objectif.
 - Si le chiffre de la semaine est plus bas que celui du départ, une ligne de plus : « 6 cigarettes de
   moins par jour qu'au départ ». S'il est égal ou plus haut : rien de plus que les deux chiffres, ni
-  « + 3 », ni couleur d'alerte. Arbitrage n° 7.
+  « + 3 », ni couleur d'alerte. Tranché (G1, n° 7) : une seule phrase, neutre, et cette ligne
+  seulement quand le chiffre a baissé.
+- **Les économies en euros** (tranché G1, n° 5), calculées depuis les chiffres déclarés : la
+  différence entre le chiffre de départ et celui de la semaine, au prix que la personne a donné. Par
+  exemple (15 puis 9 par jour, paquet de 20 donné à 12,50 €) : « Au rythme de cette semaine, environ
+  110 € de moins par mois qu'au départ. » Comme la ligne « cigarettes de moins », elle ne s'affiche
+  que si le chiffre de la semaine est plus bas que celui du départ : jamais un montant négatif ni une
+  alerte. Le chiffre reste un comportement converti
+  en euros : jamais un pourcentage, jamais un bénéfice santé. Le mode de calcul (période affichée,
+  cumul ou non) est au plan du code.
 - Un compteur : « 4 journées sans tabac », sous-titre « depuis le 18 novembre » (date du choix de
   l'objectif). Il ne baisse jamais.
 - Définition, une fois, sous le compteur : « Une journée sans tabac : du lever au coucher, aucune
@@ -241,10 +264,13 @@ la personne le demande (rapport §7, demander la permission) :
   notice le dit, et votre pharmacien aussi. » (FR D1 p. 37 note 12 ; RCP § 2) — sans nommer la forme,
   puisque HAS et RCP divergent sur le spray.
 - La phrase de renvoi demandée par la HAS : « Diminuer avec des substituts se fait mieux accompagné :
-  parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien. » Arbitrage n° 3 (où la
-  placer).
+  parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien. » Tranché (G1, n° 3) : elle
+  s'affiche **au choix de l'objectif (§A point 7) et dans ce bloc substituts**. Le renvoi vaut pour
+  les trois objectifs (§A, §C, §D), comme un outil de plus (« un suivi par un professionnel renforce
+  les chances de succès »), plus comme une condition de la réduction.
 - Un lien vers le protocole de L2 (« Bien utiliser mes substituts ») pour les signes et l'ajustement.
-  Une règle de l'ajustement pose problème à qui diminue : arbitrage n° 6.
+  Tranché (G1, n° 6) : la règle de l'ajustement devient, pour tous, « si vous fumez plus que vous ne
+  le souhaitez » (§H, `modulation.ts` l. 257).
 - Enceinte : le renvoi existant de L2 suffit (« les substituts sont possibles et préférables à la
   cigarette ; le choix et le réglage se font avec une sage-femme ou un médecin »). La HAS ajoute que la
   réduction pendant la grossesse s'accompagne de compensation et « doit donc être accompagnée » (FR D1
@@ -257,15 +283,21 @@ la personne le demande (rapport §7, demander la permission) :
   « Préparer un arrêt » · « Pas maintenant ».
 - « Pas maintenant » la fait taire au moins un mois **[seuil inventé]**, sans un mot de plus.
 - En permanence, dans Mon parcours, un lien discret : « Changer d'objectif ».
-- Seuils et déclencheur : arbitrage n° 8.
+- Tranché (G1, n° 8) : après des journées sans tabac déclarées, au plus une fois par mois, « Pas
+  maintenant » la fait taire. Les seuils (nombre de journées, délai de silence) restent à fixer par
+  Thibault : les trois **[seuil inventé]** ci-dessus ne sont pas encore des valeurs validées.
 
 ### Ce qui ne s'affiche pas
 
-- Aucun jalon, aucune frise, aucun « bénéfice » d'aucune sorte pour qui diminue (décision).
+- Aucun jalon, aucune frise, aucun bénéfice santé d'aucune sorte pour qui diminue (décision). Les
+  économies en euros du point 1 ne sont pas un bénéfice santé : elles convertissent un comportement
+  (G1 n° 5).
 - Aucune phrase sur le goût, l'odorat, le souffle ou la toux pour qui diminue (rapport §6).
 - Aucun pourcentage, même « − 40 % de cigarettes » (décision ; rapport §5).
-- Aucune courbe, aucune liste des chiffres semaine après semaine (arbitrage n° 4).
-- Aucune réaction qui juge le sens du chiffre (« bravo », « attention ») (arbitrage n° 7).
+- Aucune courbe, aucune liste des chiffres semaine après semaine (tranché G1, n° 4 : la règle de
+  `carnetSynthese.ts` ne vaut que pour le carnet ; le repère montre deux chiffres, départ et semaine,
+  sans courbe ni historique).
+- Aucune réaction qui juge le sens du chiffre (« bravo », « attention ») (tranché G1, n° 7).
 - Aucune phrase « quelques cigarettes, ce n'est pas grave », ni son contraire chiffré.
 - Aucune forme de substitut conseillée, aucune dose, aucun délai de notice.
 
@@ -302,7 +334,8 @@ préparation) ; rapport §8 ; FR D1 p. 21-23, p. 30 ; FR D15 ; outils existants
 - **Préparer ses plans « si… alors… »** : « la technique la mieux démontrée du sevrage comportemental »
   (`outils.ts`, rapport du 2026-07-10). **Étayé.**
 - **Prévenir l'entourage** : **aucune source** dans les documents lus pour le projet (ni le rapport, ni
-  la HAS telle que lue, ni le rapport du 2026-07-10). C'est du **jugement**, à dire tel quel.
+  la HAS telle que lue, ni le rapport du 2026-07-10). C'est du **jugement**, à dire tel quel,
+  conservé par décision du 2026-12-11 (G1 n° 12).
 
 ### Ce que j'en retiens **[proposition]**
 
@@ -313,7 +346,8 @@ préparation) ; rapport §8 ; FR D1 p. 21-23, p. 30 ; FR D15 ; outils existants
      voulez. » (HAS, FR D1 p. 30 (B))
 2. **Diminuer d'abord, ou pas** : « Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux
    se font. » (rapport §8 ; L2 §D) Le chiffre hebdomadaire de §B est **proposé, pas demandé** : un lien
-   « Suivre mes cigarettes jusqu'à la date » l'active. Arbitrage n° 2.
+   « Suivre mes cigarettes jusqu'à la date » l'active. Tranché (G1, n° 2) : date et défis ; chiffre
+   hebdomadaire proposé, activé par la personne.
 3. **Les défis de préparation**, un à la fois (choix de maquette n° 9), chacun renvoyant à un outil
    existant quand il y en a un — liste au §F.
 4. **Le jour venu**, une carte sur Aujourd'hui : « C'est le jour que vous aviez choisi. » Trois
@@ -323,6 +357,10 @@ préparation) ; rapport §8 ; FR D1 p. 21-23, p. 30 ; FR D15 ; outils existants
    arrêter le… ».
 6. **Ce qui ne s'affiche pas** : aucun jalon, aucune promesse de bénéfice, aucun compte à rebours en
    heures, aucune phrase qui presse (« plus que 2 jours ! »).
+7. **Le renvoi vers un professionnel** (tranché G1, n° 3), au choix de cet objectif (§A point 7) :
+   « Un suivi par un professionnel renforce les chances de succès : parlez-en à un médecin, une
+   sage-femme, un infirmier ou un pharmacien. » **Formulation à confirmer** : source pour l'arrêt et
+   la préparation en cours (P6/S4) ; à défaut, « un suivi peut aider ».
 
 ### Chiffres non affichables
 
@@ -330,10 +368,11 @@ RR 1,01 ; tout délai de pré-traitement par patch.
 
 ### Ce qui relève du jugement
 
-Le contenu entier de cet état est une hypothèse de Claude, que la décision laisse à confirmer
-(`OPEN` n° 2). Seuls la date (HAS) et l'équivalence « diminuer d'abord ou non » (rapport §8) sont
-sourcés ; l'écran du jour venu, la date passée et « prévenir l'entourage » sont des choix de
-conception.
+Le contenu de cet état était une hypothèse de Claude, que la décision laissait à confirmer
+(`OPEN` n° 2) ; la G1 l'a retenue, chiffre hebdomadaire proposé et non demandé (n° 2). Seuls la date
+(HAS) et l'équivalence « diminuer d'abord ou non » (rapport §8) sont sourcés ; l'écran du jour venu,
+la date passée et « prévenir l'entourage » sont des choix de conception, ce dernier conservé sans
+source par décision du 2026-12-11 (G1 n° 12).
 
 ## D. « J'ai arrêté » : les jalons
 
@@ -360,19 +399,27 @@ revalider (Thibault) — source : Tabac Info Service / OMS », texte à ne pas r
 1. **Les textes restent mot pour mot** : ils sont validés pour la consultation, et le rapport n'en
    contredit aucun pour l'arrêt ; il en confirme deux, en nuance un (l'AVC), et ne dit rien des autres.
    La seule source que le code leur attribue (Tabac Info Service / OMS) n'a jamais été ouverte : à lire
-   avant le plan du code (§Z, « Ce qui reste à chercher »). Arbitrage n° 11.
+   avant le plan du code (§Z, « Ce qui reste à chercher »). Tranché (G1, n° 11) : mot pour mot, après
+   lecture de la page Tabac Info Service avant le code (relevé en cours, P6/S2).
 2. **La frise de l'app patient prend le texte commun de chaque jalon** (`texte`), pas les textes par
    zone (`textesParZone`), qui sont sans source.
 3. **Une ligne en tête de la frise**, pour l'écart (critère 3, §1) : « Ces repères décrivent ce qui se
-   passe quand on ne fume plus. » Arbitrage n° 10.
+   passe quand on ne fume plus. » Tranché (G1, n° 10) : la frise reste ancrée sur la date d'arrêt,
+   avec cette phrase en tête.
 4. **Contrainte pour le code** : l'app patient **ne peut pas importer** `data.ts` (ce fichier de la
    consultation n'est pas dans la liste figée de `src/patient/grapheImports.test.ts`). Pour qu'une
    correction se fasse une seule fois pour les deux (principe du brief), les jalons doivent passer dans
    le contenu partagé `src/content/tabac/`, d'où la consultation les lirait aussi. C'est au plan du
    code de le prévoir ; aucun texte ne change en chemin.
 5. **Les économies en euros** (maquette L3, planche 2) supposent que la personne donne ses propres
-   chiffres (cigarettes par jour, prix) ; elles ne sont pas un jalon de santé. Qui les voit :
-   arbitrage n° 5.
+   chiffres (cigarettes par jour, prix) ; elles ne sont pas un jalon de santé. Tranché (G1, n° 5) :
+   « j'ai arrêté », et aussi « je diminue », calculées depuis le chiffre déclaré (§B point 1). La
+   réponse ne dit rien de « je prépare un arrêt » quand le chiffre hebdomadaire y est activé (G1
+   n° 2) : non tranché, à poser avec les arbitrages du complément (P6/S4).
+6. **Le renvoi vers un professionnel** (tranché G1, n° 3), au choix de cet objectif (§A point 7) :
+   « Un suivi par un professionnel renforce les chances de succès : parlez-en à un médecin, une
+   sage-femme, un infirmier ou un pharmacien. » **Formulation à confirmer** : source pour l'arrêt et
+   la préparation en cours (P6/S4) ; à défaut, « un suivi peut aider ».
 
 ### Chiffres non affichables
 
@@ -448,7 +495,7 @@ bénéfice santé et sa source n'est pas française.
 | Ses plans « si… alors… » | « Écrire trois plans « si… alors… » pour mes moments difficiles. » | Démontré (rapport du 2026-07-10) | « Mes plans si… alors… » |
 | Prévoir ses substituts | « En parler à un pharmacien ou un médecin, et les avoir chez moi avant la date. » | FR D1 p. 21 (A) ; FR D15 (extrait) | Protocole de L2 |
 | Faire place nette | « La veille, ranger cendriers et briquets hors de vue. » | Experts (rapport du 2026-07-10) | « Faire place nette » |
-| Prévenir l'entourage | « Dire à un proche que j'arrête, et quand. » | **Aucune source lue : jugement** | « Ma phrase de refus » |
+| Prévenir l'entourage | « Dire à un proche que j'arrête, et quand. » | **Aucune source lue : jugement, conservé par décision du 2026-12-11** (G1 n° 12) | « Ma phrase de refus » |
 
 **J'ai arrêté** — les défis de la maquette L3 (planche 3), chacun adossé à un outil existant :
 
@@ -502,8 +549,12 @@ Relevé du 2026-12-10 revérifié ligne à ligne dans le code le 2026-12-11 (rec
 `src/content/tabac/`, puis lecture des trois outils interactifs). Les propositions remplacent
 « arrêter » par une formule valable pour tous, sans jamais rien dire de faux à qui a arrêté.
 
-Colonne « Où » : **P** = app patient seule ; **P+C** = affiché aussi en consultation (arbitrage n° 1) ;
-**C** = consultation seule (fiche imprimée, livret).
+Colonne « Où » : **P** = app patient seule ; **P+C** = affiché aussi en consultation ; **C** =
+consultation seule (fiche imprimée, livret). Tranché (G1, n° 1) : les lignes P+C et C sont réécrites
+une fois pour les deux.
+
+Tranché (G1, n° 13) : le tableau est validé ligne à ligne, recommandations comprises ; un « inchangé
+proposé » vaut donc « inchangé ».
 
 ### App patient seule
 
@@ -521,11 +572,11 @@ Colonne « Où » : **P** = app patient seule ; **P+C** = affiché aussi en cons
 | `src/patient/profil/MonProfil.tsx` l. 26 | « Votre envie d'arrêter, aujourd'hui. » | **Inchangé proposé**, même motif. | P |
 | `src/content/tabac/modulation.ts` l. 283 | « Une cigarette fumée sous substituts n'arrête pas la tentative : on garde ses substituts et on continue. » | « Une cigarette fumée sous substituts n'est pas une raison de les retirer : on les garde et on continue. » | P |
 | `src/content/tabac/modulation.ts` l. 306 | « … On en tire des leçons et on s'adapte pour l'arrêt suivant. » | « … On en tire des leçons et on s'adapte pour la suite. » | P |
-| `src/content/tabac/modulation.ts` l. 257 | « Si l'envie de fumer persiste, ou si des cigarettes sont encore fumées, sans signe d'excès : augmentez d'un quart ou d'un demi-patch. … » | **Arbitrage n° 6** : pour qui diminue, « des cigarettes encore fumées » est voulu, et la règle pousserait à augmenter jusqu'à l'arrêt. Proposition : « Si l'envie de fumer persiste, ou si vous fumez plus que vous ne le souhaitez, sans signe d'excès : … » (HAS : adapter le dosage « pour atteindre leur objectif de diminution et d'arrêt », FR D1 p. 38 (AE)). | P |
+| `src/content/tabac/modulation.ts` l. 257 | « Si l'envie de fumer persiste, ou si des cigarettes sont encore fumées, sans signe d'excès : augmentez d'un quart ou d'un demi-patch. … » | **Tranché (G1, n° 6)** : pour qui diminue, « des cigarettes encore fumées » est voulu, et la règle pousserait à augmenter jusqu'à l'arrêt. Proposition : « Si l'envie de fumer persiste, ou si vous fumez plus que vous ne le souhaitez, sans signe d'excès : … » (HAS : adapter le dosage « pour atteindre leur objectif de diminution et d'arrêt », FR D1 p. 38 (AE)). | P |
 | `src/content/tabac/modulation.ts` l. 132 | « … dans les jours qui suivent l'arrêt. » | **Inchangé** : c'est bien l'arrêt qui change l'effet de ces médicaments. Pour une diminution, aucune source lue (§Z, « Ce qui reste à chercher »). | P |
 | `src/patient/compagnon/fiches.ts` l. 84 (titre) | « Après une cigarette » | « Un écart après l'arrêt » (corps inchangé : il parle d'une tentative, la règle ne la propose qu'à qui a arrêté, §G). | P |
 
-### Affichés aussi en consultation (arbitrage n° 1)
+### Affichés aussi en consultation (tranché G1, n° 1 : réécrits une fois pour les deux)
 
 `src/content/tabac/outils.ts` porte la consigne « ne pas reformuler `principe` / `proposition` /
 `consigneFiche` sans repasser par le plan » : chaque ligne ci-dessous est une demande en ce sens.
@@ -564,9 +615,9 @@ FR (et au fichier RCP). **Elles priment sur le rapport quand elles divergent.**
 
 | Rapport | Sources françaises | Verdict | Conséquence |
 | --- | --- | --- | --- |
-| §4 : la HAS présente la réduction avec TNS comme une étape possible vers l'arrêt, « non comme un objectif en soi » ; l'arrêt complet reste l'objectif | « une étape possible vers l'objectif principal qui est l'arrêt » (FR D1 p. 37 (B)) ; « Dans un premier temps, l'arrêt immédiat est recommandé » (FR D1 p. 23 (AE)) | **Confirmé** | Rappel de l'arrêt (§B point 5) ; ordre des réponses de la carte (§A, arbitrage n° 9). |
+| §4 : la HAS présente la réduction avec TNS comme une étape possible vers l'arrêt, « non comme un objectif en soi » ; l'arrêt complet reste l'objectif | « une étape possible vers l'objectif principal qui est l'arrêt » (FR D1 p. 37 (B)) ; « Dans un premier temps, l'arrêt immédiat est recommandé » (FR D1 p. 23 (AE)) | **Confirmé** | Rappel de l'arrêt (§B point 5) ; ordre des réponses de la carte (§A, tranché G1 n° 9). |
 | (même passage) | « Si l'arrêt ne peut pas être obtenu, la réduction de la consommation par l'utilisation de TNS peut être maintenue aussi longtemps que nécessaire » (FR D1 p. 37 (B)) | **Nuance** : la HAS admet une réduction durable sous substituts | « Je diminue » comme état durable est compatible avec la HAS, **sous substituts**. |
-| (absent du rapport) | La réduction « doit être accompagnée d'un soutien thérapeutique par un professionnel de santé » (FR D1 p. 37 (B) ; message clé 7, p. 7) | **Ajout** | Phrase de renvoi (§B point 4), arbitrage n° 3. |
+| (absent du rapport) | La réduction « doit être accompagnée d'un soutien thérapeutique par un professionnel de santé » (FR D1 p. 37 (B) ; message clé 7, p. 7) | **Ajout** | Phrase de renvoi (§B point 4), tranché G1 n° 3 (renvoi étendu aux trois objectifs, §A point 7). |
 | (absent du rapport) | « il est toujours préférable d'utiliser des TNS afin de réduire son niveau de consommation plutôt que de continuer à fumer les mêmes quantités » (FR D1 p. 37 (B)) | **Ajout** | Appuie le bloc « substituts pendant qu'on fume encore » (§B). |
 | §2 : les TNS « pourraient limiter » la compensation, données peu nombreuses | « Ce phénomène peut être évité en recourant à des TNS » (FR D1 p. 37) ; « l'utilisation des TNS aide à éviter le phénomène de compensation » (B) | **Divergence, la HAS prime** | « Les substituts aident à éviter cela » (§B point 3). Le rapport reste une raison de ne pas écrire « évitent ». |
 | §3 : réduire avec TNS augmente l'arrêt ultérieur | « augmente les chances d'arrêt à long terme » (FR D1 p. 37 (B)) | **Confirmé**, sans chiffre | Phrase qualitative (§B point 4). |
@@ -579,7 +630,7 @@ FR (et au fichier RCP). **Elles priment sur le rapport quand elles divergent.**
 | §4 : message « parlez-en à un pharmacien, un médecin, une sage-femme ou un infirmier » | Prescripteurs : médecins, sages-femmes, infirmiers, chirurgiens-dentistes, masseurs-kinésithérapeutes ; le pharmacien conseille (FR D6, D7) | **Confirmé** | Liste de la phrase de renvoi (§B). |
 | §4 : signes de sous-dosage et de surdosage (« envies fortes, irritabilité » / « nausées, palpitations, maux de tête ») | Listes de la HAS (FR D1 p. 22 (B)) | **Confirmé** ; L2 reprend déjà les listes HAS | Renvoi au protocole de L2. |
 | §1 : réduire ne protège pas comme arrêter | « n'entraîne pas l'annulation des risques de morbidité liée au tabagisme » (FR D1 p. 37) | **Confirmé**, sans chiffre | Phrase du bloc replié (§B point 3). |
-| §6 : jalons « Tabac Info Service / OMS » | Aucune page de jalons dans le fichier FR | **Non recoupé** | §D, arbitrage n° 11 ; recherche à faire. |
+| §6 : jalons « Tabac Info Service / OMS » | Aucune page de jalons dans le fichier FR | **Non recoupé** | §D, tranché G1 n° 11 ; recherche à faire. |
 | (absent du rapport, pour §C) | « Conseiller au patient de fixer une date d'arrêt » (FR D1 p. 30 (B)) ; TNS en première intention (FR D1 p. 21 (A)) ; patchs posés la veille de l'arrêt (FR D15, extrait) ; commencer avant la date : non trouvé dans la HAS (FR § 6) | **Ajout** | Défis de préparation (§C, §F). |
 | §5 : jours sans tabac, cigarettes par jour, première cigarette comme repères | Rien dans le fichier FR | **Non recoupé** | Repose sur le rapport seul. |
 | §7 : entretien motivationnel, domicile et voiture sans tabac | Rien dans le fichier FR | **Non recoupé** | Défis domicile et voiture marqués « non recoupé » (§F). |
@@ -588,6 +639,9 @@ FR (et au fichier RCP). **Elles priment sur le rapport quand elles divergent.**
 ## Z. Synthèse pour la gate G1
 
 ### Arbitrages demandés
+
+Tous tranchés le 2026-12-11, voir en fin de doc (« Décisions tranchées ») ; le tableau ci-dessous
+garde les options et les revers tels qu'ils ont été soumis.
 
 Chaque arbitrage a ses options ; ma recommandation est en gras, avec son revers.
 
@@ -613,8 +667,9 @@ HR et RR des cohortes et des essais ; « 1 à 5 » ou « 2 à 5 » cigarettes co
 de réduction, de compensation, d'effet indésirable ou d'arrêt (6,75 %, 8,7 %, 50 %…) ; « environ le
 double » ; nombre de sujets à traiter ; durées des essais ; délais des notices ; RR 1,01 ; tout risque
 chiffré lié à une réduction. Affichables : les chiffres que la personne donne elle-même (cigarettes par
-jour, journées sans tabac, date, prix si arbitrage n° 5) et la différence « X cigarettes de moins par
-jour ».
+jour, journées sans tabac, date, prix), la différence « X cigarettes de moins par jour » et les
+économies en euros qui en découlent, pour « j'ai arrêté » comme pour « je diminue » (G1 n° 5) : un
+comportement converti en euros, jamais un pourcentage.
 
 ### Qualité de la preuve, en une ligne par écran
 
@@ -631,7 +686,7 @@ jour ».
 ### Ce qui reste à chercher (aucune nouvelle requête posée : chaque question attend ton accord)
 
 1. **Page « bénéfices de l'arrêt » de Tabac Info Service**, et sa source OMS : le texte exact des dix
-   jalons, pour recouper `JALONS` mot pour mot (arbitrage n° 11). Recherche documentaire, pas une
+   jalons, pour recouper `JALONS` mot pour mot (G1 n° 11). Recherche documentaire, pas une
    requête OpenEvidence.
 2. **Délai de l'AVC après l'arrêt** : « Après combien d'années d'arrêt le risque d'AVC rejoint-il celui
    d'un non-fumeur ? Cinq ans, ou cinq à quinze ans selon les cohortes ? »
