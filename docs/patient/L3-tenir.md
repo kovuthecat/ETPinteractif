@@ -4,7 +4,9 @@
 > sections).** Restent ouverts : la formulation du renvoi vers un professionnel pour l'arrêt et la
 > préparation (réponse n° 3), la lecture de la page Tabac Info Service des jalons (réponse n° 11), les
 > seuils du rappel de l'arrêt (réponse n° 8). Complément pour les ajouts du 2026-12-11 :
-> `docs/patient/L3-tenir-ajouts.md` (P6/S4).
+> `docs/patient/L3-tenir-ajouts.md` (P6/S4, brouillon soumis à la G1). Il propose aussi la
+> formulation du renvoi (réponse n° 3) et confronte les jalons à la page Tabac Info Service
+> (réponse n° 11), dans son §R ; les points de « Ce qui reste à chercher » y sont repris un à un.
 >
 > Rédigé le 2026-12-11 (plan P5, session S1) à partir d'un rapport OpenEvidence
 > brut, non retouché, recoupé avec les sources françaises déjà lues pour L2.
@@ -694,22 +696,33 @@ comportement converti en euros, jamais un pourcentage.
 
 1. **Page « bénéfices de l'arrêt » de Tabac Info Service**, et sa source OMS : le texte exact des dix
    jalons, pour recouper `JALONS` mot pour mot (G1 n° 11). Recherche documentaire, pas une
-   requête OpenEvidence.
+   requête OpenEvidence. — **Levé** (P6/S2, E1 et E2 ; aucune source OMS trouvée) : voir
+   `L3-tenir-ajouts.md` §R et arbitrage n° 9.
 2. **Délai de l'AVC après l'arrêt** : « Après combien d'années d'arrêt le risque d'AVC rejoint-il celui
-   d'un non-fumeur ? Cinq ans, ou cinq à quinze ans selon les cohortes ? »
+   d'un non-fumeur ? Cinq ans, ou cinq à quinze ans selon les cohortes ? » — **Levé** (rapport Q2
+   et P6/S2 : de 2 à 15 ans selon les cohortes, 1 an sur les pages françaises) : voir
+   `L3-tenir-ajouts.md` §R et arbitrage n° 9.
 3. **Diminution et médicaments à réévaluer** : « Une réduction de la consommation, sans arrêt, modifie-t-
    elle le métabolisme de la clozapine, de l'olanzapine ou de la théophylline, et faut-il prévenir le
-   prescripteur ? » (`modulation.ts` l. 132 ne parle que de l'arrêt).
+   prescripteur ? » (`modulation.ts` l. 132 ne parle que de l'arrêt). — **Levé en partie** (rapport
+   Q2, synthèse seule, sources non françaises) : voir `L3-tenir-ajouts.md` §R et arbitrage n° 14.
 4. **Préparer un arrêt avec l'entourage** : « Informer ses proches de sa date d'arrêt, ou chercher leur
    soutien, augmente-t-il l'arrêt ? Que disent la HAS et la Société francophone de tabacologie ? »
+   — **Levé** (Tabac Info Service E24 conseille de prévenir ses proches ; Cochrane via le rapport
+   Q2 : renforcer le soutien du conjoint n'augmente pas l'arrêt) : voir `L3-tenir-ajouts.md` §R.
 5. **Société francophone de tabacologie sur la réduction** : position sur la réduction sous
-   substituts sans intention d'arrêter, et sur sa durée.
+   substituts sans intention d'arrêter, et sur sa durée. — **Reste à chercher** (non trouvée par
+   P6/S2 ni par le rapport Q2) : `L3-tenir-ajouts.md` §Z.
 6. **Tabac à rouler et compensation** : « La compensation et les risques diffèrent-ils pour le tabac à
-   rouler, et faut-il compter une roulée comme une cigarette ? »
+   rouler, et faut-il compter une roulée comme une cigarette ? » — **Levé en partie** (rapport Q2 :
+   pas moins dangereux ; le comptage reste sans réponse) : voir `L3-tenir-ajouts.md` §R et §Z.
 7. **Actualisation de la recommandation HAS** (note de cadrage de juin 2023) : publiée ou non ; elle
-   pourrait changer la place de la réduction.
+   pourrait changer la place de la réduction. — **Levé** (P6/S2, E20 à E22 : non publiée, la HAS
+   2014 reste la référence) : voir `L3-tenir-ajouts.md` §R.
 8. **Pages Tabac Info Service lues en extrait** (D14, D15) : à rouvrir avant de s'en servir comme
-   autorité (« fumer avec un patch n'est pas dangereux », « patchs posés la veille »).
+   autorité (« fumer avec un patch n'est pas dangereux », « patchs posés la veille »). — **Levé**
+   (P6/S2, E18 et E19, rouvertes en entier : les deux phrases confirmées) : voir
+   `L3-tenir-ajouts.md` §R.
 
 ## Décisions tranchées (gate G1, 2026-12-11)
 

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P6/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "d312fcf7afe4b145bb401cb7dde7b536b078d238d21f2091796231519458b49a",
+  "nonSuivis": [
+    "docs/patient/L3-tenir-ajouts.md"
+  ],
+  "date": "2026-12-11T12:06:28.239Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7498
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 4227
+    }
+  ]
+}
