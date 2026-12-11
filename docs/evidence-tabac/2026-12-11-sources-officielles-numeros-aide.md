@@ -13,6 +13,10 @@ Règle de lecture de ce fichier :
   extraction du texte de la page par un modèle, pas le HTML brut : les citations sont celles de
   l'extraction, **à revérifier mot à mot sur la page avant d'en recopier une dans l'app** (le sens,
   le numéro, la gratuité et les horaires ne sont pas en cause, la ponctuation peut l'être) ;
+- **relecture mot à mot du 2026-12-12** : les cinq pages citées ont été rouvertes dans un
+  navigateur et chaque citation de ce fichier comparée au texte de la page (texte du DOM, sans
+  extraction par un modèle). Toutes sont exactes, ponctuation et apostrophes comprises ; la réserve
+  ci-dessus est levée. Seul ajout : la phrase du 112 sur l'Union européenne, désormais citée ;
 - sources admises par le plan : site du 3114, ministère chargé de la santé, Santé publique France,
   Tabac Info Service ; une page d'un autre site public est notée **[repli]** ;
 - aucune donnée du projet ni d'un patient dans les requêtes.
@@ -64,8 +68,8 @@ les signes d'urgence de L2 (`src/content/tabac/modulation.ts`, `SIGNES_URGENCE`)
 - **Adresse [repli]** : même fiche, https://www.service-public.gouv.fr/particuliers/vosdroits/F33954
 - **Date de la page** : « Vérifié le 03 décembre 2026 »
 - **Le numéro et ce qu'il est** : « Dans tous les cas, vous pouvez aussi composer le 112. Vous serez
-  alors orienté vers le bon service selon votre cas. » (La page dit aussi qu'il est utilisable dans
-  tous les pays de l'Union européenne ; l'extraction n'en donne pas la phrase exacte : **non cité**.)
+  alors orienté vers le bon service selon votre cas. » Et : « Le 112 est utilisable dans tous les
+  pays de l'Union européenne. » (phrase relevée à la relecture du 2026-12-12).
 - **Gratuité** : « Tous les appels vers ces numéros sont gratuits et géolocalisés. »
 - **Horaires** : « Les services sont joignables 24 heures sur 24 et 7 jours sur 7. »
 - **Verdict** : **vérifié, sur une source de repli** (même réserve que pour le 15).
