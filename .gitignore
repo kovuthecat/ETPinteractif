@@ -34,3 +34,6 @@ test-results/
 
 # Marqueur local de vague parallèle (WORKFLOW.md §4b) — jamais versionné
 .claude/wave.lock
+
+# Copies isolées des sessions parallèles (workflow) : jamais des entrées du build
+.claude/worktrees/
