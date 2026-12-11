@@ -5,6 +5,7 @@ import Fiche from './compagnon/Fiche';
 import MesDonnees from './espaces/MesDonnees';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
+import MonObjectif from './objectif/MonObjectif';
 import EcranTest from './profil/EcranTest';
 import MonProfil from './profil/MonProfil';
 import PatientSubstituts from './substituts/PatientSubstituts';
@@ -16,8 +17,10 @@ import {
   changerEspace,
   etatOuAccueil,
   lireEtat,
+  ouvrirComprendre,
   ouvrirEspace,
   ouvrirFiche,
+  ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
   titrePage,
@@ -101,6 +104,7 @@ function PatientApp() {
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             onOuvrirParcours={() => aller('parcours')}
+            onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
           />
         )}
         {nav.espace === 'comprendre' &&
@@ -147,6 +151,8 @@ function PatientApp() {
         {nav.espace === 'parcours' &&
           (nav.test ? (
             <EcranTest test={nav.test} onBack={() => back(1)} />
+          ) : nav.monObjectif ? (
+            <MonObjectif vers={nav.vers} onBack={() => back(1)} />
           ) : nav.profil ? (
             <MonProfil
               onBack={() => back(1)}
@@ -159,6 +165,9 @@ function PatientApp() {
             <MonParcours
               onOuvrirDonnees={() => ouvrir({ donnees: true })}
               onOuvrirProfil={() => ouvrir({ profil: true })}
+              onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
+              onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+              onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
             />
           ))}
       </main>

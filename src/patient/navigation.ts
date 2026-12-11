@@ -8,6 +8,7 @@
 import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
 import { trouverFiche } from './compagnon/fiches';
 import { NOM_APP } from './identite';
+import { OBJECTIFS, type Objectif } from './objectif/objectif';
 import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
 
@@ -47,15 +48,40 @@ export interface Nav {
   profil?: boolean;
   /** Mon parcours : test passé en entier (passation ou résultat) ouvert. */
   test?: TestId;
+  /** Mon parcours : écran « Mon objectif » ouvert. */
+  monObjectif?: boolean;
+  /** « Mon objectif » : objectif ouvert d'emblée (un identifiant d'écran, pas une réponse). */
+  vers?: Objectif;
   idx: number;
 }
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
 export type SousEcran = Partial<
-  Pick<Nav, 'liste' | 'forme' | 'section' | 'fiche' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
+  Pick<
+    Nav,
+    | 'liste'
+    | 'forme'
+    | 'section'
+    | 'fiche'
+    | 'situation'
+    | 'outil'
+    | 'motivations'
+    | 'donnees'
+    | 'profil'
+    | 'test'
+    | 'monObjectif'
+    | 'vers'
+  >
 >;
 
+/** Un écran de Comprendre à ouvrir depuis un autre espace (liens des blocs de Mon parcours). */
+export type CibleComprendre = Partial<Pick<Nav, 'liste' | 'forme' | 'section' | 'fiche'>>;
+
 const TESTS: readonly TestId[] = ['cds', 'horn', 'qmat'];
+
+function estObjectif(x: unknown): x is Objectif {
+  return typeof x === 'string' && (OBJECTIFS as readonly string[]).includes(x);
+}
 
 function estTest(x: unknown): x is TestId {
   return typeof x === 'string' && (TESTS as readonly string[]).includes(x);
@@ -95,8 +121,12 @@ function normaliser(nav: Nav): Nav {
       if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil } : { espace, idx };
       return nav.outil ? { espace, idx, situation: nav.situation, outil: nav.outil } : { espace, idx, situation: nav.situation };
     case 'parcours':
-      // Un seul sous-écran à la fois : un test prime sur le profil, qui prime sur « Mes données ».
+      // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur le
+      // profil, qui prime sur « Mes données ».
       if (estTest(nav.test)) return { espace, idx, test: nav.test };
+      if (nav.monObjectif) {
+        return estObjectif(nav.vers) ? { espace, idx, monObjectif: true, vers: nav.vers } : { espace, idx, monObjectif: true };
+      }
       if (nav.profil) return { espace, idx, profil: true };
       return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
     default:
@@ -131,6 +161,9 @@ export function lireEtat(state: unknown): Nav | null {
     profil: s.profil === true ? true : undefined,
     // Identifiant de test inconnu : écarté, on retombe sur la racine de Mon parcours.
     test: estTest(s.test) ? s.test : undefined,
+    monObjectif: s.monObjectif === true ? true : undefined,
+    // Objectif inconnu : écarté, « Mon objectif » s'ouvre sans rien de pré-choisi.
+    vers: estObjectif(s.vers) ? s.vers : undefined,
   });
 }
 
@@ -151,7 +184,8 @@ export function estRacine(nav: Nav): boolean {
     !nav.motivations &&
     !nav.donnees &&
     !nav.profil &&
-    nav.test === undefined
+    nav.test === undefined &&
+    !nav.monObjectif
   );
 }
 
@@ -175,6 +209,24 @@ export function ouvrirOutil(nav: Nav, outil: string): Nav {
  */
 export function ouvrirFiche(nav: Nav, fiche: string): Nav {
   return normaliser({ espace: 'comprendre', fiche, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre un écran de Comprendre (liste, forme, section ou fiche) depuis n'importe quel espace :
+ * EMPILE `{ espace: 'comprendre', … }`, pour que « précédent » ramène d'où l'on vient (Mon
+ * parcours). Une cible inconnue donne la racine de Comprendre.
+ */
+export function ouvrirComprendre(nav: Nav, cible: CibleComprendre): Nav {
+  return normaliser({ espace: 'comprendre', ...cible, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre l'écran « Mon objectif » (sous-écran de Mon parcours) depuis n'importe quel espace, avec
+ * un objectif ouvert d'emblée si `vers` est donné (rappel de l'arrêt, jour choisi : S10) : EMPILE,
+ * pour que « précédent » ramène d'où l'on vient.
+ */
+export function ouvrirMonObjectif(nav: Nav, vers?: Objectif): Nav {
+  return normaliser({ espace: 'parcours', monObjectif: true, vers, idx: nav.idx + 1 });
 }
 
 /**
@@ -219,6 +271,7 @@ export function titrePage(nav: Nav): string {
   }
   if (nav.liste !== undefined) return `${TITRES_LISTE[nav.liste]} — ${NOM_APP}`;
   if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
+  if (nav.monObjectif) return `Mon objectif — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];

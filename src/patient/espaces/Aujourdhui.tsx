@@ -21,6 +21,11 @@ interface AujourdhuiProps {
   onOuvrirOutil: (outilId: string) => void;
   /** Le repère d'accueil : ouvre Mon parcours. */
   onOuvrirParcours: () => void;
+  /**
+   * Ouvre « Mon objectif » (dans Mon parcours), avec un objectif ouvert d'emblée si `vers` est
+   * donné. Posé pour S10 (rappel de l'arrêt, jour choisi) ; pas encore utilisé ici.
+   */
+  onOuvrirMonObjectif: (vers?: Objectif) => void;
 }
 
 /**

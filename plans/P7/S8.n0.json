@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P7/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "32d8377401ebd5893672ffdb1f64b637c34d9b74f1f1248d11abad321f115b4e",
+  "nonSuivis": [
+    "src/patient/objectif/MonObjectif.module.css",
+    "src/patient/objectif/MonObjectif.test.ts",
+    "src/patient/objectif/MonObjectif.tsx"
+  ],
+  "date": "2026-12-11T13:53:35.199Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13279
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8712
+    }
+  ]
+}

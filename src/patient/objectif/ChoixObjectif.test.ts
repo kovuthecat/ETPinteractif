@@ -191,6 +191,7 @@ function aujourdhui(): string {
         onOuvrirFiche: rien,
         onOuvrirOutil: rien,
         onOuvrirParcours: rien,
+        onOuvrirMonObjectif: rien,
       }),
     ),
   );

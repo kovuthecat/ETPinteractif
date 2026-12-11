@@ -1,0 +1,84 @@
+/* Écran « Mon objectif » : même gabarit que « Mon profil » (profil.module.css).
+   Maquette : design/maquettes/L3-tenir-etats.html, planche 5, variante A. */
+
+.screen {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.back {
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.titre {
+  margin: 0;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.blocTitre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.texte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.courant {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.courantLibelle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.courant form {
+  margin-top: var(--space-sm);
+}
+
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 16px 16px 32px;
+  }
+}

@@ -6,6 +6,13 @@
   gap: var(--space-sm);
 }
 
+/* « Changer d'objectif » : un lien discret, au-dessus du carnet. */
+.lienObjectif {
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-nav);
+}
+
 /* « À propos » : sous le carnet, même largeur que l'écran, replié par défaut. */
 .apropos {
   width: 100%;

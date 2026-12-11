@@ -5,8 +5,10 @@ import {
   estRacine,
   etatOuAccueil,
   lireEtat,
+  ouvrirComprendre,
   ouvrirEspace,
   ouvrirFiche,
+  ouvrirMonObjectif,
   ouvrirOutil,
   ouvrirSousEcran,
   racine,
@@ -304,6 +306,89 @@ describe('Mon profil et tests passés en entier — sous-écrans de Mon parcours
   it('un test se quitte par changerEspace comme tout sous-écran', () => {
     const ouvert = { espace: 'parcours' as const, test: 'cds' as const, idx: 2 };
     expect(changerEspace(ouvert, 'outils')).toEqual({ retour: 2, cible: { espace: 'outils', idx: 0 } });
+  });
+});
+
+describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
+  it('ouverture depuis Mon parcours : EMPILE, survit au rechargement, pas la racine, titre « Mon objectif »', () => {
+    const ouvert = ouvrirMonObjectif(racine('parcours'));
+    expect(ouvert).toEqual({ espace: 'parcours', monObjectif: true, idx: 1 });
+    expect(ouvrirSousEcran(racine('parcours'), { monObjectif: true })).toEqual(ouvert);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mon objectif — ${NOM_APP}`);
+  });
+
+  it('retour : « précédent » ramène à Mon parcours (une entrée) ; un onglet remonte à l\'entrée de base', () => {
+    const ouvert = ouvrirMonObjectif(racine('parcours'));
+    expect(changerEspace(ouvert, 'parcours')).toEqual({ retour: 1, cible: racine('parcours') });
+    expect(changerEspace(ouvert, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it.each(['prepare', 'diminue', 'arrete'] as const)(
+    'ouverture avec un objectif pré-choisi (%s) depuis Aujourd\'hui : EMPILE dans Mon parcours, survit au rechargement',
+    (vers) => {
+      const ouvert = ouvrirMonObjectif(ACCUEIL, vers);
+      expect(ouvert).toEqual({ espace: 'parcours', monObjectif: true, vers, idx: 1 });
+      expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+      // « précédent » ramène à Aujourd'hui.
+      expect(changerEspace(ouvert, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+    },
+  );
+
+  it('objectif pré-choisi inconnu ou invalide : écarté, l\'écran s\'ouvre sans pré-choix', () => {
+    expect(lireEtat({ espace: 'parcours', monObjectif: true, vers: 'arreter', idx: 1 })).toEqual({
+      espace: 'parcours',
+      monObjectif: true,
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'parcours', monObjectif: true, vers: 3, idx: 1 })).toEqual({
+      espace: 'parcours',
+      monObjectif: true,
+      idx: 1,
+    });
+    // `vers` sans l'écran : écarté.
+    expect(lireEtat({ espace: 'parcours', vers: 'arrete', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('un seul sous-écran à la fois : test avant « Mon objectif » avant profil avant données', () => {
+    expect(lireEtat({ espace: 'parcours', test: 'cds', monObjectif: true, idx: 2 })).toEqual({
+      espace: 'parcours',
+      test: 'cds',
+      idx: 2,
+    });
+    expect(lireEtat({ espace: 'parcours', monObjectif: true, profil: true, donnees: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      monObjectif: true,
+      idx: 1,
+    });
+  });
+
+  it('n\'existe que dans Mon parcours', () => {
+    expect(lireEtat({ espace: 'aujourdhui', monObjectif: true, vers: 'arrete', idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', monObjectif: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', monObjectif: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('les états existants gardent leur forme (aucun champ ajouté)', () => {
+    expect(ouvrirSousEcran(racine('parcours'), { profil: true })).toEqual({ espace: 'parcours', profil: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+  });
+});
+
+describe('ouvrirComprendre — un écran de Comprendre depuis Mon parcours (liens de S9)', () => {
+  it('EMPILE dans Comprendre ; « précédent » ramène à Mon parcours', () => {
+    const parcours = racine('parcours');
+    expect(ouvrirComprendre(parcours, { liste: 'protocole' })).toEqual({ espace: 'comprendre', liste: 'protocole', idx: 1 });
+    expect(ouvrirComprendre(parcours, { section: 'ajuster' })).toEqual({ espace: 'comprendre', section: 'ajuster', idx: 1 });
+    const fiche = ouvrirComprendre(parcours, { fiche: 'fiche-envies-matin' });
+    expect(fiche).toEqual({ espace: 'comprendre', fiche: 'fiche-envies-matin', idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(fiche)))).toEqual(fiche);
+    expect(changerEspace(fiche, 'parcours')).toEqual({ retour: 1, cible: parcours });
+  });
+
+  it('cible inconnue : racine de Comprendre, toujours empilée', () => {
+    expect(ouvrirComprendre(racine('parcours'), { section: 'inconnue' as never })).toEqual({ espace: 'comprendre', idx: 1 });
   });
 });
 

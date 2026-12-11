@@ -46,3 +46,14 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] Économies en euros : « par mois, au rythme de la semaine », arrondi à la dizaine, pour qui diminue ou prépare (suivi activé) ; cumul depuis la date d'arrêt, arrondi à l'euro, pour qui a arrêté (`src/patient/objectif/regles.ts`, `economies`). Le mode et les arrondis vous conviennent-ils ?
 - [ ] Après « Plus tard », la carte « Où en êtes-vous ? » revient le lendemain (seuil inventé, marqué `// à revalider (Thibault)`).
 - [ ] Le rappel de l'arrêt, une fois montré, reste visible le jour même jusqu'à une réponse, puis se tait 30 jours même sans réponse.
+
+## P7/S8 — Choisir et changer son objectif (2026-12-11)
+
+À l'écran : Aujourd'hui (carte « Où en êtes-vous ? », puis le repère) et Mon parcours → « Changer d'objectif ». Textes : `src/patient/objectif/textes.ts`, ceux du doc non tranchés mot pour mot marqués `// à revalider (Thibault)`. N1 pas encore joué au navigateur (voir le bilan de `plans/P7/S8.md`).
+
+- [ ] La carte se lit-elle comme une question et non comme un classement (trois réponses de même poids, chacune avec sa ligne) ?
+- [ ] Les deux phrases de renvoi, dites une fois juste après la réponse, sonnent-elles comme un outil de plus et non comme une condition ?
+- [ ] Les six phrases de passage (L3 §E), lues à l'écran ; « C'est noté. » dit dès que l'objectif est touché, avant « Valider ».
+- [ ] Le lien « Changer d'objectif » au-dessus du carnet : se trouve-t-il sans se faire remarquer ?
+- [ ] Formes écrites hors du doc : « Mon arrêt : aujourd'hui » (repère, le jour de l'arrêt), « …, aujourd'hui » / « dans 1 jour » (date prévue), « En ce moment » (écran Mon objectif), la ligne « Votre réponse n'a pas pu être enregistrée sur cet appareil : elle compte jusqu'à ce que vous fermiez l'app. ».
+- [ ] « Depuis quand ? » propose la date d'arrêt déjà donnée quand il y en a une (aller-retour arrêté → diminue → arrêté), sinon aujourd'hui ; depuis « je prépare », la date prévue si elle est passée (§E). Le doc dit « aujourd'hui par défaut » pour « je diminue → j'ai arrêté » : garder la date d'origine, ou proposer aujourd'hui ?
