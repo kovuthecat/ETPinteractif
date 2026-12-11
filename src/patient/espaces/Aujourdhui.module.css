@@ -98,6 +98,11 @@
   margin-top: 24px;
 }
 
+/* Vide une fois le point du jour répondu ou passé : pas de marge fantôme. */
+.pointDuJour:not(:empty) {
+  margin-top: 24px;
+}
+
 /* Vide quand le compagnon n'a rien à proposer : pas de marge fantôme. */
 .compagnon:not(:empty) {
   margin-top: 24px;

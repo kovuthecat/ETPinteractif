@@ -1,0 +1,176 @@
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+}
+
+.titre {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Ligne repliée : un vrai bouton pleine largeur, 44 px de haut au moins. */
+.ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ligne:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-nav);
+  transition: transform 0.15s ease;
+}
+
+.ouvert {
+  transform: rotate(90deg);
+}
+
+.corps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.corps:focus {
+  outline: none;
+}
+
+.soustitre {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* --- Une question, cinq réponses : des pastilles qui passent à la ligne, cibles ≥ 44 px --- */
+
+.question {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.legende {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target-min);
+  padding: var(--space-sm) var(--space-md);
+  box-sizing: border-box;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.option[data-choisi='true'] {
+  border-color: var(--color-nav);
+  background: var(--color-nav-soft);
+  font-weight: 600;
+}
+
+.option:focus-within {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* Le style global donne 44 px à tout bouton radio : ici, c'est la pastille entière qui est la cible
+   (sélecteur à deux classes : il doit l'emporter sur `input[type='radio']`). */
+.option .radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--color-nav);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.accuse {
+  margin: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.explication {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* --- « Très mal » : le message et les numéros d'aide --- */
+
+.aide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.message {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.numero {
+  display: inline-block;
+  padding: 4px 2px;
+  font-weight: 700;
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.numero:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}

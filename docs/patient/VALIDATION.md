@@ -80,3 +80,13 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] « Je diminue » — le bloc « Ce que montre la recherche », replié par défaut, une fois ouvert (trois phrases de L3 §B point 3).
 - [ ] « Je diminue » — formes écrites hors du doc : « par jour au départ » / « par jour cette semaine » (maquette), « 0 journée sans tabac » tant qu'aucune n'est notée, les choix « Aujourd'hui · Hier · Un autre jour » sous « Quelle journée ? », le titre « Les substituts pendant qu'on fume encore ».
 - [ ] « Je prépare » — « Déplacer la date » (maquette) ; « aujourd'hui » le jour même au lieu de « dans 0 jour » ; « Suivre mes cigarettes jusqu'à la date » ouvre directement la question « En ce moment, combien de cigarettes par jour, à peu près ? » (fait au plus court : pas d'écran à part, pas de moyen de désactiver le suivi).
+
+## P7/S13 — Le point du jour (2026-12-11)
+
+À l'écran : Aujourd'hui, une ligne repliée « Le point du jour » sous le repère et les cartes de suivi (avec ou sans objectif). Textes : `src/patient/pointDuJour/pointDuJour.ts`, ceux de L3 §O recopiés mot pour mot, les autres marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360 px (voir le bilan de `plans/P7/S13.md`).
+
+- [ ] Le message devant « Très mal » lu à l'écran, à côté des numéros : « Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin. » puis « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » puis « Pour parler de votre tabac : Tabac Info Service, 39 89. » Les quatre numéros sont vérifiés (P7/S5) : aucune recomposition de phrase n'a été nécessaire.
+- [ ] La présence d'un numéro de prévention du suicide dans une app de tabac (arbitrage n° 7 : peut surprendre).
+- [ ] La place de la ligne sur Aujourd'hui : sous le repère et les cartes de suivi, au-dessus du compagnon et de la question de test.
+- [ ] Écrit hors du doc : le bouton « Valider » (réponse à une seule question suffisante), le lien « Pas aujourd'hui », et « C'est noté. » dit dans la carte après la réponse. Choix de code : après « Très mal », le message et les numéros restent affichés toute la journée (la réponse du jour est gardée) ; le lendemain, rien. À garder, ou seulement le temps de la visite ?
+- [ ] Les numéros s'appellent d'un appui (`tel:`) : lien de 32 px de haut dans la phrase, pas 44. Suffisant pour un numéro d'urgence ?

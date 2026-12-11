@@ -10,6 +10,8 @@ import type { Objectif } from '../objectif/objectif';
 import RepereAccueil from '../objectif/RepereAccueil';
 import { carteObjectifDue } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
+// Extension explicite : `pointDuJour.ts` (les règles) et `PointDuJour.tsx` (l'écran) ne diffèrent que par la casse.
+import PointDuJour from '../pointDuJour/PointDuJour.tsx';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './Aujourdhui.module.css';
 
@@ -116,6 +118,10 @@ export default function Aujourdhui({
             </>
           )
         )}
+      </div>
+      {/* Le point du jour : une ligne repliée, avec ou sans objectif ; ne rend rien une fois répondu ou passé. */}
+      <div className={styles.pointDuJour}>
+        <PointDuJour />
       </div>
       {/* Ce que le compagnon met en avant ; ne rend rien quand il n'y a rien à proposer. */}
       <div className={styles.compagnon}>

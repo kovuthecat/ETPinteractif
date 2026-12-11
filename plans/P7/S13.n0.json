@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P7/S13",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "cba34840858170a60b203779e75a1041343a967862c4fdf1a0a0e4624de8932d",
+  "nonSuivis": [
+    "src/patient/pointDuJour/PointDuJour.module.css",
+    "src/patient/pointDuJour/PointDuJour.tsx",
+    "src/patient/pointDuJour/pointDuJour.test.ts",
+    "src/patient/pointDuJour/pointDuJour.ts"
+  ],
+  "date": "2026-12-11T14:42:47.257Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8402
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 4690
+    }
+  ]
+}
