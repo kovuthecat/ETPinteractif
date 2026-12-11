@@ -27,9 +27,11 @@ interface MonParcoursProps {
 
 /**
  * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
- * au-dessus de la tendance du carnet, le carnet de suivi, l'accès à « Mon profil » et à « Mes
- * données », puis, en bas, « À propos » : ce que l'app est et ne démontre pas, replié par défaut
- * (texte : `aPropos.ts`). Sans objectif : aucun repère, l'écran de la vague 1 plus le lien.
+ * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le carnet de suivi,
+ * l'accès à « Mon profil » et à « Mes données », puis, en bas, « À propos » : ce que l'app est et ne
+ * démontre pas, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi,
+ * l'écran de la vague 1 plus le lien. Le carnet ouvre la fiche sur l'écart (`onOuvrirComprendre`)
+ * après une cigarette notée par qui a arrêté.
  */
 export default function MonParcours({
   onOuvrirDonnees,
@@ -50,6 +52,7 @@ export default function MonParcours({
   return (
     <>
       <PatientCarnet
+        onOuvrirFiche={(ficheId) => onOuvrirComprendre({ fiche: ficheId })}
         entete={
           <>
             <div className={styles.acces}>

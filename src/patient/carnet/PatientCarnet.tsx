@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
+import { ChevronRight, Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
+import { ECART_ACCUSE, ECART_SUITE, FICHE_ECART, phraseApresEcartDue, trouverFiche } from '../compagnon/regles';
+import { useObjectif } from '../objectif/useObjectif';
 import { readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
 import {
   syntheseCarnet,
@@ -14,6 +16,11 @@ import styles from './PatientCarnet.module.css';
 interface PatientCarnetProps {
   /** Emplacement en tête d'écran (ex. accès à « Mes données », fourni par l'espace Mon parcours). */
   entete?: ReactNode;
+  /**
+   * Ouvre une fiche de Comprendre (P7/S12) : le lien de la phrase après un écart. Sans lui, la phrase
+   * s'affiche sans lien.
+   */
+  onOuvrirFiche?: (ficheId: string) => void;
 }
 
 interface FormState {
@@ -54,9 +61,17 @@ function formatDateHeure(value: string): string {
  * jamais de réseau. Si `localStorage` est indisponible (mode privé strict, quota), `readJSON`/
  * `writeJSON` retombent silencieusement : l'écran reste utilisable, l'état vit alors uniquement
  * en mémoire React le temps de la session (pas de crash, cf. S16 « Si bloqué »).
+ *
+ * P7/S12 : pour qui a déclaré avoir arrêté, une cigarette notée à un jour postérieur à la date
+ * d'arrêt fait apparaître, juste après la saisie, une phrase et le lien vers la fiche sur l'écart
+ * (au plus une fois par jour). Pour « je diminue », « je prépare » ou sans objectif : le carnet note
+ * sans rien dire. Rien ne baisse : durée, frise, points et compteurs ne dépendent pas de cette saisie.
  */
-export default function PatientCarnet({ entete }: PatientCarnetProps) {
+export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetProps) {
+  const { etat: objectif } = useObjectif();
   const [entries, setEntries] = useState<CarnetEntry[]>(() => readJSON<CarnetEntry[]>(STORAGE_KEY, []));
+  // La phrase après un écart, montrée juste après la saisie qui la déclenche, jusqu'au geste suivant.
+  const [ecart, setEcart] = useState(false);
   const [form, setForm] = useState<FormState>(() => emptyForm());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -74,6 +89,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
         setEditingId(null);
         setConfirmClear(false);
         setOuvert(false);
+        setEcart(false);
         setForm(emptyForm());
       }),
     [],
@@ -100,6 +116,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
 
   function ouvrirSaisie() {
     setConfirmClear(false);
+    setEcart(false);
     setOuvert(true);
   }
 
@@ -117,6 +134,14 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
       );
     } else {
       const entry: CarnetEntry = { id: genId(), dateHeure: form.dateHeure, contexte, ressenti };
+      setEcart(
+        phraseApresEcartDue({
+          objectif: objectif.objectif,
+          dateArret: objectif.dateArret,
+          autres: entries,
+          saisie: entry,
+        }),
+      );
       persist([entry, ...entries]);
     }
     resetForm();
@@ -124,6 +149,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
 
   function startEdit(entry: CarnetEntry) {
     setConfirmClear(false);
+    setEcart(false);
     setEditingId(entry.id);
     setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti });
     setOuvert(true);
@@ -137,6 +163,7 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
   function clearAll() {
     persist([]);
     setConfirmClear(false);
+    setEcart(false);
     resetForm();
   }
 
@@ -193,6 +220,28 @@ export default function PatientCarnet({ entete }: PatientCarnetProps) {
           <p className={styles.empty}>Aucune entrée pour l'instant. Notez votre première consommation avec le bouton ci-dessous.</p>
         )
       )}
+
+      {/* Après un écart (« j'ai arrêté » seulement, au plus une fois par jour) : une phrase et la fiche.
+          Le conteneur annonce, toujours monté ; la carte n'apparaît qu'après la saisie qui la déclenche. */}
+      <div role="status" aria-live="polite">
+        {ecart && !ouvert && (
+          <div className={`${styles.ecart} card`}>
+            <p className={styles.ecartPhrase}>
+              <strong>{ECART_ACCUSE}</strong> {ECART_SUITE}
+            </p>
+            {onOuvrirFiche !== undefined && trouverFiche(FICHE_ECART) !== undefined && (
+              <button
+                type="button"
+                className={`btn btn--tertiary ${styles.ecartLien}`}
+                onClick={() => onOuvrirFiche(FICHE_ECART)}
+              >
+                Lire « {trouverFiche(FICHE_ECART)?.titre} »
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
 
       {!ouvert && (
         <button type="button" className={`btn btn--primary ${styles.noter}`} onClick={ouvrirSaisie}>

@@ -80,3 +80,15 @@ Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui
 - [ ] « Je diminue » — le bloc « Ce que montre la recherche », replié par défaut, une fois ouvert (trois phrases de L3 §B point 3).
 - [ ] « Je diminue » — formes écrites hors du doc : « par jour au départ » / « par jour cette semaine » (maquette), « 0 journée sans tabac » tant qu'aucune n'est notée, les choix « Aujourd'hui · Hier · Un autre jour » sous « Quelle journée ? », le titre « Les substituts pendant qu'on fume encore ».
 - [ ] « Je prépare » — « Déplacer la date » (maquette) ; « aujourd'hui » le jour même au lieu de « dans 0 jour » ; « Suivre mes cigarettes jusqu'à la date » ouvre directement la question « En ce moment, combien de cigarettes par jour, à peu près ? » (fait au plus court : pas d'écran à part, pas de moyen de désactiver le suivi).
+
+## P7/S12 — Un défi à la fois ; le compagnon après un écart (2026-12-11)
+
+À l'écran : Mon parcours, sous le repère de l'objectif (carte des défis), et Mon parcours → « Noter une cigarette » pour « j'ai arrêté ». Textes : `src/patient/defis/defis.ts` (libellés de `L3-tenir.md` §F, mot pour mot) ; titres et boutons de la carte marqués `// à revalider (Thibault)` ; phrase de l'écart : `src/patient/compagnon/regles.ts` (validée, G1 n° 4). N1 pas joué au navigateur (voir le bilan de `plans/P7/S12.md`).
+
+- [ ] Les libellés des défis, lus à l'écran pour chacun des trois objectifs : sonnent-ils comme une proposition et non comme un devoir ? (« Prévenir l'entourage » gardé, G1 n° 12.)
+- [ ] La place de la carte des défis dans Mon parcours : sous le repère, au-dessus de la tendance du carnet. Trop haut, trop présente ?
+- [ ] Titres et boutons écrits hors du doc : « Un défi à essayer » (défi proposé), « Mon défi » (défi en cours), « Choisir ce défi », « Un autre », « Je l'ai fait », « Changer de défi », « Défis faits », « Ouvrir « <outil> » ».
+- [ ] Quand un défi relève de deux outils du doc (« Casser la routine » et « Laisser passer la vague » pour « un moment sans tabac »), un seul est lié : « Casser la routine ». Le bon choix ?
+- [ ] La phrase juste après une cigarette notée par qui a arrêté : « C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie. » et le lien « Lire « Un écart après l'arrêt » ». Se lit-elle bien à chaud ?
+- [ ] « Au plus une fois par jour » est appliqué par jour de la cigarette notée : la première cigarette d'un jour donné après l'arrêt dit la phrase, les suivantes du même jour se taisent. À garder, ou une fois par jour de calendrier quel que soit le jour noté ?
+- [ ] Une cigarette notée le jour même de l'arrêt n'est jamais un écart (la comparaison est au jour, pas à l'heure). À garder ?
