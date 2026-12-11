@@ -3,24 +3,21 @@
   "session": "P7/S9",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "a8edca198d2d3db7dfc0bc11b34bf1d14aa8b525a8b2cf9b6f9422f0933652db",
-  "nonSuivis": [
-    "src/patient/objectif/RepereDiminue.tsx",
-    "src/patient/objectif/ReperePrepare.tsx"
-  ],
-  "date": "2026-12-11T14:10:23.320Z",
+  "empreinte": "1d8d28d510f9199b7f741b264fd29da5597e2507ae28b3eef4c98c99b0365320",
+  "nonSuivis": [],
+  "date": "2026-12-11T14:15:30.454Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7722
+      "dureeMs": 10194
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 5201
+      "dureeMs": 5164
     }
   ]
 }
