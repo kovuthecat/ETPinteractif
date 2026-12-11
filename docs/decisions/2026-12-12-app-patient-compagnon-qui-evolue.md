@@ -24,6 +24,12 @@ ne désigne qu'une carte de lectures proposées (« À lire aujourd'hui »). Apr
 5. **Changer de compagnon ne fait rien perdre.** Le nouveau apparaît au stade déjà atteint ; les
    détails choisis pour l'ancien sont gardés et reviennent si la personne y revient.
 
+6. **Sa croissance est une métaphore du chemin parcouru dans le sevrage**, pas de l'état du
+   sevrage. Elle figure ce que la personne a construit par ses gestes (envies traversées, outils
+   apprivoisés, défis), et l'imagerie peut évoquer le sevrage : des racines qui s'ancrent, quelque
+   chose qui se déploie, une forme qui se dénoue. Elle n'affirme rien sur « où en est l'arrêt » :
+   elle reste vraie pour les trois objectifs et après un écart. Précisé par Thibault le 2026-12-12.
+
 **Ce que ça ne change pas** : aucun outil, aucune fiche, aucun contenu n'est verrouillé derrière un
 niveau. Le déblocage ne porte que sur l'apparence du compagnon.
 
@@ -68,6 +74,11 @@ Ceux de `docs/patient/L3-tenir-ajouts.md` (§0 et §M) s'appliquent tels quels :
   nouveau à relire contre les interdits (aucun constat sur la personne, aucune promesse).
 - **Chacun son niveau** et **choix définitif** : l'un fait d'un changement une perte, l'autre laisse
   la personne avec un choix qu'elle regrette.
+- **Des stades calqués sur les étapes du sevrage** (préparer, arrêter, tenir) : la croissance
+  devrait suivre l'objectif et la date d'arrêt, plus les points ; cela exclut qui diminue, pose la
+  question du stade après une rechute et contredit le barème du 2026-12-11.
+- **Deux progressions séparées avec un air de famille** (compagnon pour les gestes, frise pour
+  l'arrêt) : deux lectures à l'écran, à ne pas confondre.
 - **Ne pas le faire** : les niveaux resteraient un numéro nu ; écarté parce que le besoin est la
   présence, que le numéro ne rend pas.
 
