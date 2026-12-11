@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P6/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "dc0bc4a0534bcfdec174e88694c33f0c9102eef1dc730b2c66a6bbdad0cfd7e3",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md"
+  ],
+  "date": "2026-12-11T11:42:41.591Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6521
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3725
+    }
+  ]
+}
