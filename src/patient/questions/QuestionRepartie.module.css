@@ -9,8 +9,50 @@
 
 .titre {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
+}
+
+/* Ligne repliée : un vrai bouton pleine largeur, 44 px de haut au moins. */
+.ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ligne:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-nav);
+  transition: transform 0.15s ease;
+}
+
+.ouvert {
+  transform: rotate(90deg);
+}
+
+.corps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.corps:focus {
+  outline: none;
 }
 
 .actions {

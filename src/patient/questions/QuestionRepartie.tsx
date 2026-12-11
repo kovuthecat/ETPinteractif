@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { Item, TestId } from '../tests/banque';
 import { prochaineQuestion } from '../tests/moteur';
 import { Question } from '../tests/Question';
@@ -26,6 +27,14 @@ export default function QuestionRepartie({ test }: Props) {
   const [item] = useState<Item | null>(() => prochaineQuestion(valeurs, etat.questionsPassees, test));
   const [brouillon, setBrouillon] = useState<number | undefined>(undefined);
   const [issue, setIssue] = useState<Issue | null>(null);
+  // Repliée à chaque affichage : état local, jamais persisté.
+  const [ouverte, setOuverte] = useState(false);
+  const corps = useRef<HTMLDivElement>(null);
+
+  // À l'ouverture, le focus passe sur la question.
+  useEffect(() => {
+    if (ouverte) corps.current?.focus();
+  }, [ouverte]);
 
   if (item === null) return null;
 
@@ -42,13 +51,22 @@ export default function QuestionRepartie({ test }: Props) {
 
   return (
     <section className={`${styles.carte} card`} aria-labelledby="question-repartie-titre">
-      {/* à revalider (Thibault) : titre de la carte */}
+      {/* à revalider (Thibault) : titre de la carte (ligne repliée) */}
       <h2 id="question-repartie-titre" className={styles.titre}>
-        Une question pour mieux vous connaître
+        <button
+          type="button"
+          className={styles.ligne}
+          aria-expanded={ouverte}
+          aria-controls="question-repartie-corps"
+          onClick={() => setOuverte((o) => !o)}
+        >
+          <span>Une question pour mieux vous connaître</span>
+          <ChevronRight size={20} aria-hidden="true" className={`${styles.chevron} ${ouverte ? styles.ouvert : ''}`} />
+        </button>
       </h2>
 
-      {issue === null ? (
-        <>
+      {!ouverte ? null : issue === null ? (
+        <div id="question-repartie-corps" ref={corps} tabIndex={-1} className={styles.corps}>
           <Question item={item} valeur={brouillon} onChange={setBrouillon} />
           <div className={styles.actions}>
             <button type="button" className="btn btn--primary" disabled={brouillon === undefined} onClick={valider}>
@@ -63,10 +81,10 @@ export default function QuestionRepartie({ test }: Props) {
             Votre réponse sert à mettre en avant les outils qui vous correspondent le mieux. Elle reste sur votre
             téléphone, et vous la retrouverez dans Mon parcours, Mon profil.
           </p>
-        </>
+        </div>
       ) : (
         // à revalider (Thibault) : accusés de réception
-        <p className={styles.accuse} role="status">
+        <p id="question-repartie-corps" className={styles.accuse} role="status">
           {issue === 'repondue' ? "Merci, c'est noté." : "D'accord, on y reviendra peut-être une autre fois."}
         </p>
       )}

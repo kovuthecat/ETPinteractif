@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "session": "P7/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "e466a1aece4d79f7ff5b600f0891e88a9402813437e667457bf5bbe35bebb213",
+  "nonSuivis": [],
+  "date": "2026-12-11T13:04:14.963Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 7889
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 4719
+    }
+  ]
+}
