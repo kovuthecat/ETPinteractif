@@ -94,6 +94,7 @@ Un **support d'ETP interactif et non-linéaire** pour la consultation, sobre et 
 - [ ] **App patient sevrage enrichie** (sous-projet autonome du dépôt) — lots L0 socle installable · L1 se comprendre · L2 agir · L3 tenir · L4 apprendre · L5 diffuser : `docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md`
 - [ ] Compagnon IA cadré dans l'app patient — reporté le 2026-12-09 (réseau, coût, données de santé) ; signal : le compagnon scripté est en usage réel et montre ses limites, et un hébergement conforme données de santé est identifié
 - [ ] Titration du patch dans l'app patient (dose conservée sur l'appareil) — reportée le 2026-10-08 (le livret porte la dose) ; signal : un patient ou un soignant demande à retrouver la dose dans l'app
+- [ ] App patient — contexte de la cigarette notée, rappels à heure choisie et widgets, inviter un proche — reportés le 2026-12-11 ; signaux : refonte du carnet · publication sur un store · ouverture de L5 (`docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md`)
 
 ### Critères avant ajout de feature
 

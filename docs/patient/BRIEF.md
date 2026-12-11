@@ -116,6 +116,13 @@ diminue voit un chiffre qu'il donne lui-même chaque semaine et ses journées sa
 jalon de santé ni un pourcentage. Cadrage clos :
 `docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md` (elle seule fait foi).
 
+**Ajouts à L3 décidés le 2026-12-11 (Thibault)**, après analyse de Kwit et des apps évaluées : envies
+traversées comptées, envie mesurée avant et après l'outil, victoires par familles (dont écologie,
+sous réserve de sources), ses propres raisons au moment de l'envie, une phrase après l'épisode,
+niveaux et points jamais retirés, indicateurs de l'accueil choisis par la personne, point du jour
+facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus :
+`docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md` (elle seule fait foi).
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si

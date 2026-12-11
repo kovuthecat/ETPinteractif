@@ -78,6 +78,7 @@ aucune raison d'être en contexte tant que la décision n'est pas remise en jeu.
 - 2026-12-10 — **App patient, L3 « Tenir » : cadrage clos** (trois objectifs déclarés, chiffre hebdomadaire donné par la personne qui diminue, jalons de santé réservés à l'arrêt, textes existants reformulés une fois) → [détail](docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md)
 - 2026-12-10 — **App patient : objectif demandé à la personne (diminuer, préparer un arrêt, avoir arrêté) ; cadrage L3 en cours** (nom provisoire « Sans filtre ») → [détail](docs/decisions/2026-12-10-app-patient-objectif-declare-et-cadrage-l3.md)
 - 2026-12-09 — **App patient sevrage : sous-projet autonome du dépôt + feuille de route** (auto-tests libres, compagnon scripté, récits animés, IA reportée) → [détail](docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md)
+- 2026-12-11 — **App patient : idées reprises de Kwit et des apps évaluées** (huit ajouts à L3 dont niveaux, indicateurs choisis et point du jour facultatif ; « Surfer sur l'envie » à approfondir ; temps de vie, mg de nicotine, séries et communauté écartés) → [détail](docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md)
 
 ---
 
