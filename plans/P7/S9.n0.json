@@ -3,27 +3,24 @@
   "session": "P7/S9",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "b5b87670ccc142d736c41b50f0081c58dee4601d1216250e71c78461d4605eb7",
+  "empreinte": "a8edca198d2d3db7dfc0bc11b34bf1d14aa8b525a8b2cf9b6f9422f0933652db",
   "nonSuivis": [
-    "src/patient/objectif/Economies.tsx",
-    "src/patient/objectif/Frise.tsx",
-    "src/patient/objectif/RepereArrete.tsx",
-    "src/patient/objectif/reperes.module.css",
-    "src/patient/objectif/reperes.test.ts"
+    "src/patient/objectif/RepereDiminue.tsx",
+    "src/patient/objectif/ReperePrepare.tsx"
   ],
-  "date": "2026-12-11T14:03:44.983Z",
+  "date": "2026-12-11T14:10:23.320Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7498
+      "dureeMs": 7722
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 5002
+      "dureeMs": 5201
     }
   ]
 }

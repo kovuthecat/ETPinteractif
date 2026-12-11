@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
 import { lireCigsParPaquet, lirePrixPaquet } from './Economies';
-import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from './objectif';
+import { ajouterJourneeSansTabac, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from './objectif';
 
 /**
  * Rendus statiques de Mon parcours selon l'objectif (P7/S9) : le magasin et le carnet sont
@@ -127,6 +127,152 @@ describe("Mon parcours, « j'ai arrêté » (T1)", () => {
     const t = texte(rendu());
     expect(t).toContain('156 € non dépensés');
     expect(t).not.toContain('Donner mes chiffres');
+  });
+});
+
+describe('Mon parcours, « je diminue » (T2)', () => {
+  /** 15 au départ le 18 novembre, `semaine` le 2 décembre, paquet de 20 à 12,50 €. */
+  const diminue = (semaine: number, patch: Partial<EtatObjectif> = {}) =>
+    etat({
+      objectif: 'diminue',
+      choisiLe: '2026-11-18',
+      depart: { valeur: 15, date: '2026-11-18' },
+      semaine: { valeur: semaine, date: '2026-12-02' },
+      prixPaquet: 12.5,
+      cigsParPaquet: 20,
+      ...patch,
+    });
+
+  it('chiffre plus bas : les deux chiffres datés, « 6 cigarettes de moins », « environ 110 € de moins par mois »', () => {
+    aujourdhui();
+    simulerStockage(diminue(9));
+    const t = texte(rendu());
+    expect(t).toContain('15 par jour au départ le 18 novembre');
+    expect(t).toContain('9 par jour cette semaine le 2 décembre');
+    expect(t).toContain("6 cigarettes de moins par jour qu'au départ");
+    expect(t).toContain("Au rythme de cette semaine, environ 110 € de moins par mois qu'au départ.");
+    expect(t.indexOf('par jour au départ')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
+  });
+
+  it.each([15, 18])('anti-raccourci, chiffre égal ou plus haut (%i) : rien de plus que les deux chiffres', (semaine) => {
+    aujourdhui();
+    simulerStockage(diminue(semaine));
+    const t = texte(rendu());
+    expect(t).toContain(`${semaine} par jour cette semaine`);
+    expect(t).not.toContain('de moins par jour');
+    expect(t).not.toContain('€');
+    expect(t).not.toContain('Donner mes chiffres');
+    expect(t).not.toMatch(/\+ ?\d/);
+    expect(t).not.toMatch(/- ?\d+ ?€/);
+  });
+
+  it('chiffre plus bas mais aucun prix donné : l\'invitation, jamais un montant', () => {
+    aujourdhui();
+    simulerStockage(diminue(9, { prixPaquet: undefined, cigsParPaquet: undefined }));
+    const t = texte(rendu());
+    expect(t).toContain("6 cigarettes de moins par jour qu'au départ");
+    expect(t).toContain("l'app a besoin du prix de votre paquet");
+    expect(t).not.toContain('€ de moins');
+  });
+
+  it('journées sans tabac : le compteur, « depuis le … », la définition, le bouton ; une journée déclarée deux fois compte une fois', () => {
+    aujourdhui();
+    let e = diminue(9);
+    e = ajouterJourneeSansTabac(e, '2026-12-10', '2026-12-11');
+    e = ajouterJourneeSansTabac(e, '2026-12-10', '2026-12-11');
+    e = ajouterJourneeSansTabac(e, '2026-12-11', '2026-12-11');
+    simulerStockage(e);
+    const t = texte(rendu());
+    expect(t).toContain('2 journées sans tabac depuis le 18 novembre');
+    expect(t).toContain('Une journée sans tabac : du lever au coucher, aucune cigarette.');
+    expect(t).toContain('Ajouter une journée sans tabac');
+  });
+
+  it('la phrase fixe ; « Ce que montre la recherche » replié par défaut ; le bloc substituts ouvert, avec renvoi et lien', () => {
+    aujourdhui();
+    simulerStockage(diminue(9));
+    const html = rendu();
+    const t = texte(html);
+    expect(t).toContain("Ces chiffres sont les vôtres : l'app compte des cigarettes, pas ce qu'elles font au corps.");
+    const details = html.slice(html.indexOf('<details'), html.indexOf('</summary>'));
+    expect(details).toContain('Ce que montre la recherche');
+    expect(details).not.toMatch(/<details[^>]*\bopen\b/);
+    expect(t).toContain("Fumer avec un patch n'est pas dangereux.");
+    expect(t).toContain('Diminuer avec des substituts se fait mieux accompagné');
+    expect(t).toContain('Bien utiliser mes substituts');
+  });
+
+  it('aucune frise, aucun jalon, aucun pourcentage', () => {
+    aujourdhui();
+    simulerStockage(diminue(9));
+    const html = rendu();
+    expect(html).not.toContain('data-etat=');
+    expect(texte(html)).not.toContain('Ces repères décrivent');
+    expect(texte(html)).not.toContain('%');
+  });
+});
+
+describe('Mon parcours, « je prépare un arrêt » (T2)', () => {
+  const prepare = (patch: Partial<EtatObjectif> = {}) => etat({ objectif: 'prepare', choisiLe: '2026-12-01', ...patch });
+
+  it('sans date : « Pas encore de date. » et « Choisir une date », la phrase dessous', () => {
+    aujourdhui();
+    simulerStockage(prepare());
+    const t = texte(rendu());
+    expect(t).toContain('Pas encore de date.');
+    expect(t).toContain('Choisir une date');
+    expect(t).toContain('Choisir une date donne un repère pour se préparer.');
+    expect(t).toContain("Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.");
+    expect(t).toContain("Suivre mes cigarettes jusqu'à la date");
+  });
+
+  it('avec une date : « Mon arrêt est prévu le 20 décembre », « dans 9 jours », de quoi la déplacer', () => {
+    aujourdhui();
+    simulerStockage(prepare({ datePrevue: '2026-12-20' }));
+    const t = texte(rendu());
+    expect(t).toContain('Mon arrêt est prévu le 20 décembre dans 9 jours');
+    expect(t).toContain('Déplacer la date');
+    expect(t).not.toMatch(/heure|plus que/);
+  });
+
+  it('date passée : la date seule, aucun « vous deviez »', () => {
+    aujourdhui();
+    simulerStockage(prepare({ datePrevue: '2026-12-05' }));
+    const t = texte(rendu());
+    expect(t).toContain('Mon arrêt est prévu le 5 décembre');
+    expect(t).not.toMatch(/dans \d+ jour|deviez/);
+  });
+
+  it('suivi non activé : ni chiffres ni euros ; suivi activé : les deux chiffres et les économies, comme pour qui diminue', () => {
+    aujourdhui();
+    const chiffres = {
+      datePrevue: '2026-12-20',
+      depart: { valeur: 15, date: '2026-12-01' },
+      semaine: { valeur: 12, date: '2026-12-08' },
+      prixPaquet: 12,
+      cigsParPaquet: 20,
+    };
+    simulerStockage(prepare(chiffres));
+    let t = texte(rendu());
+    expect(t).not.toContain('par jour au départ');
+    expect(t).not.toContain('€');
+    simulerStockage(prepare({ ...chiffres, suiviHebdo: true }));
+    t = texte(rendu());
+    expect(t).toContain('15 par jour au départ le 1er décembre');
+    expect(t).toContain('12 par jour cette semaine le 8 décembre');
+    expect(t).toContain("3 cigarettes de moins par jour qu'au départ");
+    expect(t).toContain('environ 50 € de moins par mois'); // 3 × 0,60 € × 30 = 54 € → arrondi à la dizaine
+    expect(t).not.toContain("Suivre mes cigarettes jusqu'à la date");
+  });
+
+  it('aucune frise, aucun jalon, quel que soit l\'état', () => {
+    aujourdhui();
+    for (const patch of [{}, { datePrevue: '2026-12-20' }, { datePrevue: '2026-12-05' }, { suiviHebdo: true }]) {
+      simulerStockage(prepare(patch));
+      const html = rendu();
+      expect(html).not.toContain('data-etat=');
+      expect(texte(html)).not.toContain('Ces repères décrivent');
+    }
   });
 });
 

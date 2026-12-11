@@ -5,6 +5,8 @@ import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';
+import RepereDiminue from '../objectif/RepereDiminue';
+import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import styles from './MonParcours.module.css';
@@ -28,7 +30,12 @@ interface MonParcoursProps {
  * données », puis, en bas, « À propos » : ce que l'app est et ne démontre pas, replié par défaut
  * (texte : `aPropos.ts`). Sans objectif : aucun repère, l'écran de la vague 1 plus le lien.
  */
-export default function MonParcours({ onOuvrirDonnees, onOuvrirProfil, onOuvrirMonObjectif }: MonParcoursProps) {
+export default function MonParcours({
+  onOuvrirDonnees,
+  onOuvrirProfil,
+  onOuvrirMonObjectif,
+  onOuvrirComprendre,
+}: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
   const [aEcrit, setAEcrit] = useState(false);
   /** Toute écriture depuis un repère passe par ici : la ligne « pas enregistré » ne suit qu'un geste. */
@@ -62,6 +69,10 @@ export default function MonParcours({ onOuvrirDonnees, onOuvrirProfil, onOuvrirM
             {etat.objectif === 'arrete' && (
               <RepereArrete etat={etat} jour={jour} onEnregistrerPrix={enregistrerChiffres} />
             )}
+            {etat.objectif === 'diminue' && (
+              <RepereDiminue etat={etat} jour={jour} modifier={ecrire} onOuvrirComprendre={onOuvrirComprendre} />
+            )}
+            {etat.objectif === 'prepare' && <ReperePrepare etat={etat} jour={jour} modifier={ecrire} />}
             {aEcrit && ecritureImpossible && (
               <p className={styles.ecritureImpossible} role="status">
                 {ECRITURE_IMPOSSIBLE}

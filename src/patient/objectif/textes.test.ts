@@ -2,6 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { OBJECTIFS, type Objectif } from './objectif';
 import {
   AIDE_CIGS_PAR_PAQUET,
+  AJOUTER_JOURNEE,
+  arretPrevuLe,
+  AUJOURD_HUI,
+  BIEN_UTILISER_MES_SUBSTITUTS,
+  CHIFFRES_VOTRES,
+  CHOISIR_UNE_DATE,
+  cigarettesDeMoins,
+  dansNJours,
+  DEFINITION_JOURNEE,
+  DEPLACER_LA_DATE,
+  depuisLe,
+  DIMINUER_OU_PAS,
+  HIER,
+  journeesSansTabac,
+  leJour,
+  PAR_JOUR_AU_DEPART,
+  PAR_JOUR_CETTE_SEMAINE,
+  PHRASE_SOUS_DATE,
+  QUELLE_JOURNEE,
+  RECHERCHE_DIMINUE,
+  SUBSTITUTS_EN_FUMANT,
+  SUIVRE_MES_CIGARETTES,
+  TITRE_RECHERCHE,
+  TITRE_SUBSTITUTS_EN_FUMANT,
+  UN_AUTRE_JOUR,
   CHAMP_CIGS_AVANT,
   CHAMP_CIGS_PAR_PAQUET,
   CHAMP_PRIX_PAQUET,
@@ -179,6 +204,60 @@ describe('Mon parcours, « j\'ai arrêté » (P7/S9/T1)', () => {
   });
 });
 
+describe('Mon parcours, « je diminue » (P7/S9/T2, L3 §B), mot pour mot', () => {
+  it('les deux chiffres, la ligne « de moins », le compteur, la définition, la phrase fixe', () => {
+    expect(leJour('2026-12-02', JOUR)).toBe('le 2 décembre');
+    expect(cigarettesDeMoins(6)).toBe("6 cigarettes de moins par jour qu'au départ");
+    expect(cigarettesDeMoins(1)).toBe("1 cigarette de moins par jour qu'au départ");
+    expect(journeesSansTabac(4)).toBe('4 journées sans tabac');
+    expect(journeesSansTabac(1)).toBe('1 journée sans tabac');
+    expect(journeesSansTabac(0)).toBe('0 journée sans tabac');
+    expect(depuisLe('2026-11-18', JOUR)).toBe('depuis le 18 novembre');
+    expect(DEFINITION_JOURNEE).toBe('Une journée sans tabac : du lever au coucher, aucune cigarette.');
+    expect(AJOUTER_JOURNEE).toBe('Ajouter une journée sans tabac');
+    expect(CHIFFRES_VOTRES).toBe(
+      "Ces chiffres sont les vôtres : l'app compte des cigarettes, pas ce qu'elles font au corps.",
+    );
+  });
+
+  it('« Ce que montre la recherche » : les trois phrases de §B point 3', () => {
+    expect(TITRE_RECHERCHE).toBe('Ce que montre la recherche');
+    expect(RECHERCHE_DIMINUE).toEqual([
+      "Fumer moins est un vrai changement. Ce peut être une étape vers l'arrêt, le jour où vous le déciderez.",
+      "Pour le cœur et les vaisseaux, même quelques cigarettes par jour restent risquées. C'est l'arrêt complet qui protège vraiment.",
+      'Quand on fume moins, le corps cherche souvent sa nicotine autrement : des bouffées plus profondes, une cigarette fumée plus loin. Les substituts aident à éviter cela.',
+    ]);
+  });
+
+  it('les substituts pendant qu\'on fume encore : les phrases de §B point 4, puis le renvoi et le lien', () => {
+    expect(SUBSTITUTS_EN_FUMANT).toEqual([
+      "Les substituts peuvent s'utiliser en même temps que vous fumez encore. Fumer avec un patch n'est pas dangereux.",
+      'La nicotine des substituts est bien moins nocive que la fumée.',
+      "Diminuer avec des substituts aide davantage de personnes à arrêter plus tard, surtout avec l'aide d'un professionnel.",
+      'Toutes les formes de substituts ne sont pas prévues pour être utilisées en fumant encore : la notice le dit, et votre pharmacien aussi.',
+    ]);
+    expect(BIEN_UTILISER_MES_SUBSTITUTS).toBe('Bien utiliser mes substituts');
+  });
+});
+
+describe('Mon parcours, « je prépare un arrêt » (P7/S9/T2, L3 §C), mot pour mot', () => {
+  it('la date et le temps restant, en jours ; sans date, le bouton', () => {
+    expect(`${arretPrevuLe('2026-12-20', JOUR)} · ${dansNJours(9)}`).toBe('Mon arrêt est prévu le 20 décembre · dans 9 jours');
+    expect(dansNJours(1)).toBe('dans 1 jour');
+    expect(dansNJours(0)).toBe("aujourd'hui");
+    expect(CHOISIR_UNE_DATE).toBe('Choisir une date');
+    expect(PHRASE_SOUS_DATE).toBe('Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.');
+    expect(DIMINUER_OU_PAS).toBe("Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.");
+    expect(SUIVRE_MES_CIGARETTES).toBe("Suivre mes cigarettes jusqu'à la date");
+  });
+
+  it('jamais un compte à rebours en heures ni une phrase qui presse', () => {
+    for (const n of [0, 1, 2, 9, 30]) {
+      expect(dansNJours(n)).not.toMatch(/heure|plus que|!/);
+    }
+  });
+});
+
 describe('dateEnLettres', () => {
   it('jour et mois, « 1er », année seulement si elle diffère', () => {
     expect(dateEnLettres('2026-12-20', JOUR)).toBe('20 décembre');
@@ -200,11 +279,13 @@ const INTERDITS_TOUS = ['%', 'bravo', 'rechute', 'échec', "d'affilée"];
 const INTERDITS_DIMINUE_PREPARE = ['risque', 'santé', 'poumon', 'cœur', 'coeur'];
 
 /**
- * Phrases exemptées nommément de `INTERDITS_DIMINUE_PREPARE`. Le plan prévoyait d'y mettre la
- * phrase de renvoi vers un « professionnel de santé » ; les deux renvois retenus (§B point 4 et
- * G1 n° 8) ne contiennent pas ce mot : la liste est vide, et le test ci-dessous le vérifie.
+ * Phrases exemptées nommément de `INTERDITS_DIMINUE_PREPARE`. Le plan P7/S8 prévoyait d'y mettre
+ * la phrase de renvoi vers un « professionnel de santé » ; les deux renvois retenus (§B point 4 et
+ * G1 n° 8) ne contiennent pas ce mot, et le test ci-dessous le vérifie. P7/S9 : seules les trois
+ * phrases du bloc replié « Ce que montre la recherche » de « je diminue » (L3 §B point 3, validées,
+ * ouvertes seulement à la demande de la personne) ; la deuxième parle du cœur, par nécessité.
  */
-const EXEMPTEES: string[] = [];
+const EXEMPTEES: string[] = [...RECHERCHE_DIMINUE];
 
 type Destination = 'tous' | Objectif;
 
@@ -256,6 +337,34 @@ function phrases(): Array<{ texte: string; pour: Destination }> {
     { texte: DONNER_MES_CHIFFRES, pour: 'diminue' },
     { texte: ENREGISTRER_MES_CHIFFRES, pour: 'diminue' },
     { texte: MODIFIER_MES_CHIFFRES, pour: 'diminue' },
+    // P7/S9/T2 — « je diminue » (les deux chiffres servent aussi à « je prépare », suivi activé).
+    { texte: PAR_JOUR_AU_DEPART, pour: 'diminue' },
+    { texte: PAR_JOUR_CETTE_SEMAINE, pour: 'diminue' },
+    { texte: leJour('2026-12-02', JOUR), pour: 'diminue' },
+    { texte: cigarettesDeMoins(6), pour: 'diminue' },
+    { texte: journeesSansTabac(4), pour: 'diminue' },
+    { texte: depuisLe('2026-11-18', JOUR), pour: 'diminue' },
+    { texte: DEFINITION_JOURNEE, pour: 'diminue' },
+    { texte: AJOUTER_JOURNEE, pour: 'diminue' },
+    { texte: QUELLE_JOURNEE, pour: 'diminue' },
+    { texte: AUJOURD_HUI, pour: 'diminue' },
+    { texte: HIER, pour: 'diminue' },
+    { texte: UN_AUTRE_JOUR, pour: 'diminue' },
+    { texte: CHIFFRES_VOTRES, pour: 'diminue' },
+    { texte: TITRE_RECHERCHE, pour: 'diminue' },
+    ...RECHERCHE_DIMINUE.map((texte) => ({ texte, pour: 'diminue' as const })),
+    { texte: TITRE_SUBSTITUTS_EN_FUMANT, pour: 'diminue' },
+    ...SUBSTITUTS_EN_FUMANT.map((texte) => ({ texte, pour: 'diminue' as const })),
+    { texte: BIEN_UTILISER_MES_SUBSTITUTS, pour: 'diminue' },
+    // « je prépare un arrêt »
+    { texte: arretPrevuLe('2026-12-20', JOUR), pour: 'prepare' },
+    { texte: dansNJours(9), pour: 'prepare' },
+    { texte: dansNJours(0), pour: 'prepare' },
+    { texte: CHOISIR_UNE_DATE, pour: 'prepare' },
+    { texte: DEPLACER_LA_DATE, pour: 'prepare' },
+    { texte: PHRASE_SOUS_DATE, pour: 'prepare' },
+    { texte: DIMINUER_OU_PAS, pour: 'prepare' },
+    { texte: SUIVRE_MES_CIGARETTES, pour: 'prepare' },
   ];
   for (const o of OBJECTIFS) liste.push({ texte: REPONSES[o].libelle, pour: 'tous' }, { texte: REPONSES[o].explication, pour: 'tous' });
   for (const de of OBJECTIFS) {
@@ -284,8 +393,11 @@ describe("liste d'interdits propre à L3", () => {
     expect(normal('Votre cœur vous remercie')).toContain('cœur');
   });
 
-  it("aucune exemption n'est nécessaire : les deux renvois passent la liste de « je diminue » et « je prépare »", () => {
-    expect(EXEMPTEES).toEqual([]);
+  it('exemptions : le bloc « Ce que montre la recherche », et lui seul ; les deux renvois passent sans exemption', () => {
+    expect(EXEMPTEES).toEqual([...RECHERCHE_DIMINUE]);
+    expect(EXEMPTEES).toHaveLength(3);
+    expect(EXEMPTEES).not.toContain(RENVOI_DIMINUE);
+    expect(EXEMPTEES).not.toContain(RENVOI_ARRET);
     for (const renvoi of [RENVOI_DIMINUE, RENVOI_ARRET]) {
       for (const mot of INTERDITS_DIMINUE_PREPARE) expect(normal(renvoi)).not.toContain(mot);
     }
