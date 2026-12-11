@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P5/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "04d981520841127ec383a1e1c0b72d5726e3cafa649e6218d65146f133076d28",
+  "nonSuivis": [
+    "design/maquettes/L3-tenir-etats.html"
+  ],
+  "date": "2026-12-11T10:18:46.182Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8551
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 4223
+    }
+  ]
+}

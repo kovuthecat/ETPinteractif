@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3 Tenir, états « je diminue » et « je prépare »</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient autour du tabac, nommée Sans filtre : les écrans de la personne qui diminue sa consommation ou qui prépare un arrêt. Cinq questions de design, chacune avec deux ou trois variantes dessinées dans des cadres de téléphone : la carte qui demande l'objectif, Mon parcours en diminution, la question de la semaine, Mon parcours en préparation, le changement d'objectif. On coche une variante par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les variantes côte à côte
+   dans des cadres de téléphone qui reprennent les jetons réels de l'app (src/styles/tokens.css).
+   Styles repris tels quels de design/maquettes/L3-tenir.html, ajouts en fin de feuille. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: 'Work Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+  --shadow-2: 0 4px 14px rgba(60, 40, 20, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre li { margin-top: 4px; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+.planche {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08);
+}
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
+.num {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--nav);
+}
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid oklch(88% 0.012 230);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco {
+  align-self: flex-start;
+  font-size: 12.5px; font-weight: 700;
+  padding: 2px 10px; border-radius: 999px;
+  background: var(--confort-soft); color: var(--confort-strong);
+}
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.avis {
+  border-left: 4px solid var(--confort);
+  padding: 4px 0 4px 14px;
+  font-size: 15.5px;
+  max-width: 70ch;
+}
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea {
+  font: inherit; font-weight: 400; color: inherit;
+  width: 100%; min-height: 64px; padding: 10px 12px;
+  border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical;
+}
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+
+/* --- cadre de téléphone : l'app elle-même --- */
+.tel {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  border: 6px solid oklch(26% 0.02 240);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ecran { padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 400px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.t-titre { font-size: 21px; font-weight: 600; line-height: 1.2; }
+.t-retour { font-size: 13px; color: var(--nav); font-weight: 600; }
+.carte {
+  background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.carte.confort { background: var(--confort-soft); box-shadow: none; }
+.carte.navc { background: var(--nav-soft); box-shadow: none; }
+.carte.vigi { background: var(--vigilance-soft); box-shadow: none; }
+.gros { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.petit { font-size: 12.5px; color: var(--soft); }
+.fort { font-weight: 700; }
+.pastille { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.points { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.points i { width: 14px; height: 14px; border-radius: 50%; background: var(--confort); }
+.duo { display: flex; gap: 8px; }
+.duo .carte { flex: 1 1 0; min-width: 0; }
+.duo .gros { font-size: 22px; }
+.etiq { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--nav); background: var(--nav-soft); padding: 1px 8px; border-radius: 999px; margin-left: 4px; }
+.btn { align-self: flex-start; font-size: 13.5px; font-weight: 700; padding: 9px 14px; border-radius: 999px; background: var(--nav); color: #fff; }
+.btn.clair { background: var(--surface); color: var(--nav); box-shadow: var(--shadow-1); }
+.lien { font-size: 13px; font-weight: 600; color: var(--nav); }
+.ligne { display: flex; align-items: center; gap: 10px; }
+.case { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--soft); flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.case.ok { background: var(--confort); border-color: var(--confort); }
+.barre { display: flex; background: var(--surface); border-top: 1px solid var(--line); margin-top: auto; }
+.barre span { flex: 1 1 0; text-align: center; font-size: 10.5px; padding: 9px 2px; color: var(--soft); }
+.barre span.actif { color: var(--nav); font-weight: 700; }
+.serif { font-family: var(--font-serif); font-style: italic; font-size: 13.5px; color: var(--soft); }
+
+/* --- bilan --- */
+.bilan { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.bilan p { color: oklch(88% 0.02 240); max-width: 68ch; }
+.bilan textarea { background: oklch(30% 0.03 240); color: #fff; border-color: oklch(42% 0.03 240); min-height: 220px; font-size: 14px; }
+.bilan button {
+  align-self: flex-start; font: inherit; font-weight: 700; font-size: 17px;
+  padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer;
+}
+#etat { font-size: 14.5px; min-height: 1.5em; }
+@media (max-width: 480px) {
+  main { padding: 24px 16px 48px; }
+  .planche, .bilan { padding: 20px 16px; }
+  h1 { font-size: 26px; }
+}
+
+/* --- repris de la maquette des écrans existants (Aujourd'hui « deux gestes », Mon parcours « tendance d'abord ») --- */
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chev { color: var(--soft); font-weight: 700; }
+.barres { display: flex; align-items: flex-end; gap: 6px; height: 56px; }
+.barres span { flex: 1 1 0; background: var(--nav); border-radius: 4px 4px 0 0; opacity: 0.85; }
+.jours { display: flex; gap: 6px; font-size: 10.5px; color: var(--soft); }
+.jours span { flex: 1 1 0; text-align: center; }
+.carre { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 13.5px; min-height: 84px; }
+.carre.n { background: var(--nav-soft); }
+.carre.v { background: var(--vigilance-soft); }
+.seg { display: flex; background: oklch(92% 0.02 75); border-radius: 999px; padding: 3px; font-size: 12px; font-weight: 600; }
+.seg span { flex: 1 1 0; text-align: center; padding: 6px 2px; border-radius: 999px; color: var(--soft); }
+.seg span.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.champ { border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; font-size: 12.5px; background: var(--surface); }
+
+/* --- ajouts de cette maquette --- */
+.paire { display: flex; flex-direction: column; gap: 6px; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.ecran.court { min-height: 300px; }
+.opt { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 9px 12px; font-weight: 700; font-size: 13.5px; }
+.opt.on { outline: 2px solid var(--nav); }
+.radio { display: flex; align-items: center; gap: 10px; }
+.radio i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--soft); flex: none; }
+.radio.on i { border: 6px solid var(--nav); }
+.pas { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+.pas b { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-1); display: grid; place-items: center; font-size: 20px; color: var(--nav); }
+.pas .gros { min-width: 48px; text-align: center; }
+.moyen { font-size: 22px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.bandeau { background: var(--confort-soft); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+.terne { opacity: 0.35; display: flex; flex-direction: column; gap: 10px; }
+.feuille { margin: auto -14px -14px; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-2); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.toast { margin-top: auto; align-self: center; background: oklch(26% 0.02 240); color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; }
+.hypo { background: var(--vigilance-soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; max-width: 70ch; }
+.hypo b { color: oklch(40% 0.11 70); }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <span class="num">App patient « Sans filtre » · lot L3 « Tenir », états manquants</span>
+    <h1>Cinq choix de design pour qui diminue ou prépare un arrêt</h1>
+    <p class="lede">La première maquette de L3 ne montrait que la personne qui a arrêté. L'app va désormais demander son objectif à chacun : « je diminue », « je prépare un arrêt », « j'ai arrêté ». Ces planches dessinent ce qui manquait : la question elle-même, et Mon parcours dans les deux nouveaux états.</p>
+    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation.</p>
+    <div class="cadre">
+      Ce qui est tenu pour acquis dans toutes les variantes :
+      <ul>
+        <li><b>les mots sont décidés dans <code>docs/patient/L3-tenir.md</code></b>, écrit en parallèle : tous les textes ici sont des exemples, seule la forme des écrans se choisit ;</li>
+        <li>trois objectifs, déclarés par la personne et modifiables à tout moment dans Mon parcours ; tant qu'elle n'a pas répondu, l'app reste telle qu'aujourd'hui ;</li>
+        <li>pour qui diminue ou prépare un arrêt : aucun pourcentage, aucun jalon de santé, aucun risque chiffré, aucune frise. Le chiffre est un comportement, donné par la personne chaque semaine, jamais tiré du carnet ;</li>
+        <li>les choix déjà faits restent : pour « j'ai arrêté », ceux de la première maquette (durée, frise, un défi à la fois, une phrase après une cigarette) ; pour les écrans existants, deux gestes côte à côte sur Aujourd'hui et la tendance d'abord dans Mon parcours ;</li>
+        <li>pas de cinquième onglet : tout tient dans Aujourd'hui et Mon parcours ;</li>
+        <li>chiffres d'exemple : 15 cigarettes par jour au départ, 9 cette semaine, arrêt prévu le lundi 21 décembre ; on est le vendredi 11 décembre.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ PLANCHE 1 ============ -->
+  <section class="planche" data-planche="1. La carte « Où en êtes-vous ? »">
+    <div class="planche-tete">
+      <span class="num">Planche 1</span>
+      <h2>Comment l'app demande-t-elle son objectif à la personne ?</h2>
+      <p class="contrainte">Une des toutes premières cartes d'Aujourd'hui, au même rang que celle des motivations. « Passer » la range ; elle revient à une ouverture suivante. Chaque variante montre la carte, puis Aujourd'hui une fois l'objectif choisi, ici « je diminue ». Pour « j'ai arrêté », la carte reste celle de la première maquette (la durée depuis la date) ; pour « je prépare », la date à venir.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" id="p1-a" value="A. Sous les deux gestes, trois réponses visibles" checked>A. Sous les deux gestes, trois réponses visibles</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Avant la réponse</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte navc">
+                <span class="fort">Où en êtes-vous ?</span>
+                <span class="petit">Pour vous montrer ce qui vous concerne.</span>
+                <span class="opt">Je diminue</span>
+                <span class="opt">Je prépare un arrêt</span>
+                <span class="opt">J'ai arrêté</span>
+                <span class="rang"><span class="lien">Passer</span><span class="petit">Modifiable dans Mon parcours</span></span>
+              </div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « je diminue »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort">
+                <span class="petit">Je diminue</span>
+                <span><span class="moyen">9</span> par jour cette semaine</span>
+                <span class="petit">15 au départ · Mon parcours ›</span>
+              </div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> les gestes de crise restent en tête ; on répond d'un appui, sans quitter l'écran, et la réponse laisse un repère sur Aujourd'hui.</span>
+        <span class="note"><b>Revers :</b> tant qu'elle n'a pas de réponse, la carte allonge l'accueil et pousse « À lire aujourd'hui » plus bas.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" id="p1-b" value="B. En tête d'Aujourd'hui, avant les gestes">B. En tête d'Aujourd'hui, avant les gestes</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Avant la réponse</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="carte navc">
+                <span class="eyebrow">Pour commencer</span>
+                <span class="fort" style="font-size:17px">Où en êtes-vous ?</span>
+                <span class="opt">Je diminue</span>
+                <span class="opt">Je prépare un arrêt</span>
+                <span class="opt">J'ai arrêté</span>
+                <span class="lien">Passer pour l'instant</span>
+              </div>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « je diminue »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <span class="bandeau">Je diminue · 9 par jour cette semaine ›</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la question se voit en premier, comme la base de l'app qu'elle est ; ensuite, une seule ligne discrète en haut.</span>
+        <span class="note"><b>Revers :</b> en pleine envie, il faut passer la carte pour trouver les deux gestes, tant qu'elle n'a pas de réponse.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" id="p1-c" value="C. Une ligne repliée, qui ouvre un écran">C. Une ligne repliée, qui ouvre un écran</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Avant la réponse</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte"><span class="rang"><span class="fort">Où en êtes-vous ?</span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « je diminue »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+              <span class="serif">L'objectif et les chiffres se lisent dans Mon parcours.</span>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la même forme que la question de test déjà choisie (une ligne repliée) ; l'accueil ne bouge presque pas.</span>
+        <span class="note"><b>Revers :</b> une ligne se passe sans la lire : la question qui fonde l'app risque de rester longtemps sans réponse.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> la question est visible sans cacher les gestes de crise, et la réponse laisse sur Aujourd'hui un repère qui vient de la personne. Si vous voulez que personne ne puisse la manquer, prenez B ; son revers se paie à chaque envie tant qu'elle reste sans réponse.</p>
+    <label class="remarque" for="r1">Remarques sur la planche 1
+      <textarea id="r1" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 2 ============ -->
+  <section class="planche" data-planche="2. Mon parcours, « je diminue »">
+    <div class="planche-tete">
+      <span class="num">Planche 2</span>
+      <h2>Comment Mon parcours montre-t-il le chemin de qui diminue ?</h2>
+      <p class="contrainte">Posé sur l'écran « la tendance d'abord » déjà choisi. Deux chiffres que la personne donne (au départ, cette semaine) et le compte des journées sans tabac qu'elle a déclarées. Le graphique des sept jours reste celui du carnet : il est à côté, jamais la source des chiffres.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" id="p2-a" value="A. Les deux chiffres en tête, la tendance dessous" checked>A. Les deux chiffres en tête, la tendance dessous</span>
+        <span class="reco">Recommandée</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <span class="rang"><span class="petit">Mon objectif : je diminue</span><span class="lien">Changer</span></span>
+            <div class="duo">
+              <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+              <div class="carte confort"><span class="gros">9</span><span class="petit">par jour cette semaine</span></div>
+            </div>
+            <div class="carte">
+              <span><span class="moyen">3</span> <span class="fort">journées sans tabac</span></span>
+              <span class="petit">que vous avez déclarées</span>
+              <span class="lien">+ J'ai passé une journée sans tabac</span>
+            </div>
+            <div class="carte">
+              <span class="eyebrow">Mon carnet, 7 derniers jours</span>
+              <div class="barres"><span style="height:80%"></span><span style="height:70%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:40%"></span></div>
+              <div class="jours"><span>S</span><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span></div>
+            </div>
+            <span class="btn">+ Noter une cigarette</span>
+            <div class="carte"><span class="rang"><span class="fort">Mon défi</span><span class="chev">›</span></span><span class="rang"><span class="fort">Mon profil</span><span class="chev">›</span></span></div>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> ce que la personne dit d'elle passe avant ce que le carnet a enregistré ; les journées sans tabac ont leur propre carte.</span>
+        <span class="note"><b>Revers :</b> l'écran s'allonge, et si le carnet est bien tenu, il dit à peu près la même chose deux fois.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" id="p2-b" value="B. Une phrase : de 15 à 9 par jour">B. Une phrase : de 15 à 9 par jour</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <span class="rang"><span class="petit">Mon objectif : je diminue</span><span class="lien">Changer</span></span>
+            <div class="carte confort">
+              <span class="moyen">De 15 à 9 par jour</span>
+              <span>6 cigarettes de moins par jour qu'au départ</span>
+              <span class="petit">Chiffre de cette semaine, donné par vous</span>
+            </div>
+            <div class="carte">
+              <span class="fort">3 journées sans tabac</span>
+              <span class="points"><i></i><i></i><i></i></span>
+              <span class="lien">+ J'ai passé une journée sans tabac</span>
+            </div>
+            <div class="carte">
+              <span class="eyebrow">Mon carnet, 7 derniers jours</span>
+              <div class="barres"><span style="height:80%"></span><span style="height:70%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:40%"></span></div>
+              <div class="jours"><span>S</span><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span></div>
+            </div>
+            <span class="btn">+ Noter une cigarette</span>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le chemin se dit en une phrase, comme on le raconterait à quelqu'un ; un point par journée sans tabac, jamais de case vide.</span>
+        <span class="note"><b>Revers :</b> une semaine où le chiffre remonte, « de 15 à 17 » se lit comme un recul, en gros, en tête d'écran.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" id="p2-c" value="C. La tendance d'abord, les chiffres en dessous">C. La tendance d'abord, les chiffres en dessous</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <div class="carte">
+              <span class="eyebrow">Mon carnet, 7 derniers jours</span>
+              <div class="barres"><span style="height:80%"></span><span style="height:70%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:40%"></span></div>
+              <div class="jours"><span>S</span><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span></div>
+            </div>
+            <span class="btn">+ Noter une cigarette</span>
+            <div class="carte">
+              <span class="rang"><span class="fort">Je diminue</span><span class="lien">Changer</span></span>
+              <span class="rang"><span>Au départ</span><span class="fort">15 par jour</span></span>
+              <span class="rang"><span>Cette semaine</span><span class="fort">9 par jour</span></span>
+              <span class="rang"><span>Journées sans tabac</span><span class="fort">3</span></span>
+            </div>
+            <div class="carte"><span class="rang"><span class="fort">Mon défi</span><span class="chev">›</span></span><span class="rang"><span class="fort">Mon profil</span><span class="chev">›</span></span></div>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'écran déjà choisi pour Mon parcours ne bouge pas ; les chiffres déclarés s'y ajoutent dans une carte sobre.</span>
+        <span class="note"><b>Revers :</b> un carnet peu tenu montre une tendance plus basse que la réalité, et c'est elle qu'on voit en premier.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> pour qui diminue, le chiffre qui fait foi est celui qu'il donne ; le placer en premier évite qu'un carnet peu tenu raconte un progrès faux, ce que la décision de cadrage a écarté. B est plus chaleureux si vous acceptez qu'une remontée se lise aussi nettement.</p>
+    <label class="remarque" for="r2">Remarques sur la planche 2
+      <textarea id="r2" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 3 ============ -->
+  <section class="planche" data-planche="3. La question de la semaine">
+    <div class="planche-tete">
+      <span class="num">Planche 3</span>
+      <h2>Où, et comment, la personne donne-t-elle son chiffre chaque semaine ?</h2>
+      <p class="contrainte">« En ce moment, combien par jour ? », une fois par semaine, pour « je diminue » et « je prépare un arrêt ». Le même geste sert à donner le chiffre de départ, juste après avoir choisi l'objectif. Chaque variante montre aussi comment on déclare une journée sans tabac.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" id="p3-a" value="A. Une carte sur Aujourd'hui, une journée sans tabac se déclare à tout moment" checked>A. Une carte sur Aujourd'hui, une journée se déclare à tout moment</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">La question, une fois par semaine</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte navc">
+                <span class="petit">Une fois par semaine</span>
+                <span class="fort">En ce moment, combien par jour ?</span>
+                <span class="pas"><b>−</b><span class="gros">9</span><b>+</b></span>
+                <span class="petit">Rempli avec votre dernière réponse.</span>
+                <span class="rang"><span class="btn">Valider</span><span class="lien">Plus tard</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Une journée sans tabac, quand on veut</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-retour">‹ Mon parcours</span>
+              <div class="carte">
+                <span><span class="moyen">3</span> <span class="fort">journées sans tabac</span></span>
+              </div>
+              <div class="carte navc">
+                <span class="fort">J'ai passé une journée sans tabac</span>
+                <span class="petit">Laquelle ?</span>
+                <div class="seg"><span class="on">Hier</span><span>Aujourd'hui</span><span>Autre jour</span></div>
+                <span class="btn">C'est noté</span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la question tombe là où l'on passe et se règle en deux appuis ; la journée sans tabac se dit quand on en est content, le soir même ou le lendemain.</span>
+        <span class="note"><b>Revers :</b> une carte de plus sur Aujourd'hui une fois par semaine ; une journée oubliée ne compte que si l'on revient la déclarer.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" id="p3-b" value="B. Dans Mon parcours seulement, signalée quand la semaine est passée">B. Dans Mon parcours seulement</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Une semaine est passée</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="duo">
+                <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+                <div class="carte confort"><span class="gros">9</span><span class="petit">la semaine dernière</span><span class="etiq" style="margin:2px 0 0;align-self:flex-start">à mettre à jour</span></div>
+              </div>
+              <div class="carte"><span><span class="moyen">3</span> <span class="fort">journées sans tabac</span></span><span class="lien">+ J'ai passé une journée sans tabac</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">On répond sur place</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte navc">
+                <span class="fort">En ce moment, combien par jour ?</span>
+                <span class="pas"><b>−</b><span class="gros">9</span><b>+</b></span>
+                <span class="btn">Valider</span>
+              </div>
+              <div class="carte"><span><span class="moyen">3</span> <span class="fort">journées sans tabac</span></span><span class="lien">+ J'ai passé une journée sans tabac</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> Aujourd'hui ne change pas ; la question attend qu'on vienne, sans jamais interrompre.</span>
+        <span class="note"><b>Revers :</b> qui va peu dans Mon parcours garde un chiffre de plusieurs semaines sans s'en rendre compte, et le « 9 » affiché vieillit.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" id="p3-c" value="C. Une seule carte par semaine pour le chiffre et les journées sans tabac">C. Une seule carte par semaine pour les deux</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">La carte de la semaine</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="carte navc">
+                <span class="petit">Votre semaine</span>
+                <span class="fort">En ce moment, combien par jour ?</span>
+                <span class="pas"><b>−</b><span class="gros">9</span><b>+</b></span>
+                <span class="fort">Combien de journées sans tabac ces 7 derniers jours ?</span>
+                <span class="pas"><b>−</b><span class="gros">1</span><b>+</b></span>
+                <span class="rang"><span class="btn">Valider</span><span class="lien">Plus tard</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Ensuite, dans Mon parcours</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="duo">
+                <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+                <div class="carte confort"><span class="gros">9</span><span class="petit">par jour cette semaine</span></div>
+              </div>
+              <div class="carte"><span><span class="moyen">3</span> <span class="fort">journées sans tabac</span></span><span class="petit">comptées chaque semaine</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un seul rendez-vous par semaine, rien d'autre à penser entre deux.</span>
+        <span class="note"><b>Revers :</b> compter ses journées sans tabac sur sept jours demande de la mémoire, et une journée réussie attend jusqu'à six jours avant d'être dite.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> le chiffre est hebdomadaire, mais une journée sans tabac est un moment qu'on a envie de dire tout de suite ; A garde les deux rythmes. Si une carte de plus sur Aujourd'hui vous gêne, prenez B, au prix de chiffres qui vieillissent.</p>
+    <label class="remarque" for="r3">Remarques sur la planche 3
+      <textarea id="r3" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 4 ============ -->
+  <section class="planche" data-planche="4. Mon parcours, « je prépare un arrêt »">
+    <div class="planche-tete">
+      <span class="num">Planche 4</span>
+      <h2>Que montre Mon parcours à qui prépare un arrêt ?</h2>
+      <p class="hypo"><b>Hypothèse, pas un tranché.</b> Le contenu de cet état est resté ouvert au cadrage (point ouvert n° 2 de la décision). A et B partent de l'hypothèse : une date à venir, le même chiffre hebdomadaire, des défis de préparation (choisir la date, prévoir ses substituts, prévenir l'entourage). C la dépouille. Dites aussi, en remarque, si l'hypothèse elle-même vous convient.</p>
+      <p class="contrainte">La date est un rendez-vous choisi par la personne, qu'elle déplace sans avoir à se justifier. Aucune frise, aucun jalon avant le jour venu.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" id="p4-a" value="A. La date, le chiffre, un défi de préparation à la fois" checked>A. La date, le chiffre, un défi de préparation à la fois</span>
+        <span class="reco">Recommandée</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <span class="rang"><span class="petit">Mon objectif : je prépare un arrêt</span><span class="lien">Changer</span></span>
+            <div class="carte navc">
+              <span class="petit">Mon arrêt prévu</span>
+              <span class="moyen">Lundi 21 décembre</span>
+              <span class="rang"><span class="petit">dans 10 jours</span><span class="lien">Déplacer la date</span></span>
+            </div>
+            <div class="duo">
+              <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+              <div class="carte confort"><span class="gros">12</span><span class="petit">par jour cette semaine</span></div>
+            </div>
+            <div class="carte">
+              <span class="petit">Mon défi de préparation</span>
+              <span class="fort">Prévoir mes substituts</span>
+              <span class="rang"><span class="btn">Je l'ai fait</span><span class="lien">Voir les substituts ›</span></span>
+              <span class="petit">Déjà fait : choisir ma date</span>
+            </div>
+            <span class="btn clair">+ Noter une cigarette</span>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la même forme que le défi de « j'ai arrêté » (un seul à la fois), et chaque défi mène à un écran qui existe déjà.</span>
+        <span class="note"><b>Revers :</b> trois défis seulement ; une fois faits, la carte n'a plus rien à proposer avant le jour venu.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" id="p4-b" value="B. Une liste de préparation">B. Une liste de préparation</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <span class="rang"><span class="petit">Mon objectif : je prépare un arrêt</span><span class="lien">Changer</span></span>
+            <div class="carte navc">
+              <span class="petit">Mon arrêt prévu</span>
+              <span class="moyen">Lundi 21 décembre</span>
+              <span class="rang"><span class="petit">dans 10 jours</span><span class="lien">Déplacer la date</span></span>
+            </div>
+            <div class="duo">
+              <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+              <div class="carte confort"><span class="gros">12</span><span class="petit">par jour cette semaine</span></div>
+            </div>
+            <div class="carte">
+              <span class="fort">Me préparer</span>
+              <span class="ligne"><span class="case ok">✓</span><span>Choisir ma date</span></span>
+              <span class="ligne"><span class="case"></span><span>Prévoir mes substituts ›</span></span>
+              <span class="ligne"><span class="case"></span><span>Prévenir mon entourage ›</span></span>
+            </div>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on voit d'un coup tout ce qui prépare le jour choisi, dans l'ordre qu'on veut.</span>
+        <span class="note"><b>Revers :</b> deux cases vides, ce sont deux choses « pas faites » sous les yeux ; c'est le revers qui a fait écarter la liste pour les défis de « j'ai arrêté ».</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" id="p4-c" value="C. Dépouillée : la date et le chiffre">C. Dépouillée : la date et le chiffre</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="tel">
+          <div class="ecran">
+            <span class="t-titre">Mon parcours</span>
+            <span class="rang"><span class="petit">Mon objectif : je prépare un arrêt</span><span class="lien">Changer</span></span>
+            <div class="carte navc">
+              <span class="petit">Mon arrêt prévu</span>
+              <span class="moyen">Lundi 21 décembre</span>
+              <span class="rang"><span class="petit">dans 10 jours</span><span class="lien">Déplacer la date</span></span>
+            </div>
+            <div class="duo">
+              <div class="carte"><span class="gros">15</span><span class="petit">par jour au départ</span></div>
+              <div class="carte confort"><span class="gros">12</span><span class="petit">par jour cette semaine</span></div>
+            </div>
+            <div class="carte">
+              <span class="eyebrow">Mon carnet, 7 derniers jours</span>
+              <div class="barres"><span style="height:85%"></span><span style="height:80%"></span><span style="height:80%"></span><span style="height:70%"></span><span style="height:75%"></span><span style="height:65%"></span><span style="height:65%"></span></div>
+              <div class="jours"><span>S</span><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span></div>
+            </div>
+            <span class="btn">+ Noter une cigarette</span>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien à écrire de plus que pour « je diminue », donc moins de textes à relire ; la préparation se trouve dans Comprendre.</span>
+        <span class="note"><b>Revers :</b> « je prépare » ne se distingue plus de « je diminue » que par une date ; les défis de préparation, voulus au cadrage, disparaissent.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> elle tient l'hypothèse du cadrage avec la forme déjà choisie pour les défis, sans case vide. Si vous écartez l'hypothèse, C est la bonne réponse : elle ne demande aucun texte nouveau.</p>
+    <label class="remarque" for="r4">Remarques sur la planche 4, et sur l'hypothèse elle-même : la gardez-vous ?
+      <textarea id="r4" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" data-planche="5. Changer d'objectif dans Mon parcours">
+    <div class="planche-tete">
+      <span class="num">Planche 5</span>
+      <h2>Comment change-t-on d'objectif ?</h2>
+      <p class="contrainte">Passer à « j'ai arrêté » demande la date, aujourd'hui par défaut. Revenir à « je diminue » n'efface rien (date, historique, journées sans tabac) et se dit en une phrase sans reproche, sans compteur remis à zéro sous les yeux. Chaque variante montre les deux sens.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" id="p5-a" value="A. Un écran « Mon objectif »" checked>A. Un écran « Mon objectif »</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Vers « j'ai arrêté »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-retour">‹ Mon parcours</span>
+              <span class="t-titre">Mon objectif</span>
+              <span class="opt radio"><i></i>Je diminue</span>
+              <span class="opt radio"><i></i>Je prépare un arrêt</span>
+              <div class="carte">
+                <span class="radio on fort"><i></i>J'ai arrêté</span>
+                <span class="petit">Depuis quand ?</span>
+                <span class="champ">Aujourd'hui, vendredi 11 décembre</span>
+                <span class="lien">Choisir une autre date</span>
+              </div>
+              <span class="btn">Valider</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Retour à « je diminue »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort">
+                <span class="fort">C'est noté : vous diminuez.</span>
+                <span>Rien n'est effacé : votre date du 28 novembre et votre historique restent là.</span>
+              </div>
+              <div class="carte navc">
+                <span class="fort">En ce moment, combien par jour ?</span>
+                <span class="pas"><b>−</b><span class="gros">4</span><b>+</b></span>
+                <span class="btn">Valider</span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un seul endroit, clair, pour les trois objectifs ; la date se règle au même endroit, et le retour demande aussitôt le chiffre du moment.</span>
+        <span class="note"><b>Revers :</b> un écran de plus à atteindre, à un appui de Mon parcours.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" id="p5-b" value="B. Une feuille qui monte du bas de l'écran">B. Une feuille qui monte du bas</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Vers « j'ai arrêté »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <div class="terne">
+                <span class="t-titre">Mon parcours</span>
+                <div class="duo"><div class="carte"><span class="gros">15</span><span class="petit">au départ</span></div><div class="carte"><span class="gros">9</span><span class="petit">cette semaine</span></div></div>
+              </div>
+              <div class="feuille">
+                <span class="fort">Mon objectif</span>
+                <div class="seg"><span>Je diminue</span><span>Je prépare</span><span class="on">J'ai arrêté</span></div>
+                <span class="petit">Depuis : aujourd'hui, 11 décembre · <span class="lien">changer</span></span>
+                <span class="btn">Valider</span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Retour à « je diminue »</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <span class="rang"><span class="petit">Mon objectif : je diminue</span><span class="lien">Changer</span></span>
+              <div class="duo"><div class="carte"><span class="gros">15</span><span class="petit">au départ</span></div><div class="carte confort"><span class="gros">?</span><span class="petit">à donner cette semaine</span></div></div>
+              <span class="toast">C'est noté. Rien n'est effacé de votre historique.</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on change sans quitter Mon parcours, ses chiffres restant à l'arrière-plan.</span>
+        <span class="note"><b>Revers :</b> peu de place pour la date ; et un message qui s'efface tout seul peut passer inaperçu, alors que la phrase sans reproche compte.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" id="p5-c" value="C. L'écran de A, plus une proposition le jour prévu">C. A, plus une proposition le jour prévu</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Le 21 décembre, pour qui préparait</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="carte navc">
+                <span class="fort">C'est le jour que vous aviez choisi.</span>
+                <span>On commence aujourd'hui ?</span>
+                <span class="btn">Oui, j'arrête aujourd'hui</span>
+                <span class="btn clair">Déplacer la date</span>
+                <span class="lien">Pas maintenant</span>
+              </div>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Retour à « je diminue », comme A</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort">
+                <span class="fort">C'est noté : vous diminuez.</span>
+                <span>Rien n'est effacé : votre date du 28 novembre et votre historique restent là.</span>
+              </div>
+              <div class="carte navc">
+                <span class="fort">En ce moment, combien par jour ?</span>
+                <span class="pas"><b>−</b><span class="gros">4</span><b>+</b></span>
+                <span class="btn">Valider</span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la date choisie en préparation trouve son moment, sans que la personne ait à chercher où changer.</span>
+        <span class="note"><b>Revers :</b> l'app prend l'initiative ; mal dite, la question presse au lieu d'accompagner, et elle ajoute des textes à écrire et à relire.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> un endroit unique, où l'on vient quand on l'a décidé, comme le veut le cadrage (« l'objectif se change à tout moment dans Mon parcours »). C s'y ajoute plutôt qu'il ne le remplace : prenez-le si vous voulez que le jour prévu soit marqué.</p>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="bilan">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)
+      <textarea id="rg" style="min-height:64px"></textarea>
+    </label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller
+      <textarea id="sortie" readonly></textarea>
+    </label>
+  </section>
+</main>
+<script>
+(function () {
+  var sortie = document.getElementById('sortie');
+  var etat = document.getElementById('etat');
+  function texte() {
+    var lignes = ['Maquette L3, états « je diminue » et « je prépare » : mes choix', ''];
+    document.querySelectorAll('.planche').forEach(function (p) {
+      var coche = p.querySelector('input[type=radio]:checked');
+      var rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('Planche ' + p.dataset.planche);
+      lignes.push('  Choix : ' + (coche ? coche.value : 'aucun'));
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    var rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    maj();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

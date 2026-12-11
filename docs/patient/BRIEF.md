@@ -102,6 +102,12 @@ Aujourd'hui, deux gestes côte à côte et question repliée · la question de t
 qui s'ouvre au toucher · Comprendre, un sommaire à trois entrées · Mes outils, écran actuel gardé ·
 Mon parcours, la tendance des sept derniers jours d'abord et « noter » en un bouton.
 
+Maquette des états « je diminue » et « je prépare un arrêt » de L3 :
+https://claude.ai/artifact/Nk64UCXBfU5vjuYhJDF7Fi · source `design/maquettes/L3-tenir-etats.html`.
+Cinq planches : la carte « Où en êtes-vous ? », Mon parcours pour qui diminue, la question de la
+semaine, Mon parcours pour qui prépare un arrêt (hypothèse du cadrage, point ouvert n° 2), le
+changement d'objectif. Choix de Thibault : pas encore faits.
+
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
 plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne**, parmi les
