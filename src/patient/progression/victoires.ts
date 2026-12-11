@@ -1,0 +1,344 @@
+/**
+ * Victoires, annonces, écologie et indicateurs de l'accueil, CALCULÉS depuis les compteurs de
+ * `gestes.ts` et quelques nombres fournis par l'objectif (S6) en paramètre — ce module n'importe
+ * rien de `src/patient/objectif/`.
+ *
+ * Mots et seuils : `docs/patient/L3-tenir-ajouts.md` §L (six familles, réponse G1 n° 2), §N
+ * (indicateurs), « Décisions tranchées » n° 3 (écologie) et n° 11 (aucune victoire de durée).
+ * Les seuils sont inventés (§L) : la première victoire vient vite, les suivantes s'espacent.
+ *
+ * Règles tenues ici :
+ *  - une victoire nomme un geste, sans exclamation ni « bravo », sans série de jours, sans rien
+ *    qui se réclame de l'arrêt ni de la santé ;
+ *  - une victoire obtenue ne se perd jamais : elle est « obtenue » si son seuil est atteint, OU si
+ *    elle a déjà été annoncée (un nombre fourni par l'objectif, comme les cigarettes en moins, peut
+ *    redescendre ; la victoire annoncée, elle, reste) ;
+ *  - « Journées sans tabac » ne se PROPOSE qu'à « je diminue » et à « je prépare » avec suivi ; une
+ *    victoire déjà obtenue reste dans la liste quel que soit l'objectif courant.
+ */
+import type { EtatProgression } from './gestes';
+import { progression } from './points';
+
+/** Objectif déclaré (S6) ; `null` = aucun objectif choisi. */
+export type Objectif = 'prepare' | 'diminue' | 'arrete';
+
+export type FamilleId = 'envies' | 'outils' | 'defis' | 'journees' | 'recompense' | 'ecologie';
+
+export const NOMS_FAMILLES: Record<FamilleId, string> = {
+  envies: 'Envies traversées',
+  outils: 'Outils essayés',
+  defis: 'Défis relevés',
+  journees: 'Journées sans tabac',
+  recompense: 'Se récompenser',
+  ecologie: 'Écologie',
+};
+
+export const ORDRE_FAMILLES: readonly FamilleId[] = [
+  'envies',
+  'outils',
+  'defis',
+  'journees',
+  'recompense',
+  'ecologie',
+];
+
+export interface Victoire {
+  id: string;
+  famille: FamilleId;
+  libelle: string;
+}
+
+/** Ce que les victoires ont besoin de savoir de l'objectif (S6), passé par l'appelant. */
+export interface ContexteVictoires {
+  objectif: Objectif | null;
+  /** « Je prépare » : suivi hebdomadaire activé. Sans effet pour les autres objectifs. */
+  suiviActive: boolean;
+  /** Nombre de journées sans tabac déclarées. */
+  journeesSansTabac: number;
+  /** Cigarettes en moins calculées par S6 depuis les chiffres déclarés ; `null` si inconnues. */
+  cigarettesEnMoins: number | null;
+  /** Somme que la personne s'est fixée pour sa récompense (tirelire) ; `null` si aucune. */
+  sommeVisee: number | null;
+}
+
+// ---------------------------------------------------------------------------------------
+// Catalogue
+// ---------------------------------------------------------------------------------------
+
+/** Mesures dérivées des compteurs et du contexte, lues par les conditions des victoires. */
+interface Mesures {
+  envies: number;
+  outilsDifferents: number;
+  maxFoisUnOutil: number;
+  defis: number;
+  journees: number;
+  sommeMiseDeCote: number;
+  depots: number;
+  sommeVisee: number;
+  cigarettesEnMoins: number;
+}
+
+interface Definition extends Victoire {
+  atteinte: (m: Mesures) => boolean;
+}
+
+/** Nombre écrit à la française, espace insécable entre les milliers (« 1 000 »). */
+function enFrancais(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+const SEUILS_ENVIES = [1, 5, 10, 25, 50, 100];
+const SEUILS_OUTILS_DIFFERENTS = [3, 5, 8];
+const FOIS_UN_OUTIL = 10;
+const SEUILS_DEFIS = [1, 3, 5, 10];
+const SEUILS_JOURNEES = [1, 3, 7, 15, 30];
+const SEUILS_ECOLOGIE = [100, 500, 1000, 5000];
+
+const CATALOGUE: readonly Definition[] = [
+  ...SEUILS_ENVIES.map<Definition>((n) => ({
+    id: `envies-${n}`,
+    famille: 'envies',
+    libelle: n === 1 ? 'Première envie traversée' : `${n} envies traversées`,
+    atteinte: (m) => m.envies >= n,
+  })),
+  {
+    id: 'outils-1',
+    famille: 'outils',
+    libelle: 'Premier outil essayé',
+    atteinte: (m) => m.outilsDifferents >= 1,
+  },
+  ...SEUILS_OUTILS_DIFFERENTS.map<Definition>((n) => ({
+    id: `outils-differents-${n}`,
+    famille: 'outils',
+    libelle: `${n} outils différents essayés`,
+    atteinte: (m) => m.outilsDifferents >= n,
+  })),
+  {
+    id: `outil-${FOIS_UN_OUTIL}-fois`,
+    famille: 'outils',
+    libelle: `Un outil essayé ${FOIS_UN_OUTIL} fois`,
+    atteinte: (m) => m.maxFoisUnOutil >= FOIS_UN_OUTIL,
+  },
+  ...SEUILS_DEFIS.map<Definition>((n) => ({
+    id: `defis-${n}`,
+    famille: 'defis',
+    libelle: n === 1 ? 'Premier défi relevé' : `${n} défis relevés`,
+    atteinte: (m) => m.defis >= n,
+  })),
+  // « 7 journées sans tabac notées », jamais « une semaine sans tabac » : un cumul, pas une suite.
+  ...SEUILS_JOURNEES.map<Definition>((n) => ({
+    id: `journees-${n}`,
+    famille: 'journees',
+    libelle: n === 1 ? 'Première journée sans tabac notée' : `${n} journées sans tabac notées`,
+    atteinte: (m) => m.journees >= n,
+  })),
+  {
+    id: 'recompense-premiere',
+    famille: 'recompense',
+    libelle: 'Première somme mise de côté',
+    atteinte: (m) => m.depots >= 1,
+  },
+  {
+    id: 'recompense-a-portee',
+    famille: 'recompense',
+    libelle: 'Ma récompense est à portée',
+    atteinte: (m) => m.sommeVisee > 0 && m.sommeMiseDeCote >= m.sommeVisee,
+  },
+  ...SEUILS_ECOLOGIE.map<Definition>((n) => ({
+    id: `ecologie-${n}`,
+    famille: 'ecologie',
+    libelle: `${enFrancais(n)} cigarettes en moins : autant de mégots en moins.`,
+    atteinte: (m) => m.cigarettesEnMoins >= n,
+  })),
+];
+
+function sansCondition({ id, famille, libelle }: Definition): Victoire {
+  return { id, famille, libelle };
+}
+
+/** Toutes les victoires possibles, dans l'ordre des familles puis des seuils. */
+export const VICTOIRES: readonly Victoire[] = CATALOGUE.map(sansCondition);
+
+function positif(n: number | null | undefined): number {
+  return typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+function mesures(etat: EtatProgression, ctx: ContexteVictoires): Mesures {
+  const fois = Object.values(etat.outils);
+  return {
+    envies: etat.enviesTraversees,
+    outilsDifferents: fois.length,
+    maxFoisUnOutil: fois.length ? Math.max(...fois) : 0,
+    defis: etat.defisFaits,
+    journees: positif(ctx.journeesSansTabac),
+    sommeMiseDeCote: etat.sommeMiseDeCote,
+    depots: etat.depots,
+    sommeVisee: positif(ctx.sommeVisee),
+    cigarettesEnMoins: positif(ctx.cigarettesEnMoins),
+  };
+}
+
+// ---------------------------------------------------------------------------------------
+// Victoires obtenues, par famille, à annoncer
+// ---------------------------------------------------------------------------------------
+
+/** « Journées sans tabac » se propose à « je diminue », et à « je prépare » avec suivi. */
+export function journeesProposees(objectif: Objectif | null, suiviActive: boolean): boolean {
+  return objectif === 'diminue' || (objectif === 'prepare' && suiviActive);
+}
+
+/** Victoires obtenues : seuil atteint, ou déjà annoncée (rien ne se perd). Ordre du catalogue. */
+export function victoiresObtenues(etat: EtatProgression, ctx: ContexteVictoires): Victoire[] {
+  const m = mesures(etat, ctx);
+  return CATALOGUE.filter((v) => v.atteinte(m) || etat.victoiresAnnoncees.includes(v.id)).map(sansCondition);
+}
+
+export interface Famille {
+  id: FamilleId;
+  nom: string;
+  obtenues: Victoire[];
+  /** La prochaine victoire à gagner ; `null` si la famille n'est pas proposée ou est complète. */
+  prochaine: Victoire | null;
+}
+
+/**
+ * Les familles à montrer, dans l'ordre. Une famille non proposée (« Journées sans tabac » hors de
+ * « je diminue » / « je prépare » avec suivi) n'apparaît que si elle a déjà une victoire, et sans
+ * prochaine victoire. « Ma récompense est à portée » n'est proposée qu'une fois une somme fixée.
+ */
+export function victoiresParFamille(etat: EtatProgression, ctx: ContexteVictoires): Famille[] {
+  const obtenues = victoiresObtenues(etat, ctx);
+  const ids = new Set(obtenues.map((v) => v.id));
+  const sommeFixee = positif(ctx.sommeVisee) > 0;
+  const sortie: Famille[] = [];
+  for (const famille of ORDRE_FAMILLES) {
+    const proposee = famille !== 'journees' || journeesProposees(ctx.objectif, ctx.suiviActive);
+    const deLaFamille = obtenues.filter((v) => v.famille === famille);
+    if (!proposee && deLaFamille.length === 0) continue;
+    const suivante = proposee
+      ? VICTOIRES.find(
+          (v) => v.famille === famille && !ids.has(v.id) && (v.id !== 'recompense-a-portee' || sommeFixee),
+        )
+      : undefined;
+    sortie.push({ id: famille, nom: NOMS_FAMILLES[famille], obtenues: deLaFamille, prochaine: suivante ?? null });
+  }
+  return sortie;
+}
+
+export interface Annonces {
+  /** Victoires obtenues pas encore annoncées, dans l'ordre du catalogue. */
+  victoires: Victoire[];
+  /** Niveau à annoncer s'il dépasse le dernier niveau annoncé ; sinon `null`. */
+  niveau: number | null;
+}
+
+/** Ce qui reste à annoncer : victoires obtenues moins annoncées ; niveau au-dessus du dernier annoncé. */
+export function aAnnoncer(etat: EtatProgression, ctx: ContexteVictoires): Annonces {
+  const victoires = victoiresObtenues(etat, ctx).filter((v) => !etat.victoiresAnnoncees.includes(v.id));
+  const { niveau } = progression(etat, ctx.journeesSansTabac);
+  return { victoires, niveau: niveau > etat.dernierNiveauAnnonce ? niveau : null };
+}
+
+// ---------------------------------------------------------------------------------------
+// Écologie (réponse G1 n° 3 : cumul personnel calculé, contre la recommandation du doc)
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Litres d'eau par cigarette, sur tout son cycle de vie : « about 3.7 litres (L) of water » (OMS,
+ * « Tobacco: Poisoning our planet », 2022, p. 2 — document E12 du relevé
+ * `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md`, d'après Zafeiridou 2018).
+ * Chiffre issu d'une division d'un total mondial (eau de 2014 ÷ cigarettes produites), pas d'une
+ * mesure par cigarette ; l'OMS le dit probablement sous-estimé. Aucune source française ne le reprend.
+ */
+export const LITRES_EAU_PAR_CIGARETTE = 3.7;
+
+/**
+ * Kilogrammes de CO2 par cigarette, sur tout son cycle de vie : « Approximately 14 grams of CO2 »
+ * (OMS, même document E12, p. 1). Même construction : issu d'une division d'un total mondial.
+ */
+export const KG_CO2_PAR_CIGARETTE = 0.014;
+
+export interface Ecologie {
+  cigarettesEnMoins: number;
+  /** Ordre de grandeur, à présenter « environ », arrondi à deux chiffres significatifs. */
+  litresEau: number;
+  /** Ordre de grandeur, à présenter « environ », arrondi à deux chiffres significatifs. */
+  kgCO2: number;
+}
+
+function deuxChiffresSignificatifs(x: number): number {
+  return Number(x.toPrecision(2));
+}
+
+/**
+ * Les deux cumuls « écologie » pour des cigarettes en moins (nombre calculé par S6 depuis les
+ * chiffres donnés par la personne). Nul, négatif ou inconnu → `null` : ni zéro, ni négatif. C'est
+ * un comportement converti en ordre de grandeur, jamais un bénéfice santé.
+ */
+export function ecologie(cigarettesEnMoins: number | null): Ecologie | null {
+  const n = positif(cigarettesEnMoins);
+  if (n === 0) return null;
+  return {
+    cigarettesEnMoins: n,
+    litresEau: deuxChiffresSignificatifs(n * LITRES_EAU_PAR_CIGARETTE),
+    kgCO2: deuxChiffresSignificatifs(n * KG_CO2_PAR_CIGARETTE),
+  };
+}
+
+// ---------------------------------------------------------------------------------------
+// Indicateurs proposables pour l'accueil (§N)
+// ---------------------------------------------------------------------------------------
+
+export type IndicateurId =
+  | 'duree-arret'
+  | 'prochain-repere'
+  | 'deux-chiffres'
+  | 'journees-sans-tabac'
+  | 'date-arret'
+  | 'euros'
+  | 'envies-traversees'
+  | 'defi-en-cours'
+  | 'une-raison'
+  | 'niveau'
+  | 'derniere-victoire';
+
+/** Repère montré par défaut tant que rien n'est choisi ; `null` sans objectif (accueil inchangé). */
+export function indicateurParDefaut(objectif: Objectif | null): IndicateurId | null {
+  if (objectif === 'arrete') return 'duree-arret';
+  if (objectif === 'diminue') return 'deux-chiffres';
+  if (objectif === 'prepare') return 'date-arret';
+  return null;
+}
+
+/**
+ * Indicateurs que la personne peut épingler, dans l'ordre du tableau de §N. Sans objectif :
+ * aucun. « Prochain repère de la frise » n'est proposé qu'à « j'ai arrêté » — jamais à « je
+ * diminue » ni à « je prépare ». « Mon niveau » seulement si les points sont affichés.
+ * « Euros non dépensés » est proposé à « je diminue » (et à « je prépare » avec suivi, réponse
+ * n° 12) : il ne s'AFFICHE que si le chiffre a baissé, règle de l'écran des économies.
+ */
+export function indicateursProposables(
+  objectif: Objectif | null,
+  suiviActive: boolean,
+  pointsAffiches: boolean,
+): IndicateurId[] {
+  if (objectif === null) return [];
+  const arrete = objectif === 'arrete';
+  const diminue = objectif === 'diminue';
+  const prepare = objectif === 'prepare';
+  const avecSuivi = diminue || (prepare && suiviActive);
+  const liste: [IndicateurId, boolean][] = [
+    ['duree-arret', arrete],
+    ['prochain-repere', arrete],
+    ['deux-chiffres', avecSuivi],
+    ['journees-sans-tabac', avecSuivi],
+    ['date-arret', prepare],
+    ['euros', arrete || avecSuivi],
+    ['envies-traversees', true],
+    ['defi-en-cours', true],
+    ['une-raison', true],
+    ['niveau', pointsAffiches],
+    ['derniere-victoire', true],
+  ];
+  return liste.filter(([, propose]) => propose).map(([id]) => id);
+}

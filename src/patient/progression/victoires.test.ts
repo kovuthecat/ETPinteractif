@@ -1,0 +1,346 @@
+import { describe, expect, it } from 'vitest';
+import {
+  deposerSomme,
+  etatVide,
+  marquerNiveauAnnonce,
+  marquerVictoiresAnnoncees,
+  releverDefi,
+  terminerOutil,
+  traverserEnvie,
+  type EtatProgression,
+} from './gestes';
+import {
+  KG_CO2_PAR_CIGARETTE,
+  LITRES_EAU_PAR_CIGARETTE,
+  NOMS_FAMILLES,
+  VICTOIRES,
+  aAnnoncer,
+  ecologie,
+  indicateurParDefaut,
+  indicateursProposables,
+  journeesProposees,
+  victoiresObtenues,
+  victoiresParFamille,
+  type ContexteVictoires,
+  type Objectif,
+} from './victoires';
+
+const CTX: ContexteVictoires = {
+  objectif: null,
+  suiviActive: false,
+  journeesSansTabac: 0,
+  cigarettesEnMoins: null,
+  sommeVisee: null,
+};
+
+function envies(n: number): EtatProgression {
+  let e = etatVide();
+  // Une envie par jour fictif : le plafond n'entre pas en jeu ici.
+  for (let i = 0; i < n; i++) e = traverserEnvie(e, `j${i}`);
+  return e;
+}
+
+const ids = (liste: { id: string }[]) => liste.map((v) => v.id);
+const OBJECTIFS: (Objectif | null)[] = [null, 'prepare', 'diminue', 'arrete'];
+
+describe('libellés', () => {
+  it.each(VICTOIRES.map((v) => [v.id, v.libelle]))('%s — « %s » : ni %%, ni série, ni bravo, ni arrêt', (_id, libelle) => {
+    const bas = libelle.toLowerCase();
+    for (const interdit of ['%', "d'affilée", 'd’affilée', 'bravo', 'non-fumeur', 'non fumeur', '!', 'arrêt', 'semaine', 'mois']) {
+      expect(bas).not.toContain(interdit);
+    }
+  });
+
+  it('identifiants uniques', () => {
+    expect(new Set(ids([...VICTOIRES])).size).toBe(VICTOIRES.length);
+  });
+
+  it('six familles, nommées comme au §L', () => {
+    expect(Object.values(NOMS_FAMILLES)).toEqual([
+      'Envies traversées',
+      'Outils essayés',
+      'Défis relevés',
+      'Journées sans tabac',
+      'Se récompenser',
+      'Écologie',
+    ]);
+  });
+
+  it('seuils et libellés du doc', () => {
+    const libelles = (famille: string) => VICTOIRES.filter((v) => v.famille === famille).map((v) => v.libelle);
+    expect(libelles('envies')).toEqual([
+      'Première envie traversée',
+      '5 envies traversées',
+      '10 envies traversées',
+      '25 envies traversées',
+      '50 envies traversées',
+      '100 envies traversées',
+    ]);
+    expect(libelles('outils')).toEqual([
+      'Premier outil essayé',
+      '3 outils différents essayés',
+      '5 outils différents essayés',
+      '8 outils différents essayés',
+      'Un outil essayé 10 fois',
+    ]);
+    expect(libelles('defis')).toEqual(['Premier défi relevé', '3 défis relevés', '5 défis relevés', '10 défis relevés']);
+    expect(libelles('journees')).toEqual([
+      'Première journée sans tabac notée',
+      '3 journées sans tabac notées',
+      '7 journées sans tabac notées',
+      '15 journées sans tabac notées',
+      '30 journées sans tabac notées',
+    ]);
+    expect(libelles('recompense')).toEqual(['Première somme mise de côté', 'Ma récompense est à portée']);
+    expect(libelles('ecologie')).toEqual([
+      '100 cigarettes en moins : autant de mégots en moins.',
+      '500 cigarettes en moins : autant de mégots en moins.',
+      '1 000 cigarettes en moins : autant de mégots en moins.',
+      '5 000 cigarettes en moins : autant de mégots en moins.',
+    ]);
+  });
+});
+
+describe('victoires obtenues', () => {
+  it('rien fait : aucune victoire', () => {
+    expect(victoiresObtenues(etatVide(), CTX)).toEqual([]);
+  });
+
+  it('envies : 1, 5, 10 atteintes à 10 envies', () => {
+    expect(ids(victoiresObtenues(envies(10), CTX))).toEqual(['envies-1', 'envies-5', 'envies-10']);
+  });
+
+  it('les envies au-delà du plafond de points comptent pour les victoires', () => {
+    let e = etatVide();
+    for (let i = 0; i < 5; i++) e = traverserEnvie(e, '2026-12-11');
+    expect(ids(victoiresObtenues(e, CTX))).toEqual(['envies-1', 'envies-5']);
+  });
+
+  it('outils : différents (dans ou hors envie), et un même outil 10 fois', () => {
+    let e = etatVide();
+    for (const id of ['a', 'b', 'c']) e = terminerOutil(e, id, false);
+    expect(ids(victoiresObtenues(e, CTX))).toEqual(['outils-1', 'outils-differents-3']);
+    for (let i = 0; i < 9; i++) e = terminerOutil(e, 'a', true);
+    expect(ids(victoiresObtenues(e, CTX))).toEqual(['outils-1', 'outils-differents-3', 'outil-10-fois']);
+  });
+
+  it('défis : 1 et 3', () => {
+    const e = releverDefi(releverDefi(releverDefi(etatVide())));
+    expect(ids(victoiresObtenues(e, CTX))).toEqual(['defis-1', 'defis-3']);
+  });
+
+  it('journées sans tabac : depuis le nombre fourni par l\'objectif', () => {
+    expect(ids(victoiresObtenues(etatVide(), { ...CTX, objectif: 'diminue', journeesSansTabac: 7 }))).toEqual([
+      'journees-1',
+      'journees-3',
+      'journees-7',
+    ]);
+  });
+
+  it('se récompenser : première somme ; « à portée » quand le total atteint la somme fixée', () => {
+    let e = deposerSomme(etatVide(), 30);
+    expect(ids(victoiresObtenues(e, CTX))).toEqual(['recompense-premiere']);
+    expect(ids(victoiresObtenues(e, { ...CTX, sommeVisee: 50 }))).toEqual(['recompense-premiere']);
+    e = deposerSomme(e, 20);
+    expect(ids(victoiresObtenues(e, { ...CTX, sommeVisee: 50 }))).toEqual(['recompense-premiere', 'recompense-a-portee']);
+  });
+
+  it('écologie : paliers de cigarettes en moins ; rien si nul, négatif ou inconnu', () => {
+    expect(ids(victoiresObtenues(etatVide(), { ...CTX, cigarettesEnMoins: 600 }))).toEqual(['ecologie-100', 'ecologie-500']);
+    for (const c of [0, -40, null, Number.NaN]) {
+      expect(victoiresObtenues(etatVide(), { ...CTX, cigarettesEnMoins: c })).toEqual([]);
+    }
+  });
+
+  it('une victoire annoncée reste obtenue même si son nombre redescend (cigarettes en moins, somme visée)', () => {
+    let e = marquerVictoiresAnnoncees(etatVide(), ['ecologie-100', 'recompense-a-portee']);
+    e = deposerSomme(e, 10);
+    const obtenues = ids(victoiresObtenues(e, { ...CTX, cigarettesEnMoins: 20, sommeVisee: 500 }));
+    expect(obtenues).toEqual(['recompense-premiere', 'recompense-a-portee', 'ecologie-100']);
+  });
+
+  it('un identifiant annoncé inconnu est ignoré', () => {
+    expect(victoiresObtenues(marquerVictoiresAnnoncees(etatVide(), ['ancienne-victoire']), CTX)).toEqual([]);
+  });
+});
+
+describe('par famille et par objectif', () => {
+  it('« Journées sans tabac » ne se propose qu\'à « je diminue » et « je prépare » avec suivi', () => {
+    expect(journeesProposees('diminue', false)).toBe(true);
+    expect(journeesProposees('prepare', true)).toBe(true);
+    expect(journeesProposees('prepare', false)).toBe(false);
+    expect(journeesProposees('arrete', true)).toBe(false);
+    expect(journeesProposees(null, true)).toBe(false);
+  });
+
+  it('famille non proposée et vide : absente ; les cinq autres sont là', () => {
+    for (const objectif of [null, 'arrete', 'prepare'] as const) {
+      const familles = victoiresParFamille(etatVide(), { ...CTX, objectif });
+      expect(familles.map((f) => f.id)).toEqual(['envies', 'outils', 'defis', 'recompense', 'ecologie']);
+    }
+    const diminue = victoiresParFamille(etatVide(), { ...CTX, objectif: 'diminue' });
+    expect(diminue.map((f) => f.id)).toEqual(['envies', 'outils', 'defis', 'journees', 'recompense', 'ecologie']);
+    expect(diminue.find((f) => f.id === 'journees')?.prochaine?.id).toBe('journees-1');
+  });
+
+  it('une victoire de journées déjà obtenue reste quand l\'objectif devient « j\'ai arrêté », sans prochaine', () => {
+    const familles = victoiresParFamille(etatVide(), { ...CTX, objectif: 'arrete', journeesSansTabac: 4 });
+    const journees = familles.find((f) => f.id === 'journees');
+    expect(journees && ids(journees.obtenues)).toEqual(['journees-1', 'journees-3']);
+    expect(journees?.prochaine).toBeNull();
+  });
+
+  it('prochaine victoire : la première non obtenue de la famille ; aucune quand tout est obtenu', () => {
+    const familles = victoiresParFamille(envies(7), CTX);
+    const f = familles.find((x) => x.id === 'envies')!;
+    expect(ids(f.obtenues)).toEqual(['envies-1', 'envies-5']);
+    expect(f.prochaine?.libelle).toBe('10 envies traversées');
+    expect(victoiresParFamille(envies(100), CTX).find((x) => x.id === 'envies')?.prochaine).toBeNull();
+  });
+
+  it('« Ma récompense est à portée » ne se propose qu\'une somme fixée', () => {
+    const e = deposerSomme(etatVide(), 5);
+    expect(victoiresParFamille(e, CTX).find((x) => x.id === 'recompense')?.prochaine).toBeNull();
+    expect(victoiresParFamille(e, { ...CTX, sommeVisee: 40 }).find((x) => x.id === 'recompense')?.prochaine?.id).toBe(
+      'recompense-a-portee',
+    );
+  });
+
+  it('changer d\'objectif ne retire aucune victoire obtenue', () => {
+    let e = envies(12);
+    e = deposerSomme(releverDefi(terminerOutil(e, 'a', true)), 10);
+    const base = { ...CTX, journeesSansTabac: 3, cigarettesEnMoins: 150 };
+    const dAbord = ids(victoiresObtenues(e, { ...base, objectif: 'diminue' }));
+    for (const objectif of OBJECTIFS) {
+      for (const suiviActive of [false, true]) {
+        expect(ids(victoiresObtenues(e, { ...base, objectif, suiviActive }))).toEqual(dAbord);
+      }
+    }
+  });
+});
+
+describe('à annoncer', () => {
+  it('victoires obtenues moins victoires annoncées', () => {
+    let e = envies(5);
+    expect(ids(aAnnoncer(e, CTX).victoires)).toEqual(['envies-1', 'envies-5']);
+    e = marquerVictoiresAnnoncees(e, ['envies-1']);
+    expect(ids(aAnnoncer(e, CTX).victoires)).toEqual(['envies-5']);
+    e = marquerVictoiresAnnoncees(e, ['envies-5']);
+    expect(aAnnoncer(e, CTX).victoires).toEqual([]);
+  });
+
+  it('niveau : annoncé s\'il dépasse le dernier niveau annoncé, une seule fois', () => {
+    const e = envies(5); // 25 points → niveau 2
+    expect(aAnnoncer(etatVide(), CTX).niveau).toBeNull();
+    expect(aAnnoncer(e, CTX).niveau).toBe(2);
+    expect(aAnnoncer(marquerNiveauAnnonce(e, 2), CTX).niveau).toBeNull();
+  });
+
+  it('niveau : les journées sans tabac déclarées comptent', () => {
+    expect(aAnnoncer(etatVide(), { ...CTX, journeesSansTabac: 15 }).niveau).toBe(3); // 75 points
+  });
+});
+
+describe('écologie', () => {
+  it('constantes de l\'OMS : 3,7 L d\'eau et 14 g de CO2 par cigarette', () => {
+    expect(LITRES_EAU_PAR_CIGARETTE).toBe(3.7);
+    expect(KG_CO2_PAR_CIGARETTE).toBe(0.014);
+  });
+
+  it('cumuls arrondis à deux chiffres significatifs', () => {
+    expect(ecologie(100)).toEqual({ cigarettesEnMoins: 100, litresEau: 370, kgCO2: 1.4 });
+    expect(ecologie(1)).toEqual({ cigarettesEnMoins: 1, litresEau: 3.7, kgCO2: 0.014 });
+    expect(ecologie(1234)).toEqual({ cigarettesEnMoins: 1234, litresEau: 4600, kgCO2: 17 });
+    expect(ecologie(5000)).toEqual({ cigarettesEnMoins: 5000, litresEau: 19000, kgCO2: 70 });
+  });
+
+  it.each([0, -1, -300, null, Number.NaN, Number.NEGATIVE_INFINITY])(
+    'cigarettes en moins %s : rien (ni zéro, ni négatif)',
+    (c) => {
+      expect(ecologie(c)).toBeNull();
+    },
+  );
+});
+
+describe('indicateurs proposables (§N)', () => {
+  it('sans objectif : aucun indicateur, aucun repère par défaut', () => {
+    expect(indicateursProposables(null, true, true)).toEqual([]);
+    expect(indicateurParDefaut(null)).toBeNull();
+  });
+
+  it.each([
+    ['diminue', false],
+    ['diminue', true],
+    ['prepare', false],
+    ['prepare', true],
+  ] as const)('« %s » (suivi %s) : jamais le prochain repère de la frise, ni la durée', (objectif, suivi) => {
+    for (const points of [true, false]) {
+      const liste = indicateursProposables(objectif, suivi, points);
+      expect(liste).not.toContain('prochain-repere');
+      expect(liste).not.toContain('duree-arret');
+    }
+  });
+
+  it('« je diminue » : la liste du tableau', () => {
+    expect(indicateursProposables('diminue', false, true)).toEqual([
+      'deux-chiffres',
+      'journees-sans-tabac',
+      'euros',
+      'envies-traversees',
+      'defi-en-cours',
+      'une-raison',
+      'niveau',
+      'derniere-victoire',
+    ]);
+  });
+
+  it('« j\'ai arrêté » : durée, prochain repère, euros… ni deux chiffres ni journées', () => {
+    expect(indicateursProposables('arrete', true, true)).toEqual([
+      'duree-arret',
+      'prochain-repere',
+      'euros',
+      'envies-traversees',
+      'defi-en-cours',
+      'une-raison',
+      'niveau',
+      'derniere-victoire',
+    ]);
+  });
+
+  it('« je prépare » : la date ; chiffres, journées et euros seulement avec le suivi', () => {
+    expect(indicateursProposables('prepare', false, true)).toEqual([
+      'date-arret',
+      'envies-traversees',
+      'defi-en-cours',
+      'une-raison',
+      'niveau',
+      'derniere-victoire',
+    ]);
+    expect(indicateursProposables('prepare', true, true)).toEqual([
+      'deux-chiffres',
+      'journees-sans-tabac',
+      'date-arret',
+      'euros',
+      'envies-traversees',
+      'defi-en-cours',
+      'une-raison',
+      'niveau',
+      'derniere-victoire',
+    ]);
+  });
+
+  it('« Mon niveau » seulement si les points sont affichés', () => {
+    for (const objectif of ['prepare', 'diminue', 'arrete'] as const) {
+      expect(indicateursProposables(objectif, true, false)).not.toContain('niveau');
+      expect(indicateursProposables(objectif, true, true)).toContain('niveau');
+    }
+  });
+
+  it('le repère par défaut de chaque objectif fait partie de sa liste', () => {
+    for (const objectif of ['prepare', 'diminue', 'arrete'] as const) {
+      const defaut = indicateurParDefaut(objectif);
+      expect(defaut).not.toBeNull();
+      expect(indicateursProposables(objectif, false, false)).toContain(defaut);
+    }
+  });
+});

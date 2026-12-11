@@ -21,3 +21,10 @@ Tous les textes du lot sont marqués `// à revalider (Thibault)` et se relisent
 - [ ] Les sept fiches (`src/patient/compagnon/fiches.ts`), lues à l'écran dans Comprendre, « Toutes les fiches ». Écran « Ajuster mon patch » (S3) : se comprend-il seul, les deux listes de signes inquiètent-elles, « quand demander conseil » alarme-t-il trop ou pas assez ?
 - [ ] Titre de la carte « À lire aujourd'hui » ; la carte gêne-t-elle l'accueil (avec trois éléments, à 360 px) ?
 - [ ] Les trois phrases d'« À propos » (`src/patient/compagnon/aPropos.ts`) ; le relevé des textes de présentation et ce qu'il faut en changer (voir le bilan de `plans/P4/S4.md`) ; `docs/patient/BRIEF.md` relu.
+
+## P7/S7 — Gestes, points, niveaux et victoires : les règles (2026-12-11)
+
+Rien à l'écran dans cette session : à juger quand « Mes victoires » existera (S14).
+
+- [ ] Seuils des victoires, repris du doc (inventés, `src/patient/progression/victoires.ts`) : envies 1 · 5 · 10 · 25 · 50 · 100 ; outils (premier ; 3, 5, 8 différents ; un outil 10 fois) ; défis 1 · 3 · 5 · 10 ; journées sans tabac 1 · 3 · 7 · 15 · 30 ; écologie 100 · 500 · 1 000 · 5 000. La première vient-elle assez vite, les suivantes s'espacent-elles bien ?
+- [ ] Deux libellés écrits sur le modèle du doc, qui ne les donnait pas mot pour mot : « Première journée sans tabac notée » (palier 1) ; « 1 000 cigarettes en moins : autant de mégots en moins. » (avec espace insécable).
