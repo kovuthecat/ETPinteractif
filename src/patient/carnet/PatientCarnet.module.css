@@ -97,6 +97,32 @@
   margin-top: 4px;
 }
 
+/* Phrase après une cigarette notée par qui a arrêté (P7/S12, planche 4-A) : une carte douce, sans
+   alerte ni couleur de reproche. */
+.ecart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-confort-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ecartPhrase {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.ecartLien {
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-nav);
+  text-align: left;
+}
+
 /* Bouton « Noter une cigarette » : ouvre le formulaire, sous la tendance. */
 .noter {
   align-self: stretch;

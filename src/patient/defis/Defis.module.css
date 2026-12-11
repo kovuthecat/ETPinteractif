@@ -1,0 +1,88 @@
+/* Les défis de Mon parcours (P7/S12), sous le repère de l'objectif.
+   Maquette : design/maquettes/L3-tenir.html, planche 3, variante A (un seul défi à la fois). */
+
+.defis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.titre {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-nav);
+}
+
+.libelle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lien {
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-nav);
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+/* --- Défis faits : une liste simple, sans date ni total mis en avant --- */
+
+.faits {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.faitsTitre {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.faitsListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fait {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--color-text-soft);
+}
+
+.faitCoche {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-confort-strong);
+}

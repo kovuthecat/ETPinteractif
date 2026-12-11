@@ -10,13 +10,21 @@ import { FICHES, SECTIONS_PROTOCOLE } from './fiches';
 import {
   CONFIANCE_BASSE_MAX,
   DELAI_PREMIERE_CIGARETTE_TOT,
+  ECART_ACCUSE,
+  ECART_SUITE,
+  FICHE_ECART,
   MAX_PROPOSITIONS,
   REGLES_COMPAGNON,
+  estEcartApresArret,
+  jourDeSaisie,
+  phraseApresEcartDue,
   proposer,
   toutesLesFiches,
   type EntreesCompagnon,
 } from './regles';
 import sourceRegles from './regles.ts?raw';
+import docAjouts from '../../../docs/patient/L3-tenir-ajouts.md?raw';
+import type { Objectif } from '../objectif/objectif';
 
 // ---------------------------------------------------------------------------------------
 // Aides
@@ -213,6 +221,181 @@ describe('règle confiance-basse', () => {
 });
 
 // ---------------------------------------------------------------------------------------
+// La règle sur l'écart (P7/S12/T2)
+// ---------------------------------------------------------------------------------------
+
+/** Une saisie un jour donné (AAAA-MM-JJ), à l'heure `heure`, minute `minute`. */
+function saisieLe(jour: string, heure = 21, minute = 0, id = `${jour}-${heure}-${minute}`): CarnetEntry {
+  return { id, dateHeure: `${jour}T${pad(heure)}:${pad(minute)}`, contexte: '', ressenti: '' };
+}
+
+const ARRET = '2026-12-05';
+
+/** Entrées d'une personne qui a déclaré avoir arrêté le 5 décembre (`objectif` et `dateArret` surchargeables, `undefined` compris). */
+function avecArret(
+  carnet: CarnetEntry[],
+  ...[objectif, dateArret]: [objectif?: Objectif | null, dateArret?: string | null]
+) {
+  return entrees({
+    carnet,
+    objectif: objectif === undefined ? 'arrete' : objectif,
+    dateArret: dateArret === null ? undefined : (dateArret ?? ARRET),
+  });
+}
+
+describe('règle ecart-apres-arret', () => {
+  it("se déclenche pour « j'ai arrêté » avec une cigarette notée un jour après la date d'arrêt", () => {
+    expect(idsFiches(avecArret([saisieLe('2026-12-07')]))).toEqual([FICHE_ECART]);
+    // Le lendemain même de l'arrêt compte.
+    expect(idsFiches(avecArret([saisieLe('2026-12-06', 0, 5)]))).toEqual([FICHE_ECART]);
+  });
+
+  it("ne se déclenche pas pour une cigarette d'avant la date d'arrêt", () => {
+    expect(idsFiches(avecArret([saisieLe('2026-12-04', 23, 59)]))).toEqual([]);
+    expect(idsFiches(avecArret([saisieLe('2026-11-20')]))).toEqual([]);
+  });
+
+  it("ne se déclenche jamais le jour même de l'arrêt, quelle que soit l'heure (anti-raccourci : la comparaison est au jour)", () => {
+    // Le cas qui trompe : une cigarette notée le jour de l'arrêt, avant d'avoir déclaré l'arrêt. L'app ne
+    // connaît que le jour : elle ne peut pas, et ne doit pas, trancher à l'heure près. Jamais un écart.
+    for (const [h, m] of [[0, 0], [8, 30], [12, 0], [23, 59]]) {
+      expect(idsFiches(avecArret([saisieLe(ARRET, h, m)])), `${h}:${m}`).toEqual([]);
+    }
+  });
+
+  it("ne se déclenche pas avec un arrêt aujourd'hui et une cigarette notée aujourd'hui", () => {
+    const aujourdhui = '2026-12-09'; // jour de MAINTENANT
+    expect(idsFiches(avecArret([saisieLe(aujourdhui, 9, 0)], 'arrete', aujourdhui))).toEqual([]);
+    // Et le lendemain de cet arrêt, oui.
+    expect(idsFiches(avecArret([saisieLe('2026-12-10')], 'arrete', aujourdhui))).toContain(FICHE_ECART);
+  });
+
+  it.each<[string, Objectif | null]>([
+    ['je diminue', 'diminue'],
+    ['je prépare', 'prepare'],
+    ['sans objectif', null],
+  ])('ne se déclenche jamais pour %s, même avec une date d\'arrêt gardée et une cigarette après elle', (_nom, objectif) => {
+    const carnet = [saisieLe('2026-12-07'), saisieLe('2026-12-08')];
+    expect(idsFiches(avecArret(carnet, objectif))).toEqual([]);
+    expect(proposer(avecArret(carnet, objectif))).toEqual([]);
+  });
+
+  it("ne se déclenche pas sans date d'arrêt, ou avec une date d'arrêt invalide", () => {
+    const carnet = [saisieLe('2026-12-07')];
+    expect(idsFiches(avecArret(carnet, 'arrete', null))).toEqual([]);
+    expect(idsFiches(avecArret(carnet, 'arrete', '2026-02-31'))).toEqual([]);
+    expect(idsFiches(avecArret(carnet, 'arrete', 'demain'))).toEqual([]);
+  });
+
+  it('ne se déclenche pas sur une date de saisie illisible, et ne plante pas', () => {
+    const abimees = ['', 'abc', '2026-13-01T10:00', '26-12-07T10:00'].map((dateHeure, i) => ({
+      id: `x${i}`,
+      dateHeure,
+      contexte: '',
+      ressenti: '',
+    }));
+    expect(() => proposer(avecArret(abimees))).not.toThrow();
+    expect(idsFiches(avecArret(abimees))).toEqual([]);
+    expect(jourDeSaisie(abimees[1])).toBeUndefined();
+  });
+
+  it("ne lit que la date : le nombre de saisies, l'heure, le contexte et le ressenti ne changent rien", () => {
+    // D'autres règles (carnet-soir…) peuvent répondre au volume : on ne regarde que la fiche de l'écart.
+    const ecartRemonte = (carnet: CarnetEntry[]) => idsFiches(avecArret(carnet)).includes(FICHE_ECART);
+    expect(ecartRemonte([saisieLe('2026-12-07', 3)])).toBe(true);
+    expect(ecartRemonte(Array.from({ length: 40 }, (_, i) => saisieLe('2026-12-07', i % 24, i, `n${i}`)))).toBe(true);
+    expect(ecartRemonte([{ ...saisieLe('2026-12-07', 14), contexte: 'dispute', ressenti: 'envie très forte' }])).toBe(true);
+    // Une saisie après l'arrêt parmi beaucoup d'avant suffit ; beaucoup d'avant seules ne suffisent pas.
+    const avant = Array.from({ length: 10 }, (_, i) => saisieLe('2026-11-20', 8, i, `a${i}`));
+    expect(ecartRemonte([...avant, saisieLe('2026-12-08')])).toBe(true);
+    expect(ecartRemonte(avant)).toBe(false);
+  });
+
+  it("la fiche remonte avec un renvoi vers le plan de secours : l'outil reste proposé par la fiche", () => {
+    const fiche = FICHES.find((f) => f.id === FICHE_ECART)!;
+    expect(fiche.titre).toBe("Un écart après l'arrêt");
+    expect(fiche.renvois).toContainEqual({ type: 'outil', id: 'outil-faux-pas' });
+    // Le plan de secours ne remonte pas, lui, par une règle : il n'est pas dans la sortie de proposer().
+    const ids = proposer(avecArret([saisieLe('2026-12-07')])).map((p) => p.id);
+    expect(ids).toContain(FICHE_ECART);
+    expect(ids).not.toContain('outil-faux-pas');
+  });
+
+  it("n'altère pas les cinq règles historiques : même sortie qu'avant pour les mêmes entrées, sans objectif", () => {
+    const base = { valeurs: { 'cds-3': 10 }, carnet: saisies(5, 8), confiance: 2 };
+    const sans = proposer(entrees(base));
+    for (const objectif of ['diminue', 'prepare', 'arrete', null] as const) {
+      // Un arrêt sans cigarette après la date : la règle nouvelle reste muette, la sortie est identique.
+      expect(proposer(entrees({ ...base, objectif, dateArret: '2026-12-30' })), String(objectif)).toEqual(sans);
+    }
+  });
+});
+
+describe('estEcartApresArret', () => {
+  it("compare des jours civils : strictement après la date d'arrêt, pour « j'ai arrêté » seulement", () => {
+    expect(estEcartApresArret(saisieLe('2026-12-06'), 'arrete', ARRET)).toBe(true);
+    expect(estEcartApresArret(saisieLe(ARRET), 'arrete', ARRET)).toBe(false);
+    expect(estEcartApresArret(saisieLe('2026-12-04'), 'arrete', ARRET)).toBe(false);
+    for (const o of ['diminue', 'prepare', null, undefined] as const) {
+      expect(estEcartApresArret(saisieLe('2026-12-06'), o, ARRET), String(o)).toBe(false);
+    }
+  });
+
+  it('traverse un changement de mois et d\'année', () => {
+    expect(estEcartApresArret(saisieLe('2027-01-01'), 'arrete', '2026-12-31')).toBe(true);
+    expect(estEcartApresArret(saisieLe('2026-12-31'), 'arrete', '2027-01-01')).toBe(false);
+  });
+});
+
+describe('phrase après une cigarette notée', () => {
+  const due = (saisie: CarnetEntry, autres: CarnetEntry[] = [], objectif: Objectif | null | undefined = 'arrete', dateArret = ARRET) =>
+    phraseApresEcartDue({ objectif, dateArret, autres, saisie });
+
+  it("est due pour la première cigarette notée un jour après l'arrêt", () => {
+    expect(due(saisieLe('2026-12-07'))).toBe(true);
+    expect(due(saisieLe('2026-12-07'), [saisieLe('2026-12-02'), saisieLe('2026-12-06')])).toBe(true);
+  });
+
+  it('au plus une fois par jour : une seconde cigarette le même jour ne redit rien', () => {
+    const premiere = saisieLe('2026-12-07', 9);
+    expect(due(saisieLe('2026-12-07', 18), [premiere])).toBe(false);
+    // Un autre jour, elle revient.
+    expect(due(saisieLe('2026-12-08', 9), [premiere])).toBe(true);
+  });
+
+  it("n'est pas due avant l'arrêt, ni le jour de l'arrêt", () => {
+    expect(due(saisieLe('2026-12-04'))).toBe(false);
+    expect(due(saisieLe(ARRET, 23, 59))).toBe(false);
+  });
+
+  it.each<[string, Objectif | null]>([
+    ['je diminue', 'diminue'],
+    ['je prépare', 'prepare'],
+    ['sans objectif', null],
+  ])('n\'est jamais due pour %s : le carnet note sans rien dire', (_nom, objectif) => {
+    expect(due(saisieLe('2026-12-07'), [], objectif)).toBe(false);
+  });
+
+  it("n'est pas due sans date d'arrêt", () => {
+    expect(phraseApresEcartDue({ objectif: 'arrete', dateArret: undefined, autres: [], saisie: saisieLe('2026-12-07') })).toBe(false);
+  });
+
+  it("dit la phrase validée (G1 n° 4), mot pour mot, et passe le contrôle des interdits", () => {
+    const phrase = `${ECART_ACCUSE} ${ECART_SUITE}`;
+    expect(phrase).toBe(
+      "C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.",
+    );
+    expect(docAjouts.replace(/\s+/g, ' ')).toContain(`« ${phrase} »`);
+    expect(interditsDans(phrase)).toEqual([]);
+  });
+
+  it("ne dit ni « rechute », ni « échec », ni « bravo », ni chiffre, ni pourcentage", () => {
+    const phrase = `${ECART_ACCUSE} ${ECART_SUITE}`;
+    expect(phrase).not.toMatch(/rechute|échec|bravo|faute|\d|%/i);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
 // Sortie
 // ---------------------------------------------------------------------------------------
 
@@ -326,18 +509,34 @@ describe('toutesLesFiches', () => {
 // ---------------------------------------------------------------------------------------
 
 describe('table des règles', () => {
-  it('compte les cinq règles, aux identifiants figés', () => {
+  it('compte les cinq règles historiques puis la règle sur l\'écart, aux identifiants figés', () => {
     expect(REGLES_COMPAGNON.map((r) => r.id)).toEqual([
       'carnet-matin',
       'carnet-soir',
       'premiere-cigarette-tot',
       'horn-habitude',
       'confiance-basse',
+      'ecart-apres-arret',
     ]);
   });
 
-  it("exige que chaque règle tienne autant avant qu'après l'arrêt", () => {
-    for (const r of REGLES_COMPAGNON) expect(r.justeAvantEtApresArret, r.id).toBe(true);
+  it("exige que les cinq règles historiques tiennent autant avant qu'après l'arrêt (garde inchangée)", () => {
+    const independantes = REGLES_COMPAGNON.filter((r) => 'justeAvantEtApresArret' in r);
+    expect(independantes.map((r) => r.id)).toEqual([
+      'carnet-matin',
+      'carnet-soir',
+      'premiere-cigarette-tot',
+      'horn-habitude',
+      'confiance-basse',
+    ]);
+    for (const r of independantes) expect('justeAvantEtApresArret' in r && r.justeAvantEtApresArret, r.id).toBe(true);
+  });
+
+  it("une seule règle dépend de l'objectif : celle de l'écart", () => {
+    const selon = REGLES_COMPAGNON.filter((r) => 'selonObjectif' in r);
+    expect(selon.map((r) => r.id)).toEqual(['ecart-apres-arret']);
+    expect(selon[0].fiche).toBe(FICHE_ECART);
+    expect(FICHE_ECART).toBe('fiche-apres-cigarette');
   });
 
   it('ne fait remonter que des fiches existantes', () => {
@@ -345,18 +544,17 @@ describe('table des règles', () => {
     for (const r of REGLES_COMPAGNON) expect(ids.has(r.fiche), r.id).toBe(true);
   });
 
-  it("ne déclenche jamais les fiches sommeil, après-cigarette et faire-le-point", () => {
+  it("ne déclenche jamais les fiches sommeil et faire-le-point ; la fiche sur l'écart, par la seule règle de l'écart", () => {
     const ciblees = new Set(REGLES_COMPAGNON.map((r) => r.fiche));
-    for (const id of ['fiche-sommeil', 'fiche-apres-cigarette', 'fiche-faire-le-point']) {
-      expect(ciblees.has(id), id).toBe(false);
-    }
+    for (const id of ['fiche-sommeil', 'fiche-faire-le-point']) expect(ciblees.has(id), id).toBe(false);
+    const visent = REGLES_COMPAGNON.filter((r) => r.fiche === 'fiche-apres-cigarette').map((r) => r.id);
+    expect(visent).toEqual(['ecart-apres-arret']);
   });
 
-  it("ne lit du carnet que la répartition par tranche (anti-raccourci)", () => {
+  it("ne lit du carnet que la répartition par tranche, et la date dans un seul bloc balisé (anti-raccourci)", () => {
     const interdits = [
       /\.contexte\b/,
       /\.ressenti\b/,
-      /\bdateHeure\b/,
       /\btotal7Jours\b/,
       /\btopContextes\b/,
       /carnet\.length/,
@@ -364,6 +562,15 @@ describe('table des règles', () => {
     ];
     for (const motif of interdits) expect(sourceRegles, String(motif)).not.toMatch(motif);
     expect(sourceRegles).toMatch(/parTranche/);
+
+    // L'exception de L3 §G point 5 : la date d'une saisie n'est lue que dans le bloc balisé, et rien de
+    // plus que ses dix premiers caractères (le jour). Partout ailleurs dans le fichier : interdit.
+    const bloc = /\/\/ >>> lecture de la date d'une saisie[\s\S]*?\/\/ <<< lecture de la date d'une saisie/;
+    const dedans = sourceRegles.match(bloc);
+    expect(dedans, 'bloc balisé introuvable').not.toBeNull();
+    expect(dedans![0]).toMatch(/\.dateHeure\.slice\(0, 10\)/);
+    expect(dedans![0].match(/\bdateHeure\b/g)).toHaveLength(1);
+    expect(sourceRegles.replace(bloc, '')).not.toMatch(/\bdateHeure\b/);
   });
 });
 

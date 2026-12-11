@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import PatientCarnet from '../carnet/PatientCarnet';
 import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
+import Defis from '../defis/Defis.tsx';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';
@@ -26,14 +27,17 @@ interface MonParcoursProps {
 
 /**
  * Espace Mon parcours : le lien vers « Mon objectif », le repère de l'objectif déclaré (P7/S9),
- * au-dessus de la tendance du carnet, le carnet de suivi, l'accès à « Mon profil » et à « Mes
- * données », puis, en bas, « À propos » : ce que l'app est et ne démontre pas, replié par défaut
- * (texte : `aPropos.ts`). Sans objectif : aucun repère, l'écran de la vague 1 plus le lien.
+ * au-dessus de la tendance du carnet, puis les défis (un à la fois, P7/S12), le carnet de suivi,
+ * l'accès à « Mon profil » et à « Mes données », puis, en bas, « À propos » : ce que l'app est et ne
+ * démontre pas, replié par défaut (texte : `aPropos.ts`). Sans objectif : aucun repère ni défi,
+ * l'écran de la vague 1 plus le lien. Le carnet ouvre la fiche sur l'écart (`onOuvrirComprendre`)
+ * après une cigarette notée par qui a arrêté.
  */
 export default function MonParcours({
   onOuvrirDonnees,
   onOuvrirProfil,
   onOuvrirMonObjectif,
+  onOuvrirOutil,
   onOuvrirComprendre,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
@@ -48,6 +52,7 @@ export default function MonParcours({
   return (
     <>
       <PatientCarnet
+        onOuvrirFiche={(ficheId) => onOuvrirComprendre({ fiche: ficheId })}
         entete={
           <>
             <div className={styles.acces}>
@@ -73,6 +78,15 @@ export default function MonParcours({
               <RepereDiminue etat={etat} jour={jour} modifier={ecrire} onOuvrirComprendre={onOuvrirComprendre} />
             )}
             {etat.objectif === 'prepare' && <ReperePrepare etat={etat} jour={jour} modifier={ecrire} />}
+            {/* Un défi à la fois, sous le repère (P7/S12) ; sans objectif, aucun défi. */}
+            {etat.objectif !== null && (
+              <Defis
+                key={etat.objectif}
+                objectif={etat.objectif}
+                onOuvrirOutil={onOuvrirOutil}
+                onOuvrirComprendre={onOuvrirComprendre}
+              />
+            )}
             {aEcrit && ecritureImpossible && (
               <p className={styles.ecritureImpossible} role="status">
                 {ECRITURE_IMPOSSIBLE}
