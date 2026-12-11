@@ -886,3 +886,19 @@ remplace la recommandation du doc quand elle diffère.
     le choix de maquette (planche 5, variante A) : la ligne repliée sur Aujourd'hui est gardée ; la
     « liste des réponses dans Mon parcours » ne se code pas, faute d'historique.
 
+Compléments du 2026-12-11 (session de plan P7), réponses de Thibault :
+- **Niveaux après le cinquième** : un niveau tous les 250 points (6 à 600, 7 à 850…).
+- **Plafond des envies** : au plus 3 envies traversées par jour rapportent des points ; au-delà elles
+  comptent au compteur et pour les victoires, sans point.
+- **Somme mise de côté** : 1 point par dépôt (ajout au barème de la planche 4-A).
+- **Jalons à fourchette** (« 2 semaines à 3 mois ») : montrés comme atteints au **début** de la
+  fourchette.
+- **Journées sans tabac** : la carte de la semaine ne demande que le chiffre par jour (maquette des
+  états, planche 3-A) ; la seconde question de `L3-tenir.md` §B point 2 (« combien de journées
+  entières ») ne se code pas. Une journée se déclare depuis Mon parcours, une date à la fois.
+- **Chiffres des économies et de l'écologie** : aucun montant, aucune cigarette en moins, aucun litre
+  sans chiffres donnés par la personne (cigarettes par jour, prix du paquet) ; jamais les valeurs par
+  défaut de la tirelire. La question se pose dans Mon parcours ; son texte est à relire (N2).
+- **« Outil mené au bout »** : c'est la personne qui le dit, par un bouton « J'ai terminé » à la
+  sortie de l'outil dans l'app patient ; le simple retour ne compte pas. Les outils partagés avec la
+  consultation ne changent pas.
