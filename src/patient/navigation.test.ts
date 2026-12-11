@@ -341,6 +341,62 @@ describe('ouverture directe d\'un outil (sans situation)', () => {
   });
 });
 
+describe('Sommaire de Comprendre — trois listes empilées', () => {
+  it.each([
+    ['substituts', 'Mes substituts'],
+    ['protocole', 'Bien utiliser mes substituts'],
+    ['fiches', 'Les fiches'],
+  ] as const)('liste %s : EMPILE, survit à un aller-retour JSON, n\'est pas la racine, titre « %s »', (liste, titre) => {
+    const ouvert = ouvrirSousEcran(racine('comprendre'), { liste });
+    expect(ouvert).toEqual({ espace: 'comprendre', liste, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`${titre} — ${NOM_APP}`);
+  });
+
+  it('sommaire → liste → détail → retours : chaque détail ne garde pas la liste, un retour = une entrée', () => {
+    const liste = ouvrirSousEcran(racine('comprendre'), { liste: 'substituts' });
+    const forme = ouvrirSousEcran(liste, { forme: 'patch' });
+    expect(forme).toEqual({ espace: 'comprendre', forme: 'patch', idx: 2 });
+    const ajuster = ouvrirSousEcran(forme, { section: 'ajuster' });
+    expect(ajuster).toEqual({ espace: 'comprendre', section: 'ajuster', idx: 3 });
+    // Un onglet remonte jusqu'à l'entrée de base, quelle que soit la profondeur.
+    expect(changerEspace(ajuster, 'comprendre')).toEqual({ retour: 3, cible: { espace: 'comprendre', idx: 0 } });
+    const protocole = ouvrirSousEcran(ouvrirSousEcran(racine('comprendre'), { liste: 'protocole' }), { section: 'observer' });
+    expect(protocole).toEqual({ espace: 'comprendre', section: 'observer', idx: 2 });
+    const fiches = ouvrirSousEcran(ouvrirSousEcran(racine('comprendre'), { liste: 'fiches' }), { fiche: 'fiche-envies-matin' });
+    expect(fiches).toEqual({ espace: 'comprendre', fiche: 'fiche-envies-matin', idx: 2 });
+  });
+
+  it('lien profond du compagnon : la fiche arrive directement, « précédent » ramène à Aujourd\'hui, sans sommaire', () => {
+    const fiche = ouvrirFiche(ACCUEIL, 'fiche-envies-matin');
+    expect(fiche).toEqual({ espace: 'comprendre', fiche: 'fiche-envies-matin', idx: 1 });
+    expect(fiche.liste).toBeUndefined();
+    expect(changerEspace(fiche, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('liste inconnue ou invalide : écartée, retour au sommaire ; une forme ou section valide l\'emporte', () => {
+    expect(lireEtat({ espace: 'comprendre', liste: 'autre', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', liste: 42, idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(estRacine(lireEtat({ espace: 'comprendre', liste: 'autre', idx: 1 })!)).toBe(true);
+    expect(lireEtat({ espace: 'comprendre', liste: 'fiches', forme: 'patch', idx: 2 })).toEqual({
+      espace: 'comprendre',
+      forme: 'patch',
+      idx: 2,
+    });
+    expect(lireEtat({ espace: 'comprendre', liste: 'fiches', section: 'ajuster', idx: 2 })).toEqual({
+      espace: 'comprendre',
+      section: 'ajuster',
+      idx: 2,
+    });
+  });
+
+  it('n\'existe que dans Comprendre', () => {
+    expect(lireEtat({ espace: 'outils', liste: 'fiches', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'aujourdhui', liste: 'fiches', idx: 0 })).toEqual({ espace: 'aujourdhui', idx: 0 });
+  });
+});
+
 describe('estRacine', () => {
   it('distingue la racine d\'un espace de ses sous-écrans', () => {
     expect(estRacine(racine('outils'))).toBe(true);

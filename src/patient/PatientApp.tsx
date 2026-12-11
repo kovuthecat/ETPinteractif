@@ -118,9 +118,11 @@ function PatientApp() {
             />
           ) : (
             <PatientSubstituts
+              liste={nav.liste ?? null}
+              onOpenListe={(liste) => ouvrir({ liste })}
               forme={nav.forme ?? null}
               onOpenForme={(forme) => ouvrir({ forme })}
-              onCloseForme={() => back(1)}
+              onBack={() => back(1)}
               onOpenSection={(section) => ouvrir({ section })}
               onOpenFiche={(fiche) => ouvrir({ fiche })}
             />

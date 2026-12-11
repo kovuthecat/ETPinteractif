@@ -15,8 +15,20 @@ export type Espace = 'aujourdhui' | 'comprendre' | 'outils' | 'parcours';
 
 export const ESPACES: readonly Espace[] = ['aujourdhui', 'comprendre', 'outils', 'parcours'];
 
+/** Comprendre : les trois listes du sommaire. */
+export type ListeComprendre = 'substituts' | 'protocole' | 'fiches';
+
+const LISTES: readonly ListeComprendre[] = ['substituts', 'protocole', 'fiches'];
+
+function estListe(x: unknown): x is ListeComprendre {
+  return typeof x === 'string' && (LISTES as readonly string[]).includes(x);
+}
+
 export interface Nav {
   espace: Espace;
+  /** Comprendre : liste ouverte depuis le sommaire (racine de Comprendre). Exclusive des écrans de
+   *  détail ci-dessous : « précédent » depuis un détail ramène à la liste, puis au sommaire. */
+  liste?: ListeComprendre;
   /** Comprendre : fiche d'une forme de substitut ouverte. */
   forme?: string;
   /** Comprendre : section du protocole (« Bien utiliser mes substituts ») ouverte. Exclusive de `forme`. */
@@ -40,7 +52,7 @@ export interface Nav {
 
 /** Ce qu'un sous-écran ajoute à l'état courant. */
 export type SousEcran = Partial<
-  Pick<Nav, 'forme' | 'section' | 'fiche' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
+  Pick<Nav, 'liste' | 'forme' | 'section' | 'fiche' | 'situation' | 'outil' | 'motivations' | 'donnees' | 'profil' | 'test'>
 >;
 
 const TESTS: readonly TestId[] = ['cds', 'horn', 'qmat'];
@@ -75,7 +87,8 @@ function normaliser(nav: Nav): Nav {
       // « précédent » ramène à l'écran d'où l'on vient).
       if (estSection(nav.section)) return { espace, idx, section: nav.section };
       if (estFiche(nav.fiche)) return { espace, idx, fiche: nav.fiche };
-      return nav.forme ? { espace, idx, forme: nav.forme } : { espace, idx };
+      if (nav.forme) return { espace, idx, forme: nav.forme };
+      return estListe(nav.liste) ? { espace, idx, liste: nav.liste } : { espace, idx };
     case 'outils':
       if (nav.motivations) return { espace, idx, motivations: true };
       // `outil` seul est valide (ouverture directe d'un outil, sans situation choisie).
@@ -104,6 +117,8 @@ export function lireEtat(state: unknown): Nav | null {
   return normaliser({
     espace: s.espace as Espace,
     idx: s.idx,
+    // Liste inconnue : écartée, on retombe sur le sommaire.
+    liste: estListe(s.liste) ? s.liste : undefined,
     forme: typeof s.forme === 'string' && s.forme ? s.forme : undefined,
     // Identifiant de section inconnu : écarté, on retombe sur la fiche ou la racine de Comprendre.
     section: estSection(s.section) ? s.section : undefined,
@@ -127,6 +142,7 @@ export function etatOuAccueil(state: unknown): Nav {
 /** `true` si l'écran courant est la racine de son espace (aucun sous-écran ouvert). */
 export function estRacine(nav: Nav): boolean {
   return (
+    nav.liste === undefined &&
     nav.forme === undefined &&
     nav.section === undefined &&
     nav.fiche === undefined &&
@@ -180,6 +196,12 @@ export function changerEspace(nav: Nav, espace: Espace): { retour: number; cible
   return { retour: nav.idx, cible: racine(espace) };
 }
 
+const TITRES_LISTE: Record<ListeComprendre, string> = {
+  substituts: 'Mes substituts',
+  protocole: 'Bien utiliser mes substituts',
+  fiches: 'Les fiches',
+};
+
 const TITRES_ESPACE: Record<Espace, string | null> = {
   aujourdhui: null,
   comprendre: 'Comprendre',
@@ -195,6 +217,7 @@ export function titrePage(nav: Nav): string {
     const fiche = trouverFiche(nav.fiche);
     if (fiche) return `${fiche.titre} — ${NOM_APP}`;
   }
+  if (nav.liste !== undefined) return `${TITRES_LISTE[nav.liste]} — ${NOM_APP}`;
   if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;

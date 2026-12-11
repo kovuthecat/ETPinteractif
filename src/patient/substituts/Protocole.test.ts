@@ -100,9 +100,11 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
   it('devient un lien (bouton) dans la phrase, texte inchangé', () => {
     const rendu = renderToStaticMarkup(
       createElement(PatientSubstituts, {
+        liste: null,
+        onOpenListe: rien,
         forme: 'patch',
         onOpenForme: rien,
-        onCloseForme: rien,
+        onBack: rien,
         onOpenSection: rien,
         onOpenFiche: rien,
       }),
@@ -114,13 +116,52 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
   it('les autres fiches n\'ont pas ce lien', () => {
     const rendu = renderToStaticMarkup(
       createElement(PatientSubstituts, {
+        liste: null,
+        onOpenListe: rien,
         forme: 'gomme',
         onOpenForme: rien,
-        onCloseForme: rien,
+        onBack: rien,
         onOpenSection: rien,
         onOpenFiche: rien,
       }),
     );
     expect(rendu).not.toContain('titration');
+  });
+});
+
+describe('Sommaire de Comprendre', () => {
+  const rendre = (liste: 'substituts' | 'protocole' | 'fiches' | null) =>
+    renderToStaticMarkup(
+      createElement(PatientSubstituts, {
+        liste,
+        onOpenListe: rien,
+        forme: null,
+        onOpenForme: rien,
+        onBack: rien,
+        onOpenSection: rien,
+        onOpenFiche: rien,
+      }),
+    );
+
+  it('montre les trois entrées, avec les nombres calculés, et la question en bas', () => {
+    const rendu = texte(rendre(null));
+    expect(rendu).toContain('Mes substituts');
+    expect(rendu).toContain('Bien utiliser mes substituts');
+    expect(rendu).toContain('Les fiches');
+    expect(rendu).toContain('Six formes, et comment utiliser chacune.');
+    expect(rendu).toContain('Sept situations');
+    // Les listes elles-mêmes ne sont plus au sommaire.
+    expect(rendu).not.toContain('Patch (24 h / 16 h)');
+    expect(rendu).not.toContain(SECTIONS_PROTOCOLE[0].accroche);
+  });
+
+  it('chaque entrée ouvre sa liste, avec un bouton Retour', () => {
+    const substituts = texte(rendre('substituts'));
+    expect(substituts).toContain('Retour');
+    expect(substituts).toContain('Patch (24 h / 16 h)');
+    const protocole = texte(rendre('protocole'));
+    expect(protocole).toContain(SECTIONS_PROTOCOLE[0].titre);
+    expect(protocole).toContain(SECTIONS_PROTOCOLE[0].accroche);
+    expect(texte(rendre('fiches'))).toContain('Les envies du matin');
   });
 });

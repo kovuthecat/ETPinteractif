@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
 import { toutesLesFiches } from '../compagnon/fiches';
+import type { ListeComprendre } from '../navigation';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './PatientSubstituts.module.css';
 
@@ -28,10 +29,14 @@ function ItemAvecRenvoi({ texte, onOuvrirAjuster }: { texte: string; onOuvrirAju
 }
 
 interface PatientSubstitutsProps {
+  /** Liste ouverte depuis le sommaire (état porté par PatientApp, pour l'historique du navigateur). */
+  liste: ListeComprendre | null;
+  onOpenListe: (liste: ListeComprendre) => void;
   /** Fiche ouverte (état porté par PatientApp, pour l'historique du navigateur). */
   forme: string | null;
   onOpenForme: (forme: FormeId) => void;
-  onCloseForme: () => void;
+  /** « Retour » d'une liste ou d'une fiche de forme : remonte d'une entrée d'historique. */
+  onBack: () => void;
   /** Ouvre une section du protocole (état porté par PatientApp, pour l'historique du navigateur). */
   onOpenSection: (section: SectionId) => void;
   /** Ouvre une fiche du compagnon (état porté par PatientApp, pour l'historique du navigateur). */
@@ -82,15 +87,38 @@ function FormeIllustration({
   );
 }
 
+const CHIFFRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
+
+/** Nombre en lettres (« six »), pour que les sous-titres suivent la longueur des listes. */
+function enLettres(n: number): string {
+  return CHIFFRES[n] ?? String(n);
+}
+
+function majuscule(texte: string): string {
+  return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
+
+function Retour({ onBack }: { onBack: () => void }) {
+  return (
+    <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
+      <ArrowLeft size={16} aria-hidden="true" />
+      Retour
+    </button>
+  );
+}
+
 /**
- * Écran patient « Mes substituts » : liste des 6 formes → détail (bonnes pratiques / erreurs),
- * auto-portant (lisible sans soignant à côté). Contenu clinique repris tel quel de
- * `src/content/tabac/substituts.ts` ; seul l'habillage (intro, libellés de section) est ajouté ici.
+ * Écran patient de Comprendre : un sommaire à trois entrées (« Mes substituts », « Bien utiliser mes
+ * substituts », « Les fiches »), chacune ouvrant sa liste en sous-écran empilé ; la fiche d'une forme
+ * est un détail de « Mes substituts ». Auto-portant (lisible sans soignant à côté). Contenu clinique
+ * repris tel quel de `src/content/tabac/substituts.ts` ; seul l'habillage est ajouté ici.
  */
 export default function PatientSubstituts({
+  liste,
+  onOpenListe,
   forme: formeOuverte,
   onOpenForme,
-  onCloseForme,
+  onBack,
   onOpenSection,
   onOpenFiche,
 }: PatientSubstitutsProps) {
@@ -100,14 +128,7 @@ export default function PatientSubstituts({
     const forme = FORMES_DATA[selectedForme];
     return (
       <div className={styles.screen}>
-        <button
-          type="button"
-          className={`btn btn--ghost ${styles.back}`}
-          onClick={onCloseForme}
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          Retour
-        </button>
+        <Retour onBack={onBack} />
         <h1 className={styles.titre}>{forme.label}</h1>
         <div className={styles.illustrationWrap}>
           <FormeIllustration forme={selectedForme} label={forme.label} variant="schema" />
@@ -134,39 +155,38 @@ export default function PatientSubstituts({
     );
   }
 
-  return (
-    <div className={styles.screen}>
-      <h1 className={styles.titre}>Mes substituts</h1>
-      {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
-      <p className={styles.intro}>
-        Choisissez le substitut qu'on a vu ensemble pour revoir comment l'utiliser.
-      </p>
-      <div className={styles.grid}>
-        {FORME_IDS.map((forme) => (
-          <button
-            key={forme}
-            type="button"
-            className={styles.card}
-            onClick={() => onOpenForme(forme)}
-          >
-            <span className={styles.cardIllustration}>
-              <FormeIllustration forme={forme} label={FORMES_DATA[forme].label} variant="produit" />
-            </span>
-            <span className={styles.cardLabel}>{FORMES_DATA[forme].label}</span>
-          </button>
-        ))}
+  if (liste === 'substituts') {
+    return (
+      <div className={styles.screen}>
+        <Retour onBack={onBack} />
+        <h1 className={styles.titre}>Mes substituts</h1>
+        {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
+        <p className={styles.intro}>
+          Choisissez le substitut qu'on a vu ensemble pour revoir comment l'utiliser.
+        </p>
+        <div className={styles.grid}>
+          {FORME_IDS.map((forme) => (
+            <button key={forme} type="button" className={styles.card} onClick={() => onOpenForme(forme)}>
+              <span className={styles.cardIllustration}>
+                <FormeIllustration forme={forme} label={FORMES_DATA[forme].label} variant="produit" />
+              </span>
+              <span className={styles.cardLabel}>{FORMES_DATA[forme].label}</span>
+            </button>
+          ))}
+        </div>
       </div>
-      <section className={styles.protocole}>
-        {/* à revalider (Thibault) : titre du bloc */}
-        <h2 className={styles.protocoleTitre}>Bien utiliser mes substituts</h2>
+    );
+  }
+
+  if (liste === 'protocole') {
+    return (
+      <div className={styles.screen}>
+        <Retour onBack={onBack} />
+        <h1 className={styles.titre}>Bien utiliser mes substituts</h1>
         <ul className={styles.protocoleListe}>
           {SECTIONS_PROTOCOLE.map((section) => (
             <li key={section.id}>
-              <button
-                type="button"
-                className={styles.sectionCard}
-                onClick={() => onOpenSection(section.id)}
-              >
+              <button type="button" className={styles.sectionCard} onClick={() => onOpenSection(section.id)}>
                 <span className={styles.sectionTexte}>
                   <span className={styles.sectionTitre}>{section.titre}</span>
                   <span className={styles.sectionAccroche}>{section.accroche}</span>
@@ -176,12 +196,17 @@ export default function PatientSubstituts({
             </li>
           ))}
         </ul>
-      </section>
-      {/* Toutes les fiches du compagnon, pour tout le monde : ce que la carte d'Aujourd'hui met en
-          avant n'est jamais réservé. */}
-      <section className={styles.protocole}>
-        {/* à revalider (Thibault) : titre du bloc */}
-        <h2 className={styles.protocoleTitre}>Toutes les fiches</h2>
+      </div>
+    );
+  }
+
+  if (liste === 'fiches') {
+    // Toutes les fiches du compagnon, pour tout le monde : ce que la carte d'Aujourd'hui met en
+    // avant n'est jamais réservé.
+    return (
+      <div className={styles.screen}>
+        <Retour onBack={onBack} />
+        <h1 className={styles.titre}>Les fiches</h1>
         <ul className={styles.protocoleListe}>
           {toutesLesFiches().map((fiche) => (
             <li key={fiche.id}>
@@ -194,8 +219,38 @@ export default function PatientSubstituts({
             </li>
           ))}
         </ul>
-      </section>
-      {/* Questions sur la dépendance, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
+      </div>
+    );
+  }
+
+  // Sommaire : les trois contenus d'un regard. Les nombres se calculent depuis les listes.
+  // à revalider (Thibault) : titres et sous-titres des trois entrées
+  const entrees: { liste: ListeComprendre; titre: string; sousTitre: string }[] = [
+    { liste: 'substituts', titre: 'Mes substituts', sousTitre: `${majuscule(enLettres(FORME_IDS.length))} formes, et comment utiliser chacune.` },
+    { liste: 'protocole', titre: 'Bien utiliser mes substituts', sousTitre: 'Associer, observer, ajuster, dans le temps.' },
+    {
+      liste: 'fiches',
+      titre: 'Les fiches',
+      sousTitre: `${majuscule(enLettres(toutesLesFiches().length))} situations : le matin, le sommeil, après une cigarette…`,
+    },
+  ];
+  return (
+    <div className={styles.screen}>
+      <h1 className={styles.titre}>Comprendre</h1>
+      <ul className={styles.protocoleListe}>
+        {entrees.map((entree) => (
+          <li key={entree.liste}>
+            <button type="button" className={styles.sectionCard} onClick={() => onOpenListe(entree.liste)}>
+              <span className={styles.sectionTexte}>
+                <span className={styles.sectionTitre}>{entree.titre}</span>
+                <span className={styles.sectionAccroche}>{entree.sousTitre}</span>
+              </span>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {/* Questions sur la dépendance, au sommaire seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>
         <QuestionRepartie test="cds" />
       </div>
