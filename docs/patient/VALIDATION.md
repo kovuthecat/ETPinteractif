@@ -21,3 +21,13 @@ Tous les textes du lot sont marqués `// à revalider (Thibault)` et se relisent
 - [ ] Les sept fiches (`src/patient/compagnon/fiches.ts`), lues à l'écran dans Comprendre, « Toutes les fiches ». Écran « Ajuster mon patch » (S3) : se comprend-il seul, les deux listes de signes inquiètent-elles, « quand demander conseil » alarme-t-il trop ou pas assez ?
 - [ ] Titre de la carte « À lire aujourd'hui » ; la carte gêne-t-elle l'accueil (avec trois éléments, à 360 px) ?
 - [ ] Les trois phrases d'« À propos » (`src/patient/compagnon/aPropos.ts`) ; le relevé des textes de présentation et ce qu'il faut en changer (voir le bilan de `plans/P4/S4.md`) ; `docs/patient/BRIEF.md` relu.
+
+## P7/S5 — Jalons corrigés (2026-12-11)
+
+Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour la consultation et l'app patient à la fois. Avant / après, source de chaque affirmation et alternatives : `docs/patient/L3-tenir-ajouts.md` §R, « Les jalons corrigés ». Texte dans `src/content/tabac/jalons.ts` ; à l'écran : consultation, thème tabac, module « Ce que l'arrêt répare ». Les cinq autres jalons sont inchangés.
+
+- [ ] 24 heures : « Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. » (infarctus retiré). Garder la phrase sur le mucus, que le rapport Q2 documente à 1 mois et non à 24 h, ou la retirer ?
+- [ ] 48 heures : « Le goût et l'odorat reviennent peu à peu. » (terminaisons nerveuses retirées).
+- [ ] 72 heures : « Respirer devient plus facile : les bronches se relâchent. » (énergie retirée). Garder « se relâchent », écrire « commencent à se relâcher » (Tabac Info Service), ou retirer la seconde moitié ?
+- [ ] 5 ans : proposition (« … se rapproche de celui d'une personne n'ayant jamais fumé … diminue. », dans le code) ou alternative (« Entre 5 et 15 ans après l'arrêt, le risque d'accident vasculaire cérébral rejoint … », OMS Europe) ?
+- [ ] 10 à 15 ans : proposition (« … se rapprochent de ceux des personnes n'ayant jamais fumé. », dans le code) ou alternative (« À 15 ans, le risque de maladie coronarienne rejoint … ; l'espérance de vie se rapproche peu à peu … ») ? Et « de moitié » pour le poumon, ou « environ de moitié » (OMS, rapport Q2) ?

@@ -3,24 +3,21 @@
   "session": "P7/S5",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "9e1dbd7974fa99474592852fe4de89dbdb71348703810e18eee19ce13cc1b13f",
-  "nonSuivis": [
-    "src/content/tabac/jalons.test.ts",
-    "src/content/tabac/jalons.ts"
-  ],
-  "date": "2026-12-11T13:25:37.264Z",
+  "empreinte": "6f9bce14968bc8bbff4456147a734e375ebfd80da87734b5cb3a1a1a375863ee",
+  "nonSuivis": [],
+  "date": "2026-12-11T13:29:33.132Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 6601
+      "dureeMs": 8260
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 3425
+      "dureeMs": 5398
     }
   ]
 }

@@ -9,7 +9,11 @@
  * échéance. `src/content/` n'importe rien de `src/features/`.
  *
  * Textes : à ne pas reformuler sans repasser par le doc d'autorité (`docs/contenu-modules-tabac.md`,
- * Module 9) et sa source. Source d'origine : Tabac Info Service / OMS.
+ * Module 9) et sa source. Source d'origine : Tabac Info Service / OMS. Cinq jalons (24 h, 48 h,
+ * 72 h, 5 ans, 10 à 15 ans) ramenés le 2026-12-11 à ce que les sources étayent (arbitrage n° 9) :
+ * avant / après et sources dans `docs/patient/L3-tenir-ajouts.md` §R (E1, E2, E5 = relevé
+ * `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` ; rapport Q2 = `…-q2.md`).
+ * Relecture clinique en attente (`docs/patient/VALIDATION.md`, « Jalons corrigés »).
  */
 
 export interface JalonArret {
@@ -43,20 +47,26 @@ export const JALONS_ARRET: readonly JalonArret[] = [
     delaiMinutes: 8 * HEURE,
   },
   {
+    // Corrigé 2026-12-11 : « Le risque d'infarctus commence déjà à baisser » retiré (aucune donnée,
+    // rapport Q2 §1). CO : OMS Europe E5, ameli E6 ; mucus : Tabac Info Service E2.
     echeance: '24 heures',
     texte:
-      "Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. Le risque d'infarctus commence déjà à baisser.",
+      'Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée.',
     delaiMinutes: 24 * HEURE,
   },
   {
+    // Corrigé 2026-12-11 : « s'améliorent » → « peu à peu », terminaisons nerveuses retirées (non
+    // étayé à 48 h, rapport Q2 §1). Tabac Info Service E1 : « vous retrouvez peu à peu votre goût et
+    // votre odorat ».
     echeance: '48 heures',
-    texte:
-      "Le goût et l'odorat s'améliorent : les terminaisons nerveuses du goût commencent à repousser.",
+    texte: "Le goût et l'odorat reviennent peu à peu.",
     delaiMinutes: 48 * HEURE,
   },
   {
+    // Corrigé 2026-12-11 : « l'énergie augmente » retiré (non étayé, rapport Q2 §1 ; E1 place « plus
+    // d'énergie » à quelques semaines). E1 : « vous respirez mieux » ; E2 : bronches.
     echeance: '72 heures',
-    texte: "Respirer devient plus facile : les bronches se relâchent, l'énergie augmente.",
+    texte: 'Respirer devient plus facile : les bronches se relâchent.',
     delaiMinutes: 72 * HEURE,
   },
   {
@@ -76,15 +86,22 @@ export const JALONS_ARRET: readonly JalonArret[] = [
     delaiMinutes: AN,
   },
   {
+    // à revalider (Thibault) — proposition prudente, alternative dans docs/patient/L3-tenir-ajouts.md
+    // §R. Corrigé 2026-12-11 : AVC « rejoint » → « se rapproche » (OMS Europe E5 : au niveau d'un
+    // non-fumeur entre 5 et 15 ans ; mot de E1) ; cancers « de moitié » retiré (rapport Q2 §1 :
+    // qualitatif seulement).
     echeance: '5 ans',
     texte:
-      "Le risque d'accident vasculaire cérébral rejoint celui d'une personne n'ayant jamais fumé. Le risque de cancers de la bouche, de la gorge et de l'œsophage diminue de moitié.",
+      "Le risque d'accident vasculaire cérébral se rapproche de celui d'une personne n'ayant jamais fumé. Le risque de cancers de la bouche, de la gorge et de l'œsophage diminue.",
     delaiMinutes: 5 * AN,
   },
   {
+    // à revalider (Thibault) — proposition prudente, alternative dans docs/patient/L3-tenir-ajouts.md
+    // §R. Corrigé 2026-12-11 : « rejoignent » → « se rapprochent » (E1 : « se rapproche » ; OMS
+    // Europe E5 : cœur au niveau d'un non-fumeur à 15 ans). Poumon : E5, rapport Q2 §1.
     echeance: '10 à 15 ans',
     texte:
-      "Le risque de cancer du poumon diminue de moitié. Le risque de maladie cardiaque et l'espérance de vie rejoignent ceux des personnes n'ayant jamais fumé.",
+      "Le risque de cancer du poumon diminue de moitié. Le risque de maladie cardiaque et l'espérance de vie se rapprochent de ceux des personnes n'ayant jamais fumé.",
     delaiMinutes: 10 * AN,
   },
 ];
