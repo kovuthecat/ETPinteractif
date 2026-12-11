@@ -361,6 +361,54 @@ export function enregistrerPrix(etat: EtatObjectif, saisie: SaisiePrix): EtatObj
   });
 }
 
+// ---------------------------------------------------------------------------------------
+// Pré-remplissage depuis la tirelire (P7/S6/T2)
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Réglages de la tirelire (outil partagé avec la consultation, `Tirelire.tsx`, via
+ * `usePatientStore`) : liste de 4 chaînes `[cigarettes par jour, prix du paquet, cigarettes par
+ * paquet, récompense]`. Lue seulement, jamais écrite ni reformée ici.
+ */
+export const CLE_TIRELIRE_PARAMS = 'etp.tabac.outil-recompense.params';
+
+/** Valeurs proposées à la personne quand elle donne ses chiffres (l'écran les lui fait confirmer). */
+export interface PreremplissagePrix {
+  cigsParJour?: number;
+  prixPaquet?: number;
+  cigsParPaquet?: number;
+}
+
+function nombreSaisi(v: unknown): number | undefined {
+  if (typeof v !== 'string') return undefined;
+  const n = Number(v.replace(',', '.'));
+  return v.trim() !== '' && Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * Pré-remplissage tiré des réglages de la tirelire, **seulement s'ils sont présents** : la
+ * tirelire ne les écrit que sur une modification de la personne (jamais au montage). Absents ou
+ * d'une autre forme → `undefined`. Une valeur illisible est omise, **jamais remplacée par une
+ * valeur par défaut de la tirelire** (10 cigarettes, 12 €). Revers connu : si la personne n'a
+ * touché que la récompense, les trois chiffres enregistrés sont ceux affichés par défaut ; c'est
+ * pourquoi ce n'est qu'un pré-remplissage, que l'écran fait confirmer, et que les règles ne lisent
+ * jamais (elles ne lisent que les chiffres enregistrés dans le magasin de l'objectif).
+ */
+export function preremplissageDepuisTirelire(brut: unknown): PreremplissagePrix | undefined {
+  if (!Array.isArray(brut) || brut.length !== 4) return undefined;
+  const p = sansIndefinis<PreremplissagePrix>({
+    cigsParJour: cigarettes(nombreSaisi(brut[0])),
+    prixPaquet: strictementPositif(nombreSaisi(brut[1])),
+    cigsParPaquet: strictementPositif(nombreSaisi(brut[2])),
+  });
+  return Object.keys(p).length > 0 ? p : undefined;
+}
+
+/** Lit le pré-remplissage sur l'appareil ; stockage indisponible ou réglages absents → `undefined`. */
+export function lirePreremplissagePrix(): PreremplissagePrix | undefined {
+  return preremplissageDepuisTirelire(readJSON<unknown>(CLE_TIRELIRE_PARAMS, null));
+}
+
 /** « Suivre mes cigarettes jusqu'à la date » (je prépare) : activé ou non, par la personne. */
 export function activerSuiviHebdo(etat: EtatObjectif, actif: boolean): EtatObjectif {
   return { ...etat, suiviHebdo: actif };

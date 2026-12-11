@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P7/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "dbc543e7fdceebb8600fb3b2e3524a00fd5d688327a0e177c7c6272d65b35ace",
+  "nonSuivis": [
+    "src/patient/objectif/regles.test.ts",
+    "src/patient/objectif/regles.ts"
+  ],
+  "date": "2026-12-11T13:31:47.475Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 6451
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 3695
+    }
+  ]
+}
