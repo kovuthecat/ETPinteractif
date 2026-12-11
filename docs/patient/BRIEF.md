@@ -141,6 +141,17 @@ repliée sur Aujourd'hui, liste des réponses dans Mon parcours) ; planche 6, A 
 minuteur qui reprend le mot). Les niveaux sont ceux **du compagnon**, pas de la personne ; le passage
 de niveau débloque des bonus ou des évolutions du compagnon, à cadrer (voir `TASKS.md`).
 
+**État du code de L3 « Tenir » (fin du plan P7, 2026-12-11).** Codés, dans l'app : les choix de la
+maquette de L3 (variante A : durée depuis la date d'arrêt, frise des jalons, un seul défi à la fois,
+phrase et fiche après une cigarette notée) ; les cinq planches des états « je diminue » et « je
+prépare » (carte « Où en êtes-vous ? », Mon parcours selon l'objectif, question de la semaine,
+changement d'objectif) ; les six planches des huit ajouts : l'accueil composé (planche 1, C : jusqu'à
+trois repères épinglés depuis Mon parcours, sous les deux gestes, avec l'annonce d'une victoire ou
+d'un niveau, une fois chacune), l'envie mesurée avant et après (2), les victoires par familles avec
+leurs badges (3), les niveaux et points sans limite de niveau (4), le point du jour (5), « Surfer sur
+l'envie » en deux temps (6). **Reste à faire** : ce que débloque un passage de niveau du compagnon
+(bonus ou évolutions, non cadré, voir `TASKS.md`) ; l'outil « 4D » (hors du plan P7). Jugements humains en attente : `docs/patient/VALIDATION.md`, un bloc par écran.
+
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
 plus que l'arrêt complet est le but de tous. L'objectif est **demandé à la personne**, parmi les

@@ -22,13 +22,6 @@ Tous les textes du lot sont marqués `// à revalider (Thibault)` et se relisent
 - [ ] Titre de la carte « À lire aujourd'hui » ; la carte gêne-t-elle l'accueil (avec trois éléments, à 360 px) ?
 - [ ] Les trois phrases d'« À propos » (`src/patient/compagnon/aPropos.ts`) ; le relevé des textes de présentation et ce qu'il faut en changer (voir le bilan de `plans/P4/S4.md`) ; `docs/patient/BRIEF.md` relu.
 
-## P7/S7 — Gestes, points, niveaux et victoires : les règles (2026-12-11)
-
-Rien à l'écran dans cette session : à juger quand « Mes victoires » existera (S14).
-
-- [ ] Seuils des victoires, repris du doc (inventés, `src/patient/progression/victoires.ts`) : envies 1 · 5 · 10 · 25 · 50 · 100 ; outils (premier ; 3, 5, 8 différents ; un outil 10 fois) ; défis 1 · 3 · 5 · 10 ; journées sans tabac 1 · 3 · 7 · 15 · 30 ; écologie 100 · 500 · 1 000 · 5 000. La première vient-elle assez vite, les suivantes s'espacent-elles bien ?
-- [ ] Deux libellés écrits sur le modèle du doc, qui ne les donnait pas mot pour mot : « Première journée sans tabac notée » (palier 1) ; « 1 000 cigarettes en moins : autant de mégots en moins. » (avec espace insécable).
-
 ## P7/S5 — Jalons corrigés (2026-12-11)
 
 Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour la consultation et l'app patient à la fois. Avant / après, source de chaque affirmation et alternatives : `docs/patient/L3-tenir-ajouts.md` §R, « Les jalons corrigés ». Texte dans `src/content/tabac/jalons.ts` ; à l'écran : consultation, thème tabac, module « Ce que l'arrêt répare ». Les cinq autres jalons sont inchangés.
@@ -39,93 +32,84 @@ Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour
 - [ ] 5 ans : proposition (« … se rapproche de celui d'une personne n'ayant jamais fumé … diminue. », dans le code) ou alternative (« Entre 5 et 15 ans après l'arrêt, le risque d'accident vasculaire cérébral rejoint … », OMS Europe) ?
 - [ ] 10 à 15 ans : proposition (« … se rapprochent de ceux des personnes n'ayant jamais fumé. », dans le code) ou alternative (« À 15 ans, le risque de maladie coronarienne rejoint … ; l'espérance de vie se rapproche peu à peu … ») ? Et « de moitié » pour le poumon, ou « environ de moitié » (OMS, rapport Q2) ?
 
-## P7/S6 — L3 : règles de l'objectif déclaré (2026-12-11)
+## L3 — Aujourd'hui (2026-12-11)
 
-Rien à l'écran dans cette session : à juger quand Mon parcours et Aujourd'hui les montreront (vague 4).
+À l'écran : Aujourd'hui, dans l'ordre : les deux gestes · les repères épinglés · l'annonce · la carte de suivi (ou « Où en êtes-vous ? ») · le point du jour · le compagnon · la question de test. Textes : `src/patient/objectif/textes.ts`, `cartesSuivi.ts`, `src/patient/pointDuJour/pointDuJour.ts`, `src/patient/progression/victoires.ts` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué à 360 et 320 px (voir les bilans de `plans/P7/S10.md`, `S13.md`, `S15.md`).
 
-- [ ] Économies en euros : « par mois, au rythme de la semaine », arrondi à la dizaine, pour qui diminue ou prépare (suivi activé) ; cumul depuis la date d'arrêt, arrondi à l'euro, pour qui a arrêté (`src/patient/objectif/regles.ts`, `economies`). Le mode et les arrondis vous conviennent-ils ?
-- [ ] Après « Plus tard », la carte « Où en êtes-vous ? » revient le lendemain (seuil inventé, marqué `// à revalider (Thibault)`).
-- [ ] Le rappel de l'arrêt, une fois montré, reste visible le jour même jusqu'à une réponse, puis se tait 30 jours même sans réponse.
+- [ ] (S15) Aujourd'hui avec trois repères épinglés, une annonce et une carte de suivi : lisible, ou chargé ? Mesuré à 360 px, pire cas (« je diminue », trois repères, annonce de niveau, question de la semaine) : les deux gestes restent en haut (y = 121 à 241 px), la page fait environ 1 143 px et défile sur environ 1,6 écran. Si c'est trop : réduire à deux repères, ou replier l'annonce après un jour.
+- [ ] (S15) L'ordre : gestes · repères · annonce · carte de suivi · point du jour · compagnon · question. Les repères épinglés sous les gestes, l'annonce juste dessous : le bon endroit ?
+- [ ] (S15) La carte composée de repères : lignes « libellé · valeur » (« Depuis mon arrêt · 13 jours », « Non dépensés · 122 € »…), et le lien « Choisir mes repères ». Quand aucun repère n'est épinglé, le repère d'accueil habituel reste seul, avec ce lien. Se lit-elle comme un tableau de bord ou comme une liste ?
+- [ ] (S15) Annonces, une seule à la fois, une fois par victoire ou par niveau : « Nouvelle victoire » (libellé de la victoire, « Mes victoires », « OK ») et « Nouveau niveau » (« Niveau 3 », « Gagné par vos gestes : 9 envies traversées, 6 outils essayés, 3 défis. »), le niveau d'abord. Aucune annonce de niveau si l'on a masqué ses points. Ton juste, ou trop « jeu » ?
+- [ ] (S15) Textes écrits hors du doc (à relire) : « Choisir mes repères », « OK », « Nouvelle victoire », « Nouveau niveau », et la phrase « Gagné par vos gestes : … » (qui ne cite que les trois sortes de gestes comptés).
+- [ ] (S8) La carte se lit-elle comme une question et non comme un classement (trois réponses de même poids, chacune avec sa ligne) ?
+- [ ] (S8) Les deux phrases de renvoi, dites une fois juste après la réponse, sonnent-elles comme un outil de plus et non comme une condition ?
+- [ ] (S8) « Mon arrêt : aujourd'hui » (repère, le jour de l'arrêt), « …, aujourd'hui » / « dans 1 jour » (date prévue), « En ce moment » (écran Mon objectif), et la ligne « Votre réponse n'a pas pu être enregistrée sur cet appareil : elle compte jusqu'à ce que vous fermiez l'app. ».
+- [ ] (S6) Après « Plus tard », la carte « Où en êtes-vous ? » revient le lendemain (seuil inventé, marqué `// à revalider (Thibault)`).
+- [ ] (S6) Le rappel de l'arrêt, une fois montré, reste visible le jour même jusqu'à une réponse, puis se tait 30 jours même sans réponse.
+- [ ] (S10) Le rappel de l'arrêt après 3 journées sans tabac déclarées : insistant ou juste ? (carte « Des journées sans tabac, c'est déjà s'entraîner… », « Préparer un arrêt » · « Pas maintenant »)
+- [ ] (S10) La carte du jour choisi, date passée sans réponse : la même carte, sans un mot de plus. Pèse-t-elle ?
+- [ ] (S10) Les trois réponses du jour choisi sont empilées pleine largeur, « J'arrête aujourd'hui » en bouton plein : cela pousse-t-il vers l'arrêt ? Faut-il trois boutons de même poids ?
+- [ ] (S10) « Choisir une autre date » ouvre sur place le champ de date (avec « Je ne sais pas encore ») ; « Je diminue pour l'instant » ouvre « Mon objectif » sur « je diminue », qui redemande le chiffre.
+- [ ] (S10) Question de la semaine : une seule question, pré-remplie avec la dernière réponse ; la phrase « C'est noté. Le dire chaque semaine… » reste affichée jusqu'à la sortie de l'écran, puis la carte disparaît. Le chiffre vaut au moins 1 (comme à la carte « Où en êtes-vous ? ») : une personne à 0 par jour passe par « J'ai arrêté ».
+- [ ] (S10) Garde ajoutée hors de la règle de S6 : le rappel de l'arrêt ne se montre pas le jour même où « je diminue » vient d'être choisi (journées déjà déclarées, retour de « j'ai arrêté »), il vient dès le lendemain. À garder ?
+- [ ] (S13) Le message devant « Très mal » lu à l'écran, à côté des numéros : « Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin. » puis « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » puis « Pour parler de votre tabac : Tabac Info Service, 39 89. » Les quatre numéros sont vérifiés (P7/S5) : aucune recomposition de phrase n'a été nécessaire.
+- [ ] (S13) La présence d'un numéro de prévention du suicide dans une app de tabac (arbitrage n° 7 : peut surprendre).
+- [ ] (S13) La place de la ligne sur Aujourd'hui : sous le repère et les cartes de suivi, au-dessus du compagnon et de la question de test.
+- [ ] (S13) Écrit hors du doc : le bouton « Valider » (réponse à une seule question suffisante), le lien « Pas aujourd'hui », et « C'est noté. » dit dans la carte après la réponse. Choix de code : après « Très mal », le message et les numéros restent affichés toute la journée (la réponse du jour est gardée) ; le lendemain, rien. À garder, ou seulement le temps de la visite ?
+- [ ] (S13) Les numéros s'appellent d'un appui (`tel:`) : lien de 32 px de haut dans la phrase, pas 44. Suffisant pour un numéro d'urgence ?
 
-## P7/S8 — Choisir et changer son objectif (2026-12-11)
+## L3 — Mon parcours (2026-12-11)
 
-À l'écran : Aujourd'hui (carte « Où en êtes-vous ? », puis le repère) et Mon parcours → « Changer d'objectif ». Textes : `src/patient/objectif/textes.ts`, ceux du doc non tranchés mot pour mot marqués `// à revalider (Thibault)`. N1 pas encore joué au navigateur (voir le bilan de `plans/P7/S8.md`).
+À l'écran : Mon parcours (objectif, repères, défis, niveau, envies traversées, carnet, « Ce que j'ai remarqué », « À propos ») ; Mon parcours → « Changer d'objectif » ; Mon parcours → « Choisir mes repères ». Textes : `src/patient/objectif/textes.ts`, `src/patient/defis/defis.ts` (libellés de `L3-tenir.md` §F, mot pour mot), `src/patient/progression/` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué à 360 et 320 px dans les quatre états (sans objectif, je prépare, je diminue, j'ai arrêté).
 
-- [ ] La carte se lit-elle comme une question et non comme un classement (trois réponses de même poids, chacune avec sa ligne) ?
-- [ ] Les deux phrases de renvoi, dites une fois juste après la réponse, sonnent-elles comme un outil de plus et non comme une condition ?
-- [ ] Les six phrases de passage (L3 §E), lues à l'écran ; « C'est noté. » dit dès que l'objectif est touché, avant « Valider ».
-- [ ] Le lien « Changer d'objectif » au-dessus du carnet : se trouve-t-il sans se faire remarquer ?
-- [ ] Formes écrites hors du doc : « Mon arrêt : aujourd'hui » (repère, le jour de l'arrêt), « …, aujourd'hui » / « dans 1 jour » (date prévue), « En ce moment » (écran Mon objectif), la ligne « Votre réponse n'a pas pu être enregistrée sur cet appareil : elle compte jusqu'à ce que vous fermiez l'app. ».
-- [ ] « Depuis quand ? » propose la date d'arrêt déjà donnée quand il y en a une (aller-retour arrêté → diminue → arrêté), sinon aujourd'hui ; depuis « je prépare », la date prévue si elle est passée (§E). Le doc dit « aujourd'hui par défaut » pour « je diminue → j'ai arrêté » : garder la date d'origine, ou proposer aujourd'hui ?
+- [ ] (S15) Le choix des repères : section repliée « Ce que je veux voir en ouvrant l'app » (« Choisissez jusqu'à trois repères. Vous pourrez changer quand vous voulez. »), un bouton « Épingler » par repère proposé pour l'objectif, « Sur l'accueil » quand il l'est. Se trouve-t-elle sans chercher, et se comprend-elle sans mode d'emploi ?
+- [ ] (S15) Textes écrits hors du doc, à relire : « Épingler », « Sur l'accueil », le refus du quatrième (« Trois repères au plus sur l'accueil : retirez-en un pour en ajouter un autre. »), « pas encore de valeur » (repère sans valeur à montrer) et les libellés des onze repères (« Depuis mon arrêt », « Prochain repère », « Au départ · cette semaine », « Journées sans tabac », « Mon arrêt », « Non dépensés », « Envies traversées », « Mon défi », « Une de mes raisons », « Mon niveau », « Dernière victoire »).
+- [ ] (S15) Le choix est gardé même quand l'objectif change : en passant de « j'ai arrêté » à « je diminue », seuls les repères qui ont un sens s'affichent (jamais la frise ni la durée pour qui diminue ou prépare), et le choix d'avant revient au retour. Voulu, ou faut-il l'effacer au changement d'objectif ?
+- [ ] (S15) Constaté à la passe d'ensemble : pour « je prépare » et « je diminue », l'introduction du carnet dit « Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme. » (`PatientCarnet.tsx`, texte validé de L2, partagé avec « j'ai arrêté »). Le mot « risque » est dans la liste des mots de santé évités pour ces deux objectifs (`textes.test.ts`) : garder la phrase (elle parle de moments, non de santé), ou la reformuler (« …repérer vos moments difficiles… ») ?
+- [ ] (S6) Économies en euros : « par mois, au rythme de la semaine », arrondi à la dizaine, pour qui diminue ou prépare (suivi activé) ; cumul depuis la date d'arrêt, arrondi à l'euro, pour qui a arrêté (`src/patient/objectif/regles.ts`, `economies`). Le mode et les arrondis vous conviennent-ils ?
+- [ ] (S8) Les six phrases de passage (L3 §E), lues à l'écran ; « C'est noté. » dit dès que l'objectif est touché, avant « Valider ».
+- [ ] (S8) Le lien « Changer d'objectif » au-dessus du carnet : se trouve-t-il sans se faire remarquer ?
+- [ ] (S8) « Depuis quand ? » propose la date d'arrêt déjà donnée quand il y en a une (aller-retour arrêté → diminue → arrêté), sinon aujourd'hui ; depuis « je prépare », la date prévue si elle est passée (§E). Le doc dit « aujourd'hui par défaut » pour « je diminue → j'ai arrêté » : garder la date d'origine, ou proposer aujourd'hui ?
+- [ ] (S9) « J'ai arrêté » — les dix jalons lus dans la frise, dont les cinq corrigés par S5 (24 h, 48 h, 72 h, 5 ans, 10 à 15 ans ; leurs questions sont dans le bloc P7/S5 ci-dessus). Titre « Mes repères » et phrase en tête « Ces repères décrivent ce qui se passe quand on ne fume plus. ».
+- [ ] (S9) « J'ai arrêté » — l'invitation à donner ses chiffres, texte nouveau : « Pour calculer l'argent que vous ne dépensez plus, l'app a besoin de vos chiffres. » · bouton « Donner mes chiffres » · champs « Cigarettes par jour, avant l'arrêt », « Prix du paquet, en euros », « Cigarettes par paquet » (20 proposé) avec l'aide « Tabac à rouler : le nombre de cigarettes que vous roulez avec un paquet. » · « Enregistrer mes chiffres » · « Modifier mes chiffres ». Pour qui diminue : « Pour traduire ces cigarettes en moins en euros, l'app a besoin du prix de votre paquet. »
+- [ ] (S9) Le cumul en euros et son arrondi : « 156 € non dépensés » (13 jours × 20 cigarettes × 0,60 €), arrondi à l'euro ; « environ 110 € de moins par mois », arrondi à la dizaine. Le jour même de l'arrêt, aucun montant ne s'affiche (jamais « 0 € »).
+- [ ] (S9) « Je diminue » — l'écran quand le chiffre a monté (ex. 15 au départ, 18 cette semaine) : seulement les deux chiffres et leurs dates, puis les journées sans tabac. Neutre, ou froid ?
+- [ ] (S9) « Je diminue » — le bloc « Ce que montre la recherche », replié par défaut, une fois ouvert (trois phrases de L3 §B point 3).
+- [ ] (S9) « Je diminue » — formes écrites hors du doc : « par jour au départ » / « par jour cette semaine » (maquette), « 0 journée sans tabac » tant qu'aucune n'est notée, les choix « Aujourd'hui · Hier · Un autre jour » sous « Quelle journée ? », le titre « Les substituts pendant qu'on fume encore ».
+- [ ] (S9) « Je prépare » — « Déplacer la date » (maquette) ; « aujourd'hui » le jour même au lieu de « dans 0 jour » ; « Suivre mes cigarettes jusqu'à la date » ouvre directement la question « En ce moment, combien de cigarettes par jour, à peu près ? » (fait au plus court : pas d'écran à part, pas de moyen de désactiver le suivi).
+- [ ] (S12) Les libellés des défis, lus à l'écran pour chacun des trois objectifs : sonnent-ils comme une proposition et non comme un devoir ? (« Prévenir l'entourage » gardé, G1 n° 12.)
+- [ ] (S12) La place de la carte des défis dans Mon parcours : sous le repère, au-dessus de la tendance du carnet. Trop haut, trop présente ?
+- [ ] (S12) Titres et boutons écrits hors du doc : « Un défi à essayer » (défi proposé), « Mon défi » (défi en cours), « Choisir ce défi », « Un autre », « Je l'ai fait », « Changer de défi », « Défis faits », « Ouvrir « <outil> » ».
+- [ ] (S12) Quand un défi relève de deux outils du doc (« Casser la routine » et « Laisser passer la vague » pour « un moment sans tabac »), un seul est lié : « Casser la routine ». Le bon choix ?
+- [ ] (S12) La phrase juste après une cigarette notée par qui a arrêté : « C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie. » et le lien « Lire « Un écart après l'arrêt » ». Se lit-elle bien à chaud ?
+- [ ] (S12) « Au plus une fois par jour » est appliqué par jour de la cigarette notée : la première cigarette d'un jour donné après l'arrêt dit la phrase, les suivantes du même jour se taisent. À garder, ou une fois par jour de calendrier quel que soit le jour noté ?
+- [ ] (S12) Une cigarette notée le jour même de l'arrêt n'est jamais un écart (la comparaison est au jour, pas à l'heure). À garder ?
+- [ ] (S14) Le niveau : « Niveau 3 », « 86 points », jauge vers le suivant, « Prochain niveau à 175 points ». Trop « froid » (un score) ? Le réglage « Afficher mes points et niveaux » sous la carte suffit-il à qui n'en veut pas ?
+- [ ] (S14) Sans aucun geste : « Niveau 1 », « 0 point », jauge vide, « Prochain niveau à 25 points » ; la carte des envies titrée « Envies traversées » avec le bouton, sans « 0 envie ». Le « 0 point » culpabilise-t-il ?
+- [ ] (S14) Écrit hors du doc : le sous-titre « Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie. », le lien « Mes victoires › ».
+- [ ] (S14) « Ce que j'ai remarqué » : la plus récente en tête, avec sa date ; « Modifier » / « Effacer » (effacement confirmé dans la ligne : « Effacer cette phrase ? »). Placé sous le carnet, au-dessus d'« À propos » : le bon endroit ?
+- [ ] (S14) « À propos » : les deux phrases d'aide du point du jour, avec 3114, 15, 112, 39 89 en liens d'appel, après les trois phrases existantes.
 
-## P7/S10 — Aujourd'hui prend l'initiative : la semaine, le jour choisi, le rappel (2026-12-11)
+## L3 — Mes outils (2026-12-11)
 
-À l'écran : Aujourd'hui, sous le repère d'accueil, une seule carte à la fois (jour choisi, puis question de la semaine, puis rappel de l'arrêt). Textes : `src/patient/objectif/cartesSuivi.ts`, recopiés du doc, marqués `// à revalider (Thibault)`. N1 pas joué au navigateur (voir le bilan de `plans/P7/S10.md`).
+À l'écran : Aujourd'hui → « J'ai une envie de fumer » → Mes outils en mode envie ; puis un outil, sa barre « Retour » · « J'ai terminé », et la fin d'envie. Textes : `src/patient/envie/textes.ts`, recopiés du doc (un test le vérifie) ; ceux écrits hors du doc sont listés dans `TEXTES_A_REVALIDER`. Essai hors ligne réel (aperçu, puis arrêt du serveur) : voir le bloc P2 ; à la passe d'ensemble, l'app déjà ouverte continue de fonctionner sans réseau, mais le service worker n'a pas pu s'enregistrer dans le navigateur in-app, donc le rechargement hors ligne n'est pas vérifié.
 
-- [ ] Le rappel de l'arrêt après 3 journées sans tabac déclarées : insistant ou juste ? (carte « Des journées sans tabac, c'est déjà s'entraîner… », « Préparer un arrêt » · « Pas maintenant »)
-- [ ] La carte du jour choisi, date passée sans réponse : la même carte, sans un mot de plus. Pèse-t-elle ?
-- [ ] Les trois réponses du jour choisi sont empilées pleine largeur, « J'arrête aujourd'hui » en bouton plein : cela pousse-t-il vers l'arrêt ? Faut-il trois boutons de même poids ?
-- [ ] « Choisir une autre date » ouvre sur place le champ de date (avec « Je ne sais pas encore ») ; « Je diminue pour l'instant » ouvre « Mon objectif » sur « je diminue », qui redemande le chiffre.
-- [ ] Question de la semaine : une seule question, pré-remplie avec la dernière réponse ; la phrase « C'est noté. Le dire chaque semaine… » reste affichée jusqu'à la sortie de l'écran, puis la carte disparaît. Le chiffre vaut au moins 1 (comme à la carte « Où en êtes-vous ? ») : une personne à 0 par jour passe par « J'ai arrêté ».
-- [ ] Garde ajoutée hors de la règle de S6 : le rappel de l'arrêt ne se montre pas le jour même où « je diminue » vient d'être choisi (journées déjà déclarées, retour de « j'ai arrêté »), il vient dès le lendemain. À garder ?
+- [ ] (S11) En pleine envie, la raison (« Vous avez noté : « … » ») puis le curseur « Votre envie, en ce moment ? » retardent-ils l'accès aux situations ? (« Pour vous » et « Mes motivations » restent entre eux et les situations.)
+- [ ] (S11) Le curseur sans valeur : tant qu'on n'a pas touché, la piste est vide (pas de bouton, pas de chiffre). Se comprend-il comme « à régler » ?
+- [ ] (S11) La barre d'un outil, dans l'app patient : « Retour » et « J'ai terminé » (bouton plein) remplacent « Accueil » / « Autre situation » sur l'écran de l'outil (ils restent sur l'écran de la situation). « J'ai terminé » à côté du retour se comprend-il ?
+- [ ] (S11) Le nombre d'écrans entre la fin de l'outil et le retour, en mode envie : 1) « Et maintenant ? », « 6 → 3 » et sa phrase, puis la question « vous l'avez laissée passer ? » sur le même écran ; 2) la phrase de la réponse et « Ce que j'ai remarqué ». Puis retour à Aujourd'hui (l'écran du raccourci) : est-ce la bonne destination ?
+- [ ] (S11) « Oui » et « Pas cette fois » ont le même poids (deux boutons à contour) : voulu, pour que « Pas cette fois » ne se lise pas comme un échec.
+- [ ] (S11) « Surfer sur l'envie » : l'écran « nommer d'abord » (« Qu'est-ce qui vient avec elle ? », « Nommez-le, simplement. », tension · ennui · colère · fatigue, ou un mot écrit), puis le minuteur partagé, inchangé, avec « Ce qui vient avec l'envie : <mot> » au-dessus. Il faut encore appuyer sur « Démarrer » après « Commencer » (le minuteur partagé ne démarre pas seul), et les invites ne reprennent pas le mot (planche 6-A non réalisable sans modifier `MinuteurGuide.tsx`). Acceptable ?
+- [ ] (S11) Formes écrites hors du doc : « Ou avec vos mots… », « Commencer », « Je ne sais pas » (maquette, planche 6-A), « Ce qui vient avec l'envie : ».
 
-## P7/S11 — Le parcours d'une envie (2026-12-11)
+## L3 — Mes victoires (2026-12-11)
 
-À l'écran : Aujourd'hui → « J'ai une envie de fumer » → Mes outils en mode envie ; puis un outil, sa barre « Retour » · « J'ai terminé », et la fin d'envie. Textes : `src/patient/envie/textes.ts`, recopiés du doc (un test le vérifie) ; ceux écrits hors du doc sont listés dans `TEXTES_A_REVALIDER`. N1 pas joué au navigateur (voir le bilan de `plans/P7/S11.md`).
+À l'écran : Mon parcours → « Mes victoires ». Textes : `src/patient/progression/victoires.ts`, `MesVictoires.tsx` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué à 360-375 px (voir le bilan de `plans/P7/S14.md`).
 
-- [ ] En pleine envie, la raison (« Vous avez noté : « … » ») puis le curseur « Votre envie, en ce moment ? » retardent-ils l'accès aux situations ? (« Pour vous » et « Mes motivations » restent entre eux et les situations.)
-- [ ] Le curseur sans valeur : tant qu'on n'a pas touché, la piste est vide (pas de bouton, pas de chiffre). Se comprend-il comme « à régler » ?
-- [ ] La barre d'un outil, dans l'app patient : « Retour » et « J'ai terminé » (bouton plein) remplacent « Accueil » / « Autre situation » sur l'écran de l'outil (ils restent sur l'écran de la situation). « J'ai terminé » à côté du retour se comprend-il ?
-- [ ] Le nombre d'écrans entre la fin de l'outil et le retour, en mode envie : 1) « Et maintenant ? », « 6 → 3 » et sa phrase, puis la question « vous l'avez laissée passer ? » sur le même écran ; 2) la phrase de la réponse et « Ce que j'ai remarqué ». Puis retour à Aujourd'hui (l'écran du raccourci) : est-ce la bonne destination ?
-- [ ] « Oui » et « Pas cette fois » ont le même poids (deux boutons à contour) : voulu, pour que « Pas cette fois » ne se lise pas comme un échec.
-- [ ] « Surfer sur l'envie » : l'écran « nommer d'abord » (« Qu'est-ce qui vient avec elle ? », « Nommez-le, simplement. », tension · ennui · colère · fatigue, ou un mot écrit), puis le minuteur partagé, inchangé, avec « Ce qui vient avec l'envie : <mot> » au-dessus. Il faut encore appuyer sur « Démarrer » après « Commencer » (le minuteur partagé ne démarre pas seul), et les invites ne reprennent pas le mot (planche 6-A non réalisable sans modifier `MinuteurGuide.tsx`). Acceptable ?
-- [ ] Formes écrites hors du doc : « Ou avec vos mots… », « Commencer », « Je ne sais pas » (maquette, planche 6-A), « Ce qui vient avec l'envie : ».
-
-## P7/S9 — Mon parcours selon l'objectif (2026-12-11)
-
-À l'écran : Mon parcours, au-dessus du carnet, après avoir choisi un objectif (Aujourd'hui → « Où en êtes-vous ? », ou Mon parcours → « Choisir mon objectif »). Textes : `src/patient/objectif/textes.ts` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360 px (voir le bilan de `plans/P7/S9.md`).
-
-- [ ] « J'ai arrêté » — les dix jalons lus dans la frise, dont les cinq corrigés par S5 (24 h, 48 h, 72 h, 5 ans, 10 à 15 ans ; leurs questions sont dans le bloc P7/S5 ci-dessus). Titre « Mes repères » et phrase en tête « Ces repères décrivent ce qui se passe quand on ne fume plus. ».
-- [ ] « J'ai arrêté » — l'invitation à donner ses chiffres, texte nouveau : « Pour calculer l'argent que vous ne dépensez plus, l'app a besoin de vos chiffres. » · bouton « Donner mes chiffres » · champs « Cigarettes par jour, avant l'arrêt », « Prix du paquet, en euros », « Cigarettes par paquet » (20 proposé) avec l'aide « Tabac à rouler : le nombre de cigarettes que vous roulez avec un paquet. » · « Enregistrer mes chiffres » · « Modifier mes chiffres ». Pour qui diminue : « Pour traduire ces cigarettes en moins en euros, l'app a besoin du prix de votre paquet. »
-- [ ] Le cumul en euros et son arrondi : « 156 € non dépensés » (13 jours × 20 cigarettes × 0,60 €), arrondi à l'euro ; « environ 110 € de moins par mois », arrondi à la dizaine. Le jour même de l'arrêt, aucun montant ne s'affiche (jamais « 0 € »).
-- [ ] « Je diminue » — l'écran quand le chiffre a monté (ex. 15 au départ, 18 cette semaine) : seulement les deux chiffres et leurs dates, puis les journées sans tabac. Neutre, ou froid ?
-- [ ] « Je diminue » — le bloc « Ce que montre la recherche », replié par défaut, une fois ouvert (trois phrases de L3 §B point 3).
-- [ ] « Je diminue » — formes écrites hors du doc : « par jour au départ » / « par jour cette semaine » (maquette), « 0 journée sans tabac » tant qu'aucune n'est notée, les choix « Aujourd'hui · Hier · Un autre jour » sous « Quelle journée ? », le titre « Les substituts pendant qu'on fume encore ».
-- [ ] « Je prépare » — « Déplacer la date » (maquette) ; « aujourd'hui » le jour même au lieu de « dans 0 jour » ; « Suivre mes cigarettes jusqu'à la date » ouvre directement la question « En ce moment, combien de cigarettes par jour, à peu près ? » (fait au plus court : pas d'écran à part, pas de moyen de désactiver le suivi).
-
-## P7/S13 — Le point du jour (2026-12-11)
-
-À l'écran : Aujourd'hui, une ligne repliée « Le point du jour » sous le repère et les cartes de suivi (avec ou sans objectif). Textes : `src/patient/pointDuJour/pointDuJour.ts`, ceux de L3 §O recopiés mot pour mot, les autres marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360 px (voir le bilan de `plans/P7/S13.md`).
-
-- [ ] Le message devant « Très mal » lu à l'écran, à côté des numéros : « Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin. » puis « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » puis « Pour parler de votre tabac : Tabac Info Service, 39 89. » Les quatre numéros sont vérifiés (P7/S5) : aucune recomposition de phrase n'a été nécessaire.
-- [ ] La présence d'un numéro de prévention du suicide dans une app de tabac (arbitrage n° 7 : peut surprendre).
-- [ ] La place de la ligne sur Aujourd'hui : sous le repère et les cartes de suivi, au-dessus du compagnon et de la question de test.
-- [ ] Écrit hors du doc : le bouton « Valider » (réponse à une seule question suffisante), le lien « Pas aujourd'hui », et « C'est noté. » dit dans la carte après la réponse. Choix de code : après « Très mal », le message et les numéros restent affichés toute la journée (la réponse du jour est gardée) ; le lendemain, rien. À garder, ou seulement le temps de la visite ?
-- [ ] Les numéros s'appellent d'un appui (`tel:`) : lien de 32 px de haut dans la phrase, pas 44. Suffisant pour un numéro d'urgence ?
-
-## P7/S12 — Un défi à la fois ; le compagnon après un écart (2026-12-11)
-
-À l'écran : Mon parcours, sous le repère de l'objectif (carte des défis), et Mon parcours → « Noter une cigarette » pour « j'ai arrêté ». Textes : `src/patient/defis/defis.ts` (libellés de `L3-tenir.md` §F, mot pour mot) ; titres et boutons de la carte marqués `// à revalider (Thibault)` ; phrase de l'écart : `src/patient/compagnon/regles.ts` (validée, G1 n° 4). N1 pas joué au navigateur (voir le bilan de `plans/P7/S12.md`).
-
-- [ ] Les libellés des défis, lus à l'écran pour chacun des trois objectifs : sonnent-ils comme une proposition et non comme un devoir ? (« Prévenir l'entourage » gardé, G1 n° 12.)
-- [ ] La place de la carte des défis dans Mon parcours : sous le repère, au-dessus de la tendance du carnet. Trop haut, trop présente ?
-- [ ] Titres et boutons écrits hors du doc : « Un défi à essayer » (défi proposé), « Mon défi » (défi en cours), « Choisir ce défi », « Un autre », « Je l'ai fait », « Changer de défi », « Défis faits », « Ouvrir « <outil> » ».
-- [ ] Quand un défi relève de deux outils du doc (« Casser la routine » et « Laisser passer la vague » pour « un moment sans tabac »), un seul est lié : « Casser la routine ». Le bon choix ?
-- [ ] La phrase juste après une cigarette notée par qui a arrêté : « C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie. » et le lien « Lire « Un écart après l'arrêt » ». Se lit-elle bien à chaud ?
-- [ ] « Au plus une fois par jour » est appliqué par jour de la cigarette notée : la première cigarette d'un jour donné après l'arrêt dit la phrase, les suivantes du même jour se taisent. À garder, ou une fois par jour de calendrier quel que soit le jour noté ?
-- [ ] Une cigarette notée le jour même de l'arrêt n'est jamais un écart (la comparaison est au jour, pas à l'heure). À garder ?
-
-## P7/S14 — Mes victoires, niveau et points ; ce que j'ai remarqué ; la somme mise de côté (2026-12-11)
-
-À l'écran : Mon parcours (carte du niveau, carte des envies traversées, « Ce que j'ai remarqué » sous le carnet, numéros dans « À propos ») et Mon parcours → « Mes victoires ». Textes : `src/patient/progression/victoires.ts`, `CarteNiveau.tsx`, `MesVictoires.tsx`, `MesRemarques.tsx` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué au navigateur à 360-375 px (voir le bilan de `plans/P7/S14.md`).
-
-- [ ] Les badges (dessins simples au trait, un par famille : vague, boîte à outils, fanion, soleil, cadeau, feuille) : lisibles, assez distincts, pas enfantins ? Badge vide en pointillés pour « Prochaine ».
-- [ ] Les libellés et les seuils des victoires, lus dans « Mes victoires » (ceux de §L recopiés) ; le mot « Prochaine » au-dessus du badge vide.
-- [ ] La famille « Écologie » et ses deux cumuls : « D'après vos chiffres, environ N cigarettes en moins. », « Soit environ X litres d'eau, d'après l'estimation de l'OMS (3,7 litres par cigarette, sur tout son cycle de vie). », « Et environ Y kg de CO2, d'après l'estimation de l'OMS (14 grammes par cigarette, sur tout son cycle de vie). » ; puis l'information du ministère retenue : « Un mégot peut mettre plus de dix ans à se dégrader. » (l'autre, « jusqu'à 500 litres d'eau », écartée : elle se lirait comme un troisième chiffre en litres). Ton juste, ou trop de chiffres ?
-- [ ] Le niveau : « Niveau 3 », « 86 points », jauge vers le suivant, « Prochain niveau à 175 points ». Trop « froid » (un score) ? Le réglage « Afficher mes points et niveaux » sous la carte suffit-il à qui n'en veut pas ?
-- [ ] Sans aucun geste : « Niveau 1 », « 0 point », jauge vide, « Prochain niveau à 25 points » ; la carte des envies titrée « Envies traversées » avec le bouton, sans « 0 envie ». Le « 0 point » culpabilise-t-il ?
-- [ ] Écrit hors du doc : le sous-titre « Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie. », le lien « Mes victoires › ».
-- [ ] Déclarer une somme depuis « Mes victoires » (rangée « Se récompenser », bouton « J'ai mis de l'argent de côté » → « Montant mis de côté » → « Garder » → « C'est noté. », puis « Mis de côté en tout : 5 € ») plutôt que depuis la tirelire : compréhensible ?
-- [ ] « Ma récompense est à portée » n'est jamais proposée : la tirelire ne garde aucune somme à atteindre (sa récompense est un texte libre), et le plan interdit toute valeur par défaut. À ajouter plus tard un champ « somme visée » dans la tirelire ?
-- [ ] « Ce que j'ai remarqué » : la plus récente en tête, avec sa date ; « Modifier » / « Effacer » (effacement confirmé dans la ligne : « Effacer cette phrase ? »). Placé sous le carnet, au-dessus d'« À propos » : le bon endroit ?
-- [ ] « À propos » : les deux phrases d'aide du point du jour, avec 3114, 15, 112, 39 89 en liens d'appel, après les trois phrases existantes.
+- [ ] (S7) Seuils des victoires, repris du doc (inventés, `src/patient/progression/victoires.ts`) : envies 1 · 5 · 10 · 25 · 50 · 100 ; outils (premier ; 3, 5, 8 différents ; un outil 10 fois) ; défis 1 · 3 · 5 · 10 ; journées sans tabac 1 · 3 · 7 · 15 · 30 ; écologie 100 · 500 · 1 000 · 5 000. La première vient-elle assez vite, les suivantes s'espacent-elles bien ?
+- [ ] (S7) Deux libellés écrits sur le modèle du doc, qui ne les donnait pas mot pour mot : « Première journée sans tabac notée » (palier 1) ; « 1 000 cigarettes en moins : autant de mégots en moins. » (avec espace insécable).
+- [ ] (S14) Les badges (dessins simples au trait, un par famille : vague, boîte à outils, fanion, soleil, cadeau, feuille) : lisibles, assez distincts, pas enfantins ? Badge vide en pointillés pour « Prochaine ».
+- [ ] (S14) Les libellés et les seuils des victoires, lus dans « Mes victoires » (ceux de §L recopiés) ; le mot « Prochaine » au-dessus du badge vide.
+- [ ] (S14) La famille « Écologie » et ses deux cumuls : « D'après vos chiffres, environ N cigarettes en moins. », « Soit environ X litres d'eau, d'après l'estimation de l'OMS (3,7 litres par cigarette, sur tout son cycle de vie). », « Et environ Y kg de CO2, d'après l'estimation de l'OMS (14 grammes par cigarette, sur tout son cycle de vie). » ; puis l'information du ministère retenue : « Un mégot peut mettre plus de dix ans à se dégrader. » (l'autre, « jusqu'à 500 litres d'eau », écartée : elle se lirait comme un troisième chiffre en litres). Ton juste, ou trop de chiffres ?
+- [ ] (S14) Déclarer une somme depuis « Mes victoires » (rangée « Se récompenser », bouton « J'ai mis de l'argent de côté » → « Montant mis de côté » → « Garder » → « C'est noté. », puis « Mis de côté en tout : 5 € ») plutôt que depuis la tirelire : compréhensible ?
+- [ ] (S14) « Ma récompense est à portée » n'est jamais proposée : la tirelire ne garde aucune somme à atteindre (sa récompense est un texte libre), et le plan interdit toute valeur par défaut. À ajouter plus tard un champ « somme visée » dans la tirelire ?
