@@ -230,9 +230,9 @@ Source : rapport §1, §2, §4, §5, §7 ; FR D1 p. 37-38 ; RCP § 2 ; décision
   exemple (15 puis 9 par jour, paquet de 20 donné à 12,50 €) : « Au rythme de cette semaine, environ
   110 € de moins par mois qu'au départ. » Comme la ligne « cigarettes de moins », elle ne s'affiche
   que si le chiffre de la semaine est plus bas que celui du départ : jamais un montant négatif ni une
-  alerte. Le chiffre reste un comportement converti
-  en euros : jamais un pourcentage, jamais un bénéfice santé. Le mode de calcul (période affichée,
-  cumul ou non) est au plan du code.
+  alerte. Le chiffre reste un comportement converti en euros : jamais un pourcentage, jamais un
+  bénéfice santé. Le mode de calcul (période affichée, cumul ou non) est au plan du code : « par
+  mois », dans l'exemple, n'est qu'une illustration.
 - Un compteur : « 4 journées sans tabac », sous-titre « depuis le 18 novembre » (date du choix de
   l'objectif). Il ne baisse jamais.
 - Définition, une fois, sous le compteur : « Une journée sans tabac : du lever au coucher, aucune
@@ -283,15 +283,16 @@ la personne le demande (rapport §7, demander la permission) :
   p. 43 (AE)) : rien à ajouter qui ne soit déjà ce renvoi.
 
 **5. Le rappel de l'arrêt**, espacé et sur proposition, jamais à chaque écran :
-- Une carte sur Aujourd'hui, au plus une fois par mois **[seuil inventé]**, après des journées sans
+- Une carte sur Aujourd'hui, au plus une fois par mois (G1 n° 8), après des journées sans
   tabac déclarées **[seuil inventé]** : « Des journées sans tabac, c'est déjà s'entraîner à ne pas
   fumer. Si un jour vous voulez aller plus loin, vous pouvez préparer un arrêt ici. » Deux boutons :
   « Préparer un arrêt » · « Pas maintenant ».
 - « Pas maintenant » la fait taire au moins un mois **[seuil inventé]**, sans un mot de plus.
 - En permanence, dans Mon parcours, un lien discret : « Changer d'objectif ».
 - Tranché (G1, n° 8) : après des journées sans tabac déclarées, au plus une fois par mois, « Pas
-  maintenant » la fait taire. Les seuils (nombre de journées, délai de silence) restent à fixer par
-  Thibault : les trois **[seuil inventé]** ci-dessus ne sont pas encore des valeurs validées.
+  maintenant » la fait taire. La fréquence (au plus une fois par mois) est validée ; les seuils
+  (nombre de journées, délai de silence) restent à fixer par Thibault : les deux **[seuil inventé]**
+  ci-dessus ne sont pas encore des valeurs validées.
 
 ### Ce qui ne s'affiche pas
 

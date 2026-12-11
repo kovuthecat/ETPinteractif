@@ -109,8 +109,8 @@ semaine, Mon parcours pour qui prépare un arrêt (hypothèse du cadrage, point 
 changement d'objectif. Choix de Thibault (2026-12-11), variante A sur les cinq planches, sans
 remarque :
 1. **La carte « Où en êtes-vous ? »** : sous les deux gestes d'Aujourd'hui (envie, cigarette notée),
-   trois réponses visibles, choisies d'un appui sans quitter l'écran ; « passer » range la carte,
-   qui revient. Une fois l'objectif choisi, elle laisse un repère sur Aujourd'hui (pour qui diminue :
+   trois réponses visibles, choisies d'un appui sans quitter l'écran ; on peut la passer, elle
+   revient (libellé du bouton : celui du doc d'autorité, §A). Une fois l'objectif choisi, elle laisse un repère sur Aujourd'hui (pour qui diminue :
    le chiffre de la semaine et celui du départ). L'ordre des réponses suit la réponse G1 n° 9 (je
    prépare un arrêt, je diminue, j'ai arrêté), quel que soit l'ordre dessiné.
 2. **Mon parcours, « je diminue »** : les deux chiffres déclarés en tête, côte à côte (par jour au
