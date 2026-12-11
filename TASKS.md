@@ -57,5 +57,4 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
 
 ## Archivage
-Supprimer la ligne d'une tâche dès que son plan est clos — historique dans `git log` +
-`plans/<chantier>/index.md`. Purge du 2026-07-29 (migration workflow) : liste des chantiers dans `git log`.
+Ligne supprimée dès que son plan est clos (historique : `git log` + `plans/<chantier>/index.md`) ; purge du 2026-07-29 dans `git log`.
