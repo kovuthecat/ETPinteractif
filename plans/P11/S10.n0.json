@@ -3,30 +3,25 @@
   "session": "P11/S10",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "787ca956b320c0fcd65892c259089e0c75dffc5235cf6225002ab546ea5d7b89",
+  "empreinte": "bff1c383545152cea06ed4a05518e5f5588b19443d6152bff1a271a5f3bea878",
   "nonSuivis": [
-    "src/content/tabac/dossiers/controleDossiers.test.ts",
-    "src/content/tabac/dossiers/controleDossiers.ts",
-    "src/content/tabac/dossiers/index.ts",
-    "src/content/tabac/dossiers/types.ts",
-    "src/patient/dossiers/lecture.test.ts",
-    "src/patient/dossiers/lecture.ts",
-    "src/patient/dossiers/quiz.test.ts",
-    "src/patient/dossiers/quiz.ts"
+    "src/patient/dossiers/etat.test.ts",
+    "src/patient/dossiers/etat.ts",
+    "src/patient/dossiers/useDossiersLus.ts"
   ],
-  "date": "2026-12-12T21:02:24.926Z",
+  "date": "2026-12-12T21:04:06.360Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7603
+      "dureeMs": 11137
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 5995
+      "dureeMs": 6902
     }
   ]
 }

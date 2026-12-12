@@ -6,8 +6,10 @@ import {
   importerDonnees,
   initialiserDonnees,
   lireProfil,
+  VERSION_COURANTE,
   type Migration,
 } from './donnees';
+import { CLE_DOSSIERS, ecrireDossiers, lireDossiers } from '../dossiers/etat';
 import { effacerDonneesPatient, surChangementDonnees, surEffacementDonnees } from './storage';
 
 /** Faux `localStorage` ; `setItem` peut lever à partir du N-ième appel (échec d'écriture). */
@@ -179,6 +181,25 @@ describe('exporterDonnees / importerDonnees', () => {
     expect(importerDonnees(s)).toEqual({ ok: true });
     expect(fake.getItem('etp.patient.locale')).toBeNull();
     expect(fake.getItem('autre.cle')).toBe('garde');
+  });
+
+  it('dossiers lus (P11/S10) : la clé écrite part dans la sauvegarde, est effacée avec le reste, puis restaurée ; sans migration', () => {
+    const lus = { lus: { 'dossier-1': '2026-12-12' } };
+    expect(ecrireDossiers(lus)).toEqual({ ok: true });
+    expect(fake.getItem(CLE_DOSSIERS)).toBe(JSON.stringify(lus));
+
+    const s = JSON.parse(JSON.stringify(exporterDonnees()));
+    expect(s.donnees[CLE_DOSSIERS]).toBe(JSON.stringify(lus));
+
+    effacerDonneesPatient();
+    expect(fake.getItem(CLE_DOSSIERS)).toBeNull();
+    expect(lireDossiers(['dossier-1'])).toEqual({ lus: {} });
+
+    expect(importerDonnees(s)).toEqual({ ok: true });
+    expect(lireDossiers(['dossier-1'])).toEqual(lus);
+    // Clé neuve : absente = aucun dossier lu, la version des données ne bouge pas.
+    expect(fake.getItem(CLE_VERSION)).toBe(String(VERSION_COURANTE));
+    expect(VERSION_COURANTE).toBe(1);
   });
 
   it('fichier malformé (5 cas) → format, disque inchangé', () => {
