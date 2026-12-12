@@ -58,7 +58,7 @@ export default function PlansSiAlors({ outil, store, contexte, onClose }: OutilI
 
   return (
     <div className={styles.module}>
-      <button type="button" className={styles.backBtn} onClick={onClose}>
+      <button type="button" className={styles.backBtn} onClick={onClose} data-sortie-outil="">
         <ChevronLeft aria-hidden="true" /> Retour aux outils
       </button>
 

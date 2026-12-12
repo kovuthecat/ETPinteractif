@@ -68,7 +68,7 @@ export default function GabaritJournal({ outil, onClose, onOuvrirCarnet }: Gabar
           <NotebookPen size={18} aria-hidden="true" />
           Ouvrir mon carnet
         </button>
-        <button type="button" className="btn btn--ghost" onClick={onClose}>
+        <button type="button" className="btn btn--ghost" onClick={onClose} data-sortie-outil="">
           Fermer
         </button>
       </div>

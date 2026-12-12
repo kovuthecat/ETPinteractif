@@ -109,6 +109,15 @@ function formatClock(seconds: number): string {
 interface VagueCravingProps {
   /** Retour à la grille des outils. */
   onBack: () => void;
+  /**
+   * Forme de l'app patient (P11/S9 ; `docs/patient/BRIEF.md`, planche 2-A des outils) : l'outil
+   * s'ouvre sur l'exercice lancé (pas d'écran de repos, pas de bouton de retour : le cadre de l'app
+   * porte les sorties) ; les quatre D en grille, la carte d'un D sous la grille ; à la fin,
+   * « Recommencer » reçoit le focus, la carte et le numéro (lien `tel:`) ; la carte imprimable
+   * enchaîne l'étape 3 sur les parades. L'aspect vient de l'app (attributs `data-vague`).
+   * Absente (consultation) : rendu d'avant, inchangé (`renduConsultation.test.tsx`).
+   */
+  formeApp?: boolean;
 }
 
 /**
@@ -117,8 +126,8 @@ interface VagueCravingProps {
  * minuteur d'exercice, 4D, animation de respiration, fiche « Ma carte anti-envie ».
  * Textes : L4 §C (G1 du 2026-12-12), le même dans l'app et en consultation.
  */
-export default function VagueCraving({ onBack }: VagueCravingProps) {
-  const [phase, setPhase] = useState<Phase>('idle');
+export default function VagueCraving({ onBack, formeApp = false }: VagueCravingProps) {
+  const [phase, setPhase] = useState<Phase>(formeApp ? 'active' : 'idle');
   const [timeLeft, setTimeLeft] = useState(DUREE_EXERCICE);
   // Un seul D actif à la fois : l'activer superpose son contenu sur la vague ;
   // le désactiver (reclic) revient à « aucun D actif » et laisse la vague dégagée.
@@ -130,12 +139,22 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
   // des ticks, pour garder un décompte précis.
   const [paused, setPaused] = useState(false);
   const intervalRef = useRef<number | null>(null);
+  const recommencerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    // Forme de l'app : le décompte part à l'ouverture (un seul départ, planche 2-A).
+    if (formeApp) scheduleTick();
     return () => {
       if (intervalRef.current !== null) clearInterval(intervalRef.current);
+      intervalRef.current = null;
     };
+    // Montage seulement : `formeApp` ne change pas pendant la vie de l'outil.
   }, []);
+
+  // Forme de l'app : à la fin du décompte, le focus va à « Recommencer » (D17).
+  useEffect(() => {
+    if (formeApp && phase === 'done') recommencerRef.current?.focus();
+  }, [formeApp, phase]);
 
   function scheduleTick() {
     intervalRef.current = window.setInterval(() => {
@@ -201,6 +220,197 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
   const progress = 1 - timeLeft / DUREE_EXERCICE;
   const dot = wavePoint(progress);
   const wavePath = wavePathUpTo(progress);
+
+  const ficheParades = (
+    <div className={styles.ficheDList}>
+      {D_ORDER.map((id) => {
+        const info = D_INFO[id];
+        const checked = selectedDs.has(id);
+        const itemStyle = {
+          '--d-color': info.couleur,
+          '--d-soft': info.couleurSoft,
+        } as CSSProperties;
+        return (
+          <label
+            key={id}
+            className={`${styles.ficheDItem}${checked ? ` ${styles.ficheDItemActive}` : ''}`}
+            style={itemStyle}
+          >
+            <input
+              type="checkbox"
+              data-no-print
+              checked={checked}
+              onChange={() => toggleSelectedD(id)}
+            />
+            <span className={styles.ficheDTexte}>
+              <strong className={styles.ficheDTitre}>{info.titre}</strong>
+              <span className={styles.ficheDConsigne}>{FICHE_D_CONSIGNES[id]}</span>
+            </span>
+          </label>
+        );
+      })}
+    </div>
+  );
+
+  const ficheFooter = (
+    <p className="fiche-filrouge">
+      C'est la fumée qui rend malade. C'est le manque qui fait fumer. Et le manque, ça se
+      traite.
+    </p>
+  );
+
+  const ficheContact = (
+    <div className="fiche-bloc">
+      <div className="fiche-contact">
+        <p>En parler — Tabac Info Service</p>
+        <span className="fiche-contact-numero">39 89</span>
+      </div>
+    </div>
+  );
+
+  if (formeApp) {
+    const indication = paused
+      ? 'En pause.'
+      : activeD
+        ? 'Touchez à nouveau le D actif pour revenir à la vague'
+        : "Touchez un D pour agir — il aide à tenir pendant le pic de l'envie";
+    return (
+      <div className={styles.module} data-vague="app">
+        {phase === 'active' && (
+          <div data-vague="exercice">
+            <h2 data-vague="titre">Laissez passer la vague</h2>
+            <div data-vague="courbe">
+              <svg viewBox="0 0 580 130" preserveAspectRatio="xMidYMid meet" className={styles.svg} aria-hidden="true">
+                <path d={WAVE_BG_PATH} className={styles.waveBg} />
+                <path d={wavePath} className={styles.waveProgress} />
+                <circle cx={dot.x} cy={dot.y} r={13} className={styles.markerHalo} />
+                <circle cx={dot.x} cy={dot.y} r={7} className={styles.marker} />
+              </svg>
+            </div>
+            <p data-vague="decompte">{formatClock(timeLeft)}</p>
+            <p data-vague="duree">L'exercice dure 3 minutes.</p>
+
+            <div data-vague="grille">
+              {D_ORDER.map((id) => {
+                const info = D_INFO[id];
+                const dStyle = { '--d-color': info.couleur, '--d-soft': info.couleurSoft } as CSSProperties;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    data-vague="d"
+                    style={dStyle}
+                    onClick={() => selectD(id)}
+                    aria-pressed={activeD === id}
+                  >
+                    {info.titre}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeD &&
+              (() => {
+                const info = D_INFO[activeD];
+                const carteStyle = { '--d-color': info.couleur, '--d-soft': info.couleurSoft } as CSSProperties;
+                return (
+                  <div data-vague="carte-d" style={carteStyle} role="status">
+                    <p data-vague="carte-d-titre">{info.titre}</p>
+                    <p>{info.corps}</p>
+                    {activeD === 'detendre' && (
+                      <div className={styles.respiration}>
+                        <svg viewBox="0 0 120 120" className={styles.respirationSvg} aria-hidden="true">
+                          <circle cx="60" cy="60" r="42" className={styles.respirationOutline} />
+                          <circle cx="60" cy="60" r="22" className={styles.respirationCercle} />
+                        </svg>
+                        <p className={styles.respirationHint}>
+                          Inspirez 5s en le regardant grandir, expirez 5s
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+            <p data-vague="indication">{indication}</p>
+            <div className={styles.ficheButtonRow}>
+              {paused ? (
+                <button type="button" className="btn btn--primary" onClick={reprendre}>
+                  Reprendre
+                </button>
+              ) : (
+                <button type="button" className="btn btn--ghost" onClick={pause}>
+                  Pause
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Annonce de la fin au lecteur d'écran (D17) : la zone existe avant que le texte n'arrive. */}
+        <div data-vague="annonce" aria-live="polite">
+          {phase === 'done' && (
+            <>
+              <h2 data-vague="titre">Fin de l'exercice.</h2>
+              <p data-vague="texte-fin">
+                Si l'envie est encore là, vous pouvez recommencer. Elle peut revenir plus tard : à
+                chaque fois, elle finit par redescendre.
+              </p>
+            </>
+          )}
+        </div>
+
+        {phase === 'done' && (
+          <div data-vague="fin">
+            <button type="button" className="btn btn--ghost" ref={recommencerRef} onClick={start}>
+              Recommencer
+            </button>
+            <button type="button" data-vague="lien" onClick={() => setFicheOpen(true)}>
+              Préparer ma carte ›
+            </button>
+            <div data-vague="encart">
+              <p>En parler — Tabac Info Service</p>
+              <a className="btn btn--primary" href="tel:3989" data-appel="">
+                Appeler le 39 89
+              </a>
+            </div>
+          </div>
+        )}
+
+        {ficheOpen && (
+          <FicheOverlay
+            eyebrow="PROGRAMME ETP · SEVRAGE TABAGIQUE"
+            titre="Ma carte anti-envie"
+            footer={ficheFooter}
+            onClose={() => setFicheOpen(false)}
+          >
+            {/* `data-carte-app` : l'app y accroche l'aspect de la carte (pied, lignes de consultation). */}
+            <div className="fiche-bloc" data-carte-app="">
+              <span className="fiche-bloc-eyebrow">La boucle de l'envie</span>
+              <div className="fiche-signaletique">
+                <div className="fiche-signaletique-etape">
+                  <span className="fiche-signaletique-num">1</span>
+                  <p>L'envie monte</p>
+                </div>
+                <div className="fiche-signaletique-etape">
+                  <span className="fiche-signaletique-num">2</span>
+                  <p>Elle finit par redescendre, même sans fumer</p>
+                </div>
+                <div className="fiche-signaletique-etape">
+                  <span className="fiche-signaletique-num">3</span>
+                  <p>Pendant ce temps :</p>
+                </div>
+              </div>
+              {/* L'étape 3 enchaîne sur les parades, sans bloc à part (D20). */}
+              <span className="fiche-bloc-eyebrow">Mes parades — cochez vos préférées</span>
+              {ficheParades}
+            </div>
+            {ficheContact}
+          </FicheOverlay>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={styles.module}>
@@ -346,12 +556,7 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
         <FicheOverlay
           eyebrow="PROGRAMME ETP · SEVRAGE TABAGIQUE"
           titre="Ma carte anti-envie"
-          footer={
-            <p className="fiche-filrouge">
-              C'est la fumée qui rend malade. C'est le manque qui fait fumer. Et le manque, ça se
-              traite.
-            </p>
-          }
+          footer={ficheFooter}
           onClose={() => setFicheOpen(false)}
         >
           <div className="fiche-bloc">
@@ -374,42 +579,10 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
 
           <div className="fiche-bloc">
             <span className="fiche-bloc-eyebrow">Mes parades — cochez vos préférées</span>
-            <div className={styles.ficheDList}>
-              {D_ORDER.map((id) => {
-                const info = D_INFO[id];
-                const checked = selectedDs.has(id);
-                const itemStyle = {
-                  '--d-color': info.couleur,
-                  '--d-soft': info.couleurSoft,
-                } as CSSProperties;
-                return (
-                  <label
-                    key={id}
-                    className={`${styles.ficheDItem}${checked ? ` ${styles.ficheDItemActive}` : ''}`}
-                    style={itemStyle}
-                  >
-                    <input
-                      type="checkbox"
-                      data-no-print
-                      checked={checked}
-                      onChange={() => toggleSelectedD(id)}
-                    />
-                    <span className={styles.ficheDTexte}>
-                      <strong className={styles.ficheDTitre}>{info.titre}</strong>
-                      <span className={styles.ficheDConsigne}>{FICHE_D_CONSIGNES[id]}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
+            {ficheParades}
           </div>
 
-          <div className="fiche-bloc">
-            <div className="fiche-contact">
-              <p>En parler — Tabac Info Service</p>
-              <span className="fiche-contact-numero">39 89</span>
-            </div>
-          </div>
+          {ficheContact}
         </FicheOverlay>
       )}
     </div>

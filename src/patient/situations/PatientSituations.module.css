@@ -357,3 +357,354 @@
   color: var(--color-text-soft);
   overflow-wrap: anywhere;
 }
+
+/* ============================================================================================
+   Écrans d'outils de l'app (P11/S9 ; docs/patient/BRIEF.md, planches 1-A, 2-A et 8-A des outils).
+   Portée : `.portee`, posée sur chaque écran de Mes outils (racine, situation, outil, fin d'envie).
+   Aucune ligne de src/styles/global.css ni d'un CSS module de src/features/ ne change : les
+   composants d'outils partagés gardent leur aspect en consultation ; l'app les atteint par leurs
+   classes globales (`.btn`, `.chip`) ou par des attributs `data-…` stables.
+   ============================================================================================ */
+
+/* --- Règles des boutons et des pastilles (planche 8-A, « Mes outils et ses outils ») --- */
+
+/* Bouton qui compte : plein, couleur de navigation (déjà), au moins 44 px, texte 16 px. */
+.portee :global(.btn--primary) {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* Bouton désactivé : pâle, sans ombre (la phrase qui dit quoi faire vient avec l'outil, S11). */
+.portee :global(.btn:disabled) {
+  background: oklch(90% 0.01 230);
+  border-color: transparent;
+  color: oklch(42% 0.02 240);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Bouton d'appel : plein, sur une ligne, le numéro écrit dedans. */
+.portee [data-appel] {
+  align-self: flex-start;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Pastilles : texte foncé sur fond pâle (≥ 4,5 : 1), 14 px au moins (D10, D11). L'ocre de
+   « Signes physiques du manque » passe de 2,56 : 1 au brun foncé de la maquette. */
+.portee :global(.chip--vigilance) {
+  --chip-fg: oklch(40% 0.11 70);
+}
+
+.portee :global(.chip):not(.situationChip) {
+  font-size: 14px;
+}
+
+/* --- Accusé de sortie (planche 1-A) : « C'est noté : « … » compte dans Mon parcours. » --- */
+
+.accuse {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: oklch(26% 0.02 240);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Titres d'arrivée : cible de focus programmatique (tabIndex -1), sans anneau (global.css). */
+
+/* --- Cadre commun d'un outil (planche 1-A) --- */
+
+.cadreOutil {
+  padding-top: 0;
+  /* Réserve le pied fixe (bouton + phrase) : le bas de l'outil ne passe pas dessous. */
+  padding-bottom: 132px;
+}
+
+/* Barre du haut : « ‹ Retour » et le titre ; elle ne défile pas (D3). */
+.barreOutil {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 -24px;
+  padding: 6px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Bouton de sortie : un lien, jamais plein, à l'opposé du bouton qui compte (D2). */
+.retourOutil {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: transparent;
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-nav);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.retourOutil:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.titreOutil {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.corpsOutil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* Un mot par effet : la sortie propre à l'outil partagé (« Retour aux outils », le « Fermer » du
+   journal) est masquée dans l'app — la barre porte le retour (D1, D30). */
+.cadreOutil [data-sortie-outil] {
+  display: none;
+}
+
+/* Pied fixe, au-dessus de la barre d'onglets : « J'ai terminé » toujours visible (D3). Son fond
+   descend derrière la barre d'onglets (z-index 10 > 9) : aucun jour entre les deux, quelle que soit
+   la hauteur de la barre. */
+.piedOutil {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 24px calc(64px + 10px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+
+.termine {
+  width: 100%;
+}
+
+.piedTexte {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 480px) {
+  .barreOutil {
+    margin: 0 -16px;
+    padding: 6px 16px;
+  }
+
+  .piedOutil {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* --- Le « 4D » dans l'app (planche 2-A) : `VagueCraving` en `formeApp`, attributs `data-vague` --- */
+
+.portee [data-vague='exercice'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.portee [data-vague='titre'] {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.portee [data-vague='courbe'] svg {
+  height: auto;
+  max-height: 120px;
+}
+
+/* Décompte : texte foncé (D11 : 3,28 : 1 avant). */
+.portee [data-vague='decompte'] {
+  margin: 0;
+  font: 700 40px 'Work Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* Petits textes sans transparence, 15 px (D10, D11). */
+.portee [data-vague='duree'],
+.portee [data-vague='indication'] {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+/* Les quatre D : quatre grands boutons, deux sur deux, texte foncé sur fond pâle (D11). */
+.portee [data-vague='grille'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.portee [data-vague='d'] {
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--d-soft);
+  font: 700 16px 'Work Sans', sans-serif;
+  color: var(--color-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* D ouvert : contour de navigation, doublé de `aria-pressed` (la couleur n'est jamais seule). */
+.portee [data-vague='d'][aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--color-nav);
+}
+
+.portee [data-vague='d']:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* La carte du D ouvert, sous la grille. */
+.portee [data-vague='carte-d'] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--d-soft);
+}
+
+.portee [data-vague='carte-d'] p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--color-text);
+  opacity: 1;
+}
+
+.portee [data-vague='carte-d-titre'] {
+  font-weight: 700;
+}
+
+/* La fin : titre, texte, « Recommencer », le lien de la carte, l'encart du 39 89. */
+.portee [data-vague='annonce']:empty {
+  display: none;
+}
+
+.portee [data-vague='annonce'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.portee [data-vague='texte-fin'] {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.portee [data-vague='fin'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.portee [data-vague='lien'] {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.portee [data-vague='lien']:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.portee [data-vague='encart'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-self: stretch;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+}
+
+.portee [data-vague='encart'] p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+/* --- « Ma carte anti-envie » ouverte depuis l'app (planche 2, partie commune) ---
+   La carte est rendue en portail, hors de `.portee` : on la reconnaît à `data-carte-app`, que seul
+   le « 4D » en `formeApp` pose. Cette feuille n'est chargée que par l'app patient. */
+
+/* « Imprimer » et « Fermer » dans le pied de la carte, sur fond propre (D18). */
+:global(.fiche-overlay:has([data-carte-app]) .fiche-sheet) {
+  aspect-ratio: auto;
+  max-height: calc(100dvh - 140px);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+:global(.fiche-overlay:has([data-carte-app]) .fiche-actions) {
+  justify-content: flex-end;
+  width: min(720px, 92vw);
+  margin-top: calc(-1 * var(--space-md));
+  padding: 12px 16px;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* Ni la mention « Fiche générée en consultation » ni le QR vers l'application, qu'on lit déjà
+   dans l'application (D19) : seul le refrain reste au pied de la carte. */
+:global(.fiche-sheet:has([data-carte-app]) footer > :not(.fiche-filrouge)) {
+  display: none;
+}

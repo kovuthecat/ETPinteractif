@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, Play } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, Check, ChevronLeft, Play } from 'lucide-react';
 import {
   SITUATIONS,
   type PilierId,
@@ -7,6 +7,7 @@ import {
 } from '../../content/tabac/situations';
 import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
+import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import EnteteEnvie from '../envie/EnteteEnvie';
@@ -50,6 +51,16 @@ interface PatientSituationsProps {
 }
 
 const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
+
+/**
+ * Mots du cadre commun d'un outil (P11/S9 ; `docs/patient/BRIEF.md`, planche 1-A des outils,
+ * choisie sans remarque : mots d'habillage repris de la maquette).
+ */
+export const RETOUR_OUTIL = 'Retour';
+export const PIED_OUTIL = "L'outil compte dans Mon parcours.";
+export function accuseOutil(titre: string): string {
+  return `C'est noté : « ${titre} » compte dans Mon parcours.`;
+}
 
 // à revalider (Thibault) : libellés de pilier auto-portants (réutilisent le sens des
 // libellés soignant de BoiteAOutilsModule.tsx), redéfinis ici localement plutôt
@@ -164,6 +175,31 @@ export default function PatientSituations({
   const [selectedOutilId, setSelectedOutilId] = useState<string | null>(null);
   const patientStore = usePatientStore();
 
+  // Sortie d'un outil hors envie (planche 1-A) : arrivée en haut de l'écran d'arrivée, focus sur son
+  // titre (D9), et après « J'ai terminé », une ligne « C'est noté » (D4) sur l'écran où l'on arrive
+  // (`ecran` : la situation, ou `null` pour la racine). `sorties` compte les sorties ; l'accusé vit
+  // le temps de l'écran, jamais enregistré, et tombe dès qu'on ouvre autre chose.
+  const [sorties, setSorties] = useState(0);
+  const [accuse, setAccuse] = useState<{ titre: string; ecran: string | null } | null>(null);
+  const accuseIci = accuse !== null && accuse.ecran === selectedSituation && activeOutilId === null ? accuse.titre : null;
+  const titreArriveeRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (sorties === 0 || activeOutilId !== null) return;
+    titreArriveeRef.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    // La restauration du défilement par le navigateur (« précédent ») peut passer après : on recommence.
+    const id = window.requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => window.cancelAnimationFrame(id);
+  }, [sorties, activeOutilId]);
+  const ouvrirOutil = (id: string) => {
+    setAccuse(null);
+    onOpenOutil(id);
+  };
+  const ouvrirSituation = (id: string) => {
+    setAccuse(null);
+    onOpenSituation(id);
+  };
+
   // Mode envie (P7/S11) : raisons lues dans Mes motivations (lecture seule) ; chiffre du curseur
   // d'avant gardé en mémoire le temps du parcours, jamais enregistré (L3-tenir-ajouts.md §S).
   const [raisons] = useState<string[]>(() => (envie ? lireMotivations().raisons : []));
@@ -194,7 +230,7 @@ export default function PatientSituations({
   // elle est partie (PatientApp) — le mode envie s'arrête là.
   if (envie && fin) {
     return (
-      <div className={styles.screen}>
+      <div className={`${styles.screen} ${styles.portee}`}>
         <FinEnvie
           depart={fin}
           onFini={() => {
@@ -234,6 +270,7 @@ export default function PatientSituations({
           className="btn btn--ghost"
           onClick={() => {
             setSelectedOutilId(null);
+            setAccuse(null);
             onOtherSituation();
           }}
         >
@@ -245,125 +282,144 @@ export default function PatientSituations({
 
     /**
      * Sortie d'un outil (P7/S11) : « J'ai terminé » (l'outil compte) ou le retour (ne compte pas).
-     * Hors envie, on revient à la liste ; en mode envie, la fin d'envie remplace l'outil.
+     * Hors envie, on revient à la liste — en haut, focus sur le titre, « C'est noté » après « J'ai
+     * terminé » (planche 1-A) ; en mode envie, la fin d'envie remplace l'outil.
      */
     const sortir = (termine: boolean) => {
       if (!activeOutil) return;
       const pas = sortirOutil({ outilId: activeOutil.id, termine, envie, avant: avantPasse ? null : avant });
       enregistrerGestes(pas.gestes);
       setNomme(null);
-      if (pas.etat.etape === 'fini') onCloseOutil();
-      else setFin(pas.etat);
+      if (pas.etat.etape === 'fini') {
+        setAccuse(termine ? { titre: activeOutil.titre, ecran: selectedSituation } : null);
+        setSorties((n) => n + 1);
+        onCloseOutil();
+      } else setFin(pas.etat);
     };
+    const fermer = () => sortir(false);
 
-    // Barre de l'outil, dans l'app patient : deux sorties, le retour et « J'ai terminé »
-    // (compléments du 2026-12-11). Les composants d'outils partagés ne changent pas : leur propre
-    // bouton de retour (`onClose`) vaut le retour.
-    const barreOutil = (
-      <div className={styles.backRow}>
-        <button type="button" className="btn btn--ghost" onClick={() => sortir(false)}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          Retour
-        </button>
-        <button type="button" className="btn btn--primary" onClick={() => sortir(true)}>
-          <Check size={16} aria-hidden="true" />
-          {J_AI_TERMINE}
-        </button>
+    /**
+     * Cadre commun d'un outil dans l'app (P11/S9, planche 1-A) : en haut, une barre fixe — « ‹ Retour »
+     * (sort sans compter) et le titre de l'outil ; en bas, au-dessus de la barre d'onglets, un pied
+     * fixe — « ✓ J'ai terminé » (sort en comptant) et ce qu'il fait. Un seul mot par effet : les
+     * sorties propres aux outils partagés (`data-sortie-outil`) sont masquées par la classe de
+     * portée (les outils partagés n'ont reçu que cet attribut : la consultation n'en voit rien).
+     */
+    const cadreOutil = (outil: Outil, contenu: ReactNode) => (
+      <div className={`${styles.screen} ${styles.portee} ${styles.cadreOutil}`}>
+        <div className={styles.barreOutil}>
+          <button type="button" className={styles.retourOutil} onClick={() => sortir(false)}>
+            <ChevronLeft size={20} aria-hidden="true" />
+            {RETOUR_OUTIL}
+          </button>
+          <h1 className={styles.titreOutil}>{outil.titre}</h1>
+        </div>
+        <div className={styles.corpsOutil}>{contenu}</div>
+        <div className={styles.piedOutil}>
+          <button type="button" className={`btn btn--primary ${styles.termine}`} onClick={() => sortir(true)}>
+            <Check size={18} aria-hidden="true" />
+            {J_AI_TERMINE}
+          </button>
+          <p className={styles.piedTexte}>{PIED_OUTIL}</p>
+        </div>
       </div>
     );
-    const fermer = () => sortir(false);
 
     // Outil actif (S1/RP1, parité consultation) : l'outil REMPLACE la vue de la situation
     // (early return), au lieu de se monter sous la liste — sinon il finissait hors écran et
-    // « Démarrer » semblait ne rien faire (cf. BoiteAOutilsModule.tsx, même schéma). La barre
-    // de l'outil reste affichée au-dessus (absente du module consultation).
+    // « Démarrer » semblait ne rien faire (cf. BoiteAOutilsModule.tsx, même schéma).
     // Journal (S7/OI11, Gate G5) : câblage direct plutôt que via `ActiveOutilComponent` (typé
     // `OutilInteractifProps` par le registre, sans `onOuvrirCarnet`) — c'est le seul outil qui
     // a besoin de naviguer vers une autre vue de l'app patient plutôt que de rester ici.
     if (activeOutil && activeOutil.interactif === 'journal') {
-      return (
-        <div className={styles.screen}>
-          {barreOutil}
-          <GabaritJournal
-            outil={activeOutil}
-            store={patientStore}
-            contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={fermer}
-            onOuvrirCarnet={() => onNavigate('carnet')}
-          />
-        </div>
+      return cadreOutil(
+        activeOutil,
+        <GabaritJournal
+          outil={activeOutil}
+          store={patientStore}
+          contexte={{ situationsActives: situation ? [situation] : [] }}
+          onClose={fermer}
+          onOuvrirCarnet={() => onNavigate('carnet')}
+        />,
       );
     }
 
     // Plan de secours : câblage direct, pour renvoyer vers « Mes motivations » (le module
     // « Mon plan d'arrêt » du texte par défaut n'existe que dans la consultation).
     if (activeOutil && activeOutil.interactif === 'plan-secours') {
-      return (
-        <div className={styles.screen}>
-          {barreOutil}
-          <PlanSecours
-            outil={activeOutil}
-            store={patientStore}
-            contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={fermer}
-            texteRaisonsVides="Notez vos raisons dans « Mes motivations »."
-          />
-        </div>
+      return cadreOutil(
+        activeOutil,
+        <PlanSecours
+          outil={activeOutil}
+          store={patientStore}
+          contexte={{ situationsActives: situation ? [situation] : [] }}
+          onClose={fermer}
+          texteRaisonsVides="Notez vos raisons dans « Mes motivations »."
+        />,
       );
+    }
+
+    // Le « 4D » (P11/S9, planche 2-A) : câblage direct, dans sa forme de l'app — l'exercice démarre
+    // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
+    if (activeOutil && activeOutil.interactif === 'vague4d') {
+      return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp />);
     }
 
     // « Surfer sur l'envie » (planche 6-A) : nommer d'abord, puis le minuteur partagé, inchangé,
     // avec le mot rappelé au-dessus de lui. Le mot vit le temps de l'outil, jamais enregistré.
     if (activeOutil && activeOutil.interactif === 'surfer' && ActiveOutilComponent) {
       const motNomme = nomme?.outil === activeOutil.id ? nomme : null;
-      return (
-        <div className={styles.screen}>
-          {barreOutil}
-          {motNomme === null ? (
-            <NommerDabord
-              titre={activeOutil.titre}
-              onCommencer={(mot) => setNomme({ outil: activeOutil.id, mot })}
-              onPasser={() => setNomme({ outil: activeOutil.id, mot: null })}
+      return cadreOutil(
+        activeOutil,
+        motNomme === null ? (
+          <NommerDabord
+            titre={activeOutil.titre}
+            onCommencer={(mot) => setNomme({ outil: activeOutil.id, mot })}
+            onPasser={() => setNomme({ outil: activeOutil.id, mot: null })}
+          />
+        ) : (
+          <>
+            {motNomme.mot !== null && (
+              <p className={`${envieStyles.rappelMot} texte-saisi`}>
+                {RAPPEL_MOT} <strong>{motNomme.mot}</strong>
+              </p>
+            )}
+            <ActiveOutilComponent
+              outil={activeOutil}
+              store={patientStore}
+              contexte={{ situationsActives: situation ? [situation] : [] }}
+              onClose={fermer}
             />
-          ) : (
-            <>
-              {motNomme.mot !== null && (
-                <p className={`${envieStyles.rappelMot} texte-saisi`}>
-                  {RAPPEL_MOT} <strong>{motNomme.mot}</strong>
-                </p>
-              )}
-              <ActiveOutilComponent
-                outil={activeOutil}
-                store={patientStore}
-                contexte={{ situationsActives: situation ? [situation] : [] }}
-                onClose={fermer}
-              />
-            </>
-          )}
-        </div>
+          </>
+        ),
       );
     }
 
     if (activeOutil && ActiveOutilComponent) {
-      return (
-        <div className={styles.screen}>
-          {barreOutil}
-          <ActiveOutilComponent
-            outil={activeOutil}
-            store={patientStore}
-            contexte={{ situationsActives: situation ? [situation] : [] }}
-            onClose={fermer}
-          />
-        </div>
+      return cadreOutil(
+        activeOutil,
+        <ActiveOutilComponent
+          outil={activeOutil}
+          store={patientStore}
+          contexte={{ situationsActives: situation ? [situation] : [] }}
+          onClose={fermer}
+        />,
       );
     }
 
     return (
-      <div className={styles.screen}>
+      <div className={`${styles.screen} ${styles.portee}`}>
         {backRow}
         {!outilDirect && (
           <>
-            <h1 className={styles.titre}>{situation?.label ?? 'Situation'}</h1>
+            <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
+              {situation?.label ?? 'Situation'}
+            </h1>
+            {accuseIci !== null && (
+              <p className={styles.accuse} role="status">
+                {accuseOutil(accuseIci)}
+              </p>
+            )}
             {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
             <p className={styles.intro}>Voici ce qui peut vous aider dans cette situation.</p>
           </>
@@ -389,7 +445,7 @@ export default function PatientSituations({
               <button
                 type="button"
                 className="btn btn--primary"
-                onClick={() => onOpenOutil(displayedOutil.id)}
+                onClick={() => ouvrirOutil(displayedOutil.id)}
               >
                 <Play size={16} aria-hidden="true" />
                 Démarrer
@@ -428,7 +484,14 @@ export default function PatientSituations({
   }
 
   return (
-    <div className={styles.screen}>
+    <div className={`${styles.screen} ${styles.portee}`}>
+      {/* Retour d'un outil ouvert depuis « Pour vous », après « J'ai terminé » (planche 1-A). */}
+      {accuseIci !== null && (
+        <p className={styles.accuse} role="status">
+          {accuseOutil(accuseIci)}
+        </p>
+      )}
+
       {envie && (
         <EnteteEnvie
           raisons={raisons}
@@ -455,7 +518,7 @@ export default function PatientSituations({
           <ul className={styles.pourVousListe}>
             {pourVous.map((outil) => (
               <li key={outil.id}>
-                <button type="button" className={styles.pourVousOutil} onClick={() => onOpenOutil(outil.id)}>
+                <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
                   <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
                   <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
                 </button>
@@ -471,7 +534,9 @@ export default function PatientSituations({
         <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
       </button>
 
-      <h1 className={styles.titre}>Agir face à une situation</h1>
+      <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
+        Agir face à une situation
+      </h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>Quelle situation vous donne le plus envie de fumer ?</p>
 
@@ -485,7 +550,7 @@ export default function PatientSituations({
                   key={s.id}
                   type="button"
                   className={`${PILIER_CHIP_CLASS[pilier]} ${styles.situationChip}`}
-                  onClick={() => onOpenSituation(s.id)}
+                  onClick={() => ouvrirSituation(s.id)}
                 >
                   {s.label}
                 </button>
