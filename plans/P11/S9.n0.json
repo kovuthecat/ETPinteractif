@@ -4,22 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "63fab81176c99fccb8dd51537553f32d8377f2a897a5cf53e5cfcf91a0370519",
-  "nonSuivis": [
-    "src/patient/situations/renduOutils.test.tsx"
-  ],
-  "date": "2026-12-12T21:14:41.667Z",
+  "nonSuivis": [],
+  "date": "2026-12-12T21:17:05.932Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 7991
+      "dureeMs": 7640
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 6696
+      "dureeMs": 7742
     }
   ]
 }
