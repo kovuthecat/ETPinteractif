@@ -69,8 +69,8 @@
 - **Vouvoiement, pas de jargon** ; un terme technique s'explique une fois, là où il apparaît.
 - **Les trois objectifs** (« je prépare un arrêt », « je diminue », « j'ai arrêté ») : chaque écran dit
   s'il vaut pour les trois, ou pour lequel il ne vaut pas, et ce qui change alors. Le dossier lui-même
-  est le même pour tous : un écran qui ne vaut pas pour un objectif est retiré, jamais réécrit en
-  cachette.
+  est le même pour tous : un écran qui ne vaut pas pour un objectif est retiré pour lui, ou précédé
+  d'un écran propre à cet objectif écrit dans ce doc (écran F0) — jamais réécrit en cachette.
 - **Ni dose, ni pronostic, ni catégorie de personne, ni marque, ni durée fixe d'une envie**
   (`docs/patient/BRIEF.md`, « Ce qu'elle ne fait pas »). Une forme de substitut se nomme par son type
   (patch, gomme, pastille), jamais par sa marque.
@@ -533,3 +533,356 @@ hors du tableau ci-dessus parce qu'elles ne sont pas l'outil (arbitrage n° 10) 
   (L3-Q1 §1 [16]).
 - « La vague est passée » à la fin du décompte : la fin de l'exercice n'est pas la fin de l'envie.
 - Aucun chiffre d'efficacité des 4D (aucun n'existe pour l'outil tel quel).
+
+---
+
+## D. Dossier 3 — « Risques et bénéfices »
+
+Titre de travail ; titre définitif : arbitrage n° 5. C'est le dossier qui peut faire fuir : il ne dit
+un risque qu'en le faisant suivre, sur l'écran suivant, de ce que l'arrêt répare et de la façon d'y
+arriver (Q3 synthèse [1-3]).
+
+### Ce que disent les sources
+
+- **Présenter le risque** : en fréquences naturelles (« X sur 100 ») avec un pictogramme de 100
+  personnes, jamais en risque relatif seul, jamais en mots seuls (« très risqué ») ; les messages de
+  peur n'agissent que si la personne se sent capable d'agir, d'où l'écran de ressources qui suit
+  toujours (Q3 §1 [5][19-22]). À éviter : « Fumer tue. Vous êtes en danger », les photos chocs
+  (Q3 §1 [23, 26]).
+- **Cadrer par les gains** (« arrêter protège ») plutôt que par les pertes : avantage modeste et
+  souvent bref ; aucune donnée pour « j'ai arrêté » (Q3 §2 [6-7][30]).
+- **Bénéfices** : à tout âge, même après des années de tabac (Q3 §3 [16-18] ; INCa F49 « S'arrêter de
+  fumer est toujours bénéfique pour la santé ») ; le cœur parmi les premiers ; les poumons s'abîment
+  moins vite, la fonction perdue ne revient pas entièrement (Q3 §3 [16][34]) ; souffle, énergie, peau,
+  humeur, argent, entourage (F41, F50, F51). Une tentative non aboutie n'aggrave pas la santé mentale
+  (Q3 §3 [36]).
+- **Ampleur** : « jusqu'à la moitié » des personnes qui fument toute leur vie meurent d'une maladie due
+  au tabac — affichable en fréquence naturelle, toujours suivi des bénéfices (Q3 chiffres [5, 15,
+  18]) ; la HAS écrit « tue un fumeur sur deux » (F24). Les chiffres nationaux (plus de 68 000 décès
+  en 2023, F40) et les parts de cancers (F23, F24, F38, divergentes entre elles) ne sont pas
+  retenus : ils ne disent rien de plus à la personne.
+- **La diminution** (règle de L3, `docs/decisions/2026-12-10-app-patient-l3-tenir-cadrage-clos.md` :
+  aucun jalon de santé, jamais de pourcentage ni de risque chiffré pour une réduction) : réduire
+  d'abord donne les mêmes taux d'arrêt qu'arrêter d'un coup (Q3 §4 [3] ; E24 « Les deux méthodes
+  sont efficaces ») ; la réduction « n'entraine pas l'annulation des risques » (F44 ; D1 p. 37) ; on
+  tend à tirer plus fort sur les cigarettes restantes (F44, F48 ; Q3 §4 [39]) ; pour le cœur, même
+  quelques cigarettes par jour gardent une grande part du risque (Q3 §4 [2][41]) ; **aucun essai ne
+  montre un bénéfice de santé à long terme de la seule diminution** (Q3 §4 [14]). Le rapport propose
+  aussi « Fumer beaucoup moins semble baisser le risque de cancer du poumon, mais moins qu'on ne
+  l'imagine » (données de cohortes, Q3 §4 [1][39]) : c'est un bénéfice de santé partiel attribué à
+  la diminution, que la règle de L3 écarte ; je ne le mets pas à l'écran et le pose en arbitrage
+  (n° 13).
+- **Les jalons datés de l'arrêt** existent déjà (`src/content/tabac/jalons.ts`, corrigés le
+  2026-12-11, relecture clinique en attente) et ne se montrent qu'à « j'ai arrêté » (règle de L3).
+  Le dossier n'en réécrit aucun : il y renvoie (écran D5).
+
+### Les écrans **[proposition]**
+
+**D1 — Ce que fait le tabac**
+- « Le tabac abîme presque tout le corps, surtout le cœur, les vaisseaux et les poumons, et il cause
+  de nombreux cancers. » [Q3 §1 [17-18] ; F9, F23, F38]
+- « Ce qui rend malade, c'est surtout la fumée du tabac qui brûle, pas la nicotine. » [Q3 §1 [18] ;
+  F16, F23]
+- « Arrêter fait baisser ces risques. » [Q3 §1 [5][17-18] ; F49]
+- *Illustration* : une silhouette dont le cœur, les vaisseaux et les poumons se voilent de gris l'un
+  après l'autre ; au mot « arrêter », la couleur revient doucement, organe par organe.
+- *Objectifs* : les trois.
+
+**D2 — Sur 100 personnes** (affichage du chiffre : arbitrage n° 11 ; si l'exercice des valeurs est
+retenu, il se place juste avant cet écran, §E)
+- « Sur 100 personnes qui fument toute leur vie, jusqu'à la moitié mourront d'une maladie due au
+  tabac. » [Q3 §1 [18-19] ; Q3 chiffres [5, 15, 18] ; F24]
+- « Ce n'est pas joué d'avance : arrêter, à tout âge, fait baisser ce risque. » [Q3 §3 [16-18] ; F49]
+- *Illustration* : un pictogramme de 100 petites silhouettes, dont une partie s'estompe ; une flèche
+  sort de la grille vers l'écran suivant. Aucune animation qui chiffrerait le gain de l'arrêt.
+- *Objectifs* : les trois. L'écran ne parle pas de la personne : c'est une fréquence de population,
+  aussitôt suivie de ce que l'arrêt répare.
+
+**D3 — Il n'est jamais trop tard**
+- « Il n'est jamais trop tard : arrêter fait du bien à tout âge, même après des années de tabac. »
+  [Q3 §3 [16, 18] ; F49]
+- « Le cœur est l'un des premiers à en profiter. » [Q3 §3 [16] ; Q3 chiffres]
+- « Les poumons s'abîment moins vite dès l'arrêt. » [Q3 §3 [34]]
+- *Illustration* : le cœur de la silhouette reprend ses couleurs le premier, puis les poumons, plus
+  lentement.
+- *Objectifs* : les trois (le texte parle de l'arrêt ; rien n'est attribué à la réduction).
+
+**D4 — Ce qui revient**
+- « Arrêter, c'est aussi retrouver du souffle, du goût, et garder l'argent pour autre chose. » [Q3 §2
+  [30] ; F41, F50, F51]
+- « Beaucoup de gens se sentent moins stressés et moins anxieux quelques mois après l'arrêt. » [Q3 §3
+  [35, 37] ; F50, F51]
+- « Et votre entourage n'est plus exposé à la fumée. » [F51]
+- *Illustration* : une respiration qui s'élargit, une pièce qui tombe dans une tirelire, une pièce de
+  maison où l'air s'éclaircit.
+- *Objectifs* : les trois.
+
+**D5 — Le corps répare, peu à peu**
+- « Après l'arrêt, le corps répare peu à peu : certains effets se voient en quelques heures, d'autres
+  en quelques années. » [Q3 §3 [16][33] ; `JALONS_ARRET`]
+- « Plus l'arrêt dure, plus le corps en profite. » [Q4 §4 [9, 21]]
+- « Au bout de quelques années, le risque se rapproche de celui de quelqu'un qui n'a jamais fumé,
+  surtout pour le cœur. » [Q3 §3 [16]]
+- *Illustration* : un chemin dont les repères s'allument l'un après l'autre, sans heure ni date
+  écrite.
+- *Objectifs* : les trois pour le texte. Pour « j'ai arrêté » seulement, un bouton ouvre la frise
+  des jalons déjà validée (L3) ; pour « je prépare » et « je diminue », pas de bouton (la frise ne
+  leur est pas montrée, règle de L3).
+
+**D6 — Et si je diminue ?**
+- « Fumer moins, c'est souvent un vrai pas vers l'arrêt : réduire d'abord marche aussi bien
+  qu'arrêter d'un coup. » [Q3 §4 [3, 46] ; E24 ; D1 p. 37]
+- « Mais réduire n'annule pas les risques : pour le cœur, même quelques cigarettes par jour en
+  gardent une grande partie, et c'est l'arrêt complet qui les fait vraiment baisser. » [F44 ; D1
+  p. 37 ; Q3 §4 [2, 41] ; F46]
+- « Et l'on a tendance à tirer plus fort sur les cigarettes qui restent, et à avaler presque autant de
+  fumée qu'avant. » [F44, F48 ; Q3 §4 [39]]
+- *Illustration* : un escalier qui descend vers une porte marquée « arrêt » ; la silhouette descend
+  les marches, et la couleur des organes ne change qu'une fois la porte passée.
+- *Objectifs* : les trois. Aucune phrase n'attribue un bénéfice de santé à la diminution ; le
+  bénéfice dit est celui d'une étape vers l'arrêt (Q3 §4 [3] ; Q1 « Transpositions » [43]). La
+  phrase du rapport sur le cancer du poumon est l'arbitrage n° 13.
+
+**D7 — Vous n'êtes pas seul(e)**
+- « Avec un traitement et un accompagnement, les chances augmentent nettement. » [Q4 §5 [7, 13] ; Q1
+  §1 [1-2]]
+- « Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un
+  médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89. »
+  [L3-aj G1 n° 8 ; D1 p. 22, p. 29]
+- *Illustration* : le chemin à deux rampes du dossier 1 (écran A7), en écho.
+- *Objectifs* : les trois. C'est l'écran de ressources que le rapport demande après tout message de
+  risque (Q3 §1 [5], §5 [51]).
+
+### Ce qui ne s'affiche pas
+
+- Aucun chiffre de risque individuel, aucun pronostic (« votre risque », « à votre âge »).
+- Les années de vie gagnées selon l'âge à l'arrêt, les risques relatifs et rapports de risque, « 62 %
+  de cigarettes en moins pour 27 % de risque en moins », « la moitié de l'excès de risque », les taux
+  d'abstinence des essais (Q3 chiffres).
+- « Comme si vous n'aviez jamais fumé », « des poumons comme neufs », « votre risque d'infarctus est
+  divisé par deux » (Q3 §3).
+- « Fumer tue. Vous êtes en danger » ; les photos chocs ; « le tabac vous vole des années de vie »
+  (Q3 §1, §2).
+- Pour qui diminue : aucun bénéfice de santé, aucun pourcentage, aucun jalon (règle de L3) ; « fumer
+  deux fois moins, c'est deux fois moins de risques » ; « cinq cigarettes par jour, c'est
+  raisonnable » (Q3 §4).
+- Les jalons datés réécrits dans le dossier : ils restent dans `jalons.ts`, mot pour mot.
+- Les chiffres nationaux (décès par an, parts de cancers) : divergents entre sources, et sans rien
+  dire à la personne.
+
+---
+
+## E. L'exercice des valeurs (arbitrage n° 2)
+
+Reporté depuis L1 « devant le dossier sur les risques » (`docs/patient/BRIEF.md`). **Rien n'est
+acquis ici** : la forme ci-dessous est ce que serait l'exercice s'il était retenu.
+
+### Ce que disent les sources
+
+- **En laboratoire**, l'auto-affirmation (rappeler à soi une valeur qui compte avant un message
+  menaçant) a un effet faible mais régulier sur l'acceptation du message, l'intention et le
+  comportement (méta-analyses d'Epton et de Sweeney ; Q3 §5 [8][50]). Elle demande une menace réelle,
+  des ressources juste après, et un bon moment (Q3 §5 [51]).
+- **Dans le tabac**, résultats mitigés : bénéfice chez de gros fumeurs ou chez ceux qui s'identifient
+  fortement comme fumeurs ; **effet inverse chez les fumeurs occasionnels** (réactions défensives),
+  ce qui touche la population « je diminue » (Q3 §5 [52-55]).
+- **En ligne et en app, sans soignant** : un essai sur mobile (603 fumeurs) n'a trouvé aucune version
+  efficace ni faisable, et l'exercice a **réduit** l'intention d'arrêter et la perception du risque ;
+  un essai dans une app publique d'arrêt (7 899 utilisateurs) : aucun effet sur l'arrêt ; un
+  programme par SMS : aucun effet (Q3 §5 [9-10][56]).
+- **Formes étudiées** : un essai d'environ 10 minutes sur une valeur choisie dans une liste ; un
+  questionnaire de gentillesse ; une phrase unique à compléter (Armitage) ; un questionnaire sur
+  valeurs et qualités (Q3 §5 [10][53]).
+- **Niveau de preuve pour ce qu'on ferait ici** : **aucun effet démontré dans une app utilisée
+  seule ; un signal défavorable** dans l'essai sur mobile. Le rapport conclut que l'exercice « ne
+  devrait pas être un pilier du dossier » (Q3 synthèse).
+
+### Sa forme, s'il était retenu **[proposition]**
+
+D'après les conditions que le rapport pose s'il est conservé (Q3 §5) :
+
+- **Facultatif et très court** : un seul geste, choisir une valeur dans une courte liste, sans rien
+  écrire. Un bouton « Passer » visible autant que la liste.
+- **Placé juste avant l'écran D2** (« Sur 100 personnes »), et suivi, après D2, de D3 à D7 (ce que
+  l'arrêt répare, puis les ressources).
+- **Pas proposé à « j'ai arrêté »**, qui n'a pas de message de menace à recevoir (Q3 §5).
+- **Aucun effet attribué**, ni à l'écran ni dans le quiz.
+- **Rien n'est gardé** : la valeur choisie n'est pas enregistrée et ne nourrit aucune règle
+  **[proposition]** (ce serait sinon une entrée nouvelle du compagnon, arbitrage n° 14).
+- Texte : « Avant de continuer, choisissez ce qui compte le plus pour vous. » [Q3 §5] ; liste :
+  « Mes proches », « Ma liberté », « Mon travail ou mes projets », « Aider les autres », « Apprendre
+  et découvrir », « Ce qui me fait rire » [**sans source** : la composition de la liste n'est pas
+  donnée par le rapport ; elle évite volontairement les raisons d'arrêter déjà présentes dans « Mes
+  motivations » (« Ma santé », « Le budget »…), pour ne pas faire deux fois le même geste].
+- *Illustration* : six pastilles posées comme des cailloux ; celle qu'on touche s'éclaire et glisse
+  vers le haut de l'écran, où elle reste discrètement pendant l'écran D2.
+
+### Ce que je recommande, et son revers
+
+Posé en arbitrage n° 2 (§Z) : **le garder dans ce plan, le reporter, ou le clore**. Ma
+recommandation est de **le clore** : la seule preuve dans le format de cette app est nulle ou
+défavorable, et la population « je diminue » est celle chez qui l'effet s'est inversé. **Revers** :
+c'est une piste demandée depuis L1 qu'on referme ; et si un essai futur en app la soutenait, il
+faudrait la rouvrir avec une collecte nouvelle.
+
+---
+
+## F. Dossier 4 — « Faux pas et rechute »
+
+Titre de travail ; titre définitif : arbitrage n° 5. C'est le dossier qui peut banaliser la
+cigarette : il tient deux messages distincts, « votre chemin compte » (la personne, ce qu'elle a
+appris) et « cette cigarette n'est pas anodine » (le produit) (Q4 synthèse, §4).
+
+### Ce que disent les sources
+
+- **Définitions** (D1 p. 6) : le faux pas est une « prise isolée de tabac chez un sujet abstinent » ;
+  la rechute, une « reprise non souhaitée de l'usage quotidien ». Dans l'app, le mot déjà en place
+  est **« écart »** (fiche « Un écart après l'arrêt », phrase validée en G1 n° 4) : je le garde à
+  l'écran pour ne pas faire deux discours, et j'explique une fois que les soignants disent « faux
+  pas » **[proposition]**.
+- **Fréquence** : le faux pas est la norme ; « la plupart des personnes qui arrêtent fument au moins
+  une fois pendant leur tentative » est affichable sans pourcentage (Q4 §1 [4][17]) ; Tabac Info
+  Service : « il arrive très souvent que l'on rechute » (F57).
+- **Ce qu'il faut viser** : le « c'est foutu » (global, stable) et la chute de confiance, pas la
+  responsabilité personnelle ; **« ce n'est pas votre faute » n'est pas soutenu** (s'attribuer la
+  responsabilité était plutôt protecteur ; Q4 §2 [4-5][10]). La HAS demande de « contrer le sentiment
+  de culpabilité » et de « dédramatiser » (D1 p. 33, AE).
+- **Après une cigarette** : se reprendre tout de suite (observationnel ; Q4 §3 [5] ; F59 « Dès que
+  possible arrêtez de nouveau ») ; **garder son traitement** (la preuve la plus solide ; Q4 §3 [3-4] ;
+  D1 p. 22 et p. 33 « une dépendance physique mal substituée ») ; demander de l'aide, 39 89 (Q4 §3 ;
+  F52-F57, F60) ; analyser la situation sans se juger (plausible, **sans effet préventif démontré**,
+  Q4 §3 [1][6-7]).
+- **Ne pas banaliser** : il n'existe pas de petite dose sans risque pour le cœur (Q4 §4 [8-9] ; F39
+  « Une seule cigarette par jour est déjà nocive » ; F24) ; ne pas écrire « les bénéfices sont
+  conservés » (Q4 §4 [21]) ; répéter les écarts « mettrait votre sevrage en danger » (F54).
+- **Tentatives** : les estimations vont de 6 à 142 selon la méthode, **non affichables** ; les chances
+  **diminuent** d'une tentative observée à l'autre, donc « chaque échec rapproche du succès » n'est
+  pas soutenu (Q4 §5 [25] ; Santé publique France F62). Formulations soutenues : « La plupart des
+  ex-fumeurs ont essayé plusieurs fois avant d'y arriver » (Q4 §5 [13, 25]) ; ameli écrit
+  « Plusieurs tentatives sont parfois nécessaires » (F61). **Divergence** : « la plupart » (rapport,
+  données surtout américaines) contre « parfois » (ameli) ; la source française prime : je prends
+  ses mots à l'écran, l'autre option est l'arbitrage n° 15.
+- **Pour « je diminue »** : le cadre faux pas / rechute ne s'applique pas ; une cigarette est son
+  comportement attendu ; message : « réduire peut être un pas vers l'arrêt » (Q4 « Transpositions »,
+  §4 [21-23]).
+- **Cohérence avec ce qui est validé** (lecture seule) : la phrase après une cigarette notée,
+  `ECART_SUITE` (`src/patient/compagnon/regles.ts`, G1 n° 4) : « Un écart n'efface pas le chemin
+  fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie. » ; la fiche
+  `fiche-apres-cigarette` (`src/patient/compagnon/fiches.ts`) : « En général, on ne s'arrête pas
+  après une cigarette : ni la tentative, ni les substituts. On garde ses substituts et on continue.
+  Fumer sous substitut signale le plus souvent un manque, pas une faute. Si les écarts se répètent,
+  faites le point avec un soignant. » Les écrans F2 et F4 reprennent leurs mots.
+
+### Les écrans **[proposition]**
+
+**F0 — Si vous diminuez** (montré seulement à « je diminue », avant F1)
+- « Ce dossier parle de ce qui peut arriver pendant une tentative d'arrêt. » [sans source — phrase
+  de présentation du dossier]
+- « Si vous diminuez, une cigarette n'est pas un écart : c'est le chemin que vous avez choisi pour
+  l'instant. » [Q4 « Transpositions »]
+- « Réduire peut être un pas vers l'arrêt. » [Q4 §4 [21-23] ; D1 p. 37 ; F46]
+- *Illustration* : l'escalier du dossier 3 (écran D6), vu de loin, la porte « arrêt » au bout.
+
+**F1 — C'est fréquent**
+- « La plupart des personnes qui arrêtent fument au moins une fois pendant leur tentative. » [Q4 §1
+  [4][17] ; F57]
+- « Les premiers jours et les premières semaines sont les plus difficiles. » [Q4 §1 [2][18-20]]
+- « Un écart — les soignants disent un « faux pas » —, c'est un moment, pas la fin de votre
+  tentative. » [Q4 §2 [4-5] ; D1 p. 6 ; F53 « ne remet pas du tout en cause votre arrêt »]
+- *Illustration* : une ligne de pas réguliers ; l'un d'eux est gris ; la ligne continue après lui.
+- *Objectifs* : « je prépare » et « j'ai arrêté » (pour qui prépare, au futur ; la phrase reste
+  vraie). Pour « je diminue » : précédé de F0.
+
+**F2 — Deux choses vraies à la fois**
+- « Un écart n'efface pas le chemin fait : ce que vous avez appris et les jours tenus restent. »
+  [`ECART_SUITE`, G1 n° 4 ; Q4 §4 [17, 19] ; D1 p. 33 (AE)]
+- « Mais il n'existe pas de petite dose sans risque pour le cœur : le but reste de ne plus fumer du
+  tout. » [Q4 §4 [8-9] ; F39 ; F24]
+- « Plus l'arrêt dure, plus le corps en profite. » [Q4 §4 [9, 21]]
+- *Illustration* : deux plateaux côte à côte, sans balance entre eux : à gauche, les pas déjà faits
+  restent allumés ; à droite, une cigarette seule, barrée d'un trait fin.
+- *Objectifs* : « je prépare » et « j'ai arrêté ». Pour « je diminue » : la deuxième phrase vaut
+  (aucune dose sans risque), la première parle d'un arrêt ; F0 a posé le cadre.
+
+**F3 — Repartir tout de suite**
+- « C'est fréquent, et on peut repartir tout de suite. » [Q4 §2 [3, 17] ; F59 « Dès que possible
+  arrêtez de nouveau »]
+- « Vous avez déjà tenu : vous savez donc le faire. » [Q4 §2 [4, 19]]
+- « Ne soyez pas trop dur avec vous-même. » [F59]
+- *Illustration* : une silhouette rate une marche, se rattrape, et continue de monter l'escalier
+  (image de Tabac Info Service, F58 : « Vous avez raté une marche ? Ce n'est pas pour cela que vous
+  n'allez pas monter l'escalier. »).
+- *Objectifs* : « je prépare » et « j'ai arrêté ».
+
+**F4 — Garder son traitement**
+- « Si vous utilisez des substituts, gardez-les : une cigarette n'est pas une raison de les
+  arrêter. » [Q4 §3 [3-4] ; `fiche-apres-cigarette` ; `IDEES_FAUSSES` n° 3]
+- « Fumer sous substitut signale le plus souvent un manque, pas une faute. » [D1 p. 22 ;
+  `fiche-apres-cigarette`, mot pour mot]
+- « Si les envies sont fortes, parlez-en à votre pharmacien, médecin, sage-femme ou infirmier : le
+  traitement peut souvent être adapté. » [Q4 §3 ; D1 p. 33 « une dépendance physique mal substituée »]
+- *Illustration* : un patch reste en place sur un bras pendant qu'une petite flamme d'envie s'éteint ;
+  une bulle de dialogue s'ouvre vers une croix de pharmacie.
+- *Objectifs* : les trois (pour qui diminue, fumer sous substitut est attendu ; la phrase reste
+  vraie).
+
+**F5 — Ce qui s'est passé**
+- « Qu'est-ce qui s'est passé à ce moment-là ? » [Q4 §2 [4, 10] ; D1 p. 33 (AE) « repérer les
+  conditions » ; F55, F56]
+- « Que ferez-vous la prochaine fois ? » [Q4 §2 [4, 10] ; F57 « ajuster votre stratégie »]
+- « Il ne s'agit pas de se juger, seulement de préparer la prochaine fois. » [Q4 §3 [1][6-7] ; D1
+  p. 33]
+- *Illustration* : une loupe passe sur une petite scène (une tasse, des amis, une heure tardive), puis
+  une carte « si… alors… » se pose à côté.
+- *Objectifs* : « je prépare » et « j'ai arrêté ». Le texte ne promet pas que cette analyse empêche
+  une rechute (Q4 §3 [6-7]).
+
+**F6 — Plusieurs tentatives**
+- « Plusieurs tentatives sont parfois nécessaires avant d'arrêter pour de bon. » [F61 ; Q4 §5 [13,
+  25] ; Q1 §6 — formulation : arbitrage n° 15]
+- « Chaque tentative apprend quelque chose sur ses déclencheurs et sur ce qui aide. » [Q4 §5 [19,
+  25] ; D1 p. 33 ; F57]
+- « Beaucoup de personnes qui ont fumé ont fini par arrêter. » [Q4 §5 [13, 18]]
+- *Illustration* : plusieurs petits chemins côte à côte ; chacun, en s'arrêtant, dépose une pierre
+  claire dans un même sac. Aucun chemin n'est dessiné « plus près » du but que le précédent (ce
+  serait l'idée non soutenue « chaque échec rapproche du succès »).
+- *Objectifs* : « je prépare » et « j'ai arrêté » ; pour « je diminue », la phrase reste vraie.
+
+**F7 — De l'aide, tout de suite**
+- « Après un écart ou une reprise, Tabac Info Service répond au 39 89, sans surtaxe. » [F60 ; F52-F57]
+- « Avec un traitement et un accompagnement, les chances augmentent nettement. » [Q4 §5 [7, 13]]
+- *Illustration* : un téléphone dont l'écran affiche 39 89 ; une main se tend depuis l'écran.
+- *Objectifs* : les trois.
+
+**Relecture contre les textes validés** : F2 reprend « Un écart n'efface pas le chemin fait » de
+`ECART_SUITE` (G1 n° 4) ; F4 reprend la fiche sur l'écart (garder ses substituts, « un manque, pas
+une faute », un soignant si cela se répète, ici « si les envies sont fortes ») ; F3 et la fiche
+disent tous deux qu'on continue. Aucun écran ne dit « retour à zéro », ni ne dit l'inverse d'un de
+ces textes. Une différence de mots demeure : la fiche dit « Si les écarts se répètent, faites le
+point avec un soignant », F4 « Si les envies sont fortes, parlez-en… » ; les deux sont vraies et
+portent sur deux moments (après plusieurs écarts / au moment des envies) — signalé, pas corrigé.
+
+**Surfaces voisines qui disent l'inverse** (arbitrage n° 10) :
+- `src/features/tabac/idees-recues/data.ts`, `vf-tentatives` (consultation) : « Chaque tentative
+  n'est pas un échec : c'est un entraînement qui augmente les chances de la suivante. » —
+  contredit par Q4 §5 [25] et F62 (les chances diminuent d'une tentative observée à l'autre).
+  Proposition : « Chaque tentative n'est pas un échec : elle apprend quelque chose sur ses
+  déclencheurs et sur ce qui aide. » [Q4 §5 [19, 25] ; D1 p. 33].
+- `src/content/tabac/modulation.ts`, `IDEES_FAUSSES` n° 5 : « Beaucoup de personnes arrêtent après
+  plusieurs tentatives. » est « partiellement soutenue » (S2 §5, le « beaucoup » non chiffré, F62
+  nuance). Proposition : « Plusieurs tentatives sont parfois nécessaires, et beaucoup de personnes
+  qui ont fumé ont fini par arrêter. » [F61 ; Q4 §5 [13, 18]] ; la phrase suivante (« Chaque essai
+  apprend quelque chose… ») reste.
+
+### Ce qui ne s'affiche pas
+
+- Le seuil de 5 cigarettes du standard de Russell, ni aucun seuil (Q4 §1 [16]).
+- Les pourcentages de rechute, de reprise de l'abstinence, de réussite par tentative ; les nombres de
+  tentatives (6, 30, 142) (Q4 chiffres).
+- « Ce n'est pas votre faute » (non soutenu, Q4 §2) ; « retour à zéro », « vous avez tout gâché »,
+  « une seule cigarette et tout est perdu » (Q4 §2 ; Q3 §4).
+- « Une de temps en temps, ça va », « une cigarette, ce n'est rien », « les bénéfices pour votre
+  santé sont conservés » (Q4 §4).
+- « Chaque échec vous rapproche du succès », « vous réussirez à la prochaine » (Q4 §5).
+- L'analyse de la situation présentée comme une méthode qui empêche la rechute (Q4 §3).
+- Les risques relatifs par traitement (ils orienteraient vers un produit ; Q4 §3).
