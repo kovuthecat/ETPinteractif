@@ -27,6 +27,8 @@ interface AujourdhuiProps {
   onOuvrirFiche: (ficheId: string) => void;
   /** Un outil proposé par le compagnon : ouvre l'outil directement dans Mes outils. */
   onOuvrirOutil: (outilId: string) => void;
+  /** Un dossier proposé par le compagnon : l'ouvre dans Comprendre ; absent, la carte n'en propose aucun. */
+  onOuvrirDossier?: (dossierId: string) => void;
   /** Le repère d'accueil : ouvre Mon parcours. */
   onOuvrirParcours: () => void;
   /**
@@ -53,6 +55,7 @@ export default function Aujourdhui({
   onNoter,
   onOuvrirFiche,
   onOuvrirOutil,
+  onOuvrirDossier,
   onOuvrirParcours,
   onOuvrirMonObjectif,
   onOuvrirVictoires,
@@ -169,6 +172,7 @@ export default function Aujourdhui({
         <Compagnon
           onOuvrirFiche={onOuvrirFiche}
           onOuvrirOutil={onOuvrirOutil}
+          onOuvrirDossier={onOuvrirDossier}
           objectif={etat.objectif}
           dateArret={etat.dateArret}
         />
