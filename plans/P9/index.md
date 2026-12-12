@@ -18,7 +18,7 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 | [S2](S2.md) | T2 | Écrans, animations passives et message des détails épuisés | Opus | high | — | S1 | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
 | [S3](S3.md) | T3 | Republication en Artifact et lien dans le brief | Sonnet | medium | — | S2 | `docs/patient/BRIEF.md` | [x] |
 | [S4](S4.md) | T4 | Animations passives propres à chaque famille | Opus | high | — | S2 | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
-| [S5](S5.md) | T5 | Republication de la maquette corrigée et lien dans le brief | Sonnet | medium | — | S4 | `docs/patient/BRIEF.md` | [ ] |
+| [S5](S5.md) | T5 | Republication de la maquette corrigée et lien dans le brief | Sonnet | medium | — | S4 | `docs/patient/BRIEF.md` | [x] 2026-12-12 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
