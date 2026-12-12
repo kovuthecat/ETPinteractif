@@ -23,7 +23,7 @@ Ce plan ne touche pas à `src/` : tes choix seront l'entrée du plan du code.
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [S1](S1.md) | T1 | Dessiner les compagnons | Opus | high | — | — | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
-| [S2](S2.md) | T1 | Le compagnon dans l'app, et publication | Opus | high | — | S1 | `design/maquettes/compagnon.html` `docs/patient/BRIEF.md` | [ ] |
+| [S2](S2.md) | T1 | Le compagnon dans l'app, et publication | Opus | high | — | S1 | `design/maquettes/compagnon.html` `docs/patient/BRIEF.md` | [x] 2026-12-12 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
