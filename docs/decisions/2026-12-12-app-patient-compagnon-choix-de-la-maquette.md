@@ -52,3 +52,13 @@ Les variantes non retenues sont celles des planches de la maquette (style A et C
 - Plan `plans/P9/` : trois sessions, dans l'ordre. S1 (dessins : style, croissance, six compagnons, catalogue de huit détails) ; S2 (écrans et animations passives) ; S3 (republication de la maquette en Artifact, lien dans le brief).
 - Le plan dépend de P8 : la validation de la vague 2 de P8 reste à donner par Thibault avant tout lancement.
 - Le jugement humain des neuf choix reste à rendre sur la maquette republiée (`docs/patient/VALIDATION.md`), pas dans cette décision.
+
+### Précisions pour le code (tranchées par Thibault le 2026-12-12, au découpage du plan P10)
+
+Trois comportements que ni la décision de référence ni la maquette ne fixaient (la planche 8 laissait le premier ouvert) :
+
+1. **Chiffres masqués : le compagnon grandit en silence.** Il continue de changer de forme avec les points, sans annonce ; les détails à choisir se proposent alors seulement dans Mon parcours. Aucune donnée en plus. Revers assumé : la croissance reste un signe de progrès pour qui ne voulait plus en voir.
+2. **Rattrapage des détails, un par un.** Un compagnon a droit à autant de détails que de niveaux au-delà de 5 (huit au plus), moins ceux déjà choisis pour lui ; ils se proposent un à la fois, au prochain passage de niveau et à tout moment dans Mon parcours. « Plus tard » garde le choix en attente. Un compagnon choisi ou repris tard rattrape donc ce qui lui revient : changer ne fait rien perdre. Écartée : des détails seulement aux niveaux suivants (un changement tardif serait une perte).
+3. **Deux couleurs par famille : la dernière choisie s'affiche.** Accessoires et décors, eux, s'ajoutent tous. Écartée : choisir sa couleur dans Mon parcours (un réglage et un écran de plus).
+4. **Dernier détail choisi dans Mon parcours : la phrase « Il n'y a plus de détail à choisir pour ce compagnon : il reste tel qu'il est. » s'y dit, une fois.** Points masqués, aucune annonce de niveau ne s'affiche : sans cela, la personne ne l'entendrait jamais. Écartée : ne rien dire (les options cessent sans explication).
+5. **Détails qui se recouvrent à six ou huit : on garde les dessins validés, on consigne.** La maquette n'en a jamais montré plus de trois ensemble ; un recouvrement constaté à l'écran va dans `docs/patient/VALIDATION.md`, et une retouche de dessin se tranche ensuite. Écartée : décaler les dessins dans le plan du code (un rendu jamais vu sur maquette).

@@ -52,6 +52,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Backlog (Phases suivantes — non cadré)
 - App patient, maquette du compagnon : plans P8 et P9 clos (2026-12-12) → `plans/P8/index.md`, `plans/P9/index.md`
-- [ ] App patient, compagnon qui évolue avec les niveaux : plan du code, une fois la maquette de P9 jugée par Thibault (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`) · modèle: Opus, effort: high
+- App patient, compagnon codé (plan P10) — mémoire et règles · → plans/P10/S1.md · dessins · → plans/P10/S2.md · choix, en tête et dans Mon parcours · → plans/P10/S3.md · détails après le niveau 5, brief · → plans/P10/S4.md
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
