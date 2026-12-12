@@ -24,7 +24,8 @@
 >
 > **Convention de citation** : « Q1 §3 [10] » = rapport Q1, section 3, référence n° 10 de ce rapport ;
 > « Q1 synthèse » = paragraphe d'ouverture du rapport ; « Q1 chiffres » = sa section « Chiffres :
-> affichables ou non » ; « F23 » = page F23 du relevé de S2 ; « D1 p. 33 (AE) » = HAS 2014, page 33,
+> affichables ou non » ; « F23 » = page F23 du relevé de S2 ; « E24 » = document E24 du relevé de L3
+> (`docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md`) ; « D1 p. 33 (AE) » = HAS 2014, page 33,
 > grade AE (accord d'experts). **Les sources françaises priment sur les rapports quand elles
 > divergent** ; chaque divergence est dite là où elle joue. Tout ce qui est de ma plume est marqué
 > **[proposition]** ; les phrases entre guillemets proposées pour l'app sont toutes des propositions.
@@ -74,9 +75,10 @@
 - **Ni dose, ni pronostic, ni catégorie de personne, ni marque, ni durée fixe d'une envie**
   (`docs/patient/BRIEF.md`, « Ce qu'elle ne fait pas »). Une forme de substitut se nomme par son type
   (patch, gomme, pastille), jamais par sa marque.
-- **Pas de chiffre** hors des trois que les rapports donnent comme affichables (« environ 73 000
-  bouffées par an », « environ 7 000 substances », « jusqu'à la moitié ») : leur affichage est
-  l'arbitrage n° 11.
+- **Pas de chiffre de santé** hors des trois que les rapports donnent comme affichables (« environ
+  73 000 bouffées par an », « environ 7 000 substances », « jusqu'à la moitié ») : leur affichage est
+  l'arbitrage n° 11. Un chiffre faux ne s'affiche pas non plus comme mauvaise réponse d'un quiz. Le
+  39 89 et le temps d'une situation de quiz (« il y a deux jours ») ne sont pas des chiffres de santé.
 - **Le renvoi vers un professionnel** reprend mot pour mot la phrase validée (L3-aj, G1 n° 8) : « Être
   accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un médecin,
   une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89. »
@@ -294,7 +296,7 @@ saturation continue des récepteurs, écran B6).
 **B2 — Ce que fait la fumée**
 - « Quand le tabac brûle, il produit environ 7 000 substances, dont des dizaines sont cancérigènes. »
   [Q2 chiffres ; F9, F23 — affichage : arbitrage n° 11]
-- « Le monoxyde de carbone prend la place de l'oxygène dans le sang. » [F14]
+- « Le monoxyde de carbone prend la place de l'oxygène dans le sang. » [Q2 §1 [11, 18] ; F14]
 - « C'est surtout elle qui abîme le cœur, les vaisseaux et les poumons, et qui cause des cancers. »
   [Q3 §1 [17-18] ; F9, F38]
 - *Illustration* : dans un vaisseau, des globules rouges portent des bulles d'oxygène ; à l'arrivée
@@ -358,7 +360,7 @@ l'écran**. Trois formulations, de la plus prudente à la plus proche de ta dema
 | Variante | Texte de l'écran | Ce qui la soutient | Illustration |
 | --- | --- | --- | --- |
 | **B6-a** — sans récepteurs | « Le patch diffuse de la nicotine en continu : cela diminue le manque et l'envie de fumer. » [Q2 §2 [9]] · « Avec un patch, une cigarette fumée en cas d'écart procure souvent moins de satisfaction. » [Q2 §2 [26]] · « Il agit sur le manque ; les habitudes, elles, se travaillent à côté. » [Q2 §2 [9]] | Les deux formulations « soutenues » du rapport, mot pour mot, et sa réserve sur les automatismes. Uniquement des essais chez l'humain. | Une jauge de nicotine reste stable sous un patch ; la courbe d'envie, à côté, s'abaisse. |
-| **B6-b** — à-coups contre continu | « La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient. » [Q1 §2 [1][12] ; F25] · « Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics. » [Q2 §2 [26], §3 ; fiche `fiche-envies-soir`, déjà dans l'app] · « Cela diminue le manque et l'envie de fumer. » [Q2 §2 [9]] | Le pic et la baisse : établis chez l'humain (Q1 §2) ; la nicotine lente à pics bas : essais (Q2 §2 [26]) ; l'effet sur le manque : essais (Q2 §2 [9]). Le « cycle » pic → manque → envie n'est écrit par aucune page française comme tel (S2 §5) : il se reconstitue de deux constats établis. La HAS écrit que le patch donne « une nicotinémie relativement constante » (outil HAS « Les TNS en pratique », restitution de l'agent à contrôler sur le PDF, S2 §2c). Aucun récepteur à l'écran. | Deux tracés : celui de la cigarette en dents de scie, celui du patch en ligne douce ; à chaque creux de la dent de scie, une petite flamme d'envie s'allume, absente sous la ligne douce. |
+| **B6-b** — à-coups contre continu | « La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient. » [Q1 §2 [1][12] ; F25] · « Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics. » [Q2 §2 [26], §3 ; fiche `fiche-envies-soir`, déjà dans l'app] · « Cela diminue le manque et l'envie de fumer. » [Q2 §2 [9]] | Le pic et la baisse : établis chez l'humain (Q1 §2) ; la nicotine lente à pics bas : essais (Q2 §2 [26]) ; l'effet sur le manque : essais (Q2 §2 [9]). Le « cycle » pic → manque → envie n'est écrit par aucune page française comme tel (S2 §5) : il se reconstitue de deux constats établis. La HAS écrit que le patch donne « une nicotinémie relativement constante » (outil HAS « Les TNS en pratique », restitution de l'agent à contrôler sur le PDF, S2 §2c). Aucun récepteur à l'écran. | Deux tracés : celui de la cigarette en dents de scie, celui du patch en ligne douce ; à chaque creux de la dent de scie, une flamme d'envie s'allume ; sous la ligne douce, les flammes sont plus petites et plus rares (jamais absentes : le patch diminue l'envie, il ne la supprime pas). |
 | **B6-c** — les récepteurs occupés en continu (au plus près de ta demande) | « La nicotine du patch occupe en continu une partie des serrures du cerveau : elles ne passent plus sans cesse du plein au vide, et le manque s'apaise. » | Imagerie chez des fumeurs qui fument (pas sous patch) [19-22] ; inférence pour le patch [19] ; hypothèse pour le lien avec le manque [25]. **Rien de cela n'est démontré chez l'humain sous patch** ; la phrase est proche de « le patch sature vos récepteurs », que le rapport déconseille. **Non affichable selon la règle du plan** : la retenir serait une exception que tu poses toi-même. | Une rangée de serrures, toutes à demi éclairées en permanence sous le patch, contre un clignotement plein / vide sous la cigarette. |
 
 *Objectifs* : les trois variantes valent pour les trois objectifs ; pour « je diminue », le gain du
@@ -492,7 +494,7 @@ proposition aussi.
 | 8 | `VagueCraving.tsx` · repos, titre | « Une envie arrive ? » | **Inchangé** | — |
 | 9 | `VagueCraving.tsx` · repos, bouton | « J'ai une envie de fumer » | **Inchangé** | — |
 | 10 | `VagueCraving.tsx` · repos, indication sous le bouton | « Ça dure en général 3 à 5 minutes » | « L'exercice dure 3 minutes. » | L3-aj §P (durée du minuteur = durée de l'exercice) ; L3-Q1 §1 [9] |
-| 11 | `VagueCraving.tsx` · décompte (`CRAVING_DURATION = 180`, affiché « 3:00 » → « 0:00 ») | 180 s, présentées sous le titre « La vague est en train de redescendre » | **180 s inchangées**, présentées comme la durée de l'exercice (lignes 10, 12 et 18) ; le nom de la constante, non affiché, relève du code (signalé pour S8 : il dit « durée de l'envie ») | L3-aj §P ; L3-Q1 §1 [9] |
+| 11 | `VagueCraving.tsx` · décompte (`CRAVING_DURATION = 180`, affiché « 3:00 » → « 0:00 ») | 180 s, présentées sous le titre « La vague est en train de redescendre » | **180 s inchangées**, présentées comme la durée de l'exercice (lignes 10, 12 et 18) ; le nom de la constante, non affiché, relève du code (signalé pour S9 : il dit « durée de l'envie ») | L3-aj §P ; L3-Q1 §1 [9] |
 | 12 | `VagueCraving.tsx` · en cours, titre | « La vague est en train de redescendre » | « Laissez passer la vague » | Ne décrit plus une phase que la courbe ne montre pas (revue D15) ; L3-Q1 §1 [9] |
 | 13 | `VagueCraving.tsx` · carte « Différer » | « Attendez encore un peu — l'envie ne fait que monter avant de redescendre. » | « Attendez encore un peu : une envie monte, puis finit par redescendre. » | L3-Q1 §1 [9] ; SEV (temporisation, avis d'experts) |
 | 14 | `VagueCraving.tsx` · carte « Détourner l'attention » | « Occupez vos mains ou votre tête quelques minutes : marchez un peu, appelez quelqu'un. » | **Inchangé** (« quelques minutes » y est la durée du geste, pas celle de l'envie) | L3-Q1 §1 [15] ; SEV (activité physique brève) |
@@ -886,3 +888,369 @@ portent sur deux moments (après plusieurs écarts / au moment des envies) — s
 - « Chaque échec vous rapproche du succès », « vous réussirez à la prochaine » (Q4 §5).
 - L'analyse de la situation présentée comme une méthode qui empêche la rechute (Q4 §3).
 - Les risques relatifs par traitement (ils orienteraient vers un produit ; Q4 §3).
+
+---
+
+## G. Les quiz
+
+### Ce que dit le rapport Q4 §6, en tête
+
+- **Se tester aide à retenir** mieux que relire : effet robuste (222 études en classe), confirmé en
+  formation des soignants ; **jamais étudié dans le tabac ni dans une app de sevrage**, et retenir ne
+  garantit pas un changement de comportement (Q4 §6 [27-32]).
+- **Le retour correctif est indispensable** : sans correction, une mauvaise réponse (« une cigarette
+  de temps en temps est sans risque ») peut être retenue comme vraie. Chaque réponse, juste ou non,
+  reçoit une explication d'une ou deux phrases (Q4 §6 [29][31][33]). La cardiologie européenne
+  propose de réessayer jusqu'à la bonne réponse (ESC 2026 ; Q4 §6 [34]).
+- **Pas de note** : pour un public qui a souvent vécu l'arrêt comme un échec, un score global risque
+  de rejouer cet échec ; option défendable : un retour question par question, et le quiz qu'on peut
+  refaire (Q4 §6 [35]).
+- **Pas un examen** : facultatif, sans chronomètre, des questions en situation (« Karim fume une
+  cigarette à une fête : que peut-il faire ensuite ? »), jamais « faux » ni « échec » mais « Pas tout
+  à fait : … », et le quiz reproposé quelques jours plus tard (Q4 §6 [36]).
+
+### Règles des quiz **[proposition]**
+
+- 4 questions par dossier ; 2 à 4 choix ; **une seule bonne réponse** (marquée ✔ ici, jamais à
+  l'écran avant le choix).
+- **Un retour écrit pour chaque choix**, sourcé comme un écran : « Oui : … » pour la bonne réponse,
+  « Pas tout à fait : … » pour les autres. Aucun « faux », « erreur », « bravo », aucune note, aucun
+  total.
+- Après un choix qui n'est pas le bon, son retour s'affiche et la personne peut choisir à nouveau
+  (ESC, Q4 §6 [34]) ; la forme se décide sur la maquette (S6).
+- **Une question porte sur le contenu, jamais sur la personne** : des situations avec un prénom, ou
+  une question sur ce que dit le dossier. Les prénoms ne disent ni âge, ni métier, ni situation
+  familiale.
+- Aucune question ne porte sur l'écran B6 tant que l'arbitrage n° 1 n'est pas tranché.
+
+### Quiz du dossier 1 — « Pourquoi c'est si dur »
+
+**1.1** « Sophie trouve l'arrêt difficile et se dit qu'elle manque de volonté. Qu'est-ce qui est le
+plus juste ? »
+- ✔ « C'est surtout la dépendance à la nicotine qui rend l'arrêt difficile, et elle diminue avec le
+  temps et avec de l'aide. » → « Oui : la difficulté vient d'une vraie dépendance, pas d'un manque de
+  volonté. Et cette dépendance diminue avec le temps et avec de l'aide. » [Q1 §6 [35-37]]
+- « Il lui suffit de vouloir plus fort. » → « Pas tout à fait : la volonté compte, mais la nicotine
+  crée une vraie dépendance. Une aide pour le manque, associée à un accompagnement, augmente nettement
+  les chances. » [Q1 §1 [1-2], §6 [35] ; `IDEES_FAUSSES` n° 4]
+- « Certaines personnes sont trop dépendantes pour arrêter. » → « Pas tout à fait : la dépendance
+  n'est pas une fatalité. Elle diminue avec le temps et avec de l'aide. » [Q1 §6 [35][37-38]]
+
+**1.2** « Luc a arrêté de fumer il y a deux jours. Il est irritable, dort mal et a plus faim. Qu'est-ce
+que c'est, le plus probablement ? »
+- ✔ « Des signes de manque. » → « Oui : ce sont des signes de manque fréquents. Ils montrent que le
+  corps se réadapte, et ils diminuent nettement au fil des semaines. » [Q1 §3 [1][10, 22, 24] ; D1 p. 31]
+- « Le signe que l'arrêt n'est pas fait pour lui. » → « Pas tout à fait : ces signes sont attendus au
+  début. Il existe des aides contre le manque : un pharmacien ou un médecin peut conseiller. » [Q1 §3
+  [25-26]]
+- « Une maladie qui commence. » → « Pas tout à fait : irritabilité, sommeil perturbé et faim sont des
+  signes de manque fréquents. Si un signe inquiète ou dure, un pharmacien ou un médecin peut faire le
+  point. » [Q1 §3 [1][10] ; D1 p. 31 ; `fiche-faire-le-point`]
+
+**1.3** « Nadia boit toujours son café avec une cigarette. Ce matin, l'envie arrive dès la première
+gorgée. Pourquoi ? »
+- ✔ « Son cerveau a associé le café à la cigarette. » → « Oui : à force de répéter ce moment, le
+  cerveau l'a associé à la cigarette, et l'envie surgit automatiquement. » [Q1 §4 [7, 27]]
+- « L'envie vient de nulle part. » → « Pas tout à fait : elle vient d'un moment que le cerveau a
+  appris à associer à la cigarette. Repérer ces moments aide à prévoir quoi faire à la place. » [Q1 §4
+  [6-7, 27]]
+- « Elle devrait boire des cafés exprès pour s'y habituer. » → « Pas tout à fait : s'exposer exprès à
+  ses déclencheurs n'a pas montré d'efficacité. Mieux vaut prévoir quoi faire à la place, ou changer
+  un détail du rituel. » [Q1 §4 [30] ; `fiche-situations`]
+
+**1.4** « Que calme surtout la cigarette ? »
+- ✔ « La tension créée par le manque de nicotine entre deux cigarettes. » → « Oui : c'est surtout
+  cette tension-là qu'elle soulage. » [Q1 §5 [7, 12]]
+- « Tout le stress de la vie. » → « Pas tout à fait : elle calme surtout la tension due au manque. En
+  moyenne, les personnes qui ont arrêté se sentent moins stressées que celles qui continuent. » [Q1 §5
+  [7, 12, 32]]
+- « Rien du tout, c'est une illusion. » → « Pas tout à fait : le soulagement est réel, mais il porte
+  surtout sur le manque que la cigarette précédente a créé. » [Q1 §5 [7, 12]]
+
+### Quiz du dossier 2 — « Nicotine et fumée »
+
+**2.1** « Dans une cigarette, qu'est-ce qui rend surtout malade ? »
+- ✔ « La fumée. » → « Oui : goudrons, monoxyde de carbone, particules et des milliers de substances,
+  dont de nombreuses cancérigènes. » [Q2 §1 ; F9, F23]
+- « La nicotine. » → « Pas tout à fait : la nicotine rend dépendant, mais elle n'est pas cancérigène.
+  Ce qui rend surtout malade, c'est la fumée. » [Q2 §1 ; F16, F23, F9]
+
+**2.2** « Pourquoi la cigarette accroche-t-elle plus que les substituts ? »
+- ✔ « Elle envoie la nicotine au cerveau en quelques secondes. » → « Oui : c'est l'une des raisons
+  pour lesquelles elle accroche autant. Les substituts la libèrent lentement, ce qui explique qu'ils
+  accrochent beaucoup moins. » [Q2 §3 [1, 25] ; F25, F37]
+- « Les substituts n'accrochent pas du tout. » → « Pas tout à fait : ils accrochent beaucoup moins.
+  Il arrive de les garder plus longtemps que prévu, ce qui est beaucoup moins risqué que de reprendre
+  la cigarette. » [Q2 §3, §5 ; F36, F37]
+
+**2.3** « Les substituts nicotiniques… »
+- ✔ « … sont beaucoup moins risqués que de fumer. » → « Oui : ils apportent la nicotine sans la
+  fumée. » [Q2 §1 ; D1 p. 22, p. 37]
+- « … sont aussi dangereux que la cigarette. » → « Pas tout à fait : même utilisés longtemps, ils
+  n'ont pas montré de danger : ils sont moins nocifs que de continuer à fumer. » [D1 p. 22, p. 37 ;
+  F24 ; `IDEES_FAUSSES` n° 1]
+- « … n'ont aucun effet sur le corps. » → « Pas tout à fait : la nicotine accélère le cœur et fait
+  monter la tension, et elle est dangereuse pour un enfant qui l'avale : on garde patchs et gommes
+  hors de sa portée. Les substituts restent beaucoup moins risqués que de fumer. » [Q2 §1 [11]]
+
+**2.4** « Que permet d'associer un patch et une forme à prendre au moment d'une envie (gomme,
+pastille…) ? »
+- ✔ « Cela augmente les chances de réussir son arrêt. » → « Oui : par rapport à un seul produit, et
+  la forme à prendre aide à calmer les envies soudaines. » [Q2 §4 [8][26, 28] ; D1 p. 22]
+- « Cela garantit l'arrêt. » → « Pas tout à fait : cela augmente les chances, sans rien garantir.
+  Un accompagnement compte aussi beaucoup. » [Q2 §4 ; Q2 §2 [9]]
+- « Cela efface les habitudes liées à la cigarette. » → « Pas tout à fait : les substituts agissent
+  sur le manque. Les habitudes se travaillent à côté : repérer ses moments à risque et prévoir quoi
+  faire à la place. » [Q2 §2 [9] ; Q1 §4 [6]]
+
+### Quiz du dossier 3 — « Risques et bénéfices »
+
+**3.1** « Arrêter de fumer après des années de tabac… »
+- ✔ « … fait du bien, à tout âge. » → « Oui : il n'est jamais trop tard, même après des années de
+  tabac. » [Q3 §3 [16, 18] ; F49]
+- « … ne sert plus à grand-chose. » → « Pas tout à fait : arrêter fait du bien à tout âge, même après
+  des années de tabac. » [Q3 §3 [16, 18] ; F49]
+
+**3.2** « Après l'arrêt, que se passe-t-il pour le cœur et les poumons ? »
+- ✔ « Le cœur est l'un des premiers à en profiter, et les poumons s'abîment moins vite. » → « Oui :
+  et plus l'arrêt dure, plus le corps en profite. » [Q3 §3 [16][34] ; Q4 §4 [9, 21]]
+- « Les poumons redeviennent comme neufs en quelques semaines. » → « Pas tout à fait : les poumons
+  s'abîment moins vite dès l'arrêt, mais ce qui a été perdu ne revient pas entièrement. » [Q3 §3 [34]]
+- « Rien ne change avant des années. » → « Pas tout à fait : certains effets se voient en quelques
+  heures, d'autres en quelques années ; le cœur est l'un des premiers à en profiter. » [Q3 §3 [16][33]]
+
+**3.3** « Marc fume beaucoup moins qu'avant. Qu'est-ce qui est juste ? »
+- ✔ « C'est un vrai pas vers l'arrêt, mais réduire n'annule pas les risques. » → « Oui : réduire
+  d'abord marche aussi bien qu'arrêter d'un coup. Pour le cœur, même quelques cigarettes par jour
+  gardent une grande partie du risque. » [Q3 §4 [2-3][41] ; F44]
+- « Son risque a baissé d'autant. » → « Pas tout à fait : réduire n'annule pas les risques, et l'on a
+  tendance à tirer plus fort sur les cigarettes qui restent. C'est l'arrêt complet qui fait vraiment
+  baisser le risque. » [F44, F48 ; Q3 §4 [2, 39, 41]]
+- « Ça ne sert à rien. » → « Pas tout à fait : comme étape vers l'arrêt, réduire d'abord marche aussi
+  bien qu'arrêter d'un coup. » [Q3 §4 [3, 46] ; E24]
+
+**3.4** « Quelques mois après l'arrêt, comment se sentent en moyenne les personnes qui ont arrêté ? »
+- ✔ « Moins stressées et moins anxieuses. » → « Oui, en moyenne. Les premiers jours peuvent être plus
+  tendus ; ensuite, cela passe. » [Q3 §3 [35, 37] ; Q1 §5 [23, 31] ; F50]
+- « Plus stressées, pour toujours. » → « Pas tout à fait : les premiers jours peuvent être plus
+  tendus, puis, en moyenne, le stress et l'anxiété diminuent. » [Q1 §5 [23, 31, 32] ; Q3 §3 [35]]
+
+### Quiz du dossier 4 — « Faux pas et rechute »
+
+**4.1** « Karim a arrêté il y a trois semaines. Il fume une cigarette à une fête. Que peut-il faire
+ensuite ? »
+- ✔ « Repartir tout de suite. » → « Oui : un écart n'efface pas le chemin fait. Ce que Karim a appris
+  et les jours tenus restent. » [Q4 §2 [5], §4 [17, 19] ; `ECART_SUITE` ; F59]
+- « Se dire que c'est fichu et reprendre comme avant. » → « Pas tout à fait : un écart, c'est un
+  moment, pas la fin de la tentative. On peut repartir tout de suite. » [Q4 §2 [3-5] ; F53]
+- « Se dire qu'une de temps en temps, ça va. » → « Pas tout à fait : il n'existe pas de petite dose
+  sans risque pour le cœur. Le but reste de ne plus fumer du tout. » [Q4 §4 [8-9] ; F39]
+
+**4.2** « Karim utilise des substituts. Après cette cigarette, que fait-il de son traitement ? »
+- ✔ « Il le garde. » → « Oui : une cigarette n'est pas une raison d'arrêter ses substituts. Si les
+  envies sont fortes, un pharmacien, un médecin, une sage-femme ou un infirmier peut souvent adapter
+  le traitement. » [Q4 §3 [3-4] ; `fiche-apres-cigarette` ; D1 p. 33]
+- « Il l'arrête, puisqu'il a fumé. » → « Pas tout à fait : fumer sous substitut signale le plus
+  souvent un manque, pas une faute. On garde ses substituts et on continue. » [D1 p. 22 ;
+  `fiche-apres-cigarette`]
+
+**4.3** « Combien de tentatives faut-il pour arrêter de fumer ? »
+- ✔ « Il n'y a pas de nombre : plusieurs tentatives sont parfois nécessaires. » → « Oui : et chaque
+  tentative apprend quelque chose sur ses déclencheurs et sur ce qui aide. » [F61 ; Q4 §5 [19, 25]]
+- « Un nombre précis, le même pour tout le monde. » → « Pas tout à fait : il n'existe pas de nombre
+  fixe ; les estimations varient beaucoup selon la façon de compter. Beaucoup de personnes qui ont
+  fumé ont fini par arrêter. » [Q4 §5 [13, 25] ; S2 §4b] (Le nombre « 30 » du rapport n'est pas mis en
+  distracteur : même corrigé, il serait affiché.)
+- « Chaque échec rapproche forcément de la réussite. » → « Pas tout à fait : ce n'est pas
+  automatique. Ce qui aide, c'est ce que chaque tentative apprend, et un traitement avec un
+  accompagnement augmente nettement les chances. » [Q4 §5 [7, 13, 25] ; F62]
+
+**4.4** « Après un écart, à quoi sert de se demander ce qui s'est passé ? »
+- ✔ « À préparer la prochaine fois, sans se juger. » → « Oui : repérer le moment et décider de ce
+  qu'on fera la prochaine fois. » [Q4 §2 [4, 10] ; D1 p. 33 (AE)]
+- « À trouver un coupable. » → « Pas tout à fait : il ne s'agit pas de se juger. Repérer ce qui s'est
+  passé aide à décider quoi faire la prochaine fois. » [D1 p. 33 (AE) « contrer le sentiment de
+  culpabilité » ; Q4 §2 [4, 10]]
+
+---
+
+## H. Ce que le quiz retient (non décidé ici)
+
+À trancher sur la maquette des dossiers (S6). Rien ne quitte l'appareil dans les trois cas. Ce que
+chaque issue changerait au texte :
+
+| Issue | Ce que l'app garde | Ce qui change au texte |
+| --- | --- | --- |
+| **1. Rien** | Aucune trace du quiz ni du dossier | Le quiz n'est proposé qu'à la fin du dossier ; il ne peut pas être « reproposé quelques jours plus tard » (Q4 §6), faute de date ; aucun mot dans Mon parcours ni dans Comprendre. Les suggestions ne peuvent pas éviter un dossier déjà lu (arbitrage n° 14). |
+| **2. « Dossier lu »** | Pour chaque dossier, le fait qu'il a été ouvert jusqu'au bout (et sa date, si le quiz doit être reproposé) | Dans Comprendre, un mot discret sous le titre (« Lu ») **[proposition]** ; un rappel possible du quiz quelques jours après (« Le quiz du dossier vous attend, si vous voulez. ») **[proposition]**, dont le délai serait un [seuil inventé] à fixer ; une règle de suggestion pourrait ne plus proposer un dossier lu (entrée nouvelle, arbitrage n° 14). Jamais « 2 dossiers sur 4 » présenté comme une progression à compléter. |
+| **3. Des points pour le compagnon** | Un point par quiz **terminé**, quelles que soient les réponses (barème de L3 : un geste, un point, G1 n° 1) | Une ligne dans Mon parcours, dans la famille de victoires la plus proche (« Outils essayés », ou une famille « Dossiers parcourus » **[proposition]**) ; le texte dit ce qui est compté (« quiz terminé »), jamais une réussite. Jamais de point par bonne réponse : ce serait une note. Revers à dire : un point pousse à cliquer vite sans lire. |
+
+---
+
+## I. Les suggestions : quelle réponse fait proposer quel dossier
+
+**Ce que la table est** : du contenu, pas du code. Lier une réponse à une lecture proposée, c'est dire
+quelque chose de la personne ; chaque ligne est donc une proposition à relire.
+
+**Contraintes** (rappel) :
+- Les entrées des règles du compagnon sont une **liste fermée** (`src/patient/compagnon/regles.ts`,
+  en-tête) : réponses de L1, confiance de « Mes motivations », heure des saisies du carnet sur sept
+  jours, et l'exception `ecart-apres-arret` (objectif, date d'arrêt, jour d'une saisie). **Toute
+  entrée nouvelle** (« dossier déjà lu », l'objectif hors de cette exception) est l'arbitrage n° 14.
+- **L'app ne dit jamais pourquoi elle propose** (`docs/patient/BRIEF.md`) : aucune phrase « parce que
+  vous… » sous un dossier proposé. « Mon profil » est l'exception déjà en place pour les outils
+  (arbitrage n° 4).
+- **Rien n'est retiré** : les quatre dossiers restent lisibles par tous dans Comprendre ; une règle ne
+  fait que mettre en avant.
+- Une règle fait remonter un contenu générique, jamais un constat sur la personne (`L2-agir.md` §G).
+
+### Ce qui existe aujourd'hui (inchangé, pour mémoire)
+
+| Déclencheur existant | Ce qu'il propose | Où |
+| --- | --- | --- |
+| `carnet-matin` (tranche « matin » seule en tête des saisies) | `fiche-envies-matin` | `regles.ts` |
+| `carnet-soir` (« après-midi » ou « soir » en tête) | `fiche-envies-soir` | `regles.ts` |
+| `premiere-cigarette-tot` (`cds-3` ≤ 30 min) | `fiche-envies-matin` | `regles.ts` |
+| `horn-habitude` (observation `horn-habitude-acquise`) | `fiche-situations` | `regles.ts` |
+| `confiance-basse` (confiance ≤ 3 sur 10) | `fiche-confiance` | `regles.ts` |
+| `ecart-apres-arret` (« j'ai arrêté » + cigarette notée après la date d'arrêt) | `fiche-apres-cigarette` | `regles.ts` |
+| Observations de L1 (`moteur.ts`) : `horn-plaisir-du-geste`, `horn-anxiete-soutien`, `horn-besoin-absolu`, `horn-habitude-acquise`, `delai-premiere-cigarette` | les outils liés (`outil-mains-bouche`, `outil-respiration`, `outil-substituts`, `outil-routine`, `outil-substituts`), après les fiches | `moteur.ts`, `regles.ts` (`proposer`) |
+
+### Lignes proposées pour les dossiers **[proposition]**
+
+Toutes utilisent des déclencheurs **qui existent déjà** (identifiants de `moteur.ts` ou de
+`regles.ts`) : aucune entrée nouvelle.
+
+| # | Déclencheur (existant) | Dossier proposé | Justification sourcée |
+| --- | --- | --- | --- |
+| Sug-1 | `delai-premiere-cigarette` / `premiere-cigarette-tot` (`cds-3` ≤ 30 min) | Dossier 2 — « Nicotine et fumée » | Le délai avant la première cigarette du matin est l'un des deux repères de la dépendance pharmacologique (Q1 §1 [6]) ; le dossier 2 explique le manque, la vitesse et les substituts (écrans B4-B7). |
+| Sug-2 | `horn-besoin-absolu` (« pour ne pas être en manque ») | Dossier 2 — « Nicotine et fumée » | Fumer pour ne pas être en manque relève du versant nicotine (Q1 §2 [1][12]) ; le dossier dit ce que les substituts font au manque (Q2 §2 [9]). |
+| Sug-3 | `horn-habitude-acquise` / `horn-habitude` | Dossier 1 — « Pourquoi c'est si dur » | Écran A5 : les habitudes apprises et les déclencheurs (Q1 §4 [7, 27]). |
+| Sug-4 | `horn-plaisir-du-geste` | Dossier 1 — « Pourquoi c'est si dur » | Le geste, le goût, la sensation deviennent des signaux appris (Q1 §4 [7][12]) ; écran A5. |
+| Sug-5 | `horn-anxiete-soutien` (« quand vous êtes tendu(e) ou contrarié(e) ») | Dossier 1 — « Pourquoi c'est si dur » | Écran A6 : la cigarette calme surtout la tension due au manque (Q1 §5 [7, 12]). |
+| Sug-6 | `horn-relaxation` (« pour vous détendre ») | Dossier 1 — « Pourquoi c'est si dur » | Même écran A6 (Q1 §5 [7, 12]). Aucun outil n'est lié à cette observation aujourd'hui (pas d'outil sourcé, L1) ; un dossier n'est pas un outil, et celui-ci est sourcé pour ce point. |
+| Sug-7 | `confiance-basse` (confiance ≤ 3 sur 10) | Dossier 1 — « Pourquoi c'est si dur » | Croire la dépendance modifiable va avec plus de confiance (Q1 §6 [37]) ; écran A1 (« elle diminue avec le temps et avec de l'aide »). La fiche `fiche-confiance` reste proposée en premier. |
+| Sug-8 | `ecart-apres-arret` (exception existante, mêmes entrées) | Dossier 4 — « Faux pas et rechute » | Après un écart, se reprendre vite et garder son traitement (Q4 §3 [3-5]) ; la fiche sur l'écart reste proposée en premier. |
+| — | `horn-stimulation` | aucun | Aucun dossier ne traite la stimulation ; L1 n'y a lié aucun outil sourcé. |
+| — | `restitution-cds-1`, `restitution-cds-2`, `restitution-qmat-1` à `-4` | aucun | Ces observations sont des miroirs « sans interprétation » (`moteur.ts`) : leur lier un dossier serait les interpréter. |
+| — | aucun déclencheur | Dossier 3 — « Risques et bénéfices » | Le dossier n'est proposé à personne : pousser les risques vers une personne en particulier, c'est dire quelque chose d'elle, et un message de risque n'agit que si la personne se sent capable d'agir (Q3 §1 [5]). Il reste dans Comprendre. |
+
+**Ordre entre dossiers**, si plusieurs sont déclenchés : celui de la table (Sug-1 avant Sug-3…), sans
+doublon **[proposition]**. Leur place parmi les fiches et les outils est l'arbitrage n° 3.
+
+### Lignes envisagées, non proposées : entrée nouvelle ou règle nouvelle (arbitrage n° 14)
+
+| Déclencheur | Dossier | Ce que ce serait | Pourquoi je ne le propose pas |
+| --- | --- | --- | --- |
+| Objectif « je diminue » | Dossier 3 (écran D6) | **Entrée nouvelle** (l'objectif hors de l'exception `ecart-apres-arret`) | La règle de L3 a voulu une seule règle selon l'objectif ; et un dossier de risques poussé à qui diminue risque l'effet défensif que le rapport décrit chez les fumeurs occasionnels (Q3 §5 [52]). |
+| Objectif « j'ai arrêté » | Dossier 4 | **Entrée nouvelle** | Proposer le dossier sur l'écart à qui n'en a pas fait anticipe un échec ; la règle Sug-8 le propose après un écart noté. |
+| « Dossier déjà lu » | (tous : ne plus le proposer) | **Entrée nouvelle**, qui suppose l'issue 2 ou 3 du §H | Dépend de la décision sur ce que le quiz retient (S6). |
+| `cds-4` « Pour vous, arrêter définitivement de fumer serait : » → « Impossible » ou « Très difficile » | Dossier 1 | **Règle nouvelle** sur une entrée existante (réponse de L1) | Le rapport signale le risque de fatalisme (« trop dépendant pour arrêter », Q1 §6 [35]) ; la ligne serait justifiée, mais `cds-4` n'a aujourd'hui aucune règle, et le seuil de réponse serait de ma plume. Je la pose plutôt que de l'écrire. |
+| `cds-8` « Je suis prisonnier(ère) des cigarettes. », `cds-12` « Je fume malgré les risques… », `qmat-2`, `qmat-4` | — | Règles nouvelles | Lier ces réponses à un dossier, c'est leur donner un sens (diagnostic, reproche ou motivation à corriger) ; non proposé. |
+
+---
+
+## J. Ce qui ne s'affiche jamais (L4)
+
+Sur le modèle de L3, pour les quatre dossiers, leurs quiz et les suggestions :
+
+- **Aucune dose** : ni milligrammes, ni dosage de patch ou de forme orale, ni nicotine par cigarette,
+  ni conseil de quantité ; le réglage se renvoie à un professionnel.
+- **Aucun pronostic** : ni « votre risque », ni années de vie gagnées, ni chances de réussite d'une
+  personne, ni pourcentage de rechute.
+- **Aucune catégorie de personne** : ni « gros fumeur », « fumeur occasionnel », « femme enceinte »,
+  « personne âgée » à l'écran ; un prénom dans un quiz ne dit ni âge, ni métier, ni famille.
+- **Aucune durée d'une envie** (« 2 à 3 », « 3 à 5 minutes ») ; aucune durée fixe du manque ; aucun
+  délai de retour des récepteurs.
+- **Aucun score de quiz commenté** : ni note, ni total, ni « bravo », ni « faux », ni classement.
+- **Aucun « pourquoi » d'une suggestion** (« parce que vous fumez tôt le matin… ») ; Mon profil :
+  arbitrage n° 4.
+- **Aucune marque** de substitut.
+- **Aucun bénéfice de santé, aucun pourcentage, aucun jalon pour la diminution** (règle de L3).
+- **Aucun seuil** de cigarettes (Russell ou autre), aucun nombre de tentatives.
+- **« Sans danger »** pour la nicotine ; **« le patch sature vos récepteurs »** (sauf B6-c retenue,
+  arbitrage n° 1) ; **« apaise la dépendance »**.
+- **Aucun risque relatif** ni rapport de risque, aucun chiffre d'essai ou d'imagerie.
+- **Aucune photo choc**, aucune menace sans l'écran de ressources qui la suit.
+- **Aucune balance décisionnelle** (R9).
+
+---
+
+## Z. Synthèse pour la gate G1
+
+### Arbitrages demandés
+
+Chaque arbitrage a ses options ; ma recommandation est en gras, avec son revers. **Aucun n'est
+tranché** : le texte des sections A à J suit la recommandation là où il faut bien écrire quelque
+chose, et change si ta réponse diffère.
+
+| # | Point | Options | Recommandation et revers |
+| --- | --- | --- | --- |
+| 1 | **La saturation continue des récepteurs** (écran B6, ta demande) | (a) B6-a, sans récepteurs : les deux phrases soutenues du rapport ; (b) B6-b, à-coups contre continu : le niveau stable du patch et l'effet sur le manque, sans nommer les récepteurs ; (c) B6-c, les récepteurs occupés en continu (imagerie, inférence, hypothèse : exception à la règle du plan) | **(b)** : elle montre le contraste que tu veux faire voir (la cigarette par à-coups, le patch en continu) avec des constats établis chez l'humain. Revers : le mot « récepteurs » et l'idée de saturation ne sont pas à l'écran ; « niveau stable » s'appuie en partie sur une phrase de l'outil HAS à vérifier sur le PDF ; le cycle « pic, baisse, manque » est reconstitué de deux constats, aucune source française ne l'écrit tel quel. |
+| 2 | **L'exercice des valeurs** (§E) | (a) dans ce plan, sous la forme du §E (facultatif, un geste, avant D2, pas pour « j'ai arrêté », rien de gardé) ; (b) reporté, hors de L4 ; (c) clos | **(c)** : nul ou défavorable dans le seul format comparable (app, en ligne, SMS), inversé chez les fumeurs occasionnels. Revers : une piste demandée depuis L1 se referme ; à rouvrir seulement si un essai en app la soutient un jour. |
+| 3 | **La place des dossiers dans « À lire aujourd'hui »** (plafond de 3, fiches puis outils) | (a) dossiers avant les fiches ; (b) après les fiches, avant les outils ; (c) une place réservée : le 3e élément devient un dossier quand une règle en propose un ; (d) plafond porté à 4. **Cas concret** : première cigarette dans la demi-heure après le réveil (`cds-3` ≤ 30) + habitude acquise au Horn + confiance ≤ 3 → `fiche-envies-matin`, `fiche-situations`, `fiche-confiance` : la carte est pleine. Avec (b), cette personne ne voit jamais de dossier sur la carte ; avec (a), le dossier 2 (Sug-1) chasse `fiche-confiance` ; avec (c), `fiche-confiance` cède sa place au dossier 2 ; avec (d), quatre éléments | **(c)** : la carte garde deux fiches concrètes, et un dossier apparaît dès qu'une règle le désigne. Revers : une fiche validée est poussée hors de la carte (dans l'exemple, celle sur la confiance, alors que la règle Sug-7 vise aussi la confiance) ; et il faut un ordre entre dossiers (celui de la table du §I, de ma plume). |
+| 4 | **« Mon profil »** (chaque observation, puis dessous « Essayer : <outil> ») | (a) exception assumée : « Lire : <dossier> » sous l'observation qui le déclenche, comme pour les outils ; (b) Mon profil non étendu : les dossiers passent par Comprendre et la carte | **(b)** : un dossier sous « Vous fumez votre première cigarette tôt après le réveil » se lit comme une explication de la personne (« Nicotine et fumée » pour vous), plus qu'un outil à essayer. Revers : l'endroit le plus naturel pour relier une réponse à une lecture est perdu, et Mon profil relie les outils mais pas les dossiers. |
+| 5 | **Titres définitifs** et mot de la 3e composante | Dossier 1 : (a) « Pourquoi c'est si dur » ; (b) « Pas une question de volonté ». Dossier 2 : (a) « Nicotine et fumée » ; (b) « Ce qui accroche, ce qui abîme ». Dossier 3 : (a) « Risques et bénéfices » ; (b) « Ce que l'arrêt répare ». Dossier 4 : (a) « Faux pas et rechute » ; (b) « Un écart, et après ? ». Composante : « les habitudes » (pages françaises) ou « les gestes » (décision) | **1 (a), 2 (a), 3 (b), 4 (b), « les habitudes »** : 3 (b) suit le cadrage par les gains (Q3 §2) ; 4 (b) garde le mot « écart » de l'app et évite « rechute », qui sonne comme une fin. Revers : 3 (b) ne dit pas que le dossier parle aussi des risques ; 4 (b) quitte le vocabulaire de la HAS (expliqué une fois à l'écran F1). |
+| 6 | **Phrases « sans source »** (liste ci-dessous) | Pour chacune : la garder, la reformuler, la retirer | Voir la liste : **garder** les consignes d'usage (n° 2, 3, 5), **garder** la n° 1 en la disant comme une reformulation, **décider** la n° 4 avec l'arbitrage n° 2 (elle tombe si l'exercice est clos). Revers : des phrases sans appui restent à l'écran, même si aucune n'avance un fait médical. |
+| 7 | **La phrase de `IDEES_FAUSSES`** « une forme continue + une forme ponctuelle… s'apaise… et la dépendance avec lui » (§B) | (a) confirmée telle quelle ; (b) remplacée par le texte du §B (trois phrases, la combinaison passe au dossier, écran B7) ; (c) seulement retirer « casse ce cycle » et « s'apaise… et la dépendance avec lui », et garder la combinaison avec les mots du rapport (« augmente les chances de réussir son arrêt et aide à calmer les envies soudaines ») | **(b)** : la dernière phrase n'a aucune source et dit ce que le rapport déconseille (« apaise la dépendance ») ; la combinaison n'a rien à faire dans une idée fausse sur la dépendance aux substituts. Revers : on touche un texte de L2 encore « à revalider » ; la carte perd l'idée de combinaison, qu'il faut alors trouver dans le dossier 2. |
+| 8 | **Le texte du « 4D »**, partagé avec la consultation (§C) | (a) le tableau du §C en bloc ; (b) seulement retirer les durées et la promesse (lignes 2, 3, 4, 6, 10, 18, 19, 23) ; (c) inchangé | **(a)** : les lignes restantes (titre en cours, carte « Différer ») tiennent au même défaut, et la revue au navigateur les a relevées (D15, D16). Revers : la consultation change de texte, la carte imprimée aussi, et le commentaire de `VagueCraving.tsx` qui fige les cartes (X2) tombe. |
+| 9 | **Le refrain du thème** « C'est la fumée qui rend malade. C'est le manque qui fait fumer. Et le manque, ça se traite. » (accueil et une douzaine de modules et de fiches) | (a) inchangé ; (b) corrigé partout, par exemple « C'est surtout la fumée qui rend malade. C'est le manque et l'habitude qui font fumer. Et cela se traite. » [Q2 §1 ; Q1 §1] ; (c) traité à part, plus tard, avec sa propre relecture | **(c)** : c'est un texte de tout le thème, validé en son temps (X6), hors du périmètre de L4. Revers : pendant un temps, le dossier 2 dit « surtout la fumée » et le refrain, sur la même carte imprimée, dit « la fumée ». |
+| 10 | **Les surfaces voisines** qui disent la même chose que le 4D ou l'inverse du dossier 4 : `vf-vague`, `vf-tentatives` (consultation), `IDEES_FAUSSES` n° 5, `fiche-envies-soir`, `docs/BRIEF_TABAC.md` (textes proposés en §C et §F) | (a) toutes, dans le même geste que le 4D ; (b) seulement `vf-tentatives` (contredite par F62) et `vf-vague` (même affirmation que le 4D) ; (c) aucune | **(a)** : sinon l'app et la consultation disent deux choses sur la durée d'une envie et sur les tentatives. Revers : le module « Idées reçues » de la consultation change, et `fiche-envies-soir` est encore « à revalider ». |
+| 11 | **Les trois chiffres affichés** : « environ 73 000 bouffées par an » (A5), « environ 7 000 substances, dont des dizaines cancérigènes » (B2), « sur 100 personnes… jusqu'à la moitié » (D2) | (a) les trois ; (b) aucun, en mots seulement (« des dizaines de milliers de bouffées », « des milliers de substances », « une grande partie ») ; (c) les deux premiers, pas « jusqu'à la moitié » | **(a)** : chacun est donné affichable par son rapport, et D2 est toujours suivi de ce que l'arrêt répare. Revers : D2 est l'écran qui peut faire fuir ; « 7 000 » coexiste avec « 4 000 » dans des pages françaises récentes (F15, F22). |
+| 12 | **Message de sécurité** (médicaments dont l'élimination change à l'arrêt, humeur très basse ; grossesse et infarctus ou AVC récent ; Q1 §5, Q2 §1) | (a) rien dans les dossiers (il est en L2) ; (b) un lien depuis les écrans A3 et A6 vers la section de L2 (`MEDICAMENTS_A_SIGNALER`, `SIGNES_URGENCE`) ; (c) un écran A8 : « Si vous prenez un traitement régulier, en particulier pour la santé mentale, prévenez votre médecin ou votre pharmacien que vous diminuez ou arrêtez. » [Q1 §5] et le 3114 | **(b)** : le message existe déjà, validé ou en cours de l'être, et le recopier ferait deux textes. Revers : un lien se voit moins qu'un écran ; le rapport le dit « indispensable sans soignant ». |
+| 13 | **La phrase sur le cancer du poumon pour qui diminue** : « Fumer beaucoup moins semble baisser le risque de cancer du poumon, mais moins qu'on ne l'imagine. » (Q3 §4) | (a) pas à l'écran (D6 actuel) ; (b) à l'écran D6, pour tous ; (c) seulement pour « je diminue » | **(a)** : c'est un bénéfice de santé de la diminution, observationnel, que la règle de L3 écarte. Revers : qui diminue n'entend que ce que la réduction ne fait pas pour sa santé ; le rapport juge la phrase honnête et non démotivante. |
+| 14 | **Entrées nouvelles pour les suggestions** (§I) : l'objectif hors de l'exception, « dossier déjà lu », et une règle nouvelle sur `cds-4` | (a) aucune : seules les lignes Sug-1 à Sug-8, sur des entrées existantes ; (b) (a) plus « dossier déjà lu », si l'issue 2 ou 3 du §H est retenue ; (c) (b) plus l'objectif et `cds-4` | **(b)** : ne plus proposer un dossier lu évite qu'il occupe la carte indéfiniment, et ne dit rien de plus de la personne. Revers : une entrée de plus dans une liste voulue fermée, et elle n'existe que si le quiz retient quelque chose. |
+| 15 | **Combien de tentatives** (écran F6) | (a) « Plusieurs tentatives sont parfois nécessaires » (ameli F61) ; (b) « Il faut souvent plusieurs essais » (Q1 §6) ; (c) « La plupart des ex-fumeurs ont essayé plusieurs fois avant d'y arriver » (Q4 §5) | **(a)** : la source française prime. Revers : « parfois » normalise moins l'échec que les rapports, qui s'appuient surtout sur des données américaines. |
+
+### Les phrases « sans source » (arbitrage n° 6)
+
+| # | Où | Phrase | Recommandation |
+| --- | --- | --- | --- |
+| 1 | A2 | « Toutes les trois se travaillent. » | Garder : reformulation d'une phrase soutenue pour deux composantes (Q1 §1 [1, 9]). |
+| 2 | §C, ligne 4 (`proposition`) | « Si l'envie revient, recommencez, ou essayez un autre D. » | Garder : consigne d'usage, n'avance aucun fait. |
+| 3 | §C, ligne 19 (fin de l'exercice) | « Si l'envie est encore là, vous pouvez recommencer. » | Garder : consigne d'usage. |
+| 4 | §E | La liste des valeurs (« Mes proches », « Ma liberté »…) | Suit l'arbitrage n° 2 : tombe si l'exercice est clos ou reporté. |
+| 5 | F0 | « Ce dossier parle de ce qui peut arriver pendant une tentative d'arrêt. » | Garder : phrase de présentation. |
+
+### Chiffres non affichables (tous écrans)
+
+- **Q1** : délais de retour des récepteurs (21 jours, 6-12 semaines, 2-3 mois de F5) ; durées précises
+  du manque ; taux de rechute (8 jours, 10 % à un an) ; « 30 tentatives » ; pourcentages de dopamine ;
+  tailles d'effet en santé mentale ; 8,6 % contre 15,2 % ; 70 % des fumeurs qui veulent arrêter ;
+  78 %, 60 %, 35 %.
+- **Q2** : nicotine par cigarette ; occupation des récepteurs (50 %, 88 %, 95 %) ; RR cardiovasculaires
+  (1,81, 1,38) ; « moins de 10 % » ; 31 % de la Lung Health Study ; RR 1,25, 1,27, 1,55 ; 13 % contre
+  16 % ; délais précis d'arrivée (7 à 30 s, 6 à 8 h…).
+- **Q3** : années de vie gagnées ; 62 % / 27 % ; « la moitié de l'excès de risque » ; RR et HR ; taux
+  des essais (23 % contre 13 %…) ; heures de la frise minute par minute.
+- **Q4** : 5 cigarettes du standard de Russell ; 31 % contre 12 % ; « plus de 50 % rechutent » ; 6,
+  30, 142 tentatives ; 3 à 5 % ; RR par traitement ; « 60 % d'anciens fumeurs ».
+- **Sources françaises** : 68 000 et 75 000 décès ; parts de cancers (20 %, 25 %, 81 %, 85-90 %) ;
+  « réduite de 20 à 25 ans » ; « 47 % » ; « 1 230 € ».
+
+### Qualité de la preuve, une ligne par dossier
+
+- **Dossier 1** : mécanismes solides (dépendance, conditionnement, émotions), modèle à trois
+  composantes pédagogique ; le message « pas un manque de volonté » jamais testé en essai.
+- **Dossier 2** : nicotine non cancérigène et fumée nocive, solide et concordant ; vitesse, modérée et
+  indirecte ; combinaison, certitude élevée pour l'arrêt ; saturation des récepteurs sous patch, non
+  démontrée.
+- **Dossier 3** : risques et bénéfices de l'arrêt, solides ; cadrage par les gains, avantage modeste ;
+  diminution, aucun bénéfice de santé à long terme démontré ; exercice des valeurs, nul en app.
+- **Dossier 4** : faux pas fréquent et lié à la rechute, solide ; garder son traitement, la preuve la
+  plus forte ; « n'efface pas le chemin fait », jamais testé ; analyse de la situation, sans effet
+  préventif démontré.
+- **Quiz** : effet de test robuste hors tabac ; jamais testé dans une app de sevrage.
+- **« 4D »** : avis d'experts ; activité physique brève, preuve élevée pour l'effet immédiat ; aucune
+  durée d'envie établie.
+
+### Ce qui reste à chercher (aucune nouvelle requête posée : chaque point attend ton accord)
+
+1. **Outil HAS « Les TNS en pratique »** : contrôler sur le PDF la phrase « une nicotinémie relativement
+   constante » (restitution d'un agent, S2 §2c) avant d'en faire la source de B6-b.
+2. **Tabac Info Service F14** : rouvrir au navigateur la page qui rattacherait infarctus et AVC à la
+   nicotine (attribution ambiguë), et F26 (« sans les stimuler » ou « sans stimuler fortement »).
+3. **Société francophone de tabacologie** : site injoignable pendant S2 ; sa position sur les trois
+   composantes et sur les récepteurs reste inconnue.
+4. **Nombre de tentatives en France** : le document de Santé publique France de 2013 (« en moyenne
+   quatre tentatives ») n'a pas été lu (S2) ; aucun chiffre ne serait de toute façon affiché.
