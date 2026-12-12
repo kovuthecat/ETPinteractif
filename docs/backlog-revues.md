@@ -29,3 +29,36 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
 - [ ] `PatientSubstituts.tsx` : `enLettres` et le tableau `entrees` pour de simples sous-titres (libellés fixes plus simples) · modèle: Sonnet, effort: low
 - [ ] Données abîmées : `changerObjectif` sans `dateArret` (S6), id de phrase `p${ecrites}` en collision (S7), `ZONES_PAR_ECHEANCE` cassé par une échéance renommée (S5, throw explicite) · modèle: Sonnet, effort: low
 - [ ] `useSourcesIndicateurs` relit défis et motivations à chaque rendu sans abonnement ; `enEuros` (`victoires.ts`) peut afficher « 12,00 € » pour 12,996 ; `CarteEnvies`/`DeclarerDepot` à sortir de `MesVictoires.tsx` ; `veille()` de `RepereDiminue` à mutualiser · modèle: Sonnet, effort: low
+
+## Revue du plan P10 (clos 2026-12-12) — 0 bloquant, mineurs déplacés de TASKS.md le 2026-12-13
+- [ ] `src/patient/monCompagnon/dessins/details.tsx:184` : `PASTILLES` recopie en dur les valeurs oklch des classes `teinte*` de `dessins.module.css`, sans test qui les rapproche ; risque de dérive si une teinte change · modèle: Sonnet, effort: low
+- [ ] `src/patient/progression/CarteNiveau.tsx` : deux chemins (points affichés / masqués) répètent l'enchaînement réglage + ligne de choix, factorisable ; `EcranCompagnon.tsx` : `PHRASE_CHANGER` porte un `// à revalider (Thibault)` · modèle: Sonnet, effort: low
+
+## Revue du plan P8 (clos 2026-12-12) — 0 bloquant, mineurs déplacés de TASKS.md le 2026-12-13
+- [ ] Planche 5-A : la légende « La carte, à la place de la carte de suivi (niveau 1) » est inexacte, la carte de suivi reste au-dessus (`design/maquettes/compagnon.html:1008`) · modèle: Haiku, effort: low
+- [ ] Maquette : le bloc « duo + carte de suivi + barre d'onglets » est recopié à la main une quarantaine de fois (planches 5 à 9) — à factoriser seulement si la maquette doit encore changer · modèle: Haiku, effort: low
+- [ ] Planche 7 (cigarette notée) : l'ordre « carte de niveau puis saisie » est une proposition de mise en page, à confirmer au plan du code · modèle: Sonnet, effort: low
+- [ ] Collision de nom : `src/patient/compagnon/` désigne déjà la carte « À lire aujourd'hui », à trancher au plan du code · modèle: Sonnet, effort: low
+- [ ] N1 non joué sur la page publiée : l'in-app n'a affiché que la connexion, contrôle fait sur la source locale · env: Desktop · modèle: Haiku, effort: low
+- [ ] Lien d'Artifact noté dans `docs/patient/BRIEF.md` non vérifié par la revue (aucun accès) · modèle: Haiku, effort: low
+
+## Revue du plan P6 (clos 2026-12-11) — mineurs déplacés de TASKS.md le 2026-12-13
+- [ ] `docs/patient/L3-tenir.md` l. 228-236 : l'exemple d'économies fixe « par mois » alors que la ligne suivante renvoie le mode de calcul au plan du code ; retour à la ligne l. 232-233 décousu · modèle: Sonnet, effort: low
+- [ ] `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` l. 1b : le verdict « identique » de la ligne 1 an ne porte que sur l'infarctus ; un verdict par phrase serait plus net · modèle: Sonnet, effort: low
+- [ ] Q2 OpenEvidence (`docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md`) ne répond pas aux sous-questions 3 (entourage), 4 (tabac à rouler), 5 (SFT et HAS sous substituts) ; la 2 n'a qu'une synthèse. Requête complémentaire à décider, ou ne pas citer ces points · modèle: Sonnet, effort: low
+
+## Revue du plan P9 (clos 2026-12-12) — mineurs déplacés de TASKS.md le 2026-12-13
+- [ ] `docs/patient/BRIEF.md` l. 146 : la ligne du lien de la maquette du compagnon s'allonge à chaque republication (S1-S7 et liste des animations) et ne porte plus de date de version distincte (« republiée le 2026-12-12 » trois fois de suite) ; à resserrer, avec la date et l'heure de la dernière version · modèle: Sonnet, effort: low
+- [ ] `design/maquettes/compagnon.html` l. 268-274 : le commentaire d'en-tête du bloc des animations a une ligne plus longue que les autres après réécriture ; cosmétique · modèle: Sonnet, effort: low
+
+## Revue du plan P11 (clos 2026-12-13) — mineurs versés
+- [ ] `VagueCraving.tsx:~265` : « L'exercice dure 3 minutes. » en dur alors que `DUREE_EXERCICE` existe ; `:~150` et `MinuteurGuide.tsx:59` : `useEffect` à dépendances vides qui lisent `formeApp` / `departDirect` (fragile si la prop devient dynamique) · modèle: Sonnet, effort: low
+- [ ] `outils-interactifs/` : la prop `formeApp` multiplie les branches dans six composants partagés (dette de lisibilité) ; `MesMotivations.tsx:~118` : une raison libre ne se modifie pas, seulement se retire, sans confirmation (choix D45 de la maquette) · modèle: Sonnet, effort: medium
+- [ ] `src/patient/dossiers/etat.ts:50` : un dossier retiré du registre puis rétabli perd sa date de lecture ; `useDossiersLus.ts` sans test propre · modèle: Sonnet, effort: low
+- [ ] `controleDossiers.ts` : la règle « étiquette sur la personne » est une regex unique très longue, à scinder en interdits nommés · modèle: Sonnet, effort: low
+- [ ] `src/patient/tests/moteur.ts` : `fichesMisesEnAvant` et le champ `fiches` des règles sont vides partout (à confirmer ou retirer) ; `PatientSubstituts.tsx` : `lireConfianceEtCarnet` duplique `Compagnon.lirePropositions` · modèle: Sonnet, effort: low
+- [ ] Tests fragiles : `rendu.test.tsx` lit le CSS par `process.getBuiltinModule` avec un cast ; les tests des correctifs CSS/scroll de S16 lisent la source par regex (la forme, pas le rendu) ; `PatientSituations.module.css:703` : sélecteur `[aria-label$='(saisie libre)']` couplé au libellé de `PlansSiAlors.tsx` · modèle: Sonnet, effort: low
+- [ ] `docs/patient/L4-apprendre.md` : justification de Sug-7 / Sug-8 (« reste proposée en premier ») contredit les règles d'application ; ligne de statut l. 10 trop longue ; le dossier 3 n'est proposé par aucune règle (choix posé, à confirmer) ; écrans des dossiers 3 et 4 relus par sondage seulement à la revue de S4 · modèle: Sonnet, effort: low
+- [ ] `docs/patient/revue-outils-2026-12.md` : la numérotation saute D21 et D33 ; deux minuteurs (Bouger, Surfer) non attendus jusqu'au terme ; `sources-documentaires-L4.md:14` : l'ancrage F14 contredit F16, F23 et F9, ne pas s'en servir avant de rouvrir la page · modèle: Sonnet, effort: low
+- [ ] Maquettes : `outils-patient.html:1349`, script de copie sans garde sur `textarea.rem` ; publication en Artifact des deux maquettes non vérifiée par les revues ; prompt OpenEvidence L4, cadre répété en tête de chaque requête (voulu) · modèle: Haiku, effort: low
+- [ ] `plans/P11/index.md` : libellés aux anciens titres (« Risques et bénéfices », « Faux pas et rechute ») ; les titres retenus sont « Ce que l'arrêt répare » et « Un écart, et après ? » (sans effet, plan clos)
