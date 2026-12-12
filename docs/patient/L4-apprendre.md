@@ -1254,3 +1254,40 @@ chose, et change si ta réponse diffère.
    composantes et sur les récepteurs reste inconnue.
 4. **Nombre de tentatives en France** : le document de Santé publique France de 2013 (« en moyenne
    quatre tentatives ») n'a pas été lu (S2) ; aucun chiffre ne serait de toute façon affiché.
+
+---
+
+## Réponses de relecture — gate G1 du 2026-12-12 (Thibault)
+
+> Dictées dans la conversation d'orchestration de P11 et déposées telles quelles : **à intégrer par
+> S5**. Aucune section ci-dessus n'a encore été réécrite d'après elles.
+
+### Les 15 arbitrages
+
+| # | Décision |
+| --- | --- |
+| 1 | **(b)** B6-b, à-coups contre continu. La phrase HAS « une nicotinémie relativement constante » reste à contrôler sur le PDF ; si elle n'y est pas, B6-b tient sur Q2 §2 [26]. |
+| 2 | **(c)** l'exercice des valeurs est clos. |
+| 3 | **(c)** place réservée, **non figée** : à juger sur la maquette (S6), le cas où le dossier chasse `fiche-confiance` chez une personne à confiance basse étant à montrer. |
+| 4 | **(b)** Mon profil non étendu. |
+| 5 | **1 (a), 2 (a), 3 (b), 4 (b), « les habitudes »**. « Répare » est gardé (titre 3 (b) et écran D5) : peu engageant et plus motivant. |
+| 6 | Garder les phrases sans source n° 1, 2, 3 et 5 ; la n° 4 tombe avec l'arbitrage n° 2. |
+| 7 | **(b)** la phrase de `IDEES_FAUSSES` est remplacée par le texte du §B. |
+| 8 | **(a)** le tableau du « 4D » en bloc. |
+| 9 | **(c)** le refrain du thème est traité à part, plus tard : à inscrire dans `TASKS.md`. |
+| 10 | **(a)** toutes les surfaces voisines, dans le même geste que le 4D. |
+| 11 | **(a)** les trois chiffres, **avec une correction de forme sur D2** : « jusqu'à la moitié » ne se dessine pas sur un pictogramme de 100 silhouettes. Soit écrire « environ une sur deux » (la HAS écrit « un fumeur sur deux », F24), soit renoncer au pictogramme : à trancher avant la maquette. |
+| 12 | **(b) étendu** : le lien vers la section de sécurité de L2 part de A3 et A6, **et aussi du dossier 2** (écran B5 ou B7), où jouent la grossesse et l'infarctus ou l'AVC récent. |
+| 13 | **(a)** pas de phrase sur le cancer du poumon pour qui diminue. |
+| 14 | **(b)** « dossier déjà lu » seulement, si l'issue 2 ou 3 du §H est retenue. |
+| 15 | **(a)** « Plusieurs tentatives sont parfois nécessaires ». |
+
+### Hors arbitrages
+
+- **B3** : la phrase « Elle a tout de même des effets : elle accélère le cœur et fait monter la
+  tension. » est à **rattacher à « beaucoup moins que fumer »** (elle ne doit pas, lue seule, détourner
+  du patch).
+- **D6** : « avaler presque autant de fumée qu'avant » est à vérifier sur F44 et F48 avant de garder
+  « presque autant » (la compensation est en général partielle).
+- **Quiz** : le détail des 16 questions n'a pas fait l'objet d'une réponse propre dans cette relecture.
+- Les citations françaises reprises mot pour mot restent à revérifier au navigateur.
