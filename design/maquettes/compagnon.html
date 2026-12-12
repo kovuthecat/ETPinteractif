@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le compagnon, dessins et écrans</title>
-<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite) dessinées en aplats doux, deux compagnons par famille, cinq stades de croissance à taille égale, un catalogue de huit détails par famille à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon et « Plus tard », sa place en tête de l'accueil, l'annonce sobre d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours chiffres masqués et le message quand tous les détails sont choisis. À l'écran, le compagnon bouge selon sa nature : l'être vivant respire, la plante ondule sur sa tige, la forme pulse. Les neuf choix sont tranchés ; on ajoute ses remarques, puis on les copie sous forme de texte.">
+<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite) dessinées en aplats doux, deux compagnons par famille, cinq stades de croissance à taille égale, un catalogue de huit détails par famille à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon et « Plus tard », sa place en tête de l'accueil, l'annonce sobre d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours chiffres masqués et le message quand tous les détails sont choisis. À l'écran, le compagnon bouge selon sa nature : l'être vivant respire, la tige de la plante ondule sur sa terre immobile, la forme pulse. Les neuf choix sont tranchés ; on ajoute ses remarques, puis on les copie sous forme de texte.">
 <style>
 /* Mise en page et styles repris de design/maquettes/L3-tenir-ajouts.html (mêmes jetons, même pile de
    polices système, rien n'est chargé depuis le réseau). Ajouts propres au compagnon en fin de feuille. */
@@ -265,10 +265,10 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 .ecrans .paire { flex: 1 1 260px; max-width: 320px; min-width: 0; }
 
 /* --- animations passives, une par famille (demande du 2026-12-12, reprise le même jour) ---
-   Un compagnon bouge comme sa nature : l'être vivant respire, la plante ondule sur sa tige, la forme
-   pulse. Posées sur le <svg> du compagnon de la personne (classes .anime-vivant, .anime-plante,
-   .anime-abstrait), jamais sur les choix ni sur les planches de dessins. Chaque famille a ses propres
-   images clés. Deux propriétés distinctes, scale et rotate, pour que deux mouvements se composent
+   Un compagnon bouge comme sa nature : l'être vivant respire, la tige de la plante ondule (sa terre
+   et ses racines restent fixes), la forme pulse. Posées sur le <svg> du compagnon de la personne
+   (classes .anime-vivant, .anime-plante, .anime-abstrait), jamais sur les choix ni sur les planches
+   de dessins. Chaque famille a ses propres images clés. Deux propriétés distinctes, scale et rotate, pour que deux mouvements se composent
    au lieu de s'écraser (deux animations de transform ne garderaient que la dernière).
    Plafonds : 3 % d'échelle, 4 degrés de rotation. */
 
@@ -287,16 +287,28 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
   animation: vivant-respire 4s ease-in-out infinite, vivant-balance 6s ease-in-out infinite;
 }
 
-/* Plante : elle ne respire pas ; elle ondule lentement depuis le pied de sa tige (2,5 degrés de
-   chaque côté, en 7 s). Le pivot est là où la tige sort de la terre : la fleur, en haut, va plus
-   loin que les feuilles du bas, et la terre bouge à peine. */
+/* Plante : elle ne respire pas ; seule sa tige ondule, lentement, depuis son pied (2,5 degrés de
+   chaque côté, en 7 s) : la fleur, en haut, va plus loin que les feuilles du bas. La terre en coupe
+   et les racines ne bougent pas : la plante reste ancrée. Ce qui bouge est le groupe .plante-tige de
+   chaque symbole de plante (tige, tronc, branches, feuilles, fleurs, graine ou gland) ; un détail
+   posé sur la tige (le ruban) est mis dans un groupe .plante-tige à côté du <use>.
+   Le groupe vit dans le symbole, donc dans la copie que fait chaque <use> : un sélecteur
+   « .anime-plante .plante-tige » n'y atteint pas sûrement. Le svg animé passe le mouvement par une
+   variable, qui, elle, s'hérite à travers <use> (comme les teintes) ; ailleurs (planches de dessins,
+   choix), la variable est absente et la plante est immobile.
+   Pivot : le pied de la tige, là où elle sort de la terre, (32, 46) dans la boîte 64 × 64 ;
+   transform-box: view-box rapporte ces pixels à la boîte du dessin, pas à celle du groupe. */
 @keyframes plante-ondule {
   0%, 100% { rotate: -2.5deg; }
   50% { rotate: 2.5deg; }
 }
 .cmp.anime-plante {
-  transform-origin: 50% 72%;
-  animation: plante-ondule 7s ease-in-out infinite;
+  --plante-ondule: plante-ondule 7s ease-in-out infinite;
+}
+.plante-tige {
+  transform-box: view-box;
+  transform-origin: 32px 46px;
+  animation: var(--plante-ondule, none);
 }
 
 /* Forme abstraite : une pulsation, sans balancement ni rotation. Elle grandit de 3 % et s'éclaircit
@@ -312,7 +324,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 
 /* Moins de mouvement demandé dans les réglages du système : le compagnon se tient immobile. */
 @media (prefers-reduced-motion: reduce) {
-  .cmp.anime-vivant, .cmp.anime-plante, .cmp.anime-abstrait { animation: none; }
+  .cmp.anime-vivant, .cmp.anime-abstrait, .plante-tige { animation: none; }
 }
 </style>
 </head>
@@ -511,125 +523,152 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 
   <!-- ===== Plante, premier compagnon : une pousse qui fleurit, stades 1 à 5 ===== -->
   <!-- La terre, en coupe, est la même à chaque stade : on voit les racines s'y ancrer. -->
+  <!-- Dans les dix symboles de plante, ce qui sort de terre (graine ou gland, tige, tronc, branches,
+       feuilles, fleurs) est dans un <g class="plante-tige"> : seul ce groupe ondule ; la terre et
+       les racines, hors du groupe, restent fixes. -->
   <!-- s1 : une grosse graine posée dans la terre, qui germe : une première racine, une première feuille. -->
   <symbol id="c-plante-b-s1" viewBox="0 0 64 64">
-    <path d="M32 22C40 22 44 32 44 40C44 48 39 53 32 53C25 53 20 48 20 40C20 32 24 22 32 22Z" style="fill:var(--pla-3)"/>
-    <ellipse cx="27" cy="34" rx="2.4" ry="5" fill="#fff" opacity="0.35"/>
+    <g class="plante-tige">
+      <path d="M32 22C40 22 44 32 44 40C44 48 39 53 32 53C25 53 20 48 20 40C20 32 24 22 32 22Z" style="fill:var(--pla-3)"/>
+      <ellipse cx="27" cy="34" rx="2.4" ry="5" fill="#fff" opacity="0.35"/>
+    </g>
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 50Q30 54 31.5 58" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 22.5Q31.5 16 36 12.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M36 12.5Q39 6.5 45.5 7Q43 13.5 36 12.5Z" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M32 22.5Q31.5 16 36 12.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M36 12.5Q39 6.5 45.5 7Q43 13.5 36 12.5Z" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s2 : les racines s'ancrent, deux larges feuilles s'ouvrent. -->
   <symbol id="c-plante-b-s2" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V57M32 49Q25 51 20 56.5M32 49Q39 51 44 56.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 46V26" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32 31Q19 33 10 21Q24 14 32 31Z" style="fill:var(--pla-1)"/>
-    <path d="M32 28Q45 30 54 18Q40 11 32 28Z" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M32 46V26" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 31Q19 33 10 21Q24 14 32 31Z" style="fill:var(--pla-1)"/>
+      <path d="M32 28Q45 30 54 18Q40 11 32 28Z" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s3 : une tige, quatre feuilles en quinconce. -->
   <symbol id="c-plante-b-s3" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28 55 26.5 58.5M32 53Q36 55 37.5 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 46C32 36 31 22 32 8" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32 40Q22 41 15.5 31.5Q28 28.5 32 40Z" style="fill:var(--pla-1)"/>
-    <path d="M32 32Q42 33 48.5 23.5Q36 20.5 32 32Z" style="fill:var(--pla-2)"/>
-    <path d="M32 24Q24 25 19.5 17Q29 14.5 32 24Z" style="fill:var(--pla-1)"/>
-    <path d="M32 16Q38.5 16.5 42 10Q34 8 32 16Z" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M32 46C32 36 31 22 32 8" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 40Q22 41 15.5 31.5Q28 28.5 32 40Z" style="fill:var(--pla-1)"/>
+      <path d="M32 32Q42 33 48.5 23.5Q36 20.5 32 32Z" style="fill:var(--pla-2)"/>
+      <path d="M32 24Q24 25 19.5 17Q29 14.5 32 24Z" style="fill:var(--pla-1)"/>
+      <path d="M32 16Q38.5 16.5 42 10Q34 8 32 16Z" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s4 : les feuilles s'élargissent, un bouton fermé au sommet. -->
   <symbol id="c-plante-b-s4" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5M24.5 52Q21 52.5 18.5 54" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 46C32 34 30.5 21 32 12" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32 41Q19 42 12 31Q27 27.5 32 41Z" style="fill:var(--pla-1)"/>
-    <path d="M32 34Q45 35 52 25Q37 21 32 34Z" style="fill:var(--pla-2)"/>
-    <path d="M32 27Q22 28 16 19Q28 16 32 27Z" style="fill:var(--pla-1)"/>
-    <path d="M32 20Q41 20.5 46 13Q36 10 32 20Z" style="fill:var(--pla-2)"/>
-    <path d="M32 13.5C27.5 11.5 28 4.5 32 2.5C36 4.5 36.5 11.5 32 13.5Z" style="fill:var(--pla-3)"/>
-    <path d="M28.5 11.5Q32 15.5 35.5 11.5Q32 13.5 28.5 11.5Z" style="fill:var(--pla-1)"/>
+    <g class="plante-tige">
+      <path d="M32 46C32 34 30.5 21 32 12" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 41Q19 42 12 31Q27 27.5 32 41Z" style="fill:var(--pla-1)"/>
+      <path d="M32 34Q45 35 52 25Q37 21 32 34Z" style="fill:var(--pla-2)"/>
+      <path d="M32 27Q22 28 16 19Q28 16 32 27Z" style="fill:var(--pla-1)"/>
+      <path d="M32 20Q41 20.5 46 13Q36 10 32 20Z" style="fill:var(--pla-2)"/>
+      <path d="M32 13.5C27.5 11.5 28 4.5 32 2.5C36 4.5 36.5 11.5 32 13.5Z" style="fill:var(--pla-3)"/>
+      <path d="M28.5 11.5Q32 15.5 35.5 11.5Q32 13.5 28.5 11.5Z" style="fill:var(--pla-1)"/>
+    </g>
   </symbol>
   <!-- s5 : la plante déployée, deux branches, une fleur ouverte. -->
   <symbol id="c-plante-b-s5" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 46C32 34 31 24 32 13" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32 34Q25 30 21 22.5M32 30Q39 26 43 18.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M32 42Q19 43 11 33Q27 29 32 42Z" style="fill:var(--pla-1)"/>
-    <path d="M32 39Q45 40 53 31Q38 26 32 39Z" style="fill:var(--pla-2)"/>
-    <path d="M21 23Q13 23 8.5 16Q18 13.5 21 23Z" style="fill:var(--pla-2)"/>
-    <path d="M43 19Q51 19 55.5 12Q46 9.5 43 19Z" style="fill:var(--pla-1)"/>
-    <g style="fill:var(--pla-3)">
-      <ellipse cx="32" cy="4.8" rx="3" ry="4.2"/>
-      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(72 32 9.5)"/>
-      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(144 32 9.5)"/>
-      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(216 32 9.5)"/>
-      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(288 32 9.5)"/>
+    <g class="plante-tige">
+      <path d="M32 46C32 34 31 24 32 13" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 34Q25 30 21 22.5M32 30Q39 26 43 18.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M32 42Q19 43 11 33Q27 29 32 42Z" style="fill:var(--pla-1)"/>
+      <path d="M32 39Q45 40 53 31Q38 26 32 39Z" style="fill:var(--pla-2)"/>
+      <path d="M21 23Q13 23 8.5 16Q18 13.5 21 23Z" style="fill:var(--pla-2)"/>
+      <path d="M43 19Q51 19 55.5 12Q46 9.5 43 19Z" style="fill:var(--pla-1)"/>
+      <g style="fill:var(--pla-3)">
+        <ellipse cx="32" cy="4.8" rx="3" ry="4.2"/>
+        <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(72 32 9.5)"/>
+        <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(144 32 9.5)"/>
+        <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(216 32 9.5)"/>
+        <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(288 32 9.5)"/>
+      </g>
+      <circle cx="32" cy="9.5" r="2.6" style="fill:var(--pla-2)"/>
     </g>
-    <circle cx="32" cy="9.5" r="2.6" style="fill:var(--pla-2)"/>
   </symbol>
 
   <!-- ===== Plante, second compagnon : un jeune arbre, stades 1 à 5 ===== -->
   <!-- s1 : un gland coiffé de sa cupule, une racine en terre, une pousse à deux feuilles. -->
   <symbol id="c-plante2-b-s1" viewBox="0 0 64 64">
-    <path d="M32 21C39.5 21 43.5 29 43.5 37C43.5 45.5 38.5 51 32 51C25.5 51 20.5 45.5 20.5 37C20.5 29 24.5 21 32 21Z" style="fill:var(--pla-3)"/>
-    <path d="M18.5 29.5C18.5 21.5 24.5 17 32 17C39.5 17 45.5 21.5 45.5 29.5Z" style="fill:var(--cmp-racine)"/>
-    <g style="fill:var(--cmp-terre)" opacity="0.7">
-      <circle cx="25" cy="25.5" r="1.3"/><circle cx="31" cy="23.5" r="1.3"/><circle cx="37" cy="24" r="1.3"/>
-      <circle cx="28" cy="27.8" r="1.3"/><circle cx="34" cy="27.8" r="1.3"/><circle cx="40" cy="27.5" r="1.3"/>
-      <circle cx="22" cy="28" r="1.3"/>
+    <g class="plante-tige">
+      <path d="M32 21C39.5 21 43.5 29 43.5 37C43.5 45.5 38.5 51 32 51C25.5 51 20.5 45.5 20.5 37C20.5 29 24.5 21 32 21Z" style="fill:var(--pla-3)"/>
+      <path d="M18.5 29.5C18.5 21.5 24.5 17 32 17C39.5 17 45.5 21.5 45.5 29.5Z" style="fill:var(--cmp-racine)"/>
+      <g style="fill:var(--cmp-terre)" opacity="0.7">
+        <circle cx="25" cy="25.5" r="1.3"/><circle cx="31" cy="23.5" r="1.3"/><circle cx="37" cy="24" r="1.3"/>
+        <circle cx="28" cy="27.8" r="1.3"/><circle cx="34" cy="27.8" r="1.3"/><circle cx="40" cy="27.5" r="1.3"/>
+        <circle cx="22" cy="28" r="1.3"/>
+      </g>
     </g>
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 50Q33.5 54 31.5 58M32 53Q35.5 55 37 57.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 17.5V11" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="27" cy="9.5" rx="5" ry="3" transform="rotate(20 27 9.5)" style="fill:var(--pla-1)"/>
-    <ellipse cx="37" cy="9.5" rx="5" ry="3" transform="rotate(-20 37 9.5)" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M32 17.5V11" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="27" cy="9.5" rx="5" ry="3" transform="rotate(20 27 9.5)" style="fill:var(--pla-1)"/>
+      <ellipse cx="37" cy="9.5" rx="5" ry="3" transform="rotate(-20 37 9.5)" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s2 : une jeune tige de bois, trois feuilles rondes, des racines qui s'étendent. -->
   <symbol id="c-plante2-b-s2" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V57M32 49Q26 51 21 56M32 49Q38 51 43 56" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 46V20M32 34L41 26M32 39L23 31" fill="none" style="stroke:var(--cmp-racine)" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="32" cy="15" r="8" style="fill:var(--pla-1)"/>
-    <circle cx="44" cy="22" r="6.5" style="fill:var(--pla-2)"/>
-    <circle cx="20" cy="27" r="6.5" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M32 46V20M32 34L41 26M32 39L23 31" fill="none" style="stroke:var(--cmp-racine)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="15" r="8" style="fill:var(--pla-1)"/>
+      <circle cx="44" cy="22" r="6.5" style="fill:var(--pla-2)"/>
+      <circle cx="20" cy="27" r="6.5" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s3 : un petit arbre, une couronne ronde. -->
   <symbol id="c-plante2-b-s3" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28.5 55 27 58.5M32 53Q35.5 55 37 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M29.5 46L30.5 30H33.5L34.5 46Z" style="fill:var(--cmp-racine)"/>
-    <circle cx="32" cy="22" r="16" style="fill:var(--pla-1)"/>
-    <circle cx="26" cy="17" r="8" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M29.5 46L30.5 30H33.5L34.5 46Z" style="fill:var(--cmp-racine)"/>
+      <circle cx="32" cy="22" r="16" style="fill:var(--pla-1)"/>
+      <circle cx="26" cy="17" r="8" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s4 : le tronc s'épaissit, deux branches portent une couronne en trois masses. -->
   <symbol id="c-plante2-b-s4" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M28.5 46L30 28H34L35.5 46Z" style="fill:var(--cmp-racine)"/>
-    <path d="M32 35L22 27M32 32L42 25" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="19" cy="24" r="11" style="fill:var(--pla-1)"/>
-    <circle cx="45" cy="22" r="11" style="fill:var(--pla-1)"/>
-    <circle cx="32" cy="15" r="12.5" style="fill:var(--pla-2)"/>
+    <g class="plante-tige">
+      <path d="M28.5 46L30 28H34L35.5 46Z" style="fill:var(--cmp-racine)"/>
+      <path d="M32 35L22 27M32 32L42 25" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="19" cy="24" r="11" style="fill:var(--pla-1)"/>
+      <circle cx="45" cy="22" r="11" style="fill:var(--pla-1)"/>
+      <circle cx="32" cy="15" r="12.5" style="fill:var(--pla-2)"/>
+    </g>
   </symbol>
   <!-- s5 : une couronne pleine et ronde, piquée de fleurs. -->
   <symbol id="c-plante2-b-s5" viewBox="0 0 64 64">
     <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
     <path d="M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M27.5 46Q29.5 38 30 28H34Q34.5 38 36.5 46Z" style="fill:var(--cmp-racine)"/>
-    <circle cx="17" cy="27" r="10" style="fill:var(--pla-1)"/>
-    <circle cx="47" cy="27" r="10" style="fill:var(--pla-1)"/>
-    <circle cx="24" cy="14" r="11" style="fill:var(--pla-2)"/>
-    <circle cx="40" cy="13" r="11" style="fill:var(--pla-2)"/>
-    <circle cx="32" cy="24" r="12" style="fill:var(--pla-1)"/>
-    <g style="fill:var(--pla-3)">
-      <circle cx="19" cy="24" r="2.2"/>
-      <circle cx="28" cy="10" r="2.2"/>
-      <circle cx="43" cy="11" r="2.2"/>
-      <circle cx="37" cy="27" r="2.2"/>
-      <circle cx="46" cy="30" r="2.2"/>
-      <circle cx="25" cy="30" r="2.2"/>
+    <g class="plante-tige">
+      <path d="M27.5 46Q29.5 38 30 28H34Q34.5 38 36.5 46Z" style="fill:var(--cmp-racine)"/>
+      <circle cx="17" cy="27" r="10" style="fill:var(--pla-1)"/>
+      <circle cx="47" cy="27" r="10" style="fill:var(--pla-1)"/>
+      <circle cx="24" cy="14" r="11" style="fill:var(--pla-2)"/>
+      <circle cx="40" cy="13" r="11" style="fill:var(--pla-2)"/>
+      <circle cx="32" cy="24" r="12" style="fill:var(--pla-1)"/>
+      <g style="fill:var(--pla-3)">
+        <circle cx="19" cy="24" r="2.2"/>
+        <circle cx="28" cy="10" r="2.2"/>
+        <circle cx="43" cy="11" r="2.2"/>
+        <circle cx="37" cy="27" r="2.2"/>
+        <circle cx="46" cy="30" r="2.2"/>
+        <circle cx="25" cy="30" r="2.2"/>
+      </g>
     </g>
   </symbol>
 
@@ -872,7 +911,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <span class="num">App patient « Sans filtre » · le compagnon, dessins et écrans</span>
     <h1>Neuf choix pour le compagnon : ses dessins, puis sa place dans l'app</h1>
     <p class="lede">La décision du 12 décembre donne à la personne un compagnon qu'elle choisit et qui grandit avec ses niveaux. Elle laisse à cette maquette le style des dessins, le nombre de compagnons par famille, la taille du catalogue de détails, la place du compagnon à l'écran et trois propositions de Claude. Les planches 1 à 4 dessinent le compagnon ; les planches 5 à 9 le posent dans les écrans de l'app, tels qu'ils sont codés aujourd'hui.</p>
-    <p>Les neuf planches portent les choix tranchés le 2026-12-12 : sur chacune, une seule variante, déjà cochée. Les planches 1 à 4 montrent les dessins ; les planches 5 à 9, les écrans où le compagnon vit : la carte qui le propose et « Plus tard », sa place en tête d'Aujourd'hui, l'annonce sobre d'un niveau, Mon parcours chiffres masqués, et le message quand tous les détails sont choisis. Sur les écrans, <b>le compagnon de la personne bouge doucement, selon sa nature</b> : l'être vivant respire, la plante ondule sur sa tige, la forme pulse, en permanence ; il se tient immobile si le téléphone demande moins de mouvement. Ajoutez vos remarques, puis copiez-les en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
+    <p>Les neuf planches portent les choix tranchés le 2026-12-12 : sur chacune, une seule variante, déjà cochée. Les planches 1 à 4 montrent les dessins ; les planches 5 à 9, les écrans où le compagnon vit : la carte qui le propose et « Plus tard », sa place en tête d'Aujourd'hui, l'annonce sobre d'un niveau, Mon parcours chiffres masqués, et le message quand tous les détails sont choisis. Sur les écrans, <b>le compagnon de la personne bouge doucement, selon sa nature</b> : l'être vivant respire, la tige de la plante ondule sur sa terre immobile, la forme pulse, en permanence ; il se tient immobile si le téléphone demande moins de mouvement. Ajoutez vos remarques, puis copiez-les en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
     <div class="cadre">
       Ce qui est tenu pour acquis dans toutes les variantes (décision du 2026-12-12) :
       <ul>
@@ -891,7 +930,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
         <li>il <b>ne régresse jamais</b> et n'a jamais l'air triste ni affaibli ; il ne réagit ni à une cigarette notée, ni à une absence, ni à un changement d'objectif ; <b>rien n'est verrouillé derrière un niveau</b>, sauf son apparence ; aucune série de jours, aucun point perdu ;</li>
         <li><b>le niveau suit la personne</b> : changer de compagnon montre le nouveau au stade déjà atteint, et les détails choisis pour l'ancien restent gardés pour un retour ;</li>
         <li><b>pas de cinquième onglet</b> : tout tient dans Aujourd'hui, Mes outils et Mon parcours ; l'ordre des cartes d'Aujourd'hui est celui de l'app (les deux gestes, les repères, l'annonce, la carte de suivi, le point du jour, « À lire aujourd'hui », la question), avec le compagnon <b>en tête, entre les deux gestes et les repères</b> (planche 6) ;</li>
-        <li><b>chaque famille a son mouvement, toujours passif</b> (sans clic, sans son, sans texte) : <b>l'être vivant respire</b> (le dessin se gonfle de 3 % puis revient, en 4 secondes) et se balance à peine sur ses pieds (un degré de chaque côté, en 6 secondes) ; <b>la plante ondule</b> depuis le pied de sa tige, lentement (deux degrés et demi de chaque côté, en 7 secondes), la fleur va plus loin que les feuilles du bas, et elle ne respire pas ; <b>la forme pulse</b> (elle grandit de 3 % et s'éclaircit un peu, puis revient, en 3 secondes), sans se balancer ; tous s'arrêtent si la personne a demandé moins de mouvement dans les réglages de son téléphone ;</li>
+        <li><b>chaque famille a son mouvement, toujours passif</b> (sans clic, sans son, sans texte) : <b>l'être vivant respire</b> (le dessin se gonfle de 3 % puis revient, en 4 secondes) et se balance à peine sur ses pieds (un degré de chaque côté, en 6 secondes) ; <b>la plante ondule</b> depuis le pied de sa tige, lentement (deux degrés et demi de chaque côté, en 7 secondes), la fleur va plus loin que les feuilles du bas ; seules la tige et ce qu'elle porte bougent : la terre et les racines restent fixes, la plante reste ancrée, et elle ne respire pas ; <b>la forme pulse</b> (elle grandit de 3 % et s'éclaircit un peu, puis revient, en 3 secondes), sans se balancer ; tous s'arrêtent si la personne a demandé moins de mouvement dans les réglages de son téléphone ;</li>
         <li>chiffres d'exemple, ceux de la maquette des ajouts : arrêt le 28 novembre (13 jours) ; pour qui diminue, 15 par jour au départ, 9 cette semaine ; niveau 3 à 86 points, puis les seuils de l'app (175, 350, puis tous les 250 points).</li>
       </ul>
     </div>
@@ -1242,7 +1281,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 7 · les moments</span>
       <h2>Comment le compagnon se montre-t-il aux moments qui comptent ?</h2>
-      <p class="contrainte">Trois moments, avec la plante : un passage de niveau entre 1 et 5 ; après le niveau 5, le choix d'un détail parmi trois, puis la ligne qui dit le détail choisi ; le soir d'une cigarette notée. Les phrases de l'app sont reprises telles quelles. <b>L'annonce reste dans la carte d'annonce existante</b>, sans écran nouveau : le titre « Niveau N », la phrase des gestes, et rien de plus qu'une ligne sur le détail choisi. Après une cigarette, rien ne change : <b>le compagnon est le même dessin qu'avant</b>, il bouge comme les autres jours (la plante ondule sur sa tige) ; il ne baisse pas la tête, ne pâlit pas, ne perd rien.</p>
+      <p class="contrainte">Trois moments, avec la plante : un passage de niveau entre 1 et 5 ; après le niveau 5, le choix d'un détail parmi trois, puis la ligne qui dit le détail choisi ; le soir d'une cigarette notée. Les phrases de l'app sont reprises telles quelles. <b>L'annonce reste dans la carte d'annonce existante</b>, sans écran nouveau : le titre « Niveau N », la phrase des gestes, et rien de plus qu'une ligne sur le détail choisi. Après une cigarette, rien ne change : <b>le compagnon est le même dessin qu'avant</b>, il bouge comme les autres jours (la tige de la plante ondule, sa terre reste fixe) ; il ne baisse pas la tête, ne pâlit pas, ne perd rien.</p>
     </div>
     <div class="variantes">
       <label class="variante large">
@@ -1296,7 +1335,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5, avec un ruban noué à la tige"><use href="#c-plante-b-s5"/><use href="#d-plante-2"/></svg>
+                <svg class="cmp w96 centre anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5, avec un ruban noué à la tige"><use href="#c-plante-b-s5"/><g class="plante-tige"><use href="#d-plante-2"/></g></svg>
                 <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
                 <div class="carte confort">
                   <span class="petit">Nouveau niveau</span>

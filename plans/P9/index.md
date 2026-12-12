@@ -19,7 +19,7 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 | [S3](S3.md) | T3 | Republication en Artifact et lien dans le brief | Sonnet | medium | — | S2 | `docs/patient/BRIEF.md` | [x] |
 | [S4](S4.md) | T4 | Animations passives propres à chaque famille | Opus | high | — | S2 | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
 | [S5](S5.md) | T5 | Republication de la maquette corrigée et lien dans le brief | Sonnet | medium | — | S4 | `docs/patient/BRIEF.md` | [x] 2026-12-12 |
-| [S6](S6.md) | T6 | La plante ondule seule : le sol et les racines restent fixes | Opus | high | — | S4 | `design/maquettes/compagnon.html` | [ ] |
+| [S6](S6.md) | T6 | La plante ondule seule : le sol et les racines restent fixes | Opus | high | — | S4 | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
 | [S7](S7.md) | T7 | Republication de la maquette corrigée une seconde fois | Sonnet | medium | — | S6 | `docs/patient/BRIEF.md` | [ ] |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
