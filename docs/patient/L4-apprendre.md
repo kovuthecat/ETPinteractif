@@ -7,7 +7,8 @@
 > phrase marquée **« à revalider »** a été réécrite en S5 à la demande de la relecture, dans les
 > limites de sa source : elle repasse sous tes yeux avant d'être codée.
 >
-> Rédigé le 2026-12-12 (plan P11, session S4) ; réponses G1 intégrées le même jour (P11/S5). Étape 4 du circuit `recherche-preuve-etp` : la source
+> Rédigé le 2026-12-12 (plan P11, session S4) ; réponses G1 intégrées le même jour (P11/S5).
+> Étape 4 du circuit `recherche-preuve-etp` : la source
 > brute est déposée (S1, S2), ce doc la cite.
 >
 > Sources :
@@ -1240,8 +1241,8 @@ Toutes utilisent des déclencheurs **qui existent déjà** (identifiants de `mot
 | Sug-4 | `horn-plaisir-du-geste` | Dossier 1 — « Pourquoi c'est si dur » | Le geste, le goût, la sensation deviennent des signaux appris (Q1 §4 [7][12]) ; écran A5. |
 | Sug-5 | `horn-anxiete-soutien` (« quand vous êtes tendu(e) ou contrarié(e) ») | Dossier 1 — « Pourquoi c'est si dur » | Écran A6 : la cigarette calme surtout la tension due au manque (Q1 §5 [7, 12]). |
 | Sug-6 | `horn-relaxation` (« pour vous détendre ») | Dossier 1 — « Pourquoi c'est si dur » | Même écran A6 (Q1 §5 [7, 12]). Aucun outil n'est lié à cette observation aujourd'hui (pas d'outil sourcé, L1) ; un dossier n'est pas un outil, et celui-ci est sourcé pour ce point. |
-| Sug-7 | `confiance-basse` (confiance ≤ 3 sur 10) | Dossier 1 — « Pourquoi c'est si dur » | Croire la dépendance modifiable va avec plus de confiance (Q1 §6 [37]) ; écran A1 (« elle diminue avec le temps et avec de l'aide »). La fiche `fiche-confiance` reste proposée en premier. |
-| Sug-8 | `ecart-apres-arret` (exception existante, mêmes entrées) | Dossier 4 — « Un écart, et après ? » | Après un écart, se reprendre vite et garder son traitement (Q4 §3 [3-5]) ; la fiche sur l'écart reste proposée en premier. |
+| Sug-7 | `confiance-basse` (confiance ≤ 3 sur 10) | Dossier 1 — « Pourquoi c'est si dur » | Croire la dépendance modifiable va avec plus de confiance (Q1 §6 [37]) ; écran A1 (« elle diminue avec le temps et avec de l'aide »). La fiche `fiche-confiance` passe avant le dossier dans l'ordre ; carte pleine, elle peut en sortir (règles d'application ci-dessous) et reste dans Comprendre. |
+| Sug-8 | `ecart-apres-arret` (exception existante, mêmes entrées) | Dossier 4 — « Un écart, et après ? » | Après un écart, se reprendre vite et garder son traitement (Q4 §3 [3-5]) ; la fiche sur l'écart passe avant le dossier dans l'ordre ; carte pleine, elle peut en sortir (règles d'application ci-dessous) et reste dans Comprendre. |
 | — | `horn-stimulation` | aucun | Aucun dossier ne traite la stimulation ; L1 n'y a lié aucun outil sourcé. |
 | — | `restitution-cds-1`, `restitution-cds-2`, `restitution-qmat-1` à `-4` | aucun | Ces observations sont des miroirs « sans interprétation » (`moteur.ts`) : leur lier un dossier serait les interpréter. |
 | — | aucun déclencheur | Dossier 3 — « Ce que l'arrêt répare » | Le dossier n'est mis en avant pour personne : pousser les risques vers une personne en particulier, c'est dire quelque chose d'elle, et un message de risque n'agit que si la personne se sent capable d'agir (Q3 §1 [5]). Il reste dans Comprendre. |
