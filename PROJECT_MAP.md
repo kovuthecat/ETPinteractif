@@ -51,7 +51,7 @@ src/
     tabac/
       registry.ts · situations.ts (20 situations partagées, 3 piliers)
       10 modules : addiction · nicotine · substituts · nicotine-toxique · soulagement ·
-      boite-a-outils (14 outils, dont outils-interactifs/ — 11 outils rendus interactifs,
+      boite-a-outils (14 outils, dont outils-interactifs/ — 13 entrées interactives,
       registre `OUTILS_INTERACTIFS`, store consultation en mémoire / store patient localStorage) ·
       motivation · plan-arret (+ livretSections.tsx, alimente le livret) · benefices-arret ·
       idees-recues (21 cartes)
@@ -70,7 +70,9 @@ src/
 docs/
   architecture.md · BRIEF_TABAC.md · contenu-modules-tabac.md (autorité contenu tabac)
   patient/                   # app patient : BRIEF.md · L1-se-comprendre.md (autorité) · L1-banque-items.md ·
-                              # L2-agir.md (autorité du lot L2 : §H arbitrages, §I corrige les §A à §G)
+                              # L2-agir.md (autorité du lot L2 : §H arbitrages, §I corrige les §A à §G) ·
+                              # L4-apprendre.md (autorité du lot L4 : dossiers, quiz, « 4D », suggestions) ·
+                              # VALIDATION.md (jugements humains en attente)
   diabete/                   # autorité contenu diabète : 00-global.md (grammaire commune) +
                               # un fichier par module (dont 09/10-insuline validés Thibault) + VALIDATION.md
   cardio/                    # autorité contenu cardio : CONTENU_cardio.md (validé gate G1) +
@@ -134,6 +136,32 @@ Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
   `etat.ts` (clé `etp.patient.compagnon`), `regles.ts` (stade, détails dus et proposés, annonce),
   `dessins/` (SVG des six compagnons), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
   partagé avec `progression/Annonce.tsx` et `progression/CarteNiveau.tsx`), `textes.ts`.
+Lot L4 « Apprendre » (P11) : quatre dossiers illustrés, lus un écran à la fois, avec un quiz facultatif.
+- `src/content/tabac/dossiers/` : le texte des dossiers (`pourquoi-si-dur.ts`, `nicotine-et-fumee.ts`,
+  `risques-et-benefices.ts`, `faux-pas-et-rechute.ts`, `index.ts` = registre `DOSSIERS`, `types.ts`) et leur
+  contrôle de vocabulaire (`controleDossiers.ts` + test : dose, durée d'envie, pronostic, étiquette sur la
+  personne…). Contenu partagé, jamais de rendu ; l'identifiant d'un dossier garde son titre de travail.
+- `src/patient/dossiers/` : `ListeDossiers.tsx` (les tuiles de Comprendre), `LecteurDossier.tsx` (un écran à
+  la fois, une entrée d'historique par écran), `QuizDossier.tsx` + `quiz.ts`, `FinDossier.tsx`,
+  `lecture.ts` (position dans le dossier : écrans montrés selon l'objectif, proposition du quiz, fin), `etat.ts` / `useDossiersLus.ts` (clé
+  `etp.patient.dossiers` : seuls les dossiers lus jusqu'au dernier écran, avec la date de première lecture ;
+  aucune réponse de quiz), `illustrations/` (un fichier de dessins par dossier + `illustrations.module.css`,
+  animations coupées par « réduire les animations »), `textes.ts`, `dossiers.module.css`.
+- Suggestions étendues aux dossiers : `src/patient/tests/moteur.ts` (table des règles → dossiers, ordre de
+  la table) et `src/patient/compagnon/regles.ts` (carte « À lire aujourd'hui », étiquette « Dossier »,
+  bloc « Pour vous » de Comprendre) ; Mon profil n'en montre pas.
+- Outils refaits pour l'app (cadre commun barre haute + pied « J'ai terminé », `.portee` / `.cadreOutil` dans
+  `src/patient/situations/PatientSituations.module.css`) : variantes pilotées par l'attribut `formeApp`
+  (`data-liste`, `data-outil`) ; sans cet attribut, rendu inchangé pour la consultation.
+- Garde-fou de la consultation : `src/features/tabac/boite-a-outils/outils-interactifs/renduConsultation.test.tsx`
+  (+ `__snapshots__/`) fige le HTML de chacune des 13 entrées du registre `OUTILS_INTERACTIFS` tel que la
+  consultation le monte. Il échoue dès qu'un changement fait pour l'app modifie ce que la consultation
+  affiche. Un instantané ne se régénère (`-u`) que pour un texte validé ou un attribut `data-…` posé pour
+  l'app, entrée par entrée.
+Autorité : `docs/patient/L4-apprendre.md` (dossiers, quiz, « 4D », suggestions ; « Forme arrêtée » = ce que
+le code applique). Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une
+suggestion ; le quiz ne retient rien ; les règles de suggestion vivent dans `tests/moteur.ts` et
+`compagnon/regles.ts` seulement.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`

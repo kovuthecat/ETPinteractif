@@ -11,7 +11,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   ce qui a été vu ensemble ;
 - **être remise à un patient jamais vu** par un autre soignant : elle doit se comprendre seule.
 
-## Ce qu'elle fait aujourd'hui (fin du lot L2)
+## Ce qu'elle fait aujourd'hui (fin du lot L4)
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
@@ -28,10 +28,44 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   cocher « l'envie persiste » ou « signes d'excès » dit dans quel sens aller. L'app ne retient rien
   de ce réglage. L'ajustement par quart ou demi-patch est contraire aux notices (découpe hors AMM) :
   décision assumée par Thibault, rappelée dans `L2-agir.md` §H.
-- **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches ou
-  outils, choisis par cinq règles (réponses de L1, confiance, heure des cigarettes notées sur sept
-  jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
+- **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches,
+  outils ou dossiers, choisis par des règles (réponses de L1, confiance, heure des cigarettes notées sur
+  sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
   restent toutes lisibles dans Comprendre, pour tout le monde.
+- **Quatre dossiers à lire** (L4), sous « Les dossiers » dans Comprendre. Chacun est un court récit
+  illustré et animé, lu **un écran à la fois** (« Précédent » / « Suivant », le retour du téléphone
+  recule d'un écran), sans vidéo ni lien externe ; avec « réduire les animations » activé sur le
+  téléphone, les dessins s'arrêtent sur leur image finale, lisible. Les titres définitifs :
+  - **« Pourquoi c'est si dur »** (sept écrans) : ce qu'est la dépendance et pourquoi arrêter demande plus que de la volonté ;
+  - **« Nicotine et fumée »** (huit écrans) : ce que fait la nicotine, ce que fait la fumée, et pourquoi
+    un substitut aide à calmer l'envie sans la supprimer ; un lien vers les ressources de sécurité au bon
+    écran ;
+  - **« Ce que l'arrêt répare »** (cinq écrans) : les risques et les bénéfices dits sans menace
+    ni pronostic personnel (l'écran « Sur 100 personnes » et l'écran sur la diminution ne sont pas dans
+    l'app : voir « Points ouverts » en fin de document) ; pour qui a arrêté, un bouton « Mes repères » ouvre la frise de Mon parcours ;
+  - **« Un écart, et après ? »** (sept écrans, huit pour qui diminue, qui commence par « Si vous
+    diminuez ») : une cigarette après l'arrêt n'est ni un échec ni un retour à zéro. Le dossier ne lit
+    ni le carnet ni la date d'arrêt.
+- **Un quiz, si l'on veut** : à la fin de chaque dossier, « Un quiz, si vous voulez » (ou « Plus tard »).
+  Une question par écran ; un choix qui n'est pas le bon se grise et dit pourquoi, on peut en prendre un
+  autre ; le bon choix ouvre « Question suivante » ou « Terminer ». **Aucune note, aucun total, aucun
+  « bravo » ni « faux »** : le quiz aide à retenir, il ne juge pas.
+- **Ce que l'app retient d'un dossier** : seulement qu'il a été lu jusqu'au dernier écran, et le jour de la
+  première lecture. Le mot « Lu » s'affiche discrètement sous sa tuile ; ni compteur, ni coche de
+  progression, ni point. Les réponses du quiz ne sont jamais gardées. Ces marques partent dans la
+  sauvegarde de « Mes données », sont remplacées par une restauration et disparaissent avec « Tout effacer ».
+- **Dossiers mis en avant** : dans Comprendre, un bloc « Pour vous » en tête (les dossiers seuls, sans
+  phrase) ; sur Aujourd'hui, la carte « À lire aujourd'hui » peut porter un dossier, marqué « Dossier ».
+  Règle : l'app ne dit **jamais pourquoi** un dossier est proposé, et **rien n'est retiré** — les quatre
+  tuiles restent toutes dans Comprendre. Un dossier lu jusqu'au bout quitte le bloc et la carte, et reste
+  parmi les tuiles. Mon profil ne mentionne pas les dossiers (il ne propose que des outils).
+- **Les outils, refaits pour le téléphone** : les outils de Mes outils s'ouvrent dans un cadre commun,
+  une barre haute (« ‹ Retour » et le titre) et un pied fixe « ✓ J'ai terminé » (« L'outil compte dans Mon
+  parcours »), saisie au pouce et champs lisibles sans zoom. En consultation, les mêmes outils s'affichent
+  comme avant. Une réserve : le temps de **Respirer** ne compte pas encore comme un outil terminé (voir
+  « Points ouverts » en fin de document).
+- **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
+  aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
 - **À propos** : trois phrases, repliées en bas de Mon parcours. L'app s'y dit d'information et
   d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone.
 - **Se comprendre** : trois questionnaires (dépendance CDS-12, raisons de fumer de Horn, motivation Q-MAT),
@@ -53,7 +87,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 ## Ce qu'elle ne fait pas
 
 - Pas d'IA conversationnelle (reportée, `PROJECT_BRIEF.md`, Version 2) : le compagnon est scripté.
-- Pas de vidéo : les futurs dossiers sont des récits animés intégrés, sans fichier ni lien externe.
+- Pas de vidéo : les dossiers sont des récits illustrés et animés intégrés, sans fichier ni lien externe.
 - Pas de réseau, pas de compte, rien ne quitte l'appareil.
 - Pas de balance décisionnelle (R9).
 - Le profil issu des questionnaires **suggère sans jamais imposer** : rien n'est verrouillé, aucun
@@ -65,9 +99,20 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   sur la personne ou son traitement (« vos envies persistent malgré le patch ») : l'app ne le connaît
   pas et ne le demande pas ; une marque de substitut ; une phrase qui dit pourquoi une fiche est
   proposée. Le compagnon ne lit du carnet que l'heure des cigarettes notées.
-- Pas d'exercice des valeurs : reporté de L1 à L4, puis clos à la relecture de L4 (G1 du
+- **Ce que L4 n'affiche jamais** : une dose, un dosage, une marque de substitut ; un pronostic (« votre
+  risque », des années de vie gagnées, un pourcentage de rechute) ; une catégorie de personne (« gros
+  fumeur », « femme enceinte »…) ; la durée d'une envie ou du manque, un délai de retour des récepteurs ;
+  un score ou un commentaire de quiz (note, total, « bravo », « faux ») ; une phrase qui dit pourquoi un
+  dossier est proposé ; un bénéfice de santé, un pourcentage ou un jalon pour qui diminue ; un seuil de
+  cigarettes ou un nombre de tentatives ; « sans danger » pour la nicotine, « le patch sature vos
+  récepteurs », « apaise la dépendance » ; une photo choc ou une menace sans l'écran de ressources qui la
+  suit ; une balance décisionnelle ; une étiquette sur la personne (« craqué », « rechuté », « échec »,
+  « retour à zéro »). Un contrôle automatique des textes de dossiers en garde une partie
+  (`src/content/tabac/dossiers/controleDossiers.ts`).
+- Pas d'exercice des valeurs : reporté de L1 à L4, puis **clos** à la relecture de L4 (G1 du
   2026-12-12, `docs/patient/L4-apprendre.md` §E) — aucun effet démontré dans une app utilisée seule,
-  et un signal défavorable dans l'essai sur mobile.
+  et un signal défavorable dans l'essai sur mobile. Il n'est ni dans un dossier ni ailleurs : rien à
+  jouer, rien à valider.
 
 ## Invariants (repris de `CLAUDE.md`)
 
@@ -336,7 +381,7 @@ trois repères épinglés depuis Mon parcours, sous les deux gestes, avec l'anno
 d'un niveau, une fois chacune), l'envie mesurée avant et après (2), les victoires par familles avec
 leurs badges (3), les niveaux et points sans limite de niveau (4), le point du jour (5), « Surfer sur
 l'envie » en deux temps (6). Le compagnon qui évolue avec les niveaux est codé depuis (plan P10,
-ci-dessus). **Reste à faire** : l'outil « 4D » (hors du plan P7). Jugements humains en attente : `docs/patient/VALIDATION.md`, un bloc par écran.
+ci-dessus). Le « 4D » corrigé est livré avec le plan P11 (voir « Ce qu'elle fait aujourd'hui »). Jugements humains en attente : `docs/patient/VALIDATION.md`, un bloc par écran.
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
@@ -362,5 +407,17 @@ facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus 
   d'installation) : jamais « traitement », jamais « supprime l'envie de fumer », jamais une promesse
   de résultat (`L2-agir.md` §I) ; relevé fait en fin de L2, c'est Thibault qui tranche.
 - Nom et adresse définitifs : avant diffusion.
+- **Fin du lot L4 — ce qui n'est pas dans l'app** (détail : `docs/patient/L4-apprendre.md`, « En attente »,
+  et le bilan de `plans/P11/S16.md`) :
+  - dans le dossier « Ce que l'arrêt répare », l'écran « Sur 100 personnes » (forme du chiffre à choisir)
+    et l'écran « Et si je diminue ? » ne sont pas codés ; la question « Marc » du quiz non plus. Les deux
+    phrases sur la diminution sont refusées par le contrôle de contenu commun (motif « cigarettes par
+    jour ») : trois issues posées à Thibault (resserrer la règle, réécrire les phrases, ou s'en passer) ;
+  - **Respirer** : l'outil se ferme sans compter dans Mon parcours et n'a pas de « J'ai terminé » (il faut
+    une option du composant partagé de la consultation, hors de la zone du plan) ; son rythme par défaut
+    (5 s / 5 s) ne dit pas le même rythme que les textes (4-7-8) ;
+  - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à l'écran ;
+  - trois rattachements de la revue d'outils ne sont pas codés : fin de Respirer, journal vers carnet,
+    substituts vers le guide.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

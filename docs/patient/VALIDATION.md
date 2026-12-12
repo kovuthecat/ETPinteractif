@@ -4,6 +4,39 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P11 — L4 « Apprendre » : les outils refaits (2026-12-12)
+
+À l'écran : Mes outils (racine, une situation, chacun des quatorze outils), la fin d'un outil, le « 4D » et sa carte. N1 joué à 360 et 412 px à la passe d'ensemble (bilan de `plans/P11/S16.md`) : aucune erreur de console, aucun débordement horizontal, focus visible au clavier. Les textes viennent de `docs/patient/L4-apprendre.md` §C (« 4D ») ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. Rien ci-dessous n'est un verdict : ce sont les jugements à rendre.
+
+- [ ] (S9) Le cadre commun d'un outil, comparé aux planches 1-A et 2-A de la maquette : barre haute « ‹ Retour » + titre, pied fixe « ✓ J'ai terminé » avec « L'outil compte dans Mon parcours. ». Le pied, juste au-dessus de la barre d'onglets, gêne-t-il la saisie ou la lecture ?
+- [ ] (S9) Le « 4D » dans l'app : s'ouvre sur l'exercice lancé, « L'exercice dure 3 minutes. », aucune durée de l'envie ; l'encart « En parler — Tabac Info Service » et « Appeler le 39 89 » sous « Préparer ma carte › » : bien placés, ou trop bas ?
+- [ ] (S9) Surfaces voisines qui disent encore une durée ou une promesse sur l'envie (listées, non corrigées, hors de la zone du plan) : `src/features/tabac/idees-recues/data.ts` (carte `vf-vague`, « vague de quelques minutes… retombe d'elle-même », visible en consultation), `src/patient/compagnon/fiches.ts` (fiche `fiche-envies-soir`), `docs/BRIEF_TABAC.md`, `src/patient/progression/Badge.tsx` (commentaire). À corriger, ou à garder ?
+- [ ] (S11) Les minuteurs et les listes à cocher refaits, comparés aux planches 3-A à 7-A : consigne d'abord, un seul départ ; saisie au pouce (champs lisibles sans zoom, pied fixe) ; « décocher retire » (cocher puis décocher enlève l'élément du plan) ; la tirelire s'ouvre vide (« — » tant qu'aucun chiffre n'est saisi).
+- [ ] (S11) Texte hors maquette : dans « Casser la routine », pas de case par rituel ; le « Comment faire ⌄ » est replié partout. Acceptable ?
+- [ ] (S16) Constats de la passe d'ensemble, à juger (aucun n'a été corrigé) : « Mes plans SI… ALORS… » montre la puce « Ennui » choisie **et** un champ déjà rempli « Ennui » (doublon) ; sur l'écran d'une situation, l'accusé « C'est noté : … » de l'outil précédent reste au-dessus d'une idée nouvellement choisie ; la carte « Bouger » dit que l'effet « persiste 20 à 30 minutes après l'effort », près du mot « envie » (durée hors du « 4D ») ; « Mes motivations » : la piste de l'échelle n'occupe qu'environ 206 px sur 286, avec une colonne de valeur vide ; la position de défilement reste d'un onglet à l'autre.
+
+## P11 — L4 « Apprendre » : les quatre dossiers (2026-12-12)
+
+À l'écran : Comprendre → « Les dossiers » (quatre tuiles, « Lu » sous un dossier lu), chaque dossier écran par écran, « Un quiz, si vous voulez », la fin. N1 joué à 360 et 412 px : les quatre dossiers en entier avec leur quiz, chaque animation puis avec « réduire les animations » (27 illustrations lisibles à l'image finale), le retour du téléphone, le lien de sécurité, « Mes données » (sauvegarde, effacement, restauration de la marque « Lu »). Textes : `src/content/tabac/dossiers/`, dessins : `src/patient/dossiers/illustrations/`. Les quiz 2, 3 et 4 n'ont pas été relus à la gate G1 et portent « à revalider (Thibault) ». Rien ci-dessous n'est un verdict.
+
+- [ ] (S12) Dossier « Pourquoi c'est si dur » : le rythme de lecture (sept écrans, deux à trois minutes ?), « Suivant » plutôt que glisser, le ton du quiz (une question par écran, un choix faux grisé avec son retour, aucune note) ; les illustrations aident-elles ou distraient-elles ? Quiz 1, marqué « à revalider ».
+- [ ] (S13) « Nicotine et fumée », écran B6 : dit-il exactement ce qui a été validé (la variante B6-b, mot pour mot), ni plus ni moins ? Le dessin (dents de scie de la cigarette avec une flamme à chaque creux, ligne douce du patch avec deux flammes plus petites, jamais aucune) ne montre aucun récepteur ni saturation.
+- [ ] (S13) Écran B4 : des salves de clés sur des serrures, et **une serrure nouvelle qui apparaît** (« le cerveau s'adapte »). L'image de l'idée validée, mais elle évoque des récepteurs plus nombreux, que le doc garde hors de l'écran : à juger.
+- [ ] (S13) Écran B7 : la flamme surgit puis se calme **sans disparaître** à l'arrivée de la pastille (« aide à calmer », pas « supprime »). Lien de sécurité au bas de B7 : à 360 px, le texte défile sous les boutons et le lien est à demi sous la barre du bas au premier regard (atteignable).
+- [ ] (S13) « Ce que l'arrêt répare » (cinq écrans) : informe-t-il sans effrayer (aucun rouge d'alerte, le cœur est d'un corail doux ; D1 voile de gris puis rend la couleur) ? L'équilibre risques / bénéfices tient-il **sans** l'écran « Sur 100 personnes » ni l'écran sur la diminution ? Pour « j'ai arrêté », le bouton « Mes repères » en fin de dossier mène à Mon parcours : est-ce le bon endroit ?
+- [ ] (S13) Trois choix à trancher (non codés, texte au doc) : (1) écran « Sur 100 personnes » — « environ une sur deux » avec pictogramme, ou « jusqu'à la moitié » sans pictogramme ; (2) l'écran « Et si je diminue ? » et la question 3.3 du quiz sont retenus par le contrôle de contenu (motif « cigarettes par jour ») : (a) resserrer la règle à un seuil chiffré (recommandé), (b) réécrire les phrases sans « par jour », (c) laisser le dossier sans ces deux éléments.
+- [ ] (S14) « Un écart, et après ? » : le ton juste après une cigarette, ni dramatique ni léger (écrans « C'est fréquent », « Deux choses vraies à la fois ») ; l'écran F3 où la silhouette rate une marche et se rattrape (le seul dessin où un mouvement « descend » un instant) ; F0 où l'escalier descend vers une porte **sans le mot « arrêt »** ; F4 où la petite flamme se calme sans s'éteindre ; F7 qui écrit « 39 89 ».
+- [ ] (S14) L'exercice des valeurs est clos (aucun écran, aucun message à juger) : rien à valider.
+- [ ] (S16) Constats de la passe d'ensemble, à juger : depuis la carte d'Aujourd'hui, le lien de retour d'un dossier dit « ‹ Comprendre » et ramène à Comprendre (pas à Aujourd'hui) ; après un bon choix au quiz, l'explication du choix faux fait plus tôt apparaît dessous (l'ordre peut gêner) ; les dessins s'effacent environ une à deux secondes au redémarrage d'une boucle d'animation (neuf secondes).
+
+## P11 — L4 « Apprendre » : dossiers mis en avant (2026-12-12)
+
+À l'écran : Comprendre (bloc « Pour vous » en tête) et Aujourd'hui (carte « À lire aujourd'hui » avec un dossier). N1 joué à 360 px avec trois jeux de réponses (aucune ; `cds-3` à 10 minutes + « toujours » à un item d'habitude de Horn + confiance 2 ; « toujours » à « pour vous détendre » seul), puis un dossier proposé lu jusqu'au bout (il quitte le bloc et la carte, reste parmi les tuiles avec « Lu »). Rien ci-dessous n'est un verdict.
+
+- [ ] (S15) Les suggestions se remarquent-elles sans s'imposer : le bloc « Pour vous » en tête de Comprendre (dossiers seuls, aucune phrase) fait doublon voulu avec les tuiles.
+- [ ] (S15) La carte « À lire aujourd'hui » avec un dossier reste-t-elle lisible : trois lignes, l'étiquette « Dossier » (badge de 12,5 px), les cibles à 44 px.
+- [ ] (S15) Le mot « Dossier » (mot de la maquette, marqué « à revalider »).
+
 ## P10/S4 — Les détails du compagnon après le niveau 5 (2026-12-12)
 
 À l'écran : Aujourd'hui (carte « Nouveau niveau » au niveau 6 et suivants : « Choisissez un détail », puis « Détail choisi : … » ; au niveau 14, la phrase d'épuisement) ; Mon parcours (carte du niveau, choix des détails dus, chiffres affichés ou masqués). N1 joué à 360 et 320 px (bilan de `plans/P10/S4.md`). Textes : `src/patient/monCompagnon/textes.ts`.
