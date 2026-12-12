@@ -1,0 +1,24 @@
+/**
+ * Registre des dossiers de l'app patient (plan P11). Vide à la fin de S10 : S12, S13 et S14 y
+ * ajoutent chacun leurs dossiers, dans l'ordre d'affichage (dossiers 1 à 4). Chaque entrée est
+ * gardée par `controleDossiers.test.ts`.
+ */
+import type { Dossier } from './types';
+
+export type {
+  CibleLien,
+  ChoixQuiz,
+  Dossier,
+  EcranDossier,
+  IdIllustration,
+  LienEcran,
+  ObjectifDossier,
+  QuestionQuiz,
+} from './types';
+
+export const DOSSIERS: Dossier[] = [];
+
+/** Le dossier d'identifiant `id`, ou `undefined`. */
+export function trouverDossier(id: string): Dossier | undefined {
+  return DOSSIERS.find((d) => d.id === id);
+}
