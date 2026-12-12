@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le compagnon, dessins et écrans</title>
-<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite) dessinées en aplats doux, deux compagnons par famille, cinq stades de croissance à taille égale, un catalogue de huit détails par famille à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon et « Plus tard », sa place en tête de l'accueil, l'annonce sobre d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours chiffres masqués et le message quand tous les détails sont choisis. Le compagnon respire et oscille doucement à l'écran. Les neuf choix sont tranchés ; on ajoute ses remarques, puis on les copie sous forme de texte.">
+<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite) dessinées en aplats doux, deux compagnons par famille, cinq stades de croissance à taille égale, un catalogue de huit détails par famille à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon et « Plus tard », sa place en tête de l'accueil, l'annonce sobre d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours chiffres masqués et le message quand tous les détails sont choisis. À l'écran, le compagnon bouge selon sa nature : l'être vivant respire, la plante ondule sur sa tige, la forme pulse. Les neuf choix sont tranchés ; on ajoute ses remarques, puis on les copie sous forme de texte.">
 <style>
 /* Mise en page et styles repris de design/maquettes/L3-tenir-ajouts.html (mêmes jetons, même pile de
    polices système, rien n'est chargé depuis le réseau). Ajouts propres au compagnon en fin de feuille. */
@@ -264,26 +264,55 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 .ecrans { display: flex; flex-wrap: wrap; gap: 20px; }
 .ecrans .paire { flex: 1 1 260px; max-width: 320px; min-width: 0; }
 
-/* --- animations passives (demande du 2026-12-12) : il respire et il oscille, sans rien demander ---
-   Posées sur le <svg> du compagnon de la personne (classe .anime), jamais sur les choix ni sur les
-   planches de dessins. Deux propriétés distinctes, scale et rotate, pour que les deux mouvements se
-   composent au lieu de s'écraser (deux animations de transform ne garderaient que la dernière).
-   Pivot au pied du dessin : il se balance sur son sol, il ne flotte pas. */
-@keyframes respire {
+/* --- animations passives, une par famille (demande du 2026-12-12, reprise le même jour) ---
+   Un compagnon bouge comme sa nature : l'être vivant respire, la plante ondule sur sa tige, la forme
+   pulse. Posées sur le <svg> du compagnon de la personne (classes .anime-vivant, .anime-plante,
+   .anime-abstrait), jamais sur les choix ni sur les planches de dessins. Chaque famille a ses propres
+   images clés. Deux propriétés distinctes, scale et rotate, pour que deux mouvements se composent
+   au lieu de s'écraser (deux animations de transform ne garderaient que la dernière).
+   Plafonds : 3 % d'échelle, 4 degrés de rotation. */
+
+/* Être vivant : il respire (3 % en 4 s) et se balance à peine (un degré de chaque côté, en 6 s),
+   pivot au pied : il se tient sur son sol, il ne flotte pas. */
+@keyframes vivant-respire {
   0%, 100% { scale: 1; }
   50% { scale: 1.03; }
 }
-@keyframes oscille {
-  0%, 100% { rotate: -1.5deg; }
-  50% { rotate: 1.5deg; }
+@keyframes vivant-balance {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1deg; }
 }
-.cmp.anime {
+.cmp.anime-vivant {
   transform-origin: 50% 90%;
-  animation: respire 4s ease-in-out infinite, oscille 6s ease-in-out infinite;
+  animation: vivant-respire 4s ease-in-out infinite, vivant-balance 6s ease-in-out infinite;
 }
+
+/* Plante : elle ne respire pas ; elle ondule lentement depuis le pied de sa tige (2,5 degrés de
+   chaque côté, en 7 s). Le pivot est là où la tige sort de la terre : la fleur, en haut, va plus
+   loin que les feuilles du bas, et la terre bouge à peine. */
+@keyframes plante-ondule {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+.cmp.anime-plante {
+  transform-origin: 50% 72%;
+  animation: plante-ondule 7s ease-in-out infinite;
+}
+
+/* Forme abstraite : une pulsation, sans balancement ni rotation. Elle grandit de 3 % et s'éclaircit
+   un peu, puis revient, en 3 s, depuis son centre. */
+@keyframes abstrait-pulse {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 1.03; opacity: 0.82; }
+}
+.cmp.anime-abstrait {
+  transform-origin: 50% 52%;
+  animation: abstrait-pulse 3s ease-in-out infinite;
+}
+
 /* Moins de mouvement demandé dans les réglages du système : le compagnon se tient immobile. */
 @media (prefers-reduced-motion: reduce) {
-  .cmp.anime { animation: none; }
+  .cmp.anime-vivant, .cmp.anime-plante, .cmp.anime-abstrait { animation: none; }
 }
 </style>
 </head>
@@ -843,7 +872,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <span class="num">App patient « Sans filtre » · le compagnon, dessins et écrans</span>
     <h1>Neuf choix pour le compagnon : ses dessins, puis sa place dans l'app</h1>
     <p class="lede">La décision du 12 décembre donne à la personne un compagnon qu'elle choisit et qui grandit avec ses niveaux. Elle laisse à cette maquette le style des dessins, le nombre de compagnons par famille, la taille du catalogue de détails, la place du compagnon à l'écran et trois propositions de Claude. Les planches 1 à 4 dessinent le compagnon ; les planches 5 à 9 le posent dans les écrans de l'app, tels qu'ils sont codés aujourd'hui.</p>
-    <p>Les neuf planches portent les choix tranchés le 2026-12-12 : sur chacune, une seule variante, déjà cochée. Les planches 1 à 4 montrent les dessins ; les planches 5 à 9, les écrans où le compagnon vit : la carte qui le propose et « Plus tard », sa place en tête d'Aujourd'hui, l'annonce sobre d'un niveau, Mon parcours chiffres masqués, et le message quand tous les détails sont choisis. Sur les écrans, <b>le compagnon de la personne respire et oscille doucement</b>, en permanence ; il se tient immobile si le téléphone demande moins de mouvement. Ajoutez vos remarques, puis copiez-les en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
+    <p>Les neuf planches portent les choix tranchés le 2026-12-12 : sur chacune, une seule variante, déjà cochée. Les planches 1 à 4 montrent les dessins ; les planches 5 à 9, les écrans où le compagnon vit : la carte qui le propose et « Plus tard », sa place en tête d'Aujourd'hui, l'annonce sobre d'un niveau, Mon parcours chiffres masqués, et le message quand tous les détails sont choisis. Sur les écrans, <b>le compagnon de la personne bouge doucement, selon sa nature</b> : l'être vivant respire, la plante ondule sur sa tige, la forme pulse, en permanence ; il se tient immobile si le téléphone demande moins de mouvement. Ajoutez vos remarques, puis copiez-les en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
     <div class="cadre">
       Ce qui est tenu pour acquis dans toutes les variantes (décision du 2026-12-12) :
       <ul>
@@ -862,7 +891,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
         <li>il <b>ne régresse jamais</b> et n'a jamais l'air triste ni affaibli ; il ne réagit ni à une cigarette notée, ni à une absence, ni à un changement d'objectif ; <b>rien n'est verrouillé derrière un niveau</b>, sauf son apparence ; aucune série de jours, aucun point perdu ;</li>
         <li><b>le niveau suit la personne</b> : changer de compagnon montre le nouveau au stade déjà atteint, et les détails choisis pour l'ancien restent gardés pour un retour ;</li>
         <li><b>pas de cinquième onglet</b> : tout tient dans Aujourd'hui, Mes outils et Mon parcours ; l'ordre des cartes d'Aujourd'hui est celui de l'app (les deux gestes, les repères, l'annonce, la carte de suivi, le point du jour, « À lire aujourd'hui », la question), avec le compagnon <b>en tête, entre les deux gestes et les repères</b> (planche 6) ;</li>
-        <li><b>ses deux mouvements sont passifs</b> : une lente respiration (le dessin se gonfle de 3 % puis revient, en 4 secondes) et un balancement léger (un degré et demi de chaque côté, en 6 secondes), sans clic, sans son, sans texte ; ils s'arrêtent si la personne a demandé moins de mouvement dans les réglages de son téléphone ;</li>
+        <li><b>chaque famille a son mouvement, toujours passif</b> (sans clic, sans son, sans texte) : <b>l'être vivant respire</b> (le dessin se gonfle de 3 % puis revient, en 4 secondes) et se balance à peine sur ses pieds (un degré de chaque côté, en 6 secondes) ; <b>la plante ondule</b> depuis le pied de sa tige, lentement (deux degrés et demi de chaque côté, en 7 secondes), la fleur va plus loin que les feuilles du bas, et elle ne respire pas ; <b>la forme pulse</b> (elle grandit de 3 % et s'éclaircit un peu, puis revient, en 3 secondes), sans se balancer ; tous s'arrêtent si la personne a demandé moins de mouvement dans les réglages de son téléphone ;</li>
         <li>chiffres d'exemple, ceux de la maquette des ajouts : arrêt le 28 novembre (13 jours) ; pour qui diminue, 15 par jour au départ, 9 cette semaine ; niveau 3 à 86 points, puis les seuils de l'app (175, 350, puis tous les 250 points).</li>
       </ul>
     </div>
@@ -1159,7 +1188,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 6 · sa place sur l'accueil</span>
       <h2>Où le compagnon se tient-il sur Aujourd'hui ?</h2>
-      <p class="contrainte"><b>En tête, sous les deux gestes</b>, avant les repères et toutes les autres cartes. <b>L'écran entier</b>, dans l'ordre réel des cartes, pour deux objectifs : « j'ai arrêté », un jour où la carte « À lire aujourd'hui » propose une lecture, et « je diminue », un jour où elle n'a rien à proposer (elle ne s'affiche alors pas). Le compagnon est le même pour les trois objectifs : l'être vivant, niveau 3. Il respire et oscille doucement, sans rien demander. Sous chaque écran, la hauteur qu'il ajoute.</p>
+      <p class="contrainte"><b>En tête, sous les deux gestes</b>, avant les repères et toutes les autres cartes. <b>L'écran entier</b>, dans l'ordre réel des cartes, pour deux objectifs : « j'ai arrêté », un jour où la carte « À lire aujourd'hui » propose une lecture, et « je diminue », un jour où elle n'a rien à proposer (elle ne s'affiche alors pas). Le compagnon est le même pour les trois objectifs : l'être vivant, niveau 3. Il respire et se balance à peine, sans rien demander. Sous chaque écran, la hauteur qu'il ajoute.</p>
     </div>
     <div class="variantes">
       <label class="variante large">
@@ -1172,7 +1201,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
+                <svg class="cmp w96 centre anime-vivant" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
                 <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
                 <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
                 <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
@@ -1188,7 +1217,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
+                <svg class="cmp w96 centre anime-vivant" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
                 <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
                 <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
                 <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
@@ -1213,7 +1242,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 7 · les moments</span>
       <h2>Comment le compagnon se montre-t-il aux moments qui comptent ?</h2>
-      <p class="contrainte">Trois moments, avec la plante : un passage de niveau entre 1 et 5 ; après le niveau 5, le choix d'un détail parmi trois, puis la ligne qui dit le détail choisi ; le soir d'une cigarette notée. Les phrases de l'app sont reprises telles quelles. <b>L'annonce reste dans la carte d'annonce existante</b>, sans écran nouveau : le titre « Niveau N », la phrase des gestes, et rien de plus qu'une ligne sur le détail choisi. Après une cigarette, rien ne change : <b>le compagnon est le même dessin qu'avant</b>, il respire et oscille comme les autres jours ; il ne baisse pas la tête, ne pâlit pas, ne perd rien.</p>
+      <p class="contrainte">Trois moments, avec la plante : un passage de niveau entre 1 et 5 ; après le niveau 5, le choix d'un détail parmi trois, puis la ligne qui dit le détail choisi ; le soir d'une cigarette notée. Les phrases de l'app sont reprises telles quelles. <b>L'annonce reste dans la carte d'annonce existante</b>, sans écran nouveau : le titre « Niveau N », la phrase des gestes, et rien de plus qu'une ligne sur le détail choisi. Après une cigarette, rien ne change : <b>le compagnon est le même dessin qu'avant</b>, il bouge comme les autres jours (la plante ondule sur sa tige) ; il ne baisse pas la tête, ne pâlit pas, ne perd rien.</p>
     </div>
     <div class="variantes">
       <label class="variante large">
@@ -1226,7 +1255,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4"><use href="#c-plante-b-s4"/></svg>
+                <svg class="cmp w96 centre anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4"><use href="#c-plante-b-s4"/></svg>
                 <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
                 <div class="carte confort">
                   <span class="petit">Nouveau niveau</span>
@@ -1244,7 +1273,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5"><use href="#c-plante-b-s5"/></svg>
+                <svg class="cmp w96 centre anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5"><use href="#c-plante-b-s5"/></svg>
                 <div class="carte confort">
                   <span class="petit">Nouveau niveau</span>
                   <span class="moyen">Niveau 6</span>
@@ -1267,7 +1296,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5, avec un ruban noué à la tige"><use href="#c-plante-b-s5"/><use href="#d-plante-2"/></svg>
+                <svg class="cmp w96 centre anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 5, avec un ruban noué à la tige"><use href="#c-plante-b-s5"/><use href="#d-plante-2"/></svg>
                 <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
                 <div class="carte confort">
                   <span class="petit">Nouveau niveau</span>
@@ -1286,7 +1315,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span class="t-titre">Mon parcours</span>
                 <div class="carte">
                   <div class="avec-cmp">
-                    <svg class="cmp w56 anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-b-s4"/></svg>
+                    <svg class="cmp w56 anime-plante" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-b-s4"/></svg>
                     <div class="pile">
                       <span class="rang"><span class="fort">Niveau 4</span><span>190 points</span></span>
                       <div class="jauge"><i style="width:9%"></i></div>
@@ -1332,7 +1361,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
             <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
             <div class="carte">
               <div class="avec-cmp">
-                <svg class="cmp w64 anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite au niveau 3"><use href="#c-abstrait-b-s3"/></svg>
+                <svg class="cmp w64 anime-abstrait" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite au niveau 3"><use href="#c-abstrait-b-s3"/></svg>
                 <div class="pile">
                   <span class="rang"><span class="fort">Niveau 3</span><span>86 points</span></span>
                   <div class="jauge"><i style="width:11%"></i></div>
@@ -1382,7 +1411,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
                 <div class="carte">
                   <div class="avec-cmp">
-                    <svg class="cmp w64 anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint, sans chiffre"><use href="#c-abstrait-b-s3"/></svg>
+                    <svg class="cmp w64 anime-abstrait" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint, sans chiffre"><use href="#c-abstrait-b-s3"/></svg>
                     <div class="pile">
                       <span class="reglage"><span class="case"></span>Afficher mes points et niveaux</span>
                       <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
@@ -1400,7 +1429,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint"><use href="#c-abstrait-b-s3"/></svg>
+                <svg class="cmp w96 centre anime-abstrait" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint"><use href="#c-abstrait-b-s3"/></svg>
                 <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
                 <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
               </div>
@@ -1437,7 +1466,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="ecran court">
                 <span class="t-titre">Sans filtre</span>
                 <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-                <svg class="cmp w96 centre anime teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, l'être vivant au niveau 5, avec ses détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                <svg class="cmp w96 centre anime-vivant teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, l'être vivant au niveau 5, avec ses détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
                 <div class="carte confort">
                   <span class="petit">Nouveau niveau</span>
                   <span class="moyen">Niveau 14</span>
@@ -1456,7 +1485,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span class="t-titre">Mon parcours</span>
                 <div class="carte">
                   <div class="avec-cmp">
-                    <svg class="cmp w64 anime teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec ses détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                    <svg class="cmp w64 anime-vivant teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec ses détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
                     <div class="pile">
                       <span class="rang"><span class="fort">Niveau 14</span><span>2 640 points</span></span>
                       <div class="jauge"><i style="width:16%"></i></div>
