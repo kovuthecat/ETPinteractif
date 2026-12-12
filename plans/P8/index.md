@@ -35,7 +35,7 @@ Ce plan ne touche pas à `src/` : tes choix seront l'entrée du plan du code.
     à départager, les trois familles (être vivant, plante, forme abstraite) dans leurs cinq stades,
     un ou deux compagnons par famille, et un catalogue de détails à choisir après le niveau 5. Tu les
     verras à la vague suivante, dans la page publiée.
-- **Vague 2 — validation-humaine** : S2 (après S1).
+- **Vague 2 — validation-humaine · validée** : S2 (après S1).
   *Pourquoi maintenant* : c'est la page que tu coches ; tout ce que tu as à juger y est réuni, pour
   un seul arrêt.
   - **S2** — La page complète, publiée et ouverte pour toi. Aux dessins s'ajoutent les écrans : la
