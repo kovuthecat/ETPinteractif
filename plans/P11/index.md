@@ -55,7 +55,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation (sauf 
 | [S3](S3.md) | T1 | Revue des écrans d'outils au navigateur | Sonnet | high | — | — | `docs/patient/revue-outils-2026-12.md` | [x] 2026-12-12 |
 | [S4](S4.md) | T1-T3 | Doc d'autorité de L4 : dossiers, quiz, « 4D », suggestions | Opus | high | — | S1, S2 | `docs/patient/L4-apprendre.md` | [x] 2026-12-12 |
 | [S5](S5.md) | T1 | Réponses de relecture intégrées au doc | Opus | high | — | S4 | `docs/patient/L4-apprendre.md` `docs/patient/BRIEF.md` | [x] 2026-12-12 |
-| [S6](S6.md) | T1 | Maquette d'un dossier, de son quiz et des suggestions | Opus | high | — | S5 | `design/maquettes/L4-dossiers.html` `docs/patient/L4-apprendre.md` | [ ] |
+| [S6](S6.md) | T1 | Maquette d'un dossier, de son quiz et des suggestions | Opus | high | — | S5 | `design/maquettes/L4-dossiers.html` `docs/patient/L4-apprendre.md` | [x] 2026-12-12 |
 | [S7](S7.md) | T1 | Maquette des écrans d'outils refaits | Opus | high | — | S3, S5 | `design/maquettes/outils-patient.html` `docs/patient/BRIEF.md` | [ ] |
 | [S8](S8.md) | T1 | Choix de maquette intégrés | Opus | high | — | S6, S7 | `docs/patient/L4-apprendre.md` `docs/patient/BRIEF.md` | [ ] |
 | [S9](S9.md) | T1-T3 | Outils : filet de sécurité, « 4D » corrigé, habillage commun | Opus | high | — | S8 | `src/content/tabac/outils.ts` `src/content/tabac/outils.test.ts` `src/features/tabac/boite-a-outils/` `src/patient/situations/` `src/patient/envie/` `docs/contenu-modules-tabac.md` | [ ] |
