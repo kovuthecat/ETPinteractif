@@ -14,7 +14,7 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1 | Dessins : style, croissance, six compagnons, huit détails | Opus | high | — | — | `design/maquettes/compagnon.html` | [ ] |
+| [S1](S1.md) | T1 | Dessins : style, croissance, six compagnons, huit détails | Opus | high | — | — | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
 | [S2](S2.md) | T2 | Écrans, animations passives et message des détails épuisés | Opus | high | — | S1 | `design/maquettes/compagnon.html` | [ ] |
 | [S3](S3.md) | T3 | Republication en Artifact et lien dans le brief | Sonnet | medium | — | S2 | `docs/patient/BRIEF.md` | [ ] |
 

@@ -11,7 +11,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 ## Phase actuelle
 
 Consolidation multi-thèmes (3 thèmes : tabac, diabète, cardio) — enrichissement du contenu
-pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. App patient : plan P7 clos le 2026-12-11 (écrans refaits puis L3 « Tenir » codé : objectif, envie, défis, point du jour, victoires, accueil composé) ; plan P8 clos le 2026-12-12 (maquette du compagnon : trois familles, cinq stades, écrans, page publiée, validée) ; plan P9 en préparation (choix de la maquette et animations passives, dépend de P8). Reste le N2 (`docs/patient/VALIDATION.md`), le contrôle hors ligne sur téléphone, les déblocages du compagnon par niveau et l'outil « 4D » (`docs/patient/BRIEF.md`).
+pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. App patient : plan P7 clos le 2026-12-11 (écrans refaits puis L3 « Tenir » codé : objectif, envie, défis, point du jour, victoires, accueil composé) ; plan P8 clos le 2026-12-12 (maquette du compagnon : trois familles, cinq stades, écrans, page publiée, validée) ; plan P9 en cours (choix de la maquette et animations passives) : S1 faite le 2026-12-12 (dessins en aplats, six compagnons, huit détails par famille), S2 (écrans, animations) et S3 (republication) à faire. Reste le N2 (`docs/patient/VALIDATION.md`), le contrôle hors ligne sur téléphone, les déblocages du compagnon par niveau et l'outil « 4D » (`docs/patient/BRIEF.md`).
 
 ## Ce qui fonctionne
 

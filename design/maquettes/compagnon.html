@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le compagnon, dessins et écrans</title>
-<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite), trois styles de dessin, cinq stades de croissance, un ou deux compagnons par famille, un catalogue de détails à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon, sa place sur l'accueil, l'annonce d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours et ce qui se passe quand tous les détails sont choisis. On coche une variante par planche, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite) dessinées en aplats doux, deux compagnons par famille, cinq stades de croissance à taille égale, un catalogue de huit détails par famille à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon, sa place sur l'accueil, l'annonce d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours et ce qui se passe quand tous les détails sont choisis. On coche une variante par planche, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
 <style>
 /* Mise en page et styles repris de design/maquettes/L3-tenir-ajouts.html (mêmes jetons, même pile de
    polices système, rien n'est chargé depuis le réseau). Ajouts propres au compagnon en fin de feuille. */
@@ -129,9 +129,27 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 }
 
 /* --- ajouts de cette maquette : le compagnon --- */
-/* Un dessin = un <symbol> du sprite en tête de page, posé par <use>. Le trait suit `color` ;
-   --fond (aplat doux) et --accent (fleur, éclats) servent aux détails « couleur ». */
-.cmp { display: block; width: 100%; height: auto; aspect-ratio: 1; color: var(--confort-strong); overflow: visible; }
+/* Style B, tranché le 2026-12-12 : aplats doux, sans contour ni dégradé. Trois teintes par famille,
+   partagées par ses deux compagnons, plus l'encre des yeux, l'ombre au sol et la terre des plantes.
+   Un détail « couleur » redéfinit les trois teintes de sa famille (.teinte-<famille>-<n>). */
+:root {
+  --cmp-encre: oklch(32% 0.03 50);
+  --cmp-sol: oklch(88% 0.025 75);
+  --cmp-terre: oklch(82% 0.05 70);
+  --cmp-racine: oklch(58% 0.06 55);
+  --viv-1: oklch(80% 0.09 65);   /* corps */
+  --viv-2: oklch(67% 0.11 50);   /* pattes, ailes, aigrette */
+  --viv-3: oklch(91% 0.05 80);   /* ventre, plumes claires */
+  --pla-1: oklch(60% 0.12 148);  /* tige, feuilles foncées */
+  --pla-2: oklch(76% 0.11 132);  /* feuilles claires */
+  --pla-3: oklch(79% 0.11 45);   /* graine, bouton, fleurs */
+  --abs-1: oklch(70% 0.1 255);
+  --abs-2: oklch(85% 0.1 85);
+  --abs-3: oklch(78% 0.09 165);
+}
+/* Un dessin = un <symbol> du sprite en tête de page, posé par <use> ; ses teintes viennent des
+   variables ci-dessus, héritées à travers <use>. */
+.cmp { display: block; width: 100%; height: auto; aspect-ratio: 1; overflow: visible; }
 .variante.large { flex: 1 1 100%; max-width: none; }
 .familles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .fig { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
@@ -141,14 +159,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 .scene { background: var(--bg); border-radius: 14px; padding: 12px 10px 8px; }
 .rangee { display: flex; flex-direction: column; gap: 6px; }
 .rangee-titre { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
-/* Planche 2 : une frise de cinq stades par famille. */
+/* Planche 2 : une frise de cinq stades par compagnon, tous à la même taille. */
 .frise { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; max-width: 620px; }
 .frise .fig .cmp { max-width: none; }
-.frise.monte .fig:nth-child(1) .cmp { width: 52%; }
-.frise.monte .fig:nth-child(2) .cmp { width: 64%; }
-.frise.monte .fig:nth-child(3) .cmp { width: 76%; }
-.frise.monte .fig:nth-child(4) .cmp { width: 88%; }
-.frise.monte .fig:nth-child(5) .cmp { width: 100%; }
 .frise.egale .fig .cmp { width: 82%; }
 /* Planche 3 : le premier et le second compagnon d'une famille. */
 .paires { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
@@ -160,13 +173,14 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 .sorte { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); }
 .sorte svg { width: 14px; height: 14px; flex: none; }
 .vide { font-size: 13px; color: var(--soft); font-style: italic; }
-/* Détails « couleur » : la même forme, d'autres teintes, sans rien redessiner. */
-.teinte-vivant-1 { color: oklch(46% 0.1 60); --fond: oklch(90% 0.06 75); --accent: oklch(58% 0.13 40); }
-.teinte-vivant-5 { color: oklch(42% 0.08 220); --fond: oklch(91% 0.04 205); --accent: oklch(55% 0.1 200); }
-.teinte-plante-1 { --fond: oklch(90% 0.07 85); --accent: oklch(62% 0.15 30); }
-.teinte-plante-5 { --fond: oklch(90% 0.05 320); --accent: oklch(50% 0.13 330); }
-.teinte-abstrait-1 { color: oklch(44% 0.11 275); --accent: oklch(62% 0.12 300); }
-.teinte-abstrait-5 { color: oklch(48% 0.09 175); --accent: oklch(66% 0.14 65); }
+/* Détails « couleur » : la même forme, d'autres teintes, sans rien redessiner. Les pastilles
+   d-<famille>-1 et d-<famille>-5 reprennent ces valeurs : à changer ensemble. */
+.teinte-vivant-1 { --viv-1: oklch(74% 0.07 55); --viv-2: oklch(56% 0.08 45); --viv-3: oklch(90% 0.04 70); }
+.teinte-vivant-5 { --viv-1: oklch(79% 0.06 215); --viv-2: oklch(60% 0.08 225); --viv-3: oklch(92% 0.03 205); }
+.teinte-plante-1 { --pla-1: oklch(66% 0.16 30); --pla-2: oklch(78% 0.12 85); --pla-3: oklch(70% 0.15 25); }
+.teinte-plante-5 { --pla-1: oklch(55% 0.09 175); --pla-2: oklch(74% 0.08 175); --pla-3: oklch(70% 0.12 330); }
+.teinte-abstrait-1 { --abs-1: oklch(62% 0.12 290); --abs-2: oklch(80% 0.09 320); --abs-3: oklch(72% 0.1 270); }
+.teinte-abstrait-5 { --abs-1: oklch(70% 0.13 35); --abs-2: oklch(86% 0.1 95); --abs-3: oklch(75% 0.1 175); }
 
 /* --- planches 5 à 9 : le téléphone, repris de design/maquettes/L3-tenir-ajouts.html --- */
 .tel {
@@ -245,441 +259,552 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 </head>
 <body>
 <!-- Les dessins, chacun défini une seule fois. Ids stables, repris par S2 puis par le code :
-     c-<famille>-<style>-s<stade> · c-<famille>2-a-s3 (second compagnon) · d-<famille>-<n> (détail).
-     Boîte 64 × 64 partout ; trait à currentColor ; --fond et --accent pour les teintes. -->
+     c-<famille>-b-s<stade> (premier compagnon) · c-<famille>2-b-s<stade> (second compagnon) · d-<famille>-<n> (détail).
+     Style B, tranché le 2026-12-12 : aplats doux, sans contour ni dégradé, trois teintes par famille
+     (--viv-*, --pla-*, --abs-*, définies une fois dans :root), plus l'encre des yeux et l'ombre au sol.
+     Boîte 64 × 64 partout, même emprise à chaque stade : le compagnon ne grandit pas, sa forme change.
+     Les deux compagnons d'une famille partagent au stade 5 les mêmes repères (yeux, cou, tige, sol),
+     pour que les huit détails de la famille se posent sur l'un comme sur l'autre. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 
-  <!-- ===== Être vivant, style A (au trait), stades 1 à 5 ===== -->
-  <!-- s1 : replié sur lui-même, les yeux plissés, les bras croisés contre lui. -->
-  <symbol id="c-vivant-a-s1" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 55H56"/>
-      <path style="fill:var(--fond,none)" d="M32 15C46 15 52 27 52 37C52 49 43 55 32 55C21 55 12 49 12 37C12 27 18 15 32 15Z"/>
-      <path d="M22 34Q25 31 28 34M36 34Q39 31 42 34"/>
-      <path d="M29 41Q32 43 35 41"/>
-      <ellipse cx="23" cy="48" rx="4.2" ry="2.8" transform="rotate(-20 23 48)"/>
-      <ellipse cx="41" cy="48" rx="4.2" ry="2.8" transform="rotate(20 41 48)"/>
-      <path d="M32 15V10.5"/>
-      <circle cx="32" cy="8.5" r="2"/>
-    </g>
+  <!-- ===== Être vivant, premier compagnon : un petit être à aigrette, stades 1 à 5 ===== -->
+  <!-- s1 : enroulé sur lui-même, les yeux plissés de contentement, les pattes contre lui. -->
+  <symbol id="c-vivant-b-s1" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M32 17C47 17 54 30 54 42C54 53 45 58 32 58C19 58 10 53 10 42C10 30 17 17 32 17Z" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="48" rx="13" ry="7.5" style="fill:var(--viv-3)"/>
+    <ellipse cx="25.5" cy="46.5" rx="6" ry="3.6" transform="rotate(-25 25.5 46.5)" style="fill:var(--viv-2)"/>
+    <ellipse cx="38.5" cy="46.5" rx="6" ry="3.6" transform="rotate(25 38.5 46.5)" style="fill:var(--viv-2)"/>
+    <circle cx="20" cy="38" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="44" cy="38" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <path d="M22.5 34.5Q25.5 31 28.5 34.5M35.5 34.5Q38.5 31 41.5 34.5" fill="none" style="stroke:var(--cmp-encre)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M29.5 39.5Q32 41.5 34.5 39.5" fill="none" style="stroke:var(--cmp-encre)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 17.5Q28.5 12 32.5 8.5Q36.5 12.5 32 17.5Z" style="fill:var(--viv-2)"/>
   </symbol>
-  <!-- s2 : il ouvre les yeux et pose ses pieds : il s'ancre. -->
-  <symbol id="c-vivant-a-s2" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 57H56"/>
-      <ellipse cx="25" cy="54" rx="4.5" ry="2.5"/>
-      <ellipse cx="39" cy="54" rx="4.5" ry="2.5"/>
-      <path style="fill:var(--fond,none)" d="M32 13C45 13 50 25 50 35C50 46 42 51 32 51C22 51 14 46 14 35C14 25 19 13 32 13Z"/>
-      <circle cx="26" cy="31" r="2.3" fill="currentColor" stroke="none"/>
-      <circle cx="38" cy="31" r="2.3" fill="currentColor" stroke="none"/>
-      <path d="M29 38Q32 40.5 35 38"/>
-      <ellipse cx="14.5" cy="41" rx="2.6" ry="4.4" transform="rotate(12 14.5 41)"/>
-      <ellipse cx="49.5" cy="41" rx="2.6" ry="4.4" transform="rotate(-12 49.5 41)"/>
-      <path d="M32 13V8.5"/>
-      <path d="M32 9Q36 4 40 6Q36 10 32 9Z"/>
-    </g>
+  <!-- s2 : il ouvre les yeux et pose ses pieds : il s'ancre ; l'aigrette devient une feuille. -->
+  <symbol id="c-vivant-b-s2" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <ellipse cx="24.5" cy="55" rx="6" ry="3.2" style="fill:var(--viv-2)"/>
+    <ellipse cx="39.5" cy="55" rx="6" ry="3.2" style="fill:var(--viv-2)"/>
+    <path d="M32 14C45 14 51 26 51 37C51 48 43 54 32 54C21 54 13 48 13 37C13 26 19 14 32 14Z" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="43" rx="11" ry="8" style="fill:var(--viv-3)"/>
+    <ellipse cx="14" cy="41" rx="3" ry="5.5" transform="rotate(15 14 41)" style="fill:var(--viv-2)"/>
+    <ellipse cx="50" cy="41" rx="3" ry="5.5" transform="rotate(-15 50 41)" style="fill:var(--viv-2)"/>
+    <circle cx="21.5" cy="36.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="42.5" cy="36.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="26" cy="31" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="31" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="30.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="30.1" r="0.9" fill="#fff"/>
+    <path d="M29 37.5Q32 40 35 37.5" fill="none" style="stroke:var(--cmp-encre)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 14.5V9" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 9.5Q36 4 41.5 6Q37.5 11.5 32 9.5Z" style="fill:var(--viv-2)"/>
   </symbol>
   <!-- s3 : debout, les bras sortent. -->
-  <symbol id="c-vivant-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 57H56"/>
-      <ellipse cx="25" cy="53.5" rx="4.5" ry="2.5"/>
-      <ellipse cx="39" cy="53.5" rx="4.5" ry="2.5"/>
-      <path d="M16.5 36Q11 38 10 43M47.5 36Q53 38 54 43"/>
-      <path style="fill:var(--fond,none)" d="M32 12C44 12 48 24 48 34C48 44 41 50 32 50C23 50 16 44 16 34C16 24 20 12 32 12Z"/>
-      <circle cx="26" cy="30" r="2.3" fill="currentColor" stroke="none"/>
-      <circle cx="38" cy="30" r="2.3" fill="currentColor" stroke="none"/>
-      <path d="M28.5 37Q32 40 35.5 37"/>
-      <path d="M32 12V6.5"/>
-      <path d="M32 7Q37 2 42 4Q37 9 32 7Z"/>
-    </g>
-  </symbol>
-  <!-- s4 : les bras s'ouvrent, une seconde feuille pousse. -->
-  <symbol id="c-vivant-a-s4" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 57H58"/>
-      <ellipse cx="25" cy="53.5" rx="4.5" ry="2.5"/>
-      <ellipse cx="39" cy="53.5" rx="4.5" ry="2.5"/>
-      <path d="M17 33Q11 31 8.5 25.5M47 33Q53 31 55.5 25.5"/>
-      <circle cx="7.8" cy="23.4" r="1.9"/>
-      <circle cx="56.2" cy="23.4" r="1.9"/>
-      <path style="fill:var(--fond,none)" d="M32 13C44 13 48 24 48 34C48 44 41 50 32 50C23 50 16 44 16 34C16 24 20 13 32 13Z"/>
-      <circle cx="26" cy="30" r="2.3" fill="currentColor" stroke="none"/>
-      <circle cx="38" cy="30" r="2.3" fill="currentColor" stroke="none"/>
-      <path d="M27.5 37Q32 41 36.5 37"/>
-      <path d="M32 13V5.5"/>
-      <path d="M32 7Q37 2 42 4Q37 9 32 7Z"/>
-      <path d="M32 10Q27 6 22 8Q27 12 32 10Z"/>
-    </g>
-  </symbol>
-  <!-- s5 : les bras grands ouverts, les ailes déployées, un bourgeon au sommet. -->
-  <symbol id="c-vivant-a-s5" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 57H60"/>
-      <path d="M17 38C10 37 5 41 4.5 47C9 46 12 48 17 45M6.5 43C10 42.5 13 43 16.5 42"/>
-      <path d="M47 38C54 37 59 41 59.5 47C55 46 52 48 47 45M57.5 43C54 42.5 51 43 47.5 42"/>
-      <ellipse cx="25" cy="53.5" rx="4.5" ry="2.5"/>
-      <ellipse cx="39" cy="53.5" rx="4.5" ry="2.5"/>
-      <path d="M17 31Q10 26 8 18.5M47 31Q54 26 56 18.5"/>
-      <circle cx="7.6" cy="16.2" r="2"/>
-      <circle cx="56.4" cy="16.2" r="2"/>
-      <path style="fill:var(--fond,none)" d="M32 13C44 13 48 24 48 34C48 44 41 50 32 50C23 50 16 44 16 34C16 24 20 13 32 13Z"/>
-      <circle cx="26" cy="29" r="2.3" fill="currentColor" stroke="none"/>
-      <circle cx="38" cy="29" r="2.3" fill="currentColor" stroke="none"/>
-      <path d="M27.5 36Q32 40 36.5 36"/>
-      <path d="M32 13V5.5"/>
-      <path d="M32 8Q37 3 42 5Q37 10 32 8Z"/>
-      <path d="M32 10.5Q27 6.5 22 8.5Q27 12.5 32 10.5Z"/>
-      <circle cx="32" cy="3.6" r="1.9" style="fill:var(--accent,none);stroke:var(--accent,currentColor)"/>
-    </g>
-  </symbol>
-
-  <!-- ===== Plante, style A, stades 1 à 5 ===== -->
-  <!-- s1 : une graine, une pousse qui pointe, une première racine. -->
-  <symbol id="c-plante-a-s1" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 46H56"/>
-      <path d="M30 45.5C30 50 28 54 29 59M30 50.5Q34 53 36 57"/>
-      <ellipse cx="32" cy="37" rx="11" ry="8.5" transform="rotate(-18 32 37)" style="fill:var(--fond,none)"/>
-      <path d="M25 39Q31 33 39 34"/>
-      <path d="M37 29C38 22 42 18 47 18"/>
-      <path d="M47 18Q52 14 55 16Q51 20 47 18Z"/>
-    </g>
-  </symbol>
-  <!-- s2 : les racines s'ancrent, deux premières feuilles. -->
-  <symbol id="c-plante-a-s2" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 40H56"/>
-      <path d="M32 40V58M32 43Q23 46 18 56M32 43Q41 46 46 56M32 49Q26 51 24 58M32 49Q38 51 40 58"/>
-      <path d="M32 40V25"/>
-      <path d="M32 27Q22 27 16 17Q29 15 32 27Z" style="fill:var(--fond,none)"/>
-      <path d="M32 25Q42 25 48 15Q35 13 32 25Z" style="fill:var(--fond,none)"/>
-    </g>
-  </symbol>
-  <!-- s3 : une tige, quatre feuilles. -->
-  <symbol id="c-plante-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 46H52"/>
-      <path d="M32 46V58M32 49Q25 51 21 57M32 49Q39 51 43 57M32 53Q28 55 27 59M32 53Q36 55 37 59"/>
-      <path d="M32 46C32 36 31 22 32 8"/>
-      <path d="M32 40Q24 40 19 33Q28 31 32 40Z" style="fill:var(--fond,none)"/>
-      <path d="M32 32Q40 32 45 25Q36 23 32 32Z" style="fill:var(--fond,none)"/>
-      <path d="M32 24Q25 24 21 18Q29 16 32 24Z" style="fill:var(--fond,none)"/>
-      <path d="M32 16Q38 16 41 11Q34 9 32 16Z" style="fill:var(--fond,none)"/>
-    </g>
-  </symbol>
-  <!-- s4 : des feuilles plus grandes, un bouton fermé au sommet. -->
-  <symbol id="c-plante-a-s4" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 46H56"/>
-      <path d="M32 46V59M32 49Q24 51 19 57M32 49Q40 51 45 57M32 53Q28 55 26 60M32 53Q36 55 38 60"/>
-      <path d="M32 46C32 34 30 20 32 12"/>
-      <path d="M32 40Q21 40 14 32Q27 29 32 40Z" style="fill:var(--fond,none)"/>
-      <path d="M32 34Q43 34 50 26Q37 23 32 34Z" style="fill:var(--fond,none)"/>
-      <path d="M32 27Q23 27 17 20Q28 18 32 27Z" style="fill:var(--fond,none)"/>
-      <path d="M32 21Q40 21 45 14Q36 12 32 21Z" style="fill:var(--fond,none)"/>
-      <path d="M32 12C27 10 28 4.5 32 2.5C36 4.5 37 10 32 12Z" style="stroke:var(--accent,currentColor)"/>
-    </g>
-  </symbol>
-  <!-- s5 : la plante déployée, deux branches, une fleur ouverte. -->
-  <symbol id="c-plante-a-s5" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 46H58"/>
-      <path d="M32 46V60M32 49Q23 51 17 57M32 49Q41 51 47 57M32 53Q27 55 24 60M32 53Q37 55 40 60"/>
-      <path d="M32 46C32 34 31 24 32 17"/>
-      <path d="M32 34C26 30 22 26 20 20.5M32 30C38 26 42 22 44 16.5"/>
-      <path d="M32 40Q21 40 13 33Q26 30 32 40Z" style="fill:var(--fond,none)"/>
-      <path d="M32 38Q43 38 51 31Q38 28 32 38Z" style="fill:var(--fond,none)"/>
-      <path d="M22 25Q14 25 9.5 19Q18 16.5 22 25Z" style="fill:var(--fond,none)"/>
-      <path d="M42 21Q50 21 54.5 15Q46 12.5 42 21Z" style="fill:var(--fond,none)"/>
-      <circle cx="20" cy="18.4" r="2.1"/>
-      <circle cx="44" cy="14.4" r="2.1"/>
-      <g style="stroke:var(--accent,currentColor)">
-        <ellipse cx="32" cy="5" rx="2.7" ry="4.4"/>
-        <ellipse cx="32" cy="5" rx="2.7" ry="4.4" transform="rotate(72 32 10)"/>
-        <ellipse cx="32" cy="5" rx="2.7" ry="4.4" transform="rotate(144 32 10)"/>
-        <ellipse cx="32" cy="5" rx="2.7" ry="4.4" transform="rotate(216 32 10)"/>
-        <ellipse cx="32" cy="5" rx="2.7" ry="4.4" transform="rotate(288 32 10)"/>
-      </g>
-      <circle cx="32" cy="10" r="2.8" style="fill:var(--fond,#fff)"/>
-    </g>
-  </symbol>
-
-  <!-- ===== Forme abstraite, style A, stades 1 à 5 : un nœud qui se dénoue ===== -->
-  <!-- s1 : un nœud serré, fermé sur lui-même. -->
-  <symbol id="c-abstrait-a-s1" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M32 36.3C33.4 36.1 37.7 35.8 40.2 35.1C42.8 34.3 45.3 33 47.2 31.6C49.2 30.2 50.9 28.4 52 26.7C53.2 24.9 53.9 22.9 54 21.1C54.1 19.4 53.7 17.5 52.9 16.1C52.1 14.7 50.7 13.5 49.1 12.7C47.5 11.9 45.4 11.5 43.4 11.6C41.3 11.7 38.9 12.3 36.7 13.3C34.5 14.3 32.1 15.9 30.2 17.7C28.3 19.5 26.4 21.8 25 24.2C23.7 26.6 22.6 29.3 22 31.9C21.4 34.5 21.2 37.3 21.4 39.7C21.6 42.1 22.4 44.5 23.3 46.4C24.3 48.2 25.7 49.8 27.1 50.8C28.6 51.8 30.4 52.4 32 52.4C33.6 52.4 35.4 51.8 36.9 50.8C38.3 49.8 39.7 48.2 40.7 46.4C41.6 44.5 42.4 42.1 42.6 39.7C42.8 37.3 42.6 34.5 42 31.9C41.4 29.3 40.3 26.6 39 24.2C37.6 21.8 35.7 19.5 33.8 17.7C31.9 15.9 29.5 14.3 27.3 13.3C25.1 12.3 22.7 11.7 20.6 11.6C18.6 11.5 16.5 11.9 14.9 12.7C13.3 13.5 11.9 14.7 11.1 16.1C10.3 17.5 9.9 19.4 10 21.1C10.1 22.9 10.8 24.9 12 26.7C13.1 28.4 14.8 30.2 16.8 31.6C18.7 33 21.2 34.3 23.8 35.1C26.3 35.8 30.6 36.1 32 36.3Z" style="fill:var(--fond,none)"/>
-    </g>
-  </symbol>
-  <!-- s2 : le nœud s'ouvre, ses deux bouts s'écartent. -->
-  <symbol id="c-abstrait-a-s2" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M54.4 29.1C55 28.2 57 25.6 57.6 23.8C58.2 22 58.3 20.1 58 18.5C57.7 16.9 56.9 15.3 55.8 14.1C54.7 12.9 53.1 11.9 51.4 11.4C49.6 10.9 47.5 10.7 45.4 11C43.3 11.2 41 11.9 38.8 13C36.7 14.1 34.4 15.6 32.5 17.4C30.6 19.2 28.8 21.5 27.4 23.8C26 26.1 24.9 28.7 24.2 31.2C23.4 33.8 23.1 36.5 23.1 39C23.1 41.4 23.6 43.9 24.3 45.9C25 47.9 26.1 49.8 27.4 51.2C28.6 52.5 30.2 53.6 31.8 54.1C33.4 54.6 35.1 54.7 36.7 54.3C38.3 53.9 39.9 52.9 41.2 51.7C42.5 50.4 43.7 48.6 44.5 46.6C45.3 44.7 45.9 42.3 46 39.9C46.1 37.4 45.8 34.7 45.2 32.2C44.6 29.7 43.5 27 42.2 24.6C40.9 22.3 39.1 20 37.3 18.1C35.4 16.2 33.3 14.7 31.1 13.4C28.9 12.2 26.4 11 24.1 10.4C21.7 9.8 19.2 9.5 17 9.7C14.8 9.9 12.6 10.6 10.9 11.7C9.3 12.7 7.8 14.3 7 16C6.2 17.7 5.8 19.8 6 21.9C6.2 24 7.1 26.4 8.5 28.5C9.9 30.6 12 32.8 14.5 34.5C17 36.3 20.1 37.9 23.5 39C26.8 40.1 32.7 40.6 34.5 40.9"/>
-      <circle cx="54.4" cy="29.1" r="1.6" fill="currentColor" stroke="none"/>
-      <circle cx="34.5" cy="40.9" r="1.6" fill="currentColor" stroke="none"/>
-    </g>
-  </symbol>
-  <!-- s3 : le fil se déroule, il ne garde que deux boucles. -->
-  <symbol id="c-abstrait-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12.3 54C12.5 53.4 13.4 51.6 13.7 50.5C14.1 49.3 14.3 48.1 14.4 46.9C14.5 45.8 14.5 44.6 14.3 43.6C14.2 42.6 13.9 41.6 13.6 40.7C13.2 39.9 12.8 39.1 12.3 38.5C11.8 37.9 11.2 37.4 10.7 37C10.2 36.6 9.6 36.4 9 36.3C8.5 36.2 8 36.2 7.6 36.4C7.1 36.5 6.8 36.8 6.5 37.2C6.2 37.5 6 38 6 38.5C5.9 39 6 39.6 6.2 40.2C6.4 40.8 6.8 41.4 7.2 42C7.7 42.6 8.3 43.2 9.1 43.7C9.8 44.2 10.7 44.7 11.6 45.1C12.5 45.4 13.6 45.7 14.7 45.9C15.9 46.1 17.1 46.1 18.3 46C19.5 45.9 20.8 45.7 22 45.4C23.2 45 24.5 44.5 25.7 43.9C26.8 43.3 28 42.5 29 41.7C30.1 40.8 31.1 39.9 31.9 38.8C32.8 37.8 33.5 36.7 34.1 35.5C34.7 34.4 35.2 33.2 35.6 32C35.9 30.8 36.1 29.6 36.2 28.5C36.3 27.3 36.2 26.2 36.1 25.2C35.9 24.1 35.6 23.2 35.3 22.3C34.9 21.5 34.5 20.7 34 20.1C33.5 19.5 32.9 19 32.4 18.6C31.9 18.3 31.3 18.1 30.8 18C30.2 17.9 29.7 17.9 29.3 18.1C28.9 18.3 28.5 18.6 28.2 18.9C28 19.3 27.8 19.8 27.8 20.3C27.7 20.8 27.8 21.4 28 22C28.3 22.6 28.6 23.2 29.1 23.8C29.6 24.4 30.2 25 30.9 25.5C31.7 26 32.6 26.5 33.5 26.8C34.5 27.2 35.6 27.5 36.7 27.6C37.8 27.8 39 27.8 40.2 27.7C41.5 27.6 42.7 27.4 44 27C45.2 26.6 46.5 26.1 47.6 25.5C48.8 24.9 49.9 24.1 51 23.3C52 22.4 53 21.4 53.8 20.4C54.7 19.4 55.4 18.2 56 17.1C56.6 15.9 57.1 14.7 57.4 13.5C57.7 12.4 57.9 10.6 58 10"/>
-      <circle cx="12.3" cy="54" r="1.6" fill="currentColor" stroke="none"/>
-      <circle cx="58" cy="10" r="1.6" fill="currentColor" stroke="none"/>
-    </g>
-  </symbol>
-  <!-- s4 : une seule boucle, puis une vague qui monte. -->
-  <symbol id="c-abstrait-a-s4" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16.7 58C16.9 57.3 17.8 55.3 18.1 54C18.4 52.6 18.5 51.2 18.5 50C18.5 48.7 18.2 47.5 17.9 46.5C17.6 45.4 17.1 44.5 16.6 43.7C16.1 43 15.5 42.4 14.9 42C14.4 41.6 13.7 41.4 13.2 41.3C12.7 41.3 12.3 41.4 11.9 41.6C11.6 41.9 11.4 42.3 11.4 42.7C11.3 43.2 11.5 43.7 11.8 44.3C12.1 44.8 12.6 45.4 13.2 45.9C13.9 46.4 14.7 46.9 15.7 47.2C16.7 47.5 17.8 47.7 19 47.8C20.2 47.8 21.5 47.7 22.8 47.4C24.1 47.1 25.5 46.7 26.7 46C28 45.4 29.4 44.7 30.4 43.6C31.4 42.6 32.1 41.1 32.7 39.9C33.3 38.6 33.7 37.3 33.9 36.1C34.1 35 34.1 33.9 34.1 32.9C34.1 32 33.9 31.1 33.8 30.4C33.7 29.8 33.4 29.2 33.3 28.8C33.2 28.4 33.1 28.2 33.1 28C33.2 27.8 33.3 27.8 33.5 27.5C33.6 27.3 33.9 26.8 34.1 26.5C34.3 26.2 34.5 25.9 34.7 25.6C35 25.4 35.3 25.1 35.6 24.9C35.9 24.7 36.2 24.5 36.6 24.2C37 24 37.4 23.8 37.8 23.6C38.3 23.3 38.8 23.1 39.3 22.8C39.8 22.5 40.3 22.2 40.8 21.9C41.4 21.5 41.9 21.2 42.5 20.8C43 20.4 43.6 19.9 44.1 19.4C44.6 19 45.2 18.5 45.7 17.9C46.2 17.4 46.7 16.9 47.1 16.3C47.5 15.7 48 15.1 48.3 14.5C48.7 14 49.1 13.4 49.4 12.8C49.7 12.2 50 11.6 50.2 11.1C50.5 10.6 50.7 10 50.9 9.5C51.1 9 51.3 8.6 51.5 8.2C51.7 7.7 51.8 7.3 52 7C52.2 6.6 52.5 6.2 52.6 6"/>
-      <circle cx="16.7" cy="58" r="1.6" fill="currentColor" stroke="none"/>
-      <circle cx="52.6" cy="6" r="1.6" fill="currentColor" stroke="none"/>
-    </g>
-  </symbol>
-  <!-- s5 : le fil s'ouvre en une large spirale déroulée, prolongée de trois éclats. -->
-  <symbol id="c-abstrait-a-s5" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M44.4 26.2C44.4 26.4 44.5 27 44.5 27.4C44.5 27.8 44.4 28.2 44.3 28.6C44.2 29 44 29.4 43.8 29.7C43.6 30.1 43.3 30.5 43 30.8C42.7 31.1 42.3 31.4 41.9 31.7C41.5 31.9 41.1 32.1 40.6 32.3C40.1 32.4 39.6 32.6 39.1 32.6C38.6 32.6 38 32.6 37.5 32.5C36.9 32.4 36.3 32.3 35.8 32C35.3 31.8 34.7 31.5 34.3 31.1C33.8 30.7 33.3 30.3 32.9 29.8C32.5 29.2 32.1 28.7 31.9 28C31.6 27.4 31.4 26.7 31.2 26C31.1 25.3 31 24.6 31.1 23.8C31.1 23.1 31.3 22.3 31.5 21.5C31.8 20.8 32.1 20 32.5 19.3C33 18.6 33.5 17.9 34.1 17.3C34.8 16.7 35.5 16.1 36.3 15.6C37.1 15.1 38 14.7 38.9 14.5C39.8 14.2 40.9 14 41.9 13.9C42.9 13.9 44 14 45 14.2C46.1 14.4 47.2 14.7 48.2 15.2C49.2 15.7 50.3 16.3 51.2 17.1C52.1 17.8 53 18.7 53.8 19.7C54.5 20.7 55.2 21.9 55.7 23.1C56.2 24.3 56.6 25.7 56.8 27C57.1 28.4 57.1 29.9 57 31.3C56.9 32.8 56.6 34.3 56.1 35.8C55.6 37.2 54.9 38.7 54 40.1C53.1 41.4 52 42.8 50.8 43.9C49.5 45.1 48.1 46.2 46.5 47.1C45 48 43.2 48.7 41.4 49.2C39.6 49.7 37.6 50 35.6 50.1C33.6 50.1 31.5 49.9 29.4 49.5C27.4 49 25.3 48.3 23.3 47.3C21.4 46.3 19.4 45 17.6 43.5C15.9 42 14.2 40.2 12.8 38.3C11.3 36.3 10.1 34 9.1 31.6C8.2 29.2 7.5 26.6 7.1 23.9C6.8 21.2 7 16.9 7 15.5"/>
-      <circle cx="44.4" cy="26.2" r="1.6" fill="currentColor" stroke="none"/>
-      <g style="fill:var(--accent,currentColor)" stroke="none">
-        <circle cx="9.5" cy="9" r="2"/>
-        <circle cx="15.5" cy="5" r="1.6"/>
-        <circle cx="22" cy="3.4" r="1.25"/>
-      </g>
-    </g>
-  </symbol>
-
-  <!-- ===== Style B (aplats doux), stade 3 ===== -->
   <symbol id="c-vivant-b-s3" viewBox="0 0 64 64">
-    <ellipse cx="32" cy="57" rx="21" ry="2.6" fill="oklch(86% 0.03 75)"/>
-    <path d="M17 35Q9 37 9.5 44Q14.5 44.5 18.5 40Z" style="fill:var(--b2,oklch(70% 0.1 60))"/>
-    <path d="M47 35Q55 37 54.5 44Q49.5 44.5 45.5 40Z" style="fill:var(--b2,oklch(70% 0.1 60))"/>
-    <ellipse cx="25" cy="53.5" rx="5" ry="3" style="fill:var(--b2,oklch(70% 0.1 60))"/>
-    <ellipse cx="39" cy="53.5" rx="5" ry="3" style="fill:var(--b2,oklch(70% 0.1 60))"/>
-    <path d="M32 12C44 12 48 24 48 34C48 44 41 50 32 50C23 50 16 44 16 34C16 24 20 12 32 12Z" style="fill:var(--b1,oklch(81% 0.09 70))"/>
-    <ellipse cx="32" cy="41" rx="10" ry="7.5" fill="oklch(91% 0.05 80)"/>
-    <circle cx="22.5" cy="35.5" r="2.8" fill="oklch(76% 0.1 30)" opacity="0.7"/>
-    <circle cx="41.5" cy="35.5" r="2.8" fill="oklch(76% 0.1 30)" opacity="0.7"/>
-    <circle cx="26" cy="30" r="2.7" fill="oklch(30% 0.03 50)"/>
-    <circle cx="38" cy="30" r="2.7" fill="oklch(30% 0.03 50)"/>
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M17 35Q9 37 9.5 44Q14.5 44.5 18.5 40Z" style="fill:var(--viv-2)"/>
+    <path d="M47 35Q55 37 54.5 44Q49.5 44.5 45.5 40Z" style="fill:var(--viv-2)"/>
+    <ellipse cx="25" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <ellipse cx="39" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <path d="M32 12C44 12 48 24 48 34C48 44 41 51 32 51C23 51 16 44 16 34C16 24 20 12 32 12Z" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41" rx="10" ry="7.5" style="fill:var(--viv-3)"/>
+    <circle cx="22.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="41.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
     <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
     <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
-    <path d="M29 36.5Q32 39 35 36.5" fill="none" stroke="oklch(30% 0.03 50)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 12V6.5" fill="none" stroke="oklch(48% 0.09 145)" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M32 7Q37 1.5 42.5 4Q37 9.5 32 7Z" fill="oklch(70% 0.11 145)"/>
+    <path d="M29 36.5Q32 39 35 36.5" fill="none" style="stroke:var(--cmp-encre)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 12.5V6.5" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 7Q37 1.5 42.5 4Q37 9.5 32 7Z" style="fill:var(--viv-2)"/>
   </symbol>
+  <!-- s4 : les bras se lèvent et s'ouvrent, une seconde feuille pousse. -->
+  <symbol id="c-vivant-b-s4" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <ellipse cx="12.5" cy="27" rx="3.4" ry="7.5" transform="rotate(-42 12.5 27)" style="fill:var(--viv-2)"/>
+    <ellipse cx="51.5" cy="27" rx="3.4" ry="7.5" transform="rotate(42 51.5 27)" style="fill:var(--viv-2)"/>
+    <ellipse cx="25" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <ellipse cx="39" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <path d="M32 13C44 13 48 24 48 34C48 44 41 51 32 51C23 51 16 44 16 34C16 24 20 13 32 13Z" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41" rx="10" ry="7.5" style="fill:var(--viv-3)"/>
+    <circle cx="22.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="41.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
+    <path d="M28 36.5Q32 40.5 36 36.5" fill="none" style="stroke:var(--cmp-encre)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 13.5V5.5" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 7Q37 1.5 42.5 4Q37 9.5 32 7Z" style="fill:var(--viv-2)"/>
+    <path d="M32 10Q27 5 21.5 7Q26.5 12.5 32 10Z" style="fill:var(--viv-2)"/>
+  </symbol>
+  <!-- s5 : les bras grands ouverts, les ailes déployées, un bourgeon au sommet. -->
+  <symbol id="c-vivant-b-s5" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M18 43C10 45 4 41 3 33C9 31 14.5 33 18.5 37Z" style="fill:var(--viv-3)"/>
+    <path d="M46 43C54 45 60 41 61 33C55 31 49.5 33 45.5 37Z" style="fill:var(--viv-3)"/>
+    <ellipse cx="11" cy="22.5" rx="3.4" ry="9" transform="rotate(-36 11 22.5)" style="fill:var(--viv-2)"/>
+    <ellipse cx="53" cy="22.5" rx="3.4" ry="9" transform="rotate(36 53 22.5)" style="fill:var(--viv-2)"/>
+    <ellipse cx="25" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <ellipse cx="39" cy="54.5" rx="5.5" ry="3" style="fill:var(--viv-2)"/>
+    <path d="M32 13C44 13 48 24 48 34C48 44 41 51 32 51C23 51 16 44 16 34C16 24 20 13 32 13Z" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41" rx="10" ry="7.5" style="fill:var(--viv-3)"/>
+    <circle cx="22.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="41.5" cy="35.5" r="2.8" style="fill:var(--viv-2)" opacity="0.4"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
+    <path d="M27.5 36Q32 41 36.5 36Z" style="fill:var(--cmp-encre)"/>
+    <path d="M32 13.5V6" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 8.5Q37 3 42.5 5.5Q37 11 32 8.5Z" style="fill:var(--viv-2)"/>
+    <path d="M32 11Q27 6 21.5 8Q26.5 13.5 32 11Z" style="fill:var(--viv-2)"/>
+    <circle cx="32" cy="4.2" r="3.2" style="fill:var(--viv-1)"/>
+  </symbol>
+
+  <!-- ===== Être vivant, second compagnon : un oiseau rond, de face, stades 1 à 5 ===== -->
+  <!-- s1 : encore lové dans sa coquille, les yeux ouverts sur le monde. -->
+  <symbol id="c-vivant2-b-s1" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <circle cx="32" cy="36" r="17" style="fill:var(--viv-1)"/>
+    <path d="M30.5 19.5Q29 14 33 11.5Q34.5 16 33.5 19.5Z" style="fill:var(--viv-2)"/>
+    <circle cx="26" cy="32" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="32" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="31.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="31.1" r="0.9" fill="#fff"/>
+    <path d="M29.5 36H34.5L32 39.5Z" style="fill:var(--viv-2)"/>
+    <path d="M11 41L16.5 37L21.5 42L26.5 37L32 42L37.5 37L42.5 42L47.5 37L53 41C53 52 44 58 32 58C20 58 11 52 11 41Z" style="fill:var(--viv-3)"/>
+  </symbol>
+  <!-- s2 : sorti de sa coquille, assis, deux petites ailes contre lui. -->
+  <symbol id="c-vivant2-b-s2" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <ellipse cx="27" cy="55.5" rx="4" ry="2" style="fill:var(--viv-2)"/>
+    <ellipse cx="37" cy="55.5" rx="4" ry="2" style="fill:var(--viv-2)"/>
+    <circle cx="32" cy="37" r="17" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="44" rx="11" ry="8.5" style="fill:var(--viv-3)"/>
+    <ellipse cx="16.5" cy="40" rx="3.5" ry="6.5" transform="rotate(20 16.5 40)" style="fill:var(--viv-2)"/>
+    <ellipse cx="47.5" cy="40" rx="3.5" ry="6.5" transform="rotate(-20 47.5 40)" style="fill:var(--viv-2)"/>
+    <path d="M30 20.5Q27 15 30.5 11.5Q33.5 16 33 20.5Z" style="fill:var(--viv-2)"/>
+    <path d="M33 20.5Q35 15 39.5 14Q38.5 18.5 35.5 21Z" style="fill:var(--viv-2)"/>
+    <circle cx="26" cy="32" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="32" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="31.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="31.1" r="0.9" fill="#fff"/>
+    <path d="M29.5 36H34.5L32 39.5Z" style="fill:var(--viv-2)"/>
+  </symbol>
+  <!-- s3 : debout sur ses pattes, les ailes le long du corps, une crête de trois plumes. -->
+  <symbol id="c-vivant2-b-s3" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M28 49V55.5M36 49V55.5M24.5 56H31M33 56H39.5" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="35" r="16" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41.5" rx="10" ry="8" style="fill:var(--viv-3)"/>
+    <path d="M17 29C10.5 32 8.5 41 11 47.5C15.5 45.5 18.5 41 19.5 35Z" style="fill:var(--viv-2)"/>
+    <path d="M47 29C53.5 32 55.5 41 53 47.5C48.5 45.5 45.5 41 44.5 35Z" style="fill:var(--viv-2)"/>
+    <path d="M29.5 19.5Q25 14.5 27.5 10Q31.5 14 32.5 19.5Z" style="fill:var(--viv-2)"/>
+    <path d="M31 19Q31 12 34.5 9Q36.5 14 34 19.5Z" style="fill:var(--viv-2)"/>
+    <path d="M33.5 19.5Q36.5 14.5 41 14.5Q39.5 18.5 36 20.5Z" style="fill:var(--viv-2)"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
+    <path d="M29.5 34H34.5L32 37.5Z" style="fill:var(--viv-2)"/>
+  </symbol>
+  <!-- s4 : les ailes s'écartent à l'horizontale, la crête s'étoffe. -->
+  <symbol id="c-vivant2-b-s4" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M28 49V55.5M36 49V55.5M24.5 56H31M33 56H39.5" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M18 31C10 27 4.5 30 3 37C6 41 13 41 18.5 38Z" style="fill:var(--viv-2)"/>
+    <path d="M46 31C54 27 59.5 30 61 37C58 41 51 41 45.5 38Z" style="fill:var(--viv-2)"/>
+    <path d="M17 36C11.5 35.5 8 37 6.5 39.5C10.5 41 14.5 40.5 17.5 39Z" style="fill:var(--viv-3)"/>
+    <path d="M47 36C52.5 35.5 56 37 57.5 39.5C53.5 41 49.5 40.5 46.5 39Z" style="fill:var(--viv-3)"/>
+    <circle cx="32" cy="35" r="16" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41.5" rx="10" ry="8" style="fill:var(--viv-3)"/>
+    <path d="M28.5 19.5Q23 15 24.5 9.5Q29.5 13.5 31.5 19.5Z" style="fill:var(--viv-2)"/>
+    <path d="M31 19Q30.5 11 34 7Q37 13 34 19.5Z" style="fill:var(--viv-2)"/>
+    <path d="M33.5 19.5Q37 13.5 42.5 13Q41 18 36.5 20.5Z" style="fill:var(--viv-2)"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
+    <path d="M29.5 34H34.5L32 37.5Z" style="fill:var(--viv-2)"/>
+  </symbol>
+  <!-- s5 : les ailes grandes ouvertes vers le ciel, la crête en éventail. -->
+  <symbol id="c-vivant2-b-s5" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="21" ry="2.6" style="fill:var(--cmp-sol)"/>
+    <path d="M28 49V55.5M36 49V55.5M24.5 56H31M33 56H39.5" fill="none" style="stroke:var(--viv-2)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M18.5 32C13 23 6 18.5 2.5 19.5C2 28 6.5 37.5 17.5 40Z" style="fill:var(--viv-2)"/>
+    <path d="M45.5 32C51 23 58 18.5 61.5 19.5C62 28 57.5 37.5 46.5 40Z" style="fill:var(--viv-2)"/>
+    <path d="M17.5 34C12 30 7.5 28.5 5 29C6 34 10.5 38 17 38.5Z" style="fill:var(--viv-3)"/>
+    <path d="M46.5 34C52 30 56.5 28.5 59 29C58 34 53.5 38 47 38.5Z" style="fill:var(--viv-3)"/>
+    <circle cx="32" cy="35" r="16" style="fill:var(--viv-1)"/>
+    <ellipse cx="32" cy="41.5" rx="10" ry="8" style="fill:var(--viv-3)"/>
+    <path d="M27.5 20Q20.5 16.5 21 10Q27 13 30.5 19.5Z" style="fill:var(--viv-2)"/>
+    <path d="M30.5 19Q29 10 32 5Q35 10 33.5 19Z" style="fill:var(--viv-2)"/>
+    <path d="M33.5 19.5Q37 13 43 10Q43 16.5 36.5 20Z" style="fill:var(--viv-2)"/>
+    <circle cx="32" cy="5" r="2.6" style="fill:var(--viv-1)"/>
+    <circle cx="26" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="38" cy="30" r="2.7" style="fill:var(--cmp-encre)"/>
+    <circle cx="26.9" cy="29.1" r="0.9" fill="#fff"/>
+    <circle cx="38.9" cy="29.1" r="0.9" fill="#fff"/>
+    <path d="M29.5 34H34.5L32 37.5Z" style="fill:var(--viv-2)"/>
+  </symbol>
+
+  <!-- ===== Plante, premier compagnon : une pousse qui fleurit, stades 1 à 5 ===== -->
+  <!-- La terre, en coupe, est la même à chaque stade : on voit les racines s'y ancrer. -->
+  <!-- s1 : une grosse graine posée dans la terre, qui germe : une première racine, une première feuille. -->
+  <symbol id="c-plante-b-s1" viewBox="0 0 64 64">
+    <path d="M32 22C40 22 44 32 44 40C44 48 39 53 32 53C25 53 20 48 20 40C20 32 24 22 32 22Z" style="fill:var(--pla-3)"/>
+    <ellipse cx="27" cy="34" rx="2.4" ry="5" fill="#fff" opacity="0.35"/>
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 50Q30 54 31.5 58" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 22.5Q31.5 16 36 12.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M36 12.5Q39 6.5 45.5 7Q43 13.5 36 12.5Z" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s2 : les racines s'ancrent, deux larges feuilles s'ouvrent. -->
+  <symbol id="c-plante-b-s2" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V57M32 49Q25 51 20 56.5M32 49Q39 51 44 56.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 46V26" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 31Q19 33 10 21Q24 14 32 31Z" style="fill:var(--pla-1)"/>
+    <path d="M32 28Q45 30 54 18Q40 11 32 28Z" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s3 : une tige, quatre feuilles en quinconce. -->
   <symbol id="c-plante-b-s3" viewBox="0 0 64 64">
-    <path d="M32 52V60M32 54Q27 56 24 60.5M32 54Q37 56 40 60.5" fill="none" stroke="oklch(62% 0.06 60)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M6 51Q32 41 58 51Q58 54 54 54H10Q6 54 6 51Z" fill="oklch(78% 0.06 60)"/>
-    <path d="M32 47C32 36 31 22 32 8" fill="none" stroke="oklch(46% 0.09 145)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32 40Q23 40.5 17.5 32.5Q28 30 32 40Z" fill="oklch(66% 0.12 145)"/>
-    <path d="M32 32Q41 32.5 46.5 24.5Q36 22 32 32Z" fill="oklch(76% 0.1 135)"/>
-    <path d="M32 24Q24.5 24.5 20.5 17.5Q29 15.5 32 24Z" fill="oklch(66% 0.12 145)"/>
-    <path d="M32 16Q38.5 16 41.5 10.5Q34 8.5 32 16Z" fill="oklch(76% 0.1 135)"/>
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28 55 26.5 58.5M32 53Q36 55 37.5 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 46C32 36 31 22 32 8" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 40Q22 41 15.5 31.5Q28 28.5 32 40Z" style="fill:var(--pla-1)"/>
+    <path d="M32 32Q42 33 48.5 23.5Q36 20.5 32 32Z" style="fill:var(--pla-2)"/>
+    <path d="M32 24Q24 25 19.5 17Q29 14.5 32 24Z" style="fill:var(--pla-1)"/>
+    <path d="M32 16Q38.5 16.5 42 10Q34 8 32 16Z" style="fill:var(--pla-2)"/>
   </symbol>
+  <!-- s4 : les feuilles s'élargissent, un bouton fermé au sommet. -->
+  <symbol id="c-plante-b-s4" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5M24.5 52Q21 52.5 18.5 54" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 46C32 34 30.5 21 32 12" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 41Q19 42 12 31Q27 27.5 32 41Z" style="fill:var(--pla-1)"/>
+    <path d="M32 34Q45 35 52 25Q37 21 32 34Z" style="fill:var(--pla-2)"/>
+    <path d="M32 27Q22 28 16 19Q28 16 32 27Z" style="fill:var(--pla-1)"/>
+    <path d="M32 20Q41 20.5 46 13Q36 10 32 20Z" style="fill:var(--pla-2)"/>
+    <path d="M32 13.5C27.5 11.5 28 4.5 32 2.5C36 4.5 36.5 11.5 32 13.5Z" style="fill:var(--pla-3)"/>
+    <path d="M28.5 11.5Q32 15.5 35.5 11.5Q32 13.5 28.5 11.5Z" style="fill:var(--pla-1)"/>
+  </symbol>
+  <!-- s5 : la plante déployée, deux branches, une fleur ouverte. -->
+  <symbol id="c-plante-b-s5" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 46C32 34 31 24 32 13" fill="none" style="stroke:var(--pla-1)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 34Q25 30 21 22.5M32 30Q39 26 43 18.5" fill="none" style="stroke:var(--pla-1)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 42Q19 43 11 33Q27 29 32 42Z" style="fill:var(--pla-1)"/>
+    <path d="M32 39Q45 40 53 31Q38 26 32 39Z" style="fill:var(--pla-2)"/>
+    <path d="M21 23Q13 23 8.5 16Q18 13.5 21 23Z" style="fill:var(--pla-2)"/>
+    <path d="M43 19Q51 19 55.5 12Q46 9.5 43 19Z" style="fill:var(--pla-1)"/>
+    <g style="fill:var(--pla-3)">
+      <ellipse cx="32" cy="4.8" rx="3" ry="4.2"/>
+      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(72 32 9.5)"/>
+      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(144 32 9.5)"/>
+      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(216 32 9.5)"/>
+      <ellipse cx="32" cy="4.8" rx="3" ry="4.2" transform="rotate(288 32 9.5)"/>
+    </g>
+    <circle cx="32" cy="9.5" r="2.6" style="fill:var(--pla-2)"/>
+  </symbol>
+
+  <!-- ===== Plante, second compagnon : un jeune arbre, stades 1 à 5 ===== -->
+  <!-- s1 : un gland coiffé de sa cupule, une racine en terre, une pousse à deux feuilles. -->
+  <symbol id="c-plante2-b-s1" viewBox="0 0 64 64">
+    <path d="M32 21C39.5 21 43.5 29 43.5 37C43.5 45.5 38.5 51 32 51C25.5 51 20.5 45.5 20.5 37C20.5 29 24.5 21 32 21Z" style="fill:var(--pla-3)"/>
+    <path d="M18.5 29.5C18.5 21.5 24.5 17 32 17C39.5 17 45.5 21.5 45.5 29.5Z" style="fill:var(--cmp-racine)"/>
+    <g style="fill:var(--cmp-terre)" opacity="0.7">
+      <circle cx="25" cy="25.5" r="1.3"/><circle cx="31" cy="23.5" r="1.3"/><circle cx="37" cy="24" r="1.3"/>
+      <circle cx="28" cy="27.8" r="1.3"/><circle cx="34" cy="27.8" r="1.3"/><circle cx="40" cy="27.5" r="1.3"/>
+      <circle cx="22" cy="28" r="1.3"/>
+    </g>
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 50Q33.5 54 31.5 58M32 53Q35.5 55 37 57.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 17.5V11" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="27" cy="9.5" rx="5" ry="3" transform="rotate(20 27 9.5)" style="fill:var(--pla-1)"/>
+    <ellipse cx="37" cy="9.5" rx="5" ry="3" transform="rotate(-20 37 9.5)" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s2 : une jeune tige de bois, trois feuilles rondes, des racines qui s'étendent. -->
+  <symbol id="c-plante2-b-s2" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V57M32 49Q26 51 21 56M32 49Q38 51 43 56" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M32 46V20M32 34L41 26M32 39L23 31" fill="none" style="stroke:var(--cmp-racine)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="15" r="8" style="fill:var(--pla-1)"/>
+    <circle cx="44" cy="22" r="6.5" style="fill:var(--pla-2)"/>
+    <circle cx="20" cy="27" r="6.5" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s3 : un petit arbre, une couronne ronde. -->
+  <symbol id="c-plante2-b-s3" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28.5 55 27 58.5M32 53Q35.5 55 37 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M29.5 46L30.5 30H33.5L34.5 46Z" style="fill:var(--cmp-racine)"/>
+    <circle cx="32" cy="22" r="16" style="fill:var(--pla-1)"/>
+    <circle cx="26" cy="17" r="8" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s4 : le tronc s'épaissit, deux branches portent une couronne en trois masses. -->
+  <symbol id="c-plante2-b-s4" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M28.5 46L30 28H34L35.5 46Z" style="fill:var(--cmp-racine)"/>
+    <path d="M32 35L22 27M32 32L42 25" fill="none" style="stroke:var(--cmp-racine)" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="19" cy="24" r="11" style="fill:var(--pla-1)"/>
+    <circle cx="45" cy="22" r="11" style="fill:var(--pla-1)"/>
+    <circle cx="32" cy="15" r="12.5" style="fill:var(--pla-2)"/>
+  </symbol>
+  <!-- s5 : une couronne pleine et ronde, piquée de fleurs. -->
+  <symbol id="c-plante2-b-s5" viewBox="0 0 64 64">
+    <path d="M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z" style="fill:var(--cmp-terre)"/>
+    <path d="M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5" fill="none" style="stroke:var(--cmp-racine)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M27.5 46Q29.5 38 30 28H34Q34.5 38 36.5 46Z" style="fill:var(--cmp-racine)"/>
+    <circle cx="17" cy="27" r="10" style="fill:var(--pla-1)"/>
+    <circle cx="47" cy="27" r="10" style="fill:var(--pla-1)"/>
+    <circle cx="24" cy="14" r="11" style="fill:var(--pla-2)"/>
+    <circle cx="40" cy="13" r="11" style="fill:var(--pla-2)"/>
+    <circle cx="32" cy="24" r="12" style="fill:var(--pla-1)"/>
+    <g style="fill:var(--pla-3)">
+      <circle cx="19" cy="24" r="2.2"/>
+      <circle cx="28" cy="10" r="2.2"/>
+      <circle cx="43" cy="11" r="2.2"/>
+      <circle cx="37" cy="27" r="2.2"/>
+      <circle cx="46" cy="30" r="2.2"/>
+      <circle cx="25" cy="30" r="2.2"/>
+    </g>
+  </symbol>
+
+  <!-- ===== Forme abstraite, premier compagnon : des pétales qui se dénouent, stades 1 à 5 ===== -->
+  <!-- Un cœur sombre reste au centre à chaque stade ; autour, la forme s'ouvre. -->
+  <!-- s1 : fermée sur elle-même, trois pétales repliés en bouton autour du cœur. -->
+  <symbol id="c-abstrait-b-s1" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <g transform="translate(32 34)" opacity="0.88">
+      <ellipse cx="-3" cy="0" rx="13" ry="21" transform="rotate(-24)" style="fill:var(--abs-1)"/>
+      <ellipse cx="3" cy="0" rx="13" ry="21" transform="rotate(24)" style="fill:var(--abs-3)"/>
+      <ellipse cx="0" cy="2" rx="10" ry="19" style="fill:var(--abs-2)"/>
+    </g>
+    <circle cx="32" cy="38" r="3.6" style="fill:var(--cmp-encre)"/>
+  </symbol>
+  <!-- s2 : les couches glissent et se desserrent. -->
+  <symbol id="c-abstrait-b-s2" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <g opacity="0.88">
+      <ellipse cx="25" cy="34" rx="14" ry="19" transform="rotate(-22 25 34)" style="fill:var(--abs-1)"/>
+      <ellipse cx="40" cy="30" rx="12.5" ry="17" transform="rotate(28 40 30)" style="fill:var(--abs-3)"/>
+      <circle cx="33" cy="44" r="10" style="fill:var(--abs-2)"/>
+    </g>
+    <circle cx="32.5" cy="35" r="3.8" style="fill:var(--cmp-encre)"/>
+  </symbol>
+  <!-- s3 : trois pétales ouverts, en trèfle. -->
   <symbol id="c-abstrait-b-s3" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <g transform="translate(32 33)" opacity="0.88">
+      <ellipse cx="0" cy="-11" rx="9.5" ry="14.5" style="fill:var(--abs-1)"/>
+      <ellipse cx="0" cy="-11" rx="9.5" ry="14.5" transform="rotate(120)" style="fill:var(--abs-2)"/>
+      <ellipse cx="0" cy="-11" rx="9.5" ry="14.5" transform="rotate(240)" style="fill:var(--abs-3)"/>
+    </g>
+    <circle cx="32" cy="33" r="4" style="fill:var(--cmp-encre)"/>
+  </symbol>
+  <!-- s4 : les pétales se détachent du cœur et s'écartent ; trois graines entre eux. -->
+  <symbol id="c-abstrait-b-s4" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
     <g transform="translate(32 33)">
-      <ellipse cx="0" cy="-11" rx="8.5" ry="14.5" fill="oklch(76% 0.09 250)" opacity="0.85"/>
-      <ellipse cx="0" cy="-11" rx="8.5" ry="14.5" fill="oklch(84% 0.1 85)" opacity="0.85" transform="rotate(120)"/>
-      <ellipse cx="0" cy="-11" rx="8.5" ry="14.5" fill="oklch(78% 0.09 160)" opacity="0.85" transform="rotate(240)"/>
-      <circle r="4" fill="oklch(42% 0.06 250)"/>
+      <ellipse cx="0" cy="-15" rx="8" ry="11.5" style="fill:var(--abs-1)"/>
+      <ellipse cx="0" cy="-15" rx="8" ry="11.5" transform="rotate(120)" style="fill:var(--abs-2)"/>
+      <ellipse cx="0" cy="-15" rx="8" ry="11.5" transform="rotate(240)" style="fill:var(--abs-3)"/>
+      <circle cx="0" cy="-15" r="2.6" transform="rotate(60)" style="fill:var(--abs-1)"/>
+      <circle cx="0" cy="-15" r="2.6" transform="rotate(180)" style="fill:var(--abs-2)"/>
+      <circle cx="0" cy="-15" r="2.6" transform="rotate(300)" style="fill:var(--abs-3)"/>
     </g>
+    <circle cx="32" cy="33" r="4.5" style="fill:var(--cmp-encre)"/>
+  </symbol>
+  <!-- s5 : une rosette de six pétales grande ouverte, des éclats tout autour. -->
+  <symbol id="c-abstrait-b-s5" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <g transform="translate(32 32)">
+      <g opacity="0.9">
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" style="fill:var(--abs-1)"/>
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(60)" style="fill:var(--abs-2)"/>
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(120)" style="fill:var(--abs-3)"/>
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(180)" style="fill:var(--abs-1)"/>
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(240)" style="fill:var(--abs-2)"/>
+        <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(300)" style="fill:var(--abs-3)"/>
+      </g>
+      <circle cx="0" cy="-27.5" r="2" transform="rotate(30)" style="fill:var(--abs-1)"/>
+      <circle cx="0" cy="-27.5" r="2" transform="rotate(150)" style="fill:var(--abs-3)"/>
+      <circle cx="0" cy="-27.5" r="2" transform="rotate(270)" style="fill:var(--abs-2)"/>
+    </g>
+    <circle cx="32" cy="32" r="5" style="fill:var(--cmp-encre)"/>
   </symbol>
 
-  <!-- ===== Style C (géométrique minimal : cercles, arcs, lignes), stade 3 ===== -->
-  <symbol id="c-vivant-c-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 57H54"/>
-      <path d="M27 48V57M37 48V57"/>
-      <path d="M15.5 35L8 41M48.5 35L56 41"/>
-      <circle cx="32" cy="32" r="17" style="fill:var(--fond,none)"/>
-      <circle cx="26" cy="29" r="2.2" fill="currentColor" stroke="none"/>
-      <circle cx="38" cy="29" r="2.2" fill="currentColor" stroke="none"/>
-      <path d="M27 36A5.5 5.5 0 0 0 37 36"/>
-      <path d="M32 15V9"/>
-      <circle cx="32" cy="6.5" r="2.5"/>
-    </g>
+  <!-- ===== Forme abstraite, second compagnon : une constellation, un pas après l'autre, stades 1 à 5 ===== -->
+  <!-- Des points reliés par des traits droits ; aucun ne monte en volutes, pour ne jamais rappeler une fumée. -->
+  <!-- s1 : trois points serrés les uns contre les autres. -->
+  <symbol id="c-abstrait2-b-s1" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <circle cx="23" cy="44" r="11" style="fill:var(--abs-1)"/>
+    <circle cx="41" cy="44" r="11" style="fill:var(--abs-3)"/>
+    <circle cx="32" cy="28" r="11" style="fill:var(--abs-2)"/>
   </symbol>
-  <symbol id="c-plante-c-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 48H52"/>
-      <path d="M32 48V59M32 48L24 57M32 48L40 57"/>
-      <path d="M32 48V13"/>
-      <path d="M32 41H21A11 11 0 0 1 32 30Z" style="fill:var(--fond,none)"/>
-      <path d="M32 33H43A11 11 0 0 0 32 22Z" style="fill:var(--fond,none)"/>
-      <path d="M32 25H23.5A8.5 8.5 0 0 1 32 16.5Z" style="fill:var(--fond,none)"/>
-      <circle cx="32" cy="9.5" r="3.5"/>
-    </g>
+  <!-- s2 : ils s'écartent, un premier lien les tient ensemble. -->
+  <symbol id="c-abstrait2-b-s2" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <path d="M15 46L32 26L49 46" fill="none" style="stroke:var(--abs-1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    <circle cx="15" cy="46" r="8.5" style="fill:var(--abs-1)"/>
+    <circle cx="49" cy="46" r="8.5" style="fill:var(--abs-3)"/>
+    <circle cx="32" cy="26" r="9.5" style="fill:var(--abs-2)"/>
   </symbol>
-  <symbol id="c-abstrait-c-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16 32A16 16 0 1 1 32 48H9"/>
-      <circle cx="32" cy="32" r="6"/>
-      <circle cx="9" cy="48" r="2.4" fill="currentColor" stroke="none"/>
-    </g>
+  <!-- s3 : un chemin de quatre points qui monte, un pas après l'autre. -->
+  <symbol id="c-abstrait2-b-s3" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <path d="M12 49L25 37L37 43L49 22" fill="none" style="stroke:var(--abs-1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    <circle cx="12" cy="49" r="6.5" style="fill:var(--abs-1)"/>
+    <circle cx="25" cy="37" r="6.5" style="fill:var(--abs-3)"/>
+    <circle cx="37" cy="43" r="5.5" style="fill:var(--abs-2)"/>
+    <circle cx="49" cy="22" r="7.5" style="fill:var(--abs-1)"/>
   </symbol>
-
-  <!-- ===== Second compagnon de chaque famille (planche 3), style A, stade 3 ===== -->
-  <!-- Un petit oiseau rond. -->
-  <symbol id="c-vivant2-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 57H54"/>
-      <path d="M28 49.5V56M36 49.5V56M25 56.5H30.5M33 56.5H38.5"/>
-      <path d="M16.5 33L9 28M16.5 37.5L8 37.5"/>
-      <path style="fill:var(--fond,none)" d="M32 19C42 19 48 27 48 35C48 44 41 50 32 50C22 50 16 44 16 35C16 26 22 19 32 19Z"/>
-      <path d="M47.5 30L54.5 32.5L47.5 35.5"/>
-      <circle cx="39.5" cy="29.5" r="2.3" fill="currentColor" stroke="none"/>
-      <path d="M34 37C31 31.5 23 31 17.5 35C22 36 25 41 31 41.5C33 41 34.5 39 34 37Z"/>
-      <path d="M22.5 36.5Q26.5 37 30 39.5" stroke-width="1.6"/>
-      <path d="M30 19.2Q30.5 14 35 13M33.5 19.4Q35.5 16 39 16.5"/>
-    </g>
+  <!-- s4 : le chemin s'allonge et prend une branche. -->
+  <symbol id="c-abstrait2-b-s4" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <path d="M10 51L22 40L34 46L44 30L53 14M44 30L28 22" fill="none" style="stroke:var(--abs-1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    <circle cx="10" cy="51" r="5.5" style="fill:var(--abs-1)"/>
+    <circle cx="22" cy="40" r="5.5" style="fill:var(--abs-3)"/>
+    <circle cx="34" cy="46" r="4.5" style="fill:var(--abs-2)"/>
+    <circle cx="44" cy="30" r="6.5" style="fill:var(--abs-1)"/>
+    <circle cx="28" cy="22" r="5" style="fill:var(--abs-2)"/>
+    <circle cx="53" cy="14" r="5.5" style="fill:var(--abs-3)"/>
   </symbol>
-  <!-- Un jeune arbre. -->
-  <symbol id="c-plante2-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 50H56"/>
-      <path d="M32 50V59M30 50Q26 53 22 57.5M34 50Q38 53 42 57.5"/>
-      <path d="M30 50C31 43 31 38 30 32M34 50C33 43 33 38 34 32"/>
-      <path style="fill:var(--fond,none)" d="M20 33C12 33 10.5 22 18.5 20.5C18.5 11 28 6.5 34 10.5C41 5.5 51.5 11.5 48.5 20C55.5 23 53.5 34 45 33C41 36.5 35 36 32 33.5C28 36.5 23 36 20 33Z"/>
-      <path d="M31 32L25 26M33 31L39 24.5M32 30V20"/>
-    </g>
-  </symbol>
-  <!-- Une constellation : des points reliés, un pas après l'autre. -->
-  <symbol id="c-abstrait2-a-s3" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13.5 48.5L21.5 38.5M25.5 37L32.5 40M36 37.5L42 27.5M46.5 25L51.5 19.5" stroke-width="1.8"/>
-      <circle cx="11" cy="51" r="3.4" style="fill:var(--fond,none)"/>
-      <circle cx="23.5" cy="35.5" r="3.4" style="fill:var(--fond,none)"/>
-      <circle cx="35" cy="41" r="2.8" style="fill:var(--fond,none)"/>
-      <circle cx="44" cy="25" r="3.4" style="fill:var(--fond,none)"/>
-      <path d="M54 9Q54 16 61 16Q54 16 54 23Q54 16 47 16Q54 16 54 9Z" style="fill:var(--accent,none)"/>
-    </g>
+  <!-- s5 : la constellation entière, une étoile à son sommet. -->
+  <symbol id="c-abstrait2-b-s5" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="58" rx="16" ry="2.4" style="fill:var(--cmp-sol)"/>
+    <path d="M10 51L21 41L33 46L43 32L50 15M43 32L27 25L16 28M27 25L33 12" fill="none" style="stroke:var(--abs-1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    <circle cx="10" cy="51" r="5" style="fill:var(--abs-1)"/>
+    <circle cx="21" cy="41" r="5" style="fill:var(--abs-3)"/>
+    <circle cx="33" cy="46" r="4.5" style="fill:var(--abs-2)"/>
+    <circle cx="43" cy="32" r="6" style="fill:var(--abs-1)"/>
+    <circle cx="27" cy="25" r="5" style="fill:var(--abs-2)"/>
+    <circle cx="16" cy="28" r="4" style="fill:var(--abs-3)"/>
+    <circle cx="33" cy="12" r="4" style="fill:var(--abs-3)"/>
+    <path d="M50 3Q51.2 13.8 62 15Q51.2 16.2 50 27Q48.8 16.2 38 15Q48.8 13.8 50 3Z" style="fill:var(--abs-2)"/>
   </symbol>
 
-  <!-- ===== Détails (planche 4), dessinés dans la boîte du stade 5 pour s'y superposer ===== -->
-  <!-- Une pastille de teinte : le détail « couleur » change --fond / --accent / color, sans redessiner. -->
-  <symbol id="d-vivant-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(90% 0.06 75)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(46% 0.1 60)"/></symbol>
-  <symbol id="d-vivant-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(91% 0.04 205)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(42% 0.08 220)"/></symbol>
-  <symbol id="d-plante-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(90% 0.07 85)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(62% 0.15 30)"/></symbol>
-  <symbol id="d-plante-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(90% 0.05 320)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(50% 0.13 330)"/></symbol>
-  <symbol id="d-abstrait-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(62% 0.12 300)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(44% 0.11 275)"/></symbol>
-  <symbol id="d-abstrait-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(66% 0.14 65)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(48% 0.09 175)"/></symbol>
+  <!-- ===== Détails, huit par famille, dessinés dans la boîte du stade 5 pour s'y superposer ===== -->
+  <!-- 1 et 5 : une pastille de teinte. Le détail « couleur » ne redessine rien : il change les trois
+       teintes de la famille (classes .teinte-<famille>-<n>) ; la pastille en montre les deux premières. -->
+  <symbol id="d-vivant-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(74% 0.07 55)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(56% 0.08 45)"/></symbol>
+  <symbol id="d-vivant-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(79% 0.06 215)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(60% 0.08 225)"/></symbol>
+  <symbol id="d-plante-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(78% 0.12 85)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(66% 0.16 30)"/></symbol>
+  <symbol id="d-plante-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(74% 0.08 175)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(70% 0.12 330)"/></symbol>
+  <symbol id="d-abstrait-1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(80% 0.09 320)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(62% 0.12 290)"/></symbol>
+  <symbol id="d-abstrait-5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="oklch(86% 0.1 95)"/><path d="M32 4A28 28 0 0 1 32 60Z" fill="oklch(70% 0.13 35)"/></symbol>
 
-  <!-- Être vivant : 2 écharpe · 3 sac en bandoulière · 4 herbes et fleurs · 6 lunettes rondes · 7 étoiles · 8 feuilles portées par le vent -->
+  <!-- Être vivant : 2 écharpe · 3 sacoche en bandoulière · 4 herbes et fleurs · 6 lunettes rondes · 7 étoiles · 8 feuilles portées par le vent -->
   <symbol id="d-vivant-2" viewBox="0 0 64 64">
-    <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent-d,oklch(58% 0.14 30))">
-      <path d="M17.5 41Q32 47.5 46.5 41" stroke-width="4.5"/>
-      <path d="M39 44.5L41.5 54L45.5 53L42.5 44" style="fill:var(--accent-d,oklch(58% 0.14 30))"/>
-    </g>
+    <path d="M16.5 39.5Q32 46.5 47.5 39.5L48 44Q32 51.5 16 44Z" fill="oklch(64% 0.15 25)"/>
+    <path d="M37.5 45.5L39.5 55.5L44.5 54.5L42.5 45Z" fill="oklch(72% 0.13 25)"/>
   </symbol>
   <symbol id="d-vivant-3" viewBox="0 0 64 64">
-    <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:oklch(50% 0.08 55)">
-      <!-- La sangle longe le bord du corps jusqu'au sommet, sans traverser le visage (correctif S2). -->
-      <path d="M22 40Q16 27 24 14.5"/>
-      <rect x="16" y="40" width="11" height="9" rx="2.5" style="fill:oklch(86% 0.06 70)"/>
-      <path d="M16 43.5H27"/>
-    </g>
+    <path d="M44 34.5L21 47" fill="none" stroke="oklch(52% 0.07 55)" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="11" y="44" width="13" height="10" rx="3" fill="oklch(74% 0.08 60)"/>
+    <path d="M11 47.5V47Q11 44 14 44H21Q24 44 24 47V47.5Z" fill="oklch(60% 0.08 55)"/>
   </symbol>
   <symbol id="d-vivant-4" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
-      <path d="M10 57L11.5 52.5L13 57M14 57L16 51.5L17 57M47 57L48.5 52L50 57M51 57L52.5 53L54 57"/>
-      <path d="M7 57V52M57 57V51"/>
-      <circle cx="7" cy="49.8" r="2" style="stroke:oklch(62% 0.15 30)"/>
-      <circle cx="57" cy="48.8" r="2" style="stroke:oklch(68% 0.14 80)"/>
+    <g fill="oklch(68% 0.1 140)">
+      <path d="M5 59L7 51L9 59ZM9 59L11.5 49.5L14 59ZM50 59L52.5 50L55 59ZM55 59L57 52L59 59Z"/>
+      <path d="M3.5 59V52H5V59ZM59.5 59V51H61V59Z"/>
     </g>
+    <circle cx="4.2" cy="49.5" r="2.6" fill="oklch(74% 0.13 25)"/>
+    <circle cx="60.2" cy="48.5" r="2.6" fill="oklch(85% 0.12 90)"/>
   </symbol>
   <symbol id="d-vivant-6" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <circle cx="26" cy="29" r="4.6"/>
-      <circle cx="38" cy="29" r="4.6"/>
-      <path d="M30.6 29H33.4M21.4 28L17.5 26.5M42.6 28L46.5 26.5"/>
+    <g fill="none" stroke="oklch(38% 0.04 250)" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="26" cy="30" r="4.8"/>
+      <circle cx="38" cy="30" r="4.8"/>
+      <path d="M30.8 30H33.2M21.2 29L17.5 27.5M42.8 29L46.5 27.5"/>
     </g>
   </symbol>
   <symbol id="d-vivant-7" viewBox="0 0 64 64">
-    <g stroke="none" style="fill:oklch(72% 0.13 85)">
-      <path d="M18 3Q18 7 22 7Q18 7 18 11Q18 7 14 7Q18 7 18 3Z"/>
-      <path d="M46 2Q46 5.5 49.5 5.5Q46 5.5 46 9Q46 5.5 42.5 5.5Q46 5.5 46 2Z"/>
-      <path d="M62 30Q62 32.5 64 32.5Q62 32.5 62 35Q62 32.5 60 32.5Q62 32.5 62 30Z"/>
-      <path d="M2 30Q2 32.5 4 32.5Q2 32.5 2 35Q2 32.5 0 32.5Q2 32.5 2 30Z"/>
+    <g fill="oklch(80% 0.13 85)">
+      <path d="M8 1Q8.6 5.4 13 6Q8.6 6.6 8 11Q7.4 6.6 3 6Q7.4 5.4 8 1Z"/>
+      <path d="M56 1.5Q56.5 5 60 5.5Q56.5 6 56 9.5Q55.5 6 52 5.5Q55.5 5 56 1.5Z"/>
+      <path d="M19 1Q19.4 3.6 22 4Q19.4 4.4 19 7Q18.6 4.4 16 4Q18.6 3.6 19 1Z"/>
+      <path d="M46 52Q46.4 54.6 49 55Q46.4 55.4 46 58Q45.6 55.4 43 55Q45.6 54.6 46 52Z"/>
     </g>
   </symbol>
   <symbol id="d-vivant-8" viewBox="0 0 64 64">
-    <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="fill:oklch(84% 0.08 135)">
-      <path d="M0 0Q4.5 -4 9 0Q4.5 4 0 0Z" transform="translate(2 30) rotate(-25)"/>
-      <path d="M0 0Q4.5 -4 9 0Q4.5 4 0 0Z" transform="translate(53 33) rotate(20)"/>
-      <path d="M0 0Q4 -3.5 8 0Q4 3.5 0 0Z" transform="translate(46 3) rotate(12)"/>
+    <g fill="oklch(76% 0.1 135)">
+      <path d="M0 0Q4.5 -4 9 0Q4.5 4 0 0Z" transform="translate(1 50) rotate(-20)"/>
+      <path d="M0 0Q4.5 -4 9 0Q4.5 4 0 0Z" transform="translate(53 48) rotate(25)"/>
+      <path d="M0 0Q4 -3.5 8 0Q4 3.5 0 0Z" transform="translate(45 3) rotate(10)"/>
     </g>
   </symbol>
 
   <!-- Plante : 2 ruban noué · 3 papillon · 4 cailloux et herbe · 6 coccinelle · 7 soleil · 8 petite barrière -->
   <symbol id="d-plante-2" viewBox="0 0 64 64">
-    <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:oklch(55% 0.14 20)">
-      <path d="M32 43C28 39.5 24.5 41 25.5 44C26.5 46.5 30 45.5 32 43C34 40.5 39.5 39.5 38.5 43C37.5 46 34 45.5 32 43Z"/>
-      <path d="M31 44L28.5 49M33 44L35.5 49"/>
+    <g fill="oklch(64% 0.15 20)">
+      <path d="M32 42C28 38 23 39.5 24 43C25 46 29.5 45 32 42Z"/>
+      <path d="M32 42C36 38 41 39.5 40 43C39 46 34.5 45 32 42Z"/>
+      <path d="M31 43L28 49.5L30.5 50L32.5 44ZM33 43L36 49.5L33.5 50L31.5 44Z"/>
     </g>
+    <circle cx="32" cy="42" r="2" fill="oklch(54% 0.15 20)"/>
   </symbol>
   <symbol id="d-plante-3" viewBox="0 0 64 64">
-    <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:oklch(45% 0.08 270)">
-      <path d="M56 6C52 1.5 48.5 4.5 51.5 7.5C48.5 9.5 51.5 12.5 56 8.5Z" style="fill:oklch(80% 0.09 280)"/>
-      <path d="M56 6C60 1.5 63.5 4.5 60.5 7.5C63.5 9.5 60.5 12.5 56 8.5Z" style="fill:oklch(80% 0.09 280)"/>
-      <path d="M56 5.5L54.5 2M56 5.5L57.5 2" fill="none"/>
-    </g>
+    <ellipse cx="52.5" cy="4.5" rx="4" ry="3.2" transform="rotate(-25 52.5 4.5)" fill="oklch(78% 0.1 290)"/>
+    <ellipse cx="59.5" cy="4.5" rx="4" ry="3.2" transform="rotate(25 59.5 4.5)" fill="oklch(78% 0.1 290)"/>
+    <ellipse cx="53.5" cy="9" rx="2.8" ry="2.2" fill="oklch(68% 0.12 300)"/>
+    <ellipse cx="58.5" cy="9" rx="2.8" ry="2.2" fill="oklch(68% 0.12 300)"/>
+    <rect x="55.2" y="2.5" width="1.6" height="9" rx="0.8" fill="oklch(32% 0.03 50)"/>
   </symbol>
   <symbol id="d-plante-4" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
-      <ellipse cx="13" cy="43.8" rx="3.6" ry="2.2"/>
-      <ellipse cx="50" cy="43.6" rx="4" ry="2.4"/>
-      <ellipse cx="56" cy="44.5" rx="2.2" ry="1.5"/>
-      <path d="M19 46L20 42L21 46M42 46L43 41.5L44 46"/>
+    <g fill="oklch(72% 0.02 60)">
+      <ellipse cx="9" cy="46.5" rx="4" ry="2.4"/>
+      <ellipse cx="53" cy="46.3" rx="4.2" ry="2.5"/>
+      <ellipse cx="59" cy="47.2" rx="2.4" ry="1.6"/>
     </g>
+    <path d="M14 47L15.5 41.5L17 47ZM17 47L18.2 43L19.4 47ZM45 47L46.5 41L48 47Z" fill="oklch(66% 0.11 140)"/>
   </symbol>
   <symbol id="d-plante-6" viewBox="0 0 64 64">
-    <g stroke-width="1.4" stroke-linecap="round" style="stroke:oklch(30% 0.03 40)">
-      <circle cx="19" cy="35.6" r="2.6" style="fill:oklch(60% 0.18 28)"/>
-      <path d="M19 33V38.2" fill="none"/>
-    </g>
+    <path d="M10.5 43.5A3.5 3.5 0 0 1 17.5 43.5Z" fill="oklch(32% 0.03 50)"/>
+    <circle cx="14" cy="46" r="3.6" fill="oklch(62% 0.18 28)"/>
+    <circle cx="12.6" cy="45.4" r="0.9" fill="oklch(32% 0.03 50)"/>
+    <circle cx="15.4" cy="45.4" r="0.9" fill="oklch(32% 0.03 50)"/>
+    <circle cx="14" cy="47.8" r="0.9" fill="oklch(32% 0.03 50)"/>
   </symbol>
   <symbol id="d-plante-7" viewBox="0 0 64 64">
-    <g fill="none" stroke-width="2" stroke-linecap="round" style="stroke:oklch(68% 0.14 80)">
-      <circle cx="7" cy="7" r="3.4" style="fill:oklch(88% 0.1 90)"/>
-      <path d="M7 0.5V1.8M7 12.2V13.5M0.5 7H1.8M12.2 7H13.5M2.4 2.4L3.3 3.3M10.7 10.7L11.6 11.6M2.4 11.6L3.3 10.7M10.7 3.3L11.6 2.4"/>
-    </g>
+    <circle cx="7" cy="7" r="7" fill="oklch(88% 0.11 90)" opacity="0.5"/>
+    <circle cx="7" cy="7" r="4.4" fill="oklch(84% 0.13 85)"/>
   </symbol>
   <symbol id="d-plante-8" viewBox="0 0 64 64">
-    <g fill="none" stroke="oklch(55% 0.06 60)" stroke-width="2" stroke-linecap="round" opacity="0.85">
-      <path d="M3.5 46V38M8.5 46V37M13.5 46V38M2 40.5H15M2 43.5H15"/>
-      <path d="M50.5 46V38M55.5 46V37M60.5 46V38M49 40.5H62M49 43.5H62"/>
+    <g fill="oklch(76% 0.06 60)">
+      <path d="M2.5 47V40.5L4 39L5.5 40.5V47ZM7.5 47V40L9 38.5L10.5 40V47ZM12.5 47V40.5L14 39L15.5 40.5V47Z"/>
+      <path d="M48.5 47V40.5L50 39L51.5 40.5V47ZM53.5 47V40L55 38.5L56.5 40V47ZM58.5 47V40.5L60 39L61.5 40.5V47Z"/>
+      <path d="M2 42H16V43.6H2ZM48 42H62V43.6H48Z"/>
     </g>
   </symbol>
 
-  <!-- Forme abstraite : 2 perles · 3 anneau · 4 collines · 6 éclats · 7 cadre rond · 8 vagues -->
+  <!-- Forme abstraite : 2 petite lune · 3 anneau · 4 collines · 6 éclats · 7 cadre rond · 8 vagues -->
   <symbol id="d-abstrait-2" viewBox="0 0 64 64">
-    <g stroke="none" style="fill:var(--accent,oklch(62% 0.12 300))">
-      <circle cx="44.4" cy="26.2" r="3.4"/>
-      <circle cx="7" cy="15.5" r="3.4"/>
-    </g>
+    <path d="M10 3A7 7 0 1 0 15 15A5.5 5.5 0 1 1 10 3Z" fill="oklch(86% 0.09 85)"/>
   </symbol>
   <symbol id="d-abstrait-3" viewBox="0 0 64 64">
-    <ellipse cx="32" cy="32" rx="30" ry="9" transform="rotate(-22 32 32)" fill="none" stroke="oklch(66% 0.12 65)" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <ellipse cx="32" cy="33" rx="30" ry="8.5" transform="rotate(-20 32 33)" fill="none" stroke="oklch(72% 0.12 60)" stroke-width="2.2" opacity="0.85"/>
   </symbol>
   <symbol id="d-abstrait-4" viewBox="0 0 64 64">
-    <path d="M0 61Q12 53 24 59Q38 51 50 58Q57 54 64 57" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M0 64V60Q10 55 22 59Q34 54 46 58.5Q55 55.5 64 58V64Z" fill="oklch(86% 0.05 165)"/>
   </symbol>
   <symbol id="d-abstrait-6" viewBox="0 0 64 64">
-    <g stroke="none" style="fill:oklch(72% 0.13 85)">
-      <path d="M50 4Q50 8 54 8Q50 8 50 12Q50 8 46 8Q50 8 50 4Z"/>
-      <path d="M60 46Q60 49 63 49Q60 49 60 52Q60 49 57 49Q60 49 60 46Z"/>
-      <path d="M4 50Q4 53 7 53Q4 53 4 56Q4 53 1 53Q4 53 4 50Z"/>
+    <g fill="oklch(80% 0.13 85)">
+      <path d="M58 45Q58.5 49.5 63 50Q58.5 50.5 58 55Q57.5 50.5 53 50Q57.5 49.5 58 45Z"/>
+      <path d="M6 14Q6.4 17.6 10 18Q6.4 18.4 6 22Q5.6 18.4 2 18Q5.6 17.6 6 14Z"/>
+      <path d="M22 1Q22.3 3.7 25 4Q22.3 4.3 22 7Q21.7 4.3 19 4Q21.7 3.7 22 1Z"/>
     </g>
   </symbol>
   <symbol id="d-abstrait-7" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="32" cy="32" r="30.5" fill="none" stroke="oklch(80% 0.06 250)" stroke-width="2.4" opacity="0.7"/>
   </symbol>
   <symbol id="d-abstrait-8" viewBox="0 0 64 64">
-    <g fill="none" stroke="oklch(58% 0.08 220)" stroke-width="2" stroke-linecap="round" opacity="0.8">
-      <path d="M4 57Q8 54 12 57T20 57T28 57"/>
-      <path d="M36 60Q40 57 44 60T52 60T60 60"/>
-    </g>
+    <path d="M0 64V60Q4 57 8 60T16 60T24 60T32 60T40 60T48 60T56 60T64 60V64Z" fill="oklch(82% 0.06 220)"/>
   </symbol>
 </svg>
 
@@ -688,7 +813,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <span class="num">App patient « Sans filtre » · le compagnon, dessins et écrans</span>
     <h1>Neuf choix pour le compagnon : ses dessins, puis sa place dans l'app</h1>
     <p class="lede">La décision du 12 décembre donne à la personne un compagnon qu'elle choisit et qui grandit avec ses niveaux. Elle laisse à cette maquette le style des dessins, le nombre de compagnons par famille, la taille du catalogue de détails, la place du compagnon à l'écran et trois propositions de Claude. Les planches 1 à 4 dessinent le compagnon ; les planches 5 à 9 le posent dans les écrans de l'app, tels qu'ils sont codés aujourd'hui.</p>
-    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
+    <p>Les planches 1 à 4 portent les choix tranchés le 2026-12-12 (style, croissance, compagnons, catalogue) : une seule variante, déjà cochée. Sur les planches suivantes, cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
     <div class="cadre">
       Ce qui est tenu pour acquis dans toutes les variantes (décision du 2026-12-12) :
       <ul>
@@ -702,7 +827,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
       </ul>
       Et, sur les écrans des planches 5 à 9 :
       <ul>
-        <li><b>le compagnon est celui des planches 1 à 4</b>, dans le style A ; il apparaît <b>à côté</b> de ce que l'app dit déjà (la carte « À lire aujourd'hui », l'annonce d'un niveau, la phrase après une cigarette notée) : <b>aucune bulle, aucune phrase à la première personne, aucun texte qui lui soit prêté</b> ;</li>
+        <li><b>le compagnon est celui des planches 1 à 4</b>, dans le style B ; il apparaît <b>à côté</b> de ce que l'app dit déjà (la carte « À lire aujourd'hui », l'annonce d'un niveau, la phrase après une cigarette notée) : <b>aucune bulle, aucune phrase à la première personne, aucun texte qui lui soit prêté</b> ;</li>
         <li><b>les libellés d'interface sont des exemples</b> (« Choisir un compagnon », « Plus tard », « Changer de compagnon »…) : ils se décident au plan du code ; les phrases déjà dans l'app (annonce de niveau, phrase après une cigarette) sont reprises telles quelles ;</li>
         <li>il <b>ne régresse jamais</b> et n'a jamais l'air triste ni affaibli ; il ne réagit ni à une cigarette notée, ni à une absence, ni à un changement d'objectif ; <b>rien n'est verrouillé derrière un niveau</b>, sauf son apparence ; aucune série de jours, aucun point perdu ;</li>
         <li><b>le niveau suit la personne</b> : changer de compagnon montre le nouveau au stade déjà atteint, et les détails choisis pour l'ancien restent gardés pour un retour ;</li>
@@ -717,47 +842,22 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 1 · le style</span>
       <h2>Dans quel style le compagnon est-il dessiné ?</h2>
-      <p class="contrainte">Chaque variante montre les trois familles au même moment, le <b>niveau 3</b>. Le style choisi ici sera celui des quinze dessins de croissance ; la planche 2 les montre dans le style A.</p>
+      <p class="contrainte">Les trois familles au même moment, le <b>niveau 3</b>, avec leur premier compagnon. Le même style sert aux trente dessins de croissance (planche 2) et aux vingt-quatre détails (planche 4).</p>
     </div>
     <div class="variantes">
       <label class="variante">
-        <span class="choix"><input type="radio" name="p1" id="p1-a" value="A. Au trait, dans la famille des badges" checked>A. Au trait, dans la famille des badges</span>
-        <span class="reco">Recommandée</span>
+        <span class="choix"><input type="radio" name="p1" id="p1-b" value="B. Aplats doux, deux ou trois teintes" checked>B. Aplats doux, deux ou trois teintes</span>
+        <span class="reco">Tranché</span>
         <div class="familles scene">
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3, style A"><use href="#c-vivant-a-s3"/></svg><span>Être vivant</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, style A"><use href="#c-plante-a-s3"/></svg><span>Plante</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, style A"><use href="#c-abstrait-a-s3"/></svg><span>Forme abstraite</span></div>
+          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg><span>Être vivant</span></div>
+          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3"><use href="#c-plante-b-s3"/></svg><span>Plante</span></div>
+          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3"><use href="#c-abstrait-b-s3"/></svg><span>Forme abstraite</span></div>
         </div>
-        <span class="note"><b>Ce que ça donne :</b> un seul trait, de la couleur des badges de victoires : le compagnon a l'air de la même app. Une couleur choisie après le niveau 5 se pose d'un geste, sans redessiner.</span>
-        <span class="note"><b>Revers :</b> le moins chaleureux des trois ; un trait fin se voit moins à bout de bras.</span>
-      </label>
-
-      <label class="variante">
-        <span class="choix"><input type="radio" name="p1" id="p1-b" value="B. Aplats doux, deux ou trois teintes">B. Aplats doux, deux ou trois teintes</span>
-        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
-        <div class="familles scene">
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3, style B"><use href="#c-vivant-b-s3"/></svg><span>Être vivant</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, style B"><use href="#c-plante-b-s3"/></svg><span>Plante</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, style B"><use href="#c-abstrait-b-s3"/></svg><span>Forme abstraite</span></div>
-        </div>
-        <span class="note"><b>Ce que ça donne :</b> des formes pleines et colorées, des joues, une terre : le plus chaleureux, le plus « personnage » des trois.</span>
-        <span class="note"><b>Revers :</b> chaque dessin porte ses teintes : un détail « couleur » demande de prévoir chaque teinte de chaque forme, et tranche plus fort avec le reste de l'app, qui est au trait.</span>
-      </label>
-
-      <label class="variante">
-        <span class="choix"><input type="radio" name="p1" id="p1-c" value="C. Géométrique minimal">C. Géométrique minimal</span>
-        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
-        <div class="familles scene">
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3, style C"><use href="#c-vivant-c-s3"/></svg><span>Être vivant</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, style C"><use href="#c-plante-c-s3"/></svg><span>Plante</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, style C"><use href="#c-abstrait-c-s3"/></svg><span>Forme abstraite</span></div>
-        </div>
-        <span class="note"><b>Ce que ça donne :</b> des cercles, des arcs et des droites : net, calme, le plus lisible en petit.</span>
-        <span class="note"><b>Revers :</b> le plus froid : un pictogramme plus qu'une présence ; la croissance aurait peu de moyens de se voir sur cinq stades.</span>
+        <span class="note"><b>Ce que ça donne :</b> des formes pleines, sans contour ni dégradé ; trois teintes par famille, les mêmes pour ses deux compagnons. Un détail « couleur » change ces trois teintes d'un coup, sans redessiner.</span>
       </label>
     </div>
-    <p class="avis"><b>Pourquoi A :</b> le compagnon reste dans la famille visuelle des badges déjà en place, se colore d'un trait pour les détails, et c'est le plus léger à dessiner sur quinze stades. Si l'attachement vous semble manquer, prenez B : plus chaleureux, au prix d'un dessin plus lourd et d'un écart de style avec le reste de l'app.</p>
-    <label class="remarque" for="r1">Remarques sur la planche 1 (vous y attacheriez-vous ?)
+    <p class="avis">Style B, tranché le 2026-12-12.</p>
+    <label class="remarque" for="r1">Remarques sur la planche 1
       <textarea id="r1" class="rem"></textarea>
     </label>
   </section>
@@ -767,144 +867,120 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 2 · la croissance</span>
       <h2>Comment le compagnon grandit-il, du niveau 1 au niveau 5 ?</h2>
-      <p class="contrainte">Les trois familles, cinq stades chacune, dans le style A. La plante : une graine, des racines qui s'ancrent, une tige, des feuilles, une plante déployée. La forme abstraite : un nœud serré qui se dénoue jusqu'à un fil ouvert. L'être vivant : replié sur lui-même, il pose ses pieds, sort ses bras, puis les ouvre et déploie ses ailes. <b>Aucun stade n'est un manque</b> : le niveau 1 est un commencement, pas un état « moins bien ».</p>
+      <p class="contrainte">Les six compagnons, cinq stades chacun, à la même taille : seule la forme change. Le petit être, enroulé sur lui-même, pose ses pieds, sort ses bras, les lève, puis déploie ses ailes. L'oiseau sort de sa coquille, se dresse, écarte puis ouvre grand ses ailes. La pousse et le jeune arbre ancrent leurs racines dans la terre, puis se déploient jusqu'à la fleur. Les pétales, enroulés autour de leur cœur, se desserrent puis s'ouvrent en rosette ; la constellation, d'abord serrée, s'écarte et trace son chemin jusqu'à une étoile. <b>Aucun stade n'est un manque</b> : le niveau 1 est un commencement, pas un état « moins bien ».</p>
     </div>
     <div class="variantes">
       <label class="variante large">
-        <span class="choix"><input type="radio" name="p2" id="p2-a" value="A. Chaque stade plus grand">A. Chaque stade plus grand</span>
-        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
-        <div class="rangee">
-          <span class="rangee-titre">Être vivant</span>
-          <div class="frise monte scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 1"><use href="#c-vivant-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 2"><use href="#c-vivant-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 4"><use href="#c-vivant-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5"><use href="#c-vivant-a-s5"/></svg><small>Niveau 5</small></div>
-          </div>
-        </div>
-        <div class="rangee">
-          <span class="rangee-titre">Plante</span>
-          <div class="frise monte scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 1"><use href="#c-plante-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 2"><use href="#c-plante-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3"><use href="#c-plante-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 4"><use href="#c-plante-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5"><use href="#c-plante-a-s5"/></svg><small>Niveau 5</small></div>
-          </div>
-        </div>
-        <div class="rangee">
-          <span class="rangee-titre">Forme abstraite</span>
-          <div class="frise monte scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 1"><use href="#c-abstrait-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 2"><use href="#c-abstrait-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3"><use href="#c-abstrait-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 4"><use href="#c-abstrait-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5"><use href="#c-abstrait-a-s5"/></svg><small>Niveau 5</small></div>
-          </div>
-        </div>
-        <span class="note"><b>Ce que ça donne :</b> la croissance se voit d'un coup d'œil, même de loin : il grandit vraiment.</span>
-        <span class="note"><b>Revers :</b> au niveau 5, le compagnon prend presque deux fois la place du niveau 1 sur un Aujourd'hui déjà chargé ; et un niveau 1 tout petit peut se lire comme « pas grand-chose ».</span>
-      </label>
-
-      <label class="variante large">
         <span class="choix"><input type="radio" name="p2" id="p2-b" value="B. Même taille, la forme change" checked>B. Même taille, la forme change</span>
-        <span class="reco">Recommandée</span>
+        <span class="reco">Tranché</span>
         <div class="rangee">
-          <span class="rangee-titre">Être vivant</span>
+          <span class="rangee-titre">Être vivant · le premier, un petit être</span>
           <div class="frise egale scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 1"><use href="#c-vivant-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 2"><use href="#c-vivant-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 4"><use href="#c-vivant-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5"><use href="#c-vivant-a-s5"/></svg><small>Niveau 5</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 1"><use href="#c-vivant-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 2"><use href="#c-vivant-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 4"><use href="#c-vivant-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 5"><use href="#c-vivant-b-s5"/></svg><small>Niveau 5</small></div>
           </div>
         </div>
         <div class="rangee">
-          <span class="rangee-titre">Plante</span>
+          <span class="rangee-titre">Être vivant · le second, un oiseau</span>
           <div class="frise egale scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 1"><use href="#c-plante-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 2"><use href="#c-plante-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3"><use href="#c-plante-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 4"><use href="#c-plante-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5"><use href="#c-plante-a-s5"/></svg><small>Niveau 5</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 1"><use href="#c-vivant2-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 2"><use href="#c-vivant2-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 3"><use href="#c-vivant2-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 4"><use href="#c-vivant2-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 5"><use href="#c-vivant2-b-s5"/></svg><small>Niveau 5</small></div>
           </div>
         </div>
         <div class="rangee">
-          <span class="rangee-titre">Forme abstraite</span>
+          <span class="rangee-titre">Plante · la première, une pousse</span>
           <div class="frise egale scene">
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 1"><use href="#c-abstrait-a-s1"/></svg><small>Niveau 1</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 2"><use href="#c-abstrait-a-s2"/></svg><small>Niveau 2</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3"><use href="#c-abstrait-a-s3"/></svg><small>Niveau 3</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 4"><use href="#c-abstrait-a-s4"/></svg><small>Niveau 4</small></div>
-            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5"><use href="#c-abstrait-a-s5"/></svg><small>Niveau 5</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 1"><use href="#c-plante-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 2"><use href="#c-plante-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 3"><use href="#c-plante-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 4"><use href="#c-plante-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 5"><use href="#c-plante-b-s5"/></svg><small>Niveau 5</small></div>
+          </div>
+        </div>
+        <div class="rangee">
+          <span class="rangee-titre">Plante · la seconde, un jeune arbre</span>
+          <div class="frise egale scene">
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 1"><use href="#c-plante2-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 2"><use href="#c-plante2-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 3"><use href="#c-plante2-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 4"><use href="#c-plante2-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 5"><use href="#c-plante2-b-s5"/></svg><small>Niveau 5</small></div>
+          </div>
+        </div>
+        <div class="rangee">
+          <span class="rangee-titre">Forme abstraite · la première, des pétales</span>
+          <div class="frise egale scene">
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 1"><use href="#c-abstrait-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 2"><use href="#c-abstrait-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 3"><use href="#c-abstrait-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 4"><use href="#c-abstrait-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 5"><use href="#c-abstrait-b-s5"/></svg><small>Niveau 5</small></div>
+          </div>
+        </div>
+        <div class="rangee">
+          <span class="rangee-titre">Forme abstraite · la seconde, une constellation</span>
+          <div class="frise egale scene">
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 1"><use href="#c-abstrait2-b-s1"/></svg><small>Niveau 1</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 2"><use href="#c-abstrait2-b-s2"/></svg><small>Niveau 2</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 3"><use href="#c-abstrait2-b-s3"/></svg><small>Niveau 3</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 4"><use href="#c-abstrait2-b-s4"/></svg><small>Niveau 4</small></div>
+            <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 5"><use href="#c-abstrait2-b-s5"/></svg><small>Niveau 5</small></div>
           </div>
         </div>
         <span class="note"><b>Ce que ça donne :</b> une place fixe à l'écran, du niveau 1 au niveau 5 ; chaque stade a la même présence, seule la forme change.</span>
-        <span class="note"><b>Revers :</b> la croissance se lit à la forme seule, moins vite qu'à la taille ; l'effet « il a grandi » repose davantage sur l'annonce de niveau.</span>
       </label>
     </div>
-    <p class="avis"><b>Pourquoi B :</b> Aujourd'hui est déjà chargé (gestes, repères, carte de suivi, point du jour, lectures) : une place qui ne change pas évite de repousser le reste à chaque niveau, et aucun stade n'a l'air « petit », ce que les garde-fous demandent. Si l'effet « il a grandi » vous paraît l'essentiel, prenez A, au prix d'une place qui double au niveau 5.</p>
-    <p class="note">Les styles B et C ne sont pas déclinés ici sur cinq stades : <b>le style choisi à la planche 1 sera décliné au plan du code</b>, sur les mêmes métaphores.</p>
-    <p class="hypo"><b>Ce qui me convainc le moins :</b> les niveaux 3 et 4 de la forme abstraite. Un fil seul pèse moins à l'œil que le nœud du début et la spirale de la fin, et le dénouement s'y lit mal. Ces deux stades sont à juger en premier. Garde-fou propre à l'app : aucun fil ne monte en volutes à la verticale, pour ne jamais rappeler une fumée.</p>
+    <p class="avis">Croissance B, tranchée le 2026-12-12.</p>
     <label class="remarque" for="r2">Remarques sur la planche 2 (chaque stade vous paraît-il aussi bien que les autres ?)
       <textarea id="r2" class="rem"></textarea>
     </label>
   </section>
 
   <!-- ============ PLANCHE 3 ============ -->
-  <section class="planche" id="planche-3" data-planche="3. Un ou deux compagnons par famille">
+  <section class="planche" id="planche-3" data-planche="3. Deux compagnons par famille">
     <div class="planche-tete">
       <span class="num">Planche 3 · le nombre de compagnons</span>
       <h2>Combien de compagnons proposer dans chaque famille ?</h2>
-      <p class="contrainte">On s'attache à ce qu'on a choisi : plus de compagnons, c'est plus de chances de s'y reconnaître, mais chaque compagnon, ce sont cinq stades à dessiner. Tous sont montrés au <b>niveau 3</b>, dans le style A.</p>
+      <p class="contrainte">Deux par famille, six en tout, tous montrés au <b>niveau 3</b>. Les deux compagnons d'une famille partagent ses teintes et ses détails ; ils se distinguent par la forme.</p>
     </div>
     <div class="variantes">
-      <label class="variante">
-        <span class="choix"><input type="radio" name="p3" id="p3-a" value="A. Un par famille, trois en tout" checked>A. Un par famille, trois en tout</span>
-        <span class="reco">Recommandée</span>
-        <div class="familles scene">
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg><span>Être vivant</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3"><use href="#c-plante-a-s3"/></svg><span>Plante</span></div>
-          <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3"><use href="#c-abstrait-a-s3"/></svg><span>Forme abstraite</span></div>
-        </div>
-        <span class="note"><b>Ce que ça donne :</b> un choix simple, en un regard : trois compagnons, trois séries de cinq stades à dessiner.</span>
-        <span class="note"><b>Revers :</b> moins de choix pour s'y reconnaître : qui n'aime pas ce petit être n'a pas d'autre être vivant.</span>
-      </label>
-
       <label class="variante large">
-        <span class="choix"><input type="radio" name="p3" id="p3-b" value="B. Deux par famille, six en tout">B. Deux par famille, six en tout</span>
-        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <span class="choix"><input type="radio" name="p3" id="p3-b" value="B. Deux par famille, six en tout" checked>B. Deux par famille, six en tout</span>
+        <span class="reco">Tranché</span>
         <div class="paires">
           <div class="rangee">
             <span class="rangee-titre">Être vivant</span>
             <div class="duo2 scene">
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg><small>Le premier</small></div>
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un petit oiseau, niveau 3"><use href="#c-vivant2-a-s3"/></svg><small>Le second</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Premier être vivant, un petit être, niveau 3"><use href="#c-vivant-b-s3"/></svg><small>Un petit être</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Second être vivant, un oiseau, niveau 3"><use href="#c-vivant2-b-s3"/></svg><small>Un oiseau</small></div>
             </div>
           </div>
           <div class="rangee">
             <span class="rangee-titre">Plante</span>
             <div class="duo2 scene">
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, niveau 3"><use href="#c-plante-a-s3"/></svg><small>La première</small></div>
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 3"><use href="#c-plante2-a-s3"/></svg><small>La seconde</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première plante, une pousse, niveau 3"><use href="#c-plante-b-s3"/></svg><small>Une pousse</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde plante, un jeune arbre, niveau 3"><use href="#c-plante2-b-s3"/></svg><small>Un jeune arbre</small></div>
             </div>
           </div>
           <div class="rangee">
             <span class="rangee-titre">Forme abstraite</span>
             <div class="duo2 scene">
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, niveau 3"><use href="#c-abstrait-a-s3"/></svg><small>La première</small></div>
-              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 3"><use href="#c-abstrait2-a-s3"/></svg><small>La seconde</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Première forme abstraite, des pétales, niveau 3"><use href="#c-abstrait-b-s3"/></svg><small>Des pétales</small></div>
+              <div class="fig"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Seconde forme abstraite, une constellation, niveau 3"><use href="#c-abstrait2-b-s3"/></svg><small>Une constellation</small></div>
             </div>
           </div>
         </div>
-        <span class="note">Le second de chaque famille (un petit oiseau, un jeune arbre, une constellation de points reliés) n'est dessiné qu'au niveau 3 : <b>ses cinq stades seraient dessinés au plan du code</b>.</span>
-        <span class="note"><b>Ce que ça donne :</b> un vrai choix dans chaque famille, plus de chances de trouver « le sien ».</span>
-        <span class="note"><b>Revers :</b> double le dessin (trente stades au lieu de quinze, et autant de détails à ajuster) ; un écran de choix plus long à parcourir.</span>
+        <span class="note"><b>Ce que ça donne :</b> un vrai choix dans chaque famille, plus de chances de trouver « le sien ». Les légendes ne sont là que pour la maquette : un compagnon n'a pas de nom.</span>
       </label>
     </div>
-    <p class="avis"><b>Pourquoi A :</b> trois compagnons suffisent à couvrir les trois manières de se figurer le chemin (un être, une plante, une forme), et chacun reçoit tout le soin de ses cinq stades. Si vous craignez que la personne ne s'y reconnaisse pas, prenez B, au prix d'un dessin doublé.</p>
-    <label class="remarque" for="r3">Remarques sur la planche 3
+    <p class="avis">Compagnons B, tranché le 2026-12-12.</p>
+    <label class="remarque" for="r3">Remarques sur la planche 3 (les deux compagnons d'une famille se distinguent-ils à un mètre ?)
       <textarea id="r3" class="rem"></textarea>
     </label>
   </section>
@@ -914,80 +990,56 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     <div class="planche-tete">
       <span class="num">Planche 4 · les détails, après le niveau 5</span>
       <h2>Combien de détails dessiner pour chaque famille ?</h2>
-      <p class="contrainte">Après le niveau 5, à chaque niveau, la personne choisit un détail parmi deux ou trois : une <b>couleur</b>, un <b>accessoire</b> ou un <b>décor</b>. Chaque détail est montré seul, <b>posé sur le stade 5</b> de sa famille. Un détail n'a pas de nom : la sorte suffit.</p>
+      <p class="contrainte">Après le niveau 5, à chaque niveau, la personne choisit un détail parmi deux ou trois : une <b>couleur</b>, un <b>accessoire</b> ou un <b>décor</b>. Huit par famille : deux couleurs, trois accessoires, trois décors. Chaque détail est montré seul, <b>posé sur le stade 5</b>, une fois sur le premier compagnon de la famille, une fois sur le second : il va aux deux. Un détail n'a pas de nom : la sorte suffit.</p>
     </div>
     <div class="variantes">
       <label class="variante large">
-        <span class="choix"><input type="radio" name="p4" id="p4-a" value="A. Quatre détails par famille" checked>A. Quatre détails par famille</span>
-        <span class="reco">Recommandée</span>
+        <span class="choix"><input type="radio" name="p4" id="p4-b" value="B. Huit détails par famille" checked>B. Huit détails par famille</span>
+        <span class="reco">Tranché</span>
         <div class="rangee">
           <span class="rangee-titre">Être vivant</span>
           <div class="details">
-            <div class="detail"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, une autre couleur"><use href="#c-vivant-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-vivant-1"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, avec une écharpe"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, avec un sac en bandoulière"><use href="#c-vivant-a-s5"/><use href="#d-vivant-3"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, herbes et fleurs au sol"><use href="#c-vivant-a-s5"/><use href="#d-vivant-4"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Petit être, niveau 5, une autre couleur"><use href="#c-vivant-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-vivant-1"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Oiseau, niveau 5, avec une écharpe"><use href="#c-vivant2-b-s5"/><use href="#d-vivant-2"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Petit être, niveau 5, avec une sacoche en bandoulière"><use href="#c-vivant-b-s5"/><use href="#d-vivant-3"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Oiseau, niveau 5, herbes et fleurs au sol"><use href="#c-vivant2-b-s5"/><use href="#d-vivant-4"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-vivant-5" viewBox="0 0 64 64" role="img" aria-label="Petit être, niveau 5, une seconde couleur"><use href="#c-vivant-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-vivant-5"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Oiseau, niveau 5, avec des lunettes rondes"><use href="#c-vivant2-b-s5"/><use href="#d-vivant-6"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Petit être, niveau 5, des étoiles autour"><use href="#c-vivant-b-s5"/><use href="#d-vivant-7"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Oiseau, niveau 5, des feuilles portées par le vent"><use href="#c-vivant2-b-s5"/><use href="#d-vivant-8"/></svg><span class="sorte">Décor</span></div>
           </div>
         </div>
         <div class="rangee">
           <span class="rangee-titre">Plante</span>
           <div class="details">
-            <div class="detail"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, une autre couleur"><use href="#c-plante-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-plante-1"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-a-s5"/><use href="#d-plante-2"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, un papillon posé"><use href="#c-plante-a-s5"/><use href="#d-plante-3"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-a-s5"/><use href="#d-plante-4"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="Pousse, niveau 5, une autre couleur"><use href="#c-plante-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-plante-1"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Jeune arbre, niveau 5, un ruban noué au tronc"><use href="#c-plante2-b-s5"/><use href="#d-plante-2"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Pousse, niveau 5, un papillon"><use href="#c-plante-b-s5"/><use href="#d-plante-3"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Jeune arbre, niveau 5, cailloux et herbe"><use href="#c-plante2-b-s5"/><use href="#d-plante-4"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-plante-5" viewBox="0 0 64 64" role="img" aria-label="Pousse, niveau 5, une seconde couleur"><use href="#c-plante-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-plante-5"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Jeune arbre, niveau 5, une coccinelle"><use href="#c-plante2-b-s5"/><use href="#d-plante-6"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Pousse, niveau 5, un soleil"><use href="#c-plante-b-s5"/><use href="#d-plante-7"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Jeune arbre, niveau 5, une petite barrière de chaque côté"><use href="#c-plante2-b-s5"/><use href="#d-plante-8"/></svg><span class="sorte">Décor</span></div>
           </div>
         </div>
         <div class="rangee">
           <span class="rangee-titre">Forme abstraite</span>
           <div class="details">
-            <div class="detail"><svg class="cmp teinte-abstrait-1" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, une autre couleur"><use href="#c-abstrait-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-abstrait-1"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, deux perles aux bouts du fil"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-2"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, un anneau autour"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-3"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, une ligne de collines"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-4"/></svg><span class="sorte">Décor</span></div>
-          </div>
-        </div>
-        <span class="note"><b>Ce que ça donne :</b> de quoi tenir les niveaux 6 à 9, une couleur, deux accessoires et un décor par famille ; douze petits dessins en tout.</span>
-        <span class="note"><b>Revers :</b> la troisième proposition de Claude (« tous les détails sont choisis ») s'applique tôt, dès le niveau 10 ; et au niveau 9, il ne reste qu'un détail à proposer, donc plus vraiment de choix.</span>
-      </label>
-
-      <label class="variante large">
-        <span class="choix"><input type="radio" name="p4" id="p4-b" value="B. Huit détails par famille">B. Huit détails par famille</span>
-        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
-        <p class="vide">Les quatre détails de A, plus ces quatre-là :</p>
-        <div class="rangee">
-          <span class="rangee-titre">Être vivant</span>
-          <div class="details">
-            <div class="detail"><svg class="cmp teinte-vivant-5" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, une seconde couleur"><use href="#c-vivant-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-vivant-5"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, avec des lunettes rondes"><use href="#c-vivant-a-s5"/><use href="#d-vivant-6"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, des étoiles autour"><use href="#c-vivant-a-s5"/><use href="#d-vivant-7"/></svg><span class="sorte">Décor</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 5, des feuilles portées par le vent"><use href="#c-vivant-a-s5"/><use href="#d-vivant-8"/></svg><span class="sorte">Décor</span></div>
-          </div>
-        </div>
-        <div class="rangee">
-          <span class="rangee-titre">Plante</span>
-          <div class="details">
-            <div class="detail"><svg class="cmp teinte-plante-5" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, une seconde couleur"><use href="#c-plante-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-plante-5"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, une coccinelle sur une feuille"><use href="#c-plante-a-s5"/><use href="#d-plante-6"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, un soleil"><use href="#c-plante-a-s5"/><use href="#d-plante-7"/></svg><span class="sorte">Décor</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 5, une petite barrière de chaque côté"><use href="#c-plante-a-s5"/><use href="#d-plante-8"/></svg><span class="sorte">Décor</span></div>
-          </div>
-        </div>
-        <div class="rangee">
-          <span class="rangee-titre">Forme abstraite</span>
-          <div class="details">
-            <div class="detail"><svg class="cmp teinte-abstrait-5" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, deux tons"><use href="#c-abstrait-a-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-abstrait-5"/></svg>Couleur</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, des éclats autour"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-6"/></svg><span class="sorte">Accessoire</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, un cadre rond en pointillé"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-7"/></svg><span class="sorte">Décor</span></div>
-            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 5, des vagues"><use href="#c-abstrait-a-s5"/><use href="#d-abstrait-8"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-abstrait-1" viewBox="0 0 64 64" role="img" aria-label="Pétales, niveau 5, une autre couleur"><use href="#c-abstrait-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-abstrait-1"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Constellation, niveau 5, une petite lune"><use href="#c-abstrait2-b-s5"/><use href="#d-abstrait-2"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Pétales, niveau 5, un anneau autour"><use href="#c-abstrait-b-s5"/><use href="#d-abstrait-3"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Constellation, niveau 5, une ligne de collines"><use href="#c-abstrait2-b-s5"/><use href="#d-abstrait-4"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp teinte-abstrait-5" viewBox="0 0 64 64" role="img" aria-label="Pétales, niveau 5, une seconde couleur"><use href="#c-abstrait-b-s5"/></svg><span class="sorte"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-abstrait-5"/></svg>Couleur</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Constellation, niveau 5, des éclats autour"><use href="#c-abstrait2-b-s5"/><use href="#d-abstrait-6"/></svg><span class="sorte">Accessoire</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Pétales, niveau 5, un cadre rond"><use href="#c-abstrait-b-s5"/><use href="#d-abstrait-7"/></svg><span class="sorte">Décor</span></div>
+            <div class="detail"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Constellation, niveau 5, des vagues"><use href="#c-abstrait2-b-s5"/><use href="#d-abstrait-8"/></svg><span class="sorte">Décor</span></div>
           </div>
         </div>
         <span class="note"><b>Ce que ça donne :</b> de quoi tenir les niveaux 6 à 13, avec toujours deux ou trois détails à proposer jusqu'au niveau 12 ; le compagnon de chacun devient plus singulier.</span>
-        <span class="note"><b>Revers :</b> deux fois plus de petits dessins (vingt-quatre) ; et plus il y a de détails posés ensemble, plus un dessin au trait se charge.</span>
       </label>
     </div>
-    <p class="avis"><b>Pourquoi A :</b> quatre détails suffisent à rendre le compagnon « à soi » (une couleur, un ou deux objets, un fond), pour un dessin qui reste lisible ; la question de ce qui se passe après, la troisième proposition de Claude, sera posée sur les écrans de la même page. Si vous voulez que le choix dure plus longtemps, prenez B, au prix de douze dessins de plus.</p>
-    <p class="note"><b>Les détails se choisissent, jamais ne se gagnent au hasard</b> : à chaque niveau, deux ou trois sont proposés en clair, la personne en prend un ; aucun coffre, aucun tirage. Un détail « couleur » ne redessine rien : la même forme change de teinte.</p>
+    <p class="avis">Catalogue B, tranché le 2026-12-12.</p>
+    <p class="note"><b>Les détails se choisissent, jamais ne se gagnent au hasard</b> : à chaque niveau, deux ou trois sont proposés en clair, la personne en prend un ; aucun coffre, aucun tirage. Un détail « couleur » ne redessine rien : la même forme change de teintes.</p>
     <label class="remarque" for="r4">Remarques sur la planche 4
       <textarea id="r4" class="rem"></textarea>
     </label>
@@ -1015,9 +1067,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span class="fort">Choisir un compagnon</span>
                 <span class="petit">Il grandit avec vos niveaux. Vous pourrez en changer sans rien perdre.</span>
                 <div class="trio">
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 1"><use href="#c-vivant-a-s1"/></svg>Un être vivant</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 1"><use href="#c-plante-a-s1"/></svg>Une plante</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 1"><use href="#c-abstrait-a-s1"/></svg>Une forme</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 1"><use href="#c-vivant-b-s1"/></svg>Un être vivant</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 1"><use href="#c-plante-b-s1"/></svg>Une plante</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 1"><use href="#c-abstrait-b-s1"/></svg>Une forme</span>
                 </div>
                 <span class="lien">Plus tard</span>
               </div>
@@ -1088,9 +1140,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span>Gagné par vos gestes : 4 envies traversées, 3 outils essayés.</span>
                 <span class="fort">Choisir un compagnon pour le montrer ?</span>
                 <div class="trio">
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 2"><use href="#c-vivant-a-s2"/></svg>Un être vivant</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 2"><use href="#c-plante-a-s2"/></svg>Une plante</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 2"><use href="#c-abstrait-a-s2"/></svg>Une forme</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 2"><use href="#c-vivant-b-s2"/></svg>Un être vivant</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 2"><use href="#c-plante-b-s2"/></svg>Une plante</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 2"><use href="#c-abstrait-b-s2"/></svg>Une forme</span>
                 </div>
                 <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Plus tard</span></span>
               </div>
@@ -1144,7 +1196,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
               <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
               <div class="avec-cmp">
-                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
                 <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
               </div>
               <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
@@ -1161,7 +1213,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
               <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
               <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
-              <svg class="cmp w48 seul" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3, seul à sa place"><use href="#c-vivant-a-s3"/></svg>
+              <svg class="cmp w48 seul" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3, seul à sa place"><use href="#c-vivant-b-s3"/></svg>
               <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
             </div>
             <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
@@ -1181,7 +1233,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
             <div class="ecran">
               <span class="t-titre">Sans filtre</span>
               <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
               <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
               <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
               <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
@@ -1197,7 +1249,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
             <div class="ecran">
               <span class="t-titre">Sans filtre</span>
               <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
-              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>
               <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
               <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
               <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
@@ -1274,9 +1326,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span class="petit">Nouveau niveau</span>
                 <span class="moyen">Niveau 4</span>
                 <div class="avant-apres">
-                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-a-s3"/></svg>
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-b-s3"/></svg>
                   <span class="vers" aria-hidden="true">→</span>
-                  <svg class="cmp w72" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-a-s4"/></svg>
+                  <svg class="cmp w72" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-b-s4"/></svg>
                 </div>
                 <span>Gagné par vos gestes : 20 envies traversées, 12 outils essayés, 8 défis.</span>
                 <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">OK</span></span>
@@ -1297,9 +1349,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span>Gagné par vos gestes : 41 envies traversées, 25 outils essayés, 14 défis.</span>
                 <span class="fort">Choisissez un détail</span>
                 <div class="trio">
-                  <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-a-s5"/></svg>Couleur</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-a-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-a-s5"/><use href="#d-plante-4"/></svg>Décor</span>
+                  <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-b-s5"/></svg>Couleur</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-b-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-b-s5"/><use href="#d-plante-4"/></svg>Décor</span>
                 </div>
                 <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Plus tard</span></span>
               </div>
@@ -1314,7 +1366,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span class="t-titre">Mon parcours</span>
               <div class="carte">
                 <div class="avec-cmp">
-                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-a-s4"/></svg>
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-b-s4"/></svg>
                   <div class="pile">
                     <span class="rang"><span class="fort">Niveau 4</span><span>190 points</span></span>
                     <div class="jauge"><i style="width:9%"></i></div>
@@ -1346,9 +1398,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span class="petit">Nouveau niveau</span>
               <span class="moyen">Niveau 4</span>
               <div class="avant-apres">
-                <svg class="cmp w88" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-a-s3"/></svg>
+                <svg class="cmp w88" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-b-s3"/></svg>
                 <span class="vers" aria-hidden="true">→</span>
-                <svg class="cmp w120" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-a-s4"/></svg>
+                <svg class="cmp w120" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-b-s4"/></svg>
               </div>
               <span>Gagné par vos gestes : 20 envies traversées, 12 outils essayés, 8 défis.</span>
               <span class="btn centre">Continuer</span>
@@ -1364,9 +1416,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span>Gagné par vos gestes : 41 envies traversées, 25 outils essayés, 14 défis.</span>
               <span class="fort">Choisissez un détail</span>
               <div class="colonne">
-                <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-a-s5"/></svg>Couleur</span>
-                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-a-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
-                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-a-s5"/><use href="#d-plante-4"/></svg>Décor</span>
+                <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-b-s5"/></svg>Couleur</span>
+                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-b-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
+                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-b-s5"/><use href="#d-plante-4"/></svg>Décor</span>
               </div>
               <span class="lien">Plus tard</span>
             </div>
@@ -1379,7 +1431,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span class="t-titre">Mon parcours</span>
               <div class="carte">
                 <div class="avec-cmp">
-                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-a-s4"/></svg>
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-b-s4"/></svg>
                   <div class="pile">
                     <span class="rang"><span class="fort">Niveau 4</span><span>190 points</span></span>
                     <div class="jauge"><i style="width:9%"></i></div>
@@ -1424,7 +1476,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
             <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
             <div class="carte">
               <div class="avec-cmp">
-                <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite au niveau 3"><use href="#c-abstrait-a-s3"/></svg>
+                <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite au niveau 3"><use href="#c-abstrait-b-s3"/></svg>
                 <div class="pile">
                   <span class="rang"><span class="fort">Niveau 3</span><span>86 points</span></span>
                   <div class="jauge"><i style="width:11%"></i></div>
@@ -1447,9 +1499,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
             <span class="t-titre">Changer de compagnon</span>
             <span class="petit">Celui que vous choisissez arrive au niveau 3, comme celui-ci. Rien ne se perd : si vous revenez à celui-ci, il revient tel quel, avec ses détails.</span>
             <div class="trio">
-              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>Un être vivant</span>
-              <span class="option on"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, choisie"><use href="#c-plante-a-s3"/></svg>Une plante</span>
-              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, le compagnon actuel"><use href="#c-abstrait-a-s3"/></svg>Une forme<span class="marque">le vôtre</span></span>
+              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-b-s3"/></svg>Un être vivant</span>
+              <span class="option on"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, choisie"><use href="#c-plante-b-s3"/></svg>Une plante</span>
+              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, le compagnon actuel"><use href="#c-abstrait-b-s3"/></svg>Une forme<span class="marque">le vôtre</span></span>
             </div>
             <span class="btn">Choisir la plante</span>
           </div>
@@ -1469,7 +1521,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
               <div class="carte">
                 <div class="avec-cmp">
-                  <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint, sans chiffre"><use href="#c-abstrait-a-s3"/></svg>
+                  <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint, sans chiffre"><use href="#c-abstrait-b-s3"/></svg>
                   <div class="pile">
                     <span class="reglage"><span class="case"></span>Afficher mes points et niveaux</span>
                     <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
@@ -1489,7 +1541,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
               <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
               <div class="avec-cmp">
-                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite"><use href="#c-abstrait-a-s3"/></svg>
+                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite"><use href="#c-abstrait-b-s3"/></svg>
                 <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
               </div>
             </div>
@@ -1560,7 +1612,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <div class="carte confort">
                 <span class="petit">Nouveau niveau</span>
                 <span class="moyen">Niveau 10</span>
-                <svg class="cmp w96 centre teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="L'être vivant au niveau 5, avec ses quatre détails"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                <svg class="cmp w96 centre teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="L'être vivant au niveau 5, avec ses quatre détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
                 <span>Gagné par vos gestes : 96 envies traversées, 58 outils essayés, 30 défis.</span>
                 <span class="fort">Tous les détails sont choisis : le niveau continue de monter, sans rien de nouveau à débloquer.</span>
                 <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">OK</span></span>
@@ -1576,7 +1628,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span class="t-titre">Mon parcours</span>
               <div class="carte">
                 <div class="avec-cmp">
-                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec ses quatre détails"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec ses quatre détails"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
                   <div class="pile">
                     <span class="rang"><span class="fort">Niveau 10</span><span>1 640 points</span></span>
                     <div class="jauge"><i style="width:16%"></i></div>
@@ -1608,9 +1660,9 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
                 <span>Gagné par vos gestes : 96 envies traversées, 58 outils essayés, 30 défis.</span>
                 <span class="fort">Changer de tenue ?</span>
                 <div class="trio">
-                  <span class="option on"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Avec les quatre détails, comme maintenant"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Comme maintenant</span>
-                  <span class="option"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="La couleur et l'écharpe"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/></svg>Couleur, accessoire</span>
-                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Le sac et les herbes"><use href="#c-vivant-a-s5"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Accessoire, décor</span>
+                  <span class="option on"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Avec les quatre détails, comme maintenant"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Comme maintenant</span>
+                  <span class="option"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="La couleur et l'écharpe"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/></svg>Couleur, accessoire</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Le sac et les herbes"><use href="#c-vivant-b-s5"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Accessoire, décor</span>
                 </div>
                 <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Garder comme ça</span></span>
               </div>
@@ -1625,7 +1677,7 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
               <span class="t-titre">Mon parcours</span>
               <div class="carte">
                 <div class="avec-cmp">
-                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec la couleur et l'écharpe"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/></svg>
+                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec la couleur et l'écharpe"><use href="#c-vivant-b-s5"/><use href="#d-vivant-2"/></svg>
                   <div class="pile">
                     <span class="rang"><span class="fort">Niveau 10</span><span>1 640 points</span></span>
                     <div class="jauge"><i style="width:16%"></i></div>
