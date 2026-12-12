@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P11/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "e419b72636b025c79078ed193ba528bee5fd61c105156c80e1655c0bee3be173",
+  "nonSuivis": [
+    "design/maquettes/L4-dossiers.html"
+  ],
+  "date": "2026-12-12T18:33:13.514Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 14255
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17498
+    }
+  ]
+}

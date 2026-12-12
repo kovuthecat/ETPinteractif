@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4 Apprendre, les dossiers</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient autour du tabac, nommée Sans filtre : la forme des dossiers animés du lot Apprendre. Six questions de design, chacune avec deux ou trois variantes dessinées dans des cadres de téléphone : l'écran d'un dossier, ses illustrations animées, le quiz, la fin d'un dossier et ce qu'elle retient, la place des dossiers et des suggestions. On coche une variante par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les variantes côte à côte dans des
+   cadres de téléphone qui reprennent les jetons réels de l'app (src/styles/tokens.css).
+   Squelette repris de design/maquettes/L3-tenir-ajouts.html (cadre d'en-tête, planches, « Pourquoi »,
+   remarques, « Mes choix »). Différence voulue : le téléphone fait ici 360 × 640 px à la taille réelle
+   du texte de l'app (16 px), pour éprouver le débordement des textes validés. Police : pile système,
+   rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+  --shadow-2: 0 4px 14px rgba(60, 40, 20, 0.14);
+  /* teintes des illustrations (aplats doux, dans la veine du compagnon) */
+  --ill-cig: oklch(55% 0.11 40);
+  --ill-cig-soft: oklch(82% 0.07 45);
+  --ill-patch: oklch(52% 0.09 150);
+  --ill-patch-soft: oklch(84% 0.07 145);
+  --ill-flamme: oklch(68% 0.17 50);
+  --ill-flamme-int: oklch(87% 0.13 88);
+  --ill-sang: oklch(93% 0.035 20);
+  --ill-glob: oklch(62% 0.16 25);
+  --ill-o2: oklch(80% 0.09 230);
+  --ill-co: oklch(50% 0.01 250);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre li { margin-top: 4px; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+.planche {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08);
+}
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante {
+  flex: 1 1 380px;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid oklch(88% 0.012 230);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 74ch; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea {
+  font: inherit; font-weight: 400; color: inherit;
+  width: 100%; min-height: 64px; padding: 10px 12px;
+  border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical;
+}
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.paire { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.deborde { align-self: center; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.ecrans { display: flex; flex-wrap: wrap; gap: 20px; }
+.ecrans .paire { flex: 1 1 340px; max-width: 380px; }
+.commun { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px dashed oklch(85% 0.012 230); border-radius: 14px; }
+.commun > p { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 74ch; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: oklch(98% 0.01 80); border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.ecrit { display: flex; flex-direction: column; gap: 6px; background: var(--vigilance-soft); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.ecrit b { color: var(--vigilance-strong); }
+
+/* --- cadre de téléphone : 360 × 640, l'app elle-même --- */
+.tel {
+  width: 100%;
+  max-width: 372px;
+  margin: 0 auto;
+  border: 6px solid oklch(26% 0.02 240);
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.45;
+  cursor: auto;
+}
+.ecran { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.ecran.fixe { height: 590px; overflow-y: auto; scrollbar-width: none; }
+/* Le lecteur (dossier et quiz) s'ouvre en plein écran : sans la barre des quatre espaces, tout le
+   téléphone (640 px) est au texte. */
+.tel.plein .ecran.fixe { height: 640px; }
+.ecran.fixe::-webkit-scrollbar { display: none; }
+.ecran > * { flex: none; }
+.ecran > .pousse { margin-top: auto; }
+.ecran::after { content: ''; display: block; height: 4px; flex: none; }
+.barre { display: flex; background: var(--surface); border-top: 1px solid var(--line); flex: none; }
+.barre span { flex: 1 1 0; text-align: center; font-size: 12px; padding: 15px 2px; color: var(--soft); }
+.barre span.actif { color: var(--nav); font-weight: 700; }
+.t-titre { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.t-retour { font-size: 15px; color: var(--nav); font-weight: 600; }
+.petit { font-size: 14px; color: var(--soft); }
+.fort { font-weight: 700; }
+.carte { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.carte.confort { background: var(--confort-soft); box-shadow: none; }
+.carte.navc { background: var(--nav-soft); box-shadow: none; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chev { color: var(--soft); font-weight: 700; }
+.btn { align-self: flex-start; font-size: 15px; font-weight: 700; padding: 11px 18px; border-radius: 999px; background: var(--nav); color: #fff; }
+.btn.clair { background: var(--surface); color: var(--nav); box-shadow: var(--shadow-1); }
+.btn.large { align-self: stretch; text-align: center; }
+.lien { font-size: 15px; font-weight: 600; color: var(--nav); }
+.etiq { display: inline-block; font-size: 12px; font-weight: 700; color: var(--nav); background: var(--nav-soft); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.etiq.lu { color: var(--confort-strong); background: var(--confort-soft); }
+.exemple { font-size: 11px; font-weight: 700; color: var(--soft); border: 1px dashed var(--soft); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+mark.arev { background: var(--vigilance-soft); color: var(--vigilance-strong); font-size: 11.5px; font-weight: 700; padding: 0 5px; border-radius: 5px; white-space: nowrap; }
+.duo { display: flex; gap: 8px; }
+.carre { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px; min-height: 92px; }
+.carre.n { background: var(--nav-soft); }
+.carre.v { background: var(--vigilance-soft); }
+.pastille { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+
+/* --- le lecteur de dossier --- */
+.lect-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.compte { font-size: 14px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dossier-nom { font-size: 14px; color: var(--soft); margin-top: -6px; }
+.progres { height: 5px; border-radius: 999px; background: oklch(90% 0.02 75); }
+.progres i { display: block; height: 100%; border-radius: inherit; background: var(--nav); }
+.e-titre { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.e-texte { display: flex; flex-direction: column; gap: 8px; }
+.nav-bas { position: sticky; bottom: 0; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 0 14px; background: linear-gradient(to bottom, transparent, var(--bg) 28%); }
+.nav-bas .btn { align-self: auto; }
+.pagination { display: flex; justify-content: center; gap: 7px; padding: 6px 0 14px; margin-top: auto; }
+.pagination i { width: 8px; height: 8px; border-radius: 50%; background: oklch(82% 0.02 75); }
+.pagination i.on { background: var(--nav); width: 20px; border-radius: 999px; }
+.indice { font-size: 13px; color: var(--soft); text-align: center; }
+.continu-tete { position: sticky; top: -16px; margin: -16px -16px 0; padding: 14px 16px 10px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; z-index: 1; border-bottom: 1px solid var(--line); }
+.continu-ecran { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+.continu-ecran + .continu-ecran { border-top: 1px solid var(--line); padding-top: 18px; }
+.securite { display: flex; align-items: flex-start; gap: 10px; background: var(--vigilance-soft); border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: var(--vigilance-strong); }
+.securite svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+
+/* --- quiz --- */
+.q-question { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.q-choix { display: block; background: var(--surface); border: 2px solid transparent; border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; font-weight: 600; font-size: 15.5px; }
+.q-choix.ecarte { background: oklch(95% 0.008 75); color: var(--soft); box-shadow: none; border-color: var(--line); }
+.q-choix.juste { background: var(--confort-soft); border-color: var(--confort); box-shadow: none; }
+.retour { font-size: 15px; border-radius: 12px; padding: 10px 12px; }
+.retour.oui { background: var(--confort-soft); }
+.retour.pta { background: var(--vigilance-soft); }
+.q-bloc { display: flex; flex-direction: column; gap: 8px; }
+.q-bloc + .q-bloc { border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* --- listes de Comprendre --- */
+.entree { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+.entree .txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.entree .txt b { font-size: 16.5px; }
+.entree .txt span { font-size: 14px; color: var(--soft); }
+.entree svg.vign { width: 48px; height: 48px; flex: none; border-radius: 12px; }
+.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tuile-d { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.tuile-d svg.vign { width: 48px; height: 48px; border-radius: 12px; }
+.bloc-pv { background: var(--nav-soft); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bloc-pv h4 { margin: 0; font-size: 17px; }
+.niveau { display: flex; flex-direction: column; gap: 6px; }
+.jauge { height: 8px; border-radius: 999px; background: oklch(90% 0.02 75); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--confort); }
+.famille { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); margin-top: 4px; }
+.vic { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.vic i { width: 22px; height: 22px; border-radius: 50%; background: var(--confort-soft); border: 2px solid var(--confort); flex: none; }
+.vic.neuve i { background: var(--confort); }
+
+/* --- illustrations --- */
+.ill { background: var(--surface); border-radius: 14px; overflow: hidden; flex: none; }
+.ill svg { display: block; width: 100%; height: auto; }
+.cadre-ill { width: 100%; max-width: 360px; margin: 0 auto; border: 1px solid oklch(85% 0.012 230); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.ill .fond, .ill .voile { fill: var(--surface); }
+.ill .lbl { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: var(--soft); }
+.ill .axe { stroke: var(--line); stroke-width: 1.5; }
+/* style A, trait simple */
+.trait .aire { display: none; }
+.trait .ligne { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.trait .ligne-cig { stroke: var(--ill-cig); }
+.trait .ligne-patch { stroke: var(--ill-patch); }
+.trait .fl-ext { fill: none; stroke: var(--ill-flamme); stroke-width: 1.8; stroke-linejoin: round; }
+.trait .fl-int { display: none; }
+.trait .sang { fill: none; }
+.trait .paroi { stroke: var(--text); stroke-width: 2; }
+.trait .glob { fill: none; stroke: var(--ill-glob); stroke-width: 2.2; }
+.trait .glob-c { display: none; }
+.trait .bulle { fill: none; stroke: oklch(55% 0.1 230); stroke-width: 1.8; }
+/* style B, aplats doux, sans contour (comme le compagnon) */
+.aplat .ligne { display: none; }
+.aplat .aire-cig { fill: var(--ill-cig-soft); }
+.aplat .aire-patch { fill: var(--ill-patch-soft); }
+.aplat .fl-ext { fill: var(--ill-flamme); }
+.aplat .fl-int { fill: var(--ill-flamme-int); }
+.aplat .petite .fl-ext { fill: oklch(76% 0.12 62); }
+.aplat .sang { fill: var(--ill-sang); }
+.aplat .paroi { stroke: oklch(84% 0.06 20); stroke-width: 4; }
+.aplat .glob { fill: var(--ill-glob); }
+.aplat .glob-c { fill: oklch(70% 0.14 25); }
+.aplat .bulle { fill: var(--ill-o2); }
+.ill .co, .ill .fumee circle { fill: var(--ill-co); }
+.ill .fumee circle { opacity: 0.72; }
+/* esquisses fixes (écrans du dossier 2 hors planche 2, A3, D6) */
+.s-soft { fill: oklch(91% 0.015 75); } .s-gris { fill: oklch(76% 0.01 250); } .s-encre { fill: oklch(45% 0.02 240); }
+.s-cig { fill: var(--ill-cig-soft); } .s-patch { fill: var(--ill-patch-soft); } .s-flam { fill: var(--ill-flamme); }
+.s-flam2 { fill: var(--ill-flamme-int); } .s-rouge { fill: var(--ill-glob); } .s-rose { fill: oklch(87% 0.05 10); }
+.s-or { fill: oklch(80% 0.12 85); } .s-bleu { fill: var(--ill-o2); } .s-nav { fill: var(--nav-soft); }
+.s-tirets { fill: none; stroke: var(--soft); stroke-width: 2; stroke-dasharray: 4 5; stroke-linecap: round; }
+.s-anse { fill: none; stroke: oklch(55% 0.02 250); stroke-width: 4; stroke-linecap: round; }
+.s-anse.neuve { stroke-dasharray: 3 4; }
+.s-ligne { fill: none; stroke: var(--ill-glob); stroke-width: 2.6; stroke-linecap: round; }
+.s-rampe { fill: none; stroke: oklch(60% 0.05 60); stroke-width: 4; stroke-linecap: round; }
+.s-mot { font-family: var(--font-body); font-size: 14px; font-weight: 700; fill: oklch(32% 0.05 150); }
+
+/* Mouvement : la base de chaque élément est l'état final (ce que montre l'écran immobile) ; les images
+   clés ne jouent que pendant l'animation. B6 : les deux tracés se dessinent de gauche à droite (un voile
+   se retire), une flamme d'envie s'allume à chaque creux de la cigarette ; sous le patch, deux flammes
+   plus petites, plus tard (jamais aucune). B2 : les globules dérivent dans le vaisseau, la fumée entre,
+   et des points gris prennent la place de deux bulles d'oxygène sur quatre. Cycle de 9 s. */
+.ill .voile { transform: translateX(330px); animation: b6-voile 9s linear infinite; }
+@keyframes b6-voile { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(330px); } }
+.ill .fl { transform-box: fill-box; transform-origin: 50% 100%; }
+.ill .f1 { animation: b6-f1 9s ease-out infinite; }
+.ill .f2 { animation: b6-f2 9s ease-out infinite; }
+.ill .f3 { animation: b6-f3 9s ease-out infinite; }
+.ill .f4 { animation: b6-f4 9s ease-out infinite; }
+.ill .g1 { animation: b6-g1 9s ease-out infinite; }
+.ill .g2 { animation: b6-g2 9s ease-out infinite; }
+@keyframes b6-f1 { 0%, 15% { opacity: 0; transform: scale(0.2); } 19% { opacity: 1; transform: scale(1.15); } 22%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes b6-f2 { 0%, 26% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; transform: scale(1.15); } 33%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes b6-f3 { 0%, 37% { opacity: 0; transform: scale(0.2); } 41% { opacity: 1; transform: scale(1.15); } 44%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes b6-f4 { 0%, 48% { opacity: 0; transform: scale(0.2); } 52% { opacity: 1; transform: scale(1.15); } 55%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes b6-g1 { 0%, 30% { opacity: 0; transform: scale(0.2); } 35%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes b6-g2 { 0%, 47% { opacity: 0; transform: scale(0.2); } 52%, 100% { opacity: 1; transform: scale(1); } }
+.ill .flux { animation: b2-flux 4.5s ease-in-out infinite alternate; }
+@keyframes b2-flux { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+.ill .fumee { animation: b2-fumee 9s ease-in-out infinite; }
+@keyframes b2-fumee { 0%, 25% { transform: translateX(-220px); opacity: 0; } 50%, 90% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+.ill .bulle.prise { opacity: 0; animation: b2-bulle 9s ease-in-out infinite; }
+@keyframes b2-bulle { 0%, 52% { opacity: 1; } 62%, 100% { opacity: 0; } }
+.ill .co { animation: b2-co 9s ease-in-out infinite; }
+@keyframes b2-co { 0%, 52% { opacity: 0; } 62%, 100% { opacity: 1; } }
+/* État immobile montré à côté, et réglage « réduire les animations » du système : plus rien ne bouge,
+   l'image finale reste. */
+.immobile * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ill * { animation: none !important; }
+}
+
+/* --- bilan --- */
+.bilan { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.bilan p { color: oklch(88% 0.02 240); max-width: 70ch; }
+.bilan textarea { background: oklch(30% 0.03 240); color: #fff; border-color: oklch(42% 0.03 240); min-height: 300px; font-size: 14px; }
+.bilan button { align-self: flex-start; font: inherit; font-weight: 700; font-size: 17px; padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+#etat { font-size: 14.5px; min-height: 1.5em; }
+@media (max-width: 480px) {
+  main { padding: 24px 12px 48px; }
+  .planche, .bilan { padding: 20px 12px; }
+  .variante, .commun, .sous-question { padding: 10px; }
+  h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Modèles des illustrations : chacun écrit une fois, recopié par le script là où un élément porte
+     data-ill="<nom>". Le style (trait ou aplats) et l'état (animé ou immobile) viennent de l'élément
+     qui le reçoit. -->
+<template id="t-b6">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Deux tracés. La cigarette, en dents de scie : une flamme d'envie s'allume à chaque creux. Le patch, en ligne douce : des flammes plus petites et plus rares.">
+    <rect class="fond" width="320" height="196"/>
+    <text class="lbl" x="14" y="18">Cigarette</text>
+    <path class="aire aire-cig" d="M16 88 L30 30 Q48 62 84 84 L96 30 Q114 62 150 84 L162 30 Q180 62 216 84 L228 30 Q246 62 282 84 L294 30 Q299 38 306 46 L306 92 L16 92 Z"/>
+    <path class="ligne ligne-cig" d="M16 88 L30 30 Q48 62 84 84 L96 30 Q114 62 150 84 L162 30 Q180 62 216 84 L228 30 Q246 62 282 84 L294 30 Q299 38 306 46"/>
+    <line class="axe" x1="14" y1="92" x2="306" y2="92"/>
+    <rect class="voile" x="0" y="24" width="320" height="67"/>
+    <g transform="translate(76 78)"><g class="fl f1"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+    <g transform="translate(142 78)"><g class="fl f2"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+    <g transform="translate(208 78)"><g class="fl f3"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+    <g transform="translate(274 78)"><g class="fl f4"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+    <text class="lbl" x="14" y="116">Patch</text>
+    <path class="aire aire-patch" d="M16 180 C52 180 62 144 104 142 S 230 138 306 138 L306 184 L16 184 Z"/>
+    <path class="ligne ligne-patch" d="M16 180 C52 180 62 144 104 142 S 230 138 306 138"/>
+    <line class="axe" x1="14" y1="184" x2="306" y2="184"/>
+    <rect class="voile" x="0" y="120" width="320" height="63"/>
+    <g transform="translate(152 134) scale(0.62)"><g class="fl petite g1"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+    <g transform="translate(262 132) scale(0.62)"><g class="fl petite g2"><path class="fl-ext" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="fl-int" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g></g>
+  </svg>
+</template>
+
+<template id="t-b2">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Un vaisseau sanguin : des globules rouges portent des bulles d'oxygène ; la fumée arrive, et des points gris prennent la place de certaines bulles.">
+    <rect class="fond" width="320" height="196"/>
+    <rect class="sang" x="0" y="44" width="320" height="108"/>
+    <line class="paroi" x1="0" y1="44" x2="320" y2="44"/>
+    <line class="paroi" x1="0" y1="152" x2="320" y2="152"/>
+    <g class="flux">
+      <circle class="glob" cx="56" cy="92" r="20"/><circle class="glob-c" cx="56" cy="92" r="8"/><circle class="bulle" cx="70" cy="76" r="7"/>
+      <circle class="glob" cx="128" cy="110" r="20"/><circle class="glob-c" cx="128" cy="110" r="8"/><circle class="bulle prise" cx="142" cy="94" r="7"/><circle class="co" cx="142" cy="94" r="6"/>
+      <circle class="glob" cx="198" cy="90" r="20"/><circle class="glob-c" cx="198" cy="90" r="8"/><circle class="bulle" cx="212" cy="74" r="7"/>
+      <circle class="glob" cx="268" cy="108" r="20"/><circle class="glob-c" cx="268" cy="108" r="8"/><circle class="bulle prise" cx="282" cy="92" r="7"/><circle class="co" cx="282" cy="92" r="6"/>
+    </g>
+    <g class="fumee">
+      <circle cx="96" cy="70" r="4"/><circle cx="104" cy="128" r="3.5"/><circle cx="170" cy="64" r="4"/><circle cx="176" cy="134" r="3"/>
+      <circle cx="236" cy="74" r="3.5"/><circle cx="248" cy="128" r="4"/><circle cx="30" cy="124" r="3"/><circle cx="20" cy="70" r="3.5"/>
+    </g>
+  </svg>
+</template>
+
+<template id="t-b1">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : une cigarette ; une petite clé file vers un cerveau, un nuage gris descend vers les poumons et le cœur.">
+    <rect class="fond" width="320" height="196"/>
+    <ellipse class="s-rose" cx="74" cy="62" rx="44" ry="32"/>
+    <ellipse class="s-rose" cx="228" cy="70" rx="15" ry="24"/><ellipse class="s-rose" cx="266" cy="70" rx="15" ry="24"/>
+    <path class="s-rouge" d="M247 92 C230 80 225 68 233 61 C240 56 247 61 247 66 C247 61 254 56 261 61 C269 68 264 80 247 92 Z"/>
+    <path class="s-tirets" d="M150 148 Q130 120 116 116"/><path class="s-tirets" d="M188 148 Q205 125 214 112"/>
+    <circle class="s-or" cx="104" cy="112" r="8"/><rect class="s-or" x="110" y="109" width="24" height="6" rx="2"/><rect class="s-or" x="126" y="114" width="4" height="7"/>
+    <circle class="s-gris" cx="208" cy="122" r="10"/><circle class="s-gris" cx="222" cy="114" r="12"/><circle class="s-gris" cx="236" cy="124" r="9"/>
+    <rect class="s-soft" x="112" y="152" width="88" height="15" rx="3"/><rect class="s-or" x="112" y="152" width="26" height="15" rx="3"/><rect class="s-flam" x="198" y="152" width="7" height="15" rx="2"/>
+  </svg>
+</template>
+
+<template id="t-b3">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : un cœur bat un peu plus vite ; une boîte est rangée sur une étagère haute.">
+    <rect class="fond" width="320" height="196"/>
+    <path class="s-rouge" d="M110 150 C68 120 58 90 79 75 C96 64 110 77 110 88 C110 77 124 64 141 75 C162 90 152 120 110 150 Z"/>
+    <path class="s-ligne" d="M166 86 q10 10 0 20"/><path class="s-ligne" d="M178 78 q16 18 0 36"/>
+    <rect class="s-encre" x="208" y="72" width="96" height="6" rx="3"/>
+    <rect class="s-bleu" x="234" y="40" width="48" height="32" rx="5"/>
+    <path class="s-tirets" d="M258 168 V88"/>
+  </svg>
+</template>
+
+<template id="t-b4">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : des clés arrivent par salves sur une rangée de serrures ; une serrure nouvelle apparaît au bout de la rangée.">
+    <rect class="fond" width="320" height="196"/>
+    <g><circle class="s-or" cx="56" cy="62" r="7"/><rect class="s-or" x="61" y="59" width="20" height="6" rx="2"/></g>
+    <g><circle class="s-or" cx="120" cy="52" r="7"/><rect class="s-or" x="125" y="49" width="20" height="6" rx="2"/></g>
+    <g><circle class="s-or" cx="184" cy="64" r="7"/><rect class="s-or" x="189" y="61" width="20" height="6" rx="2"/></g>
+    <path class="s-anse" d="M42 128 v-10 a12 12 0 0 1 24 0 v10"/><rect class="s-gris" x="36" y="126" width="36" height="30" rx="6"/><circle class="s-encre" cx="54" cy="139" r="3.5"/>
+    <path class="s-anse" d="M98 128 v-10 a12 12 0 0 1 24 0 v10"/><rect class="s-gris" x="92" y="126" width="36" height="30" rx="6"/><circle class="s-encre" cx="110" cy="139" r="3.5"/>
+    <path class="s-anse" d="M154 128 v-10 a12 12 0 0 1 24 0 v10"/><rect class="s-gris" x="148" y="126" width="36" height="30" rx="6"/><circle class="s-encre" cx="166" cy="139" r="3.5"/>
+    <path class="s-anse" d="M210 128 v-10 a12 12 0 0 1 24 0 v10"/><rect class="s-gris" x="204" y="126" width="36" height="30" rx="6"/><circle class="s-encre" cx="222" cy="139" r="3.5"/>
+    <path class="s-anse neuve" d="M266 128 v-10 a12 12 0 0 1 24 0 v10"/><rect class="s-soft" x="260" y="126" width="36" height="30" rx="6"/>
+  </svg>
+</template>
+
+<template id="t-b5">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : deux courbes côte à côte, la cigarette en pics serrés, le substitut en une colline lente et basse.">
+    <rect class="fond" width="320" height="196"/>
+    <text class="lbl" x="14" y="30">Cigarette</text><text class="lbl" x="172" y="30">Substitut</text>
+    <path class="s-cig" d="M14 160 L24 56 L40 150 L50 56 L66 150 L76 56 L92 150 L102 56 L118 150 L128 56 L144 156 L144 160 Z"/>
+    <path class="s-patch" d="M172 160 C200 160 210 124 240 122 S 290 120 308 120 L308 160 Z"/>
+    <line class="axe" x1="12" y1="160" x2="148" y2="160"/><line class="axe" x1="170" y1="160" x2="310" y2="160"/>
+  </svg>
+</template>
+
+<template id="t-b7">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : la ligne douce du patch ; au moment où une flamme d'envie surgit, une petite pastille l'éteint.">
+    <rect class="fond" width="320" height="196"/>
+    <text class="lbl" x="14" y="30">Patch</text>
+    <path class="s-patch" d="M16 168 C52 168 62 128 104 126 S 230 122 306 122 L306 172 L16 172 Z"/>
+    <line class="axe" x1="14" y1="172" x2="306" y2="172"/>
+    <g transform="translate(196 116) scale(1.6)"><path class="s-flam" d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"/><path class="s-flam2" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z"/></g>
+    <circle class="s-bleu" cx="232" cy="70" r="13"/><circle class="fond" cx="232" cy="70" r="5"/>
+    <path class="s-tirets" d="M222 80 Q212 86 206 92"/>
+  </svg>
+</template>
+
+<template id="t-b8">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : un escalier qui descend marche par marche, une rampe le long des marches.">
+    <rect class="fond" width="320" height="196"/>
+    <path class="s-patch" d="M20 64 H84 V92 H148 V120 H212 V148 H300 V172 H20 Z"/>
+    <path class="s-rampe" d="M24 40 L276 128"/><path class="s-rampe" d="M60 52 V64 M132 78 V92 M204 103 V120"/>
+    <circle class="s-encre" cx="114" cy="60" r="8"/><rect class="s-encre" x="107" y="70" width="14" height="22" rx="6"/>
+  </svg>
+</template>
+
+<template id="t-a3">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : une jauge de nicotine descend ; autour d'une silhouette s'allument de petits signes (éclair, nuage, lune, assiette) ; une main tendue apparaît.">
+    <rect class="fond" width="320" height="196"/>
+    <rect class="s-soft" x="26" y="36" width="24" height="124" rx="12"/><rect class="s-cig" x="26" y="128" width="24" height="32" rx="12"/>
+    <circle class="s-encre" cx="160" cy="76" r="20"/><path class="s-encre" d="M126 166 C126 118 194 118 194 166 Z"/>
+    <path class="s-or" d="M104 46 L94 66 H103 L97 84 L114 60 H105 L111 46 Z"/>
+    <circle class="s-gris" cx="212" cy="50" r="9"/><circle class="s-gris" cx="224" cy="44" r="11"/><circle class="s-gris" cx="236" cy="52" r="8"/>
+    <path class="s-bleu" d="M226 104 a16 16 0 1 0 0 24 a12 12 0 1 1 0 -24 Z"/>
+    <ellipse class="s-soft" cx="98" cy="122" rx="18" ry="7"/><ellipse class="s-gris" cx="98" cy="120" rx="9" ry="3"/>
+    <path class="s-rose" d="M262 150 h30 a8 8 0 0 0 0 -16 h-12 l6 -14 a5 5 0 0 0 -9 -4 l-15 18 Z"/>
+  </svg>
+</template>
+
+<template id="t-d6">
+  <svg viewBox="0 0 320 196" role="img" aria-label="Esquisse fixe : un escalier qui descend vers une porte marquée « arrêt » ; une silhouette descend les marches.">
+    <rect class="fond" width="320" height="196"/>
+    <path class="s-soft" d="M16 70 H64 V90 H112 V110 H160 V130 H208 V150 H246 V172 H16 Z"/>
+    <rect class="s-patch" x="250" y="62" width="54" height="110" rx="5"/><circle class="s-encre" cx="294" cy="120" r="3"/>
+    <text class="s-mot" x="277" y="100" text-anchor="middle">arrêt</text>
+    <circle class="s-encre" cx="88" cy="62" r="8"/><rect class="s-encre" x="81" y="72" width="14" height="18" rx="6"/>
+  </svg>
+</template>
+
+<!-- vignettes de la liste des dossiers -->
+<template id="t-v1"><svg class="vign" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="oklch(48% 0.08 230 / 0.12)"/><path d="M14 30 C14 18 30 16 30 24 C30 32 18 30 22 22 C26 14 36 20 34 30" fill="none" stroke="oklch(48% 0.08 230)" stroke-width="3.5" stroke-linecap="round"/></svg></template>
+<template id="t-v2"><svg class="vign" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="oklch(82% 0.07 45 / 0.5)"/><circle cx="15" cy="18" r="5" fill="oklch(80% 0.12 85)"/><rect x="18" y="16" width="13" height="4" rx="1.5" fill="oklch(80% 0.12 85)"/><circle cx="26" cy="33" r="6" fill="oklch(76% 0.01 250)"/><circle cx="34" cy="31" r="7" fill="oklch(76% 0.01 250)"/></svg></template>
+<template id="t-v3"><svg class="vign" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="oklch(84% 0.07 145 / 0.6)"/><path d="M24 36 C14 29 11 22 16 18 C20 15 24 18 24 21 C24 18 28 15 32 18 C37 22 34 29 24 36 Z" fill="oklch(62% 0.16 25)"/></svg></template>
+<template id="t-v4"><svg class="vign" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="oklch(65% 0.13 80 / 0.2)"/><path d="M10 36 H18 V29 H26 V22 H34 V15 H40 V38 H10 Z" fill="oklch(65% 0.13 80)"/></svg></template>
+
+<!-- pictogramme du lien de sécurité -->
+<template id="t-securite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 7 V11 M10 13.5 V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></template>
+
+<main>
+  <header class="intro">
+    <span class="num">App patient « Sans filtre » · lot L4 « Apprendre », les dossiers</span>
+    <h1>Six choix de forme pour les dossiers, leur quiz et les suggestions</h1>
+    <p class="lede">Les textes des quatre dossiers sont validés ; aucun écran de dossier n'a encore été dessiné. Ces planches montrent le dossier 2, « Nicotine et fumée », dans la forme proposée, ses deux illustrations animées, son quiz, sa fin, et où les dossiers se rangent et se proposent dans l'app.</p>
+    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>La planche 4 porte une décision</b> : ce que le quiz retient (rien, « dossier lu », ou des points pour le compagnon), écrit en clair sous chaque variante. Deux points restés ouverts à la relecture se tranchent aussi ici : <b>la place du lien de sécurité du dossier 2</b> (planche 1) et <b>la place réservée d'un dossier sur la carte « À lire aujourd'hui »</b> (planche 6).</p>
+    <div class="cadre">
+      Ce qui est tenu pour acquis dans toutes les variantes :
+      <ul>
+        <li><b>les textes des écrans sont recopiés mot pour mot</b> de <code>docs/patient/L4-apprendre.md</code> (validés à la relecture du 12 décembre). Trois exceptions sont marquées <mark class="arev">à revalider</mark> : B3, D6 et le libellé du lien de sécurité. <b>Les questions du quiz n'ont pas été relues</b> (point en attente n° 5) : elles sont montrées telles qu'écrites, seule leur forme se choisit ici ;</li>
+        <li>les mots d'interface (boutons, « 6 sur 8 », écran de fin, entrée « Dossiers ») ne sont dans aucun doc : ils sont marqués <span class="exemple">exemple</span> et s'écriront avec vos choix ;</li>
+        <li><b>téléphone de 360 × 640 px</b>, texte à la taille de l'app (16 px). Le dossier et son quiz s'ouvrent <b>en plein écran</b> : la barre des quatre espaces s'efface, on en sort par « ‹ Dossiers » ; ailleurs, elle reste. Pour éprouver le débordement : le dossier 2 en entier, l'écran A3 du dossier 1 (le plus long des quatre dossiers en mots, environ 330 mots d'écran) et l'écran D6 (le plus long de tous, environ 65 mots). <b>Un texte qui ne tient pas est signalé « Ce texte déborde », jamais raccourci</b> ; la mesure est faite par votre navigateur ;</li>
+        <li><b>jamais à l'écran</b> : une dose, un pronostic, une catégorie de personne ; un dossier verrouillé ou « à débloquer » ; une série de jours ; un score de quiz commenté (ni note, ni total, ni « bravo », ni « faux ») ; une phrase qui dit pourquoi un dossier est proposé ;</li>
+        <li>rien ne quitte le téléphone, quelle que soit la variante, et refaire un quiz reste toujours libre ; les quatre dossiers restent lisibles par tout le monde ;</li>
+        <li>l'exercice des valeurs est clos (relecture n° 2) : il n'apparaît nulle part. L'écran D2 (« Sur 100 personnes ») n'est pas dessiné : sa forme attend votre réponse (point en attente n° 1) ;</li>
+        <li>cas d'exemple des suggestions (planche 6) : première cigarette dans la demi-heure après le réveil, habitude acquise au questionnaire de Horn, confiance à 3 sur 10.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ PLANCHE 1 ============ -->
+  <section class="planche" data-planche="1. Un écran de dossier">
+    <div class="planche-tete">
+      <span class="num">Planche 1 · le lecteur</span>
+      <h2>À quoi ressemble un écran de dossier, et comment passe-t-on au suivant ?</h2>
+      <p class="contrainte">Un écran : un titre, au plus trois phrases, une illustration animée, de quoi avancer et revenir, et où l'on en est. Le lecteur s'ouvre en plein écran, sans la barre des espaces. Les quatre dossiers partagent ce lecteur : sa forme se décide une fois. Les variantes portent sur le geste (bouton, balayage, défilement continu) et sur la place de l'illustration ; les deux se combinent, dites-le dans les remarques si vous voulez l'un sans l'autre.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="A. Boutons « Précédent / Suivant », illustration en tête" checked>A. Boutons « Précédent / Suivant », illustration en tête</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">B6, l'écran des récepteurs (dossier 2)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">6 sur 8</span></div>
+              <div class="progres"><i style="width:75%"></i></div>
+              <div class="ill aplat" data-ill="b6"></div>
+              <h3 class="e-titre">Le patch, en continu</h3>
+              <div class="e-texte">
+                <p>La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient.</p>
+                <p>Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics.</p>
+                <p>Cela diminue le manque et l'envie de fumer.</p>
+              </div>
+              <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">A3, dossier 1 (le plus long en mots)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">3 sur 7</span></div>
+              <div class="progres"><i style="width:43%"></i></div>
+              <div class="ill aplat immobile" data-ill="a3"></div>
+              <h3 class="e-titre">Le corps réclame : le manque</h3>
+              <div class="e-texte">
+                <p>Quand le taux de nicotine baisse, le corps la réclame : c'est le manque.</p>
+                <p>Irritabilité, nervosité, tristesse, mal à se concentrer, sommeil perturbé, faim : ce sont souvent des signes de manque.</p>
+                <p>Ils montrent que le corps se réadapte, et il existe des aides contre eux : un pharmacien ou un médecin peut vous conseiller.</p>
+              </div>
+              <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+              <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">D6, dossier 3 (l'écran le plus long)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">6 sur 7</span></div>
+              <div class="progres"><i style="width:86%"></i></div>
+              <div class="ill aplat immobile" data-ill="d6"></div>
+              <h3 class="e-titre">Et si je diminue ?</h3>
+              <div class="e-texte">
+                <p>Fumer moins, c'est souvent un vrai pas vers l'arrêt : réduire d'abord marche aussi bien qu'arrêter d'un coup.</p>
+                <p>Mais réduire n'annule pas les risques : pour le cœur, même quelques cigarettes par jour en gardent une grande partie, et c'est l'arrêt complet qui les fait vraiment baisser.</p>
+                <p>Et l'on a tendance à tirer plus fort sur les cigarettes qui restent, et à avaler presque autant de fumée qu'avant. <mark class="arev">à revalider</mark></p>
+              </div>
+              <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> deux boutons toujours au même endroit, en bas, qui restent visibles même quand le texte défile ; le compteur et la barre disent où l'on en est ; l'illustration est vue avant le texte, comme l'image d'un livre.</span>
+        <span class="note"><b>Revers :</b> un appui par écran, huit pour le dossier 2 ; sur les écrans longs, le texte passe sous les boutons et il faut le faire défiler.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="B. Balayage d'un écran à l'autre, illustration après le texte">B. Balayage d'un écran à l'autre, illustration après le texte</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">B6, l'écran des récepteurs (dossier 2)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">6 sur 8</span></div>
+              <h3 class="e-titre">Le patch, en continu</h3>
+              <div class="e-texte">
+                <p>La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient.</p>
+                <p>Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics.</p>
+                <p>Cela diminue le manque et l'envie de fumer.</p>
+              </div>
+              <div class="ill aplat" data-ill="b6"></div>
+              <div class="pagination"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">A3, dossier 1 (le plus long en mots)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">3 sur 7</span></div>
+              <h3 class="e-titre">Le corps réclame : le manque</h3>
+              <div class="e-texte">
+                <p>Quand le taux de nicotine baisse, le corps la réclame : c'est le manque.</p>
+                <p>Irritabilité, nervosité, tristesse, mal à se concentrer, sommeil perturbé, faim : ce sont souvent des signes de manque.</p>
+                <p>Ils montrent que le corps se réadapte, et il existe des aides contre eux : un pharmacien ou un médecin peut vous conseiller.</p>
+              </div>
+              <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+              <div class="ill aplat immobile" data-ill="a3"></div>
+              <div class="pagination"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">B1, premier écran : l'indication du geste</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">1 sur 8</span></div>
+              <h3 class="e-titre">Deux rôles différents</h3>
+              <div class="e-texte">
+                <p>La nicotine rend dépendant.</p>
+                <p>Ce qui rend surtout malade, c'est la fumée : goudrons, monoxyde de carbone, particules et des milliers de substances, dont de nombreuses cancérigènes.</p>
+              </div>
+              <div class="ill aplat immobile" data-ill="b1"></div>
+              <span class="indice">Balayez vers la gauche pour continuer ›</span>
+              <div class="pagination"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le geste des récits d'Instagram ou d'un album photo ; pas de boutons, plus de place ; le texte d'abord, l'illustration le confirme.</span>
+        <span class="note"><b>Revers :</b> un geste invisible, à découvrir (d'où l'indication sur le premier écran) ; il faut quand même des boutons cachés pour le clavier et les lecteurs d'écran ; un balayage involontaire fait sauter un écran.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="C. Défilement vertical continu, illustration entre titre et texte">C. Défilement vertical continu, illustration entre titre et texte</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire defile">
+          <span class="legende">Le dossier 2 se lit d'un trait (faites défiler)</span>
+          <div class="tel plein">
+            <div class="ecran fixe">
+              <div class="continu-tete">
+                <span class="rang"><span class="t-retour">‹ Dossiers</span><span class="compte">Nicotine et fumée</span></span>
+                <div class="progres"><i style="width:62%"></i></div>
+              </div>
+              <div class="continu-ecran">
+                <h3 class="e-titre">Les substituts : la nicotine sans la fumée</h3>
+                <div class="ill aplat immobile" data-ill="b5"></div>
+                <div class="e-texte">
+                  <p>Les substituts apportent de la nicotine sans la fumée.</p>
+                  <p>Ils la libèrent lentement, ce qui explique qu'ils accrochent beaucoup moins.</p>
+                  <p>Ils sont beaucoup moins risqués que de fumer.</p>
+                </div>
+              </div>
+              <div class="continu-ecran">
+                <h3 class="e-titre">Le patch, en continu</h3>
+                <div class="ill aplat" data-ill="b6"></div>
+                <div class="e-texte">
+                  <p>La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient.</p>
+                  <p>Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics.</p>
+                  <p>Cela diminue le manque et l'envie de fumer.</p>
+                </div>
+              </div>
+              <div class="continu-ecran">
+                <h3 class="e-titre">Associer deux formes</h3>
+                <div class="ill aplat immobile" data-ill="b7"></div>
+                <div class="e-texte">
+                  <p>Associer un patch et une forme à prendre au moment d'une envie (gomme, pastille…) augmente les chances de réussir son arrêt par rapport à un seul produit.</p>
+                  <p>La forme à prendre aide à calmer les envies soudaines.</p>
+                  <p>Le choix et le réglage se font avec un pharmacien, un médecin, une sage-femme ou un infirmier.</p>
+                </div>
+                <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le geste le plus familier (faire défiler une page) ; aucun texte ne déborde jamais, puisque tout défile ; on revient en arrière d'un coup de pouce.</span>
+        <span class="note"><b>Revers :</b> plus d'« écrans » : on ne sait plus où l'on en est (la barre en haut le dit mal), et une page longue décourage ; les animations démarrent quand elles entrent à l'écran, souvent à moitié vues.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> deux boutons visibles, toujours au même endroit, se comprennent sans apprentissage et se touchent sans viser, à tout âge ; un écran à la fois garde le rythme « une idée, une image » qu'ont voulu les textes (au plus trois phrases). L'illustration en tête est vue la première, sans avoir à descendre. <b>Mesuré en préparant la planche</b> (Chrome, police système) : en A, cinq écrans dépassent de 10 à 80 px (A3, D6, B4, et B5 ou B7 avec le lien de sécurité) et leur fin passe sous les boutons ; en B, tous tiennent, parce que la place des boutons revient au texte. Si vous ne voulez jamais faire défiler un écran, prenez B, au prix d'un geste à découvrir ; ou gardez A en rognant l'illustration des écrans longs (dites-le dans les remarques) : les textes, eux, ne se raccourcissent pas ici.</p>
+
+    <div class="sous-question" data-question="Le lien de sécurité du dossier 2">
+      <h3>Point en attente n° 2 : d'où part le lien de sécurité du dossier 2, B5 ou B7 ?</h3>
+      <p class="contrainte">Le lien mène à la section « Les limites » de « Bien utiliser mes substituts » (médicaments à signaler, signes d'alerte). Même libellé et même forme qu'aux écrans A3 et A6 du dossier 1 : une ligne sous le texte, avec un petit pictogramme. Forme A de la planche 1.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1b" value="Depuis B7 « Associer deux formes »" checked>Depuis B7 « Associer deux formes »</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">B7, avec le lien</span>
+            <div class="tel plein">
+              <div class="ecran fixe">
+                <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">7 sur 8</span></div>
+                <div class="progres"><i style="width:87.5%"></i></div>
+                <div class="ill aplat immobile" data-ill="b7"></div>
+                <h3 class="e-titre">Associer deux formes</h3>
+                <div class="e-texte">
+                  <p>Associer un patch et une forme à prendre au moment d'une envie (gomme, pastille…) augmente les chances de réussir son arrêt par rapport à un seul produit.</p>
+                  <p>La forme à prendre aide à calmer les envies soudaines.</p>
+                  <p>Le choix et le réglage se font avec un pharmacien, un médecin, une sage-femme ou un infirmier.</p>
+                </div>
+                <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+                <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le lien prolonge la dernière phrase (« le choix et le réglage se font avec… ») : il parle d'ajuster, l'écran aussi.</span>
+          <span class="note"><b>Revers :</b> B7 est l'avant-dernier écran : qui quitte le dossier avant ne voit pas le lien.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1b" value="Depuis B5 « Les substituts : la nicotine sans la fumée »">Depuis B5 « Les substituts : la nicotine sans la fumée »</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">B5, avec le lien</span>
+            <div class="tel plein">
+              <div class="ecran fixe">
+                <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">5 sur 8</span></div>
+                <div class="progres"><i style="width:62.5%"></i></div>
+                <div class="ill aplat immobile" data-ill="b5"></div>
+                <h3 class="e-titre">Les substituts : la nicotine sans la fumée</h3>
+                <div class="e-texte">
+                  <p>Les substituts apportent de la nicotine sans la fumée.</p>
+                  <p>Ils la libèrent lentement, ce qui explique qu'ils accrochent beaucoup moins.</p>
+                  <p>Ils sont beaucoup moins risqués que de fumer.</p>
+                </div>
+                <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+                <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le lien arrive plus tôt, juste après « beaucoup moins risqués que de fumer », sur un écran court qui a la place.</span>
+          <span class="note"><b>Revers :</b> le libellé parle d'ajuster, ce que B5 n'aborde pas ; et la nuance, posée sous « moins risqués », peut se lire comme un bémol à la phrase.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi B7 :</b> le lien parle d'ajuster et B7 est l'écran où le choix et le réglage sont renvoyés à un professionnel ; il y prolonge une phrase au lieu d'en nuancer une. Si vous voulez qu'il soit vu même par qui s'arrête en route, prenez B5.</p>
+    </div>
+
+    <div class="commun">
+      <p><b>Le dossier 2 en entier, dans la forme A</b> (lien de sécurité en B7). Les deux écrans animés sont ceux de la planche 2 ; les six autres sont des esquisses fixes qui suivent l'idée d'illustration du doc, à animer de la même façon. Faites défiler un écran qui déborde.</p>
+      <div class="ecrans">
+        <div class="paire">
+          <span class="legende">B1</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">1 sur 8</span></div>
+            <div class="progres"><i style="width:12.5%"></i></div>
+            <div class="ill aplat immobile" data-ill="b1"></div>
+            <h3 class="e-titre">Deux rôles différents</h3>
+            <div class="e-texte">
+              <p>La nicotine rend dépendant.</p>
+              <p>Ce qui rend surtout malade, c'est la fumée : goudrons, monoxyde de carbone, particules et des milliers de substances, dont de nombreuses cancérigènes.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair" style="visibility:hidden">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B2 (animé, planche 2)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">2 sur 8</span></div>
+            <div class="progres"><i style="width:25%"></i></div>
+            <div class="ill aplat" data-ill="b2"></div>
+            <h3 class="e-titre">Ce que fait la fumée</h3>
+            <div class="e-texte">
+              <p>Quand le tabac brûle, il produit environ 7 000 substances, dont des dizaines sont cancérigènes.</p>
+              <p>Le monoxyde de carbone prend la place de l'oxygène dans le sang.</p>
+              <p>C'est surtout elle qui abîme le cœur, les vaisseaux et les poumons, et qui cause des cancers.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B3</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">3 sur 8</span></div>
+            <div class="progres"><i style="width:37.5%"></i></div>
+            <div class="ill aplat immobile" data-ill="b3"></div>
+            <h3 class="e-titre">La nicotine n'est pas anodine pour autant</h3>
+            <div class="e-texte">
+              <p>La nicotine n'est pas cancérigène.</p>
+              <p>Elle a tout de même des effets : elle accélère le cœur et fait monter la tension, mais les substituts restent beaucoup moins risqués que de fumer. <mark class="arev">à revalider</mark></p>
+              <p>Gardez patchs et gommes hors de portée des enfants et des animaux.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B4</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">4 sur 8</span></div>
+            <div class="progres"><i style="width:50%"></i></div>
+            <div class="ill aplat immobile" data-ill="b4"></div>
+            <h3 class="e-titre">Pourquoi la cigarette accroche autant</h3>
+            <div class="e-texte">
+              <p>La nicotine agit comme une clé sur des serrures du cerveau.</p>
+              <p>La cigarette l'y envoie en quelques secondes : c'est l'une des raisons pour lesquelles elle accroche autant.</p>
+              <p>Avec le temps, le cerveau s'adapte à la nicotine ; sans elle, il lui faut du temps pour se réadapter.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B5</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">5 sur 8</span></div>
+            <div class="progres"><i style="width:62.5%"></i></div>
+            <div class="ill aplat immobile" data-ill="b5"></div>
+            <h3 class="e-titre">Les substituts : la nicotine sans la fumée</h3>
+            <div class="e-texte">
+              <p>Les substituts apportent de la nicotine sans la fumée.</p>
+              <p>Ils la libèrent lentement, ce qui explique qu'ils accrochent beaucoup moins.</p>
+              <p>Ils sont beaucoup moins risqués que de fumer.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B6 (animé, planche 2)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">6 sur 8</span></div>
+            <div class="progres"><i style="width:75%"></i></div>
+            <div class="ill aplat" data-ill="b6"></div>
+            <h3 class="e-titre">Le patch, en continu</h3>
+            <div class="e-texte">
+              <p>La cigarette apporte la nicotine par à-coups : un pic, puis une baisse, et le manque revient.</p>
+              <p>Le patch l'apporte lentement et en continu : le niveau reste stable, sans pics.</p>
+              <p>Cela diminue le manque et l'envie de fumer.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B7 (avec le lien de sécurité)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">7 sur 8</span></div>
+            <div class="progres"><i style="width:87.5%"></i></div>
+            <div class="ill aplat immobile" data-ill="b7"></div>
+            <h3 class="e-titre">Associer deux formes</h3>
+            <div class="e-texte">
+              <p>Associer un patch et une forme à prendre au moment d'une envie (gomme, pastille…) augmente les chances de réussir son arrêt par rapport à un seul produit.</p>
+              <p>La forme à prendre aide à calmer les envies soudaines.</p>
+              <p>Le choix et le réglage se font avec un pharmacien, un médecin, une sage-femme ou un infirmier.</p>
+            </div>
+            <div class="securite"><span data-ill="securite"></span><span>Quand demander conseil avant d'ajuster seul. <mark class="arev">à revalider</mark></span></div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Suivant</span></div>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">B8, puis le quiz</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span><span class="compte">8 sur 8</span></div>
+            <div class="progres"><i style="width:100%"></i></div>
+            <div class="ill aplat immobile" data-ill="b8"></div>
+            <h3 class="e-titre">Et si je garde les substituts longtemps ?</h3>
+            <div class="e-texte">
+              <p>Il arrive de continuer les substituts plus longtemps que prévu.</p>
+              <p>C'est beaucoup moins risqué que de reprendre la cigarette.</p>
+              <p>Si l'arrêt des substituts est difficile, il peut se faire progressivement, avec l'aide d'un professionnel.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair">Précédent</span><span class="btn">Terminer <span class="exemple" style="color:#fff;border-color:#fff">exemple</span></span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <label class="remarque" for="r1">Remarques sur la planche 1 (les textes validés tiennent-ils dans cette forme ?)
+      <textarea id="r1" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 2 ============ -->
+  <section class="planche" data-planche="2. L'illustration animée">
+    <div class="planche-tete">
+      <span class="num">Planche 2 · l'image qui bouge</span>
+      <h2>Dans quel style dessiner les illustrations animées ?</h2>
+      <p class="contrainte">Deux écrans réellement animés, en SVG et CSS, sans vidéo ni réseau : B6, l'écran des récepteurs tel que tranché (à-coups contre continu : <b>aucun récepteur à l'écran</b>, et sous le patch les flammes d'envie sont plus petites et plus rares, jamais absentes), et B2, la fumée dans le sang. Chacun a son <b>état immobile</b>, montré à côté : c'est ce que voit une personne qui a demandé à son téléphone de réduire les animations, et il doit dire la même chose. L'animation tourne en boucle, lentement (9 secondes).</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. Trait simple">A. Trait simple</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire"><span class="legende">B6, animé</span><div class="cadre-ill"><div class="ill trait" data-ill="b6"></div></div></div>
+        <div class="paire"><span class="legende">B6, immobile (animations réduites)</span><div class="cadre-ill"><div class="ill trait immobile" data-ill="b6"></div></div></div>
+        <div class="paire"><span class="legende">B2, animé</span><div class="cadre-ill"><div class="ill trait" data-ill="b2"></div></div></div>
+        <div class="paire"><span class="legende">B2, immobile (animations réduites)</span><div class="cadre-ill"><div class="ill trait immobile" data-ill="b2"></div></div></div>
+        <span class="note"><b>Ce que ça donne :</b> un schéma de tableau blanc : précis, léger, rapide à dessiner pour la trentaine d'écrans des quatre dossiers ; les courbes restent des courbes.</span>
+        <span class="note"><b>Revers :</b> un trait fin se lit mal à bout de bras et sur un écran au soleil ; le style tranche avec le compagnon, tout en aplats.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. Aplats doux, dans la veine du compagnon" checked>B. Aplats doux, dans la veine du compagnon</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire"><span class="legende">B6, animé</span><div class="cadre-ill"><div class="ill aplat" data-ill="b6"></div></div></div>
+        <div class="paire"><span class="legende">B6, immobile (animations réduites)</span><div class="cadre-ill"><div class="ill aplat immobile" data-ill="b6"></div></div></div>
+        <div class="paire"><span class="legende">B2, animé</span><div class="cadre-ill"><div class="ill aplat" data-ill="b2"></div></div></div>
+        <div class="paire"><span class="legende">B2, immobile (animations réduites)</span><div class="cadre-ill"><div class="ill aplat immobile" data-ill="b2"></div></div></div>
+        <span class="note"><b>Ce que ça donne :</b> des surfaces pleines, sans contour ni dégradé, aux teintes douces du compagnon ; les dossiers et le compagnon parlent la même langue.</span>
+        <span class="note"><b>Revers :</b> plus de formes à dessiner par écran ; une courbe devient une surface (« le niveau »), un peu moins précise qu'un trait.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> c'est le style déjà accepté pour le compagnon (aplats doux, sans contour) : l'app garde une seule manière de dessiner, et des surfaces pleines se lisent mieux à distance et en plein jour qu'un trait fin. Si vous trouvez les surfaces trop lourdes pour des schémas, A est plus juste et plus rapide à produire, au prix d'un écart de style avec le compagnon.</p>
+    <label class="remarque" for="r2">Remarques sur la planche 2 (l'animation dit-elle la même chose que le texte ?)
+      <textarea id="r2" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 3 ============ -->
+  <section class="planche" data-planche="3. Le quiz">
+    <div class="planche-tete">
+      <span class="num">Planche 3 · le quiz</span>
+      <h2>Comment se présente le quiz qui suit un dossier ?</h2>
+      <p class="contrainte">Facultatif, sans chronomètre, quatre questions. Chaque choix a son retour écrit : « Oui : … » ou « Pas tout à fait : … », jamais « faux », jamais « bravo ». Après un choix qui n'est pas le bon, on peut choisir à nouveau, jusqu'à la bonne réponse. Ni note ni total à la fin. Questions du dossier 2 <mark class="arev">non relues</mark> (point en attente n° 5) : seule la forme se choisit ici.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="A. Une question par écran" checked>A. Une question par écran</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">À la fin du dossier, le quiz se propose</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Nicotine et fumée</span></div>
+            <span class="t-titre">Un quiz, si vous voulez <span class="exemple">exemple</span></span>
+            <p>Quatre questions sur ce que dit le dossier. Pas de note : chaque réponse a son explication, et vous pouvez choisir à nouveau.</p>
+            <span class="btn">Commencer</span>
+            <span class="lien">Plus tard</span>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">Une question, avant de répondre</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Nicotine et fumée</span><span class="compte">Question 3 sur 4</span></div>
+            <div class="progres"><i style="width:75%"></i></div>
+            <p class="q-question">Les substituts nicotiniques…</p>
+            <span class="q-choix">… sont aussi dangereux que la cigarette.</span>
+            <span class="q-choix">… sont beaucoup moins risqués que de fumer.</span>
+            <span class="q-choix">… n'ont aucun effet sur le corps.</span>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">Un choix qui n'est pas le bon</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Nicotine et fumée</span><span class="compte">Question 3 sur 4</span></div>
+            <div class="progres"><i style="width:75%"></i></div>
+            <p class="q-question">Les substituts nicotiniques…</p>
+            <span class="q-choix ecarte">… sont aussi dangereux que la cigarette.</span>
+            <p class="retour pta">Pas tout à fait : même utilisés longtemps, ils n'ont pas montré de danger : ils sont moins nocifs que de continuer à fumer.</p>
+            <span class="q-choix">… sont beaucoup moins risqués que de fumer.</span>
+            <span class="q-choix">… n'ont aucun effet sur le corps.</span>
+            <span class="petit">Vous pouvez choisir une autre réponse. <span class="exemple">exemple</span></span>
+          </div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">La bonne réponse, puis la suivante</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Nicotine et fumée</span><span class="compte">Question 3 sur 4</span></div>
+            <div class="progres"><i style="width:75%"></i></div>
+            <p class="q-question">Les substituts nicotiniques…</p>
+            <span class="q-choix ecarte">… sont aussi dangereux que la cigarette.</span>
+            <span class="q-choix juste">… sont beaucoup moins risqués que de fumer.</span>
+            <p class="retour oui">Oui : ils apportent la nicotine sans la fumée.</p>
+            <span class="q-choix ecarte">… n'ont aucun effet sur le corps.</span>
+            <span class="btn pousse">Question suivante</span>
+          </div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une question à la fois, de gros choix, le retour juste sous le choix touché ; un choix écarté se grise sans croix rouge, les autres restent à toucher ; on passe à la suivante quand on veut.</span>
+        <span class="note"><b>Revers :</b> quatre écrans de plus par dossier ; on ne revoit pas d'un coup d'œil les questions déjà faites.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="B. Toutes les questions à la suite">B. Toutes les questions à la suite</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire defile">
+          <span class="legende">Une seule page (faites défiler)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Nicotine et fumée</span></div>
+            <span class="t-titre">Le quiz</span>
+            <div class="q-bloc">
+              <p class="q-question">Dans une cigarette, qu'est-ce qui rend surtout malade ?</p>
+              <span class="q-choix ecarte">La nicotine.</span>
+              <span class="q-choix juste">La fumée.</span>
+              <p class="retour oui">Oui : goudrons, monoxyde de carbone, particules et des milliers de substances, dont de nombreuses cancérigènes.</p>
+            </div>
+            <div class="q-bloc">
+              <p class="q-question">Pourquoi la cigarette accroche-t-elle plus que les substituts ?</p>
+              <span class="q-choix ecarte">Les substituts n'accrochent pas du tout.</span>
+              <p class="retour pta">Pas tout à fait : ils accrochent beaucoup moins. Il arrive de les garder plus longtemps que prévu, ce qui est beaucoup moins risqué que de reprendre la cigarette.</p>
+              <span class="q-choix">Elle envoie la nicotine au cerveau en quelques secondes.</span>
+            </div>
+            <div class="q-bloc">
+              <p class="q-question">Les substituts nicotiniques…</p>
+              <span class="q-choix">… sont aussi dangereux que la cigarette.</span>
+              <span class="q-choix">… sont beaucoup moins risqués que de fumer.</span>
+              <span class="q-choix">… n'ont aucun effet sur le corps.</span>
+            </div>
+            <div class="q-bloc">
+              <p class="q-question">Que permet d'associer un patch et une forme à prendre au moment d'une envie (gomme, pastille…) ?</p>
+              <span class="q-choix">Cela garantit l'arrêt.</span>
+              <span class="q-choix">Cela augmente les chances de réussir son arrêt.</span>
+              <span class="q-choix">Cela efface les habitudes liées à la cigarette.</span>
+            </div>
+            <span class="btn large">J'ai fini <span class="exemple" style="color:#fff;border-color:#fff">exemple</span></span>
+          </div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> tout le quiz d'un coup d'œil, dans l'ordre qu'on veut ; on peut sauter une question et y revenir.</span>
+        <span class="note"><b>Revers :</b> une page longue, qui ressemble davantage à un questionnaire d'examen ; les retours s'empilent et poussent la suite vers le bas.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> rien à chercher, rien à faire défiler : une question, ses choix, son retour, et l'on avance à son rythme ; c'est aussi la forme la moins « examen ». Si vous voulez qu'on puisse sauter une question et revoir l'ensemble, B le permet, au prix d'une page longue.</p>
+    <label class="remarque" for="r3">Remarques sur la planche 3
+      <textarea id="r3" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 4 ============ -->
+  <section class="planche" data-planche="4. La fin d'un dossier : ce que le quiz retient">
+    <div class="planche-tete">
+      <span class="num">Planche 4 · une décision</span>
+      <h2>Le quiz retient-il quelque chose ?</h2>
+      <p class="contrainte">C'est la décision de la planche (point en attente n° 4). Trois variantes complètes : l'écran de fin, et ce qui change ailleurs. Dans les trois : <b>rien ne quitte l'appareil</b>, refaire le quiz reste libre, et aucune réponse n'est gardée. De ce choix dépend une règle des suggestions : avec B ou C, un dossier lu n'est plus mis en avant (il reste listé) ; avec A, cette règle n'existe pas.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. Rien n'est retenu">A. Rien n'est retenu</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Écran de fin</span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span></div>
+            <span class="t-titre">Fin du dossier <span class="exemple">exemple</span></span>
+            <p>« Nicotine et fumée » reste dans les dossiers : vous pouvez y revenir quand vous voulez.</p>
+            <span class="btn">Retour aux dossiers</span>
+            <span class="btn clair">Refaire le quiz</span>
+            <span class="fort">Les autres dossiers</span>
+            <div class="entree"><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">Les dossiers, ensuite : inchangés</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">‹ Comprendre</span>
+            <span class="t-titre">Dossiers</span>
+            <div class="entree"><span data-ill="v1"></span><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v2"></span><span class="txt"><b>Nicotine et fumée</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v3"></span><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v4"></span><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="ecrit">
+          <span><b>Ce qui serait écrit sur le téléphone :</b> rien. Ni le quiz, ni le dossier ne laissent de trace.</span>
+          <span><b>Sauvegarde et effacement :</b> rien de plus dans le fichier de sauvegarde de « Mes données », rien à effacer.</span>
+          <span><b>Ce que ça change ailleurs :</b> le quiz ne peut pas être reproposé plus tard (aucune date) ; la carte « À lire aujourd'hui » et « Pour vous » peuvent remettre en avant un dossier déjà lu, sans fin.</span>
+        </div>
+        <span class="note"><b>Revers :</b> l'app ne sait jamais ce qui a été lu : elle peut reproposer le même dossier, et la personne ne retrouve pas d'un coup d'œil où elle en est.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. Le dossier est marqué « Lu », sans réponses gardées" checked>B. Le dossier est marqué « Lu », sans réponses gardées</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Écran de fin</span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span></div>
+            <span class="t-titre">Fin du dossier <span class="exemple">exemple</span></span>
+            <p>« Nicotine et fumée » est marqué « Lu » dans les dossiers : vous pouvez y revenir quand vous voulez.</p>
+            <span class="btn">Retour aux dossiers</span>
+            <span class="btn clair">Refaire le quiz</span>
+            <span class="fort">Les autres dossiers</span>
+            <div class="entree"><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">Les dossiers, ensuite : un mot discret</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">‹ Comprendre</span>
+            <span class="t-titre">Dossiers</span>
+            <div class="entree"><span data-ill="v1"></span><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v2"></span><span class="txt"><b>Nicotine et fumée</b><span><span class="etiq lu">Lu</span></span></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v3"></span><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v4"></span><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+            <span class="petit">Jamais « 1 sur 4 » : rien à compléter.</span>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="ecrit">
+          <span><b>Ce qui serait écrit sur le téléphone :</b> une liste des dossiers lus. « Lu » veut dire : arrivé au dernier écran du dossier, quiz fait ou non (le quiz reste facultatif). Aucune réponse au quiz.</span>
+          <span><b>Sauvegarde et effacement :</b> la liste part dans le fichier de sauvegarde de « Mes données », revient avec une restauration, et disparaît avec « Tout effacer ».</span>
+          <span><b>Ce que ça change ailleurs :</b> un dossier lu n'est plus mis en avant sur la carte ni dans « Pour vous » (il reste listé). Un rappel du quiz quelques jours plus tard serait possible, mais demanderait une date gardée et un délai qu'aucune source ne donne : il n'est pas dessiné.</span>
+        </div>
+        <span class="note"><b>Revers :</b> une petite liste gardée sur le téléphone ; un « Lu » qui, mal dosé, ressemblerait à une case à cocher.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="C. Finir un quiz compte pour le compagnon (un point)">C. Finir un quiz compte pour le compagnon (un point)</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Écran de fin</span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="lect-tete"><span class="t-retour">‹ Dossiers</span></div>
+            <span class="t-titre">Fin du dossier <span class="exemple">exemple</span></span>
+            <div class="carte confort"><span class="fort">+1 point · quiz terminé</span><span class="petit">Compté dans Mon parcours, quelles que soient les réponses.</span></div>
+            <span class="btn">Retour aux dossiers</span>
+            <span class="btn clair">Refaire le quiz</span>
+            <span class="fort">Les autres dossiers</span>
+            <div class="entree"><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">Mon parcours, ensuite</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-titre">Mon parcours</span>
+            <div class="carte niveau"><span class="rang"><span class="fort">Niveau 3</span><span class="petit">87 points</span></span><div class="jauge"><i style="width:28%"></i></div><span class="petit">Prochain niveau à 175 points</span></div>
+            <span class="fort">Mes victoires</span>
+            <span class="famille">Envies traversées</span>
+            <span class="vic"><i></i>5 envies traversées</span>
+            <span class="famille">Outils essayés</span>
+            <span class="vic"><i></i>Premier outil essayé</span>
+            <span class="famille">Dossiers parcourus <span class="exemple">exemple</span></span>
+            <span class="vic neuve"><i></i>Premier dossier parcouru</span>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+        </div>
+        <div class="ecrit">
+          <span><b>Ce qui serait écrit sur le téléphone :</b> un geste de plus dans la progression (« quiz terminé », par dossier), qui compte dans les points, donc dans le niveau, donc dans le dessin du compagnon ; et la liste des dossiers lus, comme en B. Proposition : un point au premier quiz terminé de chaque dossier, rien quand on le refait.</span>
+          <span><b>Sauvegarde et effacement :</b> avec la progression, déjà dans le fichier de sauvegarde ; effacé avec elle. Le réglage « Afficher mes points et niveaux » masque aussi ce point.</span>
+          <span><b>Ce que ça change ailleurs :</b> touche aux points et aux victoires (une famille ou une victoire de plus) : la session qui code les dossiers en devient responsable. Jamais de point par bonne réponse : ce serait une note.</span>
+        </div>
+        <span class="note"><b>Revers :</b> un point se gagne en touchant « Suivant » huit fois puis en répondant au hasard : il pousse à aller vite sans lire.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> c'est le minimum qui rende service. Un dossier lu cesse d'être reproposé (sans cela, la carte et « Pour vous » tournent en rond), et la personne retrouve d'un coup d'œil ce qu'elle a déjà lu. Rien n'est compté ni récompensé : aucune incitation à faire défiler sans lire. Si vous voulez que lire fasse grandir le compagnon comme les autres gestes, prenez C, en sachant qu'un point se gagne sans lire ; si vous ne voulez rien écrire du tout, A, en sachant que les suggestions reproposeront ce qui a été lu.</p>
+    <label class="remarque" for="r4">Remarques sur la planche 4
+      <textarea id="r4" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" data-planche="5. Les dossiers dans Comprendre">
+    <div class="planche-tete">
+      <span class="num">Planche 5 · le rangement</span>
+      <h2>Où se rangent les quatre dossiers dans Comprendre ?</h2>
+      <p class="contrainte">Le sommaire de Comprendre a aujourd'hui trois entrées (« Mes substituts », « Bien utiliser mes substituts », « Les fiches ») et, dessous, une question sur la dépendance. Les quatre dossiers y entrent, lisibles par tout le monde, sans verrou. L'exercice des valeurs est clos : il n'a pas de place à prendre.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="A. Une quatrième entrée « Dossiers », qui ouvre la liste" checked>A. Une quatrième entrée « Dossiers », qui ouvre la liste</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Le sommaire</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-titre">Comprendre</span>
+            <div class="entree"><span class="txt"><b>Mes substituts</b><span>Six formes, et comment utiliser chacune.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Bien utiliser mes substituts</b><span>Associer, observer, ajuster, dans le temps.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Les fiches</b><span>Sept situations : le matin, le sommeil, après une cigarette…</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Dossiers</b><span>Quatre dossiers : la dépendance, la nicotine, ce que l'arrêt répare, les écarts. <span class="exemple">exemple</span></span></span><span class="chev">›</span></div>
+            <div class="carte navc"><span class="petit">La question sur la dépendance, inchangée</span><span class="fort">Pour vous, arrêter définitivement de fumer serait :</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">La liste des dossiers</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">‹ Comprendre</span>
+            <span class="t-titre">Dossiers</span>
+            <div class="entree"><span data-ill="v1"></span><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v2"></span><span class="txt"><b>Nicotine et fumée</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v3"></span><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v4"></span><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le sommaire garde sa forme (des entrées de même taille, une ligne de plus) ; les dossiers ont leur liste, comme les fiches.</span>
+        <span class="note"><b>Revers :</b> pour qui n'a aucune suggestion, les dossiers sont à un appui de plus, derrière un mot.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="B. Les quatre dossiers visibles dès le sommaire">B. Les quatre dossiers visibles dès le sommaire</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire defile">
+          <span class="legende">Le sommaire (faites défiler)</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-titre">Comprendre</span>
+            <div class="entree"><span class="txt"><b>Mes substituts</b><span>Six formes, et comment utiliser chacune.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Bien utiliser mes substituts</b><span>Associer, observer, ajuster, dans le temps.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Les fiches</b><span>Sept situations : le matin, le sommeil, après une cigarette…</span></span><span class="chev">›</span></div>
+            <span class="fort">Les dossiers</span>
+            <div class="grille">
+              <div class="tuile-d"><span data-ill="v1"></span>Pourquoi c'est si dur</div>
+              <div class="tuile-d"><span data-ill="v2"></span>Nicotine et fumée</div>
+              <div class="tuile-d"><span data-ill="v3"></span>Ce que l'arrêt répare</div>
+              <div class="tuile-d"><span data-ill="v4"></span>Un écart, et après ?</div>
+            </div>
+            <div class="carte navc"><span class="petit">La question sur la dépendance, inchangée</span><span class="fort">Pour vous, arrêter définitivement de fumer serait :</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> les dossiers se voient en arrivant, avec leur image : ils invitent à lire ; aucun appui de plus.</span>
+        <span class="note"><b>Revers :</b> le sommaire double de longueur et la question passe sous le bord ; avec « Pour vous » en tête (planche 6), certains dossiers apparaissent deux fois sur le même écran.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> le sommaire reste court et régulier, et les dossiers proposés à la personne remontent de toute façon en tête de Comprendre (planche 6) : ceux qui comptent pour elle se voient sans appui. Si vous voulez que les dossiers s'affichent comme la nouveauté de l'app, B les montre d'emblée, au prix d'un sommaire deux fois plus long.</p>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 6 ============ -->
+  <section class="planche" data-planche="6. Où apparaissent les suggestions">
+    <div class="planche-tete">
+      <span class="num">Planche 6 · les suggestions</span>
+      <h2>Où l'app met-elle en avant les dossiers ?</h2>
+      <p class="contrainte">D'après la table validée : dans le cas d'exemple, le dossier 2 (première cigarette tôt) puis le dossier 1 (habitude, confiance basse), dans cet ordre. <b>Aucune phrase ne dit pourquoi</b> un dossier est proposé (le bloc « Pour vous » de Mes outils, lui, porte une phrase sur la sélection : elle n'est pas reprise ici). Tous les dossiers restent listés. Avec la variante B ou C de la planche 4, un dossier déjà lu n'est plus mis en avant. Les variantes se posent sur la variante A de la planche 5.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="A. Un bloc « Pour vous » en tête de Comprendre" checked>A. Un bloc « Pour vous » en tête de Comprendre</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire defile">
+          <span class="legende">Comprendre, avec le bloc (faites défiler)</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-titre">Comprendre</span>
+            <div class="bloc-pv">
+              <h4>Pour vous</h4>
+              <div class="entree"><span data-ill="v2"></span><span class="txt"><b>Nicotine et fumée</b></span><span class="chev">›</span></div>
+              <div class="entree"><span data-ill="v1"></span><span class="txt"><b>Pourquoi c'est si dur</b></span><span class="chev">›</span></div>
+            </div>
+            <div class="entree"><span class="txt"><b>Mes substituts</b><span>Six formes, et comment utiliser chacune.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Bien utiliser mes substituts</b><span>Associer, observer, ajuster, dans le temps.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Les fiches</b><span>Sept situations : le matin, le sommeil, après une cigarette…</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Dossiers</b><span>Quatre dossiers : la dépendance, la nicotine, ce que l'arrêt répare, les écarts.</span></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la forme que la personne connaît déjà dans Mes outils, visible dès l'arrivée ; le bloc disparaît quand rien n'est à proposer.</span>
+        <span class="note"><b>Revers :</b> un bloc de plus en tête, qui repousse les entrées habituelles vers le bas ; un dossier proposé figure deux fois (dans le bloc et dans la liste).</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="B. Les dossiers proposés marqués dans la liste">B. Les dossiers proposés marqués dans la liste</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Comprendre : inchangé</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-titre">Comprendre</span>
+            <div class="entree"><span class="txt"><b>Mes substituts</b><span>Six formes, et comment utiliser chacune.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Bien utiliser mes substituts</b><span>Associer, observer, ajuster, dans le temps.</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Les fiches</b><span>Sept situations : le matin, le sommeil, après une cigarette…</span></span><span class="chev">›</span></div>
+            <div class="entree"><span class="txt"><b>Dossiers</b><span>Quatre dossiers : la dépendance, la nicotine, ce que l'arrêt répare, les écarts.</span></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">La liste : les proposés en tête, marqués</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">‹ Comprendre</span>
+            <span class="t-titre">Dossiers</span>
+            <div class="entree"><span data-ill="v2"></span><span class="txt"><b>Nicotine et fumée</b><span><span class="etiq">Pour vous</span></span></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v1"></span><span class="txt"><b>Pourquoi c'est si dur</b><span><span class="etiq">Pour vous</span></span></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v3"></span><span class="txt"><b>Ce que l'arrêt répare</b></span><span class="chev">›</span></div>
+            <div class="entree"><span data-ill="v4"></span><span class="txt"><b>Un écart, et après ?</b></span><span class="chev">›</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span class="actif">Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le sommaire ne bouge pas ; chaque dossier n'apparaît qu'une fois, les proposés remontés et marqués.</span>
+        <span class="note"><b>Revers :</b> la mise en avant ne se voit qu'après avoir ouvert « Dossiers » : dans Comprendre même, rien ne signale qu'un dossier est proposé.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> la même forme que « Pour vous » dans Mes outils, que la personne connaît déjà, et visible sans appui. Si l'idée d'un bloc en tête de Comprendre vous gêne, B ne change rien au sommaire, au prix d'une mise en avant qu'on ne voit qu'en ouvrant la liste.</p>
+
+    <div class="sous-question" data-question="La place réservée d'un dossier sur la carte « À lire aujourd'hui »">
+      <h3>Point en attente n° 3 : un dossier a-t-il une place réservée sur la carte « À lire aujourd'hui » ?</h3>
+      <p class="contrainte">Votre réponse à la relecture (n° 3, option c) : le dernier élément de la carte, le troisième quand elle est pleine, devient un dossier quand une règle en désigne un. Non figée : à juger ici, sur le cas d'exemple, où le dossier fait sortir la fiche « Quand la confiance manque ». La carte ne dit pas pourquoi ; un dossier y porte le mot « Dossier ».</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p6b" value="Je confirme la place réservée (option c)" checked>Je confirme la place réservée (option c)</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Aujourd'hui, cas d'exemple</span>
+            <div class="tel"><div class="ecran fixe">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte">
+                <span class="fort">À lire aujourd'hui</span>
+                <span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span>
+                <span class="rang"><span>Les envies liées à un moment précis</span><span class="chev">›</span></span>
+                <span class="rang"><span>Nicotine et fumée <span class="etiq">Dossier</span></span><span class="chev">›</span></span>
+              </div>
+            </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> un dossier déclenché se voit, même carte pleine ; un seul dossier au plus, toujours en dernier.</span>
+          <span class="note"><b>Revers, visible ici :</b> « Quand la confiance manque » sort de la carte, chez une personne dont la confiance est basse (la fiche reste dans Comprendre, « Les fiches »).</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p6b" value="Pas de place réservée : un dossier seulement s'il reste une place (option b)">Pas de place réservée : un dossier seulement s'il reste une place (option b)</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Aujourd'hui, même cas</span>
+            <div class="tel"><div class="ecran fixe">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte">
+                <span class="fort">À lire aujourd'hui</span>
+                <span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span>
+                <span class="rang"><span>Les envies liées à un moment précis</span><span class="chev">›</span></span>
+                <span class="rang"><span>Quand la confiance manque</span><span class="chev">›</span></span>
+              </div>
+            </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> la carte d'aujourd'hui, intacte : aucune fiche validée ne sort.</span>
+          <span class="note"><b>Revers :</b> carte pleine, aucun dossier n'y apparaît jamais ; ici, le dossier 2 n'est proposé que dans Comprendre. C'est l'option b, écartée à la relecture.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi la place réservée :</b> c'est votre réponse à la relecture, et sans elle les dossiers n'arrivent sur la carte que chez qui a peu de fiches proposées. Son prix se voit à gauche : une fiche validée sort de la carte, ici celle sur la confiance. Si ce cas-là vous gêne, l'option b garde la carte telle qu'elle est.</p>
+    </div>
+
+    <label class="remarque" for="r6">Remarques sur la planche 6
+      <textarea id="r6" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="bilan">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation. Il dit aussi quels écrans débordent à 360 × 640, mesurés par votre navigateur.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)
+      <textarea id="rg" style="min-height:64px"></textarea>
+    </label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller
+      <textarea id="sortie" readonly></textarea>
+    </label>
+  </section>
+</main>
+<script>
+{
+  // 1. Illustrations : chaque élément data-ill reçoit une copie de son modèle <template id="t-…">.
+  document.querySelectorAll('[data-ill]').forEach(function (el) {
+    var modele = document.getElementById('t-' + el.dataset.ill);
+    if (modele) el.appendChild(modele.content.cloneNode(true));
+  });
+
+  // 2. Débordement : un écran de téléphone (360 × 640) dont le contenu dépasse reçoit « Ce texte
+  //    déborde ». Les écrans qui défilent par conception (variante continue, quiz à la suite) sont exclus.
+  var trop = [];
+  var etroit = false;
+  function mesurer() {
+    trop = [];
+    etroit = false;
+    document.querySelectorAll('.paire').forEach(function (paire) {
+      var ecran = paire.querySelector('.ecran.fixe');
+      if (!ecran || paire.classList.contains('defile')) return;
+      var badge = paire.querySelector('.deborde');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'deborde';
+        badge.textContent = 'Ce texte déborde : il faut faire défiler l’écran';
+        paire.insertBefore(badge, paire.querySelector('.tel'));
+      }
+      var reel = ecran.clientWidth >= 355;
+      if (!reel) etroit = true;
+      var deborde = reel && ecran.scrollHeight > ecran.clientHeight + 2;
+      badge.hidden = !deborde;
+      if (deborde) {
+        var planche = paire.closest('.planche');
+        var leg = paire.querySelector('.legende');
+        var ou = '';
+        if (paire.closest('.sous-question')) ou = 'question du lien, ';
+        else if (paire.closest('.commun')) ou = 'dossier 2 en entier, ';
+        else if (paire.closest('.variante')) ou = 'variante ' + paire.closest('.variante').querySelector('input').value.split('.')[0] + ', ';
+        trop.push((planche ? 'planche ' + planche.dataset.planche.split('.')[0] + ', ' : '') + ou + (leg ? leg.textContent : 'écran'));
+      }
+    });
+  }
+
+  // 3. Copie des choix : chaque planche, chacune de ses questions (cases), ses remarques.
+  var sortie = document.getElementById('sortie');
+  var etat = document.getElementById('etat');
+  function texte() {
+    var lignes = ['Maquette L4, les dossiers (six planches) : mes choix', ''];
+    document.querySelectorAll('.planche').forEach(function (p) {
+      lignes.push('Planche ' + p.dataset.planche);
+      var noms = [];
+      p.querySelectorAll('input[type=radio]').forEach(function (r) { if (noms.indexOf(r.name) < 0) noms.push(r.name); });
+      noms.forEach(function (nom) {
+        var coche = p.querySelector('input[name="' + nom + '"]:checked');
+        var sq = p.querySelector('input[name="' + nom + '"]').closest('[data-question]');
+        lignes.push('  ' + (sq ? sq.dataset.question : 'Choix') + ' : ' + (coche ? coche.value : 'aucun'));
+      });
+      var rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    if (etroit) lignes.push('Écrans qui débordent à 360 × 640 : mesure non faite (page affichée trop étroite).');
+    else lignes.push('Écrans qui débordent à 360 × 640 (mesure de ce navigateur) : ' + (trop.length ? trop.join(' ; ') : 'aucun') + '.');
+    var rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    mesurer();
+    maj();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  var attente = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(attente);
+    attente = setTimeout(function () { mesurer(); maj(); }, 150);
+  });
+  mesurer();
+  maj();
+}
+</script>
+</body>
+</html>

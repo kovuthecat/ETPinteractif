@@ -1,5 +1,7 @@
 # L4 « Apprendre » — doc d'autorité : les quatre dossiers, leurs quiz, le texte du « 4D », les suggestions
 
+Maquette : https://claude.ai/artifact/Mg7TNTsCetTvmaaXZtS9yo · source `design/maquettes/L4-dossiers.html` · choix de Thibault : pas encore faits
+
 > **Statut : validé à la gate G1 le 2026-12-12** (arrêt de la vague 2 du plan P11). Les quinze
 > arbitrages sont tranchés : réponses en fin de doc (« Décisions tranchées »), reportées dans les
 > sections ; une réponse qui diffère de la recommandation d'origine la remplace partout. Ce qui reste
