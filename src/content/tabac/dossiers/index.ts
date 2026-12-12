@@ -3,6 +3,7 @@
  * ajoutent chacun leurs dossiers, dans l'ordre d'affichage (dossiers 1 à 4). Chaque entrée est
  * gardée par `controleDossiers.test.ts`.
  */
+import { NICOTINE_ET_FUMEE } from './nicotine-et-fumee';
 import { POURQUOI_SI_DUR } from './pourquoi-si-dur';
 import type { Dossier } from './types';
 
@@ -17,7 +18,7 @@ export type {
   QuestionQuiz,
 } from './types';
 
-export const DOSSIERS: Dossier[] = [POURQUOI_SI_DUR];
+export const DOSSIERS: Dossier[] = [POURQUOI_SI_DUR, NICOTINE_ET_FUMEE];
 
 /** Le dossier d'identifiant `id`, ou `undefined`. */
 export function trouverDossier(id: string): Dossier | undefined {

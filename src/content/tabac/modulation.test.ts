@@ -129,6 +129,17 @@ describe('modulation : autres exports', () => {
     expect(IDEES_FAUSSES.length).toBeGreaterThanOrEqual(3);
   });
 
+  it('« On devient dépendant aux substituts » : le fait validé en G1 de L4 (n° 7), sans le cycle ni la dépendance « apaisée »', () => {
+    const idee = IDEES_FAUSSES.find((i) => i.idee === 'On devient dépendant aux substituts.');
+    expect(idee).toBeDefined();
+    // Le texte validé, mot pour mot (doc d'autorité de L4, §B ; apostrophes typographiques du fichier).
+    expect(idee!.fait.replace(/’/g, "'")).toBe(
+      "Cela arrive rarement, et c'est beaucoup moins risqué que de reprendre la cigarette. Même utilisés longtemps, les substituts n'ont pas montré de danger : ils sont moins nocifs que de continuer à fumer. Ils libèrent la nicotine lentement, sans les à-coups de la cigarette, ce qui explique qu'ils accrochent beaucoup moins.",
+    );
+    // Ce que la collecte n'a pas soutenu ne revient pas (même correction que le dossier « Nicotine et fumée »).
+    expect(idee!.fait).not.toMatch(/apais|casse ce cycle|forme continue|forme ponctuelle/i);
+  });
+
   it('la section « ajuster » ne contient ni dose, ni plafond', () => {
     const ajuster = aplatirTextes(SECTIONS_PROTOCOLE.find((s) => s.id === 'ajuster')).join(' ');
     expect(ajuster).toMatch(/quart/);

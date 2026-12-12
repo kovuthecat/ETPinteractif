@@ -451,6 +451,91 @@ describe('les dossiers du registre (P11/S12, T2)', () => {
   });
 });
 
+/**
+ * Chaque texte d'un dossier se trouve tel quel dans le doc d'autorité : titre d'écran sous la forme
+ * `**<ID> — <titre>**` (l'identifiant de l'écran est celui du doc), chaque phrase entre guillemets,
+ * chaque énoncé, chaque choix suivi de son retour.
+ */
+function verifierRecopie(dossier: Dossier) {
+  const doc = lireFichier('../../../docs/patient/L4-apprendre.md').replace(/\s+/g, ' ');
+  for (const ecran of dossier.ecrans) {
+    expect(doc, `titre ${ecran.id}`).toContain(`**${ecran.id.toUpperCase()} — ${ecran.titre}**`);
+    for (const phrase of ecran.texte) expect(doc, `${ecran.id}`).toContain(`« ${phrase} »`);
+  }
+  for (const question of dossier.quiz) {
+    expect(doc, question.id).toContain(`« ${question.enonce} »`);
+    for (const choix of question.choix) {
+      expect(doc, `${question.id}/${choix.id}`).toContain(`« ${choix.texte} » → « ${choix.retour} »`);
+    }
+    expect(question.choix.filter((c) => c.juste)).toHaveLength(1);
+  }
+  // La bonne réponse n'est pas toujours à la même place à l'écran.
+  expect(new Set(dossier.quiz.map((q) => q.choix.findIndex((c) => c.juste))).size).toBeGreaterThan(1);
+}
+
+/** Le dessin d'un écran, rendu seul. */
+const dessin = (id: string | undefined) => renderToStaticMarkup(createElement(Illustration, { id }));
+
+describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
+  it('vient après le dossier 1 dans le registre', () => {
+    expect(DOSSIERS_REELS().map((d) => d.id).slice(0, 2)).toEqual(['pourquoi-si-dur', 'nicotine-et-fumee']);
+  });
+
+  it('chaque texte est recopié mot pour mot du doc d’autorité (titres, phrases, quiz)', () => {
+    const dossier = trouverReel('nicotine-et-fumee');
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']);
+    expect(dossier.quiz).toHaveLength(4);
+    verifierRecopie(dossier);
+  });
+
+  it('chaque écran a son dessin, et chaque dessin est dans la table', () => {
+    const dossier = trouverReel('nicotine-et-fumee');
+    expect(illustrationConnue(dossier.vignette)).toBe(true);
+    for (const ecran of dossier.ecrans) {
+      expect(ecran.illustration, ecran.id).toBeDefined();
+      expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
+    }
+  });
+
+  it('B6, l’écran des récepteurs : la phrase tranchée (à-coups contre continu), et un dessin qui n’en dit pas plus', () => {
+    const b6 = trouverReel('nicotine-et-fumee').ecrans.find((e) => e.id === 'b6')!;
+    // La variante B6-b (G1 n° 1) : ni récepteurs, ni saturation, ni mécanisme à l'écran.
+    expect(b6.texte.join(' ')).not.toMatch(/récepteur|satur|désensibil|repos|répar/i);
+    const html = dessin(b6.illustration);
+    expect(texte(html)).not.toMatch(/récepteur|satur|serrure/i);
+    expect(html).not.toMatch(/aria-label="[^"]*(?:récepteur|satur|serrure)/i);
+    // Quatre flammes sur la cigarette, deux sous le patch : plus rares, jamais absentes.
+    expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(6);
+  });
+
+  it('le lien de sécurité part de B7, et de lui seul', () => {
+    const dossier = trouverReel('nicotine-et-fumee');
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined).map((e) => [e.id, e.lien!.cible])).toEqual([['b7', 'securite']]);
+    simulerStockage();
+    const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
+    expect(texte(lecteur({ phase: 'ecran', ecran: 6 }, null, dossier))).toContain(texte(accroche));
+  });
+
+  it('le premier écran et la première question rendus', () => {
+    simulerStockage();
+    const dossier = trouverReel('nicotine-et-fumee');
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 8');
+    expect(t).toContain('La nicotine rend dépendant.');
+    const q = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(q).toContain('Question 1 sur 4');
+    expect(q).toContain("Dans une cigarette, qu'est-ce qui rend surtout malade ?");
+  });
+
+  it('aucun dessin du dossier ne montre la nicotine inoffensive (ni coche, ni bouclier)', () => {
+    for (const ecran of trouverReel('nicotine-et-fumee').ecrans) {
+      expect(dessin(ecran.illustration), ecran.id).not.toMatch(/coche|bouclier|sans danger|inoffensi/i);
+    }
+  });
+});
+
 describe('les animations des illustrations', () => {
   // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
   // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans

@@ -162,11 +162,15 @@ export const SIGNES_URGENCE = {
 };
 
 /** Idées fausses et le fait à leur opposer (§A, §I). */
-// à revalider (Thibault)
+// à revalider (Thibault) — sauf le `fait` de la première idée, validé à la gate G1 de L4.
 export const IDEES_FAUSSES = [
   {
     idee: 'On devient dépendant aux substituts.',
-    fait: 'Cela arrive rarement. Même utilisés longtemps, les substituts n’ont pas montré de danger : ils sont moins nocifs que de continuer à fumer. Et la cigarette fonctionne par à-coups : un pic de nicotine, puis le manque, puis l’envie de rallumer. Une forme continue (le patch) associée à une forme ponctuelle (gomme, pastille…) casse ce cycle. Avec une nicotine présente en continu, ce fonctionnement s’apaise peu à peu, et la dépendance avec lui.',
+    // Texte validé (G1 du 2026-12-12, n° 7 : remplacé), `docs/patient/L4-apprendre.md` §B, « La
+    // phrase de `IDEES_FAUSSES` sur la forme continue ». L'ancienne fin (« une forme continue + une
+    // forme ponctuelle casse ce cycle… s'apaise, et la dépendance avec lui ») était sans source ; la
+    // combinaison est passée à l'écran B7 du dossier « Nicotine et fumée ».
+    fait: 'Cela arrive rarement, et c’est beaucoup moins risqué que de reprendre la cigarette. Même utilisés longtemps, les substituts n’ont pas montré de danger : ils sont moins nocifs que de continuer à fumer. Ils libèrent la nicotine lentement, sans les à-coups de la cigarette, ce qui explique qu’ils accrochent beaucoup moins.',
   },
   {
     idee: 'La nicotine, c’est toxique.',

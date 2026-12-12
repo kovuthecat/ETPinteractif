@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
 import styles from './illustrations.module.css';
+import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
 
 /**
@@ -21,6 +22,7 @@ export type DessinDossier = () => ReactElement;
 /** Identifiant → dessin. Chaque dossier y verse sa table (S12 à S14). */
 export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_POURQUOI_SI_DUR,
+  ...ILLUSTRATIONS_NICOTINE_ET_FUMEE,
 };
 
 /** Le dessin existe dans la table. */
