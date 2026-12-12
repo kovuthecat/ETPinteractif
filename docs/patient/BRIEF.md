@@ -65,7 +65,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   sur la personne ou son traitement (« vos envies persistent malgré le patch ») : l'app ne le connaît
   pas et ne le demande pas ; une marque de substitut ; une phrase qui dit pourquoi une fiche est
   proposée. Le compagnon ne lit du carnet que l'heure des cigarettes notées.
-- Pas d'exercice des valeurs en L1 : reporté à L4, devant le dossier sur les risques.
+- Pas d'exercice des valeurs : reporté de L1 à L4, puis clos à la relecture de L4 (G1 du
+  2026-12-12, `docs/patient/L4-apprendre.md` §E) — aucun effet démontré dans une app utilisée seule,
+  et un signal défavorable dans l'essai sur mobile.
 
 ## Invariants (repris de `CLAUDE.md`)
 
