@@ -261,6 +261,8 @@
 .suite {
   align-self: flex-start;
   margin-top: 4px;
+  /* Amené en vue (`scrollIntoView`) : il s'arrête au-dessus de la barre d'onglets, pas dessous. */
+  scroll-margin-bottom: 96px;
 }
 
 /* Annonce du retour d'un choix aux lecteurs d'écran ; hors de la vue. */

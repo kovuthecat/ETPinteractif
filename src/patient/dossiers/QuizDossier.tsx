@@ -106,6 +106,14 @@ export default function QuizDossier({ titre, quiz, etatInitial, onRetour, onTerm
   // Focus sur l'énoncé à chaque nouvelle question (et à l'ouverture du quiz).
   useEffect(() => enonceRef.current?.focus({ preventScroll: true }), [etat.question]);
 
+  // Le bon choix ouvre « Question suivante » / « Terminer » : sur une question longue, le bouton
+  // naît sous le pli (mesuré à 360 px) — on l'amène en vue, au-dessus de la barre d'onglets.
+  const suiteRef = useRef<HTMLButtonElement>(null);
+  const peutAvancer = peutPasser(etat);
+  useEffect(() => {
+    if (peutAvancer) suiteRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [peutAvancer, etat.question]);
+
   const question = questionCourante(quiz, etat);
   if (question === undefined) return null;
 
@@ -154,8 +162,9 @@ export default function QuizDossier({ titre, quiz, etatInitial, onRetour, onTerm
       <div className={styles.annonce} aria-live="polite">
         {annonce(retours[retours.length - 1])}
       </div>
-      {peutPasser(etat) && (
+      {peutAvancer && (
         <button
+          ref={suiteRef}
           type="button"
           className={`btn btn--primary ${styles.suite}`}
           onClick={() => (derniere ? onTermine() : setEtat((e) => suivant(quiz, e)))}

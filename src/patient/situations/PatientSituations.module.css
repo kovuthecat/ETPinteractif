@@ -700,6 +700,19 @@
   font-size: 16px;
 }
 
+/* « Mes plans SI… ALORS… » (deux champs) et « Ma phrase de refus » : saisie libre à 16 px, comme les
+   autres champs de l'app (en dessous, le navigateur du téléphone zoome la page au toucher). */
+.portee input[type='text'][aria-label$='(saisie libre)'],
+.portee #phrase-refus-libre {
+  font-size: 16px;
+}
+
+/* Routine : le champ « Ce que je change… » est dans une colonne, où `flex: 1 1 200px` (la règle
+   ci-dessus, pensée pour la ligne d'ajout) en ferait une boîte de 200 px de haut. Hauteur de ligne. */
+.portee [data-liste='rituel'] [data-liste='champ'] {
+  flex: 0 0 auto;
+}
+
 .portee [data-liste='mienne'] {
   font-size: 14px;
   color: var(--color-text-soft);

@@ -51,6 +51,14 @@ function texte(html: string): string {
     .replace(/\s+/g, ' ');
 }
 
+/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS). */
+function lireFichier(cheminRelatif: string): string {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8');
+}
+
 function ecran(props: { situation?: string | null; outil?: string | null; envie?: boolean }): string {
   return renderToStaticMarkup(
     createElement(PatientSituations, {
@@ -299,6 +307,19 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
     expect(html).toContain('value="Un thé, dans une autre pièce"');
     const cafe = html.slice(html.indexOf('Café'), html.indexOf('Fin de repas'));
     expect(cafe).not.toContain('Reprendre cette idée</button>');
+  });
+
+  it('Routine : le champ du rituel (dans une colonne) ne grandit pas à 200 px de haut ; la saisie libre des plans et du refus tient à 16 px (S16)', () => {
+    const html = rendre(OutilChecklist, routine, true);
+    // Le champ « Ce que je change… » est bien un enfant d'un rituel (colonne), pas de la ligne d'ajout.
+    expect(html).toMatch(/data-liste="rituel"[\s\S]*?<input type="text"[^>]*data-liste="champ"/);
+    const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
+    // `flex: 1 1 200px` est la base de la ligne d'ajout : dans la colonne, elle ferait 200 px de haut.
+    expect(css).toMatch(/\.portee \[data-liste='rituel'\] \[data-liste='champ'\] \{\s*flex: 0 0 auto;/);
+    // Champs de saisie libre des plans « si… alors » et de la phrase de refus : 16 px (pas de zoom au toucher).
+    expect(css).toMatch(
+      /\.portee input\[type='text'\]\[aria-label\$='\(saisie libre\)'\],\s*\.portee #phrase-refus-libre \{\s*font-size: 16px;/,
+    );
   });
 
   it('Anti-ennui : le compteur « n / 10 choisis » est marqué pour rester en haut (D37)', () => {

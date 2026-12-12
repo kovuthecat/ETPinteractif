@@ -745,3 +745,14 @@ describe('les animations des illustrations', () => {
     }
   });
 });
+
+describe('le bouton « Question suivante » en vue (P11/S16)', () => {
+  it('le bon choix amène le bouton de suite en vue, au-dessus de la barre d’onglets', () => {
+    const source = lireFichier('./QuizDossier.tsx');
+    const css = lireFichier('./dossiers.module.css').replace(/\r\n/g, '\n');
+    // Mesuré à 360 px : sur une question longue, le bouton naît sous le pli, sans signe qu'il existe.
+    expect(source).toMatch(/useEffect\(\(\) => \{\s*if \(peutAvancer\) suiteRef\.current\?\.scrollIntoView\?\.\(\{ block: 'nearest' \}\);/);
+    expect(source).toMatch(/<button\s+ref=\{suiteRef\}/);
+    expect(css).toMatch(/\.suite \{[^}]*scroll-margin-bottom: 96px;/);
+  });
+});
