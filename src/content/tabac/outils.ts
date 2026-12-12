@@ -57,16 +57,18 @@ export const OUTILS: Outil[] = [
   {
     id: 'outil-vague-4d',
     titre: 'Laisser passer la vague — les 4D',
-    accroche: "L'envie monte, culmine, puis retombe d'elle-même en quelques minutes.",
+    // Texte validé à la G1 du 2026-12-12 (docs/patient/L4-apprendre.md §C, en bloc) : l'outil ne
+    // donne plus de durée à l'envie ni ne promet sa redescente. Garde-fou : outils.test.ts.
+    accroche: "L'envie monte, atteint un pic, puis finit par redescendre, même si elle peut revenir.",
     situations: [],
     transverse: true,
     piliers: ['physique'], // envie/craving = signe physique du manque
     principe:
-      "Une envie de fumer est une vague de 3 à 5 minutes : elle redescend toujours, qu'on fume ou non. Les 4D — Différer, Détourner l'attention, se Détendre, boire De l'eau — aident à tenir pendant le pic.",
+      "Une envie de fumer monte, atteint un pic, puis finit par redescendre, même sans fumer, même si elle peut revenir. Les 4D — Différer, Détourner l'attention, se Détendre, boire De l'eau — aident à tenir pendant ce temps.",
     proposition:
-      "Quand l'envie arrive, ne luttez pas de front : regardez l'heure, et tenez quelques minutes avec un des 4D. Chronométrez si besoin : vous constaterez que l'envie passe réellement.",
+      "Quand l'envie arrive, ne luttez pas de front : choisissez un des 4D et laissez passer le pic avec lui. Si l'envie revient, recommencez, ou essayez un autre D.",
     preuve: 'experts',
-    consigneFiche: "Différer · Détourner · Détendre · D'eau — l'envie passe en 3 à 5 min.",
+    consigneFiche: "Différer · Détourner · Détendre · D'eau — l'envie monte, puis finit par redescendre.",
     interactif: 'vague4d',
   },
   {

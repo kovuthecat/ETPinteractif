@@ -4,7 +4,8 @@ import { ChevronLeft } from 'lucide-react';
 import FicheOverlay from '../../../components/FicheOverlay';
 import styles from './VagueCraving.module.css';
 
-const CRAVING_DURATION = 180;
+// Durée de l'exercice, en secondes (L4 §C, ligne 11) : c'est l'exercice qui se chronomètre.
+const DUREE_EXERCICE = 180;
 
 type Phase = 'idle' | 'active' | 'done';
 type DKey = 'differer' | 'detourner' | 'detendre' | 'eau';
@@ -14,7 +15,7 @@ const D_ORDER: DKey[] = ['differer', 'detourner', 'detendre', 'eau'];
 const D_INFO: Record<DKey, { titre: string; corps: string; couleur: string; couleurSoft: string }> = {
   differer: {
     titre: 'Différer',
-    corps: "Attendez encore un peu — l'envie ne fait que monter avant de redescendre.",
+    corps: 'Attendez encore un peu : une envie monte, puis finit par redescendre.',
     couleur: 'var(--color-vigilance)',
     couleurSoft: 'var(--color-vigilance-soft)',
   },
@@ -38,10 +39,12 @@ const D_INFO: Record<DKey, { titre: string; corps: string; couleur: string; coul
   },
 };
 
-// Consignes raccourcies pour la carte imprimée (une ligne) — distinctes du corps
-// affiché à l'écran dans D_INFO, qui ne doit pas être modifié (cf. plans/extensions-tabac/X2.md).
+// Consignes raccourcies pour la carte imprimée (une ligne) — distinctes du corps affiché à
+// l'écran dans D_INFO. Textes de l'écran et de la carte : validés en bloc à la G1 du 2026-12-12
+// (docs/patient/L4-apprendre.md §C), qui remplace le gel de plans/extensions-tabac/X2.md.
+// Garde-fou : src/content/tabac/outils.test.ts (aucune durée d'envie, aucune promesse).
 const FICHE_D_CONSIGNES: Record<DKey, string> = {
-  differer: 'Attendez encore un peu, l’envie va redescendre.',
+  differer: 'Attendez encore un peu : l’envie finit par redescendre.',
   detourner: 'Occupez vos mains ou votre tête quelques minutes.',
   detendre: 'Respirez calmement, en suivant le cercle.',
   eau: 'Buvez un verre d’eau, lentement.',
@@ -110,21 +113,20 @@ interface VagueCravingProps {
 
 /**
  * Outil interactif « Laisser passer la vague — les 4D » (`outil-vague-4d`).
- * Déplacé quasi tel quel depuis l'ancien module `craving` (plans/boite-a-outils/S2.md) :
- * mêmes phases idle/active/done, même minuteur 3 min, mêmes 4D, même animation de
- * respiration, même fiche « Ma carte anti-envie » (X2, ne pas modifier les textes).
- * Seule adaptation : bouton de retour vers la grille (pas de porte de navigation interne).
+ * Déplacé depuis l'ancien module `craving` (plans/boite-a-outils/S2.md) : phases idle/active/done,
+ * minuteur d'exercice, 4D, animation de respiration, fiche « Ma carte anti-envie ».
+ * Textes : L4 §C (G1 du 2026-12-12), le même dans l'app et en consultation.
  */
 export default function VagueCraving({ onBack }: VagueCravingProps) {
   const [phase, setPhase] = useState<Phase>('idle');
-  const [timeLeft, setTimeLeft] = useState(CRAVING_DURATION);
+  const [timeLeft, setTimeLeft] = useState(DUREE_EXERCICE);
   // Un seul D actif à la fois : l'activer superpose son contenu sur la vague ;
   // le désactiver (reclic) revient à « aucun D actif » et laisse la vague dégagée.
   const [activeD, setActiveD] = useState<DKey | null>(null);
   const [selectedDs, setSelectedDs] = useState<Set<DKey>>(new Set());
   const [ficheOpen, setFicheOpen] = useState(false);
-  // Pause (S6, plans/recette-outils-2026-08) : une interruption pendant les 3 min de la vague
-  // ne doit plus obliger à repartir de zéro. Arrêt/relance de l'intervalle plutôt que de sauter
+  // Pause (S6, plans/recette-outils-2026-08) : une interruption pendant l'exercice ne doit
+  // plus obliger à repartir de zéro. Arrêt/relance de l'intervalle plutôt que de sauter
   // des ticks, pour garder un décompte précis.
   const [paused, setPaused] = useState(false);
   const intervalRef = useRef<number | null>(null);
@@ -154,7 +156,7 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
     if (intervalRef.current !== null) clearInterval(intervalRef.current);
     setPhase('active');
     setPaused(false);
-    setTimeLeft(CRAVING_DURATION);
+    setTimeLeft(DUREE_EXERCICE);
     setActiveD(null);
     scheduleTick();
   }
@@ -179,7 +181,7 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
     }
     setPhase('idle');
     setPaused(false);
-    setTimeLeft(CRAVING_DURATION);
+    setTimeLeft(DUREE_EXERCICE);
     setActiveD(null);
   }
 
@@ -196,7 +198,7 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
     });
   }
 
-  const progress = 1 - timeLeft / CRAVING_DURATION;
+  const progress = 1 - timeLeft / DUREE_EXERCICE;
   const dot = wavePoint(progress);
   const wavePath = wavePathUpTo(progress);
 
@@ -207,8 +209,8 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
       </button>
 
       <p className={styles.intro}>
-        L'envie de fumer est une vague : elle monte, puis redescend d'elle-même — même sans
-        cigarette. Les 4D aident à tenir pendant ce temps.
+        L'envie de fumer est une vague : elle monte, atteint un pic, puis finit par redescendre,
+        même sans cigarette, même si elle peut revenir. Les 4D aident à tenir pendant ce temps.
       </p>
 
       {phase === 'idle' && (
@@ -217,14 +219,14 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
           <button type="button" className="btn btn--primary" onClick={start}>
             J'ai une envie de fumer
           </button>
-          <p className={styles.centerHint}>Ça dure en général 3 à 5 minutes</p>
+          <p className={styles.centerHint}>L'exercice dure 3 minutes.</p>
         </div>
       )}
 
       {phase === 'active' && (
         <div className={`${styles.activeCard} card`}>
           <div className={styles.activeHeader}>
-            <p className={styles.activeTitle}>La vague est en train de redescendre</p>
+            <p className={styles.activeTitle}>Laissez passer la vague</p>
             <p className={styles.clock}>{formatClock(timeLeft)}</p>
           </div>
 
@@ -317,10 +319,10 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
 
       {phase === 'done' && (
         <div className={`${styles.centerCard} card`}>
-          <p className={styles.doneTitle}>La vague est passée.</p>
+          <p className={styles.doneTitle}>Fin de l'exercice.</p>
           <p className={styles.doneText}>
-            Elle reviendra peut-être, un peu plus tard ou plus faible. À chaque fois, elle
-            redescend.
+            Si l'envie est encore là, vous pouvez recommencer. Elle peut revenir plus tard : à
+            chaque fois, elle finit par redescendre.
           </p>
           <button type="button" className="btn btn--primary" onClick={reset}>
             Recommencer
@@ -361,7 +363,7 @@ export default function VagueCraving({ onBack }: VagueCravingProps) {
               </div>
               <div className="fiche-signaletique-etape">
                 <span className="fiche-signaletique-num">2</span>
-                <p>Elle retombe seule — 3 à 5 minutes</p>
+                <p>Elle finit par redescendre, même sans fumer</p>
               </div>
               <div className="fiche-signaletique-etape">
                 <span className="fiche-signaletique-num">3</span>

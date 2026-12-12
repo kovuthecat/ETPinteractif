@@ -275,10 +275,10 @@ transverse « Niveaux de preuve à l'écran », `DECISIONS.md` 2026-07-10).
 **Détail par outil** (principe + formulation patient, verbatim `data.ts` ; chiffres bruts du rapport OE
 entre parenthèses, **jamais affichés à l'écran**) :
 
-1. **Les 4 D** : une envie de fumer est une vague de 3 à 5 minutes qui redescend toujours, qu'on fume
-   ou non. Différer, Détourner l'attention, se Détendre, boire De l'eau aident à tenir pendant le pic.
-   Outil hérité tel quel de l'ancien module Craving (minuteur réel 180 s, animation de respiration,
-   fiche « Ma carte anti-envie »).
+1. **Les 4 D** : une envie de fumer monte, atteint un pic, puis finit par redescendre, même sans fumer,
+   même si elle peut revenir. Différer, Détourner l'attention, se Détendre, boire De l'eau aident à
+   tenir pendant le pic. Outil hérité de l'ancien module Craving (minuteur d'exercice de 180 s,
+   animation de respiration, fiche « Ma carte anti-envie »).
 2. **Plans « SI… ALORS… »** : pré-programmer une réponse précise pour chaque situation à risque
    court-circuite la décision au moment critique — *OR 1,70 (IC 95 % 1,32–2,20) pour le sevrage,
    méta-analyse de 12 études*. Formuler 3 à 5 plans écrits, relus chaque matin.
@@ -300,7 +300,7 @@ entre parenthèses, **jamais affichés à l'écran**) :
    la situer dans le corps, tenir une pensée à distance — « j'ai la pensée que… » —, laisser l'envie être
    là) ; clôture : « Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir. » Preuve
    inchangée : experts (l'acceptation est démontrée dans un programme complet, pas l'exercice de 3
-   minutes seul). L'outil « 4D » (n° 1) garde sa durée « 3 à 5 minutes » : traité à part.
+   minutes seul). L'outil « 4D » (n° 1) ne donne plus de durée à l'envie : texte validé à la G1 du 2026-12-12 (`docs/patient/L4-apprendre.md` §C).
 6. **Faire place nette** : chaque objet/lieu associé à la cigarette est un déclencheur ; les retirer du
    champ de vision désamorce l'automatisme (contrôle du stimulus, composante du counseling infirmier —
    *RR 1,29, IC 95 % 1,21–1,38, 44 essais*).
@@ -361,9 +361,9 @@ consultation et l'app patient) :
 
 **Outil interactif vague/4D** (`VagueCraving.tsx`, déplacé quasi tel quel depuis l'ancien module
 Craving) : courbe en cloche (tracé Bézier) ; bouton → **compte à rebours réel de 3 min** (`3:00 →
-0:00`, `CRAVING_DURATION = 180` s), un repère parcourt la vague au même rythme. **3 phases** : `idle`
-(« Une envie arrive ? »), `active` (compte à rebours + 4D affichés), `done` (« La vague est passée » —
-réservé à la fin réelle du décompte). Les 4 D restent des cartes cliquables/bascules actives pendant la
+0:00`, `DUREE_EXERCICE = 180` s), un repère parcourt la vague au même rythme. **3 phases** : `idle`
+(« Une envie arrive ? »), `active` (compte à rebours + 4D affichés), `done` (« Fin de l'exercice. » —
+à la fin réelle du décompte). Les 4 D restent des cartes cliquables/bascules actives pendant la
 phase `active`, avec l'animation de respiration (cercle qui grandit/se resserre, inspire/expire 5 s).
 Fiche « Ma carte anti-envie » (X2) inchangée : bouton « Préparer ma carte » (hors phase `active`) → voir
 `docs/BRIEF_TABAC.md` §3.1. Bouton « ← Retour aux outils » pour revenir à la grille (remplace l'ancien
@@ -523,7 +523,7 @@ HAS/Tabac Info Service pour les mêmes affirmations.
 
 - **Titration** : pas de calcul de dose (méthode illustrée) ; ¼ de patch tous les 2-3 jours tant qu'envie persiste sans surdosage ; pas de dose max (borne = ressenti) ; retour à la dose précédente si surdosage ; signes = nausées, écœurement, céphalées, palpitations, rêves intenses ; patchs sécables ; nuance jour/nuit (dose nuit plus faible si troubles du sommeil) ; objectif d'autonomisation/expérimentation.
 - **Vapoteuse** : outil d'aide à l'arrêt à part entière ; dosage traité **qualitativement**. *(Réintégrée comme 6ᵉ forme du Module 3 le 2026-07-10 — réduction des risques, à revalider Thibault ; reste absente du bac à sable Nicotine, Module 2, et des formes ponctuelles de la titration.)*
-- **Stratégies & outils (ex-Craving)** : 14 outils filtrables par situation, dont les 4 D (Différer, Détourner l'attention, Se détendre — respirez, D'eau, désormais `outil-vague-4d`) + aparté Tabac Info Service 39 89 ; vague réelle de 3 min (idle/active/done) inchangée. Niveaux de preuve à l'écran limités à 2 mentions qualitatives — les chiffres bruts (OR/SMD/RR) ne vivent que dans `docs/evidence-tabac/2026-07-10-rapport-openevidence-sevrage.md`.
+- **Stratégies & outils (ex-Craving)** : 14 outils filtrables par situation, dont les 4 D (Différer, Détourner l'attention, Se détendre — respirez, D'eau, désormais `outil-vague-4d`) + aparté Tabac Info Service 39 89 ; exercice de 3 min (idle/active/done). Niveaux de preuve à l'écran limités à 2 mentions qualitatives — les chiffres bruts (OR/SMD/RR) ne vivent que dans `docs/evidence-tabac/2026-07-10-rapport-openevidence-sevrage.md`.
 - **Plan d'arrêt** : 7 sections (dont la nouvelle section 7 « Si j'ai un écart », 2026-07-10) + fiche imprimée correspondante.
 - **Motivation** : cadran circulaire 0–10 (Importance, Confiance) + cartes seed — libellés validés par Thibault le 2026-07-08.
 - **Sources** : affichage discret.
