@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le compagnon, les dessins</title>
-<meta name="claude:search" content="Planche de maquettes pour une app patient autour du tabac, nommée Sans filtre : les dessins du compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite), trois styles de dessin, cinq stades de croissance, un ou deux compagnons par famille, et un catalogue de détails à choisir après le niveau 5 (couleur, accessoire, décor). On coche une variante par planche, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<title>Le compagnon, dessins et écrans</title>
+<meta name="claude:search" content="Planches de maquettes pour une app patient autour du tabac, nommée Sans filtre : le compagnon que la personne choisit et qui grandit avec les niveaux. Trois familles (un être vivant, une plante, une forme abstraite), trois styles de dessin, cinq stades de croissance, un ou deux compagnons par famille, un catalogue de détails à choisir après le niveau 5 ; puis les écrans en téléphone : la carte qui propose un compagnon, sa place sur l'accueil, l'annonce d'un niveau, le choix d'un détail, l'écran après une cigarette notée, Mon parcours et ce qui se passe quand tous les détails sont choisis. On coche une variante par planche, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
 <style>
 /* Mise en page et styles repris de design/maquettes/L3-tenir-ajouts.html (mêmes jetons, même pile de
    polices système, rien n'est chargé depuis le réseau). Ajouts propres au compagnon en fin de feuille. */
@@ -167,6 +167,80 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 .teinte-plante-5 { --fond: oklch(90% 0.05 320); --accent: oklch(50% 0.13 330); }
 .teinte-abstrait-1 { color: oklch(44% 0.11 275); --accent: oklch(62% 0.12 300); }
 .teinte-abstrait-5 { color: oklch(48% 0.09 175); --accent: oklch(66% 0.14 65); }
+
+/* --- planches 5 à 9 : le téléphone, repris de design/maquettes/L3-tenir-ajouts.html --- */
+.tel {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  border: 6px solid oklch(26% 0.02 240);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ecran { padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 400px; }
+.ecran.court { min-height: 300px; }
+.t-titre { font-size: 21px; font-weight: 600; line-height: 1.2; }
+.t-retour { font-size: 13px; color: var(--nav); font-weight: 600; }
+.carte {
+  background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.carte.confort { background: var(--confort-soft); box-shadow: none; }
+.carte.navc { background: var(--nav-soft); box-shadow: none; }
+.gros { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.moyen { font-size: 22px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.petit { font-size: 12.5px; color: var(--soft); }
+.fort { font-weight: 700; }
+.pastille { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.duo { display: flex; gap: 8px; }
+.carre { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 13.5px; min-height: 84px; }
+.carre.n { background: var(--nav-soft); }
+.carre.v { background: var(--vigilance-soft); }
+.btn { align-self: flex-start; font-size: 13.5px; font-weight: 700; padding: 9px 14px; border-radius: 999px; background: var(--nav); color: #fff; }
+.lien { font-size: 13px; font-weight: 600; color: var(--nav); }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chev { color: var(--soft); font-weight: 700; }
+.barre { display: flex; background: var(--surface); border-top: 1px solid var(--line); margin-top: auto; }
+.barre span { flex: 1 1 0; text-align: center; font-size: 10.5px; padding: 9px 2px; color: var(--soft); }
+.barre span.actif { color: var(--nav); font-weight: 700; }
+.jauge { height: 8px; border-radius: 999px; background: oklch(90% 0.02 75); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--confort); }
+.case { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--soft); flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.case.ok { background: var(--confort); border-color: var(--confort); }
+.paire { display: flex; flex-direction: column; gap: 6px; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.commun { display: flex; flex-wrap: wrap; gap: 20px; padding: 14px; border: 2px dashed oklch(85% 0.012 230); border-radius: 14px; }
+.commun > p { flex: 1 1 100%; font-size: 14.5px; color: oklch(34% 0.03 240); }
+.commun .paire { flex: 1 1 260px; max-width: 320px; min-width: 0; }
+/* Le compagnon dans l'écran : toujours un <symbol> de S1, à une taille fixe. */
+.tel .cmp { flex: none; }
+.cmp.w40 { width: 40px; } .cmp.w48 { width: 48px; } .cmp.w56 { width: 56px; } .cmp.w64 { width: 64px; }
+.cmp.w72 { width: 72px; } .cmp.w88 { width: 88px; } .cmp.w96 { width: 96px; } .cmp.w120 { width: 120px; }
+.avec-cmp { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avec-cmp > .carte, .avec-cmp > .pile { flex: 1 1 auto; }
+.pile { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.seul { align-self: flex-start; }
+.centre { align-self: center; }
+/* Un choix parmi trois (famille, détail, tenue), posé sur le dessin. */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.option { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; font-size: 11.5px; font-weight: 600; text-align: center; line-height: 1.2; }
+.option .cmp { width: 100%; max-width: 64px; }
+.option.on { box-shadow: 0 0 0 2.5px var(--nav); }
+.colonne { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.colonne .option { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 6px 12px; font-size: 13px; }
+.colonne .option .cmp { width: 64px; }
+.avant-apres { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+.avant-apres .vers { font-size: 18px; font-weight: 700; color: var(--soft); align-self: center; }
+.plein { background: var(--surface); align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.marque { font-size: 11px; font-weight: 700; color: var(--nav); }
+.reglage { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.hauteur { font-size: 12.5px; color: oklch(40% 0.03 240); text-align: center; }
 </style>
 </head>
 <body>
@@ -611,10 +685,10 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
 
 <main>
   <header class="intro">
-    <span class="num">App patient « Sans filtre » · le compagnon, les dessins</span>
-    <h1>Quatre choix de dessin pour le compagnon</h1>
-    <p class="lede">La décision du 12 décembre donne à la personne un compagnon qu'elle choisit et qui grandit avec ses niveaux. Elle laisse à cette maquette le style des dessins, le nombre de compagnons par famille et la taille du catalogue de détails. Ces quatre planches les dessinent ; les écrans de l'app viendront s'ajouter à la même page.</p>
-    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ?</p>
+    <span class="num">App patient « Sans filtre » · le compagnon, dessins et écrans</span>
+    <h1>Neuf choix pour le compagnon : ses dessins, puis sa place dans l'app</h1>
+    <p class="lede">La décision du 12 décembre donne à la personne un compagnon qu'elle choisit et qui grandit avec ses niveaux. Elle laisse à cette maquette le style des dessins, le nombre de compagnons par famille, la taille du catalogue de détails, la place du compagnon à l'écran et trois propositions de Claude. Les planches 1 à 4 dessinent le compagnon ; les planches 5 à 9 le posent dans les écrans de l'app, tels qu'ils sont codés aujourd'hui.</p>
+    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>Ce que vous jugez ici d'abord</b> : vous attacheriez-vous à l'une de ces formes ? Et, sur les écrans, Aujourd'hui reste-t-il sobre avec lui ?</p>
     <div class="cadre">
       Ce qui est tenu pour acquis dans toutes les variantes (décision du 2026-12-12) :
       <ul>
@@ -625,6 +699,15 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
         <li><b>sa croissance figure le chemin parcouru, pas l'état du sevrage</b> : des racines qui s'ancrent, quelque chose qui se déploie, un nœud qui se dénoue. Elle ne dit rien de « où en est l'arrêt », et reste vraie pour les trois objectifs et après un écart ;</li>
         <li><b>garde-fous</b>, dans toutes les variantes : aucun stade ne paraît moins bien qu'un autre ; aucun état triste, malade, fané ou affaibli ; aucun stade ni détail ne porte de nom (rien qui évoque l'arrêt, la santé ou un statut) ; aucun stade ne promet l'arrêt ; rien n'est tiré au hasard ;</li>
         <li><b>dessins originaux</b>, écrits dans le code comme les badges de l'app (aucune image, rien à télécharger, tout marche hors ligne) ; les textes de la page sont des exemples : <b>les mots se décident au plan du code</b>.</li>
+      </ul>
+      Et, sur les écrans des planches 5 à 9 :
+      <ul>
+        <li><b>le compagnon est celui des planches 1 à 4</b>, dans le style A ; il apparaît <b>à côté</b> de ce que l'app dit déjà (la carte « À lire aujourd'hui », l'annonce d'un niveau, la phrase après une cigarette notée) : <b>aucune bulle, aucune phrase à la première personne, aucun texte qui lui soit prêté</b> ;</li>
+        <li><b>les libellés d'interface sont des exemples</b> (« Choisir un compagnon », « Plus tard », « Changer de compagnon »…) : ils se décident au plan du code ; les phrases déjà dans l'app (annonce de niveau, phrase après une cigarette) sont reprises telles quelles ;</li>
+        <li>il <b>ne régresse jamais</b> et n'a jamais l'air triste ni affaibli ; il ne réagit ni à une cigarette notée, ni à une absence, ni à un changement d'objectif ; <b>rien n'est verrouillé derrière un niveau</b>, sauf son apparence ; aucune série de jours, aucun point perdu ;</li>
+        <li><b>le niveau suit la personne</b> : changer de compagnon montre le nouveau au stade déjà atteint, et les détails choisis pour l'ancien restent gardés pour un retour ;</li>
+        <li><b>pas de cinquième onglet</b> : tout tient dans Aujourd'hui, Mes outils et Mon parcours ; l'ordre des cartes d'Aujourd'hui est celui de l'app (les deux gestes, les repères, l'annonce, la carte de suivi, le point du jour, « À lire aujourd'hui », la question) ;</li>
+        <li>chiffres d'exemple, ceux de la maquette des ajouts : arrêt le 28 novembre (13 jours) ; pour qui diminue, 15 par jour au départ, 9 cette semaine ; niveau 3 à 86 points, puis les seuils de l'app (175, 350, puis tous les 250 points).</li>
       </ul>
     </div>
   </header>
@@ -910,7 +993,660 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); ou
     </label>
   </section>
 
-  <!-- S2 : planches 5 à 9 ici -->
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" id="planche-5" data-planche="5. Le choix du compagnon">
+    <div class="planche-tete">
+      <span class="num">Planche 5 · le choix · proposition de Claude n° 1</span>
+      <h2>Quand et comment la personne choisit-elle son compagnon ?</h2>
+      <p class="contrainte">Le choix est <b>proposé, jamais imposé</b> : « Plus tard » est toujours possible, et une app sans compagnon reste complète (rien ne manque, rien n'est grisé). Les trois familles se montrent <b>au stade où en est la personne</b> : choisir ne fait pas repartir de zéro. Ici, une personne qui a arrêté le 28 novembre.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" id="p5-a" value="A. Une carte sur Aujourd'hui, que « Plus tard » range dans Mon parcours" checked>A. Une carte sur Aujourd'hui, que « Plus tard » range dans Mon parcours</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">La carte, à la place de la carte de suivi (niveau 1)</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte navc">
+                <span class="fort">Choisir un compagnon</span>
+                <span class="petit">Il grandit avec vos niveaux. Vous pourrez en changer sans rien perdre.</span>
+                <div class="trio">
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 1"><use href="#c-vivant-a-s1"/></svg>Un être vivant</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 1"><use href="#c-plante-a-s1"/></svg>Une plante</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 1"><use href="#c-abstrait-a-s1"/></svg>Une forme</span>
+                </div>
+                <span class="lien">Plus tard</span>
+              </div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « Plus tard » : l'accueil d'aujourd'hui, complet</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Où le choix attend : Mon parcours, sous le niveau</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
+              <div class="carte">
+                <span class="rang"><span class="fort">Niveau 1</span><span>18 points</span></span>
+                <div class="jauge"><i style="width:72%"></i></div>
+                <span class="petit">Prochain niveau à 25 points</span>
+                <span class="rang"><span class="lien">Choisir un compagnon</span><span class="chev">›</span></span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la proposition arrive tôt, comme celle de l'objectif, à la même place et sous la même forme : trois réponses visibles, choisies d'un appui sans quitter l'écran. « Plus tard » la retire de l'accueil pour de bon ; le choix reste à un appui dans Mon parcours.</span>
+        <span class="note"><b>Revers :</b> une carte de plus sur un accueil déjà chargé, au moment où l'objectif vient d'en demander une ; et on choisit sur le stade 1 (replié, en graine, en nœud), le moins parlant des cinq.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" id="p5-b" value="B. Proposé seulement au premier passage de niveau">B. Proposé seulement au premier passage de niveau</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Avant le niveau 2 : rien ne change</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Le premier passage de niveau, une fois</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte confort">
+                <span class="petit">Nouveau niveau</span>
+                <span class="moyen">Niveau 2</span>
+                <span>Gagné par vos gestes : 4 envies traversées, 3 outils essayés.</span>
+                <span class="fort">Choisir un compagnon pour le montrer ?</span>
+                <div class="trio">
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 2"><use href="#c-vivant-a-s2"/></svg>Un être vivant</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 2"><use href="#c-plante-a-s2"/></svg>Une plante</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 2"><use href="#c-abstrait-a-s2"/></svg>Une forme</span>
+                </div>
+                <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Plus tard</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « Plus tard » : Mon parcours, sous le niveau</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
+              <div class="carte">
+                <span class="rang"><span class="fort">Niveau 2</span><span>31 points</span></span>
+                <div class="jauge"><i style="width:12%"></i></div>
+                <span class="petit">Prochain niveau à 75 points</span>
+                <span class="rang"><span class="lien">Choisir un compagnon</span><span class="chev">›</span></span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> aucune carte de plus sur l'accueil ; le compagnon arrive au moment où il a quelque chose à montrer, et la personne choisit sur le stade 2, déjà sorti de terre.</span>
+        <span class="note"><b>Revers :</b> rien avant le niveau 2 (quelques jours de gestes) ; l'annonce de niveau, faite pour dire un geste accompli, se charge d'une question ; qui ferme l'annonce sans la lire ne voit plus la proposition qu'à Mon parcours.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> c'est la forme déjà retenue pour l'objectif (proposé, passable, retrouvé dans Mon parcours), donc rien de nouveau à apprendre, et la personne qui le veut a son compagnon dès le premier jour. Si l'accueil vous paraît déjà trop chargé au début, prenez B : pas de carte en plus, au prix d'un compagnon qui n'arrive qu'au niveau 2 et d'une annonce de niveau plus lourde.</p>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 6 ============ -->
+  <section class="planche" id="planche-6" data-planche="6. Sa place sur Aujourd'hui">
+    <div class="planche-tete">
+      <span class="num">Planche 6 · sa place sur l'accueil</span>
+      <h2>Où le compagnon se tient-il sur Aujourd'hui ?</h2>
+      <p class="contrainte">Chaque variante montre <b>l'écran entier</b>, dans l'ordre réel des cartes, pour deux objectifs : « j'ai arrêté », un jour où la carte « À lire aujourd'hui » propose une lecture, et « je diminue », un jour où elle n'a rien à proposer (elle ne s'affiche alors pas). Le compagnon est le même pour les trois objectifs : l'être vivant, niveau 3. Sous chaque écran, la hauteur qu'il ajoute.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" id="p6-a" value="A. Petit, à côté de la carte « À lire aujourd'hui »" checked>A. Petit, à côté de la carte « À lire aujourd'hui »</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">J'ai arrêté, une lecture proposée</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="avec-cmp">
+                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+                <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+              </div>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : aucune, le dessin tient dans la hauteur de la carte</span>
+        </div>
+        <div class="paire">
+          <span class="legende">Je diminue, rien à lire ce jour-là</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <svg class="cmp w48 seul" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3, seul à sa place"><use href="#c-vivant-a-s3"/></svg>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : environ 58 px, le dessin seul et son espace</span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> il se tient là où l'app propose déjà quelque chose, en bas de l'accueil, sans rien repousser ; le haut de l'écran (gestes et repères) ne bouge pas.</span>
+        <span class="note"><b>Revers :</b> petit et en bas : sur un petit téléphone, il est sous le pli, et il se voit peu à bout de bras ; les jours sans lecture, il reste seul à sa place, sans rien à côté.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" id="p6-b" value="B. En tête, sous les deux gestes">B. En tête, sous les deux gestes</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">J'ai arrêté, une lecture proposée</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : environ 106 px, en haut de l'écran</span>
+        </div>
+        <div class="paire">
+          <span class="legende">Je diminue, rien à lire ce jour-là</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <svg class="cmp w96 centre" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>
+              <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : environ 106 px, en haut de l'écran</span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la présence la plus forte : c'est la première chose vue après les deux gestes, chaque jour, et à la même place pour tous les objectifs.</span>
+        <span class="note"><b>Revers :</b> il repousse d'un sixième d'écran les repères que la personne a choisis d'épingler, et tout ce qui suit ; entre les gestes de crise et les chiffres, l'accueil perd sa sobriété.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" id="p6-c" value="C. Absent de l'accueil, hors des annonces">C. Absent de l'accueil, hors des annonces</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">J'ai arrêté, une lecture proposée</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : aucune</span>
+        </div>
+        <div class="paire">
+          <span class="legende">Je diminue, rien à lire ce jour-là</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="petit">Je diminue</span><span><span class="moyen">9</span> par jour cette semaine</span><span class="petit">15 au départ · Mon parcours ›</span></div>
+              <div class="carte"><span class="rang"><span><span class="fort">Le point du jour</span><br><span class="petit">Deux questions, si vous voulez.</span></span><span class="chev">›</span></span></div>
+              <div class="carte"><span class="rang"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+          <span class="hauteur">Hauteur ajoutée : aucune</span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'accueil d'aujourd'hui, inchangé ; le compagnon ne se montre sur Aujourd'hui que dans l'annonce d'un niveau (planche 7), et vit dans Mon parcours (planche 8).</span>
+        <span class="note"><b>Revers :</b> une présence rare : quatre annonces jusqu'au niveau 5, puis une tous les 250 points ; on s'attache mal à ce qu'on ne voit presque jamais, et c'est la présence qui est visée.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> l'écran montre qu'il ne coûte rien en hauteur et ne touche pas au haut de l'accueil, tout en étant là chaque jour, à côté de ce que l'app propose déjà, comme le veut la décision. Revers principal : on le voit peu, et seul les jours sans lecture. Si vous voulez qu'on le voie d'abord, prenez B, au prix de repères repoussés d'un sixième d'écran.</p>
+    <label class="remarque" for="r6">Remarques sur la planche 6 (Aujourd'hui reste-t-il sobre avec lui ?)
+      <textarea id="r6" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 7 ============ -->
+  <section class="planche" id="planche-7" data-planche="7. Les moments : niveau, détail, cigarette notée">
+    <div class="planche-tete">
+      <span class="num">Planche 7 · les moments</span>
+      <h2>Comment le compagnon se montre-t-il aux moments qui comptent ?</h2>
+      <p class="contrainte">Trois moments par variante, avec la plante : un passage de niveau entre 1 et 5 (le stade d'avant et celui d'après) ; après le niveau 5, le choix d'un détail parmi trois, posés sur le compagnon ; le soir d'une cigarette notée. Les phrases sont celles de l'app, reprises telles quelles. Seule change la mise en scène de l'annonce : <b>dans la carte d'annonce existante</b>, ou <b>en plein écran, une fois</b>. Après une cigarette, rien ne change dans les deux cas : <b>le compagnon est le même dessin qu'avant</b>, au repos ; il ne baisse pas la tête, ne pâlit pas, ne perd rien.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" id="p7-a" value="A. Sobre, dans la carte d'annonce existante" checked>A. Sobre, dans la carte d'annonce existante</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Niveau 4 : la carte d'annonce, une fois</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte confort">
+                <span class="petit">Nouveau niveau</span>
+                <span class="moyen">Niveau 4</span>
+                <div class="avant-apres">
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-a-s3"/></svg>
+                  <span class="vers" aria-hidden="true">→</span>
+                  <svg class="cmp w72" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-a-s4"/></svg>
+                </div>
+                <span>Gagné par vos gestes : 20 envies traversées, 12 outils essayés, 8 défis.</span>
+                <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">OK</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Niveau 6 : un détail à choisir, dans la même carte</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort">
+                <span class="petit">Nouveau niveau</span>
+                <span class="moyen">Niveau 6</span>
+                <span>Gagné par vos gestes : 41 envies traversées, 25 outils essayés, 14 défis.</span>
+                <span class="fort">Choisissez un détail</span>
+                <div class="trio">
+                  <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-a-s5"/></svg>Couleur</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-a-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-a-s5"/><use href="#d-plante-4"/></svg>Décor</span>
+                </div>
+                <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Plus tard</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Le soir, une cigarette notée (j'ai arrêté)</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte">
+                <div class="avec-cmp">
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-a-s4"/></svg>
+                  <div class="pile">
+                    <span class="rang"><span class="fort">Niveau 4</span><span>190 points</span></span>
+                    <div class="jauge"><i style="width:9%"></i></div>
+                    <span class="petit">Prochain niveau à 350 points</span>
+                  </div>
+                </div>
+              </div>
+              <div class="carte"><span class="rang"><span>Aujourd'hui, 21 h 10</span><span class="fort">1 cigarette</span></span></div>
+              <div class="carte confort">
+                <span><span class="fort">C'est noté.</span> Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.</span>
+                <span class="lien">Lire « Un écart après l'arrêt » ›</span>
+              </div>
+              <span class="btn">Noter une cigarette</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la carte d'annonce de l'app, telle quelle, à laquelle s'ajoutent le stade d'avant et celui d'après, ou les trois détails ; les deux gestes de crise restent en haut, même un jour de niveau.</span>
+        <span class="note"><b>Revers :</b> « il a grandi » se dit en petit, dans une carte parmi d'autres ; un moment fait pour attacher passe vite.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" id="p7-b" value="B. En plein écran, une fois">B. En plein écran, une fois</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Niveau 4 : plein écran, à l'ouverture, une fois</span>
+          <div class="tel">
+            <div class="ecran plein">
+              <span class="petit">Nouveau niveau</span>
+              <span class="moyen">Niveau 4</span>
+              <div class="avant-apres">
+                <svg class="cmp w88" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 3, avant"><use href="#c-plante-a-s3"/></svg>
+                <span class="vers" aria-hidden="true">→</span>
+                <svg class="cmp w120" viewBox="0 0 64 64" role="img" aria-label="La plante au niveau 4, après"><use href="#c-plante-a-s4"/></svg>
+              </div>
+              <span>Gagné par vos gestes : 20 envies traversées, 12 outils essayés, 8 défis.</span>
+              <span class="btn centre">Continuer</span>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Niveau 6 : un détail à choisir, en plein écran</span>
+          <div class="tel">
+            <div class="ecran plein">
+              <span class="petit">Nouveau niveau</span>
+              <span class="moyen">Niveau 6</span>
+              <span>Gagné par vos gestes : 41 envies traversées, 25 outils essayés, 14 défis.</span>
+              <span class="fort">Choisissez un détail</span>
+              <div class="colonne">
+                <span class="option"><svg class="cmp teinte-plante-1" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, une autre couleur"><use href="#c-plante-a-s5"/></svg>Couleur</span>
+                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, un ruban noué à la tige"><use href="#c-plante-a-s5"/><use href="#d-plante-2"/></svg>Accessoire</span>
+                <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="La plante, niveau 5, cailloux et herbe au sol"><use href="#c-plante-a-s5"/><use href="#d-plante-4"/></svg>Décor</span>
+              </div>
+              <span class="lien">Plus tard</span>
+            </div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Le soir, une cigarette notée (j'ai arrêté)</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte">
+                <div class="avec-cmp">
+                  <svg class="cmp w56" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la plante au niveau 4, inchangé"><use href="#c-plante-a-s4"/></svg>
+                  <div class="pile">
+                    <span class="rang"><span class="fort">Niveau 4</span><span>190 points</span></span>
+                    <div class="jauge"><i style="width:9%"></i></div>
+                    <span class="petit">Prochain niveau à 350 points</span>
+                  </div>
+                </div>
+              </div>
+              <div class="carte"><span class="rang"><span>Aujourd'hui, 21 h 10</span><span class="fort">1 cigarette</span></span></div>
+              <div class="carte confort">
+                <span><span class="fort">C'est noté.</span> Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.</span>
+                <span class="lien">Lire « Un écart après l'arrêt » ›</span>
+              </div>
+              <span class="btn">Noter une cigarette</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un vrai moment : le compagnon en grand, l'avant et l'après côte à côte, rien d'autre à l'écran ; le choix d'un détail se fait en grand, détail par détail.</span>
+        <span class="note"><b>Revers :</b> l'écran s'interpose à l'ouverture de l'app, y compris le jour où on l'ouvre pour une envie : les deux gestes de crise ne sont plus la première chose à portée de doigt ; un plein écran est aussi plus insistant, ce qui pèse pour qui ne voulait pas de mécanique de jeu.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> sur Aujourd'hui, les deux gestes de crise restent toujours en haut et toujours à portée ; un plein écran les cacherait au moment où quelqu'un ouvre l'app pour une envie. La carte d'annonce existe déjà, elle sait déjà ne se montrer qu'une fois. Revers : le moment « il a grandi » est plus discret. Si vous le voulez marquant, prenez B, au prix d'un écran qui passe devant les gestes de crise.</p>
+    <label class="remarque" for="r7">Remarques sur la planche 7 (le compagnon a-t-il l'air inchangé, au repos, après la cigarette ?)
+      <textarea id="r7" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 8 ============ -->
+  <section class="planche" id="planche-8" data-planche="8. Mon parcours : changer de compagnon, chiffres masqués">
+    <div class="planche-tete">
+      <span class="num">Planche 8 · Mon parcours · proposition de Claude n° 2</span>
+      <h2>Que devient le compagnon quand on masque points et niveaux ?</h2>
+      <p class="contrainte">Dans Mon parcours, le compagnon se tient dans la carte du niveau, avec de quoi en changer. Le réglage « Afficher mes points et niveaux » existe déjà : décoché, il retire de l'écran points, niveau et jauge (qui continuent de s'accumuler), et l'annonce de niveau ne s'affiche plus. La question est ce qu'il fait du compagnon. Ici, la forme abstraite, niveau 3 : c'est le stade qui me convainc le moins (planche 2), on le voit ici en situation, en petit.</p>
+    </div>
+    <div class="commun">
+      <p><b>Commun aux deux variantes : la carte du niveau, et changer de compagnon sans rien perdre.</b> Le nouveau arrive au stade déjà atteint ; les détails choisis pour l'ancien sont gardés et reviennent si l'on y revient. Aucun compteur propre à chaque compagnon.</p>
+      <div class="paire">
+        <span class="legende">Mon parcours, réglage coché (par défaut)</span>
+        <div class="tel">
+          <div class="ecran court">
+            <span class="t-titre">Mon parcours</span>
+            <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
+            <div class="carte">
+              <div class="avec-cmp">
+                <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite au niveau 3"><use href="#c-abstrait-a-s3"/></svg>
+                <div class="pile">
+                  <span class="rang"><span class="fort">Niveau 3</span><span>86 points</span></span>
+                  <div class="jauge"><i style="width:11%"></i></div>
+                  <span class="petit">Prochain niveau à 175 points</span>
+                </div>
+              </div>
+              <span class="reglage"><span class="case ok">✓</span>Afficher mes points et niveaux</span>
+              <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
+            </div>
+            <div class="carte"><span class="rang"><span><span class="fort">9</span> envies traversées</span><span class="lien">Mes victoires ›</span></span></div>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+      </div>
+      <div class="paire">
+        <span class="legende">Changer de compagnon : rien ne se perd</span>
+        <div class="tel">
+          <div class="ecran court">
+            <span class="t-retour">‹ Mon parcours</span>
+            <span class="t-titre">Changer de compagnon</span>
+            <span class="petit">Celui que vous choisissez arrive au niveau 3, comme celui-ci. Rien ne se perd : si vous revenez à celui-ci, il revient tel quel, avec ses détails.</span>
+            <div class="trio">
+              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Être vivant, niveau 3"><use href="#c-vivant-a-s3"/></svg>Un être vivant</span>
+              <span class="option on"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Plante, niveau 3, choisie"><use href="#c-plante-a-s3"/></svg>Une plante</span>
+              <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Forme abstraite, niveau 3, le compagnon actuel"><use href="#c-abstrait-a-s3"/></svg>Une forme<span class="marque">le vôtre</span></span>
+            </div>
+            <span class="btn">Choisir la plante</span>
+          </div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" id="p8-a" value="A. Chiffres masqués, le compagnon reste au stade atteint" checked>A. Chiffres masqués, le compagnon reste au stade atteint</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Mon parcours, réglage décoché</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
+              <div class="carte">
+                <div class="avec-cmp">
+                  <svg class="cmp w64" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite, au stade atteint, sans chiffre"><use href="#c-abstrait-a-s3"/></svg>
+                  <div class="pile">
+                    <span class="reglage"><span class="case"></span>Afficher mes points et niveaux</span>
+                    <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="carte"><span class="rang"><span><span class="fort">9</span> envies traversées</span><span class="lien">Mes victoires ›</span></span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Aujourd'hui, réglage décoché (place de la planche 6, A)</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="avec-cmp">
+                <svg class="cmp w48" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, la forme abstraite"><use href="#c-abstrait-a-s3"/></svg>
+                <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> plus aucun chiffre, ni niveau, ni jauge, ni annonce ; l'image reste, au stade atteint. Pour qui le décompte met mal à l'aise, c'est la forme la plus douce de la mécanique : une présence sans score.</span>
+        <span class="note"><b>Revers :</b> la croissance reste un signe de progression pour qui ne voulait plus en voir ; un compagnon déjà grand dit encore « vous avez avancé ».</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" id="p8-b" value="B. Le réglage masque aussi le compagnon">B. Le réglage masque aussi le compagnon</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Mon parcours, réglage décoché</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="petit">depuis mon arrêt, le 28 novembre</span></div>
+              <div class="carte">
+                <span class="reglage"><span class="case"></span>Afficher mes points et niveaux</span>
+              </div>
+              <div class="carte"><span class="rang"><span><span class="fort">9</span> envies traversées</span><span class="lien">Mes victoires ›</span></span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Aujourd'hui, réglage décoché</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span><span class="petit">Le 28 novembre · Mes repères ›</span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="rang"><span>Les envies du matin</span><span class="chev">›</span></span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un seul réglage coupe toute la mécanique, d'un coup : ni chiffre ni image de progression nulle part. C'est l'app d'aujourd'hui, réglage décoché.</span>
+        <span class="note"><b>Revers :</b> la personne perd le compagnon qu'elle avait choisi en voulant seulement perdre les chiffres ; la présence visée disparaît chez celle que le décompte gênait, qui en aurait peut-être eu le plus besoin.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> le réglage a été voulu pour qui le décompte met mal à l'aise, pas pour qui ne veut plus de compagnon ; masquer les chiffres sans retirer l'image répond à ce malaise sans reprendre ce que la personne a choisi. Revers : l'image continue de dire « vous avez avancé ». Si vous préférez un interrupteur unique et sans ambiguïté, prenez B, au prix du compagnon perdu avec les chiffres.</p>
+    <p class="hypo"><b>Point laissé ouvert, à dire en remarque :</b> chiffres masqués, les points continuent de s'accumuler. Le compagnon continue-t-il de grandir, sans annonce, ou reste-t-il figé au stade du moment où l'on a masqué ? La variante A le montre au stade atteint, sans trancher la suite.</p>
+    <label class="remarque" for="r8">Remarques sur la planche 8
+      <textarea id="r8" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 9 ============ -->
+  <section class="planche" id="planche-9" data-planche="9. Tous les détails choisis">
+    <div class="planche-tete">
+      <span class="num">Planche 9 · après le dernier détail · proposition de Claude n° 3</span>
+      <h2>Que se passe-t-il quand tous les détails dessinés sont choisis ?</h2>
+      <p class="contrainte">Avec le catalogue recommandé à la planche 4 (quatre détails par famille), le dernier se choisit au niveau 9 : le niveau 10 est le premier sans rien de nouveau à proposer (avec huit détails, le niveau 14). Les niveaux, eux, n'ont pas de fin. Ici, l'être vivant avec ses quatre détails : une couleur, l'écharpe, le sac, les herbes.</p>
+    </div>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p9" id="p9-a" value="A. Le niveau monte sans rien débloquer, et l'écran le dit" checked>A. Le niveau monte sans rien débloquer, et l'écran le dit</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Niveau 10 : l'annonce le dit, une fois</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort">
+                <span class="petit">Nouveau niveau</span>
+                <span class="moyen">Niveau 10</span>
+                <svg class="cmp w96 centre teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="L'être vivant au niveau 5, avec ses quatre détails"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                <span>Gagné par vos gestes : 96 envies traversées, 58 outils essayés, 30 défis.</span>
+                <span class="fort">Tous les détails sont choisis : le niveau continue de monter, sans rien de nouveau à débloquer.</span>
+                <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">OK</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Mon parcours, ensuite</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte">
+                <div class="avec-cmp">
+                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec ses quatre détails"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>
+                  <div class="pile">
+                    <span class="rang"><span class="fort">Niveau 10</span><span>1 640 points</span></span>
+                    <div class="jauge"><i style="width:16%"></i></div>
+                    <span class="petit">Prochain niveau à 1 850 points</span>
+                  </div>
+                </div>
+                <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la vérité, dite une seule fois : le compagnon est complet, le niveau continue de compter les gestes. Les annonces suivantes reprennent la carte d'aujourd'hui (le niveau et les gestes qui l'ont permis), sans détail à choisir.</span>
+        <span class="note"><b>Revers :</b> plus rien de visible à attendre : après le niveau 10, monter de niveau ne change plus rien à l'image.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p9" id="p9-b" value="B. Les détails déjà choisis se re-proposent, pour changer de tenue">B. Les détails déjà choisis se re-proposent, pour changer de tenue</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Niveau 10 : trois tenues proposées</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort">
+                <span class="petit">Nouveau niveau</span>
+                <span class="moyen">Niveau 10</span>
+                <span>Gagné par vos gestes : 96 envies traversées, 58 outils essayés, 30 défis.</span>
+                <span class="fort">Changer de tenue ?</span>
+                <div class="trio">
+                  <span class="option on"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Avec les quatre détails, comme maintenant"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Comme maintenant</span>
+                  <span class="option"><svg class="cmp teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="La couleur et l'écharpe"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/></svg>Couleur, accessoire</span>
+                  <span class="option"><svg class="cmp" viewBox="0 0 64 64" role="img" aria-label="Le sac et les herbes"><use href="#c-vivant-a-s5"/><use href="#d-vivant-3"/><use href="#d-vivant-4"/></svg>Accessoire, décor</span>
+                </div>
+                <span class="rang"><span class="lien">Mes victoires ›</span><span class="lien">Garder comme ça</span></span>
+              </div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Mon parcours, nouvelle tenue</span>
+          <div class="tel">
+            <div class="ecran court">
+              <span class="t-titre">Mon parcours</span>
+              <div class="carte">
+                <div class="avec-cmp">
+                  <svg class="cmp w64 teinte-vivant-1" viewBox="0 0 64 64" role="img" aria-label="Le compagnon, avec la couleur et l'écharpe"><use href="#c-vivant-a-s5"/><use href="#d-vivant-2"/></svg>
+                  <div class="pile">
+                    <span class="rang"><span class="fort">Niveau 10</span><span>1 640 points</span></span>
+                    <div class="jauge"><i style="width:16%"></i></div>
+                    <span class="petit">Prochain niveau à 1 850 points</span>
+                  </div>
+                </div>
+                <span class="rang"><span class="lien">Changer de compagnon</span><span class="chev">›</span></span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> chaque niveau garde un petit choix à faire, sans aucun dessin nouveau : on compose sa tenue parmi ce qu'on a déjà choisi.</span>
+        <span class="note"><b>Revers :</b> des détails recyclés, présentés comme une nouveauté qu'ils ne sont pas ; un écran de tenue de plus à coder ; et la même question revient à chaque niveau, sans fin.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> rien n'est présenté comme nouveau qui ne l'est pas, et le compagnon reste tel que la personne l'a composé ; le niveau garde son sens premier, compter les gestes. Revers : plus rien à attendre côté image. Si vous voulez qu'un choix reste à faire à chaque niveau, prenez B, au prix de détails recyclés, ou dessinez plus de détails à la planche 4.</p>
+    <label class="remarque" for="r9">Remarques sur la planche 9
+      <textarea id="r9" class="rem"></textarea>
+    </label>
+  </section>
 
   <!-- ============ BILAN ============ -->
   <section class="bilan" id="bilan">
