@@ -1,12 +1,14 @@
 import type { ReactElement } from 'react';
+import type { Famille } from '../catalogue';
 import { ACCESSOIRES, DECORS, DETAILS, SUR_TIGE } from './details';
-import { FORMES, type FamilleDessin, type StadeDessin, type VarianteDessin } from './formes';
+import { FORMES, type StadeDessin, type VarianteDessin } from './formes';
 import styles from './dessins.module.css';
 
 export type { FamilleDessin, StadeDessin, VarianteDessin } from './formes';
 
 export interface DessinCompagnonProps {
-  famille: FamilleDessin;
+  /** La famille du catalogue (`catalogue.ts`). */
+  famille: Famille;
   /** 1 = premier compagnon de la famille (ids maquette c-<famille>-b-*), 2 = second (c-<famille>2-b-*). */
   variante: VarianteDessin;
   stade: StadeDessin;
@@ -22,13 +24,13 @@ export interface DessinCompagnonProps {
   className?: string;
 }
 
-const TEINTES: Record<FamilleDessin, Record<1 | 5, string>> = {
+const TEINTES: Record<Famille, Record<1 | 5, string>> = {
   vivant: { 1: styles.teinteVivant1, 5: styles.teinteVivant5 },
   plante: { 1: styles.teintePlante1, 5: styles.teintePlante5 },
   abstrait: { 1: styles.teinteAbstrait1, 5: styles.teinteAbstrait5 },
 };
 
-const ANIMATIONS: Record<FamilleDessin, string> = {
+const ANIMATIONS: Record<Famille, string> = {
   vivant: styles.animeVivant,
   plante: styles.animePlante,
   abstrait: styles.animeAbstrait,

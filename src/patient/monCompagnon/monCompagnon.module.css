@@ -1,0 +1,149 @@
+/* Le compagnon dans les écrans (P10/S3) : la carte de choix d'Aujourd'hui, le compagnon en tête,
+   l'écran « Choisir / Changer de compagnon ». Maquette : design/maquettes/compagnon.html,
+   planches 5, 6 et 8. Les dessins et leurs mouvements vivent dans dessins/dessins.module.css. */
+
+/* --- Carte « Choisir un compagnon » : gabarit de la carte « Où en êtes-vous ? » --- */
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+  background: var(--color-nav-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.titre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.phrase {
+  margin: 0 0 var(--space-xs);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* --- La grille des six : une colonne par famille, premier en haut, second en bas --- */
+
+.choix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noms,
+.grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.noms span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: 8px 4px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* L'option touchée : un anneau de la couleur de navigation (planche 8). */
+.optionTouchee {
+  box-shadow: 0 0 0 3px var(--color-nav);
+}
+
+/* Environ 64 px, jamais plus large que sa colonne. */
+.optionDessin {
+  width: 100%;
+  max-width: 64px;
+}
+
+.marque {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-nav);
+}
+
+/* --- Le compagnon en tête d'Aujourd'hui (planche 6) : centré, environ 96 px --- */
+
+.enTete {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.dessinEnTete {
+  width: 96px;
+}
+
+/* --- Écran « Choisir mon compagnon » / « Changer de compagnon » (gabarit de « Mes victoires ») --- */
+
+.ecran {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.retour {
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.titreEcran {
+  margin: 0;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+@media (max-width: 480px) {
+  .ecran {
+    padding: 16px 16px 32px;
+  }
+}

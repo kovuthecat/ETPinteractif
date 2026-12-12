@@ -427,6 +427,43 @@ describe('« Mes victoires » — sous-écran de Mon parcours (P7/S14)', () => {
   });
 });
 
+describe('« Mon compagnon » — sous-écran de Mon parcours (P10/S3)', () => {
+  it('ouverture depuis Mon parcours : EMPILE, survit à l\'aller-retour d\'historique, pas la racine', () => {
+    const ouvert = ouvrirSousEcran(racine('parcours'), { compagnon: true });
+    expect(ouvert).toEqual({ espace: 'parcours', compagnon: true, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mon compagnon — ${NOM_APP}`);
+    expect(changerEspace(ouvert, 'parcours')).toEqual({ retour: 1, cible: racine('parcours') });
+  });
+
+  it('ne garde aucune donnée saisie : seul l\'identifiant d\'écran passe dans l\'historique', () => {
+    const avecDonnees = lireEtat({ espace: 'parcours', compagnon: true, choisi: 'plante-1', details: [2], idx: 1 });
+    expect(avecDonnees).toEqual({ espace: 'parcours', compagnon: true, idx: 1 });
+    expect(Object.keys(ouvrirSousEcran(racine('parcours'), { compagnon: true })).sort()).toEqual(['compagnon', 'espace', 'idx']);
+  });
+
+  it('un seul sous-écran à la fois : test, « Mon objectif » et « Mes victoires » avant lui, lui avant profil et données', () => {
+    expect(lireEtat({ espace: 'parcours', victoires: true, compagnon: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      victoires: true,
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'parcours', test: 'cds', compagnon: true, idx: 1 })).toEqual({ espace: 'parcours', test: 'cds', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', compagnon: true, profil: true, donnees: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      compagnon: true,
+      idx: 1,
+    });
+  });
+
+  it('n\'existe que dans Mon parcours, et seulement à `true`', () => {
+    expect(lireEtat({ espace: 'aujourdhui', compagnon: true, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', compagnon: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', compagnon: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+});
+
 describe('ouvrirComprendre — un écran de Comprendre depuis Mon parcours (liens de S9)', () => {
   it('EMPILE dans Comprendre ; « précédent » ramène à Mon parcours', () => {
     const parcours = racine('parcours');

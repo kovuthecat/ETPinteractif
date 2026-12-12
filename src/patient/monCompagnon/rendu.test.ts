@@ -1,0 +1,267 @@
+/**
+ * Rendu du compagnon dans les écrans (P10/S3), avec un stockage simulé et la date du jour fixée au
+ * 11 décembre 2026 (même gabarit que `progression/renduAccueil.test.ts`) : la carte de choix, le
+ * compagnon en tête d'Aujourd'hui, sa place dans la carte du niveau de Mon parcours, l'écran
+ * « Choisir / Changer de compagnon », et aucun chiffre de niveau quand les points sont masqués.
+ * L'ordre se vérifie par position dans le rendu : la seule présence passerait un compagnon rendu en
+ * bas de page.
+ */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import Aujourdhui from '../espaces/Aujourdhui';
+import MonParcours from '../espaces/MonParcours';
+import { CLE_CARNET } from '../carnet/lireCarnet';
+import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
+import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
+import EcranCompagnon from './EcranCompagnon';
+import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from './etat';
+
+const JOUR = new Date(2026, 11, 11, 10, 0);
+const rien = () => {};
+
+/** L'exemple de `renduAccueil.test.ts` : niveau 3, niveau déjà annoncé (aucune annonce ne s'intercale). */
+const EXEMPLE: EtatProgression = {
+  ...etatVide(),
+  enviesTraversees: 9,
+  enviesAyantRapporte: 9,
+  outils: { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1 },
+  outilsHorsEnvie: 6,
+  defisFaits: 3,
+  pointsDuJour: 10,
+  phrasesEcrites: 4,
+  victoiresAnnoncees: ['envies-1', 'envies-5', 'outils-1', 'outils-differents-3', 'outils-differents-5', 'defis-1', 'defis-3'],
+  dernierNiveauAnnonce: 3,
+};
+
+const ARRETE: EtatObjectif = {
+  ...OBJECTIF_VIDE,
+  journeesSansTabac: [],
+  silences: {},
+  objectif: 'arrete',
+  choisiLe: '2026-11-28',
+  dateArret: '2026-11-28',
+  cigsParJourAvant: 15,
+  prixPaquet: 12.5,
+  cigsParPaquet: 20,
+};
+
+function compagnon(patch: Partial<EtatCompagnon>): EtatCompagnon {
+  return { ...etatCompagnonVide(), ...patch };
+}
+
+function simulerStockage(prog: EtatProgression, obj: EtatObjectif | null, cmp: EtatCompagnon | null) {
+  const m = new Map<string, string>([[CLE_CARNET, '[]']]);
+  m.set(CLE_PROGRESSION, JSON.stringify(prog));
+  if (obj) m.set(CLE_OBJECTIF, JSON.stringify(obj));
+  if (cmp) m.set(CLE_COMPAGNON, JSON.stringify(cmp));
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
+    key: (i: number) => [...m.keys()][i] ?? null,
+    get length() {
+      return m.size;
+    },
+  };
+}
+
+function accueil(): string {
+  return renderToStaticMarkup(
+    createElement(Aujourdhui, {
+      onEnvie: rien,
+      onNoter: rien,
+      onOuvrirFiche: rien,
+      onOuvrirOutil: rien,
+      onOuvrirParcours: rien,
+      onOuvrirMonObjectif: rien,
+      onOuvrirVictoires: rien,
+    }),
+  );
+}
+
+function parcours(): string {
+  return renderToStaticMarkup(
+    createElement(MonParcours, {
+      onOuvrirDonnees: rien,
+      onOuvrirProfil: rien,
+      onOuvrirMonObjectif: rien,
+      onOuvrirOutil: rien,
+      onOuvrirComprendre: rien,
+      onOuvrirVictoires: rien,
+      onOuvrirCompagnon: rien,
+    }),
+  );
+}
+
+function sousEcran(): string {
+  return renderToStaticMarkup(createElement(EcranCompagnon, { onBack: rien }));
+}
+
+/** La carte « Choisir un compagnon », telle que rendue (elle ne contient aucune autre section). */
+const CARTE = /<section[^>]*data-carte-compagnon[^>]*>[\s\S]*?<\/section>/;
+/** Le compagnon de la personne : une image dont le libellé commence par « Votre compagnon ». */
+const IMAGE = 'aria-label="Votre compagnon';
+/** Un chiffre de niveau ou de stade, texte ou attribut, quelle que soit la casse. */
+const CHIFFRE_NIVEAU = /niveau\s*\d|stade\s*\d/i;
+
+afterEach(() => {
+  vi.useRealTimers();
+  delete (globalThis as { localStorage?: unknown }).localStorage;
+});
+
+function aujourdhui() {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(JOUR);
+}
+
+describe('Aujourd\'hui — rien de plus tant que le choix n\'est pas à proposer', () => {
+  it('carte de l\'objectif due : l\'accueil est identique avec ou sans la clé du compagnon', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, null, null);
+    const sansCle = accueil();
+    expect(sansCle).toContain('Où en êtes-vous ?');
+    expect(sansCle).not.toContain('data-carte-compagnon');
+    expect(sansCle).not.toContain(IMAGE);
+    simulerStockage(EXEMPLE, null, compagnon({ plusTard: true }));
+    expect(accueil()).toBe(sansCle);
+    simulerStockage(EXEMPLE, null, compagnon({}));
+    expect(accueil()).toBe(sansCle);
+  });
+
+  it('« Plus tard » : l\'accueil est celui sans la carte, au caractère près ; le choix attend dans Mon parcours', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, null);
+    const sansCle = accueil();
+    expect(sansCle).toMatch(CARTE);
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ plusTard: true }));
+    const plusTard = accueil();
+    expect(plusTard).toBe(sansCle.replace(CARTE, ''));
+    expect(plusTard).not.toContain(IMAGE);
+    const p = parcours();
+    expect(p).toContain('Choisir mon compagnon');
+    expect(p).not.toContain(IMAGE);
+  });
+});
+
+describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
+  it('pas de clé, carte de l\'objectif non due : seule la carte s\'ajoute, entre le suivi et le point du jour, rien en tête', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, null);
+    const html = accueil();
+    expect(html).not.toContain(IMAGE);
+    const carte = html.indexOf('Choisir un compagnon');
+    expect(carte).toBeGreaterThan(-1);
+    expect(html.indexOf('Noter une cigarette')).toBeLessThan(carte);
+    expect(html.indexOf('Choisir mes repères')).toBeLessThan(carte);
+    expect(carte).toBeLessThan(html.indexOf('Le point du jour'));
+    expect(html).toContain('Il grandit avec vos niveaux. Vous pourrez en changer sans rien perdre.');
+    expect(html).toContain('Plus tard');
+  });
+
+  it('six options, une colonne par famille, au stade atteint, immobiles, sans libellé chiffré', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, null);
+    const carte = accueil().match(CARTE)![0];
+    expect(carte.match(/aria-pressed="false"/g)).toHaveLength(6);
+    expect(carte.match(/data-stade="3"/g)).toHaveLength(6);
+    expect(carte).toContain('aria-hidden="true"><span>Être vivant</span><span>Plante</span><span>Forme</span>');
+    // Ordre : les trois premiers compagnons, puis les trois seconds.
+    const ordre = [...carte.matchAll(/data-famille="(\w+)" data-variante="(\d)"/g)].map((m) => `${m[1]}-${m[2]}`);
+    expect(ordre).toEqual(['vivant-1', 'plante-1', 'abstrait-1', 'vivant-2', 'plante-2', 'abstrait-2']);
+    expect(carte).not.toMatch(/anime/i);
+    expect(carte).not.toMatch(CHIFFRE_NIVEAU);
+    expect(carte).toContain('aria-label="un oiseau"');
+  });
+});
+
+describe('Aujourd\'hui — le compagnon en tête', () => {
+  it('choisi au niveau 3 : sous les deux gestes et avant les repères, au stade 3, animé ; plus de carte de choix', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'plante-1' }));
+    const html = accueil();
+    const image = html.indexOf(IMAGE);
+    expect(image).toBeGreaterThan(-1);
+    expect(html.indexOf("J'ai une envie de fumer")).toBeLessThan(image);
+    expect(html.indexOf('Noter une cigarette')).toBeLessThan(image);
+    expect(image).toBeLessThan(html.indexOf('13 jours'));
+    expect(image).toBeLessThan(html.indexOf('Choisir mes repères'));
+    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
+    expect(html).toMatch(/class="[^"]*animePlante[^"]*"/);
+    expect(html).not.toContain('data-carte-compagnon');
+  });
+
+  it('il porte ses propres détails : la dernière couleur et ses accessoires, dans son libellé', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'vivant-1', details: { 'vivant-1': [1, 2], 'plante-1': [4] } }));
+    const html = accueil();
+    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe"');
+  });
+});
+
+describe('Mon parcours — le compagnon dans la carte du niveau', () => {
+  it('choisi : dans la carte, à gauche des chiffres, au stade 3, et la ligne « Changer de compagnon »', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'abstrait-1' }));
+    const html = parcours();
+    const image = html.indexOf(IMAGE);
+    expect(image).toBeGreaterThan(-1);
+    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
+    expect(html.indexOf('aria-label="Niveau 3"')).toBeLessThan(image);
+    expect(image).toBeLessThan(html.indexOf('86 points'));
+    expect(image).toBeLessThan(html.indexOf('Prochain niveau à'));
+    expect(html).toContain('Changer de compagnon');
+    expect(html).not.toContain('Choisir mon compagnon');
+  });
+
+  it('aucun choisi, pas de « Plus tard » : la ligne « Choisir mon compagnon », sans image', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, null);
+    const html = parcours();
+    expect(html).toContain('Choisir mon compagnon');
+    expect(html).not.toContain(IMAGE);
+  });
+});
+
+describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () => {
+  it('Aujourd\'hui, Mon parcours et le sous-écran : compagnon présent, aucun « niveau N » ni « stade N », attributs compris', () => {
+    aujourdhui();
+    simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'vivant-2' }));
+    const ecrans = { accueil: accueil(), parcours: parcours(), sousEcran: sousEcran() };
+    for (const [nom, html] of Object.entries(ecrans)) {
+      expect(html, nom).toContain('data-famille="vivant" data-variante="2"');
+      expect(html, nom).not.toMatch(CHIFFRE_NIVEAU);
+    }
+    expect(ecrans.accueil).toContain(IMAGE);
+    expect(ecrans.parcours).toContain(IMAGE);
+    expect(ecrans.parcours).toContain('Changer de compagnon');
+    expect(ecrans.parcours).not.toContain('Prochain niveau');
+  });
+});
+
+describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', () => {
+  it('sans compagnon : « Choisir mon compagnon », six options, aucune marque « le vôtre »', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ plusTard: true }));
+    const html = sousEcran();
+    expect(html).toContain('<h1');
+    expect(html).toContain('Choisir mon compagnon');
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(6);
+    expect(html).not.toContain('le vôtre');
+  });
+
+  it('avec un compagnon : « Changer de compagnon », la phrase sans chiffre, « le vôtre » sous lui seul, chacun avec ses détails', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'abstrait-1', details: { 'plante-1': [2] } }));
+    const html = sousEcran();
+    expect(html).toContain('Changer de compagnon');
+    expect(html).toContain('Celui que vous choisissez arrive au même stade que celui-ci.');
+    expect(html.match(/le vôtre/g)).toHaveLength(1);
+    const option = html.slice(html.indexOf('data-famille="abstrait" data-variante="1"'));
+    expect(option.indexOf('le vôtre')).toBeLessThan(option.indexOf('<button'));
+    // Une option n'est pas (encore) « votre compagnon » : son libellé dit le compagnon et ses détails.
+    expect(html).toContain('aria-label="une pousse, un ruban noué"');
+    expect(html).not.toContain(IMAGE);
+    expect(html).not.toMatch(CHIFFRE_NIVEAU);
+  });
+});

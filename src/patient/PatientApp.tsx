@@ -3,6 +3,7 @@ import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
 import MesDonnees from './espaces/MesDonnees';
+import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
 import MesMotivations from './motivations/MesMotivations';
 import MonObjectif from './objectif/MonObjectif';
@@ -175,6 +176,8 @@ function PatientApp() {
             <MonObjectif vers={nav.vers} onBack={() => back(1)} />
           ) : nav.victoires ? (
             <MesVictoires onBack={() => back(1)} />
+          ) : nav.compagnon ? (
+            <EcranCompagnon onBack={() => back(1)} />
           ) : nav.profil ? (
             <MonProfil
               onBack={() => back(1)}
@@ -191,6 +194,7 @@ function PatientApp() {
               onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
               onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
               onOuvrirVictoires={() => ouvrir({ victoires: true })}
+              onOuvrirCompagnon={() => ouvrir({ compagnon: true })}
             />
           ))}
       </main>

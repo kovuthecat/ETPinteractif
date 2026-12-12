@@ -117,9 +117,17 @@ export const DESCRIPTIONS_DETAILS: Record<Famille, readonly string[]> = {
  * ignoré.
  */
 export function descriptionImage(id: IdCompagnon, details: readonly number[]): string {
+  return `Votre compagnon, ${descriptionCompagnon(id, details)}`;
+}
+
+/**
+ * Le même texte sans « Votre compagnon » : « <nom>, <détails…> ». Pour les options d'une grille de
+ * choix, où le compagnon n'est pas (encore) celui de la personne (P10/S3). Aucun chiffre de niveau.
+ */
+export function descriptionCompagnon(id: IdCompagnon, details: readonly number[]): string {
   const compagnon = compagnonPour(id);
   const descriptions = details
     .filter(estNumeroDetail)
     .map((numero) => DESCRIPTIONS_DETAILS[compagnon.famille][numero - 1]);
-  return ['Votre compagnon', compagnon.nom, ...descriptions].join(', ');
+  return [compagnon.nom, ...descriptions].join(', ');
 }

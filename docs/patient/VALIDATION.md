@@ -4,6 +4,18 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P10/S3 — Le compagnon dans les écrans (2026-12-12)
+
+À l'écran : Aujourd'hui (carte « Choisir un compagnon », puis le compagnon en tête) ; Mon parcours (carte du niveau, ligne « Choisir mon compagnon › » / « Changer de compagnon › » et son écran). N1 joué à 360 et 320 px (bilan de `plans/P10/S3.md`). Textes : `src/patient/monCompagnon/CarteChoixCompagnon.tsx`, `EcranCompagnon.tsx`.
+
+- [ ] Aujourd'hui avec le compagnon en tête (environ 96 px, sous les deux gestes) : sobre, ou en concurrence avec les gestes ? À 320 px, les deux gestes restent dans le premier écran (bas des gestes à 241 px sur 700).
+- [ ] La carte « Choisir un compagnon » sur un accueil déjà chargé (sous les repères, une annonce et la carte de suivi, au-dessus du point du jour) : trouve-t-elle sa place ?
+- [ ] La phrase de l'écran « Changer de compagnon », écrite sans chiffre pour rester vraie points masqués : « Celui que vous choisissez arrive au même stade que celui-ci. Rien ne se perd : si vous revenez à celui-ci, il revient tel quel, avec ses détails. » (la maquette disait « au niveau 3, comme celui-ci »).
+- [ ] Les recouvrements constatés, les six compagnons au stade 5 avec leurs huit détails (en tête à 96 px et dans les options à 64 px ; rien ne sort de la boîte de l'option) — retouche de dessin ou tel quel ?
+  - être vivant (les deux) : la bandoulière de la sacoche (3) passe sur l'écharpe (2) ;
+  - plante (les deux) : la coccinelle (6) est posée sur la barrière de gauche (8) et les cailloux (4) ; le jeune arbre : le papillon (3) et le soleil (7) touchent le feuillage ; le dessin dépasse de 0,5 unité sur 64 à droite (barrière), invisible ;
+  - forme (les deux) : la petite lune (2) chevauche le cadre rond (7) ; les vagues (8) recouvrent la ligne de collines (4) et le bas du cadre ; l'anneau (3) traverse la forme et le cadre ; la constellation : le grand éclat (6) couvre un de ses points.
+
 ## P9 — Choix de maquette du compagnon (2026-12-12)
 
 Les neuf choix sont tranchés par Thibault (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`) ; ce bloc porte le jugement à rendre sur la maquette republiée, pas les choix. La vague 2 de P8 n'est pas validée par ce bloc.

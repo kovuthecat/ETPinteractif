@@ -3,6 +3,9 @@ import { ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-rea
 import PatientCarnet from '../carnet/PatientCarnet';
 import { A_PROPOS, NUMEROS_A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import Defis from '../defis/Defis';
+import { ImageCompagnon } from '../monCompagnon/ChoixCompagnon';
+import { CHANGER_DE_COMPAGNON, CHOISIR_MON_COMPAGNON } from '../monCompagnon/EcranCompagnon';
+import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import type { CibleComprendre } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';
@@ -32,6 +35,8 @@ interface MonParcoursProps {
   onOuvrirComprendre: (cible: CibleComprendre) => void;
   /** Ouvre l'écran « Mes victoires » (sous-écran de Mon parcours, P7/S14) ; absent : pas d'entrée. */
   onOuvrirVictoires?: () => void;
+  /** Ouvre l'écran « Choisir mon compagnon » / « Changer de compagnon » (P10/S3) ; absent : pas de ligne. */
+  onOuvrirCompagnon?: () => void;
 }
 
 /**
@@ -52,9 +57,11 @@ export default function MonParcours({
   onOuvrirOutil,
   onOuvrirComprendre,
   onOuvrirVictoires,
+  onOuvrirCompagnon,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
   const { etat: gestes, contexte, modifier: modifierGestes } = useProgression();
+  const { etat: memoire, vue } = useVueCompagnon();
   const [aEcrit, setAEcrit] = useState(false);
   /** Toute écriture depuis un repère passe par ici : la ligne « pas enregistré » ne suit qu'un geste. */
   const ecrire = (transformation: Parameters<typeof modifier>[0]) => {
@@ -101,11 +108,25 @@ export default function MonParcours({
                 onOuvrirComprendre={onOuvrirComprendre}
               />
             )}
-            {/* Niveau et envies traversées : avec ou sans objectif (les gestes valent pour tous). */}
+            {/* Niveau et envies traversées : avec ou sans objectif (les gestes valent pour tous). Le
+                compagnon s'y tient, avec sa ligne de choix ou de changement, chiffres masqués compris. */}
             <CarteNiveau
               progression={progression(gestes, contexte.journeesSansTabac)}
               afficher={gestes.afficherPoints}
               onReglage={(afficher) => modifierGestes((e) => reglerAffichagePoints(e, afficher))}
+              compagnon={
+                memoire.choisi !== null && (
+                  <ImageCompagnon id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} animer />
+                )
+              }
+              ligneCompagnon={
+                onOuvrirCompagnon && (
+                  <button type="button" className={`btn btn--tertiary ${styles.lienObjectif}`} onClick={onOuvrirCompagnon}>
+                    {memoire.choisi === null ? CHOISIR_MON_COMPAGNON : CHANGER_DE_COMPAGNON}
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                )
+              }
             />
             <CarteEnvies onOuvrirVictoires={onOuvrirVictoires} />
             {/* Les repères de l'accueil, à épingler (P7/S15) ; sans objectif, rien. */}

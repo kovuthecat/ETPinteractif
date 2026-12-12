@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import type { Famille } from '../catalogue';
 import styles from './dessins.module.css';
 
 /**
@@ -13,7 +14,8 @@ import styles from './dessins.module.css';
  * le gland est peint derrière la terre : le stade a donc deux groupes de tige, la terre entre les deux.
  */
 
-export type FamilleDessin = 'vivant' | 'plante' | 'abstrait';
+/** La famille du catalogue (`catalogue.ts`), seule source : plus de copie ici (P10/S3). */
+export type FamilleDessin = Famille;
 export type VarianteDessin = 1 | 2;
 export type StadeDessin = 1 | 2 | 3 | 4 | 5;
 

@@ -88,6 +88,28 @@
   background: var(--color-nav);
 }
 
+/* Le compagnon dans la carte du niveau (P10/S3, compagnon.html planche 8) : à gauche des chiffres,
+   environ 64 px ; les chiffres (ou, masqués, le réglage et la ligne) prennent le reste. */
+.avecCompagnon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.compagnon {
+  flex: none;
+  width: 64px;
+}
+
+.pile {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
 .reglage {
   display: flex;
   align-items: center;

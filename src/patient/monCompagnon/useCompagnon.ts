@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { surChangementDonnees } from '../lib/storage';
 import type { ResultatEcriture } from '../progression/gestes';
+import { progression } from '../progression/points';
+import { useProgression } from '../progression/useProgression';
 import { ecrireCompagnon, lireCompagnon, surEcritureCompagnon, type EtatCompagnon } from './etat';
+import { vueCompagnon } from './regles';
 
 /**
  * Accès React partagé à la mémoire du compagnon (`etat.ts`), sur le modèle de
@@ -55,4 +58,21 @@ export function useCompagnon() {
   }, []);
 
   return { etat, ecritureImpossible, modifier };
+}
+
+/**
+ * Le compagnon tel qu'un écran le montre : la mémoire (`useCompagnon`) jointe au niveau, calculé
+ * depuis les points (`useProgression` + `progression`), jamais stocké ici. `afficherPoints` dit
+ * seulement si l'écran peut montrer des chiffres ; la vue, elle, ne change pas (`regles.ts`).
+ */
+export function useVueCompagnon() {
+  const compagnon = useCompagnon();
+  const { etat: gestes, contexte } = useProgression();
+  const { niveau } = progression(gestes, contexte.journeesSansTabac);
+  return {
+    ...compagnon,
+    niveau,
+    afficherPoints: gestes.afficherPoints,
+    vue: vueCompagnon(compagnon.etat, niveau),
+  };
 }

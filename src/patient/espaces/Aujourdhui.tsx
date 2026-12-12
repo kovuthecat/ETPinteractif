@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
+import CarteChoixCompagnon from '../monCompagnon/CarteChoixCompagnon';
+import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
+import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
+import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
 import type { Objectif } from '../objectif/objectif';
@@ -37,11 +41,12 @@ interface AujourdhuiProps {
 
 /**
  * Espace Aujourd'hui : l'accueil. De haut en bas : les deux raccourcis (ils ne quittent jamais le
- * haut) · les repères de l'objectif choisi, ceux que la personne a épinglés ou, à défaut, le repère
- * par défaut (P7/S15) · une annonce de victoire ou de niveau, une fois · la carte « Où en
- * êtes-vous ? » tant qu'elle est due, ou, quand c'est le moment, une carte de suivi (le jour
- * choisi, la question de la semaine, le rappel de l'arrêt) · le point du jour · la carte du
- * compagnon · la question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
+ * haut) · le compagnon choisi, s'il y en a un (P10/S3) · les repères de l'objectif choisi, ceux
+ * que la personne a épinglés ou, à défaut, le repère par défaut (P7/S15) · une annonce de victoire
+ * ou de niveau, une fois · la carte « Où en êtes-vous ? » tant qu'elle est due, ou, quand c'est le
+ * moment, une carte de suivi (le jour choisi, la question de la semaine, le rappel de l'arrêt),
+ * puis, tant qu'elle est à proposer, la carte « Choisir un compagnon » · le point du jour · la carte
+ * « À lire aujourd'hui » · la question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
  */
 export default function Aujourdhui({
   onEnvie,
@@ -56,6 +61,7 @@ export default function Aujourdhui({
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
   const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(null);
   const due = carteObjectifDue(etat, jour);
+  const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
 
   return (
     <div className={styles.container}>
@@ -83,6 +89,11 @@ export default function Aujourdhui({
           <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
         </button>
       </div>
+      {/* Le compagnon choisi, en tête sous les deux gestes, avant les repères (P10/S3, planche 6) ;
+          rien à cette place tant qu'aucun n'est choisi. */}
+      {memoire.choisi !== null && (
+        <CompagnonEnTete id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} />
+      )}
       {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. Vide sinon : pas de marge fantôme. */}
       <div className={styles.reperes}>
         {!due && etat.objectif !== null && (
@@ -137,6 +148,16 @@ export default function Aujourdhui({
               onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
             />
           )
+        )}
+        {/* « Choisir un compagnon », sous la carte de suivi : rien de choisi, pas de « Plus tard », et
+            une proposition à la fois (pas quand la carte de l'objectif est due). */}
+        {!due && vue.choixAProposer && (
+          <CarteChoixCompagnon
+            etat={memoire}
+            stade={vue.stade}
+            onChoisir={(id) => modifierCompagnon((e) => choisirCompagnon(e, id))}
+            onPlusTard={() => modifierCompagnon(reporterChoix)}
+          />
         )}
       </div>
       {/* Le point du jour : une ligne repliée, avec ou sans objectif ; ne rend rien une fois répondu ou passé. */}

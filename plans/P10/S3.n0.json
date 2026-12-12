@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "session": "P10/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "75025f387be19cf449227650948585f788326b5c86e5643e83916c213e946318",
+  "nonSuivis": [
+    "src/patient/monCompagnon/CarteChoixCompagnon.tsx",
+    "src/patient/monCompagnon/ChoixCompagnon.tsx",
+    "src/patient/monCompagnon/CompagnonEnTete.tsx",
+    "src/patient/monCompagnon/EcranCompagnon.tsx",
+    "src/patient/monCompagnon/monCompagnon.module.css",
+    "src/patient/monCompagnon/rendu.test.ts"
+  ],
+  "date": "2026-12-12T13:39:18.618Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8132
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 6594
+    }
+  ]
+}
