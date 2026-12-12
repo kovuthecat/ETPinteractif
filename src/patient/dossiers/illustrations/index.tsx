@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
 import styles from './illustrations.module.css';
+import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
 
 /**
  * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
@@ -18,7 +19,9 @@ import styles from './illustrations.module.css';
 export type DessinDossier = () => ReactElement;
 
 /** Identifiant → dessin. Chaque dossier y verse sa table (S12 à S14). */
-export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {};
+export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
+  ...ILLUSTRATIONS_POURQUOI_SI_DUR,
+};
 
 /** Le dessin existe dans la table. */
 export function illustrationConnue(id: IdIllustration): boolean {

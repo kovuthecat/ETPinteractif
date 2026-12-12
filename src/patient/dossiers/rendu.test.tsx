@@ -10,7 +10,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Dossier } from '../../content/tabac/dossiers';
+import { DOSSIERS, type Dossier } from '../../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
 import PatientSubstituts from '../substituts/PatientSubstituts';
 import { TITRE_FRISE } from '../objectif/textes';
@@ -83,6 +83,15 @@ vi.mock('../../content/tabac/dossiers', async (importOriginal) => {
 });
 
 const rien = () => {};
+
+/** Les dossiers réels du registre, sans les deux dossiers d'essai ajoutés ici. */
+const DOSSIERS_REELS = () => DOSSIERS.filter((d) => d !== ESSAI && d !== SANS_QUIZ);
+
+function trouverReel(id: string): Dossier {
+  const dossier = DOSSIERS_REELS().find((d) => d.id === id);
+  if (dossier === undefined) throw new Error(`dossier absent du registre : ${id}`);
+  return dossier;
+}
 
 function simulerStockage(entrees: Record<string, unknown> = {}) {
   const m = new Map<string, string>(Object.entries(entrees).map(([k, v]) => [k, JSON.stringify(v)]));
@@ -367,14 +376,86 @@ describe('la fin d’un dossier — branche « dossier lu »', () => {
   });
 });
 
+/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS ni d'un .md). */
+function lireFichier(cheminRelatif: string): string {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8');
+}
+
+describe('les dossiers du registre (P11/S12, T2)', () => {
+  it('chaque illustration et chaque vignette citée par un dossier existe dans la table', () => {
+    const reels = DOSSIERS_REELS();
+    expect(reels.length).toBeGreaterThan(0);
+    for (const dossier of reels) {
+      expect(illustrationConnue(dossier.vignette), `${dossier.id} : vignette ${dossier.vignette}`).toBe(true);
+      for (const ecran of dossier.ecrans) {
+        if (ecran.illustration === undefined) continue;
+        expect(illustrationConnue(ecran.illustration), `${dossier.id}/${ecran.id} : ${ecran.illustration}`).toBe(true);
+      }
+    }
+  });
+
+  it('chaque dessin d’écran se décrit (role="img" + aria-label) ; la vignette est décorative', () => {
+    simulerStockage();
+    for (const dossier of DOSSIERS_REELS()) {
+      for (const ecran of dossier.ecrans) {
+        const html = renderToStaticMarkup(createElement(Illustration, { id: ecran.illustration }));
+        expect(html, `${dossier.id}/${ecran.id}`).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+      }
+      expect(renderToStaticMarkup(createElement(Illustration, { id: dossier.vignette, cadre: false }))).toMatch(/<svg[^>]* aria-hidden="true"/);
+    }
+  });
+
+  it('« Pourquoi c’est si dur » : le premier écran rendu, son dessin, sa première phrase', () => {
+    simulerStockage();
+    const dossier = trouverReel('pourquoi-si-dur');
+    const html = lecteur({ phase: 'ecran', ecran: 0 }, null, dossier);
+    const t = texte(html);
+    expect(t).toContain('1 sur 7');
+    expect(html).toMatch(/<h1[^>]*>Ce n&#x27;est pas une question de volonté<\/h1>/);
+    expect(t).toContain("Si c'est difficile, ce n'est pas un manque de volonté : la nicotine crée une vraie dépendance.");
+    expect(html).toContain('role="img"');
+  });
+
+  it('« Pourquoi c’est si dur » : la première question, avant tout choix', () => {
+    simulerStockage();
+    const dossier = trouverReel('pourquoi-si-dur');
+    const t = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(t).toContain('Question 1 sur 4');
+    expect(t).toContain("Sophie trouve l'arrêt difficile et se dit qu'elle manque de volonté.");
+    expect(t).toContain('Il lui suffit de vouloir plus fort.');
+    expect(t).not.toContain('Pas tout à fait');
+    expect(t).not.toContain('Oui :');
+  });
+
+  it('chaque texte du dossier 1 est recopié mot pour mot du doc d’autorité (titres, phrases, quiz)', () => {
+    const doc = lireFichier('../../../docs/patient/L4-apprendre.md').replace(/\s+/g, ' ');
+    const dossier = trouverReel('pourquoi-si-dur');
+    dossier.ecrans.forEach((ecran, i) => {
+      expect(doc, `titre ${ecran.id}`).toContain(`**A${i + 1} — ${ecran.titre}**`);
+      for (const phrase of ecran.texte) expect(doc, `${ecran.id}`).toContain(`« ${phrase} »`);
+    });
+    for (const question of dossier.quiz) {
+      expect(doc, question.id).toContain(`« ${question.enonce} »`);
+      for (const choix of question.choix) {
+        expect(doc, `${question.id}/${choix.id}`).toContain(`« ${choix.texte} » → « ${choix.retour} »`);
+      }
+      // Un seul choix juste, et ce n'est jamais le premier à l'écran partout.
+      expect(question.choix.filter((c) => c.juste)).toHaveLength(1);
+    }
+    expect(new Set(dossier.quiz.map((q) => q.choix.findIndex((c) => c.juste))).size).toBeGreaterThan(1);
+  });
+});
+
 describe('les animations des illustrations', () => {
   // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
   // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans
   // dépendre des types de `node:fs`, absents du tsconfig de l'app).
-  const fs = (
-    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
-  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
-  const cssIllustrations = fs.readFileSync(new URL('./illustrations/illustrations.module.css', import.meta.url), 'utf8');
+  const cssIllustrations = lireFichier('./illustrations/illustrations.module.css');
 
   /** Règles CSS (sélecteur, corps), hors de la règle @media, @keyframes exclus. */
   function regles(css: string): Array<{ selecteur: string; corps: string }> {

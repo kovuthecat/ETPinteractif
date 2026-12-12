@@ -57,8 +57,164 @@
 }
 
 /* ------------------------------------------------------------------------------------------------
- * Mouvements : posés par chaque dossier, sous `.anime`, plus bas. Cycle commun : 9 s, en boucle.
+ * Formes communes (aplats « c… », traits « t… »)
  * ---------------------------------------------------------------------------------------------- */
+
+.cSol { fill: var(--ill-sol); }
+.cCig { fill: var(--ill-cig); }
+.cEncre { fill: var(--ill-encre); }
+.cGris { fill: var(--ill-gris); }
+.cOr { fill: var(--ill-or); }
+.cBleu { fill: var(--ill-bleu); }
+.cRose { fill: var(--ill-rose); }
+.cRouge { fill: var(--ill-rouge); }
+.cFlamme { fill: var(--ill-flamme); }
+.cEau { fill: var(--ill-eau); }
+.cVert { fill: var(--ill-vert); }
+.cVague { fill: var(--ill-eau); }
+.cTension { fill: var(--ill-rose); }
+
+/* Lueur, halo : invisibles sur l'image fixe, ils ne s'allument que pendant le mouvement. */
+.cHalo {
+  fill: var(--ill-or);
+  opacity: 0;
+}
+
+.tCorde,
+.tFil,
+.tTirets,
+.tAnse,
+.tAiguille,
+.tBarre,
+.tRampe,
+.tPoteau {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tCorde { stroke: var(--ill-encre); stroke-width: 6; }
+.tFil { stroke-width: 7; }
+.tFilCorps { stroke: var(--ill-flamme); }
+.tFilHabitudes { stroke: var(--ill-bleu); }
+.tFilEmotions { stroke: var(--ill-vert-fonce); }
+.tTirets { stroke: var(--ill-tirets); stroke-width: 3; stroke-dasharray: 2 8; }
+.tAnse { stroke: var(--ill-cig); stroke-width: 3.5; }
+.tAiguille { stroke: var(--ill-encre); stroke-width: 3; }
+.tBarre { stroke: var(--ill-encre); stroke-width: 3.5; }
+.tRampe { stroke-width: 5; }
+.tPoteau { stroke-width: 3; }
+.tRampeAccompagnement { stroke: var(--ill-bleu); }
+.tRampeManque { stroke: var(--ill-or); }
+
+/* Rideau couleur du fond qui découvre une courbe : rangé hors du cadre sur l'image fixe. */
+.voile {
+  fill: var(--ill-fond);
+  transform-box: fill-box;
+  transform: translateX(100%);
+}
+
+/* Vignette « fil qui boucle » (maquette, planche 5) : la teinte de la navigation. */
+.vignetteFond { fill: var(--color-nav-soft); }
+.vignetteFil {
+  fill: none;
+  stroke: var(--color-nav);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Points d'appui des mouvements (sans effet sur l'image fixe). */
+.boucle,
+.psdA3Jauge,
+.psdA3Main {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* A5 : sur l'image fixe, la pause n'est plus reliée à la cigarette, mais au verre d'eau. */
+.psdA5L3 { opacity: 0; }
+
+/* ------------------------------------------------------------------------------------------------
+ * Mouvements : posés par chaque dossier, sous `.anime`. Cycle commun : 9 s, en boucle ; chaque
+ * mouvement finit sur l'état de base (l'image fixe), et y reste jusqu'au tour suivant.
+ * ---------------------------------------------------------------------------------------------- */
+
+@keyframes voile {
+  0%, 6% { transform: translateX(0); }
+  46%, 100% { transform: translateX(100%); }
+}
+
+.anime .voile { animation: voile 9s ease-in-out infinite; }
+
+/* --- Dossier 1, « Pourquoi c'est si dur » --- */
+
+/* A1 : trois boucles serrées se desserrent l'une après l'autre ; la corde reste entière. */
+@keyframes psdA1B1 { 0%, 8% { transform: scale(0.22); } 26%, 100% { transform: scale(1); } }
+@keyframes psdA1B2 { 0%, 28% { transform: scale(0.22); } 46%, 100% { transform: scale(1); } }
+@keyframes psdA1B3 { 0%, 48% { transform: scale(0.22); } 66%, 100% { transform: scale(1); } }
+
+.anime .psdA1B1 { animation: psdA1B1 9s ease-in-out infinite; }
+.anime .psdA1B2 { animation: psdA1B2 9s ease-in-out infinite; }
+.anime .psdA1B3 { animation: psdA1B3 9s ease-in-out infinite; }
+
+/* A2 : une lueur à chaque croisement, l'une après l'autre (délais posés sur chaque point). */
+@keyframes psdA2Lueur {
+  0% { opacity: 0; }
+  4% { opacity: 0.9; }
+  12%, 100% { opacity: 0; }
+}
+
+.anime .psdA2Lueur { animation: psdA2Lueur 9s ease-in-out infinite; }
+
+/* A3 : la jauge baisse, les signes s'allument un à un, puis la main se tend. */
+@keyframes psdA3Jauge { 0%, 6% { transform: scaleY(3.85); } 30%, 100% { transform: scaleY(1); } }
+@keyframes psdA3P1 { 0%, 22% { opacity: 0; } 28%, 100% { opacity: 1; } }
+@keyframes psdA3P2 { 0%, 32% { opacity: 0; } 38%, 100% { opacity: 1; } }
+@keyframes psdA3P3 { 0%, 42% { opacity: 0; } 48%, 100% { opacity: 1; } }
+@keyframes psdA3P4 { 0%, 52% { opacity: 0; } 58%, 100% { opacity: 1; } }
+@keyframes psdA3Main {
+  0%, 64% { opacity: 0; transform: translateX(24px); }
+  74%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+.anime .psdA3Jauge { animation: psdA3Jauge 9s ease-in-out infinite; }
+.anime .psdA3P1 { animation: psdA3P1 9s ease-out infinite; }
+.anime .psdA3P2 { animation: psdA3P2 9s ease-out infinite; }
+.anime .psdA3P3 { animation: psdA3P3 9s ease-out infinite; }
+.anime .psdA3P4 { animation: psdA3P4 9s ease-out infinite; }
+.anime .psdA3Main { animation: psdA3Main 9s ease-out infinite; }
+
+/* A5 : chaque moment s'allume et se relie à la cigarette ; puis le lien de la pause se détourne. */
+@keyframes psdA5Halo1 { 0%, 4% { opacity: 0; } 10%, 20% { opacity: 0.35; } 26%, 100% { opacity: 0; } }
+@keyframes psdA5Halo2 { 0%, 24% { opacity: 0; } 30%, 40% { opacity: 0.35; } 46%, 100% { opacity: 0; } }
+@keyframes psdA5Halo3 { 0%, 44% { opacity: 0; } 50%, 60% { opacity: 0.35; } 66%, 100% { opacity: 0; } }
+@keyframes psdA5L1 { 0%, 8% { opacity: 0; } 14%, 100% { opacity: 1; } }
+@keyframes psdA5L2 { 0%, 28% { opacity: 0; } 34%, 100% { opacity: 1; } }
+@keyframes psdA5L3 { 0%, 48% { opacity: 0; } 54%, 66% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes psdA5L4 { 0%, 68% { opacity: 0; } 76%, 100% { opacity: 1; } }
+
+.anime .psdA5Halo1 { animation: psdA5Halo1 9s ease-in-out infinite; }
+.anime .psdA5Halo2 { animation: psdA5Halo2 9s ease-in-out infinite; }
+.anime .psdA5Halo3 { animation: psdA5Halo3 9s ease-in-out infinite; }
+.anime .psdA5L1 { animation: psdA5L1 9s ease-in-out infinite; }
+.anime .psdA5L2 { animation: psdA5L2 9s ease-in-out infinite; }
+.anime .psdA5L3 { animation: psdA5L3 9s ease-in-out infinite; }
+.anime .psdA5L4,
+.anime .psdA5Eau { animation: psdA5L4 9s ease-in-out infinite; }
+
+/* A7 : les rampes paraissent l'une après l'autre ; la silhouette, hésitante, avance plus sûrement. */
+@keyframes psdA7R1 { 0%, 22% { opacity: 0; } 30%, 100% { opacity: 1; } }
+@keyframes psdA7R2 { 0%, 38% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@keyframes psdA7Marcheur {
+  0%, 4% { transform: translate(-150px, 56px); }
+  30% { transform: translate(-130px, 49px); }
+  46% { transform: translate(-100px, 37px); }
+  76%, 100% { transform: translate(0, 0); }
+}
+
+.anime .psdA7R1 { animation: psdA7R1 9s ease-out infinite; }
+.anime .psdA7R2 { animation: psdA7R2 9s ease-out infinite; }
+.anime .psdA7Marcheur { animation: psdA7Marcheur 9s ease-in-out infinite; }
 
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {
