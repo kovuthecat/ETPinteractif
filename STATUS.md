@@ -11,7 +11,7 @@ Plafond : 80 lignes (appliqué par hook). Historique détaillé : `git log` + `d
 ## Phase actuelle
 
 Consolidation multi-thèmes (3 thèmes : tabac, diabète, cardio) — enrichissement du contenu
-pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. App patient : plan P7 clos le 2026-12-11 (écrans refaits puis L3 « Tenir » codé : objectif, envie, défis, point du jour, victoires, accueil composé) ; plan P8 clos le 2026-12-12 (maquette du compagnon : trois familles, cinq stades, écrans, page publiée, validée) ; plan P9 clos le 2026-12-12 (7/7 : choix de la maquette appliqués, six compagnons en aplats, huit détails par famille, un mouvement par famille — l'être vivant respire, la plante ondule depuis le pied de sa tige, la forme pulse —, page republiée au même lien). Reste le N2 (`docs/patient/VALIDATION.md`), le contrôle hors ligne sur téléphone, les déblocages du compagnon par niveau et l'outil « 4D » (`docs/patient/BRIEF.md`).
+pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues de production. App patient : plan P7 clos le 2026-12-11 (écrans refaits puis L3 « Tenir » codé : objectif, envie, défis, point du jour, victoires, accueil composé) ; plan P8 clos le 2026-12-12 (maquette du compagnon : trois familles, cinq stades, écrans, page publiée, validée) ; plan P9 clos le 2026-12-12 (7/7 : choix de la maquette appliqués, six compagnons en aplats, huit détails par famille, un mouvement par famille — l'être vivant respire, la plante ondule depuis le pied de sa tige, la forme pulse —, page republiée au même lien) ; plan P10 clos le 2026-12-12 (4/4 : le compagnon codé dans l'app — choix parmi six sur Aujourd'hui avec « Plus tard », en tête et dans Mon parcours, change de forme aux niveaux 1 à 5 puis reçoit un détail choisi à chaque niveau jusqu'au 13, sans rien perdre au changement de compagnon ; tout sur l'appareil). Reste le N2 (`docs/patient/VALIDATION.md`, blocs P10/S3 et P10/S4), le contrôle hors ligne sur téléphone et l'outil « 4D » (`docs/patient/BRIEF.md`).
 
 ## Ce qui fonctionne
 
@@ -34,7 +34,7 @@ pédagogique (garde-manger, repas-types) et correctifs issus des audits/revues d
   « repas-types » partagé cardio/diabète (5 presets), garde-manger enrichi (2 thèmes).
 - **Plan `recette-outils-2026-08` clos (8/8)** : fiche tabac auto-rattachée au contenu perso, analyse
   Manger croisée, synthèse du carnet patient, app patient en tuile + détail, 3 minuteurs pausables.
-- Gate systématique : `npx tsc -b --noEmit` ✓ · `npm run build` ✓ · `npm test` ✓ **482/482**, aucune dépendance runtime ajoutée depuis le scaffold initial.
+- Gate systématique : `npx tsc -b --noEmit` ✓ · `npm run build` ✓ · `npm test` ✓ **1380/1380**, aucune dépendance runtime ajoutée depuis le scaffold initial.
 
 ## Ce qui casse / n'est pas testé
 

@@ -11,6 +11,10 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
+## Revue du plan P10 (clos 2026-12-12) — 0 bloquant, backlog versé
+- [ ] `src/patient/monCompagnon/dessins/details.tsx:184` : `PASTILLES` recopie en dur les valeurs oklch des classes `teinte*` de `dessins.module.css`, sans test qui les rapproche ; risque de dérive si une teinte change · modèle: Sonnet, effort: low
+- [ ] `src/patient/progression/CarteNiveau.tsx` : deux chemins (points affichés / masqués) répètent l'enchaînement réglage + ligne de choix, factorisable ; `EcranCompagnon.tsx` : `PHRASE_CHANGER` porte un `// à revalider (Thibault)` · modèle: Sonnet, effort: low
+
 ## Revue du plan P8 (clos 2026-12-12) — 0 bloquant, backlog versé
 - [ ] Planche 5-A : la légende « La carte, à la place de la carte de suivi (niveau 1) » est inexacte, la carte de suivi reste au-dessus (`design/maquettes/compagnon.html:1008`) · modèle: Haiku, effort: low
 - [ ] Maquette : le bloc « duo + carte de suivi + barre d'onglets » est recopié à la main une quarantaine de fois (planches 5 à 9) — à factoriser seulement si la maquette doit encore changer · modèle: Haiku, effort: low
@@ -51,7 +55,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] `design/maquettes/compagnon.html` l. 268-274 : le commentaire d'en-tête du bloc des animations a une ligne plus longue que les autres après réécriture ; cosmétique · modèle: Sonnet, effort: low
 
 ## Backlog (Phases suivantes — non cadré)
-- App patient, maquette du compagnon : plans P8 et P9 clos (2026-12-12) → `plans/P8/index.md`, `plans/P9/index.md`
-- App patient, compagnon codé (plan P10) — mémoire et règles · → plans/P10/S1.md · dessins · → plans/P10/S2.md · choix, en tête et dans Mon parcours · → plans/P10/S3.md · détails après le niveau 5, brief · → plans/P10/S4.md
+- App patient, compagnon : plans P8 et P9 (maquette) et P10 (codé dans l'app) clos (2026-12-12) → `plans/P8/index.md`, `plans/P9/index.md`, `plans/P10/index.md`
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
