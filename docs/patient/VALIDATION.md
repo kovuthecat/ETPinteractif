@@ -4,6 +4,20 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P9 — Choix de maquette du compagnon (2026-12-12)
+
+Les neuf choix sont tranchés par Thibault (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`) ; ce bloc porte le jugement à rendre sur la maquette republiée, pas les choix. La vague 2 de P8 n'est pas validée par ce bloc.
+
+- [ ] Style des dessins (aplats doux à deux ou trois teintes) : les trois familles se lisent-elles à un mètre, et deux compagnons par famille se distinguent-ils vraiment ?
+- [ ] Croissance (même taille, forme qui change) : d'un stade au suivant, la progression se voit-elle sans que le compagnon paraisse grandir ou rétrécir ?
+- [ ] Catalogue de huit détails par famille : chaque détail est-il assez différent pour un vrai choix, sans rien de précieux ni d'enfantin ?
+- [ ] Carte « Plus tard » sur Aujourd'hui : la carte est-elle facile à écarter, et « Plus tard » range-t-il bien le choix dans Mon parcours ?
+- [ ] Place en tête, sous les deux gestes : le compagnon ne fait-il pas concurrence aux gestes ?
+- [ ] Annonce de niveau dans la carte existante : sobre, ou trop discrète pour être remarquée ?
+- [ ] Mon parcours, chiffres masqués : le compagnon sans chiffre se lit-il comme un progrès, ou comme un vide ?
+- [ ] Niveau qui monte sans rien débloquer, et l'écran le dit : le message est-il clair et sans reproche ?
+- [ ] Animations passives (respire, oscille) : rassurantes, ou distrayantes ? Restent-elles discrètes à l'arrêt complet des mouvements (préférence système) ?
+
 ## P2 — Socle de l'app patient (2026-12-09)
 
 Tous les textes ajoutés sont marqués `// à revalider (Thibault)`. N1 non fait (pas de navigateur in-app) : parcours (a)-(d) de S2 et 320 px, `/patient/` et `consultation.html` pour S3, bloc QR en consultation pour S4.
