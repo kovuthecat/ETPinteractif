@@ -1,6 +1,6 @@
 # L4 « Apprendre » — doc d'autorité : les quatre dossiers, leurs quiz, le texte du « 4D », les suggestions
 
-Maquette : https://claude.ai/artifact/Mg7TNTsCetTvmaaXZtS9yo · source `design/maquettes/L4-dossiers.html` · choix de Thibault : pas encore faits
+Maquette : https://claude.ai/artifact/Mg7TNTsCetTvmaaXZtS9yo · source `design/maquettes/L4-dossiers.html` · choix de Thibault : faits le 2026-12-12 (arrêt de la vague 4 du plan P11), sans remarque — écrits pour le code en fin de doc, section « Forme arrêtée »
 
 > **Statut : validé à la gate G1 le 2026-12-12** (arrêt de la vague 2 du plan P11). Les quinze
 > arbitrages sont tranchés : réponses en fin de doc (« Décisions tranchées »), reportées dans les
@@ -59,20 +59,20 @@ tranche par défaut ; chaque point dit ce qu'il bloque.
    - (ii) garder « jusqu'à la moitié » et renoncer au pictogramme (l'illustration et le titre de
      l'écran, « Sur 100 personnes », sont alors à reprendre).
 
-   Bloque : **S13** (dossier 3) ; **S6** si la maquette dessine l'écran D2 (elle montre le dossier 2,
-   plus un écran du dossier le plus long en mots).
-2. **Le lien de sécurité du dossier 2 : depuis B5 ou depuis B7** (G1 n° 12, « B5 ou B7 »). Bloque :
-   **S6** (le dossier 2 y est dessiné en entier : la planche peut montrer les deux places) et **S13**.
-3. **La place réservée d'un dossier sur la carte « À lire aujourd'hui »** (G1 n° 3 : option (c),
-   **non figée**) : à juger sur la maquette (S6, planche 6), en montrant le cas où le dossier chasse
-   `fiche-confiance` chez une personne à confiance basse. Les règles du §I s'appliquent si la maquette
-   la confirme. Bloque : **S15**.
-4. **Ce que le quiz retient** (§H) : décidé sur la maquette (S6, planche 4). De cette décision dépend
-   l'entrée « dossier déjà lu » des suggestions (G1 n° 14). Bloque : **S10**, **S15**.
+   Bloque : **S13** (dossier 3). Toujours ouvert après la maquette : elle n'a pas dessiné D2, faute
+   de réponse, et les choix du 2026-12-12 ne le tranchent pas.
+2. ~~Le lien de sécurité du dossier 2 : depuis B5 ou depuis B7~~ — **tranché le 2026-12-12 sur la
+   maquette : depuis B7** (« Forme arrêtée », §1). Ne bloque plus rien.
+3. ~~La place réservée d'un dossier sur la carte « À lire aujourd'hui »~~ — **confirmée le
+   2026-12-12 sur la maquette** (option c, cas de `fiche-confiance` montré) : les règles du §I
+   s'appliquent telles quelles (« Forme arrêtée », §7). Ne bloque plus S15.
+4. ~~Ce que le quiz retient~~ — **tranché le 2026-12-12 sur la maquette : « dossier lu »** (§H ;
+   forme codable : « Forme arrêtée », §5). L'entrée « dossier déjà lu » des suggestions existe donc
+   (G1 n° 14, §I). Ne bloque plus S10 ni S15.
 5. **Le texte des 16 questions de quiz** (§G) : la relecture n'y a pas répondu en propre. Les
    questions, leurs choix et leurs retours restent dans l'état de S4, **non validés**. Bloque : **S12**
-   (quiz du dossier 1), **S13** (quiz 2 et 3), **S14** (quiz 4) ; S6 peut dessiner une question du
-   dossier 2 telle qu'elle est écrite, la forme du quiz ne dépendant pas de ses mots.
+   (quiz du dossier 1), **S13** (quiz 2 et 3), **S14** (quiz 4). La maquette a montré les questions
+   du dossier 2 marquées « non relues » ; choisir la forme du quiz (planche 3) ne les a pas validées.
 6. **Phrases réécrites ou ajoutées en S5, marquées « à revalider »** :
    - B3 : les effets de la nicotine rattachés à « beaucoup moins que fumer » ;
    - D6 : « presque autant de fumée », vérifié sur F44 et F48 (« quasiment autant ») et donc gardé ;
@@ -105,6 +105,14 @@ tranche par défaut ; chaque point dit ce qu'il bloque.
 9. **Le refrain du thème** (« C'est la fumée qui rend malade… ») : traité à part, plus tard (G1 n° 9).
    **À inscrire dans `TASKS.md`** — non fait en S5 (session de vague parallèle : `TASKS.md` est écrit
    par le moteur ou la clôture du plan).
+10. **Les écrans qui débordent dans la forme retenue** (planche 1, A ; mesure du navigateur de
+    Thibault à 360 × 640) : **A3** (dossier 1, codé par **S12**) ; **B4**, **B7** avec son lien de
+    sécurité, **D6** (dossiers 2 et 3, codés par **S13**). La forme A a été choisie en connaissance
+    de ce débordement, sans remarque : le texte défile sous les boutons, qui restent en place
+    (« Forme arrêtée », §1), et **aucun texte n'est raccourci**. Reste à traiter, et ne se tranche
+    pas par défaut : faut-il en plus réduire l'illustration des écrans longs (piste de la planche,
+    non choisie) ? À juger à l'écran : S16 mesure ces quatre écrans et les consigne pour Thibault.
+    Ne bloque aucune session.
 
 ## Ce qui manque, dit d'emblée
 
@@ -224,9 +232,9 @@ Titre définitif (tranché, G1 n° 5 : option a).
 - **Le lien de sécurité** (A3, A6, dossier 2) : il mène à la section « Les limites » du protocole de
   L2 (`SECTIONS_PROTOCOLE`, id `limites`, `src/content/tabac/modulation.ts`), qui porte
   `MEDICAMENTS_A_SIGNALER` et `SIGNES_URGENCE`. Son libellé reprend l'accroche déjà en place de cette
-  section, « Quand demander conseil avant d'ajuster seul. » — aucune phrase nouvelle ; la forme du
-  lien (bouton, ligne sous le texte) se décide sur la maquette. **à revalider** (choix du libellé
-  fait en S5).
+  section, « Quand demander conseil avant d'ajuster seul. » — aucune phrase nouvelle ; forme du
+  lien : une ligne sous le texte, avec un petit pictogramme (tranché sur la maquette, « Forme
+  arrêtée », §1). **à revalider** (choix du libellé fait en S5).
 
 ### Les écrans — texte validé (G1 du 2026-12-12)
 
@@ -364,8 +372,8 @@ continue des récepteurs, écran B6 ; tranché, G1 n° 1 : variante B6-b).
   récent (Q2 §1 [13]). Les nommer à l'écran reviendrait à parler d'une catégorie de personne : le
   dossier s'en tient au renvoi général (écran B7, qui nomme la sage-femme), et, tranché (G1 n° 12,
   option b étendue), **un lien vers la section de sécurité de L2 part aussi du dossier 2** — même
-  cible et même libellé qu'au dossier 1 (§A, « Le lien de sécurité »). Son écran, B5 ou B7, est
-  **en attente** (point n° 2).
+  cible et même libellé qu'au dossier 1 (§A, « Le lien de sécurité »). Son écran : **B7** (tranché
+  sur la maquette le 2026-12-12 ; « Forme arrêtée », §1).
 - **Les récepteurs** : voir l'en-tête de B6.
 
 ### Les écrans — texte validé (G1 du 2026-12-12)
@@ -418,8 +426,7 @@ continue des récepteurs, écran B6 ; tranché, G1 n° 1 : variante B6-b).
 - « Ils sont beaucoup moins risqués que de fumer. » [Q2 §1 ; D1 p. 22, p. 37 ; F24]
 - *Illustration* : deux courbes côte à côte : la cigarette en pics serrés, le substitut en une colline
   lente et basse.
-- *Lien de sécurité* : ici ou en B7 — **en attente** (point n° 2 ; cible et libellé : §A, « Le lien
-  de sécurité »).
+- *Lien de sécurité* : pas ici — il part de B7 (tranché sur la maquette, « Forme arrêtée », §1).
 - *Objectifs* : les trois.
 
 **B6 — Le patch, en continu** (écran des récepteurs — tranché, G1 n° 1 : variante B6-b, à-coups
@@ -478,7 +485,8 @@ l'écran**.
   [Q4 §3 ; L3-aj G1 n° 8]
 - *Illustration* : la ligne douce du patch, et par-dessus, au moment où une flamme d'envie surgit,
   une petite pastille qui l'éteint.
-- *Lien de sécurité* : ici ou en B5 — **en attente** (point n° 2).
+- *Lien de sécurité* : **ici** (tranché sur la maquette le 2026-12-12, « Forme arrêtée », §1 ; cible
+  et libellé : §A, « Le lien de sécurité »).
 - *Objectifs* : vaut pour « je prépare » et « j'ai arrêté ». Pour « je diminue », la première phrase
   parle de l'arrêt et reste vraie, mais rien n'est dit de la réduction : le gain de la combinaison
   n'y est pas démontré (Q2 §4 [33]).
@@ -1027,7 +1035,7 @@ dossiers (G1 n° 5) et la règle sur l'écran B6, devenue sans objet.
   « Pas tout à fait : … » pour les autres. Aucun « faux », « erreur », « bravo », aucune note, aucun
   total.
 - Après un choix qui n'est pas le bon, son retour s'affiche et la personne peut choisir à nouveau
-  (ESC, Q4 §6 [34]) ; la forme se décide sur la maquette (S6).
+  (ESC, Q4 §6 [34]) ; forme tranchée sur la maquette : « Forme arrêtée », §3.
 - **Une question porte sur le contenu, jamais sur la personne** : des situations avec un prénom, ou
   une question sur ce que dit le dossier. Les prénoms ne disent ni âge, ni métier, ni situation
   familiale.
@@ -1185,17 +1193,19 @@ ensuite ? »
 
 ---
 
-## H. Ce que le quiz retient — décidé sur la maquette (S6)
+## H. Ce que le quiz retient — tranché sur la maquette : « dossier lu »
 
-Hors des arbitrages de la G1 : la décision se prend sur la maquette des dossiers (S6, planche 4 ;
-En attente, point n° 4). Rien ne quitte l'appareil dans les trois cas. Ce que chaque issue
-changerait au texte (les mots entre guillemets ci-dessous sont des pistes de S4, non validées) :
+Hors des arbitrages de la G1, décidé sur la maquette des dossiers (planche 4) le 2026-12-12 :
+**variante B, « le dossier est marqué “Lu”, sans réponses gardées »** (l'issue 2 posée ici en S4).
+Forme codable, fichiers et sessions : « Forme arrêtée », §5 — elle seule se code.
 
-| Issue | Ce que l'app garde | Ce qui change au texte |
-| --- | --- | --- |
-| **1. Rien** | Aucune trace du quiz ni du dossier | Le quiz n'est proposé qu'à la fin du dossier ; il ne peut pas être « reproposé quelques jours plus tard » (Q4 §6), faute de date ; aucun mot dans Mon parcours ni dans Comprendre. Les suggestions ne peuvent pas éviter un dossier déjà lu (G1 n° 14 : l'entrée « dossier déjà lu » n'existe pas). |
-| **2. « Dossier lu »** | Pour chaque dossier, le fait qu'il a été ouvert jusqu'au bout (et sa date, si le quiz doit être reproposé) | Dans Comprendre, un mot discret sous le titre (« Lu », piste de S4) ; un rappel possible du quiz quelques jours après (« Le quiz du dossier vous attend, si vous voulez. », piste de S4), dont le délai serait un [seuil inventé] à fixer ; un dossier lu n'est plus proposé (entrée « dossier déjà lu », G1 n° 14, §I). Jamais « 2 dossiers sur 4 » présenté comme une progression à compléter. |
-| **3. Des points pour le compagnon** | Un point par quiz **terminé**, quelles que soient les réponses (barème de L3 : un geste, un point, G1 n° 1) | Une ligne dans Mon parcours, dans la famille de victoires la plus proche (« Outils essayés », ou une famille « Dossiers parcourus », piste de S4) ; le texte dit ce qui est compté (« quiz terminé »), jamais une réussite. Jamais de point par bonne réponse : ce serait une note. L'entrée « dossier déjà lu » (G1 n° 14, §I) s'applique aussi ; ce qui compte alors comme « lu » (dossier parcouru jusqu'au bout, ou quiz terminé) se fixe avec cette issue, en S6. Revers à dire : un point pousse à cliquer vite sans lire. |
+- **Écartée : rien n'est retenu** (issue 1). Revers qui l'a fait écarter : l'app ne saurait jamais
+  ce qui a été lu, et la carte comme « Pour vous » reproposeraient sans fin un dossier déjà lu.
+- **Écartée : un point pour le compagnon** (issue 3). Revers : un point se gagne en touchant
+  « Suivant » jusqu'au bout puis en répondant au hasard. Aucun geste, aucun point, aucune victoire
+  liés aux dossiers ; `src/patient/progression/` ne change pas.
+- **Non retenu avec l'issue 2** : le rappel du quiz « quelques jours plus tard » (piste de S4) — non
+  dessiné, il demanderait un délai qu'aucune source ne donne. Aucun rappel n'est codé.
 
 ---
 
@@ -1209,8 +1219,8 @@ c'est dire quelque chose de la personne ; chaque ligne a donc été relue (G1 du
   en-tête) : réponses de L1, confiance de « Mes motivations », heure des saisies du carnet sur sept
   jours, et l'exception `ecart-apres-arret` (objectif, date d'arrêt, jour d'une saisie). **Une seule
   entrée nouvelle est admise** (G1 n° 14, option b) : « dossier déjà lu », et seulement si le quiz
-  retient quelque chose (§H, issue 2 ou 3). L'objectif hors de l'exception et toute règle sur
-  `cds-4` sont écartés.
+  retient quelque chose (§H, issue 2 ou 3). **L'issue 2 est retenue (§H) : l'entrée existe.**
+  L'objectif hors de l'exception et toute règle sur `cds-4` sont écartés.
 - **L'app ne dit jamais pourquoi elle propose** (`docs/patient/BRIEF.md`) : aucune phrase « parce que
   vous… » sous un dossier mis en avant. « Mon profil » reste l'exception déjà en place pour les
   outils, **sans les dossiers** (G1 n° 4).
@@ -1251,9 +1261,9 @@ Toutes utilisent des déclencheurs **qui existent déjà** (identifiants de `mot
 
 ### Règles d'application (G1 n° 3, n° 4, n° 14) — à coder sans interpréter
 
-Ce qui suit vaut **sous réserve du point n° 3 d'« En attente »** : la place réservée (G1 n° 3,
-option c) est retenue mais non figée, et se juge sur la maquette (S6, planche 6). Si la maquette la
-confirme, ces règles s'appliquent telles quelles ; sinon S8 les réécrit d'après le choix.
+La place réservée (G1 n° 3, option c) est **confirmée sur la maquette le 2026-12-12** (planche 6,
+cas de `fiche-confiance` montré) : ces règles s'appliquent telles quelles. Où elles s'affichent :
+« Forme arrêtée », §7.
 
 - **Plafond de la carte « À lire aujourd'hui »** : 3 éléments (`MAX_PROPOSITIONS`, inchangé), **dont
   au plus un dossier**.
@@ -1263,24 +1273,29 @@ confirme, ces règles s'appliquent telles quelles ; sinon S8 les réécrit d'apr
   3. **si au moins une ligne Sug-1 à Sug-8 s'applique** : la liste des fiches et outils est coupée à
      **2 éléments**, puis **un seul dossier** s'ajoute à la fin — le premier déclenché dans l'ordre
      de la table (Sug-1, Sug-2, … Sug-8), sans doublon. S'il y a moins de 2 fiches et outils, le
-     dossier vient juste après eux.
+     dossier vient juste après eux. Une ligne dont le dossier est **déjà lu** ne s'applique pas
+     (voir « Dossier déjà lu » ci-dessous) : si tous les dossiers déclenchés sont lus, la carte est
+     celle du point 4, sans coupe — la place ne se réserve que pour un dossier à proposer (G1 n° 3 :
+     « devient un dossier quand une règle en désigne un »).
   4. Si aucune ligne ne s'applique, la carte est celle d'aujourd'hui (fiches puis outils, 3 au plus).
 - **Cas montré à la relecture** : première cigarette dans la demi-heure après le réveil (`cds-3`
   ≤ 30) + habitude acquise au Horn + confiance ≤ 3 → `fiche-envies-matin`, `fiche-situations`, puis
   le dossier 2 (Sug-1, premier de la table) ; `fiche-confiance` sort de la carte (elle reste dans
-  Comprendre). C'est le cas à montrer sur la maquette (En attente, point n° 3).
+  Comprendre). C'est le cas montré sur la maquette (planche 6), et confirmé. Le test de S15 sur ce
+  profil l'affirme (aucun dossier lu).
 - **Ordre entre dossiers**, partout où plusieurs sont mis en avant (carte, Comprendre) : celui de la
   table, Sug-1 d'abord, sans doublon.
 - **Comprendre** : les dossiers déclenchés y sont mis en avant, dans l'ordre de la table ; les quatre
-  restent listés pour tous. La forme (bloc « Pour vous » en tête, ou marque dans la liste) se décide
-  sur la maquette (S6, planche 6).
+  restent listés pour tous. Forme tranchée sur la maquette : un bloc « Pour vous » en tête de
+  Comprendre (« Forme arrêtée », §7).
 - **Mon profil** : inchangé. Aucun dossier n'y apparaît, pas de « Lire : <dossier> » sous une
   observation (G1 n° 4, option b) ; les dossiers passent par Comprendre et la carte. Revers accepté :
   Mon profil relie les outils, pas les dossiers.
-- **Dossier déjà lu** (G1 n° 14, option b) : **seulement si** la maquette retient l'issue 2 ou 3 du
-  §H. Alors un dossier lu n'est plus mis en avant (ni sur la carte, ni dans Comprendre) et reste
-  listé ; c'est la seule entrée ajoutée à la liste fermée de `regles.ts`. Avec l'issue 1, cette
-  entrée n'existe pas.
+- **Dossier déjà lu** (G1 n° 14, option b) : **retenu** — la maquette a retenu l'issue 2 du §H. Un
+  dossier lu n'est plus mis en avant (ni sur la carte, ni dans « Pour vous » de Comprendre) et reste
+  listé ; c'est la seule entrée ajoutée à la liste fermée de `regles.ts` (lecture de l'état de
+  `src/patient/dossiers/etat.ts`, « Forme arrêtée », §5). Elle sert aussi au bloc « Pour vous » de
+  Comprendre.
 
 ### Entrées et règles écartées (G1 n° 14)
 
@@ -1458,25 +1473,179 @@ où elle est reportée.
 - Les citations françaises reprises mot pour mot restent à revérifier au navigateur. → En attente,
   point n° 8.
 
-## Choix de maquette — vague 4 du plan P11, 2026-12-12 (Thibault)
+## Forme arrêtée — maquette des dossiers, choix du 2026-12-12
 
-Texte rendu par le bouton « Copier mes choix » de la maquette `design/maquettes/L4-dossiers.html`,
-déposé tel quel. À intégrer au corps du doc par la session S8 ; rien ci-dessous n'est encore reporté.
+Maquette `design/maquettes/L4-dossiers.html` (lien en tête du doc). Choix de Thibault à l'arrêt de
+la vague 4 du plan P11, **sans aucune remarque**, ni par planche ni générale ; le texte copié depuis
+la maquette est dans le commit `3ff6dcf`. En une ligne : planche 1, A (boutons « Précédent /
+Suivant », illustration en tête ; lien de sécurité du dossier 2 en B7) · planche 2, B (aplats doux)
+· planche 3, A (une question par écran) · planche 4, B (« dossier lu ») · planche 5, B (les quatre
+dossiers visibles dès le sommaire) · planche 6, A (« Pour vous » en tête de Comprendre ; place
+réservée confirmée).
 
-- **Planche 1. Un écran de dossier** — Choix : A. Boutons « Précédent / Suivant », illustration en tête.
-  Le lien de sécurité du dossier 2 : depuis B7 « Associer deux formes ». Remarques : aucune.
-- **Planche 2. L'illustration animée** — Choix : B. Aplats doux, dans la veine du compagnon. Remarques : aucune.
-- **Planche 3. Le quiz** — Choix : A. Une question par écran. Remarques : aucune.
-- **Planche 4. La fin d'un dossier : ce que le quiz retient** — Choix : B. Le dossier est marqué « Lu »,
-  sans réponses gardées. Remarques : aucune.
-- **Planche 5. Les dossiers dans Comprendre** — Choix : B. Les quatre dossiers visibles dès le sommaire.
-  Remarques : aucune.
-- **Planche 6. Où apparaissent les suggestions** — Choix : A. Un bloc « Pour vous » en tête de Comprendre.
-  La place réservée d'un dossier sur la carte « À lire aujourd'hui » : je confirme la place réservée
-  (option c). Remarques : aucune.
+Ce qui suit se code tel quel. Les mots d'interface que la maquette montrait comme « exemple » sur les
+variantes retenues sont repris mot pour mot (choisis sans remarque). Ceux que la combinaison des
+choix oblige à changer — la maquette dessinait les planches 3, 4 et 6 sur la planche 5 en A — sont
+marqués **ajusté**, et se jugent à l'écran (S16, N2). Les textes des écrans et du quiz restent ceux
+des sections A à G, avec leurs points ouverts (En attente, n° 1, 5, 6 et 10).
 
-Écrans qui débordent à 360 × 640 (mesure du navigateur de Thibault), avec la forme A retenue :
-planche 1, variante A, A3, dossier 1 (le plus long en mots) ; planche 1, variante A, D6, dossier 3
-(l'écran le plus long) ; planche 1, question du lien, B7, avec le lien ; planche 1, question du lien,
-B5, avec le lien ; planche 1, dossier 2 en entier, B4 ; planche 1, dossier 2 en entier, B7 (avec le
-lien de sécurité). La forme A est choisie en connaissance de ce débordement : il reste à traiter.
+### 1. Un écran de dossier — planche 1, A : boutons « Précédent / Suivant », illustration en tête
+
+- **Plein écran** : pendant le dossier et son quiz, la barre des quatre espaces disparaît ; elle
+  revient sur l'écran de fin (§4).
+- **De haut en bas** : une ligne de tête — le retour « ‹ Comprendre » (**ajusté** : la planche
+  écrivait « ‹ Dossiers », qui supposait l'écran de liste écarté au §6) et le compteur « 6 sur 8 »
+  (écran courant sur écrans montrés) ; une barre de progression ; l'illustration (§2) ; le titre de
+  l'écran ; le texte, un paragraphe par phrase ; le lien de sécurité s'il y en a un ; les deux
+  boutons.
+- **Les deux boutons**, en bas, fixes, toujours visibles : « Précédent » (contour), à gauche, absent
+  du premier écran ; « Suivant » (plein), à droite, qui devient « Terminer » au dernier écran.
+  Avancer et revenir se font par ces boutons : pas de balayage.
+- **Un texte plus long que l'écran défile** sous les boutons, qui ne bougent pas ; il n'est jamais
+  coupé ni raccourci. Écrans concernés et ce qui reste à juger : En attente, point n° 10.
+- **Le lien de sécurité** : une ligne sous le texte, un petit pictogramme (un bouclier marqué « ! »)
+  puis le libellé « Quand demander conseil avant d'ajuster seul. » (**à revalider**, En attente
+  point n° 6). Il ouvre la section « Les limites » de « Bien utiliser mes substituts » (id `limites`
+  de `SECTIONS_PROTOCOLE`, `src/content/tabac/modulation.ts` ; dans la navigation de l'app, la cible
+  `section` de Comprendre). Il part de **A3, A6 et B7** — B7, pas B5 (tranché ici).
+- **Deux écrans qui dépendent de l'objectif déclaré** (texte validé, rappelé ici parce que le lecteur
+  doit le savoir) : **F0** n'est montré qu'à « je diminue » ; le **bouton de D5** vers la frise des
+  jalons n'est montré qu'à « j'ai arrêté ». Le lecteur lit l'objectif (`useObjectif`,
+  `src/patient/objectif/`) pour ces deux cas, et seulement pour eux ; objectif non déclaré : ni F0, ni
+  bouton. Le compteur ne compte que les écrans montrés. Le bouton de D5 mène à Mon parcours, où la
+  frise est affichée ; son libellé n'est écrit nulle part (ni au texte validé, ni sur la maquette,
+  qui ne dessine pas D5) : S13 reprend le titre de la frise, « Mes repères » (`TITRE_FRISE`,
+  `src/patient/objectif/textes.ts`), et le signale au bilan.
+
+### 2. L'illustration — planche 2, B : aplats doux, dans la veine du compagnon
+
+- Des **surfaces pleines, sans contour ni dégradé**, aux teintes douces de l'app (ses variables CSS,
+  celles du compagnon). Une courbe se dessine comme une surface (« le niveau »), pas comme un trait.
+- **Animation lente, en boucle** (cycle de 9 s sur la maquette). Sous « réduire les animations »
+  (`prefers-reduced-motion`), une **image fixe qui dit la même chose**.
+- Les deux écrans animés sur la maquette servent de modèle : **B6**, deux tracés — la cigarette en
+  dents de scie, une flamme d'envie à chaque creux ; le patch en ligne douce, des flammes plus
+  petites et plus rares, **jamais absentes** — et **aucun récepteur dessiné** ; **B2**, un vaisseau,
+  des globules qui portent des bulles d'oxygène, la fumée qui arrive et des points gris qui prennent
+  la place de certaines bulles. Les autres écrans suivent leur idée d'illustration (sections A à F),
+  dans ce style.
+
+### 3. Le quiz — planche 3, A : une question par écran
+
+- **Déroulé d'un dossier** : écrans (F0 compris s'il est montré) → dernier écran, « Terminer » →
+  proposition du quiz → « Commencer » : questions 1 à 4, puis fin du dossier (§4) ; ou « Plus tard » :
+  fin du dossier directement (**ajusté** : la destination de « Plus tard » n'est pas dessinée). Un
+  dossier sans quiz passe du dernier écran à la fin.
+- **La proposition**, plein écran : retour « ‹ <titre du dossier> », titre « Un quiz, si vous
+  voulez », texte « Quatre questions sur ce que dit le dossier. Pas de note : chaque réponse a son
+  explication, et vous pouvez choisir à nouveau. », bouton « Commencer » (plein), lien « Plus tard ».
+- **Une question**, plein écran : retour « ‹ <titre du dossier> », compteur « Question 3 sur 4 »,
+  barre de progression, l'énoncé, puis les choix en gros boutons, l'un sous l'autre.
+- **Un choix qui n'est pas le bon** : il se grise, sans croix ni rouge ; son retour (« Pas tout à
+  fait : … ») s'affiche juste sous lui, suivi de « Vous pouvez choisir une autre réponse. » ; les
+  autres choix restent à toucher.
+- **Le bon choix** : son retour (« Oui : … ») s'affiche juste sous lui, les choix restants se
+  grisent, et le bouton « Question suivante » apparaît ; on passe quand on veut. À la dernière
+  question, ce bouton mène à la fin du dossier et s'appelle « Terminer » (**ajusté** : la planche ne
+  dessinait que la question 3).
+- Ni note, ni total, ni « bravo », ni « faux » ; aucune réponse n'est gardée (§5) ; refaire le quiz
+  est toujours possible (§4).
+
+### 4. La fin d'un dossier
+
+- Écran « Fin du dossier », **avec** la barre des quatre espaces : le texte « « <titre> » est marqué
+  « Lu » dans les dossiers : vous pouvez y revenir quand vous voulez. » ; le bouton « Retour aux
+  dossiers » (plein), qui ramène à Comprendre (**ajusté** : il n'y a pas d'écran « Dossiers » à part,
+  §6) ; le bouton « Refaire le quiz » (contour), qui rouvre la première question ; puis l'intertitre
+  « Les autres dossiers » et les trois autres, titre et chevron, chacun ouvre son dossier.
+
+### 5. Ce que l'app retient — planche 4, B : le dossier est marqué « Lu », sans réponses gardées
+
+**Branche retenue : « dossier lu »** (§H). Les deux autres ne se codent pas.
+
+- **Clé** `etp.patient.dossiers`, **forme** `{ "lus": { "<idDossier>": "AAAA-MM-JJ" } }` : pour chaque
+  dossier lu, le jour local de sa **première** lecture (format jour civil, comme `jourLocal` de
+  `src/patient/progression/gestes.ts`) ; le relire ne change pas la date.
+- **« Lu »** = la personne est arrivée au **dernier écran** du dossier (celui qui porte « Terminer »),
+  quiz fait ou non : la marque s'écrit à l'affichage de cet écran.
+- **Rien d'autre n'est gardé** : ni réponse ni état du quiz, ni écran en cours. Un dossier lu le
+  reste : l'app ne remet jamais « non lu » d'elle-même ; seules une restauration et « Tout effacer »
+  changent la liste.
+- **Versionnée, sauvegardée, restaurée, effacée avec le reste** : la clé est sous le préfixe `etp.`
+  (`PREFIXE_DONNEES_PATIENT`) ; elle part donc dans le fichier de « Mes données », est remplacée par
+  une restauration, effacée par « Tout effacer ». La version est celle, globale, des données
+  (`etp.patient.version`), sans version propre à la clé, comme `etp.patient.compagnon` ; clé neuve
+  et absente = aucun dossier lu : **aucune migration**, `VERSION_COURANTE` (`src/patient/lib/donnees.ts`)
+  reste à 1.
+- **Lecture normalisée** : donnée absente ou abîmée, date invalide, identifiant de dossier inconnu →
+  ignorés sans erreur. **Stockage indisponible** : l'app marche, rien n'est retenu, aucun message
+  bloquant.
+- **Ce qui se voit** : le mot « Lu », discret, sous le titre de la tuile du dossier dans Comprendre
+  (§6) — jamais « 1 sur 4 », ni compteur, ni coche de progression : rien à compléter ; la phrase de
+  l'écran de fin (§4) ; un dossier lu n'est plus mis en avant, ni dans « Pour vous » de Comprendre ni
+  sur la carte « À lire aujourd'hui » (§7, §I), et reste à sa place parmi les tuiles.
+- **Pas de rappel** du quiz quelques jours plus tard (§H) : la date est gardée, aucun rappel n'est
+  codé.
+- **Ni point, ni geste, ni victoire** : `src/patient/progression/` (`gestes.ts`, `points.ts`,
+  `victoires.ts`) ne change pas.
+- **Fichiers et sessions propriétaires** :
+  - **S10** — `src/patient/dossiers/etat.ts` (créer : clé, normalisation, lecture, écriture, marquer
+    lu), `src/patient/dossiers/etat.test.ts` (créer), `src/patient/dossiers/useDossiersLus.ts`
+    (créer), `src/patient/lib/donnees.test.ts` (cas ajouté : la clé exportée, réimportée et effacée
+    avec le reste, après avoir été écrite) ; aucun fichier de `src/patient/progression/`.
+  - **S12** — le lecteur écrit la marque à l'affichage du dernier écran ; la tuile affiche « Lu » ;
+    l'écran de fin (§4).
+  - **S15** — l'entrée `dossiersLus` des règles de suggestion (§I, « Dossier déjà lu »), lue dans
+    `etat.ts`.
+
+### 6. Les dossiers dans Comprendre — planche 5, B : les quatre dossiers visibles dès le sommaire
+
+- Le sommaire garde ses trois entrées, inchangées (« Mes substituts », « Bien utiliser mes
+  substituts », « Les fiches ») ; dessous, l'intertitre « Les dossiers » et **les quatre dossiers en
+  tuiles, deux par rangée**, chacune avec sa vignette et son titre ; puis la question sur la
+  dépendance, inchangée.
+- **Pas d'entrée « Dossiers » ni d'écran de liste à part** : une tuile ouvre directement le dossier ;
+  le retour du lecteur et « Retour aux dossiers » ramènent à Comprendre. Le composant de liste prévu
+  par S12 (`ListeDossiers.tsx`) rend donc cette grille dans le sommaire, pas un écran.
+- Ordre des tuiles : celui de `DOSSIERS` (dossiers 1 à 4). Tous lisibles par tous, sans verrou.
+- **Une vignette par dossier**, dans le style du §2 ; pistes de la maquette : un fil qui boucle (1),
+  une clé et un nuage gris (2), un cœur (3), un escalier (4). Le dossier porte donc un identifiant
+  d'illustration pour sa vignette, comme ses écrans.
+- Revers acceptés : le sommaire double de longueur et la question passe sous le bord de l'écran ;
+  avec « Pour vous » en tête (§7), un dossier proposé apparaît deux fois sur le même écran — ce
+  doublon est voulu : rien n'est retiré de la grille.
+
+### 7. Où apparaissent les suggestions — planche 6, A : un bloc « Pour vous » en tête de Comprendre
+
+- **Comprendre** : tout en haut, au-dessus des trois entrées, un bloc titré « Pour vous » qui liste
+  les dossiers mis en avant (vignette, titre, chevron), dans l'ordre de la table du §I (Sug-1
+  d'abord, sans doublon), **sans les dossiers lus**. Aucune phrase sous le titre ni sous un dossier
+  (la phrase de sélection du bloc de Mes outils n'est pas reprise). Rien à proposer → pas de bloc.
+- **Le bloc ne montre que des dossiers** : la table validée du §I ne lie aucune fiche à une
+  observation ; aucune règle de fiche ne s'ajoute pour Comprendre.
+- **La carte « À lire aujourd'hui »** : la place réservée est **confirmée** ; les règles
+  d'application du §I s'appliquent telles quelles (au plus un dossier, toujours en dernier ; cas
+  montré : `fiche-envies-matin`, `fiche-situations`, puis « Nicotine et fumée », `fiche-confiance`
+  sortie de la carte et toujours dans Comprendre). Un dossier y figure par son titre suivi de
+  l'étiquette « Dossier » ; pas d'accroche, pas de phrase qui dise pourquoi.
+- **Mon profil** : inchangé, aucun dossier (G1 n° 4).
+
+### 8. Ce que les types de S10 doivent porter, en plus de leur point de départ
+
+Déduit des §1 à §7, pour que S12 à S15 n'aient rien à deviner :
+
+- **Pas d'accroche** : aucun écran n'en montre (tuiles, « Pour vous », carte : le titre seul) et le
+  texte validé n'en a écrit aucune. Le champ `accroche` du point de départ de S10 ne se crée pas.
+- **Une vignette par dossier** : un identifiant d'illustration (§6).
+- **Par écran, en option** : un lien pris dans une liste fermée — « sécurité » (A3, A6, B7) ou
+  « frise » (D5) — et une restriction aux objectifs pour lesquels l'écran ou son lien est montré
+  (F0 : « je diminue » ; lien de D5 : « j'ai arrêté »). Les trois valeurs sont celles de `OBJECTIFS`
+  (`'prepare'`, `'diminue'`, `'arrete'`), recopiées dans le type de contenu : `src/content/`
+  n'importe rien de `src/patient/`.
+- **Le lecteur de S12 code les deux liens et la restriction**, même si le dossier 1 n'use que le lien
+  de sécurité : S13 et S14 ne touchent pas au lecteur.
+- **Le quiz** (`quiz.ts`) : une question à la fois ; un mauvais choix est écarté et montre son
+  retour, les autres restent ouverts ; le bon choix montre son retour et ouvre la suite ; aucune
+  note calculée. **La lecture** (`lecture.ts`) : écrans montrés, proposition du quiz, questions, fin
+  (§3).
+- **L'exercice des valeurs** est clos (§E, G1 n° 2) : S14, T2 est sans objet.

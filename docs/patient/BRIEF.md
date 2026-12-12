@@ -160,7 +160,163 @@ variante son coût (habillage seul, apparence de l'outil dans l'app, ou variante
 composant) : le cadre commun d'un outil, le « 4D » avec son texte validé (L4 §C), les minuteurs
 guidés (dont D24, le seul défaut bloquant), les listes à cocher, les outils où l'on écrit, la
 tirelire et Mes motivations, la racine de Mes outils et l'écran d'une situation, boutons et cartes.
-Choix de Thibault : pas encore faits.
+Choix de Thibault : faits le 2026-12-12 (arrêt de la vague 4 du plan P11) — **variante A sur les huit
+planches, sans aucune remarque** (ni par planche, ni générale) ; texte copié depuis la maquette :
+commit `3ff6dcf`. Chaque choix est écrit ci-dessous pour être codé tel quel, avec son **coût**, qui
+dit comment le coder sans changer la consultation (`plans/P11/S9.md`, T3) : *habillage seul* → rien
+hors de `src/patient/` ; *apparence de l'outil dans l'app* → une classe de portée côté patient et,
+au besoin, un attribut `data-…` sur le composant partagé ; *variante patient du composant* → une prop
+optionnelle du composant partagé, dont la valeur par défaut rend le HTML d'avant. Les mots
+d'habillage que la planche retenue montrait comme exemples sont repris mot pour mot (choisis sans
+remarque). « D<n> » renvoie aux défauts de la revue (`docs/patient/revue-outils-2026-12.md`).
+
+1. **Le cadre commun d'un outil** (les quatorze outils ; codé par S9) — *retour en haut, « J'ai
+   terminé » en pied fixe.* En haut, une barre fixe : « ‹ Retour » (sort sans compter) et le titre de
+   l'outil. En bas, au-dessus de la barre d'onglets, un pied fixe : le bouton plein « ✓ J'ai
+   terminé » (sort en comptant), avec dessous « L'outil compte dans Mon parcours. ». Ni la barre ni
+   le pied ne défilent. Dans l'app, « Retour aux outils » et le « Fermer » du journal sont masqués :
+   un seul mot par effet. Après « J'ai terminé » hors envie : arrivée **en haut** de l'écran de la
+   situation, une ligne « C'est noté : « <titre de l'outil> » compte dans Mon parcours. », focus sur
+   le titre de l'écran d'arrivée (de même à la sortie par « Retour »). En envie, l'enchaînement du
+   parcours (curseur après l'outil) ne change pas. Règle D1, D2, D3, D4, D9, D30. *Coût : habillage
+   seul (barre, pied, accusé, focus) + apparence de l'outil dans l'app (deux boutons masqués).*
+   Remarque : aucune.
+2. **Le « 4D »** (S9) — *un seul départ : l'outil s'ouvre sur l'exercice lancé.* Dans l'app, l'écran
+   de repos est sauté : « Démarrer » sur la carte de la situation lance le décompte (l'introduction
+   de la vague reste sur cette carte). Pendant l'exercice : « Laissez passer la vague », la vague, le
+   décompte, « L'exercice dure 3 minutes. », les quatre D en quatre grands boutons (deux sur deux),
+   « Touchez un D pour agir — il aide à tenir pendant le pic de l'envie », « Pause » ; un D ouvert
+   montre sa carte sous la grille. À la fin du décompte : « Fin de l'exercice. », le texte de fin,
+   « Recommencer » (qui reçoit le focus ; la fin est annoncée au lecteur d'écran), le lien
+   « Préparer ma carte › », puis l'encart « En parler — Tabac Info Service » et son bouton « Appeler
+   le 39 89 » (lien `tel:`). Lancer n'est pas compter : seul « J'ai terminé » compte. Mots : le
+   tableau validé de `L4-apprendre.md` §C. La carte « Ma carte anti-envie » ouverte dans l'app :
+   « Imprimer » et « Fermer » dans le pied de la carte, sur fond propre ; l'étape 3 « Pendant ce
+   temps : » enchaîne sur les parades ; ni « Fiche générée en consultation — rien n'est enregistré. »
+   ni le QR et sa phrase. La consultation garde son écran de repos, sa carte et ses lignes. Règle D5,
+   D11, D12, D15 à D20. *Coût : variante patient du composant (`VagueCraving.tsx` : écran de repos
+   sauté, carte et numéro à la fin, option qui retire les deux lignes de consultation de la carte) +
+   apparence de l'outil dans l'app (contrastes, D en grille, pied de la carte).* Remarque : aucune.
+3. **Les minuteurs guidés : Bouger, Surfer, Respirer** (S11) — *consigne d'abord, un seul départ, une
+   fin dans la feuille.* Bouger s'ouvre sur sa consigne (« Marchez d'un bon pas… »), puis un seul
+   bouton « ▶ Démarrer · 10:00 », le principe dessous. Surfer garde sa forme de L3 (nommer d'abord,
+   puis le minuteur qui reprend le mot) : « Commencer » lance le minuteur, sans second « Démarrer ».
+   Dans l'app, « Arrêter » disparaît, « Pause » reste, « Retour » sort ; la durée est lisible (sans
+   transparence). La Respiration, feuille plein écran, porte à la fin de l'exercice, sous
+   « Recommencer », un bouton « ✓ J'ai terminé » qui la compte (D24, le seul défaut bloquant) ; la
+   croix reste la sortie sans compter. Son rythme à l'ouverture : en attente (ci-dessous). Règle D5,
+   D11, D22, D23, D24, D26 (D25 : voir « En attente »). *Coût : variante patient du composant —
+   `MinuteurGuide.tsx` (consigne avant le départ, départ à « Commencer », « Arrêter » retiré) et
+   `src/components/RespirationGuidee.tsx` (bouton de fin dans la feuille ; voir « À rattacher »).*
+   Remarque : aucune.
+4. **Les listes à cocher : place nette, routine, mains et bouche, anti-ennui** (S11) — *l'ajout juste
+   au-dessus du champ, les suggestions hors du champ.* Une idée ajoutée devient une case de la liste,
+   cochée, suivie de « (mon idée) », placée juste au-dessus du champ d'ajout, qui reste à l'écran ;
+   le champ et « Ajouter » passent à la ligne plutôt que de dépasser la colonne. Routine : sous chaque
+   rituel, la suggestion se lit en entier (« Idée · … »), avec « Reprendre cette idée » qui la recopie
+   dans le champ ; le champ (« Ce que je change… ») est vide, à 16 px. Noms de famille à 14 px ; le
+   compteur « n / 10 choisis » de l'anti-ennui reste visible en haut. Règle D8, D10, D14, D27, D28,
+   D37. *Coût : variante patient du composant (`OutilChecklist.tsx` : place de l'ajout, suggestions
+   hors du champ).* Remarque : aucune.
+5. **Les outils où l'on écrit : plans « si… alors », journal, phrase de refus, plan de secours**
+   (S11) — *chaque outil mène quelque part.* Plans : le « SI » arrive prérempli avec la situation
+   d'où l'on vient ; « Mes plans (n) » en haut, où le nouveau plan se voit ; « Ajouter ce plan »
+   désactivé en a l'air (règle de la planche 8) et dit dessous ce qui manque : « Choisissez d'abord
+   une parade. » (dessiné), ou « Choisissez d'abord une situation. » quand c'est le « SI » qui manque
+   (piste de la revue, D31). Plan de secours : l'encart « Tabac Info Service » et son bouton
+   « Appeler le 39 89 » (`tel:`, sur une ligne) ; sous « Mes raisons », les raisons notées dans Mes
+   motivations (lues, jamais écrites), sinon « Aucune raison notée pour l'instant. », et le bouton
+   « Ouvrir Mes motivations › ». Journal : « Ouvrir mon carnet » arrive dans Mon parcours **au
+   carnet**, « Noter une cigarette » visible (voir « À rattacher »). Pastilles des plans et phrases de
+   refus à 14 px. Règle D10, D12, D29, D31, D32, D38. *Coût : variante patient du composant
+   (`PlansSiAlors.tsx` : SI prérempli, liste en haut ; `PlanSecours.tsx` : raisons et bouton vers Mes
+   motivations) + habillage seul (journal : défilement) + apparence de l'outil dans l'app (bouton
+   désactivé, numéro, tailles).* Remarque : aucune.
+6. **La tirelire et Mes motivations** (S11) — *les chiffres de la personne, ou des champs vides.* La
+   tirelire n'affiche jamais un chiffre que la personne n'a pas donné. Valeurs de départ, dans cet
+   ordre : celles que la tirelire a déjà enregistrées ; sinon celles de Mon objectif — cigarettes par
+   jour : `cigarettesParJourAvant()` (`src/patient/objectif/regles.ts`), prix et contenu du paquet :
+   `prixPaquet`, `cigsParPaquet` — avec la ligne « Repris de Mon objectif » au-dessus des compteurs,
+   qui restent modifiables (le « · modifier » de la planche, ce sont eux : aucun écran de plus) ; sinon
+   des champs vides (« Combien par jour ? », « En euros »), les quatre résultats en « — » et « Entrez
+   vos chiffres pour voir la somme. ». Ce que la tirelire enregistre ne change pas, et elle n'écrit
+   jamais dans Mon objectif. Le « + » des cigarettes ajoute une cigarette entière ; résultats en deux
+   sur deux ; libellés sans transparence. Mes motivations : les deux curseurs prennent l'aspect du
+   curseur d'envie ; non réglé, un curseur n'a ni pouce ni piste remplie, avec « À régler : touchez la
+   piste » ; marges de 16 px ; raisons en cartes cochables ; « + Une autre raison » entier à 360 px.
+   Règle D11, D34, D35, D36, D41, D45. *Coût : variante patient du composant (`Tirelire.tsx` : valeurs
+   de départ reçues de l'app, pas d'une demi-cigarette) + apparence de l'outil dans l'app (résultats,
+   libellés) + habillage seul (Mes motivations).* Remarque : aucune.
+7. **La racine de Mes outils et l'écran d'une situation** (S11, dans `src/patient/situations/` et
+   `src/patient/envie/`) — *les situations d'abord, « Pour vous » replié en mode envie ; l'outil et son
+   bouton dans le premier écran.* En mode envie, sous le curseur, « Pour vous » tient en une ligne
+   repliée (« Pour vous · n outils › ») qui s'ouvre au toucher, puis la question des situations et les
+   situations ; hors mode envie, la racine ne change pas. Sur une situation, la carte du premier outil
+   porte « ▶ Démarrer » sous son titre, dans le premier écran, puis son principe et « Comment faire
+   ⌄ » ; dessous, « Autres idées pour cette situation » en liste verticale de titres entiers à 14 px.
+   La carte « Traiter le manque — les substituts » mène au guide des substituts de Comprendre (voir
+   « À rattacher ») ; la piste du curseur d'envie va d'un bout à l'autre de son échelle ; les images
+   d'outils ont un texte alternatif vide (le titre est écrit à côté). Règle D5, D6, D10, D13 (en
+   partie), D39, D40. *Coût : habillage seul.* Remarque : aucune. La planche montre l'outil qui agit
+   tout de suite en tête (sur Stress, « Respirer pour redescendre » avant les plans), mais en renvoie
+   la règle « à vos choix », qui ne l'ont pas écrite : l'ordre des outils ne change pas (D7, liste
+   ci-dessous).
+8. **Boutons et cartes** (règles posées par S9, appliquées par S9 et S11) — *règles propres aux écrans
+   d'outils* (Mes outils et ses outils, nulle part ailleurs) : **bouton qui compte** plein, couleur de
+   navigation, ≥ 44 px, texte 16 px ; **bouton de sortie** en contour ou lien, jamais plein, à
+   l'opposé du bouton qui compte ; **bouton désactivé** pâle, sans ombre, avec la phrase qui dit quoi
+   faire ; **bouton d'appel** plein, « Appeler le 39 89 », sur une ligne, le numéro restant écrit ;
+   **pastille et petit texte** : texte foncé sur fond pâle (contraste ≥ 4,5 : 1), aucune transparence,
+   ≥ 14 px (pastilles « Signes physiques du manque » comprises). Aujourd'hui, Comprendre, Mon
+   parcours, le compagnon et la consultation ne changent pas ; aucune ligne de `src/styles/global.css`
+   n'est modifiée. Règle D2, D10, D11, D12, D31. *Coût : habillage seul + apparence de l'outil dans
+   l'app (une feuille propre aux écrans d'outils).* Remarque : aucune.
+
+**Outils dont la structure change** — ils demandent une variante patient, c'est-à-dire une prop
+optionnelle du composant partagé, à défaut inchangé : le « 4D » (`VagueCraving.tsx`, S9) ; Bouger et
+Surfer (`MinuteurGuide.tsx`, S11) ; Respirer (`src/components/RespirationGuidee.tsx`, S11, voir « À
+rattacher ») ; les quatre listes à cocher (`OutilChecklist.tsx`, S11) ; les plans « si… alors »
+(`PlansSiAlors.tsx`, S11) ; le plan de secours (`PlanSecours.tsx`, S11) ; la tirelire
+(`Tirelire.tsx`, S11). Les autres (journal, phrase de refus, substituts, Mes motivations) ne changent
+que d'habillage ou d'apparence.
+
+**À rattacher par l'orchestrateur** — trois choix que la zone d'aucune session ne permet de coder
+(sans rattachement, S11 code le reste de sa planche et les liste à son bilan) :
+- **Respiration, fin dans la feuille (D24, bloquant)** : `src/components/RespirationGuidee.tsx` ne
+  reçoit que `onClose` et `dureeSeconde` ; le bouton de fin demande une prop optionnelle (défaut :
+  rendu d'avant, consultation inchangée). Ce fichier est hors de la zone de S11, dont la fiche dit
+  « aucune modification ». Issue proposée : zone de S11 étendue à ce fichier.
+- **Journal, arrivée au carnet (D29)** : Mon parcours s'ouvre aujourd'hui en haut
+  (`src/patient/PatientApp.tsx`, `window.scrollTo(0, 0)`). Y arriver au carnet demande
+  `PatientApp.tsx` (à S12 dans la même vague) ou `src/patient/carnet/` / `src/patient/espaces/`, que
+  la preuve de S11 veut inchangés.
+- **Substituts, renvoi au guide de Comprendre (D39)** : `onNavigate` de `PatientSituations` ne connaît
+  que le carnet ; le renvoi demande un rappel câblé dans `PatientApp.tsx` — même cas que D29.
+
+**En attente (outils)** — **le rythme de la Respiration à l'ouverture, dans l'app** (D25). La planche
+3-A l'ouvre sur 4-7-8, le rythme que décrivent ses textes (la fiche, la consigne, le plan « je respire
+(4-7-8) »), avec ce revers : plus exigeant (retenir 7 secondes) pour qui est essoufflé ou très tendu.
+Le dépôt des choix le note « non tranché : un choix de contenu, pas de forme ». Issues : (i) 4-7-8
+par défaut dans l'app, comme dessiné ; (ii) garder 5 s / 5 s et reprendre les textes qui annoncent
+4-7-8 (un texte à valider). Tant que ce n'est pas tranché, S11 ne change pas le rythme par défaut
+(5 s / 5 s, l'existant) et D25 reste ouvert ; le bouton de fin (D24) se code sans attendre.
+
+**Défauts de la revue non traités par la maquette** — ils restent au backlog ; S16 les verse dans
+`TASKS.md` :
+- **D7** — l'ordre des outils d'une situation (l'outil qui agit tout de suite en tête) : montré sur
+  Stress, règle non écrite (planche 7) ; décision de contenu selon la revue.
+- **D42** — la consigne du test de Horn reprise du papier (« Entourez le chiffre… ») : texte à
+  réécrire pour l'écran, à valider à part (planche 7).
+- **D43** — l'accusé « Merci, c'est noté. » en bas de la racine : la planche dit « à sa place » sans
+  dire où ; l'accusé remplace déjà la question, et son composant
+  (`src/patient/questions/QuestionRepartie.tsx`) n'est dans la zone d'aucune session.
+- **D44** — « Ce que j'ai remarqué » : les trois amorces ne donnent pas le focus au champ (exclu par la
+  maquette, mineur).
+- **D13, en partie** — des images allégées : de nouveaux fichiers sous `public/illustrations/tabac/`,
+  hors de toute zone (le texte alternatif vide, lui, est traité planche 7).
+- **D25**, tant que le rythme par défaut n'est pas tranché (ci-dessus).
+- **Constat annexe** de la revue : « Mes données » dit effacer « le carnet, les outils et la
+  récompense » alors qu'il efface aussi progression, motivations et réponses (hors écrans d'outils).
 
 **Le compagnon est codé (plan P10, 2026-12-12).** Sur Aujourd'hui, une carte propose de le choisir
 parmi six (jamais imposé : « Plus tard » range le choix dans Mon parcours) ; choisi, il se tient en
@@ -208,33 +364,3 @@ facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus 
 - Nom et adresse définitifs : avant diffusion.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.
-
-## Choix de maquette des outils — vague 4 du plan P11, 2026-12-12 (Thibault)
-
-Texte rendu par le bouton « Copier mes choix » de la maquette `design/maquettes/outils-patient.html`,
-déposé tel quel. À intégrer au corps du brief par la session S8 ; rien ci-dessous n'est encore reporté.
-Les huit planches sont en variante A, sans remarque.
-
-- **Planche 1. Le cadre commun d'un outil** — A. Retour en haut, « J'ai terminé » en pied fixe.
-  Coût : habillage seul + apparence de l'outil dans l'app (« Retour aux outils » et « Fermer » masqués).
-- **Planche 2. Le « 4D »** — A. Un seul départ : l'outil s'ouvre sur l'exercice lancé.
-  Coût : variante patient du composant (structure changée) : l'écran de repos est sauté dans l'app.
-- **Planche 3. Les minuteurs guidés (Bouger, Surfer, Respirer)** — A. Consigne d'abord, un seul départ,
-  une fin dans la feuille. Coût : variante patient du composant (structure changée) : minuteur guidé
-  et respiration.
-- **Planche 4. Les listes à cocher (place nette, routine, mains et bouche, anti-ennui)** — A. L'ajout
-  juste au-dessus du champ, les suggestions hors du champ. Coût : variante patient du composant
-  (structure changée) : la liste à cocher.
-- **Planche 5. Les outils où l'on écrit (plans « si… alors », journal, phrase de refus, plan de secours)**
-  — A. Chaque outil mène quelque part. Coût : variante patient du composant (plans « si… alors », plan
-  de secours) + habillage seul (journal) + apparence de l'outil dans l'app.
-- **Planche 6. La tirelire et Mes motivations** — A. Les chiffres de la personne, ou des champs vides.
-  Coût : variante patient du composant (tirelire : valeurs de départ lues dans l'app) + apparence de
-  l'outil dans l'app + habillage seul (Mes motivations).
-- **Planche 7. La racine de Mes outils et l'écran d'une situation** — A. Les situations d'abord,
-  « Pour vous » replié en mode envie ; l'outil et son bouton dans le premier écran. Coût : habillage seul.
-- **Planche 8. Boutons et cartes** — A. Règles propres aux écrans d'outils. Coût : habillage seul +
-  apparence de l'outil dans l'app ; aucune ligne de style commune modifiée.
-
-Non tranché par ces choix : le rythme de respiration par défaut que propose la variante 3-A (4-7-8),
-qui est un choix de contenu et non de forme.
