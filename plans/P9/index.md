@@ -43,7 +43,7 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 - **Vague 6 — remédiation de S4 (ajoutée le 2026-12-12)** : S6 (après S5).
   *Pourquoi maintenant* : Thibault a vu, sur la maquette republiée, le sol et les racines de la plante onduler avec elle ; la corriger avant son jugement lui évite de juger un défaut connu.
   - **S6** — Seule la tige de la plante ondule depuis son pied ; le sol, la terre en coupe et les racines restent fixes, pour les deux plantes à tous les niveaux. L'être vivant et la forme ne changent pas.
-- **Vague 7 — validation-humaine** : S7 (après S6).
+- **Vague 7 — validation-humaine · validée** : S7 (après S6).
   *Pourquoi maintenant* : la maquette corrigée est ce que Thibault juge ; le jugement des neuf choix et des mouvements (`docs/patient/VALIDATION.md`, bloc P9) se rend à l'arrêt de cette vague, avant toute suite.
   - **S7** — La maquette corrigée est republiée au même lien, et le brief en donne la date. Thibault l'ouvre, regarde chaque famille bouger, et rend son jugement dans `docs/patient/VALIDATION.md`.
 - **Vague 8 — clôture** : contexte (`STATUS.md`, `TASKS.md`, `VALIDATION.md`) et push. Pas de commits de code à rattraper : chaque session a commité les siens.
