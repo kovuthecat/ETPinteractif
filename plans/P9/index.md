@@ -19,6 +19,8 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 | [S3](S3.md) | T3 | Republication en Artifact et lien dans le brief | Sonnet | medium | — | S2 | `docs/patient/BRIEF.md` | [x] |
 | [S4](S4.md) | T4 | Animations passives propres à chaque famille | Opus | high | — | S2 | `design/maquettes/compagnon.html` | [x] 2026-12-12 |
 | [S5](S5.md) | T5 | Republication de la maquette corrigée et lien dans le brief | Sonnet | medium | — | S4 | `docs/patient/BRIEF.md` | [x] 2026-12-12 |
+| [S6](S6.md) | T6 | La plante ondule seule : le sol et les racines restent fixes | Opus | high | — | S4 | `design/maquettes/compagnon.html` | [ ] |
+| [S7](S7.md) | T7 | Republication de la maquette corrigée une seconde fois | Sonnet | medium | — | S6 | `docs/patient/BRIEF.md` | [ ] |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
@@ -35,7 +37,13 @@ Appliquer à la maquette `design/maquettes/compagnon.html` les neuf choix tranch
 - **Vague 4 — remédiation de S2 (ajoutée le 2026-12-12)** : S4 (après S3).
   *Pourquoi maintenant* : Thibault a demandé, en regardant la maquette republiée, une animation propre à chaque famille au lieu d'un mouvement commun ; la corriger avant son jugement lui évite de juger un rendu qui va changer.
   - **S4** — L'être vivant respire et se balance à peine, la plante oscille depuis sa base, la forme pulse sans bouger d'ensemble ; chaque famille a son mouvement, et le texte de la page le dit. Les gens qui préfèrent moins de mouvement voient toujours un compagnon immobile.
-- **Vague 5 — validation-humaine** : S5 (après S4).
+- **Vague 5** : S5 (après S4).
+  *Pourquoi maintenant* : la maquette corrigée doit être publiée pour que Thibault la voie ; c'est en la regardant qu'il a signalé le défaut corrigé à la vague 6.
+  - **S5** — La maquette corrigée est republiée au même lien, et le brief en donne la date.
+- **Vague 6 — remédiation de S4 (ajoutée le 2026-12-12)** : S6 (après S5).
+  *Pourquoi maintenant* : Thibault a vu, sur la maquette republiée, le sol et les racines de la plante onduler avec elle ; la corriger avant son jugement lui évite de juger un défaut connu.
+  - **S6** — Seule la tige de la plante ondule depuis son pied ; le sol, la terre en coupe et les racines restent fixes, pour les deux plantes à tous les niveaux. L'être vivant et la forme ne changent pas.
+- **Vague 7 — validation-humaine** : S7 (après S6).
   *Pourquoi maintenant* : la maquette corrigée est ce que Thibault juge ; le jugement des neuf choix et des mouvements (`docs/patient/VALIDATION.md`, bloc P9) se rend à l'arrêt de cette vague, avant toute suite.
-  - **S5** — La maquette corrigée est republiée au même lien, et le brief en donne la date. Thibault l'ouvre, regarde chaque famille bouger, et rend son jugement dans `docs/patient/VALIDATION.md`.
-- **Vague 6 — clôture** : contexte (`STATUS.md`, `TASKS.md`, `VALIDATION.md`) et push. Pas de commits de code à rattraper : chaque session a commité les siens.
+  - **S7** — La maquette corrigée est republiée au même lien, et le brief en donne la date. Thibault l'ouvre, regarde chaque famille bouger, et rend son jugement dans `docs/patient/VALIDATION.md`.
+- **Vague 8 — clôture** : contexte (`STATUS.md`, `TASKS.md`, `VALIDATION.md`) et push. Pas de commits de code à rattraper : chaque session a commité les siens.

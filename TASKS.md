@@ -54,6 +54,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - App patient, maquette du compagnon : republication en Artifact, lien au brief (P9, dépend de P8) · → plans/P9/S3.md
 - App patient, maquette du compagnon : animations passives propres à chaque famille (P9, remédiation de S2) · → plans/P9/S4.md
 - App patient, maquette du compagnon : republication corrigée, lien et date au brief (P9) · → plans/P9/S5.md
+- App patient, maquette du compagnon : seule la tige de la plante ondule, sol et racines fixes (P9, remédiation de S4) · → plans/P9/S6.md
+- App patient, maquette du compagnon : seconde republication, lien et date au brief (P9) · → plans/P9/S7.md
 - [ ] App patient, compagnon qui évolue avec les niveaux : plan du code, une fois la maquette de P8 choisie (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`) · modèle: Opus, effort: high
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
