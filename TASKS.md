@@ -55,6 +55,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] `design/maquettes/compagnon.html` l. 268-274 : le commentaire d'en-tête du bloc des animations a une ligne plus longue que les autres après réécriture ; cosmétique · modèle: Sonnet, effort: low
 
 ## Backlog (Phases suivantes — non cadré)
-- App patient, compagnon : plans P8 et P9 (maquette) et P10 (codé dans l'app) clos (2026-12-12) → `plans/P8/index.md`, `plans/P9/index.md`, `plans/P10/index.md`
+- App patient, « 4D », outils refaits, L4 et suggestions (plan P11) — preuve · → plans/P11/S1.md · → plans/P11/S2.md · revue des outils · → plans/P11/S3.md · doc d'autorité et réponses G1 · → plans/P11/S4.md · → plans/P11/S5.md · maquettes et choix · → plans/P11/S6.md · → plans/P11/S7.md · → plans/P11/S8.md · outils et « 4D » · → plans/P11/S9.md · → plans/P11/S11.md · dossiers et quiz · → plans/P11/S10.md · → plans/P11/S12.md · → plans/P11/S13.md · → plans/P11/S14.md · suggestions · → plans/P11/S15.md · passe d'ensemble · → plans/P11/S16.md — plans P8 à P10 (compagnon) clos (2026-12-12) → `plans/P10/index.md`
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
