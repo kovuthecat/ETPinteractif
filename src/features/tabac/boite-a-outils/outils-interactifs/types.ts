@@ -36,6 +36,13 @@ export interface OutilInteractifProps {
   contexte?: OutilContexte;
   /** retour à la liste / fermeture overlay. */
   onClose: () => void;
+  /**
+   * Forme de l'app patient (P11/S11 ; `docs/patient/BRIEF.md`, planches 3 à 6 des outils) : posée
+   * par `PatientSituations` seulement. Absente (consultation) : le rendu d'avant, à l'octet près
+   * (`renduConsultation.test.tsx`). L'aspect propre à l'app vient de l'app, par des attributs
+   * `data-…` que seule cette forme pose.
+   */
+  formeApp?: boolean;
 }
 
 export type OutilInteractifComponent = ComponentType<OutilInteractifProps>;

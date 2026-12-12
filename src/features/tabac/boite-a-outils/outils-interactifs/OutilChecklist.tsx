@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ChevronLeft, Plus, X } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
@@ -34,13 +34,14 @@ interface PaireState {
   substitution: string;
 }
 
-function initPaireStates(paires: ChecklistPaire[], saved: string[]): PaireState[] {
+function initPaireStates(paires: ChecklistPaire[], saved: string[], formeApp: boolean): PaireState[] {
   return paires.map((p) => {
     const prefixe = `${p.rituel} → `;
     const ligne = saved.find((s) => s.startsWith(prefixe));
+    // Forme de l'app (planche 4-A) : le champ part vide, la suggestion se lit à côté.
     return ligne
       ? { actif: true, substitution: ligne.slice(prefixe.length) }
-      : { actif: false, substitution: p.suggestion };
+      : { actif: false, substitution: formeApp ? '' : p.suggestion };
   });
 }
 
@@ -53,7 +54,10 @@ function initCustom(data: ChecklistData, saved: string[]): string[] {
   return saved.filter((s) => !suggested.includes(s));
 }
 
-export default function OutilChecklist({ outil, store, onClose }: OutilInteractifProps) {
+export default function OutilChecklist({ outil, store, onClose, formeApp = false }: OutilInteractifProps) {
+  // Attribut `data-liste` posé dans la forme de l'app seulement : la consultation n'en voit rien.
+  const app = (nom: string) => (formeApp ? { 'data-liste': nom } : undefined);
+  const champAjoutRef = useRef<HTMLInputElement>(null);
   const data = isChecklistInteractifId(outil.interactif) ? CHECKLISTS[outil.interactif] : undefined;
   const [saved] = useState(() => store.get(outil.id));
 
@@ -62,7 +66,7 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
     () => new Set(saved.filter((s) => suggestedItems.includes(s))),
   );
   const [paireStates, setPaireStates] = useState<PaireState[]>(() =>
-    data?.paires ? initPaireStates(data.paires, saved) : [],
+    data?.paires ? initPaireStates(data.paires, saved, formeApp) : [],
   );
   const [custom, setCustom] = useState<string[]>(() => (data ? initCustom(data, saved) : []));
   const [nouvel, setNouvel] = useState('');
@@ -105,7 +109,10 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
   }
 
   function editSubstitution(index: number, value: string) {
-    const next = paireStates.map((s, i) => (i === index ? { ...s, substitution: value } : s));
+    // Forme de l'app : la ligne est retenue dès que le champ dit quelque chose (pas de case à cocher).
+    const next = paireStates.map((s, i) =>
+      i === index ? { ...s, substitution: value, actif: formeApp ? value.trim() !== '' : s.actif } : s,
+    );
     setPaireStates(next);
     persist(checked, next, custom);
   }
@@ -118,6 +125,8 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
     setCustom(next);
     persist(checked, paireStates, next);
     setNouvel('');
+    // Forme de l'app : le champ reste à l'écran, prêt pour une autre idée (D27).
+    if (formeApp) champAjoutRef.current?.focus();
   }
 
   function retirerCustom(index: number) {
@@ -140,7 +149,7 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
       </div>
 
       {data.cible && (
-        <p className={styles.progression}>
+        <p className={styles.progression} {...app('compteur')}>
           {totalChoisis} / {data.cible} choisis
         </p>
       )}
@@ -149,7 +158,9 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
         <div className={styles.groupes}>
           {data.groupes.map((groupe) => (
             <div key={groupe.label} className={`${styles.groupe} card`}>
-              <span className={styles.groupeLabel}>{groupe.label}</span>
+              <span className={styles.groupeLabel} {...app('famille')}>
+                {groupe.label}
+              </span>
               <div className={styles.itemsList}>
                 {groupe.items.map((item) => (
                   <label key={item} className={styles.item}>
@@ -176,7 +187,7 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
         </div>
       )}
 
-      {data.paires && (
+      {data.paires && !formeApp && (
         <div className={styles.paires}>
           {data.paires.map((paire, index) => {
             const state = paireStates[index] as PaireState | undefined;
@@ -204,7 +215,44 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
         </div>
       )}
 
-      {custom.length > 0 && (
+      {/* Forme de l'app (planche 4-A) : la suggestion se lit en entier sous le rituel, hors du champ ;
+          le champ est à la personne, « Reprendre cette idée » y recopie la suggestion. */}
+      {data.paires && formeApp && (
+        <div className={styles.paires}>
+          {data.paires.map((paire, index) => {
+            const substitution = paireStates[index]?.substitution ?? '';
+            return (
+              <div key={paire.rituel} className={`${styles.paire} card`} {...app('rituel')}>
+                <p className={styles.paireRituel}>{paire.rituel}</p>
+                <p {...app('idee')}>
+                  <b>Idée</b> · {paire.suggestion}
+                </p>
+                {substitution.trim() === '' && (
+                  <button
+                    type="button"
+                    {...app('reprendre')}
+                    onClick={() => editSubstitution(index, paire.suggestion)}
+                    aria-label={`Reprendre cette idée pour : ${paire.rituel}`}
+                  >
+                    Reprendre cette idée
+                  </button>
+                )}
+                <input
+                  type="text"
+                  className={styles.paireInput}
+                  {...app('champ')}
+                  value={substitution}
+                  placeholder="Ce que je change…"
+                  onChange={(e) => editSubstitution(index, e.target.value)}
+                  aria-label={`Ma substitution pour : ${paire.rituel}`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {custom.length > 0 && !formeApp && (
         <div className={styles.customList}>
           {custom.map((item, index) => (
             <div key={`${item}-${index}`} className={styles.customItem}>
@@ -222,10 +270,29 @@ export default function OutilChecklist({ outil, store, onClose }: OutilInteracti
         </div>
       )}
 
+      {/* Forme de l'app (planche 4-A) : une idée ajoutée est une case de la liste, cochée, suivie de
+          « (mon idée) », juste au-dessus du champ d'ajout ; la décocher la retire. */}
+      {custom.length > 0 && formeApp && (
+        <div className={`${styles.itemsCard} card`} {...app('idees')}>
+          <div className={styles.itemsList}>
+            {custom.map((item, index) => (
+              <label key={`${item}-${index}`} className={styles.item}>
+                <input type="checkbox" checked onChange={() => retirerCustom(index)} />
+                <span>
+                  {item} <span {...app('mienne')}>(mon idée)</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+
       {data.ajoutLibre && (
-        <form className={styles.ajoutForm} onSubmit={ajouterLibre}>
+        <form className={styles.ajoutForm} onSubmit={ajouterLibre} {...app('ajout')}>
           <input
             type="text"
+            ref={champAjoutRef}
+            {...app('champ')}
             className={styles.ajoutInput}
             placeholder="Ajouter mon idée…"
             value={nouvel}

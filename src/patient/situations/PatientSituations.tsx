@@ -389,6 +389,7 @@ export default function PatientSituations({
               store={patientStore}
               contexte={{ situationsActives: situation ? [situation] : [] }}
               onClose={fermer}
+              formeApp
             />
           </>
         ),
@@ -403,6 +404,7 @@ export default function PatientSituations({
           store={patientStore}
           contexte={{ situationsActives: situation ? [situation] : [] }}
           onClose={fermer}
+          formeApp
         />,
       );
     }

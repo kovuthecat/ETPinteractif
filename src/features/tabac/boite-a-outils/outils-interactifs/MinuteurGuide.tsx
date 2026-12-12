@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Play } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
 import { MINUTEURS, type EtapeMinuteur, type MinuteurOutilId } from './data/minuteurs';
 import styles from './MinuteurGuide.module.css';
@@ -37,11 +37,16 @@ function etapeCourante(etapes: EtapeMinuteur[] | undefined, elapsedSec: number):
  * horloge mm:ss, phases idle/active/done) sans modifier ce fichier. Aucune persistance : le
  * `store` injecté n'est pas utilisé ici (rien à mémoriser d'une session à l'autre).
  */
-export default function MinuteurGuide({ outil, onClose }: OutilInteractifProps) {
+export default function MinuteurGuide({ outil, onClose, formeApp = false }: OutilInteractifProps) {
   const def = isMinuteurOutilId(outil.interactif) ? MINUTEURS[outil.interactif] : undefined;
   const dureeSec = def?.dureeSec ?? 0;
+  // Forme de l'app (P11/S11, planche 3-A) : « Surfer sur l'envie » n'a qu'un départ — le « Commencer »
+  // de l'écran « nommer d'abord » (habillage patient) ; le minuteur part donc au montage.
+  const departDirect = formeApp && outil.interactif === 'surfer' && def !== undefined;
+  // Attribut `data-outil` posé dans la forme de l'app seulement : la consultation n'en voit rien.
+  const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
 
-  const [phase, setPhase] = useState<Phase>('idle');
+  const [phase, setPhase] = useState<Phase>(departDirect ? 'active' : 'idle');
   const [timeLeft, setTimeLeft] = useState(dureeSec);
   // Pause (S6, plans/recette-outils-2026-08) : une interruption (appel, quelqu'un qui parle)
   // ne doit plus obliger à repartir de zéro sur un minuteur de 10 min. `paused` ne coexiste
@@ -51,9 +56,12 @@ export default function MinuteurGuide({ outil, onClose }: OutilInteractifProps) 
   const intervalRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (departDirect) scheduleTick();
     return () => {
       if (intervalRef.current !== null) clearInterval(intervalRef.current);
+      intervalRef.current = null;
     };
+    // Montage seulement : `formeApp` ne change pas pendant la vie de l'outil.
   }, []);
 
   function scheduleTick() {
@@ -125,15 +133,28 @@ export default function MinuteurGuide({ outil, onClose }: OutilInteractifProps) 
         <ChevronLeft aria-hidden="true" /> Retour aux outils
       </button>
 
-      <p className={styles.intro}>{outil.principe}</p>
+      {/* Forme de l'app : le principe vient sous le bouton de départ, et seulement avant le départ. */}
+      {!formeApp && <p className={styles.intro}>{outil.principe}</p>}
 
-      {phase === 'idle' && (
+      {phase === 'idle' && !formeApp && (
         <div className={`${styles.centerCard} card`}>
           <p className={styles.centerTitle}>{outil.titre}</p>
           <button type="button" className="btn btn--primary" onClick={start}>
             Démarrer
           </button>
           <p className={styles.centerHint}>Durée : {formatClock(dureeSec)}</p>
+        </div>
+      )}
+
+      {/* Forme de l'app (planche 3-A) : la consigne d'abord, puis un seul bouton, la durée dedans. */}
+      {phase === 'idle' && formeApp && (
+        <div data-outil="depart">
+          {def.rappel && <p data-outil="consigne">{def.rappel}</p>}
+          <button type="button" className="btn btn--primary" onClick={start}>
+            <Play size={16} aria-hidden="true" />
+            Démarrer · {formatClock(dureeSec)}
+          </button>
+          <p data-outil="principe">{outil.principe}</p>
         </div>
       )}
 
@@ -162,9 +183,12 @@ export default function MinuteurGuide({ outil, onClose }: OutilInteractifProps) 
                 Pause
               </button>
             )}
-            <button type="button" className="btn btn--ghost" onClick={reset}>
-              Arrêter
-            </button>
+            {/* Forme de l'app : « Arrêter » remet à zéro sans confirmation (D23) ; « Retour » sort. */}
+            {!formeApp && (
+              <button type="button" className="btn btn--ghost" onClick={reset}>
+                Arrêter
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -172,7 +196,9 @@ export default function MinuteurGuide({ outil, onClose }: OutilInteractifProps) 
       {phase === 'done' && (
         <div className={`${styles.centerCard} card`}>
           <p className={styles.doneTitle}>C'est terminé.</p>
-          <p className={styles.doneText}>{def.clotureTexte}</p>
+          <p className={styles.doneText} {...app('lisible')}>
+            {def.clotureTexte}
+          </p>
           <button type="button" className="btn btn--primary" onClick={reset}>
             Recommencer
           </button>

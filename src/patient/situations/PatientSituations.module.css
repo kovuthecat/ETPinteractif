@@ -708,3 +708,119 @@
 :global(.fiche-sheet:has([data-carte-app]) footer > :not(.fiche-filrouge)) {
   display: none;
 }
+
+/* ============================================================================================
+   Outils refaits (P11/S11 ; docs/patient/BRIEF.md, planches 3 à 6 des outils).
+   Les composants partagés posent un attribut `data-outil` ou `data-liste` dans leur forme de l'app
+   (`formeApp`) seulement : la consultation n'en voit rien, et aucune ligne d'un CSS module de
+   `src/features/` ni de `global.css` ne change.
+   ============================================================================================ */
+
+/* Petits textes des outils partagés : aucune transparence (D11) — le texte de la maquette, lisible. */
+.portee [data-outil='lisible'] {
+  opacity: 1;
+  color: var(--color-text-soft);
+}
+
+/* --- Minuteurs guidés (planche 3-A) : la consigne d'abord, un seul bouton, la durée dedans --- */
+
+.portee [data-outil='depart'] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-md);
+}
+
+.portee [data-outil='consigne'] {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.portee [data-outil='depart'] .btn--primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.portee [data-outil='principe'] {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+/* --- Listes à cocher (planche 4-A) --- */
+
+/* Noms de famille : 14 px (D10). */
+.portee [data-liste='famille'] {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+/* Le compteur « n / 10 choisis » reste en haut de l'écran, sous la barre de l'outil (D37). */
+.portee [data-liste='compteur'] {
+  position: sticky;
+  top: 57px;
+  z-index: 4;
+  margin: 0;
+  padding: 8px 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+}
+
+/* Le champ d'ajout et son bouton passent à la ligne plutôt que de dépasser la colonne (D8) ; 16 px (D14). */
+.portee [data-liste='ajout'] {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.portee [data-liste='champ'] {
+  flex: 1 1 200px;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.portee [data-liste='mienne'] {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+/* Routine : la suggestion se lit en entier, au-dessus d'un champ à soi. */
+.portee [data-liste='rituel'] {
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.portee [data-liste='idee'] {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+}
+
+.portee [data-liste='idee'] b {
+  color: var(--color-text);
+}
+
+.portee [data-liste='reprendre'] {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.portee [data-liste='reprendre']:focus-visible,
+.portee [data-liste='champ']:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
