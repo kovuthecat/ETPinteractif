@@ -1,11 +1,18 @@
 import { describe, it, expect } from 'vitest';
+import { DOSSIERS } from '../../content/tabac/dossiers';
 import { OUTILS } from '../../content/tabac/outils';
+import { FICHES } from '../compagnon/fiches';
 import { itemsDuTest, trouverItem, type Item, type Valeurs } from './banque';
 import {
   ORDRE_QUESTIONS,
+  ORDRE_SUGGESTIONS,
+  REGLES,
+  dossiersMisEnAvant,
+  fichesMisesEnAvant,
   itemsManquants,
   observations,
   outilsMisEnAvant,
+  type Observation,
   passationComplete,
   prochaineQuestion,
   recoder,
@@ -224,6 +231,107 @@ describe('outils mis en avant', () => {
     expect(liste.slice(0, 2)).toEqual(['outil-respiration', 'outil-routine']); // ordre d'origine de OUTILS
     const reste = OUTILS.map((o) => o.id).filter((id) => id !== 'outil-respiration' && id !== 'outil-routine');
     expect(liste.slice(2)).toEqual(reste);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Dossiers et fiches mis en avant (L4-apprendre.md §I, table validée en G1 du 2026-12-12)
+// ---------------------------------------------------------------------------------------
+
+describe('observations → dossiers (table du §I, Sug-1 à Sug-6)', () => {
+  const dossiersDe = (valeurs: Valeurs) => observations(valeurs).map((o) => [o.id, o.dossiers] as const);
+
+  it('chaque ligne de la table : une observation, un dossier', () => {
+    expect(dossiersDe({ 'cds-3': 10 })).toEqual([['delai-premiere-cigarette', ['nicotine-et-fumee']]]); // Sug-1
+    expect(dossiersDe({ 'horn-e': 0 })).toEqual([['horn-besoin-absolu', ['nicotine-et-fumee']]]); // Sug-2
+    expect(dossiersDe({ 'horn-f': 0 })).toEqual([['horn-habitude-acquise', ['pourquoi-si-dur']]]); // Sug-3
+    expect(dossiersDe({ 'horn-b': 0 })).toEqual([['horn-plaisir-du-geste', ['pourquoi-si-dur']]]); // Sug-4
+    expect(dossiersDe({ 'horn-d': 0 })).toEqual([['horn-anxiete-soutien', ['pourquoi-si-dur']]]); // Sug-5
+    expect(dossiersDe({ 'horn-c': 0 })).toEqual([['horn-relaxation', ['pourquoi-si-dur']]]); // Sug-6
+  });
+
+  it('aucun dossier pour la stimulation ni pour les restitutions (miroirs sans interprétation)', () => {
+    expect(dossiersDe({ 'horn-a': 0 })).toEqual([['horn-stimulation', []]]);
+    const miroirs = observations({ 'cds-1': 70, 'cds-2': 12, 'qmat-1': 0, 'qmat-2': 1, 'qmat-3': 2, 'qmat-4': 3 });
+    expect(miroirs).toHaveLength(6);
+    for (const o of miroirs) expect(o.dossiers, o.id).toEqual([]);
+  });
+
+  it('le dossier 3 n\'est lié à aucune observation (§I : mis en avant pour personne)', () => {
+    const tout: Valeurs = { ...cds('max'), ...horn(0), 'qmat-1': 3, 'qmat-2': 3, 'qmat-3': 3, 'qmat-4': 3 };
+    for (const o of observations(tout)) expect(o.dossiers, o.id).not.toContain('ce-que-l-arret-repare');
+    for (const r of REGLES) expect(r.dossiers, r.id).not.toContain('ce-que-l-arret-repare');
+  });
+
+  it('la table validée ne lie aucune fiche à une observation (§I ; « Forme arrêtée » §7)', () => {
+    for (const r of REGLES) expect(r.fiches, r.id).toEqual([]);
+    const tout: Valeurs = { ...cds('max'), ...horn(0), 'qmat-1': 3, 'qmat-2': 3, 'qmat-3': 3, 'qmat-4': 3 };
+    for (const o of observations(tout)) expect(o.fiches, o.id).toEqual([]);
+  });
+
+  it('l\'ordre de la table ne cite que des règles qui portent un dossier, et toutes', () => {
+    const avecDossier = REGLES.filter((r) => r.dossiers.length > 0).map((r) => r.id);
+    expect([...ORDRE_SUGGESTIONS].sort()).toEqual([...avecDossier].sort());
+    expect(ORDRE_SUGGESTIONS).toEqual([
+      'delai-premiere-cigarette', // Sug-1
+      'horn-besoin-absolu', // Sug-2
+      'horn-habitude-acquise', // Sug-3
+      'horn-plaisir-du-geste', // Sug-4
+      'horn-anxiete-soutien', // Sug-5
+      'horn-relaxation', // Sug-6
+    ]);
+  });
+});
+
+describe('dossiers mis en avant', () => {
+  const ids = (valeurs: Valeurs) => dossiersMisEnAvant(observations(valeurs)).map((d) => d.id);
+
+  it('sans observation : aucun dossier (jamais la liste entière)', () => {
+    expect(dossiersMisEnAvant([])).toEqual([]);
+    expect(ids({})).toEqual([]);
+    expect(ids({ 'horn-a': 0, 'cds-1': 50 })).toEqual([]);
+  });
+
+  it('ne rend que les liés, sans doublon', () => {
+    expect(ids({ 'horn-b': 0, 'horn-c': 0, 'horn-d': 0, 'horn-f': 0 })).toEqual(['pourquoi-si-dur']);
+    for (const d of dossiersMisEnAvant(observations(horn(0)))) expect(DOSSIERS).toContain(d);
+  });
+
+  it('dans l\'ordre de la table (Sug-1 d\'abord), pas dans celui des observations', () => {
+    // L'habitude (Sug-3) est observée AVANT le délai (Sug-1) dans `REGLES` : la table la fait passer après.
+    expect(observations({ 'horn-f': 0, 'cds-3': 10 }).map((o) => o.id)).toEqual([
+      'horn-habitude-acquise',
+      'delai-premiere-cigarette',
+    ]);
+    expect(ids({ 'horn-f': 0, 'cds-3': 10 })).toEqual(['nicotine-et-fumee', 'pourquoi-si-dur']);
+    expect(ids({ 'horn-b': 0, 'horn-e': 0 })).toEqual(['nicotine-et-fumee', 'pourquoi-si-dur']);
+  });
+
+  it('ignore un dossier absent du registre fourni', () => {
+    const sansLeDeux = DOSSIERS.filter((d) => d.id !== 'nicotine-et-fumee');
+    expect(dossiersMisEnAvant(observations({ 'horn-f': 0, 'cds-3': 10 }), sansLeDeux).map((d) => d.id)).toEqual([
+      'pourquoi-si-dur',
+    ]);
+  });
+});
+
+describe('fiches mises en avant', () => {
+  /** Une observation d'essai : la table validée n'en lie aucune à une fiche. */
+  const obs = (id: string, fiches: string[]): Observation => ({ id, texte: '', itemIds: [], outils: [], dossiers: [], fiches });
+
+  it('avec les observations réelles : aucune fiche (la table n\'en lie aucune)', () => {
+    expect(fichesMisesEnAvant([])).toEqual([]);
+    expect(fichesMisesEnAvant(observations({ ...cds('max'), ...horn(0) }))).toEqual([]);
+  });
+
+  it('ne rend que les liées, dans l\'ordre du registre, sans doublon', () => {
+    const liees = fichesMisesEnAvant([obs('x', ['fiche-confiance', 'fiche-envies-matin']), obs('y', ['fiche-envies-matin'])]);
+    expect(liees.map((f) => f.id)).toEqual(['fiche-envies-matin', 'fiche-confiance']);
+    for (const f of liees) expect(FICHES).toContain(f);
+  });
+
+  it('ignore une fiche inconnue', () => {
+    expect(fichesMisesEnAvant([obs('x', ['fiche-inconnue'])])).toEqual([]);
   });
 });
 

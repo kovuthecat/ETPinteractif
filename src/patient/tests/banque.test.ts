@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { DOSSIERS } from '../../content/tabac/dossiers';
 import { OUTILS } from '../../content/tabac/outils';
+import { FICHES } from '../compagnon/fiches';
 import { BANQUE, DIMENSIONS_HORN, itemsDuTest, trouverItem } from './banque';
 import { REGLES } from './moteur';
 
@@ -61,6 +63,19 @@ describe('banque : structure', () => {
     const cites = REGLES.flatMap((r) => r.outils);
     expect(cites.length).toBeGreaterThan(0);
     for (const id of cites) expect(ids.has(id)).toBe(true);
+  });
+
+  it('chaque dossier cité par REGLES existe dans DOSSIERS', () => {
+    const ids = new Set(DOSSIERS.map((d) => d.id));
+    const cites = REGLES.flatMap((r) => r.dossiers);
+    expect(cites.length).toBeGreaterThan(0);
+    for (const id of cites) expect(ids.has(id), id).toBe(true);
+  });
+
+  it('chaque fiche citée par REGLES existe dans FICHES', () => {
+    // La table validée (L4-apprendre.md §I) n'en cite aucune aujourd'hui : le test tient pour la suivante.
+    const ids = new Set(FICHES.map((f) => f.id));
+    for (const id of REGLES.flatMap((r) => r.fiches)) expect(ids.has(id), id).toBe(true);
   });
 
   it('chaque règle consulte des items qui existent', () => {

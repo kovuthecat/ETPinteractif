@@ -1,6 +1,6 @@
 /**
  * Moteur pur de L1 : recodage, score du CDS-12, sous-scores du Horn, observations tirées des
- * réponses, outils mis en avant, prochaine question à poser. Aucun accès au stockage ici.
+ * réponses, outils, dossiers et fiches mis en avant, prochaine question à poser. Aucun accès au stockage ici.
  *
  * Règles de fond (docs/patient/L1-se-comprendre.md §0, §2, §F) :
  *  - un score n'existe que pour une passation COMPLÈTE d'un test ; jamais d'imputation, jamais de
@@ -8,7 +8,9 @@
  *  - les observations (profil, suggestions) se tirent des RÉPONSES, jamais d'un score ;
  *  - aucun total pour le Q-MAT, aucun palier, aucun seuil d'interprétation.
  */
+import { DOSSIERS, type Dossier } from '../../content/tabac/dossiers';
 import { OUTILS, type Outil } from '../../content/tabac/outils';
+import { FICHES, type Fiche } from '../compagnon/fiches';
 import {
   DIMENSIONS_HORN,
   itemsDuTest,
@@ -139,6 +141,10 @@ export interface Observation {
   itemIds: string[];
   /** Identifiants d'outils (`OUTILS`) associés ; vide si aucune correspondance sourcée. */
   outils: string[];
+  /** Identifiants de dossiers (`DOSSIERS`) mis en avant ; vide si la table du §I n'en lie aucun. */
+  dossiers: string[];
+  /** Identifiants de fiches (`FICHES`) mises en avant ; vide si la table du §I n'en lie aucune. */
+  fiches: string[];
 }
 
 export interface Regle {
@@ -146,6 +152,10 @@ export interface Regle {
   /** Items consultés : la règle ne s'applique que si au moins une réponse admissible existe. */
   itemIds: string[];
   outils: string[];
+  /** Une ligne de la table des suggestions (L4-apprendre.md §I) = une valeur ici ; vide par défaut. */
+  dossiers: string[];
+  /** Même table ; elle ne lie aujourd'hui aucune fiche à une observation. Vide par défaut. */
+  fiches: string[];
   /** `null` : la règle ne s'applique pas aux réponses données. */
   appliquer: (valeurs: Valeurs) => { texte: string; itemIds: string[] } | null;
 }
@@ -153,12 +163,14 @@ export interface Regle {
 /** Indice de « Toujours » (0) et « Souvent » (1) dans les réponses du Horn. */
 const SOUVENT_OU_TOUJOURS = 1;
 
-function regleHorn(dimension: DimensionHorn, raison: string, outils: string[]): Regle {
+function regleHorn(dimension: DimensionHorn, raison: string, outils: string[], dossiers: string[] = []): Regle {
   const items = itemsDuTest('horn').filter((i) => i.dimension === dimension);
   return {
     id: `horn-${dimension}`,
     itemIds: items.map((i) => i.id),
     outils,
+    dossiers,
+    fiches: [],
     appliquer: (valeurs) => {
       const concernes = items.filter((i) => {
         const v = valeurs[i.id];
@@ -179,6 +191,9 @@ function regleReponseRestituee(id: string, outils: string[], texte: (v: number) 
     id: `restitution-${id}`,
     itemIds: [id],
     outils,
+    // Miroirs « sans interprétation » : leur lier une lecture serait les interpréter (§I).
+    dossiers: [],
+    fiches: [],
     appliquer: (valeurs) => {
       const v = valeurs[id];
       return valeurValide(item, v) ? { texte: texte(v), itemIds: [id] } : null;
@@ -192,28 +207,51 @@ function regleQmat(id: string): Regle {
 }
 
 /**
- * Table unique des règles réponse → observation → outils. Les correspondances Horn → outils sont
- * celles validées en G1 (L1-se-comprendre.md §B) ; Stimulation et Relaxation n'ont aucun outil
- * sourcé. Les textes d'observation sont de nous, jamais des formulations d'origine d'un test.
+ * Table unique des règles réponse → observation → outils, dossiers et fiches. Les correspondances
+ * Horn → outils sont celles validées en G1 (L1-se-comprendre.md §B) ; Stimulation et Relaxation
+ * n'ont aucun outil sourcé. Les textes d'observation sont de nous, jamais des formulations
+ * d'origine d'un test.
+ *
+ * Dossiers mis en avant : table du §I de `docs/patient/L4-apprendre.md` (« Lignes des dossiers —
+ * validées », G1 du 2026-12-12), recopiée ici ; une ligne = une valeur dans une règle, rien d'autre.
+ *
+ * | #     | Déclencheur (existant)                                         | Dossier mis en avant                     |
+ * | Sug-1 | `delai-premiere-cigarette` / `premiere-cigarette-tot` (≤ 30 min) | Dossier 2 — « Nicotine et fumée »        |
+ * | Sug-2 | `horn-besoin-absolu`                                           | Dossier 2 — « Nicotine et fumée »        |
+ * | Sug-3 | `horn-habitude-acquise` / `horn-habitude`                      | Dossier 1 — « Pourquoi c'est si dur »    |
+ * | Sug-4 | `horn-plaisir-du-geste`                                        | Dossier 1 — « Pourquoi c'est si dur »    |
+ * | Sug-5 | `horn-anxiete-soutien`                                         | Dossier 1 — « Pourquoi c'est si dur »    |
+ * | Sug-6 | `horn-relaxation`                                              | Dossier 1 — « Pourquoi c'est si dur »    |
+ * | Sug-7 | `confiance-basse` (confiance ≤ 3 sur 10)                       | Dossier 1 — « Pourquoi c'est si dur »    |
+ * | Sug-8 | `ecart-apres-arret` (exception existante, mêmes entrées)       | Dossier 4 — « Un écart, et après ? »     |
+ * | —     | `horn-stimulation`, `restitution-*`                            | aucun                                    |
+ * | —     | aucun déclencheur                                              | Dossier 3 — « Ce que l'arrêt répare »    |
+ *
+ * Sug-1 à Sug-6 vivent ici (Sug-1 et Sug-3 : sur l'observation de L1, dont les règles
+ * `premiere-cigarette-tot` et `horn-habitude` du compagnon reprennent la borne) ; Sug-7 et Sug-8 sont
+ * des règles du compagnon (`src/patient/compagnon/regles.ts`). La table ne lie aucune fiche à une
+ * observation (« Forme arrêtée » §7) : `fiches` reste vide partout.
  */
 export const REGLES: readonly Regle[] = [
   // à revalider (Thibault)
   regleHorn('stimulation', 'pour vous stimuler', []),
-  // à revalider (Thibault)
-  regleHorn('plaisir-du-geste', 'pour le plaisir du geste', ['outil-mains-bouche']),
-  // à revalider (Thibault)
-  regleHorn('relaxation', 'pour vous détendre', []),
-  // à revalider (Thibault)
-  regleHorn('anxiete-soutien', 'quand vous êtes tendu(e) ou contrarié(e)', ['outil-respiration']),
-  // à revalider (Thibault)
-  regleHorn('besoin-absolu', 'pour ne pas être en manque', ['outil-substituts']),
-  // à revalider (Thibault)
-  regleHorn('habitude-acquise', 'par habitude, presque sans y penser', ['outil-routine']),
-  // à revalider (Thibault) : seul item isolé à porter un repère qualitatif solide (délai de la première cigarette)
+  // à revalider (Thibault) ; Sug-4
+  regleHorn('plaisir-du-geste', 'pour le plaisir du geste', ['outil-mains-bouche'], ['pourquoi-si-dur']),
+  // à revalider (Thibault) ; Sug-6
+  regleHorn('relaxation', 'pour vous détendre', [], ['pourquoi-si-dur']),
+  // à revalider (Thibault) ; Sug-5
+  regleHorn('anxiete-soutien', 'quand vous êtes tendu(e) ou contrarié(e)', ['outil-respiration'], ['pourquoi-si-dur']),
+  // à revalider (Thibault) ; Sug-2
+  regleHorn('besoin-absolu', 'pour ne pas être en manque', ['outil-substituts'], ['nicotine-et-fumee']),
+  // à revalider (Thibault) ; Sug-3
+  regleHorn('habitude-acquise', 'par habitude, presque sans y penser', ['outil-routine'], ['pourquoi-si-dur']),
+  // à revalider (Thibault) : seul item isolé à porter un repère qualitatif solide (délai de la première cigarette) ; Sug-1
   {
     id: 'delai-premiere-cigarette',
     itemIds: ['cds-3'],
     outils: ['outil-substituts'],
+    dossiers: ['nicotine-et-fumee'],
+    fiches: [],
     appliquer: (valeurs) => {
       const v = valeurs['cds-3'];
       if (!valeurValide(trouverItem('cds-3')!, v) || v > 30) return null;
@@ -236,10 +274,32 @@ export function observations(valeurs: Valeurs): Observation[] {
   const resultat: Observation[] = [];
   for (const regle of REGLES) {
     const r = regle.appliquer(valeurs);
-    if (r !== null) resultat.push({ id: regle.id, texte: r.texte, itemIds: r.itemIds, outils: regle.outils });
+    if (r !== null) {
+      resultat.push({
+        id: regle.id,
+        texte: r.texte,
+        itemIds: r.itemIds,
+        outils: regle.outils,
+        dossiers: regle.dossiers,
+        fiches: regle.fiches,
+      });
+    }
   }
   return resultat;
 }
+
+/**
+ * Ordre de la table du §I pour les lignes qui vivent ici (Sug-1 à Sug-6) : là où plusieurs dossiers
+ * sont mis en avant (carte, Comprendre), Sug-1 d'abord. Ce n'est pas l'ordre de `REGLES`.
+ */
+export const ORDRE_SUGGESTIONS: readonly string[] = [
+  'delai-premiere-cigarette', // Sug-1
+  'horn-besoin-absolu', // Sug-2
+  'horn-habitude-acquise', // Sug-3
+  'horn-plaisir-du-geste', // Sug-4
+  'horn-anxiete-soutien', // Sug-5
+  'horn-relaxation', // Sug-6
+];
 
 // ---------------------------------------------------------------------------------------
 // Outils mis en avant
@@ -252,6 +312,36 @@ export function observations(valeurs: Valeurs): Observation[] {
 export function outilsMisEnAvant(obs: readonly Observation[], outils: readonly Outil[] = OUTILS): Outil[] {
   const lies = new Set(obs.flatMap((o) => o.outils));
   return [...outils.filter((o) => lies.has(o.id)), ...outils.filter((o) => !lies.has(o.id))];
+}
+
+// ---------------------------------------------------------------------------------------
+// Dossiers et fiches mis en avant
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Dossiers liés aux observations, SEULEMENT les liés (la liste entière reste dans Comprendre), dans
+ * l'ordre de la table du §I (`ORDRE_SUGGESTIONS`, Sug-1 d'abord), sans doublon. Un identifiant
+ * absent de `dossiers` est ignoré. Ne dit rien de « lu » : c'est le compagnon qui l'écarte.
+ */
+export function dossiersMisEnAvant(obs: readonly Observation[], dossiers: readonly Dossier[] = DOSSIERS): Dossier[] {
+  const rang = (o: Observation) => {
+    const i = ORDRE_SUGGESTIONS.indexOf(o.id);
+    return i === -1 ? ORDRE_SUGGESTIONS.length : i;
+  };
+  const resultat: Dossier[] = [];
+  for (const o of [...obs].sort((a, b) => rang(a) - rang(b))) {
+    for (const id of o.dossiers) {
+      const dossier = dossiers.find((d) => d.id === id);
+      if (dossier !== undefined && !resultat.includes(dossier)) resultat.push(dossier);
+    }
+  }
+  return resultat;
+}
+
+/** Fiches liées aux observations, SEULEMENT les liées, dans l'ordre du registre, sans doublon. */
+export function fichesMisesEnAvant(obs: readonly Observation[], fiches: readonly Fiche[] = FICHES): Fiche[] {
+  const liees = new Set(obs.flatMap((o) => o.fiches));
+  return fiches.filter((f) => liees.has(f.id));
 }
 
 // ---------------------------------------------------------------------------------------

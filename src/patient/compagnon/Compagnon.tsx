@@ -58,7 +58,8 @@ export default function Compagnon({ onOuvrirFiche, onOuvrirOutil, objectif, date
         À lire aujourd'hui
       </h2>
       <ul className={styles.liste}>
-        {propositions.map((p) => (
+        {/* P11/S15/T1 : les propositions de dossier s'affichent avec T2 (écran) ; d'ici là, écartées. */}
+        {propositions.flatMap((p) => (p.type === 'dossier' ? [] : [p])).map((p) => (
           <li key={p.id}>
             <button
               type="button"

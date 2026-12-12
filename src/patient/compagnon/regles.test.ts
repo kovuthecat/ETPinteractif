@@ -1,6 +1,8 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { controlerTexte } from '../../content/tabac/controleTextes';
+import { DOSSIERS } from '../../content/tabac/dossiers';
 import { OUTILS } from '../../content/tabac/outils';
+import type { EtatDossiers } from '../dossiers/etat';
 import { itemsDuTest, type Valeurs } from '../tests/banque';
 import { observations } from '../tests/moteur';
 import { CLE_CARNET, lireCarnet } from '../carnet/lireCarnet';
@@ -15,6 +17,7 @@ import {
   FICHE_ECART,
   MAX_PROPOSITIONS,
   REGLES_COMPAGNON,
+  dossiersProposes,
   estEcartApresArret,
   jourDeSaisie,
   phraseApresEcartDue,
@@ -96,6 +99,9 @@ function idsFiches(e: EntreesCompagnon): string[] {
     .filter((p) => p.type === 'fiche')
     .map((p) => p.id);
 }
+
+/** Les quatre dossiers lus : aucun n'est à proposer, la carte est celle d'avant L4 (§I, point 4). */
+const TOUS_LUS: EtatDossiers = { lus: Object.fromEntries(DOSSIERS.map((d) => [d.id, '2026-12-01'])) };
 
 const horn = (dimension: string) => itemsDuTest('horn').filter((i) => i.dimension === dimension);
 
@@ -404,38 +410,54 @@ describe('proposer', () => {
     expect(proposer(entrees())).toEqual([]);
   });
 
+  // Les quatre cas suivants sont ceux que l'arbitrage n° 3 change (place réservée d'un dossier,
+  // L4-apprendre.md §I) : leurs entrées déclenchent aussi une ligne de la table des dossiers. Le cas
+  // d'avant est gardé tel quel, tous les dossiers lus (la carte est alors celle d'avant L4, §I point 4).
   it('rend au plus trois éléments, même quand quatre fiches remontent', () => {
-    const e = entrees({
+    const base = {
       valeurs: { 'cds-3': 10, ...hornToujours('habitude-acquise') },
       carnet: saisies(5, 21),
       confiance: 2,
-    });
+    };
     // carnet-soir, premiere-cigarette-tot, horn-habitude et confiance-basse : quatre fiches distinctes.
     expect(MAX_PROPOSITIONS).toBe(3);
-    const p = proposer(e);
+    const p = proposer(entrees({ ...base, dossiersLus: TOUS_LUS }));
     expect(p).toHaveLength(3);
     expect(p.map((x) => x.id)).toEqual(['fiche-envies-soir', 'fiche-envies-matin', 'fiche-situations']);
+    // Arbitrage n° 3 : un dossier déclenché (Sug-1) prend la troisième place.
+    expect(proposer(entrees(base)).map((x) => x.id)).toEqual(['fiche-envies-soir', 'fiche-envies-matin', 'nicotine-et-fumee']);
   });
 
   it('met les fiches avant les outils, sans doublon', () => {
     const valeurs: Valeurs = { ...hornToujours('habitude-acquise'), ...hornToujours('anxiete-soutien') };
-    const p = proposer(entrees({ valeurs }));
+    const p = proposer(entrees({ valeurs, dossiersLus: TOUS_LUS }));
     expect(p.map((x) => x.type)).toEqual(['fiche', 'outil', 'outil']);
     expect(p.map((x) => x.id)).toEqual(['fiche-situations', 'outil-respiration', 'outil-routine']);
     expect(new Set(p.map((x) => x.id)).size).toBe(p.length);
+    // Arbitrage n° 3 : Sug-3 et Sug-5 désignent le dossier 1, qui prend la dernière place.
+    const avec = proposer(entrees({ valeurs }));
+    expect(avec.map((x) => x.type)).toEqual(['fiche', 'outil', 'dossier']);
+    expect(avec.map((x) => x.id)).toEqual(['fiche-situations', 'outil-respiration', 'pourquoi-si-dur']);
   });
 
   it('ne propose que des outils liés à une observation de L1', () => {
-    const p = proposer(entrees({ valeurs: hornToujours('plaisir-du-geste') }));
+    const p = proposer(entrees({ valeurs: hornToujours('plaisir-du-geste'), dossiersLus: TOUS_LUS }));
     expect(p.map((x) => x.id)).toEqual(['outil-mains-bouche']);
     expect(proposer(entrees({ valeurs: hornToujours('stimulation') }))).toEqual([]);
+    // Arbitrage n° 3 : Sug-4 ; moins de deux fiches et outils, le dossier vient juste après eux.
+    expect(proposer(entrees({ valeurs: hornToujours('plaisir-du-geste') })).map((x) => x.id)).toEqual([
+      'outil-mains-bouche',
+      'pourquoi-si-dur',
+    ]);
   });
 
-  it('rend des fiches et des outils qui existent', () => {
+  it('rend des fiches, des outils et des dossiers qui existent', () => {
     const p = proposer(entrees({ valeurs: { 'cds-3': 5 }, confiance: 1 }));
+    expect(p.some((x) => x.type === 'dossier')).toBe(true);
     for (const x of p) {
       if (x.type === 'fiche') expect(FICHES).toContain(x.fiche);
-      else expect(OUTILS).toContain(x.outil);
+      else if (x.type === 'outil') expect(OUTILS).toContain(x.outil);
+      else expect(DOSSIERS).toContain(x.dossier);
     }
   });
 
@@ -477,6 +499,131 @@ describe('proposer', () => {
     expect(proposer(entrees({ valeurs: {} }))).toEqual([]);
     const bizarre = { 'cds-3': 'x', 'horn-a': null, inconnu: 3 } as unknown as Valeurs;
     expect(() => proposer(entrees({ valeurs: bizarre }))).not.toThrow();
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Les dossiers sur la carte (P11/S15 ; L4-apprendre.md §I, « Forme arrêtée » §7)
+// ---------------------------------------------------------------------------------------
+
+/** État « dossier lu » de `etat.ts`, pour les identifiants donnés (date sans importance). */
+function lus(...ids: string[]): EtatDossiers {
+  return { lus: Object.fromEntries(ids.map((id) => [id, '2026-12-01'])) };
+}
+
+describe('proposer : un dossier à la place réservée', () => {
+  it('le profil cité par le doc : réveil ≤ 30 min, habitude acquise, confiance ≤ 3 (§I, « Cas montré »)', () => {
+    const e = entrees({ valeurs: { 'cds-3': 10, ...hornToujours('habitude-acquise') }, confiance: 2 });
+    // Avant L4, ce profil recevait trois fiches : la carte d'avant, tous les dossiers lus.
+    expect(proposer({ ...e, dossiersLus: TOUS_LUS }).map((p) => p.id)).toEqual([
+      'fiche-envies-matin',
+      'fiche-situations',
+      'fiche-confiance',
+    ]);
+    // Aucun dossier lu : deux fiches, puis le dossier 2 (Sug-1, premier de la table) ; la fiche sur la
+    // confiance sort de la carte (elle reste dans Comprendre).
+    const p = proposer(e);
+    expect(p.map((x) => x.type)).toEqual(['fiche', 'fiche', 'dossier']);
+    expect(p.map((x) => x.id)).toEqual(['fiche-envies-matin', 'fiche-situations', 'nicotine-et-fumee']);
+    expect(p[2].type === 'dossier' && p[2].dossier.titre).toBe('Nicotine et fumée');
+    expect(toutesLesFiches().map((f) => f.id)).toContain('fiche-confiance');
+  });
+
+  it('sans réponse du tout : aucune proposition de dossier, la carte est vide', () => {
+    expect(proposer(entrees())).toEqual([]);
+    expect(dossiersProposes(entrees())).toEqual([]);
+  });
+
+  it('sans ligne de la table déclenchée : la carte d\'avant (fiches puis outils, trois au plus)', () => {
+    // Fiche du matin par le carnet, stimulation (aucun dossier), restitutions : rien à couper.
+    const e = entrees({ valeurs: { ...hornToujours('stimulation'), 'cds-1': 80, 'qmat-1': 2 }, carnet: saisies(5, 8) });
+    expect(dossiersProposes(e)).toEqual([]);
+    expect(proposer(e).map((x) => x.id)).toEqual(['fiche-envies-matin']);
+  });
+
+  it('au plus un dossier, le premier de la table (Sug-1 … Sug-8), toujours en dernier', () => {
+    const e = avecArret([saisieLe('2026-12-07')]);
+    const tout = { ...e, valeurs: { 'cds-3': 10, ...hornToujours('habitude-acquise') }, confiance: 2 };
+    expect(dossiersProposes(tout).map((d) => d.id)).toEqual(['nicotine-et-fumee', 'pourquoi-si-dur', 'faux-pas-et-rechute']);
+    const p = proposer(tout);
+    expect(p).toHaveLength(MAX_PROPOSITIONS);
+    expect(p.filter((x) => x.type === 'dossier')).toHaveLength(1);
+    expect(p[p.length - 1].id).toBe('nicotine-et-fumee');
+  });
+
+  it('Sug-7 : confiance basse seule → la fiche, puis le dossier 1', () => {
+    expect(proposer(entrees({ confiance: 3 })).map((x) => x.id)).toEqual(['fiche-confiance', 'pourquoi-si-dur']);
+    expect(proposer(entrees({ confiance: 4 }))).toEqual([]);
+  });
+
+  it('Sug-8 : un écart après l\'arrêt → la fiche sur l\'écart, puis le dossier 4 ; jamais pour un autre objectif', () => {
+    expect(proposer(avecArret([saisieLe('2026-12-07')])).map((x) => x.id)).toEqual([FICHE_ECART, 'faux-pas-et-rechute']);
+    expect(proposer(avecArret([saisieLe('2026-12-07')], 'diminue'))).toEqual([]);
+    expect(proposer(avecArret([saisieLe(ARRET)]))).toEqual([]);
+  });
+
+  it('Sug-6 : « pour vous détendre » seul → le dossier 1 seul (aucun outil lié)', () => {
+    expect(proposer(entrees({ valeurs: hornToujours('relaxation') })).map((x) => x.id)).toEqual(['pourquoi-si-dur']);
+  });
+
+  it('le dossier 3 n\'est jamais proposé, quelles que soient les entrées', () => {
+    const tout: Valeurs = Object.fromEntries(itemsDuTest('horn').map((i) => [i.id, 0]));
+    const e = { ...avecArret([saisieLe('2026-12-07')]), valeurs: { ...tout, 'cds-3': 0 }, confiance: 0 };
+    expect(dossiersProposes(e).map((d) => d.id)).not.toContain('ce-que-l-arret-repare');
+  });
+});
+
+describe('dossier déjà lu (G1 n° 14, « Forme arrêtée » §5)', () => {
+  const profil = () => entrees({ valeurs: { 'cds-3': 10, ...hornToujours('habitude-acquise') }, confiance: 2 });
+
+  it('un dossier lu n\'est plus proposé : le suivant de la table prend la place', () => {
+    const p = proposer({ ...profil(), dossiersLus: lus('nicotine-et-fumee') });
+    expect(p.map((x) => x.id)).toEqual(['fiche-envies-matin', 'fiche-situations', 'pourquoi-si-dur']);
+    expect(dossiersProposes({ ...profil(), dossiersLus: lus('nicotine-et-fumee') }).map((d) => d.id)).toEqual([
+      'pourquoi-si-dur',
+    ]);
+  });
+
+  it('tous les dossiers déclenchés lus : pas de place réservée, la carte d\'avant sans coupe', () => {
+    const p = proposer({ ...profil(), dossiersLus: lus('nicotine-et-fumee', 'pourquoi-si-dur') });
+    expect(p.map((x) => x.id)).toEqual(['fiche-envies-matin', 'fiche-situations', 'fiche-confiance']);
+  });
+
+  it('un dossier lu reste listé : le registre ne change pas', () => {
+    proposer({ ...profil(), dossiersLus: TOUS_LUS });
+    expect(DOSSIERS).toHaveLength(4);
+  });
+
+  it('ne lit que « lu ou non » : la date de lecture ne change rien', () => {
+    const tot = { lus: { 'nicotine-et-fumee': '2020-01-01' } };
+    const tard = { lus: { 'nicotine-et-fumee': '2026-12-09' } };
+    expect(proposer({ ...profil(), dossiersLus: tot })).toEqual(proposer({ ...profil(), dossiersLus: tard }));
+  });
+
+  it('sans état fourni : aucun dossier n\'est lu', () => {
+    expect(proposer(profil())).toEqual(proposer({ ...profil(), dossiersLus: { lus: {} } }));
+  });
+});
+
+describe('jamais de « pourquoi » (L4-apprendre.md §J)', () => {
+  it('une proposition ne porte que son type, son identifiant et son contenu : rien qui la relie à sa cause', () => {
+    // Une fiche (matin), deux outils (mains-bouche, substituts), un dossier (Sug-1) : les trois types.
+    const p = proposer(entrees({ valeurs: { 'cds-3': 10, ...hornToujours('plaisir-du-geste') } }));
+    expect(new Set(p.map((x) => x.type))).toEqual(new Set(['fiche', 'outil', 'dossier']));
+    for (const x of p) expect(Object.keys(x).sort()).toEqual(['id', 'type', x.type].sort());
+  });
+
+  it('le type de sortie ne déclare aucun champ de cause (lecture du source)', () => {
+    const type = sourceRegles.match(/export type Proposition =[\s\S]*?;\r?\n/);
+    expect(type, 'type Proposition introuvable').not.toBeNull();
+    expect(type![0]).toMatch(/type: 'dossier'; id: string; dossier: Dossier/);
+    expect(type![0]).not.toMatch(/raison|cause|observation|pourquoi|regle/i);
+  });
+
+  it('l\'en-tête nomme la seule entrée ajoutée, « dossier déjà lu », avec sa décision', () => {
+    const entete = sourceRegles.slice(0, sourceRegles.indexOf('import '));
+    expect(entete).toMatch(/dossiersLus/);
+    expect(entete).toMatch(/G1 n° 14/);
   });
 });
 
@@ -542,6 +689,16 @@ describe('table des règles', () => {
   it('ne fait remonter que des fiches existantes', () => {
     const ids = new Set(FICHES.map((f) => f.id));
     for (const r of REGLES_COMPAGNON) expect(ids.has(r.fiche), r.id).toBe(true);
+  });
+
+  it('ne met en avant que des dossiers existants, et seulement par Sug-7 et Sug-8 (§I)', () => {
+    const ids = new Set(DOSSIERS.map((d) => d.id));
+    const avecDossier = REGLES_COMPAGNON.filter((r) => r.dossier !== undefined);
+    expect(avecDossier.map((r) => [r.id, r.dossier])).toEqual([
+      ['confiance-basse', 'pourquoi-si-dur'],
+      ['ecart-apres-arret', 'faux-pas-et-rechute'],
+    ]);
+    for (const r of avecDossier) expect(ids.has(r.dossier!), r.id).toBe(true);
   });
 
   it("ne déclenche jamais les fiches sommeil et faire-le-point ; la fiche sur l'écart, par la seule règle de l'écart", () => {
