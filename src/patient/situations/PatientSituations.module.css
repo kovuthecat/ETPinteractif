@@ -156,12 +156,6 @@
   color: var(--color-text);
 }
 
-.commentFaireBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
 .commentFaire {
   margin: 0;
   padding: var(--space-sm) var(--space-md);
@@ -172,83 +166,6 @@
   font-size: 15.5px;
   line-height: 1.55;
   color: var(--color-text);
-}
-
-/* --- Rangée de vignettes pour changer d'outil (S8, plans/recette-outils-2026-08) : l'outil le
-   plus pertinent reste déplié par défaut (carte ci-dessus) ; les autres sont accessibles en un
-   tap plutôt que tous dépliés d'un coup (5,7 écrans constatés en recette pour 8 outils). --- */
-
-.switchGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.switchRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.switchItem {
-  display: contents;
-  list-style: none;
-}
-
-.switchBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 84px;
-  padding: 8px 6px;
-  border: 1.5px solid var(--color-line);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  cursor: pointer;
-  min-height: var(--target-min);
-}
-
-.switchBtn:hover,
-.switchBtn:focus-visible {
-  border-color: var(--color-nav);
-}
-
-.switchBtnActive {
-  border-color: var(--color-nav);
-  background: var(--color-nav-soft);
-}
-
-.switchIllustration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-}
-
-.switchIllustration .illustration,
-.switchIllustration .illustrationFallback {
-  width: 100%;
-  height: 100%;
-}
-
-.switchIllustration .illustrationFallback span {
-  font-size: 7px;
-}
-
-.switchTitre {
-  font-size: 11.5px;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--color-text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 @media (max-width: 480px) {
@@ -823,4 +740,176 @@
 .portee [data-liste='champ']:focus-visible {
   outline: 3px solid var(--color-nav);
   outline-offset: 2px;
+}
+
+/* --- Les outils où l'on écrit (planche 5-A) --- */
+
+/* « Mes plans (n) » : en haut, où le nouveau plan se voit. */
+.portee [data-outil='plans'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  /* Sous la barre de l'outil, quand on y ramène le regard après un ajout. */
+  scroll-margin-top: 72px;
+}
+
+.portee [data-outil='plans-titre'] {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* La phrase qui dit pourquoi le bouton est désactivé (D31) : sans transparence, 14 px au moins. */
+.portee [data-outil='manque'] {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* Plan de secours : l'encart du numéro d'écoute et son bouton d'appel (D12), sur une ligne. */
+.portee [data-outil='appel'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+}
+
+.portee [data-outil='appel'] p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.portee [data-outil='ouvrir'] {
+  align-self: flex-start;
+}
+
+/* --- La tirelire (planche 6-A) --- */
+
+.portee [data-outil='repris'] {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.portee [data-outil='invite'] {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* Les quatre résultats en deux sur deux (D36) : « Par an » ne prend plus toute la largeur. */
+.portee [data-outil='palier-an'] {
+  grid-column: auto;
+}
+
+.portee [data-outil='palier-an'] [data-outil='valeur-an'] {
+  font-size: 1.3em;
+}
+
+/* --- La racine de Mes outils et l'écran d'une situation (planche 7-A, habillage seul) --- */
+
+/* « Démarrer » sous le titre de l'outil : dans le premier écran, sur toute la largeur (D5). */
+.demarrer {
+  width: 100%;
+  justify-content: center;
+}
+
+/* « Comment faire ⌄ » : un lien replié sous le principe. */
+.commentFaireBtn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-nav);
+  cursor: pointer;
+}
+
+.commentFaireBtn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.commentFaireBtn:focus-visible,
+.autreIdee:focus-visible,
+.pourVousLigne:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* Les autres idées : une liste verticale de titres entiers, à 14 px au moins (D10). */
+.autresIdees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.autresListe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.autreIdee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.autreIdee span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* « Pour vous · n outils › » : une ligne repliée en mode envie, qui s'ouvre au toucher. */
+.pourVousLigne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pourVousLigne svg {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.pourVousLigne[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.pourVousCorps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }

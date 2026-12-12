@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Plus, X } from 'lucide-react';
+import { ArrowLeft, Plus } from 'lucide-react';
 import { MOTIVATION_SEED } from '../../features/tabac/motivation/data';
 import { surChangementDonnees } from '../lib/storage';
+import envieStyles from '../envie/envie.module.css';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import {
   ecrireMotivations,
@@ -15,6 +16,9 @@ interface MesMotivationsProps {
   /** Retour à Mes outils (« précédent »). */
   onBack: () => void;
 }
+
+/** Mention d'un curseur pas encore réglé (planche 6-A, mot de la maquette). */
+export const A_REGLER = 'À régler : touchez la piste';
 
 type Echelle = 'importance' | 'confiance';
 
@@ -75,10 +79,6 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
     setNouvelle('');
   }
 
-  function modifierLibre(ancien: string, valeur: string) {
-    maj((m) => ({ ...m, raisons: m.raisons.map((r) => (r === ancien ? valeur : r)) }));
-  }
-
   function retirerLibre(raison: string) {
     maj((m) => ({ ...m, raisons: m.raisons.filter((r) => r !== raison) }));
   }
@@ -115,24 +115,14 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
               </li>
             );
           })}
+          {/* Une raison ajoutée est une carte cochée, comme les autres (planche 6-A, D45) : la décocher
+              la retire — elle n'a pas de place dans la liste proposée. */}
           {libres.map((raison, i) => (
-            <li key={i} className={styles.libre}>
-              <input
-                type="text"
-                className={styles.champ}
-                maxLength={80}
-                value={raison}
-                aria-label="Ma raison"
-                onChange={(e) => modifierLibre(raison, e.target.value)}
-              />
-              <button
-                type="button"
-                className={styles.retirer}
-                aria-label={`Retirer la raison ${raison}`}
-                onClick={() => retirerLibre(raison)}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
+            <li key={`${raison}-${i}`}>
+              <label className={`${styles.ligne} ${styles.ligneCochee}`}>
+                <input type="checkbox" checked onChange={() => retirerLibre(raison)} />
+                <span className={styles.texteLigne}>{raison}</span>
+              </label>
             </li>
           ))}
         </ul>
@@ -168,12 +158,14 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
               {e.question}
             </h2>
             <div className={styles.echelle}>
+              {/* Même curseur que celui de l'envie (`envie.module.css`) : tant que la personne n'a rien
+                  réglé, ni bouton sur la piste, ni chiffre (planche 6-A, D41). */}
               <input
                 type="range"
                 min={0}
                 max={10}
                 step={1}
-                className={styles.curseur}
+                className={`${envieStyles.curseur}${valeur === undefined ? ` ${envieStyles.curseurVide}` : ''}`}
                 value={valeur ?? 5}
                 aria-label={e.label}
                 aria-valuetext={valeur === undefined ? 'pas encore réglé' : `${valeur} sur 10`}
@@ -181,10 +173,17 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
                   const v = Number(ev.target.value);
                   maj((m) => ({ ...m, [e.id]: v }));
                 }}
+                onClick={(ev) => {
+                  // Un appui à l'endroit exact de la valeur interne ne déclenche pas `change` : le clic la prend.
+                  if (valeur === undefined) {
+                    const v = Number(ev.currentTarget.value);
+                    maj((m) => ({ ...m, [e.id]: v }));
+                  }
+                }}
               />
               <p className={styles.valeur} aria-hidden="true">
                 {valeur === undefined ? (
-                  <span className={styles.vide}>À régler</span>
+                  ''
                 ) : (
                   <>
                     {valeur}
@@ -192,6 +191,11 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
                   </>
                 )}
               </p>
+            </div>
+            <div className={styles.bornes} aria-hidden="true">
+              <span>0</span>
+              {valeur === undefined && <span className={styles.vide}>{A_REGLER}</span>}
+              <span>10</span>
             </div>
             {r && (
               <>

@@ -13,8 +13,14 @@ import { OUTILS } from '../../content/tabac/outils';
 import { SITUATIONS } from '../../content/tabac/situations';
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import OutilChecklist from '../../features/tabac/boite-a-outils/outils-interactifs/OutilChecklist';
+import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
+import PlansSiAlors from '../../features/tabac/boite-a-outils/outils-interactifs/PlansSiAlors';
+import Tirelire, { type ValeursDepartTirelire } from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
 import type { OutilStore } from '../../features/tabac/boite-a-outils/outils-interactifs/types';
 import { J_AI_TERMINE } from '../envie/textes';
+import { itemsDuTest } from '../tests/banque';
+import { CLE_REPONSES } from '../tests/reponses';
+import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
 import PatientSituations, { PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
 
 const rien = () => {};
@@ -187,13 +193,14 @@ function outilPar(cle: NonNullable<(typeof OUTILS)[number]['interactif']>) {
 }
 
 function rendre(
-  Composant: typeof MinuteurGuide | typeof OutilChecklist,
+  Composant: typeof MinuteurGuide | typeof OutilChecklist | typeof PlansSiAlors | typeof PlanSecours | typeof Tirelire,
   outil: ReturnType<typeof outilPar>,
   formeApp: boolean,
   saved: Record<string, string[]> = {},
+  plus: Record<string, unknown> = {},
 ): string {
   return renderToStaticMarkup(
-    createElement(Composant, { outil, store: magasin(saved), onClose: rien, formeApp }),
+    createElement(Composant as never, { outil, store: magasin(saved), onClose: rien, formeApp, ...plus }),
   );
 }
 
@@ -317,5 +324,299 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
     const html = rendre(OutilChecklist, routine, false);
     expect(html).not.toContain('data-liste');
     expect(html).toContain('value="Une autre pièce / debout, ou un thé les 2-3 premières semaines"');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P11/S11 · T2 — les outils où l'on écrit, la tirelire, Mes motivations (planches 5-A et 6-A)
+// ---------------------------------------------------------------------------------------
+
+describe('les plans « si… alors » dans l\'app (planche 5-A)', () => {
+  const plans = outilPar('si-alors');
+  const unePlan = { [plans.id]: ['SI Café-clope, ALORS je bouge 10 minutes.'] };
+
+  it('le « SI » arrive prérempli avec la situation d\'où l\'on vient', () => {
+    const html = rendre(PlansSiAlors, plans, true, {}, { contexte: { situationsActives: [SITUATION] } });
+    expect(html).toMatch(new RegExp(`aria-checked="true"[^>]*>${SITUATION.label}</button>`));
+    expect(html).toContain(`value="${SITUATION.label}"`);
+  });
+
+  it('sans situation, ou avec plusieurs, rien n\'est prérempli, et le bouton dit « situation » d\'abord', () => {
+    for (const contexte of [{ situationsActives: [] }, { situationsActives: [SITUATION, SITUATIONS[1]] }]) {
+      const html = rendre(PlansSiAlors, plans, true, {}, { contexte });
+      expect(html).not.toContain('aria-checked="true"');
+      expect(texte(html)).toContain("Choisissez d'abord une situation.");
+    }
+  });
+
+  it('le bouton désactivé dit ce qui manque, et est relié à sa phrase', () => {
+    const html = rendre(PlansSiAlors, plans, true, {}, { contexte: { situationsActives: [SITUATION] } });
+    expect(html).toMatch(/<button type="button" class="btn btn--primary" disabled="" aria-describedby="[^"]+">Ajouter ce plan<\/button>/);
+    expect(texte(html)).toContain("Choisissez d'abord une parade.");
+    const id = html.match(/aria-describedby="([^"]+)"/)![1];
+    expect(html).toContain(`<p id="${id}" data-outil="manque">`);
+  });
+
+  it('« Mes plans (n) » passe en haut, avant le formulaire', () => {
+    const html = rendre(PlansSiAlors, plans, true, unePlan);
+    const t = texte(html);
+    expect(t).toContain('Mes plans (1)');
+    expect(t.indexOf('Mes plans (1)')).toBeLessThan(t.indexOf('SI…'));
+    expect(t.indexOf('SI Café-clope')).toBeLessThan(t.indexOf('Ajouter ce plan'));
+  });
+
+  it('la consultation garde le rendu d\'avant : titre, liste sous le formulaire, rien d\'ajouté', () => {
+    const html = rendre(PlansSiAlors, plans, false, unePlan, { contexte: { situationsActives: [SITUATION] } });
+    expect(html).not.toContain('data-outil');
+    expect(html).not.toContain('aria-describedby');
+    expect(texte(html)).not.toContain('Choisissez d\'abord une');
+    expect(texte(html).indexOf('Ajouter ce plan')).toBeLessThan(texte(html).indexOf('SI Café-clope'));
+  });
+
+  it('dans le cadre commun de l\'app', () => {
+    const h = ecran({ situation: SITUATION.id, outil: plans.id });
+    expect(h).toMatch(classe('cadreOutil'));
+    expect(texte(h)).toContain(PIED_OUTIL);
+  });
+});
+
+describe('le plan de secours dans l\'app (planche 5-A)', () => {
+  const secours = outilPar('plan-secours');
+
+  it('le numéro s\'appelle d\'un appui : un seul lien `tel:`, « Appeler le 39 89 » sur une ligne', () => {
+    const html = rendre(PlanSecours, secours, true);
+    expect(html.match(/<a [^>]*href="tel:3989"[^>]*data-appel=""[^>]*>/g)).toHaveLength(1);
+    expect(texte(html)).toContain('Appeler le 39 89');
+    expect(texte(html)).toContain('Tabac Info Service');
+    expect(html).not.toContain('fiche-contact-numero');
+  });
+
+  it('sans raison notée : « Aucune raison notée pour l\'instant. » et le bouton vers Mes motivations', () => {
+    const html = rendre(PlanSecours, secours, true, {}, { onOuvrirMotivations: rien });
+    expect(texte(html)).toContain("Aucune raison notée pour l'instant.");
+    expect(texte(html)).toContain('Ouvrir Mes motivations ›');
+    expect(texte(html)).not.toContain('Notez vos raisons');
+  });
+
+  it('avec des raisons lues dans Mes motivations : la liste, puis le même bouton', () => {
+    const html = rendre(PlanSecours, secours, true, {}, { contexte: { raisons: ['Ma santé', 'Mon fils'] }, onOuvrirMotivations: rien });
+    const t = texte(html);
+    expect(t).toContain('Ma santé');
+    expect(t).toContain('Mon fils');
+    expect(t).not.toContain('Aucune raison');
+    expect(t.indexOf('Mon fils')).toBeLessThan(t.indexOf('Ouvrir Mes motivations ›'));
+  });
+
+  it('dans l\'app, les raisons viennent de Mes motivations (lues, jamais écrites)', () => {
+    localStorage.setItem('etp.patient.motivations', JSON.stringify({ raisons: ['Ma santé'], noteImportance: '', noteConfiance: '' }));
+    const h = ecran({ outil: secours.id });
+    expect(texte(h)).toContain('Ma santé');
+    expect(texte(h)).toContain('Ouvrir Mes motivations ›');
+    expect(localStorage.getItem('etp.patient.motivations')).toBe(
+      JSON.stringify({ raisons: ['Ma santé'], noteImportance: '', noteConfiance: '' }),
+    );
+  });
+
+  it('la consultation garde le rendu d\'avant : numéro en texte, renvoi en texte, aucun lien ni bouton', () => {
+    const html = rendre(PlanSecours, secours, false);
+    expect(html).not.toContain('tel:');
+    expect(html).not.toContain('data-outil');
+    expect(texte(html)).toContain("Notez vos raisons dans « Mon plan d'arrêt ».");
+  });
+});
+
+describe('le journal et la phrase de refus dans l\'app (planches 1-A et 5-A)', () => {
+  it('le journal : « Fermer » est marqué pour être masqué, un seul « Ouvrir mon carnet »', () => {
+    const journal = outilPar('journal');
+    const h = ecran({ outil: journal.id });
+    // Dans la branche app, le bouton « Fermer » porte l'attribut qui le masque dans le cadre (S9).
+    expect(h).toMatch(/<button type="button" class="btn btn--ghost" data-sortie-outil="">Fermer<\/button>/);
+    expect(h.match(/Ouvrir mon carnet/g)).toHaveLength(1);
+    expect(h).toMatch(classe('cadreOutil'));
+  });
+
+  it('la phrase de refus : dans le cadre commun, ses phrases sont des pastilles `.chip` (14 px par la portée)', () => {
+    const refus = outilPar('refus');
+    const h = ecran({ outil: refus.id });
+    expect(h).toMatch(classe('cadreOutil'));
+    expect(h.match(/class="chip /g)?.length).toBeGreaterThanOrEqual(5);
+    expect(texte(h)).toContain("Non merci, j'ai arrêté.");
+  });
+});
+
+describe('la tirelire dans l\'app (planche 6-A)', () => {
+  const tirelire = outilPar('tirelire');
+  const OBJECTIF: ValeursDepartTirelire = { cigsParJour: 15, prixPaquet: 12.5, cigsParPaquet: 20 };
+
+  it('rien de connu : deux champs vides, quatre résultats en « — », et l\'invite', () => {
+    const html = rendre(Tirelire, tirelire, true);
+    const t = texte(html);
+    expect(html).toMatch(/<input type="text"[^>]*placeholder="Combien par jour \?"[^>]*value=""/);
+    expect(html).toMatch(/<input type="text"[^>]*placeholder="En euros"[^>]*value=""/);
+    expect(t.match(/—/g)).toHaveLength(4);
+    expect(t).toContain('Entrez vos chiffres pour voir la somme.');
+    expect(t).not.toContain('Repris de Mon objectif');
+    // Jamais les chiffres inventés de la consultation (10 cigarettes, 12 €).
+    expect(html).not.toContain('value="10"');
+    expect(html).not.toContain('value="12,00"');
+  });
+
+  it('Mon objectif donne le départ : « Repris de Mon objectif », les compteurs remplis, les sommes calculées', () => {
+    const html = rendre(Tirelire, tirelire, true, {}, { valeursDepart: OBJECTIF });
+    const t = texte(html);
+    expect(t).toContain('Repris de Mon objectif');
+    expect(html).toContain('value="15"');
+    expect(html).toContain('value="12,50"');
+    expect(t).not.toContain('Entrez vos chiffres');
+    expect(t.replace(/\u202f|\u00a0/g, ' ')).toContain('9,38 €');
+    expect(t.replace(/\u202f|\u00a0/g, ' ')).toContain('3 422 €');
+  });
+
+  it('ce que la tirelire a déjà enregistré passe avant Mon objectif', () => {
+    const html = rendre(Tirelire, tirelire, true, { [`${tirelire.id}.params`]: ['7', '10', '20', ''] }, { valeursDepart: OBJECTIF });
+    expect(html).toContain('value="7"');
+    expect(texte(html)).not.toContain('Repris de Mon objectif');
+  });
+
+  it('un seul chiffre connu : l\'autre champ reste vide, pas de somme', () => {
+    const html = rendre(Tirelire, tirelire, true, {}, { valeursDepart: { cigsParJour: 15 } });
+    expect(html).toContain('value="15"');
+    expect(texte(html).match(/—/g)).toHaveLength(4);
+  });
+
+  it('le « + » ajoute une cigarette entière ; « Par an » est une case comme les trois autres', () => {
+    const html = rendre(Tirelire, tirelire, true, {}, { valeursDepart: OBJECTIF });
+    expect(html).toContain('data-outil="palier-an"');
+    expect(html).toContain('data-outil="lisible"');
+  });
+
+  it('dans l\'écran de l\'app : le départ vient de Mon objectif, lu dans le stockage de l\'app', () => {
+    localStorage.setItem('etp.patient.objectif', JSON.stringify({ cigsParJourAvant: 15, prixPaquet: 12.5, cigsParPaquet: 20 }));
+    const h = ecran({ outil: tirelire.id });
+    expect(texte(h)).toContain('Repris de Mon objectif');
+    expect(h).toContain('value="15"');
+    // La tirelire n'écrit pas dans Mon objectif.
+    expect(JSON.parse(localStorage.getItem('etp.patient.objectif')!)).toEqual({
+      cigsParJourAvant: 15,
+      prixPaquet: 12.5,
+      cigsParPaquet: 20,
+    });
+  });
+
+  it('la consultation garde le rendu d\'avant : 10 cigarettes, 12 €, résultats chiffrés, pas d\'attribut d\'app', () => {
+    const html = rendre(Tirelire, tirelire, false);
+    expect(html).toContain('value="10"');
+    expect(html).toContain('value="12,00"');
+    expect(html).not.toContain('data-outil');
+    expect(html).not.toContain('placeholder="Combien');
+    expect(texte(html)).not.toContain('—');
+  });
+});
+
+describe('Mes motivations (planche 6-A, habillage seul)', () => {
+  function motivations(): string {
+    return renderToStaticMarkup(createElement(MesMotivations, { onBack: rien }));
+  }
+
+  it('non réglés, les deux curseurs sont ceux de l\'envie, sans pouce, avec « À régler : touchez la piste »', () => {
+    const html = motivations();
+    const curseurs = html.match(/<input type="range"[^>]*>/g) ?? [];
+    expect(curseurs).toHaveLength(2);
+    for (const c of curseurs) {
+      // Classes du curseur d'envie (`envie.module.css`), dont l'état « pas encore réglé ».
+      expect(c).toMatch(/class="_curseur_[0-9a-f]+ _curseurVide_[0-9a-f]+"/);
+      expect(c).toContain('aria-valuetext="pas encore réglé"');
+    }
+    expect(html.match(new RegExp(A_REGLER, 'g'))).toHaveLength(2);
+  });
+
+  it('réglé, un curseur perd son état vide et dit sa valeur', () => {
+    localStorage.setItem(
+      'etp.patient.motivations',
+      JSON.stringify({ raisons: [], importance: 7, noteImportance: '', noteConfiance: '' }),
+    );
+    const html = motivations();
+    const curseurs = html.match(/<input type="range"[^>]*>/g) ?? [];
+    expect(curseurs[0]).not.toContain('curseurVide');
+    expect(curseurs[0]).toContain('aria-valuetext="7 sur 10"');
+    expect(curseurs[1]).toContain('curseurVide');
+    expect(html.match(new RegExp(A_REGLER, 'g'))).toHaveLength(1);
+  });
+
+  it('une raison ajoutée est une carte cochée comme les raisons proposées, plus un champ avec une croix', () => {
+    localStorage.setItem(
+      'etp.patient.motivations',
+      JSON.stringify({ raisons: ['Ma santé', 'Mon fils'], noteImportance: '', noteConfiance: '' }),
+    );
+    const html = motivations();
+    expect(html).toMatch(/<input type="checkbox" checked=""[^>]*\/><span class="_texteLigne_[0-9a-f]+">Mon fils<\/span>/);
+    expect(html).not.toContain('aria-label="Ma raison"');
+    expect(html).not.toContain('Retirer la raison');
+  });
+
+  it('« Une autre raison » : un champ nommé, avec son bouton, dans un formulaire qui passe à la ligne', () => {
+    const html = motivations();
+    expect(html).toContain('placeholder="Une autre raison…"');
+    expect(html).toMatch(/<form class="_ajout_[0-9a-f]+"/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P11/S11 — la racine de Mes outils et l'écran d'une situation (planche 7-A, habillage seul)
+// ---------------------------------------------------------------------------------------
+
+describe('l\'écran d\'une situation (planche 7-A)', () => {
+  const html = ecran({ situation: SITUATION.id });
+
+  it('« Démarrer » est sous le titre de l\'outil, avant son principe', () => {
+    const carte = html.slice(html.search(classe('card')));
+    expect(carte.indexOf('<h2')).toBeGreaterThan(-1);
+    expect(carte.indexOf('<h2')).toBeLessThan(carte.indexOf('Démarrer'));
+    expect(carte.indexOf('Démarrer')).toBeLessThan(carte.search(classe('principe')));
+  });
+
+  it('« Comment faire » est replié : un bouton `aria-expanded="false"`, la consigne n\'est pas lue', () => {
+    expect(html).toMatch(/<button type="button" class="_commentFaireBtn_[0-9a-f]+" aria-expanded="false">Comment faire/);
+    expect(html).not.toMatch(classe('commentFaire'));
+  });
+
+  it('les autres idées : une liste de titres entiers, sans l\'outil déjà en carte', () => {
+    const liste = html.slice(html.search(classe('autresListe')));
+    const titres = [...liste.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'"));
+    expect(titres.length).toBeGreaterThanOrEqual(2);
+    const carte = html.match(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>/)![1];
+    expect(titres).not.toContain(carte);
+    // Aucun titre n'est coupé à la main : les titres des outils, en entier.
+    for (const titre of titres) expect(OUTILS.some((o) => o.titre.replace(/"/g, '"') === titre)).toBe(true);
+  });
+
+  it('les images d\'outils ont un texte alternatif vide : le titre est écrit à côté', () => {
+    expect(html).toMatch(/<img [^>]*alt=""/);
+    expect(html).not.toMatch(/<img [^>]*alt="[^"]+"/);
+  });
+});
+
+describe('la racine de Mes outils (planche 7-A)', () => {
+  function avecReponseHorn(): void {
+    // Une réponse « toujours » à une phrase du Horn sur la détente : un outil lié (Respirer).
+    const item = itemsDuTest('horn').find((i) => i.dimension === 'anxiete-soutien')!;
+    localStorage.setItem(CLE_REPONSES, JSON.stringify({ [item.id]: { valeur: 1, date: '2026-12-09T10:00:00.000Z' } }));
+  }
+
+  it('en mode envie, « Pour vous » tient en une ligne repliée, et les situations viennent avant « Mes motivations »', () => {
+    avecReponseHorn();
+    const html = ecran({ envie: true });
+    expect(html).toMatch(/<button type="button" class="_pourVousLigne_[0-9a-f]+" aria-expanded="false" aria-controls="pour-vous-corps">/);
+    expect(texte(html)).toMatch(/Pour vous · 1 outil\b/);
+    expect(texte(html)).not.toContain('Ce n\'est pas une prédiction');
+    expect(texte(html).indexOf('Quelle situation')).toBeLessThan(texte(html).indexOf('Mes raisons de changer'));
+  });
+
+  it('hors mode envie, la racine ne change pas : « Pour vous » ouvert, « Mes motivations » avant les situations', () => {
+    avecReponseHorn();
+    const html = ecran({});
+    expect(texte(html)).toContain('Ce n\'est pas une prédiction');
+    expect(html).not.toContain('pourVousLigne');
+    expect(texte(html).indexOf('Mes raisons de changer')).toBeLessThan(texte(html).indexOf('Quelle situation'));
   });
 });

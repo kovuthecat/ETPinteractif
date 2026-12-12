@@ -28,9 +28,17 @@ const GESTES: { id: GesteKey; texte: string }[] = [
  *  (le module « Mon plan d'arrêt » n'y existe pas) — le composant ne détecte pas le bundle. */
 const TEXTE_RAISONS_VIDES_CONSULTATION = "Notez vos raisons dans « Mon plan d'arrêt ».";
 
+/** Forme de l'app (planche 5-A) : ce que dit l'encart des raisons quand Mes motivations est vide. */
+const TEXTE_RAISONS_VIDES_APP = 'Aucune raison notée pour l\'instant.';
+
 interface PlanSecoursProps extends OutilInteractifProps {
   /** Phrase affichée tant qu'aucune raison n'est transmise. */
   texteRaisonsVides?: string;
+  /**
+   * Forme de l'app : mène à « Mes motivations » (sort de l'outil sans le compter). Les raisons
+   * viennent de `contexte.raisons`, lues par l'app, jamais écrites ici.
+   */
+  onOuvrirMotivations?: () => void;
 }
 
 export default function PlanSecours({
@@ -38,7 +46,11 @@ export default function PlanSecours({
   contexte,
   onClose,
   texteRaisonsVides = TEXTE_RAISONS_VIDES_CONSULTATION,
+  formeApp = false,
+  onOuvrirMotivations,
 }: PlanSecoursProps) {
+  // Attribut `data-outil` posé dans la forme de l'app seulement : la consultation n'en voit rien.
+  const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
   // Non persistant à dessein (cf. décision S6/OI9) : cocher « fait » est un geste
   // d'urgence du moment, pas une donnée à conserver entre deux ouvertures de l'outil.
   const [faits, setFaits] = useState<Set<GesteKey>>(new Set());
@@ -88,11 +100,22 @@ export default function PlanSecours({
         })}
       </div>
 
-      <div className={`${styles.contact} fiche-contact`}>
-        <Phone aria-hidden="true" />
-        <p>Tabac Info Service</p>
-        <span className="fiche-contact-numero">39 89</span>
-      </div>
+      {/* Forme de l'app (planche 5-A, D12) : le numéro s'appelle d'un appui, sur une ligne. */}
+      {formeApp ? (
+        <div {...app('appel')}>
+          <p>Tabac Info Service</p>
+          <a className="btn btn--primary" href="tel:3989" data-appel="">
+            <Phone size={18} aria-hidden="true" />
+            Appeler le 39 89
+          </a>
+        </div>
+      ) : (
+        <div className={`${styles.contact} fiche-contact`}>
+          <Phone aria-hidden="true" />
+          <p>Tabac Info Service</p>
+          <span className="fiche-contact-numero">39 89</span>
+        </div>
+      )}
 
       <div className={styles.raisonsBlock}>
         <span className="eyebrow">Mes raisons</span>
@@ -103,7 +126,14 @@ export default function PlanSecours({
             ))}
           </ul>
         ) : (
-          <p className={styles.raisonsVide}>{texteRaisonsVides}</p>
+          <p className={styles.raisonsVide} {...app('lisible')}>
+            {formeApp ? TEXTE_RAISONS_VIDES_APP : texteRaisonsVides}
+          </p>
+        )}
+        {formeApp && onOuvrirMotivations && (
+          <button type="button" className="btn btn--ghost" onClick={onOuvrirMotivations} {...app('ouvrir')}>
+            Ouvrir Mes motivations ›
+          </button>
         )}
       </div>
     </div>

@@ -33,7 +33,14 @@ function formatEuro(value: number, decimales: number): string {
 
 interface ChampNumeriqueProps {
   label: string;
-  valeur: number;
+  /** `null` : champ vide (forme de l'app seulement — la personne n'a pas encore donné son chiffre). */
+  valeur: number | null;
+  /** Amorce d'un champ vide (forme de l'app). */
+  placeholder?: string;
+  /** Un champ vidé redevient `null` au lieu de garder sa dernière valeur (forme de l'app). */
+  videPossible?: boolean;
+  /** Attribut `data-outil` posé sur la mention lisible, forme de l'app seulement. */
+  formeApp?: boolean;
   suffixe?: string;
   step: number;
   min?: number;
@@ -43,7 +50,7 @@ interface ChampNumeriqueProps {
   fixe?: boolean;
   /** message lié au champ (aria-describedby), annoncé aux lecteurs d'écran. */
   annonce?: string;
-  onChange: (v: number) => void;
+  onChange: (v: number | null) => void;
 }
 
 function afficher(valeur: number, decimales: number, fixe: boolean): string {
@@ -54,6 +61,9 @@ function afficher(valeur: number, decimales: number, fixe: boolean): string {
 function ChampNumerique({
   label,
   valeur,
+  placeholder,
+  videPossible = false,
+  formeApp = false,
   suffixe,
   step,
   min = 0,
@@ -75,6 +85,7 @@ function ChampNumerique({
           className={styles.champBtn}
           onClick={() => {
             setBrouillon(null);
+            if (valeur === null) return;
             onChange(Math.max(min, Number((valeur - step).toFixed(2))));
           }}
           aria-label={`Diminuer ${label}`}
@@ -85,11 +96,15 @@ function ChampNumerique({
           type="text"
           inputMode="decimal"
           className={styles.champInput}
-          value={brouillon ?? afficher(valeur, decimales, fixe)}
+          value={brouillon ?? (valeur === null ? '' : afficher(valeur, decimales, fixe))}
+          placeholder={placeholder}
           onChange={(e) => {
             setBrouillon(e.target.value);
-            if (e.target.value.trim() === '') return;
-            const parsed = parseEntree(e.target.value, valeur);
+            if (e.target.value.trim() === '') {
+              if (videPossible) onChange(null);
+              return;
+            }
+            const parsed = parseEntree(e.target.value, valeur ?? 0);
             const facteur = 10 ** decimales;
             onChange(Math.max(min, Math.round(parsed * facteur) / facteur));
           }}
@@ -97,13 +112,17 @@ function ChampNumerique({
           aria-label={label}
           aria-describedby={descId}
         />
-        {suffixe && <span className={styles.champSuffixe}>{suffixe}</span>}
+        {suffixe && (
+          <span className={styles.champSuffixe} {...(formeApp ? { 'data-outil': 'lisible' } : undefined)}>
+            {suffixe}
+          </span>
+        )}
         <button
           type="button"
           className={styles.champBtn}
           onClick={() => {
             setBrouillon(null);
-            onChange(Number((valeur + step).toFixed(2)));
+            onChange(Number(((valeur ?? 0) + step).toFixed(2)));
           }}
           aria-label={`Augmenter ${label}`}
         >
@@ -119,11 +138,38 @@ function ChampNumerique({
   );
 }
 
+/** `null` : pas encore donné (forme de l'app seulement ; la consultation a toujours ses valeurs de départ). */
 interface Etat {
-  cigsParJour: number;
-  prixPaquet: number;
+  cigsParJour: number | null;
+  prixPaquet: number | null;
   cigsParPaquet: number;
   recompense: string;
+}
+
+/**
+ * Chiffres que l'app connaît déjà (Mon objectif), lus par l'app et passés ici : la tirelire ne les
+ * écrit jamais. Chacun est facultatif ; un chiffre absent laisse son champ vide.
+ */
+export interface ValeursDepartTirelire {
+  cigsParJour?: number;
+  prixPaquet?: number;
+  cigsParPaquet?: number;
+}
+
+interface TirelireProps extends OutilInteractifProps {
+  /** Forme de l'app : d'où partent les compteurs quand la tirelire n'a encore rien enregistré. */
+  valeursDepart?: ValeursDepartTirelire;
+}
+
+/** Une valeur enregistrée sous forme de texte : vide ou illisible → `null` (forme de l'app). */
+function nombreOuNull(brut: string | undefined): number | null {
+  if (brut === undefined || brut.trim() === '') return null;
+  const n = parseEntree(brut, Number.NaN);
+  return Number.isNaN(n) ? null : n;
+}
+
+function strictementPositif(n: number | undefined): number | null {
+  return n !== undefined && Number.isFinite(n) && n > 0 ? n : null;
 }
 
 const ETAT_DEFAUT: Etat = {
@@ -133,19 +179,47 @@ const ETAT_DEFAUT: Etat = {
   recompense: '',
 };
 
-function ligneSynthese(e: Etat): string {
+/** Les trois chiffres d'un calcul sont donnés. */
+function complet(e: Etat): e is Etat & { cigsParJour: number; prixPaquet: number } {
+  return e.cigsParJour !== null && e.prixPaquet !== null;
+}
+
+function ligneSynthese(e: Etat & { cigsParJour: number; prixPaquet: number }): string {
   const eco = calculerEconomies(e.cigsParJour, e.prixPaquet, e.cigsParPaquet);
   const base = `~${formatEuro(eco.parMois, 0)}/mois économisés (~${formatEuro(eco.parAn, 0)}/an)`;
   return e.recompense.trim() ? `${base} → récompense prévue : ${e.recompense.trim()}` : base;
 }
 
-export default function Tirelire({ outil, store, onClose }: OutilInteractifProps) {
+export default function Tirelire({ outil, store, onClose, formeApp = false, valeursDepart }: TirelireProps) {
   const paramsKey = `${outil.id}.params`;
+  // Attribut `data-outil` posé dans la forme de l'app seulement : la consultation n'en voit rien.
+  const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
+
+  // Forme de l'app (planche 6-A) : jamais un chiffre que la personne n'a pas donné. Départ, dans cet
+  // ordre : ce que la tirelire a déjà enregistré ; sinon Mon objectif ; sinon des champs vides.
+  const depart: Etat = {
+    cigsParJour: strictementPositif(valeursDepart?.cigsParJour),
+    prixPaquet: strictementPositif(valeursDepart?.prixPaquet),
+    cigsParPaquet: strictementPositif(valeursDepart?.cigsParPaquet) ?? DEFAULT_CIGS_PAR_PAQUET,
+    recompense: '',
+  };
+  const [repris, setRepris] = useState(
+    () => formeApp && store.get(paramsKey).length !== 4 && (depart.cigsParJour !== null || depart.prixPaquet !== null),
+  );
 
   // Lecture dans l'initialiseur (P1/S7) : l'état de départ vient du store injecté, sans effet
   // de montage — donc aucune écriture des valeurs par défaut (StrictMode rejoue les effets).
   const [etat, setEtat] = useState<Etat>(() => {
     const saved = store.get(paramsKey);
+    if (formeApp) {
+      if (saved.length !== 4) return depart;
+      return {
+        cigsParJour: nombreOuNull(saved[0]),
+        prixPaquet: nombreOuNull(saved[1]),
+        cigsParPaquet: normaliserCigsParPaquet(parseEntree(saved[2], DEFAULT_CIGS_PAR_PAQUET)).valeur,
+        recompense: saved[3] ?? '',
+      };
+    }
     if (saved.length !== 4) return ETAT_DEFAUT;
     return {
       cigsParJour: parseEntree(saved[0], DEFAULT_CIGS_PAR_JOUR),
@@ -163,10 +237,12 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
   const modifier = (patch: Partial<Etat>) => {
     const suivant = { ...etat, ...patch };
     setEtat(suivant);
-    store.setList(outil.id, [ligneSynthese(suivant)]);
+    setRepris(false);
+    // Sans les deux chiffres, aucune somme : la ligne de synthèse reste vide (forme de l'app seulement).
+    store.setList(outil.id, complet(suivant) ? [ligneSynthese(suivant)] : []);
     store.setList(paramsKey, [
-      String(suivant.cigsParJour),
-      String(suivant.prixPaquet),
+      String(suivant.cigsParJour ?? ''),
+      String(suivant.prixPaquet ?? ''),
       String(suivant.cigsParPaquet),
       suivant.recompense,
     ]);
@@ -174,7 +250,7 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
 
   const { cigsParJour, prixPaquet, cigsParPaquet, recompense } = etat;
   const eco = useMemo(
-    () => calculerEconomies(cigsParJour, prixPaquet, cigsParPaquet),
+    () => (cigsParJour === null || prixPaquet === null ? null : calculerEconomies(cigsParJour, prixPaquet, cigsParPaquet)),
     [cigsParJour, prixPaquet, cigsParPaquet],
   );
 
@@ -184,14 +260,22 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
         <ChevronLeft aria-hidden="true" /> Retour aux outils
       </button>
 
-      <p className={styles.intro}>{outil.accroche}</p>
+      <p className={styles.intro} {...app('lisible')}>
+        {outil.accroche}
+      </p>
+
+      {/* Forme de l'app : d'où viennent les chiffres, tant que la personne n'y a pas touché. */}
+      {repris && <p {...app('repris')}>Repris de Mon objectif</p>}
 
       <div className={`${styles.entreesCard} card`}>
         <ChampNumerique
           label="Cigarettes par jour"
           valeur={cigsParJour}
-          step={0.5}
+          step={formeApp ? 1 : 0.5}
           decimales={1}
+          formeApp={formeApp}
+          videPossible={formeApp}
+          placeholder={formeApp ? 'Combien par jour ?' : undefined}
           onChange={(v) => modifier({ cigsParJour: v })}
         />
         <ChampNumerique
@@ -201,6 +285,9 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
           step={0.5}
           decimales={2}
           fixe
+          formeApp={formeApp}
+          videPossible={formeApp}
+          placeholder={formeApp ? 'En euros' : undefined}
           onChange={(v) => modifier({ prixPaquet: v })}
         />
 
@@ -218,9 +305,10 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
             label="Cigarettes par paquet"
             valeur={cigsParPaquet}
             step={1}
+            formeApp={formeApp}
             annonce={paquetCorrige ? 'Un paquet compte au moins 1 cigarette : la valeur a été ramenée à 1.' : undefined}
             onChange={(v) => {
-              const n = normaliserCigsParPaquet(v);
+              const n = normaliserCigsParPaquet(v ?? 0);
               setPaquetCorrige(n.corrige);
               modifier({ cigsParPaquet: n.valeur });
             }}
@@ -230,22 +318,33 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
 
       <div className={styles.paliers}>
         <div className={`${styles.palier} card`}>
-          <span className={styles.palierLabel}>Par jour</span>
-          <span className={styles.palierValeur}>{formatEuro(eco.parJour, 2)}</span>
+          <span className={styles.palierLabel} {...app('lisible')}>
+            Par jour
+          </span>
+          <span className={styles.palierValeur}>{eco ? formatEuro(eco.parJour, 2) : '—'}</span>
         </div>
         <div className={`${styles.palier} card`}>
-          <span className={styles.palierLabel}>Par semaine</span>
-          <span className={styles.palierValeur}>{formatEuro(eco.parSemaine, 2)}</span>
+          <span className={styles.palierLabel} {...app('lisible')}>
+            Par semaine
+          </span>
+          <span className={styles.palierValeur}>{eco ? formatEuro(eco.parSemaine, 2) : '—'}</span>
         </div>
         <div className={`${styles.palier} card`}>
-          <span className={styles.palierLabel}>Par mois</span>
-          <span className={styles.palierValeur}>{formatEuro(eco.parMois, 0)}</span>
+          <span className={styles.palierLabel} {...app('lisible')}>
+            Par mois
+          </span>
+          <span className={styles.palierValeur}>{eco ? formatEuro(eco.parMois, 0) : '—'}</span>
         </div>
-        <div className={`${styles.palier} ${styles.palierAn} card`}>
-          <span className={styles.palierLabel}>Par an</span>
-          <span className={styles.palierValeur}>{formatEuro(eco.parAn, 0)}</span>
+        <div className={`${styles.palier} ${styles.palierAn} card`} {...app('palier-an')}>
+          <span className={styles.palierLabel} {...app('lisible')}>
+            Par an
+          </span>
+          <span className={styles.palierValeur} {...app('valeur-an')}>
+            {eco ? formatEuro(eco.parAn, 0) : '—'}
+          </span>
         </div>
       </div>
+      {formeApp && eco === null && <p {...app('invite')}>Entrez vos chiffres pour voir la somme.</p>}
 
       <label className={styles.recompenseBloc}>
         <span className={styles.recompenseLabel}>Ma récompense</span>
@@ -258,7 +357,9 @@ export default function Tirelire({ outil, store, onClose }: OutilInteractifProps
         />
       </label>
 
-      <p className={styles.aparte}>{RAPPEL_PRINCIPE}</p>
+      <p className={styles.aparte} {...app('lisible')}>
+        {RAPPEL_PRINCIPE}
+      </p>
     </div>
   );
 }

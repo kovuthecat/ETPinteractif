@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, Check, ChevronLeft, Play } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import {
   SITUATIONS,
   type PilierId,
@@ -10,6 +10,7 @@ import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-i
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
+import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
 import EnteteEnvie from '../envie/EnteteEnvie';
 import FinEnvie from '../envie/FinEnvie';
 import NommerDabord from '../envie/NommerDabord';
@@ -17,6 +18,8 @@ import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours'
 import { J_AI_TERMINE, NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
 import envieStyles from '../envie/envie.module.css';
 import { lireMotivations } from '../motivations/motivations';
+import { cigarettesParJourAvant } from '../objectif/regles';
+import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
@@ -96,8 +99,9 @@ function OutilIllustration({ id, label }: { id: string; label: string }) {
   const [errored, setErrored] = useState(false);
 
   if (errored) {
+    // Le titre de l'outil est écrit à côté : l'image est décorative (planche 7-A, D13).
     return (
-      <div className={styles.illustrationFallback} role="img" aria-label={label}>
+      <div className={styles.illustrationFallback} aria-hidden="true">
         <span>{label}</span>
       </div>
     );
@@ -106,7 +110,7 @@ function OutilIllustration({ id, label }: { id: string; label: string }) {
   return (
     <img
       src={`${import.meta.env.BASE_URL}illustrations/tabac/${id}.png`}
-      alt={label}
+      alt=""
       className={styles.illustration}
       onError={() => setErrored(true)}
     />
@@ -173,7 +177,16 @@ export default function PatientSituations({
   // défaut, pour ne pas coûter de geste supplémentaire sur le cas le plus probable. Les autres
   // outils sont accessibles en un tap via la rangée de vignettes.
   const [selectedOutilId, setSelectedOutilId] = useState<string | null>(null);
+  // « Comment faire ⌄ » (planche 7-A) : replié à l'arrivée sur la carte d'un outil, pour que son
+  // bouton « Démarrer » tienne dans le premier écran. Vaut pour l'outil dont l'identifiant est noté.
+  const [commentOuvertPour, setCommentOuvertPour] = useState<string | null>(null);
+  // « Pour vous · n outils › » (planche 7-A) : replié en mode envie, pour que les situations montent
+  // dans le premier écran ; hors mode envie, le bloc reste ouvert comme avant.
+  const [pourVousOuvert, setPourVousOuvert] = useState(false);
   const patientStore = usePatientStore();
+  // Mon objectif, en lecture seule : les chiffres de départ de la tirelire (planche 6-A). Elle ne
+  // l'écrit jamais.
+  const { etat: objectif } = useObjectif();
 
   // Sortie d'un outil hors envie (planche 1-A) : arrivée en haut de l'écran d'arrivée, focus sur son
   // titre (D9), et après « J'ai terminé », une ligne « C'est noté » (D4) sur l'écran où l'on arrive
@@ -345,16 +358,38 @@ export default function PatientSituations({
     }
 
     // Plan de secours : câblage direct, pour renvoyer vers « Mes motivations » (le module
-    // « Mon plan d'arrêt » du texte par défaut n'existe que dans la consultation).
+    // « Mon plan d'arrêt » du texte par défaut n'existe que dans la consultation). Les raisons sont
+    // lues dans Mes motivations (lecture seule), jamais écrites ici (planche 5-A).
     if (activeOutil && activeOutil.interactif === 'plan-secours') {
       return cadreOutil(
         activeOutil,
         <PlanSecours
           outil={activeOutil}
           store={patientStore}
+          contexte={{ situationsActives: situation ? [situation] : [], raisons: lireMotivations().raisons }}
+          onClose={fermer}
+          formeApp
+          onOuvrirMotivations={onOpenMotivations}
+        />,
+      );
+    }
+
+    // Tirelire : câblage direct, pour lui passer les chiffres de Mon objectif (planche 6-A) — elle
+    // part de ce qu'elle a déjà enregistré, sinon de Mon objectif, sinon de champs vides.
+    if (activeOutil && activeOutil.interactif === 'tirelire') {
+      return cadreOutil(
+        activeOutil,
+        <Tirelire
+          outil={activeOutil}
+          store={patientStore}
           contexte={{ situationsActives: situation ? [situation] : [] }}
           onClose={fermer}
-          texteRaisonsVides="Notez vos raisons dans « Mes motivations »."
+          formeApp
+          valeursDepart={{
+            cigsParJour: cigarettesParJourAvant(objectif),
+            prixPaquet: objectif.prixPaquet,
+            cigsParPaquet: objectif.cigsParPaquet,
+          }}
         />,
       );
     }
@@ -427,6 +462,8 @@ export default function PatientSituations({
           </>
         )}
 
+        {/* Planche 7-A : « Démarrer » sous le titre, dans le premier écran ; le principe, puis « Comment
+            faire ⌄ » replié. L'ordre des outils ne change pas (D7 reste au backlog). */}
         {displayedOutil && (
           <article className={`${styles.card} card`}>
             <div className={styles.cardHead}>
@@ -438,52 +475,69 @@ export default function PatientSituations({
                 <p className={styles.preuve}>{PREUVE_LABELS[displayedOutil.preuve]}</p>
               </div>
             </div>
-            <p className={styles.principe}>{displayedOutil.principe}</p>
-            <div className={styles.commentFaireBlock}>
-              <span className="eyebrow">Comment faire</span>
-              <p className={styles.commentFaire}>{commentFaire(displayedOutil)}</p>
-            </div>
             {displayedOutil.interactif && OUTILS_INTERACTIFS[displayedOutil.interactif] && (
               <button
                 type="button"
-                className="btn btn--primary"
+                className={`btn btn--primary ${styles.demarrer}`}
                 onClick={() => ouvrirOutil(displayedOutil.id)}
               >
                 <Play size={16} aria-hidden="true" />
                 Démarrer
               </button>
             )}
+            <p className={styles.principe}>{displayedOutil.principe}</p>
+            <button
+              type="button"
+              className={styles.commentFaireBtn}
+              aria-expanded={commentOuvertPour === displayedOutil.id}
+              onClick={() => setCommentOuvertPour(commentOuvertPour === displayedOutil.id ? null : displayedOutil.id)}
+            >
+              Comment faire
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+            {commentOuvertPour === displayedOutil.id && (
+              <p className={styles.commentFaire}>{commentFaire(displayedOutil)}</p>
+            )}
           </article>
         )}
 
+        {/* Les autres idées : une liste de titres entiers, à 14 px au moins (D10) ; en choisir une la
+            met en tête, et on remonte à elle. */}
         {outilsAdaptes.length > 1 && (
-          <div className={styles.switchGroup}>
+          <div className={styles.autresIdees}>
             <span className="eyebrow">Autres idées pour cette situation</span>
-            <ul className={styles.switchRow}>
-              {outilsAdaptes.map((outil) => {
-                const selected = outil.id === displayedOutil?.id;
-                return (
-                  <li key={outil.id} className={styles.switchItem}>
-                  <button
-                    type="button"
-                    className={`${styles.switchBtn}${selected ? ` ${styles.switchBtnActive}` : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => setSelectedOutilId(outil.id)}
-                  >
-                    <span className={styles.switchIllustration}>
-                      <OutilIllustration id={outil.id} label={outil.titre} />
-                    </span>
-                    <span className={styles.switchTitre}>{outil.titre}</span>
-                  </button>
+            <ul className={styles.autresListe}>
+              {outilsAdaptes
+                .filter((outil) => outil.id !== displayedOutil?.id)
+                .map((outil) => (
+                  <li key={outil.id}>
+                    <button
+                      type="button"
+                      className={styles.autreIdee}
+                      onClick={() => {
+                        setSelectedOutilId(outil.id);
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      <span>{outil.titre}</span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
                   </li>
-                );
-              })}
+                ))}
             </ul>
           </div>
         )}
       </div>
     );
   }
+
+  // à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations »
+  const entreeMotivations = (
+    <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
+      <span className={styles.entreeTitre}>Mes motivations</span>
+      <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
+    </button>
+  );
 
   return (
     <div className={`${styles.screen} ${styles.portee}`}>
@@ -509,32 +563,50 @@ export default function PatientSituations({
 
       {pourVous.length > 0 && (
         <section className={`${styles.pourVous} card`} aria-labelledby="pour-vous-titre">
+          {/* Mode envie (planche 7-A) : une ligne repliée, « Pour vous · n outils ›», qui s'ouvre au toucher ;
+              hors mode envie, le bloc reste ouvert comme avant. */}
           <h2 id="pour-vous-titre" className={styles.pourVousTitre}>
-            Pour vous
+            {envie ? (
+              <button
+                type="button"
+                className={styles.pourVousLigne}
+                aria-expanded={pourVousOuvert}
+                aria-controls="pour-vous-corps"
+                onClick={() => setPourVousOuvert((v) => !v)}
+              >
+                <span>
+                  Pour vous · {pourVous.length} {pourVous.length > 1 ? 'outils' : 'outil'}
+                </span>
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            ) : (
+              'Pour vous'
+            )}
           </h2>
-          {/* à revalider (Thibault) : d'où vient la sélection, et ce qu'elle n'est pas */}
-          <p className={styles.pourVousTexte}>
-            D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous
-            les autres restent à votre disposition, juste en dessous.
-          </p>
-          <ul className={styles.pourVousListe}>
-            {pourVous.map((outil) => (
-              <li key={outil.id}>
-                <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
-                  <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
-                  <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          {(!envie || pourVousOuvert) && (
+            <div id="pour-vous-corps" className={styles.pourVousCorps}>
+              {/* à revalider (Thibault) : d'où vient la sélection, et ce qu'elle n'est pas */}
+              <p className={styles.pourVousTexte}>
+                D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous
+                les autres restent à votre disposition, juste en dessous.
+              </p>
+              <ul className={styles.pourVousListe}>
+                {pourVous.map((outil) => (
+                  <li key={outil.id}>
+                    <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
+                      <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
+                      <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
-      {/* à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations » */}
-      <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
-        <span className={styles.entreeTitre}>Mes motivations</span>
-        <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
-      </button>
+      {/* En mode envie, l'entrée vient sous les situations (planche 7-A) : elles montent dans le premier écran. */}
+      {!envie && entreeMotivations}
 
       <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
         Agir face à une situation
@@ -561,6 +633,8 @@ export default function PatientSituations({
           </div>
         ))}
       </div>
+
+      {envie && entreeMotivations}
 
       {/* Mode envie sans raison notée : une ligne discrète, rien de plus (L3-tenir-ajouts.md §K). */}
       {envie && raisons.length === 0 && (

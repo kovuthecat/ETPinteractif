@@ -116,6 +116,8 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
+  /* Les bornes suivent la piste, qui s'arrête avant la colonne du chiffre (D40). */
+  padding-right: calc(40px + var(--space-md));
   font-size: 14px;
   color: var(--color-text-soft);
 }

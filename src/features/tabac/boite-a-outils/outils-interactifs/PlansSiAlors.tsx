@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
 import styles from './PlansSiAlors.module.css';
@@ -28,14 +28,22 @@ const PARADES_SUGGEREES: string[] = [
 
 const MAX_PLANS = 5;
 
-export default function PlansSiAlors({ outil, store, contexte, onClose }: OutilInteractifProps) {
+export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp = false }: OutilInteractifProps) {
+  const situations = contexte?.situationsActives ?? [];
+  // Forme de l'app (planche 5-A) : le « SI » arrive prérempli avec la situation d'où l'on vient,
+  // quand il n'y en a qu'une ; « Mes plans (n) » passe en haut ; le bouton désactivé dit ce qui
+  // manque. Attributs `data-outil` posés dans cette forme seulement.
+  const siDeDepart = formeApp && situations.length === 1 ? situations[0].label : '';
+  const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
+  const idAide = useId();
+  const listeRef = useRef<HTMLDivElement>(null);
+
   // Lu une seule fois au montage (cf. plan, étape 3) — la persistance est ensuite tenue à
   // jour localement en parallèle de chaque écriture dans `store`.
   const [plans, setPlans] = useState<string[]>(() => store.get(outil.id));
-  const [si, setSi] = useState('');
+  const [si, setSi] = useState(siDeDepart);
   const [alors, setAlors] = useState('');
 
-  const situations = contexte?.situationsActives ?? [];
   const plein = plans.length >= MAX_PLANS;
 
   function ajouterPlan() {
@@ -46,8 +54,10 @@ export default function PlansSiAlors({ outil, store, contexte, onClose }: OutilI
     const next = [...plans, ligne];
     setPlans(next);
     store.setList(outil.id, next);
-    setSi('');
+    setSi(siDeDepart);
     setAlors('');
+    // Forme de l'app : le plan ajouté est en haut — on y ramène le regard (D32).
+    if (formeApp) window.requestAnimationFrame(() => listeRef.current?.scrollIntoView?.({ block: 'nearest' }));
   }
 
   function supprimerPlan(index: number) {
@@ -56,19 +66,50 @@ export default function PlansSiAlors({ outil, store, contexte, onClose }: OutilI
     store.setList(outil.id, next);
   }
 
+  const listePlans = (
+    <ul className={styles.liste}>
+      {plans.map((ligne, index) => (
+        <li key={`${ligne}-${index}`} className={styles.ligne}>
+          <span>{ligne}</span>
+          <button
+            type="button"
+            className={styles.supprimerBtn}
+            onClick={() => supprimerPlan(index)}
+            aria-label={`Retirer le plan : ${ligne}`}
+          >
+            Retirer
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+
+  // Ce qui manque pour ajouter un plan : le « SI » d'abord (c'est le premier champ), puis la parade.
+  const manque = !si.trim() ? "Choisissez d'abord une situation." : !alors.trim() ? "Choisissez d'abord une parade." : null;
+
   return (
     <div className={styles.module}>
       <button type="button" className={styles.backBtn} onClick={onClose} data-sortie-outil="">
         <ChevronLeft aria-hidden="true" /> Retour aux outils
       </button>
 
-      <div className={styles.intro}>
-        <p className={styles.titre}>{outil.titre}</p>
-        <p className={styles.principe}>{outil.principe}</p>
-        <p className={styles.cadrage}>
-          Composez ci-dessous 3 à 5 plans précis, prêts à l'emploi le moment venu.
-        </p>
-      </div>
+      {/* Forme de l'app : « Mes plans (n) » d'abord, où le nouveau plan se voit ; le titre est dans la barre. */}
+      {formeApp && plans.length > 0 && (
+        <div ref={listeRef} {...app('plans')}>
+          <p {...app('plans-titre')}>Mes plans ({plans.length})</p>
+          {listePlans}
+        </div>
+      )}
+
+      {!formeApp && (
+        <div className={styles.intro}>
+          <p className={styles.titre}>{outil.titre}</p>
+          <p className={styles.principe}>{outil.principe}</p>
+          <p className={styles.cadrage}>
+            Composez ci-dessous 3 à 5 plans précis, prêts à l'emploi le moment venu.
+          </p>
+        </div>
+      )}
 
       {plein ? (
         <p className={styles.hint}>
@@ -147,28 +188,29 @@ export default function PlansSiAlors({ outil, store, contexte, onClose }: OutilI
             className="btn btn--primary"
             disabled={!si.trim() || !alors.trim()}
             onClick={ajouterPlan}
+            aria-describedby={formeApp && manque !== null ? idAide : undefined}
           >
             Ajouter ce plan
           </button>
+          {/* Forme de l'app (planche 5-A, D31) : le bouton désactivé dit ce qui manque. */}
+          {formeApp && manque !== null && (
+            <p id={idAide} {...app('manque')}>
+              {manque}
+            </p>
+          )}
         </div>
       )}
 
-      {plans.length > 0 && (
-        <ul className={styles.liste}>
-          {plans.map((ligne, index) => (
-            <li key={`${ligne}-${index}`} className={styles.ligne}>
-              <span>{ligne}</span>
-              <button
-                type="button"
-                className={styles.supprimerBtn}
-                onClick={() => supprimerPlan(index)}
-                aria-label={`Retirer le plan : ${ligne}`}
-              >
-                Retirer
-              </button>
-            </li>
-          ))}
-        </ul>
+      {!formeApp && plans.length > 0 && listePlans}
+
+      {/* Forme de l'app : le principe et le cadrage, sous le formulaire. */}
+      {formeApp && (
+        <div className={styles.intro}>
+          <p className={styles.principe}>{outil.principe}</p>
+          <p className={styles.cadrage}>
+            Composez ci-dessous 3 à 5 plans précis, prêts à l'emploi le moment venu.
+          </p>
+        </div>
       )}
 
       <p className={styles.rappel}>{outil.consigneFiche}</p>

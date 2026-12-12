@@ -73,15 +73,21 @@
   font-weight: 600;
 }
 
-.libre,
 .ajout {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   align-items: center;
 }
 
+/* Le texte d'une raison ajoutée se replie plutôt que de dépasser la carte. */
+.texteLigne {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .champ {
-  flex: 1;
+  flex: 1 1 200px;
   min-width: 0;
   min-height: 44px;
   padding: 6px 12px;
@@ -91,32 +97,10 @@
   border-radius: 10px;
 }
 
-.retirer {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--color-text-soft);
-  cursor: pointer;
-}
-
 .echelle {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-}
-
-.curseur {
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-  margin: 0;
-  touch-action: pan-y;
 }
 
 .valeur {
@@ -135,8 +119,18 @@
 
 .vide {
   font-size: 14px;
-  font-weight: 400;
-  color: var(--color-text-faint);
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+/* Les bornes de l'échelle : alignées sur la piste, qui s'arrête avant la colonne du chiffre (D40). */
+.bornes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-right: calc(64px + var(--space-md));
+  font-size: 14px;
+  color: var(--color-text-soft);
 }
 
 .relances {
@@ -166,4 +160,11 @@
 /* Emplacement de la question répartie : vide quand il n'y en a plus, il ne laisse aucun espace. */
 .question:empty {
   display: none;
+}
+
+/* Mêmes marges que les autres écrans de Mes outils (D45). */
+@media (max-width: 480px) {
+  .screen {
+    padding: 20px 16px 32px;
+  }
 }
