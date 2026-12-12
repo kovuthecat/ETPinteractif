@@ -3,23 +3,25 @@
   "session": "P11/S1",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "7767520f474448bad00b4678868b6d5af0f78ef3eb07a9acd0cb6990f29c4df2",
+  "empreinte": "c71c99cc9e194df7df84d0cc8bebdb0692779ffa12a39ae8a440777ad117797e",
   "nonSuivis": [
-    "docs/evidence-tabac/2026-12-12-prompt-openevidence-app-patient-L4.md"
+    "docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q2.md",
+    "docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q3.md",
+    "docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q4.md"
   ],
-  "date": "2026-12-12T16:20:24.719Z",
+  "date": "2026-12-12T17:18:10.853Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 10668
+      "dureeMs": 8236
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 9039
+      "dureeMs": 9861
     }
   ]
 }

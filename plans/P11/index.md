@@ -50,7 +50,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation (sauf 
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1-T2 | Quatre requêtes OpenEvidence, une par dossier | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-12-prompt-openevidence-app-patient-L4.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q1.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q2.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q3.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q4.md` | [ ] |
+| [S1](S1.md) | T1-T2 | Quatre requêtes OpenEvidence, une par dossier | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-12-prompt-openevidence-app-patient-L4.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q1.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q2.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q3.md` `docs/evidence-tabac/2026-12-12-rapport-openevidence-app-patient-L4-q4.md` | [x] 2026-12-12 |
 | [S2](S2.md) | T1 | Sources publiques françaises des quatre dossiers | Sonnet | high | — | — | `docs/evidence-tabac/2026-12-12-sources-documentaires-L4.md` | [x] 2026-12-12 |
 | [S3](S3.md) | T1 | Revue des écrans d'outils au navigateur | Sonnet | high | — | — | `docs/patient/revue-outils-2026-12.md` | [x] 2026-12-12 |
 | [S4](S4.md) | T1-T3 | Doc d'autorité de L4 : dossiers, quiz, « 4D », suggestions | Opus | high | — | S1, S2 | `docs/patient/L4-apprendre.md` | [ ] |
