@@ -1,0 +1,371 @@
+/*
+ * Lecteur de dossiers, quiz, fin, tuiles de Comprendre (plan P11, S12 ; forme arrêtée sur
+ * `design/maquettes/L4-dossiers.html` : planche 1 A, 3 A, 4 B, 5 B). Jetons de l'app seulement
+ * (`src/styles/tokens.css`) ; cibles ≥ 44 px (`--target-min`).
+ */
+
+.ecran {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Écran d'un dossier : la place des deux boutons fixes est réservée en bas, le texte défile dessous. */
+.ecranLecture {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* --- ligne de tête : retour, compteur ---------------------------------------------------------- */
+
+.tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--target-min);
+  padding: 0 8px 0 0;
+  background: none;
+  border: none;
+  color: var(--color-nav);
+  font: 600 15px 'Work Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compte {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progres {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.progres span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-nav);
+}
+
+/* --- un écran : titre, texte, lien -------------------------------------------------------------- */
+
+.titreEcran {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.texte p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Lien de sécurité : une ligne sous le texte, un bouclier marqué « ! » (planche 1, A3). */
+.lienSecurite,
+.lienFrise {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font: 600 15px 'Work Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lienSecurite {
+  background: var(--color-vigilance-soft);
+  color: oklch(40% 0.11 70);
+}
+
+.lienFrise {
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+}
+
+.lienSecurite svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+/* Les deux boutons, fixes en bas, toujours visibles : le texte long défile dessous (§1). */
+.navBas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 18px 20px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--color-bg) 30%);
+}
+
+.navBasInterieur {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.navBasInterieur :global(.btn) {
+  min-width: 120px;
+}
+
+/* --- proposition et quiz ------------------------------------------------------------------------ */
+
+.titrePage {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.paragraphe {
+  margin: 0;
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lienTexte {
+  min-height: var(--target-min);
+  padding: 0 4px;
+  background: none;
+  border: none;
+  color: var(--color-nav);
+  font: 600 15px 'Work Sans', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.enonce {
+  margin: 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.choix {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choixItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choixBouton {
+  display: block;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font: 600 16px 'Work Sans', sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choixBouton:hover:not([aria-disabled='true']) {
+  border-color: var(--color-nav);
+}
+
+/* Un choix écarté (ou fermé par le bon) se grise, sans croix ni rouge (§3). */
+.ecarte,
+.ferme {
+  background: oklch(95% 0.008 75);
+  border-color: var(--color-line);
+  box-shadow: none;
+  color: var(--color-text-soft);
+  cursor: default;
+}
+
+.juste {
+  background: var(--color-confort-soft);
+  border-color: var(--color-confort);
+  box-shadow: none;
+  cursor: default;
+}
+
+.retourChoix {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 16px;
+}
+
+.retourOui {
+  background: var(--color-confort-soft);
+}
+
+.retourPasTout {
+  background: var(--color-vigilance-soft);
+}
+
+.indice {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.suite {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Annonce du retour d'un choix aux lecteurs d'écran ; hors de la vue. */
+.annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- fin d'un dossier ---------------------------------------------------------------------------- */
+
+.intertitre {
+  margin: 8px 0 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.autres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 10px 14px;
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font: 700 16px 'Work Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.entree:hover,
+.entree:focus-visible {
+  border-color: var(--color-confort);
+}
+
+/* --- tuiles dans le sommaire de Comprendre (planche 5, B) ---------------------------------------- */
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.grille {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--target-min);
+  padding: 10px;
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font: 700 15px 'Work Sans', sans-serif;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tuile:hover,
+.tuile:focus-visible {
+  border-color: var(--color-confort);
+  box-shadow: var(--shadow-2);
+}
+
+.lu {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-confort-soft);
+  color: var(--color-confort-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+}

@@ -1,0 +1,398 @@
+/**
+ * Rendus du lecteur de dossiers (plan P11, S12) : la liste dans Comprendre, un écran, une
+ * illustration inconnue, la proposition et les questions du quiz avant et après un choix, la fin
+ * selon la branche « dossier lu ». Stockage simulé ; le N1 au navigateur est joué par S16 (copie
+ * isolée : le navigateur intégré ne montre pas ce code).
+ *
+ * Le lecteur est éprouvé sur un DOSSIER D'ESSAI défini ici et ajouté au registre : il ne doit rien
+ * savoir d'un dossier réel (ni titre, ni nombre d'écrans).
+ */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Dossier } from '../../content/tabac/dossiers';
+import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
+import PatientSubstituts from '../substituts/PatientSubstituts';
+import { TITRE_FRISE } from '../objectif/textes';
+import { CLE_DOSSIERS } from './etat';
+import FinDossier from './FinDossier';
+import { Illustration, illustrationConnue } from './illustrations';
+import LecteurDossier from './LecteurDossier';
+import type { EtatLecture, ObjectifLecture } from './lecture';
+import ListeDossiers from './ListeDossiers';
+import QuizDossier from './QuizDossier';
+import type { EtatQuiz } from './quiz';
+import {
+  CHOISIR_A_NOUVEAU,
+  COMMENCER,
+  PLUS_TARD,
+  QUESTION_SUIVANTE,
+  REFAIRE_LE_QUIZ,
+  RETOUR_AUX_DOSSIERS,
+  TITRE_PROPOSITION,
+  texteFinLu,
+  texteFinNonRetenu,
+} from './textes';
+
+/** Le dossier d'essai : trois écrans (dont un réservé à « je diminue »), deux liens, deux questions. */
+const ESSAI = vi.hoisted(
+  (): Dossier => ({
+    id: 'essai-lecteur',
+    titre: 'Un dossier d’essai',
+    vignette: 'vignette-inconnue',
+    ecrans: [
+      { id: 'e1', titre: 'Premier écran', texte: ['Première phrase.', 'Deuxième phrase.'], illustration: 'dessin-inconnu' },
+      { id: 'e2', titre: 'Pour qui diminue', texte: ['Une phrase pour qui diminue.'], pourObjectifs: ['diminue'] },
+      { id: 'e3', titre: 'Écran du lien', texte: ['Une phrase.'], lien: { cible: 'securite' } },
+      { id: 'e4', titre: 'Dernier écran', texte: ['Une phrase.'], lien: { cible: 'frise', pourObjectifs: ['arrete'] } },
+    ],
+    quiz: [
+      {
+        id: 'q1',
+        enonce: 'Première question ?',
+        choix: [
+          { id: 'c1', texte: 'Choix juste.', juste: true, retour: 'Oui : le retour du choix juste.' },
+          { id: 'c2', texte: 'Choix pas tout à fait.', juste: false, retour: 'Pas tout à fait : le retour du choix c2.' },
+          { id: 'c3', texte: 'Autre choix.', juste: false, retour: 'Pas tout à fait : le retour du choix c3.' },
+        ],
+      },
+      {
+        id: 'q2',
+        enonce: 'Seconde question ?',
+        choix: [
+          { id: 'c1', texte: 'Non.', juste: false, retour: 'Pas tout à fait : un retour.' },
+          { id: 'c2', texte: 'Oui.', juste: true, retour: 'Oui : un autre retour.' },
+        ],
+      },
+    ],
+  }),
+);
+
+const SANS_QUIZ = vi.hoisted((): Dossier => ({
+  id: 'essai-sans-quiz',
+  titre: 'Un dossier sans quiz',
+  vignette: 'vignette-inconnue',
+  ecrans: [{ id: 'e1', titre: 'Seul écran', texte: ['Une phrase.'] }],
+  quiz: [],
+}));
+
+vi.mock('../../content/tabac/dossiers', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../../content/tabac/dossiers')>();
+  const DOSSIERS = [...original.DOSSIERS, ESSAI, SANS_QUIZ];
+  return { ...original, DOSSIERS, trouverDossier: (id: string) => DOSSIERS.find((d) => d.id === id) };
+});
+
+const rien = () => {};
+
+function simulerStockage(entrees: Record<string, unknown> = {}) {
+  const m = new Map<string, string>(Object.entries(entrees).map(([k, v]) => [k, JSON.stringify(v)]));
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
+    key: (i: number) => [...m.keys()][i] ?? null,
+    get length() {
+      return m.size;
+    },
+  };
+  return m;
+}
+
+afterEach(() => {
+  delete (globalThis as { localStorage?: unknown }).localStorage;
+});
+
+/** Texte visible, apostrophes et espaces normalisées (le rendu échappe `'` en `&#x27;`). */
+function texte(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;| /g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+function lecteur(etat: EtatLecture, objectif: ObjectifLecture = null, dossier: Dossier = ESSAI): string {
+  return renderToStaticMarkup(
+    createElement(LecteurDossier, {
+      dossier,
+      etat,
+      objectif,
+      onAller: rien,
+      onPrecedent: rien,
+      onQuitter: rien,
+      onOuvrirLien: rien,
+      onOuvrirDossier: rien,
+    }),
+  );
+}
+
+function quiz(etatInitial?: EtatQuiz): string {
+  return renderToStaticMarkup(
+    createElement(QuizDossier, { titre: ESSAI.titre, quiz: ESSAI.quiz, etatInitial, onRetour: rien, onTermine: rien }),
+  );
+}
+
+/** Le `<li>` d'un choix (bouton, puis son retour éventuel), repéré par le texte du choix. */
+function blocChoix(html: string, texteChoix: string): string {
+  const blocs = html.split('<li ').slice(1);
+  const bloc = blocs.find((b) => b.includes(`>${texteChoix}</button>`));
+  if (bloc === undefined) throw new Error(`choix introuvable : ${texteChoix}`);
+  return bloc.slice(0, bloc.indexOf('</li>'));
+}
+
+describe('la liste des dossiers dans Comprendre', () => {
+  it('une tuile par dossier, dans l’ordre du registre, sans « Lu » ni compteur tant que rien n’est lu', () => {
+    simulerStockage();
+    const t = texte(renderToStaticMarkup(createElement(ListeDossiers, { onOuvrir: rien, dossiers: [ESSAI, SANS_QUIZ] })));
+    expect(t).toContain('Les dossiers');
+    expect(t.indexOf(ESSAI.titre)).toBeLessThan(t.indexOf(SANS_QUIZ.titre));
+    expect(t).not.toMatch(/\bLu\b/);
+    expect(t).not.toMatch(/\d\s*sur\s*\d/);
+  });
+
+  it('un dossier lu porte « Lu » sous son titre, les autres non', () => {
+    simulerStockage({ [CLE_DOSSIERS]: { lus: { [ESSAI.id]: '2026-12-12' } } });
+    const html = renderToStaticMarkup(createElement(ListeDossiers, { onOuvrir: rien, dossiers: [ESSAI, SANS_QUIZ] }));
+    const tuiles = html.split('<li>').slice(1);
+    expect(texte(tuiles[0])).toMatch(/\bLu\b/);
+    expect(texte(tuiles[1])).not.toMatch(/\bLu\b/);
+  });
+
+  it('registre vide : rien, pas même l’intertitre', () => {
+    simulerStockage();
+    expect(renderToStaticMarkup(createElement(ListeDossiers, { onOuvrir: rien, dossiers: [] }))).toBe('');
+  });
+
+  it('le sommaire de Comprendre montre les tuiles sous les trois entrées, avant la question', () => {
+    simulerStockage();
+    const props = {
+      liste: null,
+      onOpenListe: rien,
+      forme: null,
+      onOpenForme: rien,
+      onBack: rien,
+      onOpenSection: rien,
+      onOpenFiche: rien,
+    };
+    const avec = texte(renderToStaticMarkup(createElement(PatientSubstituts, { ...props, onOpenDossier: rien })));
+    expect(avec.indexOf('Les fiches')).toBeLessThan(avec.indexOf('Les dossiers'));
+    expect(avec).toContain(ESSAI.titre);
+    // Les trois entrées ne changent pas.
+    for (const entree of ['Mes substituts', 'Bien utiliser mes substituts', 'Les fiches']) expect(avec).toContain(entree);
+    // Sans le rappel d'ouverture (rendus isolés d'avant S12) : le sommaire d'avant.
+    expect(texte(renderToStaticMarkup(createElement(PatientSubstituts, props)))).not.toContain('Les dossiers');
+  });
+});
+
+describe('un écran de dossier', () => {
+  it('premier écran : retour vers Comprendre, compteur sur les écrans montrés, titre, une phrase par paragraphe, « Suivant » seul', () => {
+    simulerStockage();
+    const html = lecteur({ phase: 'ecran', ecran: 0 });
+    const t = texte(html);
+    expect(t).toContain('Comprendre');
+    // Objectif non déclaré : l'écran réservé à « je diminue » n'est pas montré, ni compté.
+    expect(t).toContain('1 sur 3');
+    expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Premier écran<\/h1>/);
+    expect(html).toContain('<p>Première phrase.</p><p>Deuxième phrase.</p>');
+    expect(t).toContain('Suivant');
+    expect(t).not.toContain('Précédent');
+  });
+
+  it('écran du milieu : « Précédent » et « Suivant » ; dernier écran : « Terminer »', () => {
+    simulerStockage();
+    const milieu = texte(lecteur({ phase: 'ecran', ecran: 1 }));
+    expect(milieu).toContain('2 sur 3');
+    expect(milieu).toContain('Précédent');
+    expect(milieu).toContain('Suivant');
+    const dernier = texte(lecteur({ phase: 'ecran', ecran: 2 }));
+    expect(dernier).toContain('3 sur 3');
+    expect(dernier).toContain('Terminer');
+    expect(dernier).not.toContain('Suivant');
+  });
+
+  it('un écran restreint à un objectif est montré pour lui seul, et compté', () => {
+    simulerStockage();
+    expect(texte(lecteur({ phase: 'ecran', ecran: 1 }, 'diminue'))).toContain('Pour qui diminue');
+    expect(texte(lecteur({ phase: 'ecran', ecran: 1 }, 'diminue'))).toContain('2 sur 4');
+    expect(texte(lecteur({ phase: 'ecran', ecran: 1 }, 'prepare'))).not.toContain('Pour qui diminue');
+  });
+
+  it('le lien de sécurité : l’accroche de « Les limites », avec son bouclier ; le lien vers la frise selon l’objectif', () => {
+    simulerStockage();
+    const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
+    const securite = lecteur({ phase: 'ecran', ecran: 1 });
+    expect(texte(securite)).toContain(texte(accroche));
+    expect(securite).toMatch(/<svg viewBox="0 0 20 20" aria-hidden="true">/);
+    expect(texte(lecteur({ phase: 'ecran', ecran: 2 }))).not.toContain(TITRE_FRISE);
+    expect(texte(lecteur({ phase: 'ecran', ecran: 2 }, 'arrete'))).toContain(TITRE_FRISE);
+  });
+
+  it('illustration inconnue : rien n’est rendu à sa place, sans erreur ; l’écran reste lisible', () => {
+    simulerStockage();
+    expect(illustrationConnue('dessin-inconnu')).toBe(false);
+    expect(renderToStaticMarkup(createElement(Illustration, { id: 'dessin-inconnu' }))).toBe('');
+    expect(renderToStaticMarkup(createElement(Illustration, { id: undefined }))).toBe('');
+    const html = lecteur({ phase: 'ecran', ecran: 0 });
+    expect(html).not.toContain('<svg role="img"');
+    expect(texte(html)).toContain('Première phrase.');
+  });
+
+  it('position hors des écrans montrés (l’objectif a changé) : le dernier écran montré, jamais un écran vide', () => {
+    simulerStockage();
+    expect(texte(lecteur({ phase: 'ecran', ecran: 9 }))).toContain('Dernier écran');
+  });
+});
+
+describe('le quiz', () => {
+  it('la proposition : facultative, le nombre de questions du dossier, « Commencer » et « Plus tard »', () => {
+    simulerStockage();
+    const t = texte(lecteur({ phase: 'proposition', ecran: 0 }));
+    expect(t).toContain(ESSAI.titre);
+    expect(t).toContain(TITRE_PROPOSITION);
+    expect(t).toContain('Deux questions sur ce que dit le dossier. Pas de note');
+    expect(t).toContain(COMMENCER);
+    expect(t).toContain(PLUS_TARD);
+  });
+
+  it('une question, avant de répondre : l’énoncé, tous les choix ouverts, aucun retour, pas de suite', () => {
+    simulerStockage();
+    const html = quiz();
+    const t = texte(html);
+    expect(t).toContain('Question 1 sur 2');
+    expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Première question \?<\/h1>/);
+    for (const c of ESSAI.quiz[0].choix) expect(t).toContain(c.texte);
+    expect(t).not.toContain('Oui :');
+    expect(t).not.toContain('Pas tout à fait :');
+    expect(html).not.toContain('aria-disabled');
+    expect(t).not.toContain(QUESTION_SUIVANTE);
+    expect(html).toMatch(/aria-live="polite"><\/div>/);
+  });
+
+  it('un choix qui n’est pas le bon : son retour juste sous lui, l’invitation à rechoisir, les autres restent ouverts', () => {
+    simulerStockage();
+    const html = quiz({ question: 0, ecartes: ['c2'], juste: null });
+    const bloc = blocChoix(html, 'Choix pas tout à fait.');
+    expect(bloc).toContain('aria-disabled="true"');
+    expect(texte(bloc)).toContain('Pas tout à fait : le retour du choix c2.');
+    expect(texte(bloc)).toContain(CHOISIR_A_NOUVEAU);
+    expect(blocChoix(html, 'Choix juste.')).not.toContain('aria-disabled');
+    expect(blocChoix(html, 'Autre choix.')).not.toContain('aria-disabled');
+    expect(texte(html)).not.toContain(QUESTION_SUIVANTE);
+    // Le retour est annoncé aux lecteurs d'écran.
+    expect(html).toMatch(/aria-live="polite">Pas tout à fait : le retour du choix c2\. Vous pouvez choisir une autre réponse\.<\/div>/);
+  });
+
+  it('chaque choix touché garde SON retour : deux mauvais, puis le bon', () => {
+    simulerStockage();
+    const html = quiz({ question: 0, ecartes: ['c3', 'c2'], juste: 'c1' });
+    expect(texte(blocChoix(html, 'Autre choix.'))).toContain('Pas tout à fait : le retour du choix c3.');
+    expect(texte(blocChoix(html, 'Choix pas tout à fait.'))).toContain('Pas tout à fait : le retour du choix c2.');
+    expect(texte(blocChoix(html, 'Choix juste.'))).toContain('Oui : le retour du choix juste.');
+    // Une fois le bon choix trouvé, plus d'invitation à rechoisir ; tous les choix sont fermés.
+    expect(texte(html)).not.toContain(CHOISIR_A_NOUVEAU);
+    expect(html.match(/aria-disabled="true"/g)).toHaveLength(3);
+    expect(texte(html)).toContain(QUESTION_SUIVANTE);
+  });
+
+  it('le bon choix d’emblée : son retour, les autres grisés sans retour, « Question suivante »', () => {
+    simulerStockage();
+    const html = quiz({ question: 0, ecartes: [], juste: 'c1' });
+    expect(texte(blocChoix(html, 'Choix juste.'))).toContain('Oui : le retour du choix juste.');
+    expect(texte(blocChoix(html, 'Autre choix.'))).not.toContain('Pas tout à fait');
+    expect(blocChoix(html, 'Autre choix.')).toContain('aria-disabled="true"');
+    expect(html).toMatch(/aria-live="polite">Oui : le retour du choix juste\.<\/div>/);
+  });
+
+  it('à la dernière question, la suite s’appelle « Terminer »', () => {
+    simulerStockage();
+    const t = texte(quiz({ question: 1, ecartes: [], juste: 'c2' }));
+    expect(t).toContain('Question 2 sur 2');
+    expect(t).toContain('Terminer');
+    expect(t).not.toContain(QUESTION_SUIVANTE);
+  });
+
+  it('aucun mot d’examen, à aucun moment : ni note, ni score, ni « bravo », ni « faux », ni total', () => {
+    simulerStockage();
+    const etats: Array<EtatQuiz | undefined> = [
+      undefined,
+      { question: 0, ecartes: ['c2'], juste: null },
+      { question: 0, ecartes: ['c2', 'c3'], juste: 'c1' },
+      { question: 1, ecartes: ['c1'], juste: 'c2' },
+    ];
+    for (const etat of etats) {
+      const t = texte(quiz(etat));
+      expect(t).not.toMatch(/\bbravo\b|\bfaux\b|\bscore\b|\bnote\b|\berreur|réussi|\d\s*\/\s*\d/i);
+    }
+  });
+});
+
+describe('la fin d’un dossier — branche « dossier lu »', () => {
+  function fin(dossier: Dossier): string {
+    return renderToStaticMarkup(
+      createElement(FinDossier, { dossier, onRetour: rien, onRefaire: rien, onOuvrirDossier: rien, dossiers: [ESSAI, SANS_QUIZ] }),
+    );
+  }
+
+  it('dossier marqué « Lu » : la phrase de la marque, « Retour aux dossiers », « Refaire le quiz », les autres dossiers', () => {
+    simulerStockage({ [CLE_DOSSIERS]: { lus: { [ESSAI.id]: '2026-12-12' } } });
+    const t = texte(fin(ESSAI));
+    expect(t).toContain('Fin du dossier');
+    expect(t).toContain(texte(texteFinLu(ESSAI.titre)));
+    expect(t).toContain(RETOUR_AUX_DOSSIERS);
+    expect(t).toContain(REFAIRE_LE_QUIZ);
+    expect(t).toContain('Les autres dossiers');
+    expect(t).toContain(SANS_QUIZ.titre);
+    // Le dossier lu n'est pas proposé parmi « les autres ».
+    expect(t.split('Les autres dossiers')[1]).not.toContain(ESSAI.titre);
+  });
+
+  it('stockage indisponible (rien n’a été retenu) : la phrase ne prétend pas que le dossier est marqué', () => {
+    const t = texte(fin(ESSAI));
+    expect(t).toContain(texte(texteFinNonRetenu(ESSAI.titre)));
+    expect(t).not.toContain('marqué');
+  });
+
+  it('dossier sans quiz : pas de « Refaire le quiz »', () => {
+    simulerStockage();
+    expect(texte(fin(SANS_QUIZ))).not.toContain(REFAIRE_LE_QUIZ);
+  });
+
+  it('le lecteur rend la fin à la phase « fin », avec ses deux boutons', () => {
+    simulerStockage();
+    const t = texte(lecteur({ phase: 'fin', ecran: 0 }));
+    expect(t).toContain('Fin du dossier');
+    expect(t).toContain(RETOUR_AUX_DOSSIERS);
+  });
+});
+
+describe('les animations des illustrations', () => {
+  // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
+  // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans
+  // dépendre des types de `node:fs`, absents du tsconfig de l'app).
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+  const cssIllustrations = fs.readFileSync(new URL('./illustrations/illustrations.module.css', import.meta.url), 'utf8');
+
+  /** Règles CSS (sélecteur, corps), hors de la règle @media, @keyframes exclus. */
+  function regles(css: string): Array<{ selecteur: string; corps: string }> {
+    const sansCommentaires = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const sansKeyframes = sansCommentaires.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+    return [...sansKeyframes.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map((m) => ({ selecteur: m[1].trim(), corps: m[2] }));
+  }
+
+  it('« réduire les animations » coupe tout, d’une seule règle', () => {
+    expect(cssIllustrations).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.anime,\s*\.anime \* \{\s*animation: none !important;\s*\}\s*\}/,
+    );
+  });
+
+  it('toute animation se pose sous `.anime` : rien ne bouge hors d’un cadre d’écran (vignettes comprises)', () => {
+    const animees = regles(cssIllustrations).filter(({ corps }) => /\banimation(?:-name)?\s*:\s*(?!none)/.test(corps));
+    for (const { selecteur } of animees) {
+      for (const partie of selecteur.split(',')) expect(partie.trim()).toMatch(/^\.anime\b/);
+    }
+  });
+});

@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
 import { toutesLesFiches } from '../compagnon/fiches';
+import ListeDossiers from '../dossiers/ListeDossiers';
 import type { ListeComprendre } from '../navigation';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import styles from './PatientSubstituts.module.css';
@@ -41,6 +42,11 @@ interface PatientSubstitutsProps {
   onOpenSection: (section: SectionId) => void;
   /** Ouvre une fiche du compagnon (état porté par PatientApp, pour l'historique du navigateur). */
   onOpenFiche: (ficheId: string) => void;
+  /**
+   * Ouvre un dossier (état porté par PatientApp, pour l'historique du navigateur). Absent : le
+   * sommaire ne montre pas les dossiers (rendus isolés des autres écrans).
+   */
+  onOpenDossier?: (dossierId: string) => void;
 }
 
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
@@ -121,6 +127,7 @@ export default function PatientSubstituts({
   onBack,
   onOpenSection,
   onOpenFiche,
+  onOpenDossier,
 }: PatientSubstitutsProps) {
   const selectedForme = FORME_IDS.find((f) => f === formeOuverte) ?? null;
 
@@ -250,6 +257,9 @@ export default function PatientSubstituts({
           </li>
         ))}
       </ul>
+      {/* Les dossiers, en tuiles sous les trois entrées (L4, « Forme arrêtée » §6) ; une tuile ouvre
+          directement le dossier, sans écran de liste. Registre vide : rien. */}
+      {onOpenDossier && <ListeDossiers onOuvrir={onOpenDossier} />}
       {/* Questions sur la dépendance, au sommaire seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>
         <QuestionRepartie test="cds" />

@@ -1,11 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   ACCUEIL,
+  allerDansDossier,
   changerEspace,
   estRacine,
   etatOuAccueil,
+  lectureDe,
   lireEtat,
   ouvrirComprendre,
+  ouvrirDossier,
   ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
@@ -19,6 +22,27 @@ import {
 } from './navigation';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
+
+/**
+ * Un dossier d'essai ajouté au registre pour ces tests : la navigation se prouve sans dépendre du
+ * contenu réel des dossiers (qui arrive dossier par dossier, S12 à S14).
+ */
+const ESSAI = vi.hoisted(() => ({
+  id: 'essai-nav',
+  titre: 'Un dossier d’essai',
+  vignette: 'vignette-essai',
+  ecrans: [
+    { id: 'e1', titre: 'Premier', texte: ['Une phrase.'] },
+    { id: 'e2', titre: 'Second', texte: ['Une autre phrase.'] },
+  ],
+  quiz: [],
+}));
+
+vi.mock('../content/tabac/dossiers', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../content/tabac/dossiers')>();
+  const DOSSIERS = [...original.DOSSIERS, ESSAI];
+  return { ...original, DOSSIERS, trouverDossier: (id: string) => DOSSIERS.find((d) => d.id === id) };
+});
 
 describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () => {
   it('relit un état valide, sous-écran compris', () => {
@@ -730,5 +754,120 @@ describe('titrePage', () => {
     expect(titrePage(racine('outils'))).toBe(`Mes outils — ${NOM_APP}`);
     expect(titrePage(racine('parcours'))).toBe(`Mon parcours — ${NOM_APP}`);
     expect(titrePage({ espace: 'parcours', donnees: true, idx: 1 })).toBe(`Mes données — ${NOM_APP}`);
+  });
+});
+
+describe('Dossiers — lus dans Comprendre, un écran par entrée d\'historique (P11/S12)', () => {
+  const D = ESSAI.id;
+  const comprendre = racine('comprendre');
+
+  it('ouvrir un dossier depuis le sommaire : EMPILE son premier écran, survit à un aller-retour JSON', () => {
+    const ouvert = ouvrirDossier(comprendre, D);
+    expect(ouvert).toEqual({ espace: 'comprendre', dossier: D, phase: 'ecran', ecran: 0, idx: 1 });
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(lectureDe(ouvert)).toEqual({ phase: 'ecran', ecran: 0 });
+    expect(titrePage(ouvert)).toBe(`${ESSAI.titre} — ${NOM_APP}`);
+  });
+
+  it('avancer : chaque écran, la proposition, le quiz et la fin EMPILENT une entrée', () => {
+    const e0 = ouvrirDossier(comprendre, D);
+    const e1 = allerDansDossier(e0, { phase: 'ecran', ecran: 1 });
+    expect(e1).toEqual({ espace: 'comprendre', dossier: D, phase: 'ecran', ecran: 1, idx: 2 });
+    const proposition = allerDansDossier(e1, { phase: 'proposition', ecran: 0 });
+    expect(proposition).toEqual({ espace: 'comprendre', dossier: D, phase: 'proposition', ecran: 0, idx: 3 });
+    const quiz = allerDansDossier(proposition, { phase: 'quiz', ecran: 0 });
+    expect(quiz).toEqual({ espace: 'comprendre', dossier: D, phase: 'quiz', ecran: 0, idx: 4 });
+    const fin = allerDansDossier(quiz, { phase: 'fin', ecran: 0 });
+    expect(fin).toEqual({ espace: 'comprendre', dossier: D, phase: 'fin', ecran: 0, idx: 5 });
+    for (const etat of [e1, proposition, quiz, fin]) expect(lireEtat(JSON.parse(JSON.stringify(etat)))).toEqual(etat);
+    // « Refaire le quiz » depuis la fin : une entrée de plus, « précédent » ramène à la fin.
+    expect(allerDansDossier(fin, { phase: 'quiz', ecran: 0 })).toEqual({ ...quiz, idx: 6 });
+  });
+
+  it('retour : « précédent » recule d\'une entrée, donc d\'un écran ; depuis le premier écran, il sort du dossier', () => {
+    // La pile, de la racine de Comprendre à la fin : chaque entrée relue telle quelle par le popstate.
+    const pile = [comprendre];
+    pile.push(ouvrirDossier(pile[0], D));
+    pile.push(allerDansDossier(pile[1], { phase: 'ecran', ecran: 1 }));
+    pile.push(allerDansDossier(pile[2], { phase: 'fin', ecran: 0 }));
+    pile.forEach((entree, i) => expect(entree.idx).toBe(i));
+    expect(lectureDe(etatOuAccueil(pile[2]))).toEqual({ phase: 'ecran', ecran: 1 });
+    expect(lectureDe(etatOuAccueil(pile[1]))).toEqual({ phase: 'ecran', ecran: 0 });
+    expect(etatOuAccueil(pile[0])).toEqual(comprendre);
+    expect(lectureDe(comprendre)).toBeNull();
+  });
+
+  it('« ‹ Comprendre » et « Retour aux dossiers » : remontent à l\'entrée de base, à la racine de Comprendre', () => {
+    const fin = allerDansDossier(allerDansDossier(ouvrirDossier(comprendre, D), { phase: 'ecran', ecran: 1 }), {
+      phase: 'fin',
+      ecran: 0,
+    });
+    expect(changerEspace(fin, 'comprendre')).toEqual({ retour: 3, cible: comprendre });
+  });
+
+  it('le lien de sécurité ouvre une section qui remplace le dossier ; « précédent » ramène à l\'écran', () => {
+    const ecran = allerDansDossier(ouvrirDossier(comprendre, D), { phase: 'ecran', ecran: 1 });
+    expect(ouvrirSousEcran(ecran, { section: 'limites' })).toEqual({ espace: 'comprendre', section: 'limites', idx: 3 });
+  });
+
+  it('un autre dossier ouvert depuis la fin repart de son premier écran', () => {
+    const fin = allerDansDossier(ouvrirDossier(comprendre, D), { phase: 'fin', ecran: 0 });
+    expect(ouvrirDossier(fin, D)).toEqual({ espace: 'comprendre', dossier: D, phase: 'ecran', ecran: 0, idx: 3 });
+  });
+
+  it('dossier inconnu ou invalide : écarté, retour à la racine de Comprendre', () => {
+    expect(lireEtat({ espace: 'comprendre', dossier: 'inconnu', phase: 'ecran', ecran: 0, idx: 1 })).toEqual({
+      espace: 'comprendre',
+      idx: 1,
+    });
+    expect(lireEtat({ espace: 'comprendre', dossier: 42, idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
+    expect(ouvrirDossier(comprendre, 'inconnu')).toEqual({ espace: 'comprendre', idx: 1 });
+    // un dossier inconnu n'écrase pas une fiche valide
+    expect(lireEtat({ espace: 'comprendre', dossier: 'inconnu', fiche: 'fiche-envies-matin', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      fiche: 'fiche-envies-matin',
+      idx: 1,
+    });
+  });
+
+  it('position absente ou invalide : le premier écran ; hors de la phase « ecran », l\'index vaut 0', () => {
+    const premier = { espace: 'comprendre', dossier: D, phase: 'ecran', ecran: 0, idx: 1 };
+    expect(lireEtat({ espace: 'comprendre', dossier: D, idx: 1 })).toEqual(premier);
+    expect(lireEtat({ espace: 'comprendre', dossier: D, phase: 'examen', ecran: 1, idx: 1 })).toEqual({ ...premier, ecran: 1 });
+    expect(lireEtat({ espace: 'comprendre', dossier: D, phase: 'ecran', ecran: -1, idx: 1 })).toEqual(premier);
+    expect(lireEtat({ espace: 'comprendre', dossier: D, phase: 'ecran', ecran: 1.5, idx: 1 })).toEqual(premier);
+    expect(lireEtat({ espace: 'comprendre', dossier: D, phase: 'fin', ecran: 3, idx: 1 })).toEqual({
+      ...premier,
+      phase: 'fin',
+    });
+  });
+
+  it('un seul sous-écran à la fois : la section prime sur le dossier, le dossier sur la fiche, la forme et la liste', () => {
+    expect(lireEtat({ espace: 'comprendre', section: 'limites', dossier: D, idx: 2 })).toEqual({
+      espace: 'comprendre',
+      section: 'limites',
+      idx: 2,
+    });
+    expect(
+      lireEtat({ espace: 'comprendre', dossier: D, phase: 'quiz', fiche: 'fiche-envies-matin', forme: 'patch', liste: 'fiches', idx: 1 }),
+    ).toEqual({ espace: 'comprendre', dossier: D, phase: 'quiz', ecran: 0, idx: 1 });
+  });
+
+  it('n\'existe que dans Comprendre ; ne garde aucune réponse du quiz dans l\'historique', () => {
+    expect(lireEtat({ espace: 'aujourdhui', dossier: D, phase: 'ecran', ecran: 0, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', dossier: D, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    const quiz = lireEtat({ espace: 'comprendre', dossier: D, phase: 'quiz', ecran: 0, reponses: ['c1'], juste: 'c2', idx: 1 });
+    expect(Object.keys(quiz!).sort()).toEqual(['dossier', 'ecran', 'espace', 'idx', 'phase']);
+  });
+
+  it('allerDansDossier sans dossier ouvert : l\'état est rendu tel quel', () => {
+    expect(allerDansDossier(comprendre, { phase: 'ecran', ecran: 1 })).toBe(comprendre);
+  });
+
+  it('les états existants de Comprendre gardent leur forme (aucun champ ajouté)', () => {
+    expect(ouvrirSousEcran(comprendre, { liste: 'fiches' })).toEqual({ espace: 'comprendre', liste: 'fiches', idx: 1 });
+    expect(ouvrirFiche(ACCUEIL, 'fiche-envies-matin')).toEqual({ espace: 'comprendre', fiche: 'fiche-envies-matin', idx: 1 });
+    expect(lireEtat({ espace: 'comprendre', idx: 0 })).toEqual(comprendre);
   });
 });

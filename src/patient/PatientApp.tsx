@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { trouverDossier } from '../content/tabac/dossiers';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
+import LecteurDossier from './dossiers/LecteurDossier';
+import { pleinEcran } from './dossiers/lecture';
 import MesDonnees from './espaces/MesDonnees';
 import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
@@ -16,10 +19,13 @@ import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
 import {
   ACCUEIL,
+  allerDansDossier,
   changerEspace,
   etatOuAccueil,
+  lectureDe,
   lireEtat,
   ouvrirComprendre,
+  ouvrirDossier,
   ouvrirEnvie,
   ouvrirEspace,
   ouvrirFiche,
@@ -93,6 +99,12 @@ function PatientApp() {
     [nav, back],
   );
 
+  // Dossier ouvert dans Comprendre : sa position de lecture vient de la navigation. Plein écran
+  // pendant les écrans, la proposition et le quiz : la barre des espaces revient à la fin.
+  const lecture = nav.espace === 'comprendre' ? lectureDe(nav) : null;
+  const dossierOuvert = lecture !== null && nav.dossier !== undefined ? trouverDossier(nav.dossier) : undefined;
+  const sansBarre = dossierOuvert !== undefined && lecture !== null && pleinEcran(lecture);
+
   return (
     <div className={styles.app}>
       {etatDonnees.etat === 'donnees-plus-recentes' && (
@@ -120,6 +132,18 @@ function PatientApp() {
               onBack={() => back(1)}
               onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             />
+          ) : dossierOuvert && lecture ? (
+            <LecteurDossier
+              // Une entrée d'historique = un écran neuf : focus sur son titre, quiz repris à zéro.
+              key={nav.idx}
+              dossier={dossierOuvert}
+              etat={lecture}
+              onAller={(suite) => empiler(allerDansDossier(nav, suite))}
+              onPrecedent={() => back(1)}
+              onQuitter={() => choisirEspace('comprendre')}
+              onOuvrirLien={(cible) => (cible === 'securite' ? ouvrir({ section: 'limites' }) : aller('parcours'))}
+              onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
+            />
           ) : nav.fiche ? (
             <Fiche
               ficheId={nav.fiche}
@@ -136,6 +160,7 @@ function PatientApp() {
               onBack={() => back(1)}
               onOpenSection={(section) => ouvrir({ section })}
               onOpenFiche={(fiche) => ouvrir({ fiche })}
+              onOpenDossier={(id) => empiler(ouvrirDossier(nav, id))}
             />
           ))}
         {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
@@ -198,7 +223,7 @@ function PatientApp() {
             />
           ))}
       </main>
-      <BarreOnglets actif={nav.espace} onChange={choisirEspace} />
+      {!sansBarre && <BarreOnglets actif={nav.espace} onChange={choisirEspace} />}
     </div>
   );
 }

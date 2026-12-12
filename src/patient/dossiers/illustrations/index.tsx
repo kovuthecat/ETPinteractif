@@ -1,0 +1,48 @@
+import type { ReactElement } from 'react';
+import type { IdIllustration } from '../../../content/tabac/dossiers';
+import styles from './illustrations.module.css';
+
+/**
+ * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
+ * §2) : du SVG écrit dans le code, animé en CSS (`illustrations.module.css`), sans image, vidéo ni
+ * réseau. Style B : aplats doux, sans contour ni dégradé, dans la veine du compagnon.
+ *
+ * Le contenu (`src/content/tabac/dossiers/`) ne connaît qu'un identifiant ; cette table le relie à
+ * son dessin. Chaque dessin :
+ *  - dit, par son `aria-label`, ce qu'il montre (ou est `aria-hidden` s'il est décoratif, comme les
+ *    vignettes, dont le titre est écrit à côté) — le texte de l'écran suffit toujours ;
+ *  - a pour image fixe son état final : sous « réduire les animations », plus rien ne bouge et
+ *    l'image reste parlante ;
+ *  - ne dit rien que le texte ne dit pas : ni chiffre, ni légende médicale.
+ */
+export type DessinDossier = () => ReactElement;
+
+/** Identifiant → dessin. Chaque dossier y verse sa table (S12 à S14). */
+export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {};
+
+/** Le dessin existe dans la table. */
+export function illustrationConnue(id: IdIllustration): boolean {
+  return Object.hasOwn(ILLUSTRATIONS, id);
+}
+
+interface IllustrationProps {
+  id: IdIllustration | undefined;
+  /** `true` : cadre d'écran de dossier (animé) ; `false` : vignette de tuile (fixe, petite). */
+  cadre?: boolean;
+}
+
+/**
+ * Rend le dessin `id`, ou **rien** s'il est absent ou inconnu : un dossier reste lisible sans son
+ * dessin, jamais d'erreur.
+ */
+export function Illustration({ id, cadre = true }: IllustrationProps) {
+  if (id === undefined || !illustrationConnue(id)) return null;
+  const Dessin = ILLUSTRATIONS[id];
+  return (
+    <div className={cadre ? `${styles.illustration} ${styles.cadre} ${styles.anime}` : `${styles.illustration} ${styles.vignette}`}>
+      <Dessin />
+    </div>
+  );
+}
+
+export default Illustration;

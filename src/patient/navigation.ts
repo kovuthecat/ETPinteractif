@@ -5,8 +5,10 @@
  * des identifiants d'écran. `idx` = profondeur de l'entrée dans la pile de l'app (0 = entrée de
  * base, celle que « précédent » quitte).
  */
+import { trouverDossier } from '../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
 import { trouverFiche } from './compagnon/fiches';
+import type { EtatLecture, Phase } from './dossiers/lecture';
 import { NOM_APP } from './identite';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
 import { titreEcranSection } from './substituts/titresSections';
@@ -37,6 +39,17 @@ export interface Nav {
   /** Comprendre : fiche du compagnon ouverte (identifiant de `fiches.ts`). Exclusive de `forme` ;
    *  une `section` ouverte depuis la fiche la remplace (« précédent » ramène à la fiche). */
   fiche?: string;
+  /**
+   * Comprendre : dossier ouvert (identifiant de `DOSSIERS`), avec la position de lecture — `phase`
+   * (un écran, la proposition du quiz, le quiz, la fin) et `ecran` (index parmi les écrans montrés,
+   * 0 hors de la phase `ecran`). Les trois vont ensemble : présents tous trois, ou aucun.
+   * Une entrée d'historique par écran du dossier, une pour la proposition, une pour le quiz (ses
+   * questions avancent en mémoire), une pour la fin : « précédent » recule d'un écran, puis sort du
+   * dossier. Une `section` ouverte depuis un écran (lien de sécurité) le remplace.
+   */
+  dossier?: string;
+  phase?: Phase;
+  ecran?: number;
   /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
   situation?: string;
   outil?: string;
@@ -104,6 +117,20 @@ function estFiche(x: unknown): x is string {
   return typeof x === 'string' && trouverFiche(x) !== undefined;
 }
 
+function estDossier(x: unknown): x is string {
+  return typeof x === 'string' && trouverDossier(x) !== undefined;
+}
+
+const PHASES: readonly Phase[] = ['ecran', 'proposition', 'quiz', 'fin'];
+
+function estPhase(x: unknown): x is Phase {
+  return typeof x === 'string' && (PHASES as readonly string[]).includes(x);
+}
+
+function estIndex(x: unknown): x is number {
+  return typeof x === 'number' && Number.isInteger(x) && x >= 0;
+}
+
 /** Racine d'un espace, en entrée de base (aucune entrée d'historique avant elle). */
 export function racine(espace: Espace): Nav {
   return { espace, idx: 0 };
@@ -119,8 +146,15 @@ function normaliser(nav: Nav): Nav {
     case 'comprendre':
       // Un seul sous-écran à la fois : une section du protocole prime sur une fiche du compagnon,
       // qui prime sur la fiche d'une forme (la section est ouverte depuis l'une ou l'autre,
-      // « précédent » ramène à l'écran d'où l'on vient).
+      // « précédent » ramène à l'écran d'où l'on vient). Un dossier se place entre les deux : une
+      // section s'ouvre depuis lui ; il ne s'ouvre jamais depuis une fiche ou une forme. Position
+      // absente ou invalide : le premier écran.
       if (estSection(nav.section)) return { espace, idx, section: nav.section };
+      if (estDossier(nav.dossier)) {
+        const phase = estPhase(nav.phase) ? nav.phase : 'ecran';
+        const ecran = phase === 'ecran' && estIndex(nav.ecran) ? nav.ecran : 0;
+        return { espace, idx, dossier: nav.dossier, phase, ecran };
+      }
       if (estFiche(nav.fiche)) return { espace, idx, fiche: nav.fiche };
       if (nav.forme) return { espace, idx, forme: nav.forme };
       return estListe(nav.liste) ? { espace, idx, liste: nav.liste } : { espace, idx };
@@ -172,6 +206,11 @@ export function lireEtat(state: unknown): Nav | null {
     section: estSection(s.section) ? s.section : undefined,
     // Identifiant de fiche inconnu : écarté, on retombe sur la fiche d'une forme ou la racine.
     fiche: estFiche(s.fiche) ? s.fiche : undefined,
+    // Dossier inconnu : écarté, on retombe sur la racine de Comprendre. Position invalide : le
+    // premier écran du dossier (normaliser).
+    dossier: estDossier(s.dossier) ? s.dossier : undefined,
+    phase: estPhase(s.phase) ? s.phase : undefined,
+    ecran: estIndex(s.ecran) ? s.ecran : undefined,
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
@@ -200,6 +239,7 @@ export function estRacine(nav: Nav): boolean {
     nav.forme === undefined &&
     nav.section === undefined &&
     nav.fiche === undefined &&
+    nav.dossier === undefined &&
     nav.situation === undefined &&
     nav.outil === undefined &&
     !nav.motivations &&
@@ -232,6 +272,37 @@ export function ouvrirOutil(nav: Nav, outil: string): Nav {
  */
 export function ouvrirFiche(nav: Nav, fiche: string): Nav {
   return normaliser({ espace: 'comprendre', fiche, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre un dossier à son premier écran, depuis n'importe quel écran (tuile de Comprendre, « Les
+ * autres dossiers » d'une fin de dossier) : EMPILE `{ espace: 'comprendre', dossier, … }`, pour que
+ * « précédent » ramène d'où l'on vient. Un identifiant inconnu donne la racine de Comprendre.
+ */
+export function ouvrirDossier(nav: Nav, dossier: string): Nav {
+  return normaliser({ espace: 'comprendre', dossier, phase: 'ecran', ecran: 0, idx: nav.idx + 1 });
+}
+
+/** Position de lecture du dossier ouvert, ou `null` si aucun dossier n'est ouvert. */
+export function lectureDe(nav: Nav): EtatLecture | null {
+  if (nav.dossier === undefined || nav.phase === undefined) return null;
+  return { phase: nav.phase, ecran: nav.ecran ?? 0 };
+}
+
+/**
+ * Un pas en avant dans le dossier ouvert (« Suivant », « Terminer », « Commencer », « Plus tard »,
+ * fin du quiz, « Refaire le quiz ») : EMPILE la nouvelle position, pour que « précédent » (bouton
+ * ou retour du téléphone) recule d'un pas. Sans dossier ouvert : l'état est rendu tel quel.
+ */
+export function allerDansDossier(nav: Nav, lecture: EtatLecture): Nav {
+  if (nav.dossier === undefined) return nav;
+  return normaliser({
+    espace: 'comprendre',
+    dossier: nav.dossier,
+    phase: lecture.phase,
+    ecran: lecture.ecran,
+    idx: nav.idx + 1,
+  });
 }
 
 /**
@@ -318,6 +389,10 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 export function titrePage(nav: Nav): string {
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
   if (nav.section !== undefined) return `${titreEcranSection(nav.section)} — ${NOM_APP}`;
+  if (nav.dossier !== undefined) {
+    const dossier = trouverDossier(nav.dossier);
+    if (dossier) return `${dossier.titre} — ${NOM_APP}`;
+  }
   if (nav.fiche !== undefined) {
     const fiche = trouverFiche(nav.fiche);
     if (fiche) return `${fiche.titre} — ${NOM_APP}`;
