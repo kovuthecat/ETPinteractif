@@ -208,3 +208,33 @@ facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus 
 - Nom et adresse définitifs : avant diffusion.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.
+
+## Choix de maquette des outils — vague 4 du plan P11, 2026-12-12 (Thibault)
+
+Texte rendu par le bouton « Copier mes choix » de la maquette `design/maquettes/outils-patient.html`,
+déposé tel quel. À intégrer au corps du brief par la session S8 ; rien ci-dessous n'est encore reporté.
+Les huit planches sont en variante A, sans remarque.
+
+- **Planche 1. Le cadre commun d'un outil** — A. Retour en haut, « J'ai terminé » en pied fixe.
+  Coût : habillage seul + apparence de l'outil dans l'app (« Retour aux outils » et « Fermer » masqués).
+- **Planche 2. Le « 4D »** — A. Un seul départ : l'outil s'ouvre sur l'exercice lancé.
+  Coût : variante patient du composant (structure changée) : l'écran de repos est sauté dans l'app.
+- **Planche 3. Les minuteurs guidés (Bouger, Surfer, Respirer)** — A. Consigne d'abord, un seul départ,
+  une fin dans la feuille. Coût : variante patient du composant (structure changée) : minuteur guidé
+  et respiration.
+- **Planche 4. Les listes à cocher (place nette, routine, mains et bouche, anti-ennui)** — A. L'ajout
+  juste au-dessus du champ, les suggestions hors du champ. Coût : variante patient du composant
+  (structure changée) : la liste à cocher.
+- **Planche 5. Les outils où l'on écrit (plans « si… alors », journal, phrase de refus, plan de secours)**
+  — A. Chaque outil mène quelque part. Coût : variante patient du composant (plans « si… alors », plan
+  de secours) + habillage seul (journal) + apparence de l'outil dans l'app.
+- **Planche 6. La tirelire et Mes motivations** — A. Les chiffres de la personne, ou des champs vides.
+  Coût : variante patient du composant (tirelire : valeurs de départ lues dans l'app) + apparence de
+  l'outil dans l'app + habillage seul (Mes motivations).
+- **Planche 7. La racine de Mes outils et l'écran d'une situation** — A. Les situations d'abord,
+  « Pour vous » replié en mode envie ; l'outil et son bouton dans le premier écran. Coût : habillage seul.
+- **Planche 8. Boutons et cartes** — A. Règles propres aux écrans d'outils. Coût : habillage seul +
+  apparence de l'outil dans l'app ; aucune ligne de style commune modifiée.
+
+Non tranché par ces choix : le rythme de respiration par défaut que propose la variante 3-A (4-7-8),
+qui est un choix de contenu et non de forme.

@@ -1457,3 +1457,26 @@ où elle est reportée.
   « non relu » ; En attente, point n° 5.
 - Les citations françaises reprises mot pour mot restent à revérifier au navigateur. → En attente,
   point n° 8.
+
+## Choix de maquette — vague 4 du plan P11, 2026-12-12 (Thibault)
+
+Texte rendu par le bouton « Copier mes choix » de la maquette `design/maquettes/L4-dossiers.html`,
+déposé tel quel. À intégrer au corps du doc par la session S8 ; rien ci-dessous n'est encore reporté.
+
+- **Planche 1. Un écran de dossier** — Choix : A. Boutons « Précédent / Suivant », illustration en tête.
+  Le lien de sécurité du dossier 2 : depuis B7 « Associer deux formes ». Remarques : aucune.
+- **Planche 2. L'illustration animée** — Choix : B. Aplats doux, dans la veine du compagnon. Remarques : aucune.
+- **Planche 3. Le quiz** — Choix : A. Une question par écran. Remarques : aucune.
+- **Planche 4. La fin d'un dossier : ce que le quiz retient** — Choix : B. Le dossier est marqué « Lu »,
+  sans réponses gardées. Remarques : aucune.
+- **Planche 5. Les dossiers dans Comprendre** — Choix : B. Les quatre dossiers visibles dès le sommaire.
+  Remarques : aucune.
+- **Planche 6. Où apparaissent les suggestions** — Choix : A. Un bloc « Pour vous » en tête de Comprendre.
+  La place réservée d'un dossier sur la carte « À lire aujourd'hui » : je confirme la place réservée
+  (option c). Remarques : aucune.
+
+Écrans qui débordent à 360 × 640 (mesure du navigateur de Thibault), avec la forme A retenue :
+planche 1, variante A, A3, dossier 1 (le plus long en mots) ; planche 1, variante A, D6, dossier 3
+(l'écran le plus long) ; planche 1, question du lien, B7, avec le lien ; planche 1, question du lien,
+B5, avec le lien ; planche 1, dossier 2 en entier, B4 ; planche 1, dossier 2 en entier, B7 (avec le
+lien de sécurité). La forme A est choisie en connaissance de ce débordement : il reste à traiter.
