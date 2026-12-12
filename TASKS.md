@@ -11,6 +11,14 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
+## Revue du plan P8 (clos 2026-12-12) — 0 bloquant, backlog versé
+- [ ] Planche 5-A : la légende « La carte, à la place de la carte de suivi (niveau 1) » est inexacte, la carte de suivi reste au-dessus (`design/maquettes/compagnon.html:1008`) · modèle: Haiku, effort: low
+- [ ] Maquette : le bloc « duo + carte de suivi + barre d'onglets » est recopié à la main une quarantaine de fois (planches 5 à 9) — à factoriser seulement si la maquette doit encore changer · modèle: Haiku, effort: low
+- [ ] Planche 7 (cigarette notée) : l'ordre « carte de niveau puis saisie » est une proposition de mise en page, à confirmer au plan du code · modèle: Sonnet, effort: low
+- [ ] Collision de nom : `src/patient/compagnon/` désigne déjà la carte « À lire aujourd'hui », à trancher au plan du code · modèle: Sonnet, effort: low
+- [ ] N1 non joué sur la page publiée : l'in-app n'a affiché que la connexion, contrôle fait sur la source locale · env: Desktop · modèle: Haiku, effort: low
+- [ ] Lien d'Artifact noté dans `docs/patient/BRIEF.md` non vérifié par la revue (aucun accès) · modèle: Haiku, effort: low
+
 ## Revue du plan P7 (clos 2026-12-11) — 0 bloquant, backlog versé
 - Mineurs de P7 (S1 à S15), N1 non joués, textes « à revalider » → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
 
