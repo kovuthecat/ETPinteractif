@@ -3,27 +3,21 @@
   "session": "P10/S2",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "5b970485257f0802c643320c790e526d09749d73b74eebffa48819f7c9a7b119",
-  "nonSuivis": [
-    "src/patient/monCompagnon/dessins/DessinCompagnon.test.tsx",
-    "src/patient/monCompagnon/dessins/DessinCompagnon.tsx",
-    "src/patient/monCompagnon/dessins/dessins.module.css",
-    "src/patient/monCompagnon/dessins/details.tsx",
-    "src/patient/monCompagnon/dessins/formes.tsx"
-  ],
-  "date": "2026-12-12T13:25:37.883Z",
+  "empreinte": "7ccdf7ec5c78fed4b8ebba5197ffb55b51ae29569da4d86ab2415f55ea1cc8bd",
+  "nonSuivis": [],
+  "date": "2026-12-12T13:27:20.436Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 10636
+      "dureeMs": 10107
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 6444
+      "dureeMs": 7076
     }
   ]
 }
