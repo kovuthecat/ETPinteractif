@@ -3,24 +3,21 @@
   "session": "P11/S12",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "ec8330eddf05adb6580e4803cdd7f62d4c58dacf8fa3d6bf4e1670dc150e2490",
-  "nonSuivis": [
-    "src/content/tabac/dossiers/pourquoi-si-dur.ts",
-    "src/patient/dossiers/illustrations/pourquoiSiDur.tsx"
-  ],
-  "date": "2026-12-12T21:40:50.456Z",
+  "empreinte": "fdd775823a497f4656ad7367d418e4d9d5c675c45a6fc80e62e2bfad5fb39806",
+  "nonSuivis": [],
+  "date": "2026-12-12T21:42:12.469Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 8306
+      "dureeMs": 8728
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 6917
+      "dureeMs": 7133
     }
   ]
 }
