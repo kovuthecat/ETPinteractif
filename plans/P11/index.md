@@ -81,7 +81,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation (sauf 
 - **Vague 3** : S5 (après S4).
   *Pourquoi maintenant* : sans ça, les maquettes seraient dessinées sur des textes que tu viens de corriger.
   - **S5** — Le doc d'autorité dit ce que tu as tranché, plus ce qui était proposé : tu le verras en le relisant, aucune section ne contredit plus tes réponses.
-- **Vague 4 — validation-humaine** : S6 · S7 (après S5 ; S7 aussi après S3).
+- **Vague 4 — validation-humaine · validée** : S6 · S7 (après S5 ; S7 aussi après S3).
   *Pourquoi maintenant* : les deux maquettes ensemble te donnent un seul arrêt, avant que le code ne fige une forme.
   - **S6** — Une maquette publiée, avec cases à cocher : à quoi ressemble un dossier (ses écrans animés, son quiz, sa fin), où il se range dans Comprendre, et où apparaissent les suggestions. Elle te demande aussi ce que le quiz retient : rien, « dossier lu », ou des points pour le compagnon.
   - **S7** — Une maquette publiée des écrans d'outils refaits, dont le « 4D », chaque planche répondant à des défauts nommés de la revue. Tu coches, tu annotes, tu copies tes choix.
