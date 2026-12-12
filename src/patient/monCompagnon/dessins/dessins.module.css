@@ -1,0 +1,102 @@
+/*
+ * Le compagnon : palette, teintes et mouvements, portés de design/maquettes/compagnon.html
+ * (variables l. 136-148, teintes l. 178-183, animations l. 267-328).
+ *
+ * Style B, tranché le 2026-12-12 : aplats doux, sans contour ni dégradé. Trois teintes par famille,
+ * partagées par ses deux compagnons, plus l'encre des yeux, l'ombre au sol, la terre et les racines.
+ * Les variables sont posées sur le <svg> : ses enfants (les formes de formes.tsx) en héritent, ce qui
+ * remplace l'héritage à travers <use> de la maquette.
+ */
+
+.dessin {
+  --cmp-encre: oklch(32% 0.03 50);
+  --cmp-sol: oklch(88% 0.025 75);
+  --cmp-terre: oklch(82% 0.05 70);
+  --cmp-racine: oklch(58% 0.06 55);
+  --viv-1: oklch(80% 0.09 65);   /* corps */
+  --viv-2: oklch(67% 0.11 50);   /* pattes, ailes, aigrette */
+  --viv-3: oklch(91% 0.05 80);   /* ventre, plumes claires */
+  --pla-1: oklch(60% 0.12 148);  /* tige, feuilles foncées */
+  --pla-2: oklch(76% 0.11 132);  /* feuilles claires */
+  --pla-3: oklch(79% 0.11 45);   /* graine, bouton, fleurs */
+  --abs-1: oklch(70% 0.1 255);
+  --abs-2: oklch(85% 0.1 85);
+  --abs-3: oklch(78% 0.09 165);
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+/* La taille vient de l'appelant : par défaut le dessin remplit son parent, et toute classe de
+   l'appelant l'emporte (une spécificité nulle, quel que soit l'ordre des feuilles de style). */
+:where(.dessin) {
+  width: 100%;
+}
+
+/* Détails « couleur » : la même forme, d'autres teintes, sans rien redessiner. Les pastilles de
+   PASTILLES (details.tsx) reprennent ces valeurs : à changer ensemble. Après .dessin, à même
+   spécificité : elles l'emportent. */
+.teinteVivant1 { --viv-1: oklch(74% 0.07 55); --viv-2: oklch(56% 0.08 45); --viv-3: oklch(90% 0.04 70); }
+.teinteVivant5 { --viv-1: oklch(79% 0.06 215); --viv-2: oklch(60% 0.08 225); --viv-3: oklch(92% 0.03 205); }
+.teintePlante1 { --pla-1: oklch(66% 0.16 30); --pla-2: oklch(78% 0.12 85); --pla-3: oklch(70% 0.15 25); }
+.teintePlante5 { --pla-1: oklch(55% 0.09 175); --pla-2: oklch(74% 0.08 175); --pla-3: oklch(70% 0.12 330); }
+.teinteAbstrait1 { --abs-1: oklch(62% 0.12 290); --abs-2: oklch(80% 0.09 320); --abs-3: oklch(72% 0.1 270); }
+.teinteAbstrait5 { --abs-1: oklch(70% 0.13 35); --abs-2: oklch(86% 0.1 95); --abs-3: oklch(75% 0.1 175); }
+
+/*
+ * Animations passives, une par famille. Un compagnon bouge comme sa nature : l'être vivant respire,
+ * la tige de la plante ondule (sa terre et ses racines restent fixes), la forme pulse. Uniquement
+ * transform et opacity (propriétés scale, rotate, opacity) : rien qui force une mise en page à chaque
+ * image. Deux propriétés distinctes, scale et rotate, pour que deux mouvements se composent au lieu
+ * de s'écraser. Plafonds : 3 % d'échelle, 4 degrés de rotation.
+ */
+
+/* Être vivant : il respire (3 % en 4 s) et se balance à peine (un degré de chaque côté, en 6 s),
+   pivot au pied : il se tient sur son sol, il ne flotte pas. */
+@keyframes vivantRespire {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.03; }
+}
+@keyframes vivantBalance {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1deg; }
+}
+.animeVivant {
+  transform-origin: 50% 90%;
+  animation: vivantRespire 4s ease-in-out infinite, vivantBalance 6s ease-in-out infinite;
+}
+
+/* Plante : elle ne respire pas ; seule sa tige ondule, lentement, depuis son pied (2,5 degrés de
+   chaque côté, en 7 s). Le groupe .planteTige vit dans les formes (formes.tsx) ; il n'ondule que
+   dans un <svg> animé (.animePlante) : ailleurs, la plante est immobile. En JSX direct, le sélecteur
+   descendant l'atteint sûrement (la maquette passait une variable à travers <use>).
+   Pivot : le pied de la tige, là où elle sort de la terre, (32, 46) dans la boîte 64 × 64 ;
+   transform-box: view-box rapporte ces pixels à la boîte du dessin, pas à celle du groupe. */
+@keyframes planteOndule {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+.planteTige {
+  transform-box: view-box;
+  transform-origin: 32px 46px;
+}
+.animePlante .planteTige {
+  animation: planteOndule 7s ease-in-out infinite;
+}
+
+/* Forme abstraite : une pulsation, sans balancement ni rotation. Elle grandit de 3 % et s'éclaircit
+   un peu, puis revient, en 3 s, depuis son centre. */
+@keyframes abstraitPulse {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 1.03; opacity: 0.82; }
+}
+.animeAbstrait {
+  transform-origin: 50% 52%;
+  animation: abstraitPulse 3s ease-in-out infinite;
+}
+
+/* Moins de mouvement demandé dans les réglages du système : le compagnon se tient immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .animeVivant, .animeAbstrait, .animePlante .planteTige { animation: none; }
+}
