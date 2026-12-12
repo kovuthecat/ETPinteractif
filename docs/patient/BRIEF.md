@@ -153,6 +153,15 @@ détails choisis. Choix de Thibault : faits le 2026-12-12
 (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`, avec les précisions pour
 le code tranchées au découpage du plan P10).
 
+Maquette des écrans d'outils refaits (plan P11) : https://claude.ai/artifact/HznfyAqkVsjyS7VKbFSjL9 ·
+source `design/maquettes/outils-patient.html`. Huit planches, chacune répondant à des défauts nommés
+de la revue au navigateur (`docs/patient/revue-outils-2026-12.md`, D1 à D45), avec sous chaque
+variante son coût (habillage seul, apparence de l'outil dans l'app, ou variante patient du
+composant) : le cadre commun d'un outil, le « 4D » avec son texte validé (L4 §C), les minuteurs
+guidés (dont D24, le seul défaut bloquant), les listes à cocher, les outils où l'on écrit, la
+tirelire et Mes motivations, la racine de Mes outils et l'écran d'une situation, boutons et cartes.
+Choix de Thibault : pas encore faits.
+
 **Le compagnon est codé (plan P10, 2026-12-12).** Sur Aujourd'hui, une carte propose de le choisir
 parmi six (jamais imposé : « Plus tard » range le choix dans Mon parcours) ; choisi, il se tient en
 tête sous les deux gestes et dans la carte du niveau de Mon parcours, d'où l'on en change sans rien

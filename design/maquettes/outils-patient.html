@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans filtre, écrans d'outils refaits</title>
+<meta name="claude:search" content="Planche de maquettes pour refaire les écrans d'outils d'une app patient autour du tabac, nommée Sans filtre. Huit questions de design, chacune répondant à des défauts numérotés d'une revue faite au navigateur, avec deux ou trois variantes dessinées dans des cadres de téléphone et leur coût de réalisation : le cadre commun d'un outil, l'outil des 4D, les minuteurs, les listes à cocher, les outils où l'on écrit, la tirelire et les motivations, la liste des situations, les boutons et cartes. On coche une variante par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les variantes côte à côte
+   dans des cadres de téléphone qui reprennent les jetons réels de l'app (src/styles/tokens.css).
+   Styles repris de design/maquettes/L3-tenir-ajouts.html (pile de polices système, rien n'est
+   chargé depuis le réseau). Ajouts propres aux écrans d'outils en fin de feuille. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --eau-soft: oklch(55% 0.10 200 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre li { margin-top: 4px; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+.planche {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08);
+}
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+.num {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--nav);
+}
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid oklch(88% 0.012 230);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco {
+  align-self: flex-start;
+  font-size: 12.5px; font-weight: 700;
+  padding: 2px 10px; border-radius: 999px;
+  background: var(--confort-soft); color: var(--confort-strong);
+}
+.actuel { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: oklch(90% 0.012 230); color: oklch(34% 0.03 240); }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.cout {
+  font-size: 14.5px; color: oklch(30% 0.03 240);
+  background: oklch(95% 0.012 230); border-radius: 10px; padding: 8px 10px;
+}
+.cout b { color: var(--ink); }
+.avis {
+  border-left: 4px solid var(--confort);
+  padding: 4px 0 4px 14px;
+  font-size: 15.5px;
+  max-width: 72ch;
+}
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea {
+  font: inherit; font-weight: 400; color: inherit;
+  width: 100%; min-height: 64px; padding: 10px 12px;
+  border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical;
+}
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+
+/* --- défauts cités par une planche --- */
+.defauts { display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; color: oklch(30% 0.03 240); margin: 0; padding: 10px 14px; background: oklch(96% 0.012 230); border-radius: 12px; list-style: none; max-width: 72ch; }
+.defauts li { padding-left: 0; }
+.defauts b { color: var(--ink); }
+.g { font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 999px; white-space: nowrap; }
+.g.bl { background: oklch(55% 0.17 28 / 0.14); color: oklch(42% 0.15 28); }
+.g.ge { background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.g.mi { background: oklch(90% 0.012 230); color: oklch(36% 0.03 240); }
+
+/* --- cadre de téléphone : l'app elle-même --- */
+.tel {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  border: 6px solid oklch(26% 0.02 240);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ecran { padding: 14px 14px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 340px; }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.t-titre { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.t-retour { font-size: 13.5px; color: var(--nav); font-weight: 600; }
+.carte {
+  background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.carte.confort { background: var(--confort-soft); box-shadow: none; }
+.carte.navc { background: var(--nav-soft); box-shadow: none; }
+.carte.vigi { background: var(--vigilance-soft); box-shadow: none; }
+.gros { font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.petit { font-size: 12.5px; color: var(--soft); }
+.fort { font-weight: 700; }
+.pastille { width: 28px; height: 28px; border-radius: 9px; flex: none; }
+.duo { display: flex; gap: 8px; }
+.carre { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 13.5px; min-height: 80px; }
+.carre.n { background: var(--nav-soft); }
+.carre.v { background: var(--vigilance-soft); }
+.btn { align-self: flex-start; font-size: 13.5px; font-weight: 700; padding: 10px 14px; border-radius: 999px; background: var(--nav); color: #fff; min-height: 37px; display: inline-flex; align-items: center; gap: 6px; }
+.btn.clair { background: var(--surface); color: var(--nav); box-shadow: var(--shadow-1); }
+.btn.contour { background: transparent; color: var(--nav); border: 2px solid var(--nav); }
+.btn.large { align-self: stretch; justify-content: center; font-size: 15px; }
+.btn.off { background: oklch(90% 0.01 230); color: oklch(42% 0.02 240); }
+.lien { font-size: 13.5px; font-weight: 600; color: var(--nav); }
+.ligne { display: flex; align-items: center; gap: 10px; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.case { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--soft); flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.case.ok { background: var(--confort); border-color: var(--confort); }
+.barre { display: flex; background: var(--surface); border-top: 1px solid var(--line); margin-top: auto; }
+.barre span { flex: 1 1 0; text-align: center; font-size: 10.5px; padding: 9px 2px; color: var(--soft); }
+.barre span.actif { color: var(--nav); font-weight: 700; }
+.paire { display: flex; flex-direction: column; gap: 6px; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.champ { border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; font-size: 13.5px; background: var(--surface); color: var(--soft); min-height: 37px; }
+.champ.plein { color: var(--text); }
+.coche { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 8px 10px; font-size: 13.5px; min-height: 40px; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { font-size: 13px; font-weight: 600; padding: 7px 11px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-1); }
+.puce.on { background: var(--nav); color: #fff; }
+.puce.phy { background: var(--vigilance-soft); color: var(--vigilance-strong); box-shadow: none; }
+.puce.psy { background: var(--nav-soft); color: var(--nav); box-shadow: none; }
+.puce.com { background: var(--confort-soft); color: var(--confort-strong); box-shadow: none; }
+.famille { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); margin-top: 2px; }
+.seg { display: flex; background: oklch(92% 0.02 75); border-radius: 999px; padding: 3px; font-size: 12px; font-weight: 600; }
+.seg span { flex: 1 1 0; text-align: center; padding: 7px 2px; border-radius: 999px; color: var(--soft); }
+.seg span.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.toast { align-self: stretch; background: oklch(26% 0.02 240); color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 13px; }
+.serif { font-family: var(--font-serif); font-style: italic; font-size: 14px; }
+
+/* --- bilan --- */
+.bilan { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.bilan p { color: oklch(88% 0.02 240); max-width: 68ch; }
+.bilan textarea { background: oklch(30% 0.03 240); color: #fff; border-color: oklch(42% 0.03 240); min-height: 260px; font-size: 14px; }
+.bilan button {
+  align-self: flex-start; font: inherit; font-weight: 700; font-size: 17px; min-height: 48px;
+  padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer;
+}
+#etat { font-size: 14.5px; min-height: 1.5em; }
+@media (max-width: 480px) {
+  main { padding: 24px 16px 48px; }
+  .planche, .bilan { padding: 20px 16px; }
+  h1 { font-size: 26px; }
+}
+
+/* --- ajouts de cette maquette : le cadre d'un outil --- */
+.haut { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.haut .t-retour { white-space: nowrap; min-height: 30px; display: inline-flex; align-items: center; }
+.haut-titre { font-size: 13.5px; font-weight: 700; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haut .btn { padding: 7px 11px; font-size: 12.5px; min-height: 32px; }
+.fixe { font-size: 10px; font-weight: 700; color: var(--nav); border: 1px dashed var(--nav); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+.pied { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--line); }
+.pied .petit { text-align: center; }
+.vieux { display: flex; gap: 8px; flex-wrap: wrap; }
+.vieux .btn { font-size: 12.5px; padding: 8px 11px; }
+.barre-actuelle { display: flex; justify-content: space-between; gap: 8px; }
+.raye { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: oklch(55% 0.17 28); }
+
+/* --- le 4D --- */
+.vague { width: 100%; height: auto; display: block; }
+.decompte { font-size: 34px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.1; }
+.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dbtn { border-radius: 12px; padding: 9px 10px; font-weight: 700; font-size: 13.5px; min-height: 44px; display: flex; align-items: center; color: var(--text); }
+.dbtn.on { outline: 3px solid var(--nav); outline-offset: -3px; }
+.drang { display: flex; gap: 5px; flex-wrap: wrap; }
+.drang span { font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 999px; color: var(--text); }
+.centre { text-align: center; }
+.fiche { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1); padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+.fiche .eyebrow { font-size: 10.5px; }
+.fiche-pied { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+
+/* --- minuteurs, respiration --- */
+.anneau { width: 118px; height: 118px; border-radius: 50%; margin: 4px auto; display: grid; place-items: center; background: conic-gradient(var(--nav) 0 38%, oklch(90% 0.02 75) 0); }
+.anneau span { width: 96px; height: 96px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cercle { width: 112px; height: 112px; margin: 6px auto; border-radius: 50%; background: radial-gradient(circle, var(--confort-soft) 0 55%, transparent 56%), var(--confort-soft); display: grid; place-items: center; font-weight: 700; }
+.feuille { background: var(--surface); display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 380px; }
+.croix { align-self: flex-end; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: oklch(94% 0.01 230); font-weight: 700; color: var(--text); }
+.mot { font-size: 13px; background: var(--nav-soft); border-radius: 10px; padding: 7px 10px; }
+.invite { font-family: var(--font-serif); font-size: 14.5px; text-align: center; padding: 0 4px; }
+.pliee { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 9px 12px; font-size: 13.5px; font-weight: 600; min-height: 40px; }
+.question { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+/* --- listes, saisies, tirelire, motivations --- */
+.ajout { display: flex; flex-wrap: wrap; gap: 6px; }
+.ajout .champ { flex: 1 1 150px; }
+.collant { position: relative; background: var(--bg); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.sugg { font-size: 13px; color: var(--soft); }
+.paliers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.palier { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 8px 10px; display: flex; flex-direction: column; }
+.palier span { font-size: 12.5px; color: var(--text); }
+.palier b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.palier.vide b { color: var(--soft); }
+.compteur { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 4px 6px; }
+.compteur b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.rond { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--nav-soft); color: var(--nav); font-weight: 700; font-size: 18px; }
+.exemple { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.piste { position: relative; height: 8px; border-radius: 999px; background: oklch(90% 0.02 75); margin: 10px 11px; }
+.piste i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--nav); }
+.piste b { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 3px solid var(--nav); }
+.piste.natif i { background: oklch(60% 0.2 260); }
+.piste.natif b { border-color: oklch(60% 0.2 260); background: oklch(60% 0.2 260); }
+.bornes { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--soft); }
+.vide-mention { font-size: 12.5px; font-weight: 700; color: var(--vigilance-strong); }
+.vign { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.vign span { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 6px; font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vign2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.vign2 span { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 8px; font-size: 13px; font-weight: 600; min-height: 44px; }
+.liste-v { display: flex; flex-direction: column; gap: 6px; }
+.liste-v span { display: flex; justify-content: space-between; gap: 8px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-1); padding: 9px 12px; font-size: 13.5px; font-weight: 600; min-height: 40px; }
+.chev { color: var(--soft); font-weight: 700; }
+.tag-etat { font-size: 11px; font-weight: 700; color: oklch(42% 0.15 28); }
+
+/* --- règles de la planche 8 --- */
+table.regles { width: 100%; border-collapse: collapse; font-size: 14px; }
+.regles caption { text-align: left; font-weight: 700; font-size: 15px; padding-bottom: 6px; }
+.regles th, .regles td { padding: 6px 4px; border-bottom: 1px solid oklch(88% 0.012 230); text-align: left; vertical-align: top; }
+.regles th { font-size: 13px; color: oklch(40% 0.03 240); }
+.commun { display: flex; flex-wrap: wrap; gap: 20px; padding: 14px; border: 2px dashed oklch(85% 0.012 230); border-radius: 14px; }
+.commun > p { flex: 1 1 100%; font-size: 14.5px; color: oklch(34% 0.03 240); }
+.commun .paire { flex: 1 1 260px; max-width: 320px; min-width: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <span class="num">App patient « Sans filtre » · plan P11, les écrans d'outils</span>
+    <h1>Huit choix pour refaire les écrans d'outils</h1>
+    <p class="lede">La revue du 12 décembre a joué les quatorze outils de Mes outils au navigateur, à la taille d'un téléphone, et relevé 43 défauts (D1 à D45). Chaque planche ci-dessous répond à des défauts nommés de cette revue ; aucune ne refait un écran par goût.</p>
+    <p>Cochez une variante par planche. Ma recommandation est déjà cochée, avec sa raison et son revers. Sous chaque variante, une ligne dit <b>ce qu'elle coûte</b> à coder : c'est elle qui permet de choisir en connaissance de cause. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation.</p>
+    <div class="cadre">
+      Les trois coûts possibles d'une variante :
+      <ul>
+        <li><b>habillage seul</b> : ce que l'app dessine autour de l'outil (en-tête, sorties, liste des situations, cartes). L'outil lui-même ne change pas, la consultation n'en voit rien ;</li>
+        <li><b>apparence de l'outil dans l'app</b> : l'outil garde ses étapes et ses contrôles, seul son aspect change dans l'app (taille, couleur, un bouton masqué). La consultation ne bouge pas ;</li>
+        <li><b>variante patient du composant (structure changée)</b> : dans l'app, l'ordre des étapes ou les contrôles de l'outil changent. Il faut une version de l'outil propre à l'app, à tenir à côté de celle de la consultation.</li>
+      </ul>
+    </div>
+    <div class="cadre">
+      Ce qui est tenu pour acquis dans toutes les variantes :
+      <ul>
+        <li><b>la consultation ne change pas d'aspect</b> : les outils sont partagés avec elle (<code>src/features/tabac/boite-a-outils/</code>) ;</li>
+        <li><b>les textes des outils sont ceux déjà validés</b>, recopiés ; le « 4D » porte le texte validé à la relecture du 12 décembre (<code>docs/patient/L4-apprendre.md</code>, §C). Les quelques mots d'habillage ajoutés (« C'est noté », un libellé de bouton) sont des exemples, à valider avec vos choix ;</li>
+        <li><b>écrans déjà tranchés, non rouverts</b> : Aujourd'hui, Comprendre, Mon parcours, le parcours d'une envie (planche 2-A de L3 : curseur avant, outil, curseur après), « Surfer sur l'envie » qui fait nommer d'abord (planche 6-A), le compagnon ;</li>
+        <li><b>jamais à l'écran</b> : une durée d'envie ; un outil compté à l'ouverture (seul « J'ai terminé » compte) ; les chiffres du curseur d'envie gardés ; une dose, un pronostic, une catégorie de personne, une marque, et rien de ce que le brief range sous « Ce qu'elle ne fait pas » ;</li>
+        <li><b>lisibilité</b> : cibles d'au moins 44 px, contrastes AA, 360 px de large (les seuils de la revue). Les téléphones sont dessinés à 300 px pour 360 : un bouton de 44 px y mesure 37. Les variantes « écran actuel » montrent les défauts tels qu'ils sont ;</li>
+        <li><b>le cadre commun dessiné dans les planches 2 à 7 est celui de la planche 1-A</b> (retour en haut, « J'ai terminé » en pied) : il suivra votre choix de la planche 1 ;</li>
+        <li><b>le seul défaut bloquant, D24</b> (la Respiration n'est jamais comptée), est traité planche 3 et réglé dans ses trois variantes ;</li>
+        <li><b>une planche par famille ayant des défauts</b> : les huit en ont (la racine de Mes outils, gardée telle quelle le 10 décembre, a quatre défauts gênants : D5, D6, D10, D42). <b>Non traités ici</b> : D44 (les amorces de « Ce que j'ai remarqué », dans le parcours d'une envie déjà tranché ; mineur, à régler au code) et le constat annexe sur « Mes données » (hors écrans d'outils).</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ PLANCHE 1 ============ -->
+  <section class="planche" data-planche="1. Le cadre commun d'un outil">
+    <div class="planche-tete">
+      <span class="num">Planche 1 · vaut pour les quatorze outils</span>
+      <h2>Comment sort-on d'un outil, et que reste-t-il visible pendant ?</h2>
+      <p class="contrainte">Deux effets seulement : sortir sans compter, sortir en comptant. Aujourd'hui, cinq mots les portent, la barre qui les tient part au défilement, et « J'ai terminé » ramène au milieu d'un écran sans un mot.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D1</b> deux boutons de retour empilés, « Retour » puis « Retour aux outils », pour la même sortie <span class="g ge">gênant</span></li>
+      <li><b>D2</b> cinq vocabulaires pour deux effets ; « Retour » et « J'ai terminé » côte à côte, l'un compte, l'autre non <span class="g ge">gênant</span></li>
+      <li><b>D3</b> la barre « Retour / J'ai terminé » défile avec la page (à −223 px au bas du « 4D ») <span class="g ge">gênant</span></li>
+      <li><b>D4</b> après « J'ai terminé » : aucun accusé, arrivée au milieu de l'écran <span class="g ge">gênant</span></li>
+      <li><b>D9</b> le focus se perd à chaque sortie <span class="g mi">mineur</span> · <b>D30</b> le Journal a sa troisième sortie, « Fermer » <span class="g mi">mineur</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="A. Retour en haut, « J'ai terminé » en pied fixe" data-cout="habillage seul + apparence de l'outil dans l'app (« Retour aux outils » et « Fermer » masqués)" checked>A. Retour en haut, « J'ai terminé » en pied fixe</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Pendant l'outil (ici, Faire place nette)</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Faire place nette</span><span class="fixe">fixe</span></div>
+            <div class="ecran">
+              <span class="petit">Ce qu'on ne voit plus déclenche moins l'envie.</span>
+              <span class="famille">Maison</span>
+              <span class="coche"><span class="case ok">✓</span>Ranger cendriers et briquets hors de vue</span>
+              <span class="coche"><span class="case"></span>Ne plus garder de cigarettes à la maison</span>
+              <span class="famille">Voiture</span>
+              <span class="coche"><span class="case ok">✓</span>Vider le cendrier</span>
+              <span class="coche"><span class="case"></span>Vider la boîte à gants</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span><span class="petit">L'outil compte dans Mon parcours. <span class="fixe">fixe</span></span></div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Après « J'ai terminé »</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-retour">‹ Accueil &nbsp; ‹ Autre situation</span>
+              <span class="t-titre">Café-clope</span>
+              <span class="toast">C'est noté : « Faire place nette » compte dans Mon parcours.</span>
+              <div class="carte"><span class="fort">Faire place nette</span><span class="petit">Recommandé par les experts en tabacologie</span><span class="btn">▶ Démarrer</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un mot par effet. « Retour » sort sans compter, en haut, comme partout dans l'app ; « J'ai terminé » compte, toujours visible en bas, à portée du pouce, avec ce qu'il fait écrit dessous. Les « Retour aux outils » et « Fermer » des outils sont masqués dans l'app (D1, D2, D30). La barre et le pied ne défilent pas (D3). L'arrivée se fait en haut de l'écran, avec une ligne « C'est noté » et le focus sur le titre (D4, D9).</span>
+        <span class="note"><b>Revers :</b> le pied fixe prend une bande d'environ 60 px sur chaque outil, au-dessus de la barre d'onglets : un peu moins de contenu visible d'un coup sur les outils longs.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (barre, pied, accusé, focus) + apparence de l'outil dans l'app (les boutons « Retour aux outils » et « Fermer » masqués).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="B. Les deux sorties en haut, dans une barre fixe" data-cout="habillage seul + apparence de l'outil dans l'app (doublons masqués)">B. Les deux sorties en haut, dans une barre fixe</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Pendant l'outil</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Faire place nette</span><span class="btn">✓ J'ai terminé</span></div>
+            <div class="ecran">
+              <span class="rang"><span class="petit">Ce qu'on ne voit plus déclenche moins l'envie.</span><span class="fixe">barre fixe</span></span>
+              <span class="famille">Maison</span>
+              <span class="coche"><span class="case ok">✓</span>Ranger cendriers et briquets hors de vue</span>
+              <span class="coche"><span class="case"></span>Ne plus garder de cigarettes à la maison</span>
+              <span class="famille">Voiture</span>
+              <span class="coche"><span class="case ok">✓</span>Vider le cendrier</span>
+              <span class="coche"><span class="case"></span>Vider la boîte à gants</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la forme d'aujourd'hui, mais la barre ne part plus au défilement (D3) et le doublon disparaît (D1, D30). Même arrivée qu'en A : en haut, « C'est noté », focus sur le titre (D4, D9).</span>
+        <span class="note"><b>Revers :</b> les deux sorties restent côte à côte, l'une compte, l'autre non, et rien ne dit laquelle (D2 à moitié réglé) ; « J'ai terminé » est en haut, loin du pouce, et le titre de l'outil se tronque entre les deux boutons.</span>
+        <span class="cout"><b>Coût :</b> habillage seul + apparence de l'outil dans l'app (doublons masqués).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="C. Écran actuel, doublon retiré et accusé ajouté" data-cout="habillage seul (accusé) + apparence de l'outil dans l'app (doublons masqués)">C. Écran actuel, doublon retiré et accusé ajouté</span>
+        <span class="actuel">Proche de l'écran actuel</span>
+        <div class="paire">
+          <span class="legende">Écran actuel (la ligne barrée disparaît)</span>
+          <div class="tel">
+            <div class="ecran">
+              <div class="barre-actuelle"><span class="btn clair">‹ Retour</span><span class="btn">✓ J'ai terminé</span></div>
+              <span class="t-retour raye">‹ Retour aux outils</span>
+              <span class="petit">Ce qu'on ne voit plus déclenche moins l'envie.</span>
+              <span class="famille">Maison</span>
+              <span class="coche"><span class="case ok">✓</span>Ranger cendriers et briquets hors de vue</span>
+              <span class="coche"><span class="case"></span>Ne plus garder de cigarettes à la maison</span>
+              <span class="petit centre">… la barre du haut part quand on fait défiler</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le moins de changement. Le doublon disparaît (D1, D30) et l'arrivée dit « C'est noté » (D4, D9).</span>
+        <span class="note"><b>Revers :</b> D3 reste : sur les outils longs (« 4D », anti-ennui, plans « si… alors », tirelire), il faut remonter en haut pour finir. D2 reste aussi.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (accusé) + apparence de l'outil dans l'app (doublons masqués).</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> c'est la seule variante qui règle les quatre défauts gênants à la fois : un mot par effet, une action qui compte toujours visible, là où le pouce est déjà. Son revers est une bande fixe de plus sur chaque outil. Si cette bande vous paraît lourde, B garde tout en haut, au prix de deux sorties qu'on confond encore.</p>
+    <label class="remarque" for="r1">Remarques sur la planche 1
+      <textarea id="r1" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 2 ============ -->
+  <section class="planche" data-planche="2. Le « 4D »">
+    <div class="planche-tete">
+      <span class="num">Planche 2 · l'outil « Laisser passer la vague — les 4D »</span>
+      <h2>Comment se présente le « 4D », avec son texte validé ?</h2>
+      <p class="contrainte">Le texte est celui validé à la relecture du 12 décembre (L4, §C) : il ne donne plus aucune durée à l'envie, et le décompte de trois minutes est présenté comme la durée de l'exercice. Il change aussi en consultation (session S9). Ici se choisit la forme dans l'app : combien de départs, comment se rangent les quatre D, où vont la carte imprimable et le numéro.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D15</b> le titre du minuteur annonçait une descente dès la première seconde <span class="g ge">gênant</span> · <b>D16</b> la fin du décompte affirmait la fin de l'envie <span class="g ge">gênant</span> — réglés par le texte validé, dans les trois variantes</li>
+      <li><b>D5</b> deux départs : « Démarrer » sur la carte, puis « J'ai une envie de fumer » (5 gestes depuis Aujourd'hui) <span class="g ge">gênant</span></li>
+      <li><b>D11</b> contrastes sous le seuil : « Différer » 3,28 : 1, « Se détendre » 4,14 : 1, décompte 3,28 : 1, consigne à demi transparente <span class="g ge">gênant</span></li>
+      <li><b>D12</b> « 39 89 » ne s'appelle pas <span class="g ge">gênant</span> · <b>D17</b> fin du décompte silencieuse <span class="g mi">mineur</span></li>
+      <li><b>D18</b> fiche : « Imprimer » et « Fermer » posés hors de la carte <span class="g ge">gênant</span> · <b>D19</b> fiche : textes de consultation dans l'app <span class="g ge">gênant</span> · <b>D20</b> étape 3 suspendue <span class="g mi">mineur</span> — planche commune, sous les variantes</li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. Un seul départ : l'outil s'ouvre sur l'exercice lancé" data-cout="variante patient du composant (structure changée) : l'écran de repos est sauté dans l'app" checked>A. Un seul départ : l'outil s'ouvre sur l'exercice lancé</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Depuis « Démarrer » : l'exercice tourne</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span class="t-titre">Laissez passer la vague</span>
+              <svg class="vague" viewBox="0 0 260 74" aria-hidden="true"><path d="M6,66 C42,66 62,10 102,10 C148,10 162,56 206,60 C230,62 244,64 254,66" fill="none" stroke="oklch(48% 0.08 230 / 0.3)" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="35" r="7" fill="oklch(48% 0.08 230)"/></svg>
+              <span class="decompte">2:41</span>
+              <span class="petit centre">L'exercice dure 3 minutes.</span>
+              <div class="dgrid">
+                <span class="dbtn" style="background:var(--vigilance-soft)">Différer</span>
+                <span class="dbtn" style="background:var(--nav-soft)">Détourner l'attention</span>
+                <span class="dbtn" style="background:var(--confort-soft)">Se détendre — respirez</span>
+                <span class="dbtn" style="background:var(--eau-soft)">D'eau</span>
+              </div>
+              <span class="petit centre">Touchez un D pour agir — il aide à tenir pendant le pic de l'envie</span>
+              <span class="btn clair" style="align-self:center">Pause</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Un D ouvert</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span class="decompte" style="font-size:26px">2:12</span>
+              <div class="dgrid">
+                <span class="dbtn on" style="background:var(--vigilance-soft)">Différer</span>
+                <span class="dbtn" style="background:var(--nav-soft)">Détourner l'attention</span>
+              </div>
+              <div class="carte vigi"><span class="fort">Différer</span><span>Attendez encore un peu : une envie monte, puis finit par redescendre.</span></div>
+              <span class="petit centre">Touchez à nouveau le D actif pour revenir à la vague</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Fin du décompte</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span class="t-titre">Fin de l'exercice.</span>
+              <span>Si l'envie est encore là, vous pouvez recommencer. Elle peut revenir plus tard : à chaque fois, elle finit par redescendre.</span>
+              <span class="btn clair">Recommencer</span>
+              <span class="lien">Préparer ma carte ›</span>
+              <div class="carte navc"><span>En parler — Tabac Info Service</span><span class="btn">Appeler le 39 89</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> depuis Aujourd'hui, quatre gestes au lieu de cinq avant que le décompte ne tourne (D5) : « Démarrer » sur la carte lance l'exercice. Les quatre D deviennent quatre grands boutons lisibles (D11) ; la fin s'annonce et donne le focus à « Recommencer » (D17) ; le numéro s'appelle d'un appui (D12). Lancer n'est pas compter : seul « J'ai terminé » compte.</span>
+        <span class="note"><b>Revers :</b> qui ouvre l'outil « pour voir » lance un minuteur ; l'introduction de la vague n'est plus dans l'outil (elle reste sur la carte de la situation). Une version patient de l'outil est à tenir à côté de celle de la consultation, qui garde son écran de repos.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (structure changée) : l'écran de repos est sauté dans l'app ; « Préparer ma carte » et le numéro passent à la fin.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. L'écran de repos gardé, rangé" data-cout="apparence de l'outil dans l'app (contrastes, D en grille, numéro cliquable)">B. L'écran de repos gardé, rangé</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">À l'ouverture</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span>L'envie de fumer est une vague : elle monte, atteint un pic, puis finit par redescendre, même sans cigarette, même si elle peut revenir. Les 4D aident à tenir pendant ce temps.</span>
+              <div class="carte">
+                <span class="fort">Une envie arrive ?</span>
+                <span class="btn large">J'ai une envie de fumer</span>
+                <span class="petit centre">L'exercice dure 3 minutes.</span>
+              </div>
+              <span class="lien">Préparer ma carte ›</span>
+              <div class="carte navc"><span>En parler — Tabac Info Service</span><span class="btn">Appeler le 39 89</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Pendant l'exercice</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span class="t-titre">Laissez passer la vague</span>
+              <span class="decompte">2:41</span>
+              <div class="dgrid">
+                <span class="dbtn" style="background:var(--vigilance-soft)">Différer</span>
+                <span class="dbtn" style="background:var(--nav-soft)">Détourner l'attention</span>
+                <span class="dbtn" style="background:var(--confort-soft)">Se détendre — respirez</span>
+                <span class="dbtn" style="background:var(--eau-soft)">D'eau</span>
+              </div>
+              <span class="petit centre">Touchez un D pour agir — il aide à tenir pendant le pic de l'envie</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'outil garde ses étapes ; l'écran de repos lit bien, avec un seul gros bouton et le numéro qui s'appelle (D11, D12, D17). La fin est celle de A.</span>
+        <span class="note"><b>Revers :</b> les deux départs restent (D5) : « Démarrer » sur la carte de la situation, puis « J'ai une envie de fumer », en pleine envie.</span>
+        <span class="cout"><b>Coût :</b> apparence de l'outil dans l'app (contrastes, les D en grille, numéro cliquable). Le texte validé change, lui, dans les deux bundles (S9, décidé à la relecture).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="C. Le minimum : texte validé, contrastes, numéro" data-cout="apparence de l'outil dans l'app (couleurs et numéro seulement)">C. Le minimum : texte validé, contrastes, numéro</span>
+        <span class="actuel">Mise en page actuelle</span>
+        <div class="paire">
+          <span class="legende">Pendant l'exercice</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Les 4D</span></div>
+            <div class="ecran">
+              <span class="fort centre">Laissez passer la vague</span>
+              <svg class="vague" viewBox="0 0 260 74" aria-hidden="true"><path d="M6,66 C42,66 62,10 102,10 C148,10 162,56 206,60 C230,62 244,64 254,66" fill="none" stroke="oklch(48% 0.08 230 / 0.3)" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="35" r="7" fill="oklch(48% 0.08 230)"/></svg>
+              <span class="decompte" style="font-size:24px">2:41</span>
+              <div class="drang">
+                <span style="background:var(--vigilance-soft)">Différer</span>
+                <span style="background:var(--nav-soft)">Détourner l'attention</span>
+                <span style="background:var(--confort-soft)">Se détendre — respirez</span>
+                <span style="background:var(--eau-soft)">D'eau</span>
+              </div>
+              <span class="petit centre">Touchez un D pour agir — il aide à tenir pendant le pic de l'envie</span>
+              <span class="btn clair" style="align-self:center">Pause</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la mise en page d'aujourd'hui, avec le texte validé, des couleurs au contraste AA (D11) et le numéro qui s'appelle (D12).</span>
+        <span class="note"><b>Revers :</b> les deux départs restent (D5), et les quatre D restent de petites pastilles en rangée, à viser du doigt en pleine envie.</span>
+        <span class="cout"><b>Coût :</b> apparence de l'outil dans l'app (couleurs et numéro seulement).</span>
+      </label>
+    </div>
+    <div class="commun">
+      <p><b>Dans les trois variantes, la carte « Ma carte anti-envie » ouverte depuis l'app</b> : « Imprimer » et « Fermer » dans le pied de la carte, sur fond propre (D18) ; l'étape 3 « Pendant ce temps : » enchaîne sur les parades, sans bloc à part (D20) ; dans l'app, ni la mention « Fiche générée en consultation » ni le QR « Retrouvez l'application… », qu'on lit déjà dans l'application (D19). La consultation garde les siennes. <b>Coût :</b> apparence de l'outil dans l'app pour D18 et D20 ; pour D19, une option de l'outil qui retire deux lignes dans l'app (le plus petit cas de variante patient du composant). La fin du décompte s'annonce au lecteur d'écran (D17) : invisible, sans coût d'aspect.</p>
+      <div class="paire">
+        <span class="legende">La carte, dans l'app</span>
+        <div class="tel">
+          <div class="ecran">
+            <div class="fiche">
+              <span class="eyebrow">Programme ETP · sevrage tabagique</span>
+              <span class="fort" style="font-size:15px">Ma carte anti-envie</span>
+              <span class="eyebrow">La boucle de l'envie</span>
+              <span>1 · L'envie monte</span>
+              <span>2 · Elle finit par redescendre, même sans fumer</span>
+              <span>3 · Pendant ce temps : <b>mes parades — cochez vos préférées</b></span>
+              <span class="ligne"><span class="case ok">✓</span>Différer — Attendez encore un peu : l'envie finit par redescendre.</span>
+              <span class="ligne"><span class="case"></span>Détourner l'attention — Occupez vos mains ou votre tête quelques minutes.</span>
+              <span class="ligne"><span class="case"></span>Se détendre — respirez — Respirez calmement, en suivant le cercle.</span>
+              <span class="ligne"><span class="case ok">✓</span>D'eau — Buvez un verre d'eau, lentement.</span>
+              <span>En parler — Tabac Info Service 39 89</span>
+              <span class="serif">C'est la fumée qui rend malade. C'est le manque qui fait fumer. Et le manque, ça se traite.</span>
+              <div class="fiche-pied"><span class="btn">Imprimer</span><span class="btn clair">Fermer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> le « 4D » s'ouvre en pleine envie ; chaque geste avant le décompte est un geste de trop, et A en retire un sans rien retirer de l'outil (la carte et le numéro passent à la fin, où l'on a le temps). Revers : une version patient de l'outil, et un minuteur lancé par qui voulait seulement regarder. Si deux versions du « 4D » à tenir vous gênent, B garde un seul outil pour les deux bundles, au prix du second départ.</p>
+    <label class="remarque" for="r2">Remarques sur la planche 2
+      <textarea id="r2" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 3 ============ -->
+  <section class="planche" data-planche="3. Les minuteurs guidés (Bouger, Surfer, Respirer)">
+    <div class="planche-tete">
+      <span class="num">Planche 3 · Bouger 10 minutes, Surfer sur l'envie, Respirer pour redescendre</span>
+      <h2>Comment démarre un minuteur, et comment finit-on la Respiration ?</h2>
+      <p class="contrainte">« Surfer sur l'envie » garde sa forme tranchée (planche 6-A : nommer d'abord, puis le minuteur qui rappelle le mot) : seul le nombre de départs se joue ici. La Respiration s'ouvre en feuille plein écran, au-dessus de la barre : sa seule sortie est la croix, qui vaut « Retour ».</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D24</b> « J'ai terminé » inaccessible après la Respiration : l'exercice n'est jamais compté <span class="g bl">bloquant</span> — réglé dans les trois variantes</li>
+      <li><b>D22</b> Bouger : la consigne n'apparaît qu'après le second « Démarrer » <span class="g ge">gênant</span></li>
+      <li><b>D25</b> Respiration : le rythme proposé (5 s / 5 s) n'est pas celui des textes (4-7-8) <span class="g ge">gênant</span></li>
+      <li><b>D5</b> deux départs (Bouger, Respiration) ; Surfer : « Démarrer », un mot, « Commencer », « Démarrer » <span class="g ge">gênant</span> · <b>D26</b> Surfer, quatre gestes avant le minuteur <span class="g mi">mineur</span></li>
+      <li><b>D23</b> « Arrêter » remet à zéro sans confirmation <span class="g mi">mineur</span> · <b>D11</b> « Durée : 10:00 » à demi transparent (3,24 : 1) <span class="g ge">gênant</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="A. Consigne d'abord, un seul départ, une fin dans la feuille" data-cout="variante patient du composant (structure changée) : minuteur guidé et respiration" checked>A. Consigne d'abord, un seul départ, une fin dans la feuille</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Bouger, à l'ouverture</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Bouger 10 minutes</span></div>
+            <div class="ecran">
+              <span>Marchez d'un bon pas pendant ces 10 minutes, ou montez et descendez un escalier 3 à 4 fois. Si vous ne pouvez pas bouger : serrez fort les poings et les bras 10 secondes, relâchez — recommencez 5 fois.</span>
+              <span class="btn large">▶ Démarrer · 10:00</span>
+              <span class="petit">Un exercice bref — même 10 minutes de marche rapide — fait nettement baisser l'envie de fumer…</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Surfer : « Commencer » lance le minuteur</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Surfer sur l'envie</span></div>
+            <div class="ecran">
+              <span class="mot">Ce qui vient avec l'envie : <b>tension</b></span>
+              <div class="anneau"><span>2:28</span></div>
+              <p class="invite">Qu'est-ce qui vient avec elle ? Tension, ennui, colère, fatigue… Nommez-le, simplement.</p>
+              <span class="btn clair" style="align-self:center">Pause</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Respiration : la fin, dans la feuille</span>
+          <div class="tel">
+            <div class="feuille">
+              <span class="croix" aria-hidden="true">×</span>
+              <div class="seg"><span>Cohérence 5 s / 5 s</span><span class="on">4-7-8</span></div>
+              <div class="cercle">2:00</div>
+              <span class="fort centre">Bien joué.</span>
+              <span class="petit centre">Vous pouvez recommencer autant de fois que nécessaire…</span>
+              <span class="btn clair" style="align-self:center">Recommencer</span>
+              <span class="btn large">✓ J'ai terminé</span>
+            </div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on sait quoi faire avant de lancer (D22) ; un seul départ par minuteur : Bouger d'un bouton, Surfer à « Commencer » (D5, D26) ; « Arrêter » disparaît dans l'app, « Pause » reste et « Retour » sort (D23) ; la durée est lisible (D11). La Respiration a son « J'ai terminé » dans la feuille, et s'ouvre sur le rythme 4-7-8 que ses textes décrivent (D24, D25).</span>
+        <span class="note"><b>Revers :</b> deux outils partagés (le minuteur guidé et la respiration) ont une version patient ; le rythme 4-7-8 (retenir 7 secondes) est plus exigeant que 5 s / 5 s pour qui est essoufflé ou très tendu.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (structure changée) : minuteur guidé (consigne avant le départ, départ à « Commencer », « Arrêter » retiré) et respiration (bouton de fin dans la feuille, 4-7-8 par défaut dans l'app).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="B. La consigne portée par l'habillage, une question à la fermeture" data-cout="habillage seul + apparence de l'outil dans l'app (durée lisible)">B. La consigne portée par l'habillage, une question à la fermeture</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Bouger, à l'ouverture</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Bouger 10 minutes</span></div>
+            <div class="ecran">
+              <span class="pliee">Comment faire <span class="chev">⌄</span></span>
+              <span class="petit">Quand l'envie est forte : sortez marcher d'un bon pas 10 minutes, ou montez et descendez un escalier 3-4 fois…</span>
+              <div class="carte"><span class="fort centre">Bouger 10 minutes</span><span class="btn" style="align-self:center">Démarrer</span><span class="centre">Durée : 10:00</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Respiration : à la fermeture de la feuille</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Respirer pour redescendre</span></div>
+            <div class="ecran">
+              <div class="question">
+                <span class="fort">Vous avez fait l'exercice ?</span>
+                <span class="btn large">✓ J'ai terminé</span>
+                <span class="btn contour large">Non, je sors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'outil ne change pas ; l'app affiche au-dessus le « Comment faire » de la carte, ouvert sur ses premières lignes (D22), et la durée devient lisible (D11). Fermer la Respiration pose une question : compter ou sortir (D24).</span>
+        <span class="note"><b>Revers :</b> deux départs restent (D5), Surfer garde ses quatre gestes (D26), « Arrêter » reste sans confirmation (D23), et le rythme proposé reste 5 s / 5 s : les textes qui parlent de 4-7-8 sont à reprendre (D25, une décision de contenu, pas de dessin). La question à la fermeture est un écran de plus.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (consigne au-dessus, question à la fermeture) + apparence de l'outil dans l'app (durée lisible).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="C. Le minimum : la Respiration comptée, le reste tel quel" data-cout="habillage seul (question à la fermeture de la Respiration)">C. Le minimum : la Respiration comptée, le reste tel quel</span>
+        <span class="actuel">Écrans actuels, sauf D24</span>
+        <div class="paire">
+          <span class="legende">Bouger, à l'ouverture (actuel)</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Bouger 10 minutes</span></div>
+            <div class="ecran">
+              <span class="petit">Un exercice bref — même 10 minutes de marche rapide — fait nettement baisser l'envie de fumer, avec un effet qui persiste 20 à 30 minutes après l'effort.</span>
+              <div class="carte"><span class="fort centre">Bouger 10 minutes</span><span class="btn" style="align-self:center">Démarrer</span><span class="petit centre">Durée : 10:00</span></div>
+              <span class="petit centre">La consigne n'apparaît qu'une fois le minuteur lancé.</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le seul défaut bloquant est réglé, par la question de B à la fermeture de la Respiration (D24). Rien d'autre ne bouge.</span>
+        <span class="note"><b>Revers :</b> D22, D25, D5 et D11 restent, tous gênants ; D23 et D26 aussi.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (question à la fermeture de la Respiration).</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> un minuteur sert en pleine envie ; A dit quoi faire avant de lancer, lance d'un seul geste et règle D24 là où l'exercice finit, dans la feuille, sans écran de plus. Revers : deux versions patient d'outils partagés, et un rythme 4-7-8 plus exigeant. Si ces versions vous paraissent trop chères, B règle D22 et D24 sans toucher aux outils, mais laisse le rythme 5 s / 5 s et ses textes en désaccord.</p>
+    <label class="remarque" for="r3">Remarques sur la planche 3
+      <textarea id="r3" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 4 ============ -->
+  <section class="planche" data-planche="4. Les listes à cocher (place nette, routine, mains et bouche, anti-ennui)">
+    <div class="planche-tete">
+      <span class="num">Planche 4 · Faire place nette, Casser la routine, Occuper les mains et la bouche, La liste anti-ennui</span>
+      <h2>Où va ce qu'on ajoute, et comment lit-on une suggestion ?</h2>
+      <p class="contrainte">Un seul outil partagé sert les quatre listes. La barre qui défile (D3) se règle planche 1.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D27</b> Mains et bouche : l'idée ajoutée apparaît sous le pli, le champ d'ajout passe sous la barre d'onglets <span class="g ge">gênant</span></li>
+      <li><b>D28</b> Routine : les suggestions sont des valeurs pré-écrites, coupées dans le champ <span class="g ge">gênant</span></li>
+      <li><b>D8</b> cartes de 340 px dans une colonne de 328 (« Ajouter mon idée » trop large) <span class="g mi">mineur</span> · <b>D10</b> « Maison », « Voiture » à 13 px <span class="g mi">mineur</span></li>
+      <li><b>D14</b> champs à 15,2 px (zoom automatique sur iPhone, non vérifié) <span class="g mi">mineur</span> · <b>D37</b> le compteur « 2 / 10 choisis » part avec la liste <span class="g mi">mineur</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. L'ajout juste au-dessus du champ, les suggestions hors du champ" data-cout="variante patient du composant (structure changée) : la liste à cocher" checked>A. L'ajout juste au-dessus du champ, les suggestions hors du champ</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Mains et bouche, après « Ajouter »</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Occuper les mains et la bouche</span></div>
+            <div class="ecran">
+              <span class="coche"><span class="case ok">✓</span>Chewing-gum sans sucre</span>
+              <span class="coche"><span class="case"></span>Balle anti-stress</span>
+              <span class="coche"><span class="case"></span>Grand verre d'eau</span>
+              <span class="coche"><span class="case"></span>Stylo à manipuler</span>
+              <span class="coche"><span class="case ok">✓</span>Cure-dent <span class="petit">(mon idée)</span></span>
+              <div class="ajout"><span class="champ">Mon idée…</span><span class="btn">Ajouter</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Routine : la suggestion se lit, le champ est à vous</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Casser la routine</span></div>
+            <div class="ecran">
+              <div class="carte">
+                <span class="fort">Café</span>
+                <span class="sugg"><b>Idée</b> · Une autre pièce / debout, ou un thé les 2-3 premières semaines</span>
+                <span class="lien">Reprendre cette idée</span>
+                <span class="champ">Ce que je change…</span>
+              </div>
+              <div class="carte">
+                <span class="fort">Fin de repas</span>
+                <span class="sugg"><b>Idée</b> · Se lever de table aussitôt (dents, vaisselle, 5 min dehors)</span>
+                <span class="champ plein">Je fais la vaisselle tout de suite</span>
+              </div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Anti-ennui : le compteur reste en haut</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">La liste anti-ennui</span></div>
+            <div class="ecran">
+              <div class="collant rang"><span class="fort">2 / 10 choisis</span><span class="fixe">reste visible</span></div>
+              <span class="coche"><span class="case ok">✓</span>Appeler quelqu'un</span>
+              <span class="coche"><span class="case"></span>Ranger un tiroir</span>
+              <span class="coche"><span class="case ok">✓</span>Arroser les plantes</span>
+              <span class="coche"><span class="case"></span>S'étirer</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'idée ajoutée devient une case de la liste, cochée, juste au-dessus du champ qui reste à l'écran (D27). Dans la Routine, la suggestion se lit en entier sous le rituel et le champ est vide, à 16 px (D28, D14) : « Reprendre cette idée » la recopie. Le champ et son bouton passent à la ligne s'il le faut (D8), les familles sont à 14 px (D10), le compteur reste en haut (D37).</span>
+        <span class="note"><b>Revers :</b> une version patient de l'outil partagé, qui sert quatre outils ; dans la Routine, reprendre une suggestion demande un geste de plus qu'aujourd'hui.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (structure changée) : la liste à cocher (place de l'ajout, suggestions sorties du champ).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. L'aspect seul : tout lisible, rien de déplacé" data-cout="apparence de l'outil dans l'app">B. L'aspect seul : tout lisible, rien de déplacé</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Routine : le champ montre toute la suggestion</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Casser la routine</span></div>
+            <div class="ecran">
+              <div class="carte">
+                <span class="fort">Café</span>
+                <span class="champ plein">Une autre pièce / debout, ou un thé les 2-3 premières semaines</span>
+              </div>
+              <div class="carte">
+                <span class="fort">Fin de repas</span>
+                <span class="champ plein">Se lever de table aussitôt (dents, vaisselle, 5 min dehors)</span>
+              </div>
+              <div class="ajout"><span class="champ">Un autre rituel…</span><span class="btn">Ajouter</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> les champs passent sur plusieurs lignes et à 16 px : la suggestion se lit en entier (D28 en partie, D14) ; champ et bouton se replient (D8) ; familles à 14 px (D10) ; le compteur reste en haut (D37).</span>
+        <span class="note"><b>Revers :</b> D27 reste : l'idée ajoutée tombe sous le pli, sans case. Et la suggestion de la Routine reste une phrase pré-écrite qu'on efface pour écrire la sienne.</span>
+        <span class="cout"><b>Coût :</b> apparence de l'outil dans l'app.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="C. Écran actuel" data-cout="aucun">C. Écran actuel</span>
+        <span class="actuel">Écran actuel</span>
+        <div class="paire">
+          <span class="legende">Mains et bouche, après « Ajouter » (actuel)</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Occuper les mains et la bouche</span></div>
+            <div class="ecran">
+              <span class="coche"><span class="case ok">✓</span>Chewing-gum sans sucre</span>
+              <span class="coche"><span class="case"></span>Balle anti-stress</span>
+              <span class="coche"><span class="case"></span>Grand verre d'eau</span>
+              <span class="coche"><span class="case"></span>Stylo à manipuler</span>
+              <span class="petit centre">… sous le pli : « Cure-dent × », sans case, et le champ sous la barre d'onglets</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien ne change.</span>
+        <span class="note"><b>Revers :</b> D27 et D28, gênants, restent, avec les quatre mineurs.</span>
+        <span class="cout"><b>Coût :</b> aucun.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> les deux défauts gênants sont de place, pas d'aspect : ce qu'on ajoute doit apparaître là où l'on regarde, et une suggestion doit se lire sans être effacée. Seule A les règle. Revers : une version patient de l'outil qui sert quatre listes. Si c'est trop cher, B rend tout lisible sans rien déplacer, et laisse l'idée ajoutée sous le pli.</p>
+    <label class="remarque" for="r4">Remarques sur la planche 4
+      <textarea id="r4" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" data-planche="5. Les outils où l'on écrit (plans « si… alors », journal, phrase de refus, plan de secours)">
+    <div class="planche-tete">
+      <span class="num">Planche 5 · Mes plans « SI… ALORS… », Une semaine d'observation, Ma phrase de refus, Le plan de secours</span>
+      <h2>Ces outils mènent-ils quelque part ?</h2>
+      <p class="contrainte">Ce sont les outils qu'on prépare à l'avance. Leurs défauts : un bouton qui a l'air actif sans l'être, des renvois qui ne mènent nulle part, un carnet qu'on ouvre en haut d'une autre page.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D31</b> « Ajouter ce plan » désactivé mais d'aspect actif, sans message <span class="g ge">gênant</span> · <b>D32</b> le « SI » n'est pas prérempli par la situation ; le plan ajouté tombe sous le pli <span class="g mi">mineur</span></li>
+      <li><b>D29</b> « Ouvrir mon carnet » arrive en haut de Mon parcours, le carnet est 850 px plus bas <span class="g ge">gênant</span> · <b>D30</b> « Fermer » (planche 1)</li>
+      <li><b>D38</b> plan de secours : « Notez vos raisons dans Mes motivations » n'est ni un lien ni un bouton <span class="g ge">gênant</span></li>
+      <li><b>D12</b> plan de secours : « 39 89 » ne s'appelle pas, et se coupe en deux lignes <span class="g ge">gênant</span> · <b>D10</b> pastilles et phrases à 13 px (plans, refus) <span class="g mi">mineur</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="A. Chaque outil mène quelque part" data-cout="variante patient du composant (plans « si… alors », plan de secours) + habillage seul (journal) + apparence de l'outil dans l'app" checked>A. Chaque outil mène quelque part</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Plans « SI… ALORS… », depuis Envie irrépressible</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Mes plans « SI… ALORS… »</span></div>
+            <div class="ecran">
+              <span class="fort">Mes plans (1)</span>
+              <span class="carte" style="font-size:13.5px">SI Café-clope, ALORS je bouge 10 minutes.</span>
+              <div class="carte">
+                <span class="fort">SI…</span>
+                <span class="puces"><span class="puce on">Envie irrépressible</span></span>
+                <span class="fort">ALORS…</span>
+                <span class="puces"><span class="puce">je bouge 10 minutes</span><span class="puce">je respire (4-7-8)</span><span class="puce">je bois un verre d'eau</span></span>
+                <span class="btn off">Ajouter ce plan</span>
+                <span class="petit">Choisissez d'abord une parade.</span>
+              </div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Plan de secours</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Si j'ai un écart</span></div>
+            <div class="ecran">
+              <span class="coche"><span class="case ok">✓</span>Je jette immédiatement le paquet et le briquet.</span>
+              <span class="coche"><span class="case"></span>J'appelle quelqu'un — un proche, mon soignant, le 39 89.</span>
+              <span class="coche"><span class="case"></span>Je relis mes raisons.</span>
+              <div class="carte navc"><span>Tabac Info Service</span><span class="btn">Appeler le 39 89</span></div>
+              <span class="eyebrow">Mes raisons</span>
+              <span class="petit">Aucune raison notée pour l'instant.</span>
+              <span class="btn clair">Ouvrir Mes motivations ›</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Journal : « Ouvrir mon carnet » arrive au carnet</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Mon parcours</span>
+              <span class="petit">… défilé jusqu'au carnet</span>
+              <div class="carte"><span class="fort">Mon carnet</span><span class="btn">+ Noter une cigarette</span><span class="petit">L'heure, où vous êtes, ce que vous faites, ce que vous ressentez.</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le « SI » arrive rempli avec la situation d'où l'on vient (D32) ; le bouton désactivé en a l'air et dit pourquoi (D31) ; les plans sont en haut, sous leur titre, et le nouveau s'y voit. Le plan de secours appelle d'un appui, sur une ligne (D12), et mène à Mes motivations (D38). Le journal ouvre le carnet là où l'on note (D29) ; le retour par « précédent » marche déjà. Pastilles et phrases à 14 px (D10).</span>
+        <span class="note"><b>Revers :</b> deux outils partagés ont une version patient (plans « si… alors », plan de secours) ; la phrase sous le bouton désactivé est un mot d'habillage de plus à valider.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (structure changée) pour les plans « si… alors » (SI prérempli, liste en haut) et le plan de secours (bouton vers Mes motivations) ; habillage seul pour le journal (défilement) ; apparence de l'outil dans l'app pour le bouton désactivé, le numéro et les tailles.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="B. Les états et le numéro, sans changer les étapes" data-cout="habillage seul (journal) + apparence de l'outil dans l'app">B. Les états et le numéro, sans changer les étapes</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Plans « SI… ALORS… »</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Mes plans « SI… ALORS… »</span></div>
+            <div class="ecran">
+              <div class="carte">
+                <span class="fort">SI…</span>
+                <span class="puces"><span class="puce">Envie irrépressible</span></span>
+                <span class="fort">ALORS…</span>
+                <span class="puces"><span class="puce on">je bouge 10 minutes</span><span class="puce">je respire (4-7-8)</span></span>
+                <span class="btn off">Ajouter ce plan</span>
+              </div>
+              <span class="petit centre">… les plans ajoutés, plus bas</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le bouton désactivé en a l'air (D31) ; le numéro s'appelle, sur une ligne (D12) ; le journal ouvre le carnet là où l'on note (D29) ; pastilles et phrases à 14 px (D10).</span>
+        <span class="note"><b>Revers :</b> D38 reste (les raisons renvoient à un écran qu'on ne peut pas ouvrir d'ici) ; le « SI » n'est pas prérempli et le plan ajouté tombe sous le pli (D32) ; le bouton désactivé ne dit pas pourquoi.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (journal) + apparence de l'outil dans l'app (bouton désactivé, numéro, tailles).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="C. Écrans actuels" data-cout="aucun">C. Écrans actuels</span>
+        <span class="actuel">Écran actuel</span>
+        <div class="paire">
+          <span class="legende">Plan de secours (actuel)</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Si j'ai un écart</span></div>
+            <div class="ecran">
+              <span class="coche"><span class="case ok">✓</span>Je jette immédiatement le paquet et le briquet.</span>
+              <span class="coche"><span class="case"></span>J'appelle quelqu'un — un proche, mon soignant, le 39 89.</span>
+              <div class="carte navc"><span>Tabac Info Service</span><span class="fort">39<br>89</span></div>
+              <span class="eyebrow">Mes raisons</span>
+              <span class="petit">Notez vos raisons dans « Mes motivations ».</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien ne change.</span>
+        <span class="note"><b>Revers :</b> D29, D31, D38 et D12, gênants, restent.</span>
+        <span class="cout"><b>Coût :</b> aucun.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> un renvoi qu'on ne peut pas suivre (« Mes motivations », le numéro) laisse la personne seule au moment où elle a fumé ; A fait de chaque renvoi un geste. Revers : deux outils partagés de plus avec une version patient. Si c'est trop, B règle le bouton, le numéro et le carnet sans toucher aux outils, et laisse les raisons sans lien.</p>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 6 ============ -->
+  <section class="planche" data-planche="6. La tirelire et Mes motivations">
+    <div class="planche-tete">
+      <span class="num">Planche 6 · Se récompenser — la tirelire, et Mes motivations</span>
+      <h2>D'où viennent les chiffres de la tirelire, et à quoi ressemble un curseur pas encore réglé ?</h2>
+      <p class="contrainte">La tirelire est partagée avec la consultation ; Mes motivations est un écran propre à l'app (son coût est toujours « habillage seul »). Les chiffres d'exemple ci-dessous : 15 cigarettes par jour, paquet à 12,50 €.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D34</b> tirelire : 10 cigarettes et 12 € déjà inscrits, résultats affichés avant toute saisie <span class="g ge">gênant</span> · <b>D35</b> le « + » ajoute une demi-cigarette <span class="g mi">mineur</span> · <b>D36</b> résultats en 2 + 1 + 1 <span class="g mi">mineur</span></li>
+      <li><b>D11</b> libellés de la tirelire à demi transparents (3,76 et 3,47 : 1) <span class="g ge">gênant</span></li>
+      <li><b>D41</b> Mes motivations : curseurs bleu vif du navigateur, pouce au milieu quand rien n'est réglé <span class="g ge">gênant</span> · <b>D45</b> marges de 24 px, raison ajoutée en champ, « Une autre raison » coupé <span class="g mi">mineur</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="A. Les chiffres de la personne, ou des champs vides" data-cout="variante patient du composant (tirelire : valeurs de départ lues dans l'app) + apparence de l'outil dans l'app + habillage seul (Mes motivations)" checked>A. Les chiffres de la personne, ou des champs vides</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Tirelire, chiffres repris de Mon objectif</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Se récompenser — la tirelire</span></div>
+            <div class="ecran">
+              <span class="petit">Repris de Mon objectif · <span class="lien">modifier</span></span>
+              <span class="fort">Cigarettes par jour</span>
+              <div class="compteur"><span class="rond">−</span><b>15</b><span class="rond">+</span></div>
+              <span class="fort">Prix du paquet</span>
+              <div class="compteur"><span class="rond">−</span><b>12,50 €</b><span class="rond">+</span></div>
+              <div class="paliers">
+                <div class="palier"><span>Par jour</span><b>9,38 €</b></div>
+                <div class="palier"><span>Par semaine</span><b>65,63 €</b></div>
+                <div class="palier"><span>Par mois</span><b>281 €</b></div>
+                <div class="palier"><span>Par an</span><b>3 422 €</b></div>
+              </div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Tirelire, rien de connu : champs vides</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Se récompenser — la tirelire</span></div>
+            <div class="ecran">
+              <span class="fort">Cigarettes par jour</span>
+              <span class="champ">Combien par jour ?</span>
+              <span class="fort">Prix du paquet</span>
+              <span class="champ">En euros</span>
+              <div class="paliers">
+                <div class="palier vide"><span>Par jour</span><b>—</b></div>
+                <div class="palier vide"><span>Par semaine</span><b>—</b></div>
+                <div class="palier vide"><span>Par mois</span><b>—</b></div>
+                <div class="palier vide"><span>Par an</span><b>—</b></div>
+              </div>
+              <span class="petit">Entrez vos chiffres pour voir la somme.</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Mes motivations, curseur pas encore réglé</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-retour">‹ Mes outils</span>
+              <span class="t-titre">Mes motivations</span>
+              <span class="fort">À quel point est-ce important pour vous de fumer moins ou d'arrêter ?</span>
+              <div class="piste"></div>
+              <div class="bornes"><span>0</span><span class="vide-mention">À régler : touchez la piste</span><span>10</span></div>
+              <span class="fort">Mes raisons</span>
+              <span class="coche"><span class="case ok">✓</span>Ma santé</span>
+              <span class="coche"><span class="case ok">✓</span>Mon fils</span>
+              <span class="lien">+ Une autre raison</span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la tirelire ne montre jamais un chiffre que la personne n'a pas donné : elle reprend ceux de Mon objectif s'ils existent, sinon elle attend (D34). Le « + » ajoute une cigarette (D35), les résultats se rangent en deux sur deux (D36), les libellés sont lisibles (D11). Dans Mes motivations, les curseurs prennent l'aspect du curseur d'envie, et un curseur non réglé n'a ni pouce ni piste remplie (D41) ; marges de 16 px, raisons en cartes cochables (D45).</span>
+        <span class="note"><b>Revers :</b> une version patient de la tirelire, qui lit Mon objectif ; qui n'a rien renseigné voit d'abord un outil vide.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (tirelire : valeurs de départ lues dans l'app, pas d'une demi-cigarette) + apparence de l'outil dans l'app (résultats, libellés) + habillage seul (Mes motivations).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="B. Des champs vides, toujours" data-cout="variante patient du composant (tirelire) + habillage seul (Mes motivations)">B. Des champs vides, toujours</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Tirelire, à chaque première ouverture</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Se récompenser — la tirelire</span></div>
+            <div class="ecran">
+              <span class="fort">Cigarettes par jour</span>
+              <span class="champ">Combien par jour ?</span>
+              <span class="fort">Prix du paquet</span>
+              <span class="champ">En euros</span>
+              <div class="paliers">
+                <div class="palier vide"><span>Par jour</span><b>—</b></div>
+                <div class="palier vide"><span>Par semaine</span><b>—</b></div>
+                <div class="palier vide"><span>Par mois</span><b>—</b></div>
+                <div class="palier vide"><span>Par an</span><b>—</b></div>
+              </div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> comme A, sans lire Mon objectif : la tirelire est vide jusqu'à la première saisie (D34). Mêmes réglages de D35, D36, D11 ; Mes motivations comme en A (D41, D45).</span>
+        <span class="note"><b>Revers :</b> la personne retape des chiffres qu'elle a peut-être déjà donnés dans Mon objectif.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (tirelire : valeurs de départ vides dans l'app) + habillage seul (Mes motivations).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="C. Les chiffres d'exemple gardés, marqués « exemple »" data-cout="variante patient du composant (une mention tant que rien n'est modifié) + habillage seul (Mes motivations, état « à régler » seul)">C. Les chiffres d'exemple gardés, marqués « exemple »</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Tirelire, avant toute saisie</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Se récompenser — la tirelire</span></div>
+            <div class="ecran">
+              <span class="rang"><span class="fort">Cigarettes par jour</span><span class="exemple">exemple</span></span>
+              <div class="compteur"><span class="rond">−</span><b>10</b><span class="rond">+</span></div>
+              <span class="rang"><span class="fort">Prix du paquet</span><span class="exemple">exemple</span></span>
+              <div class="compteur"><span class="rond">−</span><b>12,00 €</b><span class="rond">+</span></div>
+              <span class="petit">Remplacez par vos chiffres : la somme sera la vôtre.</span>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'outil reste rempli à l'ouverture, mais dit que ce sont des exemples tant que rien n'est modifié. Dans Mes motivations, seul l'état « à régler » change : pas de pouce tant que rien n'est réglé.</span>
+        <span class="note"><b>Revers :</b> des sommes calculées sur des chiffres qui ne sont pas les siens restent à l'écran (D34 à moitié réglé) ; les curseurs gardent leur bleu de navigateur.</span>
+        <span class="cout"><b>Coût :</b> variante patient du composant (une mention tant que rien n'est modifié) + habillage seul (Mes motivations, état « à régler » seul).</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> la revue pose la règle : un résultat chiffré ne sort pas de valeurs que la personne n'a pas données. A la tient sans faire retaper ce qui est déjà connu. Revers : la tirelire devient un outil qui lit une autre partie de l'app. Si ce lien vous paraît de trop, B tient la règle plus simplement.</p>
+    <label class="remarque" for="r6">Remarques sur la planche 6
+      <textarea id="r6" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 7 ============ -->
+  <section class="planche" data-planche="7. La racine de Mes outils et l'écran d'une situation">
+    <div class="planche-tete">
+      <span class="num">Planche 7 · Mes outils : les situations, « Pour vous », l'écran d'une situation</span>
+      <h2>En pleine envie, la première action utile est-elle dans le premier écran ?</h2>
+      <p class="contrainte">Le 10 décembre, vous avez gardé cet écran tel quel. La revue y relève quatre défauts gênants : d'où cette planche, qui propose de le revoir sans l'imposer. Le curseur d'envie en tête (planche 2-A de L3) n'est pas rouvert. Tout ici est propre à l'app : aucune variante ne touche un outil.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D6</b> en mode envie, curseur et « Pour vous » repoussent les situations à 1 226 px (écran utile : 672) <span class="g ge">gênant</span></li>
+      <li><b>D5</b> sur une situation, « Démarrer » tombe sous la barre d'onglets (4 px visibles sur 44) <span class="g ge">gênant</span> · <b>D7</b> sur Stress, un outil d'écriture passe avant la Respiration <span class="g ge">gênant</span></li>
+      <li><b>D10</b> vignettes « Autres idées » à 11,5 px, titres coupés <span class="g ge">gênant</span> · <b>D42</b> consigne du test de Horn reprise du papier (« Entourez le chiffre… ») <span class="g ge">gênant</span></li>
+      <li><b>D39</b> Substituts : fiche sans suite <span class="g mi">mineur</span> · <b>D40</b> curseur plus court que son échelle <span class="g mi">mineur</span> · <b>D43</b> accusé de la question en bas de page <span class="g mi">mineur</span> · <b>D13</b> images trop lourdes, texte alternatif lu deux fois <span class="g mi">mineur</span></li>
+    </ul>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="A. Les situations d'abord, « Pour vous » replié en mode envie ; l'outil et son bouton dans le premier écran" data-cout="habillage seul" checked>A. Les situations d'abord, « Pour vous » replié en mode envie ; l'outil et son bouton dans le premier écran</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Mes outils, depuis « J'ai une envie de fumer »</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="fort">Votre envie, en ce moment ?</span>
+              <div class="piste"></div>
+              <div class="bornes"><span>0 · pas d'envie</span><span>10 · très forte</span></div>
+              <span class="pliee">Pour vous · 3 outils <span class="chev">›</span></span>
+              <span class="fort">Quelle situation vous donne le plus envie de fumer ?</span>
+              <span class="famille">Signes physiques du manque</span>
+              <span class="puces"><span class="puce phy">Envie irrépressible</span><span class="puce phy">Manque</span><span class="puce phy">Nervosité</span></span>
+              <span class="famille">Émotions propices au tabac</span>
+              <span class="puces"><span class="puce psy">Stress</span><span class="puce psy">Ennui</span><span class="puce psy">Anxiété</span></span>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">L'écran d'une situation (Stress)</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-retour">‹ Accueil &nbsp; ‹ Autre situation</span>
+              <span class="t-titre">Stress</span>
+              <div class="carte">
+                <span class="fort">Respirer pour redescendre</span>
+                <span class="btn">▶ Démarrer</span>
+                <span class="petit">Deux minutes de respiration lente calment plus durablement qu'une cigarette.</span>
+                <span class="lien">Comment faire ⌄</span>
+              </div>
+              <span class="eyebrow">Autres idées pour cette situation</span>
+              <div class="liste-v">
+                <span>Mes plans « SI… ALORS… » <span class="chev">›</span></span>
+                <span>Bouger 10 minutes <span class="chev">›</span></span>
+                <span>Laisser passer la vague — les 4D <span class="chev">›</span></span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> en mode envie, les situations viennent juste sous le curseur, « Pour vous » tient en une ligne qui s'ouvre (D6). Sur une situation, « Démarrer » est sous le titre de l'outil, dans le premier écran (D5) ; l'outil qui agit tout de suite passe en tête (D7, règle exacte à écrire avec vos choix) ; les autres idées sont une liste de titres entiers à 14 px (D10). Aussi : la carte des Substituts mène au guide de Comprendre (D39), la piste du curseur va d'un bout à l'autre de son échelle (D40), l'accusé de la question s'affiche à sa place (D43), images allégées (D13). La consigne du Horn est à réécrire pour l'écran (D42) : c'est un texte, à valider à part.</span>
+        <span class="note"><b>Revers :</b> en mode envie, les outils de « Pour vous » demandent un appui de plus. L'ordre des outils d'une situation diffère de celui de la consultation.</span>
+        <span class="cout"><b>Coût :</b> habillage seul (tout est dans l'écran de l'app ; aucun outil touché).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="B. « Pour vous » ouvert sous les situations ; vignettes en deux colonnes" data-cout="habillage seul">B. « Pour vous » ouvert sous les situations ; vignettes en deux colonnes</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">L'écran d'une situation (Stress)</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-retour">‹ Accueil &nbsp; ‹ Autre situation</span>
+              <span class="t-titre">Stress</span>
+              <div class="carte">
+                <span class="fort">Mes plans « SI… ALORS… »</span>
+                <span class="btn">▶ Démarrer</span>
+                <span class="petit">Décider sa parade à l'avance, pour ne pas avoir à décider au moment critique.</span>
+              </div>
+              <span class="eyebrow">Autres idées pour cette situation</span>
+              <div class="vign2">
+                <span>Respirer pour redescendre</span>
+                <span>Bouger 10 minutes</span>
+                <span>Laisser passer la vague — les 4D</span>
+                <span>Une semaine d'observation</span>
+              </div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> en mode envie, les situations passent au-dessus de « Pour vous », qui reste ouvert dessous (D6). « Démarrer » remonte (D5) ; les vignettes passent en deux colonnes, titres entiers à 13 px (D10). L'ordre des outils ne change pas. Mêmes réglages de D39, D40, D43, D13 qu'en A.</span>
+        <span class="note"><b>Revers :</b> sous vingt situations, « Pour vous » n'est plus vu en mode envie ; D7 reste (l'outil d'écriture d'abord) ; 13 px reste sous les 14 px de la revue.</span>
+        <span class="cout"><b>Coût :</b> habillage seul.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="C. Écran actuel gardé (choix du 10 décembre)" data-cout="aucun">C. Écran actuel gardé (choix du 10 décembre)</span>
+        <span class="actuel">Écran actuel</span>
+        <div class="paire">
+          <span class="legende">L'écran d'une situation (Stress), actuel</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-retour">‹ Accueil &nbsp; ‹ Autre situation</span>
+              <span class="t-titre">Stress</span>
+              <span class="petit">Voici ce qui peut vous aider dans cette situation.</span>
+              <div class="carte">
+                <span class="fort">Mes plans « SI… ALORS… »</span>
+                <span class="petit">Pré-programmer une réponse précise pour chaque situation à risque court-circuite la décision au moment où l'envie frappe…</span>
+                <span class="eyebrow">Comment faire</span>
+                <span class="petit">Formulez 3 à 5 plans précis…</span>
+                <span class="tag-etat">« Démarrer » : sous la barre d'onglets</span>
+              </div>
+              <div class="vign"><span>Mes plans “SI…</span><span>Respirer pour…</span><span>Laisser passer la…</span></div>
+            </div>
+            <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien ne change, comme décidé le 10 décembre.</span>
+        <span class="note"><b>Revers :</b> D5, D6, D7, D10 et D42, gênants, restent.</span>
+        <span class="cout"><b>Coût :</b> aucun.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> c'est l'écran qu'on ouvre en pleine envie ; A met la première action utile dans le premier écran, à chaque étape, sans toucher à un seul outil. Revers : « Pour vous » replié en mode envie, et un ordre d'outils propre à l'app. Garder l'écran actuel (C) reste possible : c'était votre choix du 10 décembre, avant que la revue ne mesure ces défauts.</p>
+    <label class="remarque" for="r7">Remarques sur la planche 7
+      <textarea id="r7" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 8 ============ -->
+  <section class="planche" data-planche="8. Boutons et cartes">
+    <div class="planche-tete">
+      <span class="num">Planche 8 · la règle des boutons et des cartes</span>
+      <h2>Jusqu'où portent les nouvelles règles de boutons et de cartes ?</h2>
+      <p class="contrainte">Les planches 1 à 7 demandent cinq règles nouvelles. La question est leur portée : les écrans d'outils seuls, ou toute l'app. À côté de chaque variante, pour information, un écran d'Aujourd'hui : la différence doit se voir avant d'être codée. La consultation, qui partage la feuille de style commune, ne change dans aucun cas.</p>
+    </div>
+    <ul class="defauts">
+      <li><b>D11</b> pastilles « Signes physiques du manque » à 2,56 : 1, petits textes à demi transparents <span class="g ge">gênant</span></li>
+      <li><b>D2</b> deux sorties qui ne se distinguent pas <span class="g ge">gênant</span> · <b>D31</b> bouton désactivé d'aspect actif <span class="g ge">gênant</span> · <b>D12</b> numéros qui ne s'appellent pas <span class="g ge">gênant</span> · <b>D10</b> corps sous 14 px <span class="g mi">mineur</span></li>
+    </ul>
+    <table class="regles">
+      <caption>Les cinq règles (communes aux trois variantes ; seule leur portée change)</caption>
+      <thead><tr><th>Élément</th><th>Règle</th><th>Défauts</th></tr></thead>
+      <tbody>
+        <tr><td>Bouton qui compte</td><td>plein, couleur de navigation, au moins 44 px, texte 16 px</td><td>D2</td></tr>
+        <tr><td>Bouton de sortie</td><td>contour ou lien, jamais plein, à l'opposé du bouton qui compte</td><td>D2</td></tr>
+        <tr><td>Bouton désactivé</td><td>pâle, sans ombre, avec la phrase qui dit quoi faire</td><td>D31</td></tr>
+        <tr><td>Bouton d'appel</td><td>plein, « Appeler le 39 89 », sur une ligne ; le numéro reste écrit</td><td>D12</td></tr>
+        <tr><td>Pastille et petit texte</td><td>texte foncé sur fond pâle (4,5 : 1 au moins), aucune transparence, 14 px au moins</td><td>D10, D11</td></tr>
+      </tbody>
+    </table>
+    <div class="variantes">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" value="A. Règles propres aux écrans d'outils" data-cout="habillage seul + apparence de l'outil dans l'app ; aucune ligne de style commune modifiée" checked>A. Règles propres aux écrans d'outils</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Un écran d'outil, avec les règles</span>
+          <div class="tel">
+            <div class="haut"><span class="t-retour">‹ Retour</span><span class="haut-titre">Mes plans « SI… ALORS… »</span></div>
+            <div class="ecran">
+              <span class="famille">Signes physiques du manque</span>
+              <span class="puces"><span class="puce phy">Envie irrépressible</span><span class="puce phy">Manque</span></span>
+              <span class="btn off">Ajouter ce plan</span>
+              <span class="petit">Choisissez d'abord une parade.</span>
+              <div class="carte navc"><span>Tabac Info Service</span><span class="btn">Appeler le 39 89</span></div>
+            </div>
+            <div class="pied"><span class="btn large">✓ J'ai terminé</span></div>
+          </div>
+        </div>
+        <div class="paire">
+          <span class="legende">Aujourd'hui, inchangé (pour information)</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="petit">Les envies du soir</span><span class="btn clair">Lire</span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> les cinq règles valent dans Mes outils et ses outils, nulle part ailleurs ; Aujourd'hui, Comprendre, Mon parcours et le compagnon ne bougent pas, et aucune ligne de la feuille commune n'est modifiée (ce que le plan vérifie mécaniquement).</span>
+        <span class="note"><b>Revers :</b> deux façons de dessiner un bouton coexistent dans l'app : un « Lire » d'Aujourd'hui et un bouton de sortie d'un outil ne se ressemblent plus tout à fait. Les pastilles foncées des outils diffèrent des pastilles d'ailleurs.</span>
+        <span class="cout"><b>Coût :</b> habillage seul + apparence de l'outil dans l'app (une feuille propre aux écrans d'outils) ; aucune ligne de style commune modifiée.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" value="B. Règles portées à toute l'app patient" data-cout="habillage seul, sur toute l'app patient (Aujourd'hui, Comprendre, Mon parcours, compagnon à revérifier)">B. Règles portées à toute l'app patient</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Aujourd'hui, avec les règles</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="petit" style="color:var(--text)">Les envies du soir</span><span class="btn contour">Lire</span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une seule façon de dessiner un bouton et une pastille dans toute l'app : le « Lire » d'Aujourd'hui prend le contour d'un bouton secondaire, les petits textes perdent leur transparence partout.</span>
+        <span class="note"><b>Revers :</b> plus large que le plan : Aujourd'hui, Comprendre, Mon parcours et le compagnon, déjà tranchés, changent d'aspect et sont à revérifier écran par écran. Les règles vont dans une feuille propre à l'app, pour que la consultation ne bouge pas.</span>
+        <span class="cout"><b>Coût :</b> habillage seul, sur toute l'app patient (Aujourd'hui, Comprendre, Mon parcours et le compagnon à revérifier).</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" value="C. Aucune règle nouvelle : chaque défaut corrigé sur place" data-cout="apparence de l'outil dans l'app, outil par outil">C. Aucune règle nouvelle : chaque défaut corrigé sur place</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Aujourd'hui, inchangé (pour information)</span>
+          <div class="tel">
+            <div class="ecran">
+              <span class="t-titre">Sans filtre</span>
+              <div class="duo"><div class="carre n"><i class="pastille" style="background:var(--nav)"></i>J'ai une envie de fumer</div><div class="carre v"><i class="pastille" style="background:var(--vigilance)"></i>Noter une cigarette</div></div>
+              <div class="carte confort"><span class="gros">13 jours</span><span class="fort">depuis mon arrêt</span></div>
+              <div class="carte"><span class="fort">À lire aujourd'hui</span><span class="petit">Les envies du soir</span><span class="btn clair">Lire</span></div>
+            </div>
+            <div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> chaque défaut se corrige dans l'outil où il est (cette pastille-ci assombrie, ce bouton-là grisé), sans règle commune. Aujourd'hui ne bouge pas.</span>
+        <span class="note"><b>Revers :</b> le même problème se résout un peu différemment d'un outil à l'autre, et rien n'empêche un prochain outil de le reproduire.</span>
+        <span class="cout"><b>Coût :</b> apparence de l'outil dans l'app, outil par outil.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> les défauts mesurés sont tous dans les écrans d'outils ; A les règle par une règle, sans rouvrir les écrans que vous avez déjà tranchés ni la consultation. Revers : une petite différence visible entre un bouton d'outil et un bouton d'Aujourd'hui. Si cette différence vous gêne une fois vue ici, B l'efface, au prix de revérifier Aujourd'hui, Comprendre, Mon parcours et le compagnon.</p>
+    <label class="remarque" for="r8">Remarques sur la planche 8
+      <textarea id="r8" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="bilan">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée ; il reprend, pour chaque planche, la variante, son coût et vos remarques. Copiez-le et collez-le dans la conversation.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)
+      <textarea id="rg" style="min-height:64px"></textarea>
+    </label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller
+      <textarea id="sortie" readonly></textarea>
+    </label>
+  </section>
+</main>
+<script>
+(function () {
+  var sortie = document.getElementById('sortie');
+  var etat = document.getElementById('etat');
+  function texte() {
+    var planches = document.querySelectorAll('.planche');
+    var lignes = ['Maquette des écrans d’outils, app patient (plan P11, ' + planches.length + ' planches) : mes choix', ''];
+    planches.forEach(function (p) {
+      var coche = p.querySelector('input[type=radio]:checked');
+      var rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('Planche ' + p.dataset.planche);
+      lignes.push('  Choix : ' + (coche ? coche.value : 'aucun'));
+      lignes.push('  Coût : ' + (coche ? coche.dataset.cout : '-'));
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    var rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    maj();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

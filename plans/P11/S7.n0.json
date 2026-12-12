@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P11/S7",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "153c9645df818ae09e2358be60266b635794f631705c09421acd3bb328bf3c7a",
+  "nonSuivis": [
+    "design/maquettes/outils-patient.html"
+  ],
+  "date": "2026-12-12T18:29:27.059Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 17047
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17400
+    }
+  ]
+}
