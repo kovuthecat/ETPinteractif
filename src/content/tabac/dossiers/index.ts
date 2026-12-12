@@ -5,6 +5,7 @@
  */
 import { NICOTINE_ET_FUMEE } from './nicotine-et-fumee';
 import { POURQUOI_SI_DUR } from './pourquoi-si-dur';
+import { CE_QUE_L_ARRET_REPARE } from './risques-et-benefices';
 import type { Dossier } from './types';
 
 export type {
@@ -18,7 +19,7 @@ export type {
   QuestionQuiz,
 } from './types';
 
-export const DOSSIERS: Dossier[] = [POURQUOI_SI_DUR, NICOTINE_ET_FUMEE];
+export const DOSSIERS: Dossier[] = [POURQUOI_SI_DUR, NICOTINE_ET_FUMEE, CE_QUE_L_ARRET_REPARE];
 
 /** Le dossier d'identifiant `id`, ou `undefined`. */
 export function trouverDossier(id: string): Dossier | undefined {

@@ -536,6 +536,78 @@ describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
   });
 });
 
+describe('le dossier 3, « Ce que l’arrêt répare » (P11/S13, T2)', () => {
+  it('l’ordre du registre est celui des dossiers : 1, 2, 3', () => {
+    expect(DOSSIERS_REELS().map((d) => d.id).slice(0, 3)).toEqual(['pourquoi-si-dur', 'nicotine-et-fumee', 'ce-que-l-arret-repare']);
+    expect(trouverReel('ce-que-l-arret-repare').titre).toBe("Ce que l'arrêt répare");
+  });
+
+  it('chaque texte est recopié mot pour mot du doc d’autorité (titres, phrases, quiz)', () => {
+    verifierRecopie(trouverReel('ce-que-l-arret-repare'));
+  });
+
+  it('D2 (en attente au doc) et D6 (phrase refusée par le contrôle) ne sont pas codés ; ni la question 3.3', () => {
+    const dossier = trouverReel('ce-que-l-arret-repare');
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['d1', 'd3', 'd4', 'd5', 'd7']);
+    expect(dossier.quiz.map((q) => q.id)).toEqual(['q1', 'q2', 'q4']);
+    const tout = JSON.stringify(dossier);
+    expect(tout).not.toMatch(/jusqu'à la moitié|une sur deux|Sur 100 personnes|Marc fume/);
+  });
+
+  it('aucun bénéfice de santé attribué à la diminution, aucun chiffre de risque', () => {
+    // Le seul nombre du dossier est le 39 89 (Tabac Info Service), qui n'est pas un chiffre de santé.
+    const d = trouverReel('ce-que-l-arret-repare');
+    const affiches = [
+      d.titre,
+      ...d.ecrans.flatMap((e) => [e.titre, ...e.texte]),
+      ...d.quiz.flatMap((q) => [q.enonce, ...q.choix.flatMap((c) => [c.texte, c.retour])]),
+    ];
+    const tout = affiches.join(' | ').replaceAll('39 89', '');
+    expect(tout).not.toMatch(/\d/);
+    expect(tout).not.toMatch(/\b(?:dimin|rédui|réduc)\w*\b[^."]*(?:risque|santé|cœur|poumon)/i);
+  });
+
+  it('D5 renvoie à la frise pour « j’ai arrêté » seulement, sans recopier un jalon', () => {
+    simulerStockage();
+    const dossier = trouverReel('ce-que-l-arret-repare');
+    const d5 = dossier.ecrans.findIndex((e) => e.id === 'd5');
+    expect(dossier.ecrans[d5].lien).toEqual({ cible: 'frise', pourObjectifs: ['arrete'] });
+    expect(texte(lecteur({ phase: 'ecran', ecran: d5 }, 'arrete', dossier))).toContain(TITRE_FRISE);
+    for (const objectif of ['prepare', 'diminue', null] as const) {
+      expect(texte(lecteur({ phase: 'ecran', ecran: d5 }, objectif, dossier))).not.toContain(TITRE_FRISE);
+    }
+    // Aucune échéance de la frise (« 24 h », « 5 ans »…) n'est écrite dans le dossier.
+    expect(JSON.stringify(dossier)).not.toMatch(/\d+\s*(?:h|heures?|jours?|mois|ans?)\b/);
+  });
+
+  it('chaque dessin est dans la table ; D7 reprend le chemin à deux rampes de A7', () => {
+    const dossier = trouverReel('ce-que-l-arret-repare');
+    expect(illustrationConnue(dossier.vignette)).toBe(true);
+    for (const ecran of dossier.ecrans) expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
+    const a7 = trouverReel('pourquoi-si-dur').ecrans.find((e) => e.id === 'a7')!;
+    expect(dossier.ecrans.find((e) => e.id === 'd7')!.illustration).toBe(a7.illustration);
+  });
+
+  it('aucun dessin alarmant : ni rouge d’alerte, ni organe malade, ni tête de mort', () => {
+    const source = lireFichier('./illustrations/risquesEtBenefices.tsx');
+    // Le rouge des globules (dossier 2) n'est pas employé ici ; le cœur est d'un corail doux.
+    expect(source).not.toMatch(/styles\.cRouge\b/);
+    for (const ecran of trouverReel('ce-que-l-arret-repare').ecrans) {
+      expect(dessin(ecran.illustration), ecran.id).not.toMatch(/malade|tête de mort|danger|alerte/i);
+    }
+  });
+
+  it('le premier écran et la première question rendus', () => {
+    simulerStockage();
+    const dossier = trouverReel('ce-que-l-arret-repare');
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 5');
+    expect(t).toContain('Arrêter fait baisser ces risques.');
+    const p = texte(lecteur({ phase: 'proposition', ecran: 0 }, null, dossier));
+    expect(p).toContain('Trois questions sur ce que dit le dossier.');
+  });
+});
+
 describe('les animations des illustrations', () => {
   // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
   // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans

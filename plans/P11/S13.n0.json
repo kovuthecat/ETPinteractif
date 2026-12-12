@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P11/S13",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "3d4f01b52145896da0a1f1e03b4134e7570ac12cc7de3f3193295f572968a9ca",
+  "nonSuivis": [
+    "src/content/tabac/dossiers/risques-et-benefices.ts",
+    "src/patient/dossiers/illustrations/risquesEtBenefices.tsx"
+  ],
+  "date": "2026-12-12T21:57:27.500Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 11822
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8663
+    }
+  ]
+}

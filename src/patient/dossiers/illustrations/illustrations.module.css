@@ -37,7 +37,10 @@
   --ill-co: oklch(50% 0.01 250);
   --ill-flamme-douce: oklch(76% 0.12 62);
   --ill-bleu-fonce: oklch(55% 0.09 235);
+  /* Dossier 3 : un corail doux pour le cœur, jamais un rouge d'alerte ; le corps, un gris bleuté clair. */
   --ill-coeur: oklch(72% 0.11 25);
+  --ill-corps: oklch(90% 0.015 240);
+  --ill-tirelire: oklch(87% 0.05 10);
   --ill-tirelire-fonce: oklch(78% 0.07 10);
 }
 
@@ -92,6 +95,9 @@
 .cFlammeInt { fill: var(--ill-flamme-int); }
 .cFlammeDouce { fill: var(--ill-flamme-douce); }
 .cBleuFonce { fill: var(--ill-bleu-fonce); }
+.cCorps { fill: var(--ill-corps); }
+.cTirelire { fill: var(--ill-tirelire); }
+.cTirelireFonce { fill: var(--ill-tirelire-fonce); }
 
 /* Mot repris du texte de l'écran (dossier 2 : « Cigarette », « Patch », « Substitut »). */
 .mot {
@@ -99,6 +105,12 @@
   font-size: 13px;
   font-weight: 700;
   fill: var(--color-text-soft);
+}
+
+/* Voiles gris du dossier 3 : invisibles sur l'image fixe (les organes en couleur). */
+.cVoileGris {
+  fill: var(--ill-gris);
+  opacity: 0;
 }
 
 /* Lueur, halo : invisibles sur l'image fixe, ils ne s'allument que pendant le mouvement. */
@@ -121,7 +133,11 @@
 .tAnseNeuve,
 .tRampeEscalier,
 .tPoteauEscalier,
-.tBras {
+.tBras,
+.tVaisseau,
+.tVaisseauVoile,
+.tTrachee,
+.tSentier {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -147,6 +163,10 @@
 .tRampeEscalier { stroke: var(--ill-or); stroke-width: 4; }
 .tPoteauEscalier { stroke: var(--ill-or); stroke-width: 3; }
 .tBras { stroke: var(--ill-encre); stroke-width: 4; }
+.tVaisseau { stroke: var(--ill-coeur); stroke-width: 5; }
+.tVaisseauVoile { stroke: var(--ill-gris); stroke-width: 5; opacity: 0; }
+.tTrachee { stroke: var(--ill-tirelire-fonce); stroke-width: 5; }
+.tSentier { stroke: var(--ill-sol); stroke-width: 16; }
 
 /* Rideau couleur du fond qui découvre une courbe : rangé hors du cadre sur l'image fixe. */
 .voile {
@@ -164,8 +184,9 @@
   stroke-linecap: round;
 }
 
-/* Vignette du dossier 2 (maquette, planche 5) : une clé et un nuage. */
+/* Vignettes des dossiers 2 et 3 (maquette, planche 5) : une clé et un nuage, un cœur. */
 .vignetteFondCig { fill: oklch(82% 0.07 45 / 0.5); }
+.vignetteFondVert { fill: oklch(84% 0.07 145 / 0.6); }
 
 /* Points d'appui des mouvements (sans effet sur l'image fixe). */
 .boucle,
@@ -177,7 +198,8 @@
   transform-origin: center bottom;
 }
 
-.nefB3Coeur {
+.nefB3Coeur,
+.rebD4Souffle {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -189,6 +211,16 @@
 
 /* B2 : sur l'image fixe, deux bulles d'oxygène sur quatre ont cédé la place aux points gris. */
 .nefB2BullePrise { opacity: 0; }
+
+/* D4, D5 : sur l'image fixe, l'air est clair et tous les repères sont allumés. */
+.rebD4Air,
+.rebD5R1,
+.rebD5R2,
+.rebD5R3,
+.rebD5R4,
+.rebD5R5 {
+  opacity: 0;
+}
 
 /* A5 : sur l'image fixe, la pause n'est plus reliée à la cigarette, mais au verre d'eau. */
 .psdA5L3 { opacity: 0; }
@@ -395,6 +427,57 @@
 }
 
 .anime .nefB8Marcheur { animation: nefB8Marcheur 9s ease-in-out infinite; }
+
+/* --- Dossier 3, « Ce que l'arrêt répare » --- */
+
+/* D1 : le cœur, les vaisseaux, puis les poumons se voilent de gris ; la couleur revient dans le même ordre. */
+@keyframes rebD1Coeur { 0%, 8% { opacity: 0; } 14%, 54% { opacity: 0.9; } 62%, 100% { opacity: 0; } }
+@keyframes rebD1Vaisseaux { 0%, 14% { opacity: 0; } 20%, 62% { opacity: 0.9; } 70%, 100% { opacity: 0; } }
+@keyframes rebD1Poumons { 0%, 20% { opacity: 0; } 26%, 70% { opacity: 0.9; } 80%, 100% { opacity: 0; } }
+
+.anime .rebD1Coeur { animation: rebD1Coeur 9s ease-in-out infinite; }
+.anime .rebD1Vaisseaux { animation: rebD1Vaisseaux 9s ease-in-out infinite; }
+.anime .rebD1Poumons { animation: rebD1Poumons 9s ease-in-out infinite; }
+
+/* D3 : le cœur reprend ses couleurs le premier ; les poumons, plus lentement. */
+@keyframes rebD3Coeur { 0%, 10% { opacity: 0.9; } 26%, 100% { opacity: 0; } }
+@keyframes rebD3Poumons { 0%, 26% { opacity: 0.9; } 76%, 100% { opacity: 0; } }
+
+.anime .rebD3Coeur { animation: rebD3Coeur 9s ease-in-out infinite; }
+.anime .rebD3Poumons { animation: rebD3Poumons 9s ease-in-out infinite; }
+
+/* D4 : le souffle s'élargit ; la pièce tombe dans la tirelire ; la brume de la maison s'efface. */
+@keyframes rebD4Souffle {
+  0% { transform: scale(0.8); }
+  14% { transform: scale(0.88); }
+  26% { transform: scale(0.82); }
+  44% { transform: scale(0.95); }
+  58% { transform: scale(0.88); }
+  76%, 100% { transform: scale(1); }
+}
+@keyframes rebD4Piece {
+  0%, 30% { opacity: 0; transform: translateY(-50px); }
+  36% { opacity: 1; transform: translateY(-50px); }
+  50%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes rebD4Air { 0%, 40% { opacity: 0.85; } 72%, 100% { opacity: 0; } }
+
+.anime .rebD4Souffle { animation: rebD4Souffle 9s ease-in-out infinite; }
+.anime .rebD4Piece { animation: rebD4Piece 9s ease-in infinite; }
+.anime .rebD4Air { animation: rebD4Air 9s ease-in-out infinite; }
+
+/* D5 : les repères du chemin s'allument l'un après l'autre (le gris qui les couvre s'efface). */
+@keyframes rebD5R1 { 0%, 10% { opacity: 1; } 15%, 100% { opacity: 0; } }
+@keyframes rebD5R2 { 0%, 22% { opacity: 1; } 27%, 100% { opacity: 0; } }
+@keyframes rebD5R3 { 0%, 34% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@keyframes rebD5R4 { 0%, 46% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes rebD5R5 { 0%, 58% { opacity: 1; } 63%, 100% { opacity: 0; } }
+
+.anime .rebD5R1 { animation: rebD5R1 9s ease-out infinite; }
+.anime .rebD5R2 { animation: rebD5R2 9s ease-out infinite; }
+.anime .rebD5R3 { animation: rebD5R3 9s ease-out infinite; }
+.anime .rebD5R4 { animation: rebD5R4 9s ease-out infinite; }
+.anime .rebD5R5 { animation: rebD5R5 9s ease-out infinite; }
 
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {

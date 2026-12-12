@@ -3,6 +3,7 @@ import type { IdIllustration } from '../../../content/tabac/dossiers';
 import styles from './illustrations.module.css';
 import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
+import { ILLUSTRATIONS_RISQUES_ET_BENEFICES } from './risquesEtBenefices';
 
 /**
  * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
@@ -23,6 +24,7 @@ export type DessinDossier = () => ReactElement;
 export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_POURQUOI_SI_DUR,
   ...ILLUSTRATIONS_NICOTINE_ET_FUMEE,
+  ...ILLUSTRATIONS_RISQUES_ET_BENEFICES,
 };
 
 /** Le dessin existe dans la table. */
