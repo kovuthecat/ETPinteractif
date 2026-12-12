@@ -1,12 +1,23 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
+import type { Dossier } from '../../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
+import { lireCarnet } from '../carnet/lireCarnet';
 import { toutesLesFiches } from '../compagnon/fiches';
+import { dossiersProposes } from '../compagnon/regles';
+import { Illustration } from '../dossiers/illustrations';
 import ListeDossiers from '../dossiers/ListeDossiers';
+import { useDossiersLus } from '../dossiers/useDossiersLus';
+import { lireMotivations } from '../motivations/motivations';
 import type { ListeComprendre } from '../navigation';
+import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
+import { useReponses } from '../tests/useReponses';
 import styles from './PatientSubstituts.module.css';
+
+/** Titre du bloc des dossiers mis en avant, en tête du sommaire (« Forme arrêtée » §7 ; même mot que Mes outils). */
+export const TITRE_POUR_VOUS = 'Pour vous';
 
 /**
  * Le texte partagé avec la consultation renvoie à la titration (« , cf. titration) ») : côté patient,
@@ -102,6 +113,64 @@ function enLettres(n: number): string {
 
 function majuscule(texte: string): string {
   return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
+
+/** Confiance et carnet : lus une fois, à l'arrivée sur le sommaire (comme la carte d'Aujourd'hui). */
+function lireConfianceEtCarnet(): { confiance: number | undefined; carnet: ReturnType<typeof lireCarnet> } {
+  try {
+    return { confiance: lireMotivations().confiance, carnet: lireCarnet() };
+  } catch {
+    return { confiance: undefined, carnet: [] };
+  }
+}
+
+/**
+ * « Pour vous » en tête de Comprendre (L4-apprendre.md §I et « Forme arrêtée » §7, planche 6 A) :
+ * les dossiers que la table des suggestions met en avant (`dossiersProposes`, mêmes entrées que la
+ * carte d'Aujourd'hui), non lus, dans l'ordre de la table ; vignette, titre, chevron. Aucune phrase,
+ * ni sous le titre ni sous un dossier : rien ne dit pourquoi. Rien à proposer : rien n'est rendu. Les
+ * dossiers proposés restent aussi à leur place dans les tuiles, dessous (rien n'est retiré).
+ */
+function PourVous({ onOuvrir }: { onOuvrir: (dossierId: string) => void }) {
+  const { valeurs } = useReponses();
+  const { etat: objectif } = useObjectif();
+  const { etat: dossiersLus } = useDossiersLus();
+  const [{ confiance, carnet }] = useState(lireConfianceEtCarnet);
+
+  let dossiers: Dossier[] = [];
+  try {
+    dossiers = dossiersProposes({
+      valeurs,
+      confiance,
+      carnet,
+      maintenant: new Date(),
+      objectif: objectif.objectif,
+      dateArret: objectif.dateArret,
+      dossiersLus,
+    });
+  } catch {
+    // Une lecture qui échouerait ne met rien en avant plutôt que de planter Comprendre.
+  }
+  if (dossiers.length === 0) return null;
+
+  return (
+    <section className={`${styles.pourVous} card`} aria-labelledby="comprendre-pour-vous-titre">
+      <h2 id="comprendre-pour-vous-titre" className={styles.pourVousTitre}>
+        {TITRE_POUR_VOUS}
+      </h2>
+      <ul className={styles.pourVousListe}>
+        {dossiers.map((dossier) => (
+          <li key={dossier.id}>
+            <button type="button" className={styles.pourVousDossier} onClick={() => onOuvrir(dossier.id)}>
+              <Illustration id={dossier.vignette} cadre={false} />
+              <span className={styles.pourVousDossierTitre}>{dossier.titre}</span>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 function Retour({ onBack }: { onBack: () => void }) {
@@ -244,6 +313,9 @@ export default function PatientSubstituts({
   return (
     <div className={styles.screen}>
       <h1 className={styles.titre}>Comprendre</h1>
+      {/* Les dossiers mis en avant, au-dessus des trois entrées (« Forme arrêtée » §7) ; sans rappel
+          d'ouverture (rendus isolés), ni bloc ni tuiles. */}
+      {onOpenDossier && <PourVous onOuvrir={onOpenDossier} />}
       <ul className={styles.protocoleListe}>
         {entrees.map((entree) => (
           <li key={entree.liste}>

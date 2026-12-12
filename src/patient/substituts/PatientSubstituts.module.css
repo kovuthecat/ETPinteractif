@@ -228,6 +228,65 @@
   color: var(--color-text-soft);
 }
 
+/* « Pour vous » en tête du sommaire (L4, « Forme arrêtée » §7) : même forme que le bloc de Mes
+   outils (PatientSituations.module.css, `.pourVous…`), une ligne par dossier — vignette, titre,
+   chevron. */
+.pourVous {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+}
+
+.pourVousTitre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pourVousListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pourVousDossier {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--color-nav-soft);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.pourVousDossier:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.pourVousDossier > svg {
+  flex: none;
+}
+
+.pourVousDossierTitre {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 @media (max-width: 480px) {
   .screen {
     padding: 20px 16px 32px;

@@ -120,6 +120,7 @@ function PatientApp() {
             onNoter={() => aller('parcours')}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+            onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
             onOuvrirParcours={() => aller('parcours')}
             onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
             onOuvrirVictoires={() => empiler(ouvrirMesVictoires(nav))}

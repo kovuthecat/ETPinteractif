@@ -1,9 +1,16 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { trouverDossier } from '../../content/tabac/dossiers';
 import { CLE_CARNET } from '../carnet/lireCarnet';
+import { CLE_DOSSIERS } from '../dossiers/etat';
 import Aujourdhui from '../espaces/Aujourdhui';
+import sourceAccueil from '../espaces/Aujourdhui.tsx?raw';
+import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { changerObjectif, CLE_OBJECTIF, jourLocal, OBJECTIF_VIDE, type EtatObjectif, type Jour } from '../objectif/objectif';
+import sourceApp from '../PatientApp.tsx?raw';
+import { CLE_REPONSES } from '../tests/reponses';
+import { ETIQUETTE_DOSSIER, ouvrirProposition } from './Compagnon';
 import { FICHES } from './fiches';
 import { FICHE_ECART } from './regles';
 
@@ -69,5 +76,103 @@ describe("compagnon sur l'accueil : la fiche sur l'écart", () => {
   it('ne remonte pas pour « je diminue », avec la même cigarette', () => {
     const etat = changerObjectif(vide(), 'diminue', jourDecale(-5), { cigsParJour: 10 });
     expect(accueilAvecCigaretteHier(etat)).not.toContain(TITRE_ECART.replace("'", '&#x27;'));
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Un dossier sur la carte (P11/S15 ; L4-apprendre.md §I, « Forme arrêtée » §7)
+// ---------------------------------------------------------------------------------------
+
+/** Texte visible d'un rendu (balises retirées, apostrophes rendues). */
+function texte(html: string): string {
+  return html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
+}
+
+/** Réponses de L1 enregistrées comme le fait l'app (`etp.patient.reponses`). */
+function repondre(valeurs: Record<string, number>): void {
+  const reponses = Object.fromEntries(Object.entries(valeurs).map(([id, valeur]) => [id, { valeur, date: '2026-12-01T10:00:00.000Z' }]));
+  localStorage.setItem(CLE_REPONSES, JSON.stringify(reponses));
+}
+
+/** Le profil cité par le doc : réveil ≤ 30 min, habitude acquise (Horn f, l, r), confiance ≤ 3. */
+function profilCite(): void {
+  repondre({ 'cds-3': 10, 'horn-f': 0, 'horn-l': 0, 'horn-r': 0 });
+  localStorage.setItem(CLE_MOTIVATIONS, JSON.stringify({ raisons: [], confiance: 2 }));
+}
+
+function accueil(avecDossier: boolean): string {
+  return renderToStaticMarkup(
+    createElement(Aujourdhui, {
+      onEnvie: rien,
+      onNoter: rien,
+      onOuvrirFiche: rien,
+      onOuvrirOutil: rien,
+      ...(avecDossier ? { onOuvrirDossier: rien } : {}),
+      onOuvrirParcours: rien,
+      onOuvrirMonObjectif: rien,
+    }),
+  );
+}
+
+/** Les entrées de la carte « À lire aujourd'hui », dans l'ordre. */
+function entreesCarte(html: string): string[] {
+  const carte = html.match(/<section[^>]*aria-labelledby="compagnon-titre"[\s\S]*?<\/section>/);
+  if (carte === null) return [];
+  return [...carte[0].matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => texte(m[1]).trim());
+}
+
+describe("compagnon sur l'accueil : un dossier à la place réservée", () => {
+  const TITRE_MATIN = FICHES.find((f) => f.id === 'fiche-envies-matin')!.titre;
+  const TITRE_SITUATIONS = FICHES.find((f) => f.id === 'fiche-situations')!.titre;
+  const TITRE_CONFIANCE = FICHES.find((f) => f.id === 'fiche-confiance')!.titre;
+  const NEF = trouverDossier('nicotine-et-fumee')!.titre;
+
+  it('le profil cité : deux fiches, puis « Nicotine et fumée » suivi de l\'étiquette « Dossier »', () => {
+    profilCite();
+    expect(entreesCarte(accueil(true))).toEqual([TITRE_MATIN, TITRE_SITUATIONS, `${NEF} ${ETIQUETTE_DOSSIER}`]);
+  });
+
+  it('un dossier lu n\'est plus proposé : la carte d\'avant (avec ce profil, le dossier 1 à son tour)', () => {
+    profilCite();
+    localStorage.setItem(CLE_DOSSIERS, JSON.stringify({ lus: { 'nicotine-et-fumee': '2026-12-01' } }));
+    expect(entreesCarte(accueil(true))[2]).toBe(`${trouverDossier('pourquoi-si-dur')!.titre} ${ETIQUETTE_DOSSIER}`);
+    localStorage.setItem(CLE_DOSSIERS, JSON.stringify({ lus: { 'nicotine-et-fumee': '2026-12-01', 'pourquoi-si-dur': '2026-12-02' } }));
+    expect(entreesCarte(accueil(true))).toEqual([TITRE_MATIN, TITRE_SITUATIONS, TITRE_CONFIANCE]);
+  });
+
+  it('sans rappel pour ouvrir un dossier (rendus isolés) : la carte d\'avant, sans dossier', () => {
+    profilCite();
+    expect(entreesCarte(accueil(false))).toEqual([TITRE_MATIN, TITRE_SITUATIONS, TITRE_CONFIANCE]);
+    expect(texte(accueil(false))).not.toContain(ETIQUETTE_DOSSIER);
+  });
+
+  it('sans aucune réponse : pas de carte, exactement comme avant', () => {
+    const avec = accueil(true);
+    expect(avec).not.toContain('compagnon-titre');
+    expect(avec).toBe(accueil(false));
+  });
+
+  it('la carte ne dit jamais pourquoi', () => {
+    profilCite();
+    const carte = accueil(true).match(/<section[^>]*aria-labelledby="compagnon-titre"[\s\S]*?<\/section>/)![0];
+    expect(texte(carte)).not.toMatch(/parce que|d'après|selon vos|votre profil|recommand|pour vous/i);
+  });
+
+  it('un dossier de la carte s\'ouvre par le rappel du dossier, et seulement lui', () => {
+    const appels: string[] = [];
+    const rappels = {
+      onOuvrirFiche: (id: string) => appels.push(`fiche:${id}`),
+      onOuvrirOutil: (id: string) => appels.push(`outil:${id}`),
+      onOuvrirDossier: (id: string) => appels.push(`dossier:${id}`),
+    };
+    const dossier = trouverDossier('nicotine-et-fumee')!;
+    ouvrirProposition({ type: 'dossier', id: dossier.id, dossier }, rappels);
+    ouvrirProposition({ type: 'fiche', id: 'fiche-confiance', fiche: FICHES.find((f) => f.id === 'fiche-confiance')! }, rappels);
+    expect(appels).toEqual(['dossier:nicotine-et-fumee', 'fiche:fiche-confiance']);
+  });
+
+  it("PatientApp câble le rappel sur l'ouverture d'un dossier, et l'accueil le passe à la carte", () => {
+    expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
+    expect(sourceAccueil).toMatch(/<Compagnon[\s\S]*?onOuvrirDossier=\{onOuvrirDossier\}[\s\S]*?\/>/);
   });
 });
