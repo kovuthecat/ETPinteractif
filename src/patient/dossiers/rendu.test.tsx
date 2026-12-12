@@ -608,6 +608,117 @@ describe('le dossier 3, « Ce que l’arrêt répare » (P11/S13, T2)', () => {
   });
 });
 
+describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
+  it('le registre compte quatre dossiers, dans l’ordre, aux identifiants uniques et aux illustrations connues', () => {
+    const reels = DOSSIERS_REELS();
+    expect(reels.map((d) => d.id)).toEqual(['pourquoi-si-dur', 'nicotine-et-fumee', 'ce-que-l-arret-repare', 'faux-pas-et-rechute']);
+    expect(new Set(reels.map((d) => d.id)).size).toBe(4);
+    expect(reels[3].titre).toBe('Un écart, et après ?');
+    for (const dossier of reels) {
+      expect(illustrationConnue(dossier.vignette), `${dossier.id} : vignette`).toBe(true);
+      for (const ecran of dossier.ecrans) {
+        expect(ecran.illustration, `${dossier.id}/${ecran.id}`).toBeDefined();
+        expect(illustrationConnue(ecran.illustration!), `${dossier.id}/${ecran.id}`).toBe(true);
+      }
+    }
+  });
+
+  it('chaque texte est recopié mot pour mot du doc d’autorité (titres, phrases, quiz)', () => {
+    const dossier = trouverReel('faux-pas-et-rechute');
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']);
+    expect(dossier.quiz.map((q) => q.id)).toEqual(['q1', 'q2', 'q3', 'q4']);
+    verifierRecopie(dossier);
+  });
+
+  it('F0 n’est montré qu’à « je diminue », avant F1 ; ni pour les autres objectifs, ni sans objectif déclaré', () => {
+    simulerStockage();
+    const dossier = trouverReel('faux-pas-et-rechute');
+    expect(dossier.ecrans.filter((e) => e.pourObjectifs !== undefined).map((e) => [e.id, e.pourObjectifs])).toEqual([['f0', ['diminue']]]);
+    const diminue = lecteur({ phase: 'ecran', ecran: 0 }, 'diminue', dossier);
+    expect(texte(diminue)).toContain('1 sur 8');
+    expect(diminue).toMatch(/<h1[^>]*>Si vous diminuez<\/h1>/);
+    expect(texte(diminue)).toContain("Si vous diminuez, une cigarette n'est pas un écart : c'est le chemin que vous avez choisi pour l'instant.");
+    for (const objectif of ['prepare', 'arrete', null] as const) {
+      const premier = lecteur({ phase: 'ecran', ecran: 0 }, objectif, dossier);
+      expect(texte(premier), String(objectif)).toContain('1 sur 7');
+      expect(premier, String(objectif)).toMatch(/<h1[^>]*>C&#x27;est fréquent<\/h1>/);
+      expect(texte(premier), String(objectif)).not.toContain('Si vous diminuez');
+    }
+  });
+
+  it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
+    const source = lireFichier('../../content/tabac/dossiers/faux-pas-et-rechute.ts');
+    expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
+  });
+
+  it('le discours de L3 et de la fiche sur l’écart : pas d’étiquette sur la personne, ni « retour à zéro », ni nombre de tentatives', () => {
+    const d = trouverReel('faux-pas-et-rechute');
+    const affiches = [
+      d.titre,
+      ...d.ecrans.flatMap((e) => [e.titre, ...e.texte]),
+      ...d.quiz.flatMap((q) => [q.enonce, ...q.choix.flatMap((c) => [c.texte, c.retour])]),
+    ].join(' | ');
+    expect(affiches).not.toMatch(/craqu|rechut|échoué|votre échec|retour à zéro|tout gâché|bravo|ce n['’]est pas votre faute/i);
+    // Les deux phrases de la fiche et de `ECART_SUITE` que F2 et F4 reprennent, mot pour mot.
+    expect(affiches).toContain("Un écart n'efface pas le chemin fait");
+    expect(affiches).toContain('Fumer sous substitut signale le plus souvent un manque, pas une faute.');
+    // Le seul nombre du dossier est le 39 89 et la durée d'une situation de quiz (« trois semaines » est écrit en lettres).
+    expect(affiches.replaceAll('39 89', '')).not.toMatch(/\d/);
+  });
+
+  it('F7 écrit le numéro du texte ; aucun autre dessin du dossier ne porte un chiffre', () => {
+    simulerStockage();
+    for (const ecran of trouverReel('faux-pas-et-rechute').ecrans) {
+      const t = texte(dessin(ecran.illustration));
+      if (ecran.id === 'f7') expect(t).toContain('39 89');
+      else expect(t, ecran.id).not.toMatch(/\d/);
+    }
+  });
+
+  it('aucun dessin où quelque chose retombe : ni compteur, ni barre qui se vide, ni jauge, ni flèche qui redescend', () => {
+    const source = lireFichier('./illustrations/fauxPasEtRechute.tsx');
+    const css = lireFichier('./illustrations/illustrations.module.css').replace(/\r\n/g, '\n');
+    // Le code des dessins : pas de jauge ni de compteur ; le rouge d'alerte (cRouge) n'y est pas employé.
+    expect(source.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/styles\.cRouge\b|jauge|compteur|psdA3Jauge/i);
+    for (const ecran of trouverReel('faux-pas-et-rechute').ecrans) {
+      expect(dessin(ecran.illustration), ecran.id).not.toMatch(/zéro|compteur|jauge|se vide|redescend|retombe/i);
+    }
+    // Ce qui apparaît ou se déplace finit à son état de base et y reste : aucune image clé du dossier
+    // ne fait repasser une opacité de 1 à 0 en fin de cycle, sauf la flamme d'envie qui se calme (reste > 0).
+    const blocs = css.split('@keyframes ').slice(1).filter((b) => b.startsWith('fpr')).map((b) => b.split('\n\n')[0]);
+    expect(blocs.length).toBeGreaterThanOrEqual(15);
+    for (const bloc of blocs) {
+      const fin = /100%\s*\{([^}]*)\}/.exec(bloc)?.[1] ?? '';
+      expect(fin, bloc.slice(0, 20)).not.toMatch(/opacity:\s*0\b/);
+    }
+  });
+
+  it('F4 : la flamme d’envie se calme sans disparaître (le patch diminue l’envie, il ne la supprime pas)', () => {
+    const f4 = trouverReel('faux-pas-et-rechute').ecrans.find((e) => e.id === 'f4')!;
+    // Sur l'image fixe, la flamme est là, petite.
+    expect(dessin(f4.illustration)).toContain('scale(0.6)');
+    expect(dessin(f4.illustration)).toContain('d="M0 -22 C6 -14');
+    const css = lireFichier('./illustrations/illustrations.module.css').replace(/\r\n/g, '\n');
+    const bloc = css.split('@keyframes fprF4Flamme ')[1].split('\n\n')[0];
+    expect(bloc).toContain('62%, 100% { opacity: 1; transform: scale(1); }');
+  });
+
+  it('le premier écran et la première question rendus', () => {
+    simulerStockage();
+    const dossier = trouverReel('faux-pas-et-rechute');
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 7');
+    expect(t).toContain('La plupart des personnes qui arrêtent fument au moins une fois pendant leur tentative.');
+    expect(texte(lecteur({ phase: 'proposition', ecran: 0 }, null, dossier))).toContain('Quatre questions sur ce que dit le dossier.');
+    const q = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(q).toContain('Question 1 sur 4');
+    expect(q).toContain('Karim a arrêté il y a trois semaines.');
+    expect(q).not.toContain('Oui :');
+  });
+});
+
 describe('les animations des illustrations', () => {
   // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
   // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans

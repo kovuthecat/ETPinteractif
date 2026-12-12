@@ -38,6 +38,15 @@ export const INTERDITS_L4: readonly Interdit[] = [
     regle: 'durée fixe du manque',
     motif: /\b\d+\s*(?:à|ou|-|–)\s*\d+\s*(?:jours|semaines|mois)\b|\b21\s+jours\b/i,
   },
+  // Aucune étiquette collée à la personne après une cigarette (dossier 4) : ni « craqué », ni « rechuté »,
+  // ni « échoué » ou « votre échec », ni « retour à zéro », ni « tout gâché / tout est perdu ». Étroit
+  // exprès : « Ce n'est pas un échec », « faux pas » et le distracteur « Chaque échec rapproche… »
+  // sont des textes validés. (Pas de `\b` après une lettre accentuée : il ne fonctionne pas en JS sans `u`.)
+  {
+    regle: 'étiquette sur la personne',
+    motif:
+      /\bcraqu(?:é|ée|és|ées|er|ons|ez|e|age)(?![a-zà-ÿ])|\brechut(?:é|ée|és|ées)(?![a-zà-ÿ])|\b(?:avez|ai|a|as|êtes|suis|est)\s+(?:échoué|échoue)(?![a-zà-ÿ])|\b(?:votre|mon|son|ton)\s+échec(?![a-zà-ÿ])|\b(?:en|un)\s+échec\s+(?:personnel|complet|total)|\bretour\s+(?:à\s+(?:la\s+case\s+départ|zéro)|au\s+point\s+de\s+départ)|\btout\s+(?:est\s+)?(?:gâché|perdu)(?![a-zà-ÿ])|\bvous\s+avez\s+tout\s+gâché/i,
+  },
   // Aucun mot d'examen : ni note, ni score, ni « bravo », ni « faux ». « Faux pas » (dossier 4) passe.
   {
     regle: 'mot d’examen',

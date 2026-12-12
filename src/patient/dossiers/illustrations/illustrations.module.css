@@ -98,6 +98,7 @@
 .cCorps { fill: var(--ill-corps); }
 .cTirelire { fill: var(--ill-tirelire); }
 .cTirelireFonce { fill: var(--ill-tirelire-fonce); }
+.cVertFonce { fill: var(--ill-vert-fonce); }
 
 /* Mot repris du texte de l'écran (dossier 2 : « Cigarette », « Patch », « Substitut »). */
 .mot {
@@ -137,6 +138,8 @@
 .tVaisseau,
 .tVaisseauVoile,
 .tTrachee,
+.tLoupe,
+.tFlecheCarte,
 .tSentier {
   fill: none;
   stroke-linecap: round;
@@ -167,6 +170,17 @@
 .tVaisseauVoile { stroke: var(--ill-gris); stroke-width: 5; opacity: 0; }
 .tTrachee { stroke: var(--ill-tirelire-fonce); stroke-width: 5; }
 .tSentier { stroke: var(--ill-sol); stroke-width: 16; }
+.tLoupe { stroke: var(--ill-encre); stroke-width: 5; }
+.tFlecheCarte { stroke: var(--ill-encre); stroke-width: 3.5; }
+
+/* Le numéro d'aide de l'écran F7 (dossier 4) : le seul chiffre des dessins, celui du texte. */
+.chiffre {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ill-encre);
+}
 
 /* Rideau couleur du fond qui découvre une courbe : rangé hors du cadre sur l'image fixe. */
 .voile {
@@ -187,6 +201,8 @@
 /* Vignettes des dossiers 2 et 3 (maquette, planche 5) : une clé et un nuage, un cœur. */
 .vignetteFondCig { fill: oklch(82% 0.07 45 / 0.5); }
 .vignetteFondVert { fill: oklch(84% 0.07 145 / 0.6); }
+/* Vignette du dossier 4 : un escalier qu'on monte. */
+.vignetteFondRose { fill: oklch(87% 0.05 10 / 0.6); }
 
 /* Points d'appui des mouvements (sans effet sur l'image fixe). */
 .boucle,
@@ -202,6 +218,26 @@
 .rebD4Souffle {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.fprF4Flamme {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.fprF4Bulle {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+.fprF5Carte {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fprF7Main {
+  transform-box: fill-box;
+  transform-origin: left center;
 }
 
 .nefB3Couvercle {
@@ -478,6 +514,83 @@
 .anime .rebD5R3 { animation: rebD5R3 9s ease-out infinite; }
 .anime .rebD5R4 { animation: rebD5R4 9s ease-out infinite; }
 .anime .rebD5R5 { animation: rebD5R5 9s ease-out infinite; }
+
+/* --- Dossier 4, « Un écart, et après ? » --- Rien ne retombe : ce qui apparaît reste jusqu'au tour suivant. */
+
+/* F1, F2 : des éléments qui s'allument l'un après l'autre (le premier au plus tôt, le sixième au plus tard). */
+@keyframes fprApp1 { 0%, 6% { opacity: 0; } 12%, 100% { opacity: 1; } }
+@keyframes fprApp2 { 0%, 18% { opacity: 0; } 24%, 100% { opacity: 1; } }
+@keyframes fprApp3 { 0%, 30% { opacity: 0; } 36%, 100% { opacity: 1; } }
+@keyframes fprApp4 { 0%, 42% { opacity: 0; } 48%, 100% { opacity: 1; } }
+@keyframes fprApp5 { 0%, 54% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes fprApp6 { 0%, 66% { opacity: 0; } 72%, 100% { opacity: 1; } }
+
+.anime .fprApp1 { animation: fprApp1 9s ease-out infinite; }
+.anime .fprApp2 { animation: fprApp2 9s ease-out infinite; }
+.anime .fprApp3 { animation: fprApp3 9s ease-out infinite; }
+.anime .fprApp4 { animation: fprApp4 9s ease-out infinite; }
+.anime .fprApp5 { animation: fprApp5 9s ease-out infinite; }
+.anime .fprApp6 { animation: fprApp6 9s ease-out infinite; }
+
+/* F0 : la silhouette descend l'escalier marche par marche, vers la porte. */
+@keyframes fprF0Marcheur {
+  0%, 6% { transform: translate(-170px, -72px); }
+  18%, 26% { transform: translate(-114px, -48px); }
+  38%, 46% { transform: translate(-58px, -24px); }
+  58%, 100% { transform: translate(0, 0); }
+}
+
+.anime .fprF0Marcheur { animation: fprF0Marcheur 9s ease-in-out infinite; }
+
+/* F3 : elle monte, rate la troisième marche, se rattrape aussitôt, puis monte jusqu'en haut. */
+@keyframes fprF3Marcheur {
+  0%, 4% { transform: translate(-225px, 88px); }
+  14%, 22% { transform: translate(-171px, 66px); }
+  32% { transform: translate(-130px, 60px); }
+  38% { transform: translate(-117px, 58px); }
+  46%, 54% { transform: translate(-117px, 44px); }
+  66%, 72% { transform: translate(-63px, 22px); }
+  84%, 100% { transform: translate(0, 0); }
+}
+
+.anime .fprF3Marcheur { animation: fprF3Marcheur 9s ease-in-out infinite; }
+
+/* F4 : la flamme d'envie surgit, puis se calme sans disparaître ; la bulle s'ouvre vers la croix. */
+@keyframes fprF4Flamme {
+  0%, 6% { opacity: 0; transform: scale(0.3); }
+  20%, 40% { opacity: 1; transform: scale(1.6); }
+  62%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fprF4Bulle { 0%, 50% { opacity: 0; transform: scale(0.3); } 66%, 100% { opacity: 1; transform: scale(1); } }
+
+.anime .fprF4Flamme { animation: fprF4Flamme 9s ease-in-out infinite; }
+.anime .fprF4Bulle { animation: fprF4Bulle 9s ease-out infinite; }
+
+/* F5 : la loupe parcourt la scène et s'arrête sur l'horloge ; la carte se pose à côté. */
+@keyframes fprF5Loupe {
+  0%, 6% { transform: translate(-150px, 14px); }
+  20% { transform: translate(-100px, -6px); }
+  36% { transform: translate(-50px, 10px); }
+  54%, 100% { transform: translate(0, 0); }
+}
+@keyframes fprF5Carte { 0%, 58% { opacity: 0; transform: scale(0.6); } 72%, 100% { opacity: 1; transform: scale(1); } }
+
+.anime .fprF5Loupe { animation: fprF5Loupe 9s ease-in-out infinite; }
+.anime .fprF5Carte { animation: fprF5Carte 9s ease-out infinite; }
+
+/* F6 : au bout de chaque chemin, une pierre part dans le sac ; les trois chemins ont la même longueur. */
+@keyframes fprF6S1 { 0%, 10% { transform: translate(-74px, -52px); } 24%, 100% { transform: translate(0, 0); } }
+@keyframes fprF6S2 { 0%, 34% { transform: translate(-92px, 4px); } 48%, 100% { transform: translate(0, 0); } }
+@keyframes fprF6S3 { 0%, 58% { transform: translate(-110px, 46px); } 72%, 100% { transform: translate(0, 0); } }
+
+.anime .fprF6S1 { animation: fprF6S1 9s ease-in-out infinite; }
+.anime .fprF6S2 { animation: fprF6S2 9s ease-in-out infinite; }
+.anime .fprF6S3 { animation: fprF6S3 9s ease-in-out infinite; }
+
+/* F7 : la main se tend depuis l'écran. */
+@keyframes fprF7Main { 0%, 12% { opacity: 0; transform: scaleX(0.1); } 40%, 100% { opacity: 1; transform: scaleX(1); } }
+
+.anime .fprF7Main { animation: fprF7Main 9s ease-out infinite; }
 
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
+import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './fauxPasEtRechute';
 import styles from './illustrations.module.css';
 import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
@@ -25,6 +26,7 @@ export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_POURQUOI_SI_DUR,
   ...ILLUSTRATIONS_NICOTINE_ET_FUMEE,
   ...ILLUSTRATIONS_RISQUES_ET_BENEFICES,
+  ...ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE,
 };
 
 /** Le dessin existe dans la table. */

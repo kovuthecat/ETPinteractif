@@ -154,6 +154,14 @@ describe('les interdits s’appliquent à TOUS les textes, retours du quiz compr
     ['mot d’examen', 'Faux : ce n’est pas cela.'],
     ['mot d’examen', 'Mauvaise réponse.'],
     ['mot d’examen', '3/4 réussies.'],
+    ['étiquette sur la personne', 'Ce soir, j’ai craqué.'],
+    ['étiquette sur la personne', 'Karim a craqué à la fête.'],
+    ['étiquette sur la personne', 'Vous avez rechuté.'],
+    ['étiquette sur la personne', 'Elle a échoué une fois de plus.'],
+    ['étiquette sur la personne', 'Votre échec ne compte pas.'],
+    ['étiquette sur la personne', 'C’est un retour à zéro.'],
+    ['étiquette sur la personne', 'Une cigarette et tout est perdu.'],
+    ['étiquette sur la personne', 'Vous avez tout gâché.'],
     ['valeur en mg', 'Un patch à 21 mg.'],
     ['marque', 'La gomme Nicorette aide.'],
   ];
@@ -162,6 +170,17 @@ describe('les interdits s’appliquent à TOUS les textes, retours du quiz compr
     const d = propre();
     d.quiz[0].choix[1].retour = phrase;
     expect(controlerDossier(d).some((m) => m.regle === `texte interdit : ${regle}`)).toBe(true);
+  });
+
+  it('l’interdit sur l’étiquette reste étroit : « échec » nié ou cité en distracteur, « faux pas », « rechute » en nom passent', () => {
+    const d = propre();
+    d.ecrans[0].texte = [
+      'Ce n’est pas un échec : elles deviennent en général moins fréquentes.',
+      'Un écart — les soignants disent un « faux pas » —, c’est un moment.',
+    ];
+    d.quiz[0].choix[1].texte = 'Chaque échec rapproche forcément de la réussite.';
+    d.quiz[0].choix[1].retour = 'Pas tout à fait : une rechute n’efface pas le chemin fait.';
+    expect(controlerDossier(d)).toEqual([]);
   });
 
   it('la même phrase fautive est aussi attrapée dans un texte d’écran', () => {

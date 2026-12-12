@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P11/S14",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "4226278bad6b7fbe6d3e18c96fd7fa0c603f745a0af4ca1499bc37bafb5080bc",
+  "nonSuivis": [
+    "src/content/tabac/dossiers/faux-pas-et-rechute.ts",
+    "src/patient/dossiers/illustrations/fauxPasEtRechute.tsx"
+  ],
+  "date": "2026-12-12T22:04:58.065Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 10104
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 7341
+    }
+  ]
+}
