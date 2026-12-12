@@ -142,7 +142,8 @@ minuteur qui reprend le mot). Les niveaux sont montrés par **un compagnon** que
 (être vivant, plante ou forme abstraite) : il grandit du niveau 1 au niveau 5, puis chaque niveau
 donne un détail à choisir ; il n'a pas de voix à lui, et en changer ne fait rien perdre. Cadré le
 2026-12-12 (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`). Maquette du
-compagnon : https://claude.ai/artifact/KxXin8fv2d9d2ndWMpNQTE · source
+compagnon : https://claude.ai/artifact/KxXin8fv2d9d2ndWMpNQTE (version republiée le 2026-12-12,
+plan P9, S1-S2 : six compagnons, neuf choix, animations passives) · source
 `design/maquettes/compagnon.html`. Neuf planches : le style, la croissance, un ou deux compagnons
 par famille, les détails, le choix (avec « Plus tard »), sa place sur Aujourd'hui, les moments
 (niveau, détail, cigarette notée), Mon parcours (changer de compagnon, chiffres masqués), tous les
