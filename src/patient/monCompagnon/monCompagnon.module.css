@@ -106,6 +106,56 @@
   color: var(--color-nav);
 }
 
+/* --- Choisir un détail (P10/S4, planche 7) : dans l'annonce de niveau et dans Mon parcours --- */
+
+.choixDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titreDetail {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+/* Trois options côte à côte (moins s'il en reste moins), chacune au plus un tiers de la carte. */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.sorte {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.detailsParcours {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.detailDit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailDit p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.detailDit .plusDeDetail {
+  font-weight: 700;
+}
+
 /* --- Le compagnon en tête d'Aujourd'hui (planche 6) : centré, environ 96 px --- */
 
 .enTete {

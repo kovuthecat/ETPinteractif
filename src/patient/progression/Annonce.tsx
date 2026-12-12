@@ -1,5 +1,12 @@
+import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { marquerNiveauAnnonce, marquerVictoiresAnnoncees } from './gestes';
+import type { IdCompagnon } from '../monCompagnon/catalogue';
+import ChoixDetail from '../monCompagnon/ChoixDetail';
+import { choisirDetail, marquerEpuisementDit, type EtatCompagnon } from '../monCompagnon/etat';
+import { annonceCompagnon, detailsProposes } from '../monCompagnon/regles';
+import { PLUS_DE_DETAIL, PLUS_TARD_DETAIL, detailChoisi } from '../monCompagnon/textes';
+import { useCompagnon } from '../monCompagnon/useCompagnon';
+import { marquerNiveauAnnonce, marquerVictoiresAnnoncees, type EtatProgression } from './gestes';
 import { useProgression } from './useProgression';
 import { aAnnoncer, MES_VICTOIRES, NOUVEAU_NIVEAU, NOUVELLE_VICTOIRE, OK, phraseNiveau } from './victoires';
 import styles from './progression.module.css';
@@ -7,6 +14,46 @@ import styles from './progression.module.css';
 interface AnnonceProps {
   /** « Mes victoires » : ouvre l'écran des victoires (sous-écran de Mon parcours) ; absent : pas de lien. */
   onOuvrirVictoires?: () => void;
+}
+
+/** Ce que l'annonce a figé après le choix d'un détail : le niveau annoncé et le détail choisi. */
+interface Fige {
+  niveau: number;
+  numero: number;
+}
+
+/**
+ * Le geste « toucher une option » de l'annonce (P10/S4) : `choisirDetail` (clé du compagnon) **et**
+ * `marquerNiveauAnnonce` (clé de progression), dans le même geste — quitter sans « OK » ne fait
+ * revenir ni l'annonce ni un second choix pour ce niveau. Rend `true` si le détail est choisi ;
+ * détail refusé (non proposé) → rien n'est écrit.
+ */
+export function choisirDetailDansAnnonce(
+  modifierCompagnon: (t: (e: EtatCompagnon) => EtatCompagnon) => unknown,
+  modifierProgression: (t: (e: EtatProgression) => EtatProgression) => unknown,
+  id: IdCompagnon,
+  numero: number,
+  niveau: number,
+): boolean {
+  let fait = false;
+  modifierCompagnon((e) => {
+    const suivant = choisirDetail(e, id, numero, niveau);
+    fait = suivant !== e;
+    return suivant;
+  });
+  if (fait) modifierProgression((e) => marquerNiveauAnnonce(e, niveau));
+  return fait;
+}
+
+/** « OK » sous la phrase d'épuisement (planche 9) : le message est dit pour ce compagnon, le niveau annoncé. */
+export function fermerEpuisement(
+  modifierCompagnon: (t: (e: EtatCompagnon) => EtatCompagnon) => unknown,
+  modifierProgression: (t: (e: EtatProgression) => EtatProgression) => unknown,
+  id: IdCompagnon,
+  niveau: number,
+): void {
+  modifierCompagnon((e) => marquerEpuisementDit(e, id));
+  modifierProgression((e) => marquerNiveauAnnonce(e, niveau));
 }
 
 /**
@@ -17,24 +64,71 @@ interface AnnonceProps {
  * jamais, même après un rechargement. Une annonce non fermée revient à la visite suivante.
  * Points et niveaux masqués → aucune annonce de niveau (les victoires, elles, s'annoncent).
  * Ne rend rien quand il n'y a rien à annoncer.
+ *
+ * Le compagnon (P10/S4, `compagnon.html` planches 7 et 9), selon `annonceCompagnon` :
+ *  - `'choixDetail'` : « Choisissez un détail » et les options, « Plus tard » à la place de « OK ».
+ *    Toucher une option choisit le détail et marque le niveau annoncé ; la carte se fige alors sur
+ *    « Détail choisi : … » jusqu'à « OK » ou au démontage (sinon, recalculée depuis le stockage,
+ *    elle disparaîtrait pendant qu'on la lit). Un seul détail par annonce, même si plusieurs sont dus.
+ *  - `'epuisement'` : la phrase de la planche 9 ; « OK » marque le niveau **et** le message dit.
+ *  - `'aucun'`, ou pas de compagnon : l'annonce d'avant P10, inchangée.
  */
 export default function Annonce({ onOuvrirVictoires }: AnnonceProps) {
   const { etat, contexte, modifier } = useProgression();
+  const { etat: compagnon, modifier: modifierCompagnon } = useCompagnon();
+  const [fige, setFige] = useState<Fige | null>(null);
   const { victoires, niveau } = aAnnoncer(etat, contexte);
   const niveauAnnonce = etat.afficherPoints ? niveau : null;
   const victoire = niveauAnnonce === null ? victoires[0] : undefined;
 
-  if (niveauAnnonce !== null) {
+  if (fige !== null) {
     return (
-      <section className={`card ${styles.annonce}`} aria-label={NOUVEAU_NIVEAU}>
-        <span className={styles.annonceEntete}>{NOUVEAU_NIVEAU}</span>
-        <span className={styles.annonceGros}>Niveau {niveauAnnonce}</span>
-        <p className={styles.phrase}>{phraseNiveau(etat)}</p>
-        <Actions
-          onOuvrirVictoires={onOuvrirVictoires}
-          onFermer={() => modifier((e) => marquerNiveauAnnonce(e, niveauAnnonce))}
-        />
-      </section>
+      <AnnonceNiveau
+        niveau={fige.niveau}
+        phrase={phraseNiveau(etat)}
+        compagnon={{ issue: 'choisi', numero: fige.numero }}
+        onOuvrirVictoires={onOuvrirVictoires}
+        onFermer={() => {
+          modifier((e) => marquerNiveauAnnonce(e, fige.niveau));
+          setFige(null);
+        }}
+      />
+    );
+  }
+
+  if (niveauAnnonce !== null) {
+    const id = compagnon.choisi;
+    const issue = id === null ? 'aucun' : annonceCompagnon(compagnon, niveauAnnonce);
+    const marquer = () => {
+      modifier((e) => marquerNiveauAnnonce(e, niveauAnnonce));
+    };
+    let partie: PartieCompagnon = { issue: 'aucun' };
+    let onFermer: () => void = marquer;
+    if (id !== null && issue === 'choixDetail') {
+      const choisis = compagnon.details[id] ?? [];
+      partie = {
+        issue,
+        id,
+        choisis,
+        proposes: detailsProposes(niveauAnnonce, choisis),
+        onChoisir: (numero) => {
+          if (choisirDetailDansAnnonce(modifierCompagnon, modifier, id, numero, niveauAnnonce)) {
+            setFige({ niveau: niveauAnnonce, numero });
+          }
+        },
+      };
+    } else if (id !== null && issue === 'epuisement') {
+      partie = { issue };
+      onFermer = () => fermerEpuisement(modifierCompagnon, modifier, id, niveauAnnonce);
+    }
+    return (
+      <AnnonceNiveau
+        niveau={niveauAnnonce}
+        phrase={phraseNiveau(etat)}
+        compagnon={partie}
+        onOuvrirVictoires={onOuvrirVictoires}
+        onFermer={onFermer}
+      />
     );
   }
 
@@ -51,7 +145,70 @@ export default function Annonce({ onOuvrirVictoires }: AnnonceProps) {
   );
 }
 
-function Actions({ onOuvrirVictoires, onFermer }: { onOuvrirVictoires?: () => void; onFermer: () => void }) {
+/** Ce que la carte d'un nouveau niveau dit du compagnon. */
+export type PartieCompagnon =
+  | { issue: 'aucun' }
+  | { issue: 'epuisement' }
+  | {
+      issue: 'choixDetail';
+      id: IdCompagnon;
+      choisis: readonly number[];
+      proposes: readonly number[];
+      onChoisir: (numero: number) => void;
+    }
+  /** Le détail vient d'être choisi : la carte figée le dit. */
+  | { issue: 'choisi'; numero: number };
+
+interface AnnonceNiveauProps {
+  niveau: number;
+  /** « Gagné par vos gestes : … » (`phraseNiveau`). */
+  phrase: string;
+  compagnon: PartieCompagnon;
+  onOuvrirVictoires?: () => void;
+  /** « OK », « Plus tard » ou « Mes victoires » : l'appelant marque ce qu'il faut. */
+  onFermer: () => void;
+}
+
+/**
+ * La carte « Nouveau niveau », sans état : « Niveau N », la phrase des gestes, puis ce que dit le
+ * compagnon (planche 7 : options et « Plus tard » ; ligne « Détail choisi », qui remplace la phrase
+ * des gestes, et « OK » ; planche 9 : la phrase d'épuisement et « OK »).
+ */
+export function AnnonceNiveau({ niveau, phrase, compagnon, onOuvrirVictoires, onFermer }: AnnonceNiveauProps) {
+  return (
+    <section className={`card ${styles.annonce}`} aria-label={NOUVEAU_NIVEAU}>
+      <span className={styles.annonceEntete}>{NOUVEAU_NIVEAU}</span>
+      <span className={styles.annonceGros}>Niveau {niveau}</span>
+      <p className={styles.phrase}>{compagnon.issue === 'choisi' ? detailChoisi(compagnon.numero) : phrase}</p>
+      {compagnon.issue === 'choixDetail' && (
+        <div className={styles.annonceDetail}>
+          <ChoixDetail
+            id={compagnon.id}
+            choisis={compagnon.choisis}
+            proposes={compagnon.proposes}
+            onChoisir={compagnon.onChoisir}
+          />
+        </div>
+      )}
+      {compagnon.issue === 'epuisement' && <p className={`${styles.phrase} ${styles.annonceFort}`}>{PLUS_DE_DETAIL}</p>}
+      <Actions
+        onOuvrirVictoires={onOuvrirVictoires}
+        onFermer={onFermer}
+        libelleFermer={compagnon.issue === 'choixDetail' ? PLUS_TARD_DETAIL : OK}
+      />
+    </section>
+  );
+}
+
+function Actions({
+  onOuvrirVictoires,
+  onFermer,
+  libelleFermer = OK,
+}: {
+  onOuvrirVictoires?: () => void;
+  onFermer: () => void;
+  libelleFermer?: string;
+}) {
   return (
     <div className={styles.annonceActions}>
       {/* Suivre le lien, c'est avoir vu l'annonce : elle ne revient pas non plus. */}
@@ -71,7 +228,7 @@ function Actions({ onOuvrirVictoires, onFermer }: { onOuvrirVictoires?: () => vo
         <span />
       )}
       <button type="button" className="btn btn--ghost" onClick={onFermer}>
-        {OK}
+        {libelleFermer}
       </button>
     </div>
   );

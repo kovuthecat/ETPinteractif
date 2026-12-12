@@ -429,6 +429,16 @@
   overflow-wrap: anywhere;
 }
 
+/* Le choix d'un détail du compagnon, dans la carte (P10/S4, compagnon.html planche 7). */
+.annonceDetail {
+  margin-top: 4px;
+}
+
+/* La phrase « plus de détail à choisir » (planche 9), en gras. */
+.annonceFort {
+  font-weight: 700;
+}
+
 .annonceActions {
   display: flex;
   flex-wrap: wrap;

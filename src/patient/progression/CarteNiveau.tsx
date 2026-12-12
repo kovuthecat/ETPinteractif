@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { ChoixDetailParcours } from '../monCompagnon/ChoixDetail';
 import type { Progression } from './points';
 import styles from './progression.module.css';
 
@@ -33,6 +34,10 @@ interface CarteNiveauProps {
  * Le compagnon (P10/S3, `compagnon.html` planche 8) se tient dans la carte, à gauche des chiffres,
  * avec sa ligne de choix ou de changement : masqués, chiffres et jauge disparaissent, le compagnon
  * et sa ligne restent (la carte ne connaît que ce qu'on lui passe, aucun chiffre dans l'image).
+ *
+ * Avec un compagnon, la carte monte sous lui le choix des détails dus (P10/S4,
+ * `ChoixDetailParcours`, qui lit lui-même la mémoire du compagnon) : chiffres masqués compris,
+ * c'est alors le seul endroit où un détail se choisit.
  */
 export default function CarteNiveau({ progression, afficher, onReglage, compagnon, ligneCompagnon }: CarteNiveauProps) {
   const idReglage = useId();
@@ -55,10 +60,14 @@ export default function CarteNiveau({ progression, afficher, onReglage, compagno
   /** Le compagnon à gauche de `pile`, ou `pile` seule s'il n'y en a pas. */
   const avecCompagnon = (pile: ReactNode) =>
     compagnon ? (
-      <div className={styles.avecCompagnon}>
-        <div className={styles.compagnon}>{compagnon}</div>
-        <div className={styles.pile}>{pile}</div>
-      </div>
+      <>
+        <div className={styles.avecCompagnon}>
+          <div className={styles.compagnon}>{compagnon}</div>
+          <div className={styles.pile}>{pile}</div>
+        </div>
+        {/* Les détails dus, sous le compagnon (P10/S4), chiffres masqués compris. */}
+        <ChoixDetailParcours />
+      </>
     ) : (
       pile
     );

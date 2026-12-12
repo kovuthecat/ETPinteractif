@@ -4,6 +4,16 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P10/S4 — Les détails du compagnon après le niveau 5 (2026-12-12)
+
+À l'écran : Aujourd'hui (carte « Nouveau niveau » au niveau 6 et suivants : « Choisissez un détail », puis « Détail choisi : … » ; au niveau 14, la phrase d'épuisement) ; Mon parcours (carte du niveau, choix des détails dus, chiffres affichés ou masqués). N1 joué à 360 et 320 px (bilan de `plans/P10/S4.md`). Textes : `src/patient/monCompagnon/textes.ts`.
+
+- [ ] Un compagnon à huit détails, en tête d'Aujourd'hui (96 px) et dans Mon parcours (64 px) : chargé, ou encore lisible ? (Recouvrements consignés au bloc P10/S3 ci-dessous.)
+- [ ] Le trio dans la carte d'annonce (trois options d'environ 64 px, sous-titrées « Couleur », « Accessoire », « Décor », sur fond vert) : trop discret, ou à sa place ?
+- [ ] « Choisissez un détail » dans Mon parcours, sous le compagnon, points masqués : la carte reste-t-elle sobre (réglage, « Changer de compagnon », puis le trio) ?
+- [ ] Le ton du message d'épuisement « Il n'y a plus de détail à choisir pour ce compagnon : il reste tel qu'il est. », dit en gras dans l'annonce du niveau 14, ou dans Mon parcours sous « Détail choisi » quand le huitième y est choisi.
+- [ ] Textes hors maquette : « Détail choisi : une couleur, ajouté à votre compagnon. » et « … un décor, … » (déclinés de « un accessoire ») ; après le choix, la ligne « Détail choisi » remplace la phrase des gestes dans l'annonce, comme sur la planche 7.
+
 ## P10/S3 — Le compagnon dans les écrans (2026-12-12)
 
 À l'écran : Aujourd'hui (carte « Choisir un compagnon », puis le compagnon en tête) ; Mon parcours (carte du niveau, ligne « Choisir mon compagnon › » / « Changer de compagnon › » et son écran). N1 joué à 360 et 320 px (bilan de `plans/P10/S3.md`). Textes : `src/patient/monCompagnon/CarteChoixCompagnon.tsx`, `EcranCompagnon.tsx`.

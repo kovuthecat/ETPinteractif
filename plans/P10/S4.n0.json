@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P10/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "672b0200d5690f2421bc16b7df371fb9e3ef360fadd810565af3074a93164180",
+  "nonSuivis": [
+    "src/patient/monCompagnon/ChoixDetail.tsx",
+    "src/patient/monCompagnon/details.test.ts",
+    "src/patient/monCompagnon/textes.ts"
+  ],
+  "date": "2026-12-12T13:50:57.043Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8904
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 7959
+    }
+  ]
+}
