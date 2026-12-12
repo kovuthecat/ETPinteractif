@@ -143,7 +143,7 @@ minuteur qui reprend le mot). Les niveaux sont montrés par **un compagnon** que
 donne un détail à choisir ; il n'a pas de voix à lui, et en changer ne fait rien perdre. Cadré le
 2026-12-12 (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`). Maquette du
 compagnon : https://claude.ai/artifact/KxXin8fv2d9d2ndWMpNQTE (version republiée le 2026-12-12,
-plan P9, S1-S5 : six compagnons, neuf choix, animations propres à chaque famille) · source
+plan P9, S1-S7 : six compagnons, neuf choix, animations propres à chaque famille, la plante ondule depuis le pied de sa tige) · source
 `design/maquettes/compagnon.html`. Neuf planches : le style, la croissance, un ou deux compagnons
 par famille, les détails, le choix (avec « Plus tard »), sa place sur Aujourd'hui, les moments
 (niveau, détail, cigarette notée), Mon parcours (changer de compagnon, chiffres masqués), tous les
