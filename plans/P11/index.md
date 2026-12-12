@@ -75,7 +75,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation (sauf 
   - **S1** — Quatre rapports OpenEvidence bruts déposés à côté de leur prompt, un par dossier ; le deuxième porte ta demande sur la saturation continue des récepteurs, et la phrase « une forme continue + une forme ponctuelle apaise la dépendance » restée sans source. Quatre requêtes sur ton compte, l'une après l'autre.
   - **S2** — Un fichier de sources lues sur le web, avec adresse et date : ce que la HAS, Tabac Info Service et Santé publique France disent des quatre sujets, mot pour mot. Ce qui n'a pas été trouvé y est écrit tel quel.
   - **S3** — Une liste des défauts des écrans d'outils de l'app, relevés au navigateur à la taille d'un téléphone, outil par outil : ce qui casse, ce qui gêne, ce qui se lit mal. Elle rattrape au passage les contrôles à l'écran restés en retard sur ces écrans.
-- **Vague 2 — validation-humaine** : S4 (après S1, S2).
+- **Vague 2 — validation-humaine · validée** : S4 (après S1, S2).
   *Pourquoi maintenant* : c'est ta relecture clinique qui autorise tout le reste ; la maquette puis le code reprennent ces mots.
   - **S4** — Un document que tu relis en clinicien : les quatre dossiers écran par écran, leurs quiz, le texte corrigé du « 4D », et quelle réponse fait proposer quel dossier ou quelle fiche. Il se termine par ses arbitrages numérotés, dont la formulation sur la saturation des récepteurs, l'exercice des valeurs (le garder ou le reporter), et la place des dossiers parmi les trois propositions de la carte « À lire aujourd'hui ».
 - **Vague 3** : S5 (après S4).
