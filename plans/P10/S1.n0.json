@@ -4,27 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "9cd6562b2e97c7033f5268b8d8908a0137aa8110d32235f8666324e994ada381",
-  "nonSuivis": [
-    "src/patient/monCompagnon/catalogue.ts",
-    "src/patient/monCompagnon/etat.test.ts",
-    "src/patient/monCompagnon/etat.ts",
-    "src/patient/monCompagnon/regles.test.ts",
-    "src/patient/monCompagnon/regles.ts",
-    "src/patient/monCompagnon/useCompagnon.ts"
-  ],
-  "date": "2026-12-12T13:25:12.583Z",
+  "nonSuivis": [],
+  "date": "2026-12-12T13:26:13.410Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 11551
+      "dureeMs": 11037
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 6916
+      "dureeMs": 6460
     }
   ]
 }
