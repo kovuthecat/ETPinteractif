@@ -3,23 +3,21 @@
   "session": "P11/S2",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "694ca155fe452675b781df600843188a160dfe6f7140927bccd15124d44100b3",
-  "nonSuivis": [
-    "docs/evidence-tabac/2026-12-12-sources-documentaires-L4.md"
-  ],
-  "date": "2026-12-12T16:29:12.322Z",
+  "empreinte": "e1e9cb3798824e994b3eafe0af0f34c5bc04a03a6e51cd537d4961a6a7259d51",
+  "nonSuivis": [],
+  "date": "2026-12-12T16:30:21.129Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 11107
+      "dureeMs": 13096
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 7903
+      "dureeMs": 7716
     }
   ]
 }
