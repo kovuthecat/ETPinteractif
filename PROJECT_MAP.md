@@ -128,6 +128,12 @@ patient) ; le compagnon (`src/patient/compagnon/` : `fiches.ts` les sept fiches,
 règles et `proposer`, `Compagnon.tsx` la carte d'Aujourd'hui, `Fiche.tsx` l'écran d'une fiche,
 `aPropos.ts` le bloc « À propos ») ; lecture sûre du carnet : `src/patient/carnet/lireCarnet.ts`.
 Autorité : `docs/patient/L2-agir.md`.
+Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
+- `src/patient/compagnon/` : la carte « À lire aujourd'hui » (fiches et outils proposés, scriptée, sans dessin).
+- `src/patient/monCompagnon/` : le compagnon choisi qui grandit avec les niveaux (P10) — `catalogue.ts`,
+  `etat.ts` (clé `etp.patient.compagnon`), `regles.ts` (stade, détails dus et proposés, annonce),
+  `dessins/` (SVG des six compagnons), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
+  partagé avec `progression/Annonce.tsx` et `progression/CarteNiveau.tsx`), `textes.ts`.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`

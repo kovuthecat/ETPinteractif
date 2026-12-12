@@ -147,7 +147,18 @@ plan P9, S1-S7 : six compagnons, neuf choix, animations propres à chaque famill
 `design/maquettes/compagnon.html`. Neuf planches : le style, la croissance, un ou deux compagnons
 par famille, les détails, le choix (avec « Plus tard »), sa place sur Aujourd'hui, les moments
 (niveau, détail, cigarette notée), Mon parcours (changer de compagnon, chiffres masqués), tous les
-détails choisis. Choix de Thibault : pas encore faits.
+détails choisis. Choix de Thibault : faits le 2026-12-12
+(`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`, avec les précisions pour
+le code tranchées au découpage du plan P10).
+
+**Le compagnon est codé (plan P10, 2026-12-12).** Sur Aujourd'hui, une carte propose de le choisir
+parmi six (jamais imposé : « Plus tard » range le choix dans Mon parcours) ; choisi, il se tient en
+tête sous les deux gestes et dans la carte du niveau de Mon parcours, d'où l'on en change sans rien
+perdre. Il change de forme aux niveaux 1 à 5 ; après, chaque niveau donne un détail (couleur,
+accessoire, décor) à choisir dans l'annonce de niveau ou dans Mon parcours, points masqués compris ;
+quand les huit sont choisis, l'écran le dit une fois. Tout reste sur le téléphone (clé
+`etp.patient.compagnon`, sauvegardée et effacée avec le reste). Code : `src/patient/monCompagnon/` —
+à ne pas confondre avec `src/patient/compagnon/`, la carte « À lire aujourd'hui ».
 
 **État du code de L3 « Tenir » (fin du plan P7, 2026-12-11).** Codés, dans l'app : les choix de la
 maquette de L3 (variante A : durée depuis la date d'arrêt, frise des jalons, un seul défi à la fois,
@@ -157,8 +168,8 @@ changement d'objectif) ; les six planches des huit ajouts : l'accueil composé (
 trois repères épinglés depuis Mon parcours, sous les deux gestes, avec l'annonce d'une victoire ou
 d'un niveau, une fois chacune), l'envie mesurée avant et après (2), les victoires par familles avec
 leurs badges (3), les niveaux et points sans limite de niveau (4), le point du jour (5), « Surfer sur
-l'envie » en deux temps (6). **Reste à faire** : le compagnon qui évolue avec les niveaux
-(cadré le 2026-12-12, maquette puis code, voir `TASKS.md`) ; l'outil « 4D » (hors du plan P7). Jugements humains en attente : `docs/patient/VALIDATION.md`, un bloc par écran.
+l'envie » en deux temps (6). Le compagnon qui évolue avec les niveaux est codé depuis (plan P10,
+ci-dessus). **Reste à faire** : l'outil « 4D » (hors du plan P7). Jugements humains en attente : `docs/patient/VALIDATION.md`, un bloc par écran.
 
 **Exigence posée le 2026-12-10 (Thibault)** : l'app prend en compte la phase de diminution de la
 consommation sans sevrage total, qui est parfois l'objectif de la personne. Elle ne suppose donc
