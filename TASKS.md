@@ -46,6 +46,10 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] `docs/evidence-tabac/2026-12-11-sources-documentaires-L3-ajouts.md` l. 1b : le verdict « identique » de la ligne 1 an ne porte que sur l'infarctus ; un verdict par phrase serait plus net · modèle: Sonnet, effort: low
 - [ ] Q2 OpenEvidence (`docs/evidence-tabac/2026-12-11-rapport-openevidence-app-patient-L3-ajouts-q2.md`) ne répond pas aux sous-questions 3 (entourage), 4 (tabac à rouler), 5 (SFT et HAS sous substituts) ; la 2 n'a qu'une synthèse. Requête complémentaire à décider, ou ne pas citer ces points · modèle: Sonnet, effort: low
 
+## Revue du plan P9 (clos 2026-12-12) — backlog versé
+- [ ] `docs/patient/BRIEF.md` l. 146 : la ligne du lien de la maquette du compagnon s'allonge à chaque republication (S1-S7 et liste des animations) et ne porte plus de date de version distincte (« republiée le 2026-12-12 » trois fois de suite) ; à resserrer, avec la date et l'heure de la dernière version · modèle: Sonnet, effort: low
+- [ ] `design/maquettes/compagnon.html` l. 268-274 : le commentaire d'en-tête du bloc des animations a une ligne plus longue que les autres après réécriture ; cosmétique · modèle: Sonnet, effort: low
+
 ## Backlog (Phases suivantes — non cadré)
 - App patient, maquette du compagnon : les dessins (3 styles, 3 familles × 5 stades, détails) · → plans/P8/S1.md
 - App patient, maquette du compagnon : les écrans, publication en Artifact, lien au brief · → plans/P8/S2.md
@@ -56,6 +60,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - App patient, maquette du compagnon : republication corrigée, lien et date au brief (P9) · → plans/P9/S5.md
 - App patient, maquette du compagnon : seule la tige de la plante ondule, sol et racines fixes (P9, remédiation de S4) · → plans/P9/S6.md
 - App patient, maquette du compagnon : seconde republication, lien et date au brief (P9) · → plans/P9/S7.md
-- [ ] App patient, compagnon qui évolue avec les niveaux : plan du code, une fois la maquette de P8 choisie (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`) · modèle: Opus, effort: high
+- [ ] App patient, compagnon qui évolue avec les niveaux : plan du code, une fois la maquette de P9 jugée par Thibault (`docs/decisions/2026-12-12-app-patient-compagnon-qui-evolue.md`) · modèle: Opus, effort: high
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.

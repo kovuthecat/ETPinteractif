@@ -16,7 +16,7 @@ Les neuf choix sont tranchés par Thibault (`docs/decisions/2026-12-12-app-patie
 - [ ] Annonce de niveau dans la carte existante : sobre, ou trop discrète pour être remarquée ?
 - [ ] Mon parcours, chiffres masqués : le compagnon sans chiffre se lit-il comme un progrès, ou comme un vide ?
 - [ ] Niveau qui monte sans rien débloquer, et l'écran le dit : le message est-il clair et sans reproche ?
-- [ ] Animations passives (respire, oscille) : rassurantes, ou distrayantes ? Restent-elles discrètes à l'arrêt complet des mouvements (préférence système) ?
+- [ ] Animations passives, une par famille (l'être vivant respire et se balance à peine, la plante ondule depuis le pied de sa tige, la forme pulse) : rassurantes, ou distrayantes ? Le sol et les racines de la plante restent-ils bien fixes ? Tout s'arrête-t-il avec la préférence système « réduire les animations » ? (Le contrôle visuel de l'Artifact publié n'a pas pu être fait par la session : il reste à ton œil.)
 
 ## P2 — Socle de l'app patient (2026-12-09)
 
