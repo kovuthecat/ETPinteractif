@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P11/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "f5a84fd5372cffc53ef6d691b06306fc6a39fc8bb5d44442b9e8f9a894054d1f",
+  "nonSuivis": [
+    "docs/patient/revue-outils-2026-12.md"
+  ],
+  "date": "2026-12-12T16:40:44.121Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8043
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 5644
+    }
+  ]
+}
