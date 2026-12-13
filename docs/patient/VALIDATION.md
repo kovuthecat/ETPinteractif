@@ -4,6 +4,33 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P12 — Ouverture, Mon parcours, favoris, illustrations, dossiers neufs (2026-12-13)
+
+À l'écran : la présentation de première ouverture (appareil neuf), Aujourd'hui (carte « Pour bien commencer »), Mon parcours (racine, « Mes premiers pas »), « Noter une cigarette », « Mon carnet de suivi », Mes outils (étoile, « Mes favoris », mode envie), Comprendre → « Les fiches », le protocole, les sept dossiers. N1 joué à 375 × 812 et 360 × 640 (bilan de `plans/P12/S18.md`). Les textes neufs sont marqués `à revalider (Thibault)` dans le code.
+
+- [ ] (S14) Présentation, premier lancement (six écrans, plein écran, ni « Passer » ni barre des espaces) : se lit-elle sans peser ; son caractère obligatoire est-il supportable ?
+- [ ] (S14) Présentation, écran 5 « Où trouver de l'aide » : « idées noires » à la place d'« idées de mort » (remarque de Thibault, point clinique à revalider) : le bon mot, dit à cet endroit ?
+- [ ] (S14) Présentation rouverte (« À propos » → « Revoir la présentation ») : le compteur « n sur 5 » (déduit, la maquette ne le dessinait pas) convient-il ?
+- [ ] (S14) Appareil qui a déjà des données : la présentation ne s'ouvre pas (règle « toute clé `etp.*` hors version et marque », plus large que « objectif ou carnet ») : à garder ?
+- [ ] (S14) Aujourd'hui après « Plus tard » : la phrase « Cette question reviendra. Vous pouvez aussi répondre dans Mon parcours. », dite sur Aujourd'hui (planche 2 A) : bien placée ?
+- [ ] (S14) Aujourd'hui, carte « Pour bien commencer » (trois pas, « Ranger dans Mon parcours ») : le ton et la place donnent-ils envie de commencer sans presser ? Dans Mon parcours, la ligne « Mes premiers pas » juste au-dessus du défi en cours : le voisinage des deux se comprend-il ?
+- [ ] (S9) Mon parcours, racine allégée, au téléphone : la longueur et l'ordre des cartes (le défi et le niveau ont descendu d'une carte). Pour « j'ai arrêté », la carte « Mon carnet de suivi » n'arrive qu'après la longue frise « Mes repères » (vers 1 550 px à 360 × 640) : « juste sous le repère de l'objectif » est-il tenu ?
+- [ ] (S9) « Noter une cigarette » et « Mon carnet de suivi » : un geste de moins pour noter, la longueur des deux écrans ; l'accusé « C'est noté : la cigarette est dans votre carnet. » à l'arrivée ; la phrase après un écart pour qui a arrêté, moins remarquée parmi les cartes d'Aujourd'hui.
+- [ ] (S18) « Noter une cigarette » ouvert depuis Aujourd'hui : l'onglet « Mon parcours » est surligné dans la barre (le bouton d'Aujourd'hui y emmène, et « Retour » ramène à Aujourd'hui). Gênant ?
+- [ ] (S9) Phrase de l'écran « Noter une cigarette » quand l'appareil refuse l'écriture : « Cette cigarette n'a pas pu être enregistrée sur cet appareil : elle reste dans votre carnet jusqu'à ce que vous fermiez l'app. » (texte neuf) : claire, sans alarmer ?
+- [ ] (S10) Favoris : l'étoile se trouve-t-elle (sur la carte de l'outil dans une situation, dans la barre de l'outil ouvert) ? Libellés neufs : « Mes favoris », « Ajouter aux favoris » / « Retirer des favoris », les deux phrases d'annonce (ajout, retrait), la phrase de stockage refusé.
+- [ ] (S10) Mode envie (« J'ai une envie de fumer ») : « Mes favoris » en tête, sous le curseur, gêne-t-il l'accès aux situations ? À 360 × 640 avec deux favoris, les premières situations arrivent au bord du pli (y = 562 pour 576 visibles).
+- [ ] (S11) Les sept fiches, dans Comprendre → « Les fiches » : chaque dessin dit-il sa fiche, l'ensemble tient-il à côté des dossiers ? À regarder : « Un sommeil perturbé » (quatre nuits sous une loupe), « Un moment précis », et la vignette de « Quand faire le point » (la plus chargée à 44 px).
+- [ ] (S18) « Un sommeil perturbé » : le dessin repart d'une image vide (environ 0,4 s) à chaque cycle de 9 s avant de se recomposer. Gênant, ou naturel ?
+- [ ] (S12) Les six sections du protocole : chaque dessin dit-il sa section sans suggérer une dose ? « Observer », « Ajuster » (une balance, une flamme d'un côté, un patch de l'autre : se lit-elle comme un dosage ?), « Idées fausses » (bulle claire et fil démêlé en image fixe ; la coche verte peut-elle sembler valider l'idée fausse ?).
+- [ ] (S15) Les douze reprises (A3, B1, B3, B4, D1, D3, F3, F4, F6, F7, Respirer, 4D) : chacune corrige-t-elle la remarque de Thibault ; sous « réduire les animations », chacune est-elle immobile et lisible ?
+- [ ] (S18) « Ce que l'arrêt répare », écrans D1 et D3 sous « réduire les animations » : l'image fixe de D1 montre des organes roses en bonne santé alors que l'écran dit que le tabac les abîme (le voile gris n'existe qu'en mouvement) ; D1 et D3 fixes se ressemblent presque. À juger.
+- [ ] (S15) Respirer (cercle qui ralentit en fin de souffle) et 4D (cercle plus grand, « Inspirez… » / « Expirez… » toutes les 5 s) : plus lisibles, ou trop discrets ? Sous « réduire les animations », les mots seuls guident-ils assez ?
+- [ ] (S16) « Et le poids ? » (huit écrans, neuf pour qui diminue) : les dessins disent-ils leur écran, le dossier tient-il à côté des autres ? Le texte de l'écran A5 et la phrase 3 de l'écran A6 (« preuve à compléter ») à relire.
+- [ ] (S17) « La vapoteuse pour arrêter » écran B6 (« Les précautions ») : l'enfant sous l'étagère, et l'image fixe qui ne montre que le placard fermé et son cadenas, disent-ils « hors de portée des enfants » sans suggérer qu'on s'en sert devant eux ?
+- [ ] (S17) « Hypnose, acupuncture et autres » : les points d'interrogation tracés (écrans 1 et 2) disent-ils « pas prouvé » sans dire « ça ne marche pas » ? Écran 4 (C4), l'enfant sous l'étagère : même question que B6.
+- [ ] (S16, S17) Comprendre → « Les dossiers » : sept tuiles, la septième (« Hypnose, acupuncture et autres », titre sur trois lignes) seule sur la dernière rangée ; les trois vignettes neuves se lisent-elles ?
+
 ## Défauts de la revue des outils soldés (2026-12-13, hors plan)
 
 À l'écran : Respirer jusqu'au bout, « Noter une cigarette » d'Aujourd'hui, « Ouvrir mon carnet » du journal, la carte « Traiter le manque — les substituts », Mes données. N1 joué à 360 px (Respirer compté après « J'ai terminé », arrivée au titre du carnet, renvoi vers « Mes substituts »).

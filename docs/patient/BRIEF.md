@@ -11,15 +11,64 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   ce qui a été vu ensemble ;
 - **être remise à un patient jamais vu** par un autre soignant : elle doit se comprendre seule.
 
-## Ce qu'elle fait aujourd'hui (fin du lot L4)
+## Ce qu'elle fait aujourd'hui (fin du plan P12)
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
 - Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, la carte du compagnon, une
   question à la fois) · **Comprendre** (les substituts, le protocole « Bien utiliser mes substituts »,
-  toutes les fiches du compagnon) · **Mes outils** (les situations et leurs outils, « Mes motivations »,
-  un bloc « Pour vous ») · **Mon parcours** (le carnet, « Mon profil », « Mes données », « À propos »).
-- **Le protocole « Bien utiliser mes substituts »** (L2), six écrans dans Comprendre : pourquoi
+  toutes les fiches du compagnon, les dossiers) · **Mes outils** (les situations et leurs outils,
+  « Mes favoris », « Mes motivations », un bloc « Pour vous ») · **Mon parcours** (l'objectif, les
+  premiers pas, le défi, le niveau, l'entrée vers le carnet, « Mon profil », « Mes données »,
+  « À propos »).
+- **La première ouverture** : sur un appareil neuf, une présentation de six écrans, plein écran (ni
+  « Passer », ni barre des espaces ; « Précédent » et « Suivant » en bas, « Précédent » absent du
+  premier). L'écran 5 dit où trouver de l'aide (3114, 15, 112 et 39 89, en liens d'appel). Le sixième,
+  « Où en êtes-vous ? », propose les trois objectifs et « Plus tard » ; un objectif ouvre sur place sa
+  question de suite (la date, ou le chiffre), puis l'app s'ouvre sur Aujourd'hui avec la phrase de
+  renvoi de l'objectif choisi ; « Plus tard » y mène avec sa propre phrase. Elle ne revient pas aux
+  ouvertures suivantes, mais **revient après « Tout effacer »** (l'appareil est comme neuf). En bas
+  d'« À propos », « Revoir la présentation » la rouvre en cinq écrans, avec « Fermer », sans l'écran de
+  l'objectif et sans toucher à ce qui est gardé. Un appareil qui avait déjà des données ne la voit pas.
+- **Comment débuter** : après le premier choix d'objectif, Aujourd'hui porte une carte « Pour bien
+  commencer » avec trois premiers pas propres à l'objectif (« je prépare », « je diminue », « j'ai
+  arrêté »), chacun ouvrant l'écran qu'il nomme (Mon objectif, un outil, un dossier, une section du
+  protocole). « Ranger dans Mon parcours » retire la carte d'Aujourd'hui (« C'est rangé : vos premiers
+  pas restent dans Mon parcours. ») ; les pas restent dans Mon parcours, à la ligne « Mes premiers
+  pas », qui les déplie sur place, juste au-dessus du défi. Changer d'objectif propose ceux du nouvel
+  objectif ; qui avait déjà un objectif avant ce plan n'a pas de carte. Pour « je prépare », choisir
+  la date marque le premier pas fait, et le défi « Choisir ma date d'arrêt » (proposé tant qu'aucune
+  date n'est choisie) se compte fait dès qu'elle l'est.
+- **Mon parcours allégé et ses deux écrans** : la racine descend de haut en bas — Mon profil et Mes
+  données · « Changer d'objectif › » · le repère de l'objectif · la carte « Mon carnet de suivi » (le
+  nombre de cigarettes notées sur sept jours glissants, dès une seule ; « Noter une cigarette » ;
+  « Voir mon carnet › ») · « Mes premiers pas › » · le défi · le niveau et le compagnon · les envies
+  traversées et « Mes victoires » · le choix des repères · « Ce que j'ai remarqué » · « À propos ». Le
+  carnet entier ne vit plus dans la racine.
+  - **« Noter une cigarette »**, écran à part, ouvert par Aujourd'hui, par la carte et par le carnet :
+    « ‹ Retour » (rien n'est noté), la saisie préremplie à maintenant (date et heure, contexte,
+    ressenti), « Ajouter » et « Annuler », la mention de confidentialité. Après « Ajouter », retour
+    d'où l'on vient avec « C'est noté : la cigarette est dans votre carnet. » ; pour qui a arrêté, une
+    cigarette notée un jour après la date d'arrêt, la première de ce jour, dit en plus la phrase
+    validée sur l'écart, avec « Lire « Un écart après l'arrêt » ›». Si l'appareil refuse l'écriture,
+    l'écran reste, le dit, et la cigarette vit en mémoire le temps de la séance.
+  - **« Mon carnet de suivi »**, écran à part : « ‹ Retour », la phrase du carnet, la confidentialité,
+    les tendances des sept derniers jours (dès cinq saisies), « Noter une cigarette », l'historique avec
+    « Effacer le carnet » (confirmé), « Modifier » sur place sous l'entrée. L'outil « Une semaine
+    d'observation » y mène par « Ouvrir mon carnet ».
+- **Les favoris** : une étoile marque un outil, sur sa carte dans l'écran d'une situation et dans la
+  barre de l'outil ouvert (« Ajouter aux favoris » / « Retirer des favoris », mêmes états aux deux
+  endroits). Marquer n'est pas essayer : cela ne compte pas comme un outil. Dans Mes outils, « Mes
+  favoris » se tient sous le titre « Agir face à une situation », dans l'ordre du marquage ; sans
+  favori, rien ne s'affiche. En mode envie (« J'ai une envie de fumer »), il passe **en tête, sous le
+  curseur**, déplié, avant « Pour vous » et les situations. Un outil que « Pour vous » propose reste
+  dans « Pour vous » et n'est pas répété dans « Mes favoris » ; « Pour vous » ne lit pas les favoris,
+  seulement les réponses aux questionnaires de « Se comprendre » (jamais un score, ni le carnet).
+  Les favoris sont gardés sur le téléphone, sauvegardés, restaurés et effacés avec le reste ; stockage
+  refusé : une phrase le dit. Revers connus : à 360 px, un titre long se termine par « … » dans la
+  barre de l'outil, et dès deux favoris les situations passent sous le pli en mode envie.
+- **Le protocole « Bien utiliser mes substituts »** (L2), six écrans dans Comprendre, **chacun avec son
+  dessin** (animé d'un mouvement léger, une image fixe sous « réduire les animations ») : pourquoi
   associer deux formes ; reconnaître un manque ou un excès de nicotine (les listes de la HAS, jamais un
   signe seul comme preuve) ; ajuster ; ce qui se passe dans la durée (une cigarette, la durée, diminuer,
   reprendre) ; les limites (quand demander conseil, médicaments dont l'effet change à l'arrêt, signes
@@ -31,8 +80,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches,
   outils ou dossiers, choisis par des règles (réponses de L1, confiance, heure des cigarettes notées sur
   sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
-  restent toutes lisibles dans Comprendre, pour tout le monde.
-- **Quatre dossiers à lire** (L4), sous « Les dossiers » dans Comprendre. Chacun est un court récit
+  restent toutes lisibles dans Comprendre, pour tout le monde ; chacune porte **son dessin** en tête
+  de l'écran et en vignette dans la liste « Les fiches » (SVG en aplats doux, animé d'un mouvement
+  léger, cycle de 9 s ; image fixe sous « réduire les animations »).
+- **Sept dossiers à lire** (L4, puis P12), sous « Les dossiers » dans Comprendre. Chacun est un court récit
   illustré et animé, lu **un écran à la fois** (« Précédent » / « Suivant », le retour du téléphone
   recule d'un écran), sans vidéo ni lien externe ; avec « réduire les animations » activé sur le
   téléphone, les dessins s'arrêtent sur leur image finale, lisible. Les titres définitifs :
@@ -45,7 +96,19 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
     l'app : voir « Points ouverts » en fin de document) ; pour qui a arrêté, un bouton « Mes repères » ouvre la frise de Mon parcours ;
   - **« Un écart, et après ? »** (sept écrans, huit pour qui diminue, qui commence par « Si vous
     diminuez ») : une cigarette après l'arrêt n'est ni un échec ni un retour à zéro. Le dossier ne lit
-    ni le carnet ni la date d'arrêt.
+    ni le carnet ni la date d'arrêt ;
+  - **« Et le poids ? »** (huit écrans, neuf pour qui diminue, qui commence par « Si vous diminuez » :
+    les études ne disent pas ce qui se passe pour le poids quand on diminue ; quiz de quatre questions) :
+    la prise de poids est fréquente, pas obligatoire, et surtout dans les premiers mois ; mieux vaut
+    des repas réguliers qu'un régime strict pendant l'arrêt ; fumer n'est pas une façon sûre de la
+    contrôler ; quand en parler à un médecin ;
+  - **« La vapoteuse pour arrêter »** (huit écrans, quiz de quatre) : pour qui, ce qu'elle apporte
+    pour arrêter, l'usage simultané avec la cigarette, bien l'utiliser, les précautions (enfants,
+    liquide), puis l'arrêter à son tour ; se faire aider ;
+  - **« Hypnose, acupuncture et autres »** (sept écrans, quiz de quatre) : l'hypnose, l'acupuncture, l'auriculothérapie
+    et le laser, les huiles essentielles et les plantes : leur efficacité pour arrêter n'est pas prouvée
+    (« pas prouvé » ne veut pas dire inefficace) ; ce qui a fait ses preuves ; comment essayer sans
+    promesse de résultat ; se faire aider.
 - **Un quiz, si l'on veut** : à la fin de chaque dossier, « Un quiz, si vous voulez » (ou « Plus tard »).
   Une question par écran ; un choix qui n'est pas le bon se grise et dit pourquoi, on peut en prendre un
   autre ; le bon choix ouvre « Question suivante » ou « Terminer ». **Aucune note, aucun total, aucun
@@ -56,8 +119,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   sauvegarde de « Mes données », sont remplacées par une restauration et disparaissent avec « Tout effacer ».
 - **Dossiers mis en avant** : dans Comprendre, un bloc « Pour vous » en tête (les dossiers seuls, sans
   phrase) ; sur Aujourd'hui, la carte « À lire aujourd'hui » peut porter un dossier, marqué « Dossier ».
-  Règle : l'app ne dit **jamais pourquoi** un dossier est proposé, et **rien n'est retiré** — les quatre
-  tuiles restent toutes dans Comprendre. Un dossier lu jusqu'au bout quitte le bloc et la carte, et reste
+  Règle : l'app ne dit **jamais pourquoi** un dossier est proposé, et **rien n'est retiré** — les sept
+  tuiles restent toutes dans Comprendre (la septième seule sur sa rangée). Les trois derniers ne
+  sont pas encore proposés par « Pour vous » ni « À lire aujourd'hui » (voir « Pas encore »). Un dossier lu jusqu'au bout quitte le bloc et la carte, et reste
   parmi les tuiles. Mon profil ne mentionne pas les dossiers (il ne propose que des outils).
 - **Les outils, refaits pour le téléphone** : les outils de Mes outils s'ouvrent dans un cadre commun,
   une barre haute (« ‹ Retour » et le titre) et un pied fixe « ✓ J'ai terminé » (« L'outil compte dans Mon
@@ -66,6 +130,16 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   « Points ouverts » en fin de document).
 - **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
   aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
+- **Animations reprises** (P12) : douze dessins animés redessinés d'après les remarques de Thibault, avec
+  l'ordre de ce qui bouge revu (« Pourquoi c'est si dur » : la jauge du manque ; « Nicotine et fumée » :
+  le cerveau et la fumée, la boîte, les serrures qui s'ajoutent ; « Ce que l'arrêt répare » : la
+  silhouette ; « Un écart, et après ? » : le pas de côté, le patch, les tentatives, la main). Dans l'app
+  seulement : le cercle de « Respirer » ralentit en fin de souffle (`ease-in-out`), et le cercle de
+  « Se détendre » du « 4D » est plus grand, avec « Inspirez… » / « Expirez… » toutes les 5 s. Sous
+  « réduire les animations », chaque dessin est une image fixe lisible ; les deux cercles s'arrêtent
+  et les mots guident seuls. La consultation garde le rendu d'avant, à l'octet près. Les dessins des
+  dossiers sont dans `src/patient/dossiers/illustrations/`, ceux des fiches et du protocole dans
+  `src/patient/illustrations/`.
 - **À propos** : trois phrases, repliées en bas de Mon parcours. L'app s'y dit d'information et
   d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone.
 - **Se comprendre** : trois questionnaires (dépendance CDS-12, raisons de fumer de Horn, motivation Q-MAT),
@@ -90,6 +164,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - Pas de vidéo : les dossiers sont des récits illustrés et animés intégrés, sans fichier ni lien externe.
 - Pas de réseau, pas de compte, rien ne quitte l'appareil.
 - Pas de balance décisionnelle (R9).
+- **Pas encore** : « Pour vous » et « À lire aujourd'hui » ne proposent pas les trois derniers dossiers
+  (leurs règles restent à écrire et à relire) ; les liens de « Et le poids ? » (A3, A6) et de « Hypnose,
+  acupuncture et autres » (C5) vers un outil ne sont pas câblés ; deux points de « Et le poids ? »
+  portent « preuve à compléter ».
 - Le profil issu des questionnaires **suggère sans jamais imposer** : rien n'est verrouillé, aucun
   parcours fermé.
 - **Ce que L1 n'affiche jamais** : un palier ou une catégorie de dépendance ou de motivation, un
@@ -398,160 +476,16 @@ niveaux et points jamais retirés, indicateurs de l'accueil choisis par la perso
 facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus :
 `docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md` (elle seule fait foi).
 
-Maquette du plan P12 (ouverture, Mon parcours, favoris) : https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW
-· source `design/maquettes/premier-lancement.html` · choix de Thibault : faits le 2026-12-13 (arrêt
-de la vague 2 du plan P12) ; texte recopié depuis la maquette : `docs/patient/choix-maquettes-p12.md`
-(commit `a10c317`). Planche par planche : **1**, B (cinq écrans), « Précédent » et « Suivant » en
-bas, après « Tout effacer » la présentation revient (l'appareil est comme neuf), « Revoir la
-présentation » en bas d'« À propos » — remarque : « remplacer « idées de mort » par « idées
-noires » » · **2**, A (la présentation se termine sur « Où en êtes-vous ? ») · **3**, A (une carte
-sur Aujourd'hui avec les trois pas), une ligne « Mes premiers pas » au-dessus du défi dans Mon
-parcours, la carte quitte Aujourd'hui quand la personne la range · **4**, A (carnet résumé juste sous
-le repère de l'objectif), en carte avec le chiffre des sept derniers jours et « Noter » · **5**, A
-(retour d'où l'on vient, avec « C'est noté ») · **6**, A (tendances, puis « Noter », puis
-l'historique) · **7**, C (étoile sur la carte et dans la barre), c (en mode envie, en tête, juste
-sous le curseur), « Une fois » — coché « un favori quitte « Pour vous » », mais retenu selon la
-remarque, sur réponse de Thibault le 2026-12-13 : l'outil proposé dans « Pour vous » ne s'affiche pas
-dans « Mes favoris » —, avec une question (bloc « Favoris », ci-dessous). Planches 1 à 3 écrites pour le code dans
-`docs/patient/premier-lancement.md`, §G « Forme arrêtée » ; planches 4 à 7 ci-dessous.
-
-Maquette du plan P12 (animations à reprendre, style des illustrations) :
-https://claude.ai/artifact/FcVnqv3QDjvn4we27JMKv2 · source `design/maquettes/animations-illustrations.html`
-(lien pris au bilan de `plans/P12/S5.md`) · choix de Thibault : faits le 2026-12-13 (arrêt de la
-vague 2 du plan P12), même texte recopié (`docs/patient/choix-maquettes-p12.md`). Planche 1 : dix
-animations cochées « à reprendre » sur 33 ; planche 2 : les quatre propositions prises ; planche 3 :
-A sur les trois questions ; planche 4 : A (SVG en aplats doux), sur la fiche et en vignette, animée,
-une par section ; planche 5 : aucune correction. Écrits pour le code dans les blocs « Animations à
-reprendre » et « Illustrations », ci-dessous.
-
-Les quatre blocs qui suivent se codent tels quels. Les mots que la maquette montrait sur les
-variantes retenues, marqués « texte provisoire » sur la planche, sont repris mot pour mot (choisis
-sans remarque) et notés **(mot de la maquette)** : ils se jugent à l'écran, en fin de plan (S18).
-
-**En attente (P12)** — rien de ceci ne se tranche par défaut :
-1. *Tranché le 2026-12-13* (favori et « Pour vous ») : « Pour vous » garde l'outil — bloc
-   « Favoris », « Doublon avec « Pour vous » ». Ne bloque plus S10.
-2. *Tranché le 2026-12-13* (A1 coché sans remarque) : réponse de Thibault (question de P12/S15),
-   citée : « A1 : dis ce qui gêne si tu veux, sinon elle reste telle quelle ». Aucune gêne dite : A1
-   reste tel quel. Ne bloque plus S15.
-3. *Tranché le 2026-12-13* (remarques sur le dessin : A3, B1, B3, D1, D3, F4, F6, F7) : réponse de
-   Thibault (question de P12/S15, option 1), citée : « redessiner et reprendre le mouvement ». S15
-   redessine ce que les remarques nomment et revoit l'ordre de ce qui bouge ; les quatre dessins des
-   dossiers entrent dans sa zone. Ne bloque plus S15.
-4. **Les défauts cochés** (rythme · fluidité · sens) de chaque animation **ne sont pas dans le texte
-   recopié**, seulement les remarques. S15 reprend d'après la remarque ; ne bloque pas, sauf A1
-   (point 2).
-
-*Mon parcours allégé* (planches 4 à 6 ; codé par S9) :
-- **Ordre des blocs de la racine** (planche 4, A), de haut en bas : Mon profil · Mes données ;
-  « Changer d'objectif › » ; le repère de l'objectif (date, chiffres) ; **l'entrée « Mon carnet de
-  suivi »** (neuve) ; **la ligne « Mes premiers pas › »** (neuve, codée par S14) ; le défi ; le niveau
-  et le compagnon ; les envies traversées et « Mes victoires » ; « Ce que je veux voir en ouvrant
-  l'app » (repères à épingler) ; « Ce que j'ai remarqué » (s'il y a des phrases) ; « À propos ». Le
-  carnet entier quitte la racine pour son écran. Revers accepté : le défi et le niveau descendent
-  d'une carte ; pour qui a arrêté, le chiffre des cigarettes notées est la deuxième chose vue.
-- **L'entrée vers le carnet : une carte** (planche 4, sous-question) — le titre « Mon carnet de
-  suivi », le nombre de cigarettes notées sur les sept derniers jours (dès une seule), dessous
-  « consommations notées ces 7 derniers jours » (mot de la maquette), puis « + Noter une cigarette »
-  (ouvre l'écran « Noter une cigarette ») et « Voir mon carnet › » (ouvre l'écran du carnet). Sans
-  aucune cigarette notée : « Aucune cigarette notée ces 7 derniers jours. » (mot de la maquette).
-- **« Noter une cigarette », un écran à part** (planche 5) : le bouton d'Aujourd'hui l'ouvre
-  directement, de même que « Noter » du carnet et de l'entrée ci-dessus. L'écran : « ← Retour »
-  (ramène d'où l'on vient, sans rien noter), le titre « Noter une cigarette », la saisie du carnet
-  préremplie à maintenant (date et heure, contexte, ressenti), « + Ajouter » et « ✕ Annuler », la
-  mention de confidentialité. **Ce qui suit « Ajouter »** (A) : retour d'où l'on vient, avec une
-  ligne « C'est noté : la cigarette est dans votre carnet. » (mot de la maquette) qui vit le temps de
-  l'écran ; depuis le carnet, retour au carnet, l'entrée neuve en tête de l'historique. Pour qui a
-  arrêté, la phrase après un écart (texte validé, au plus une fois par jour) arrive sur l'écran
-  d'arrivée, avec « Lire « Un écart après l'arrêt » › ». Rien ne change à ce qui est gardé. Revers
-  accepté : la phrase après un écart se remarque moins parmi les cartes de l'écran d'arrivée.
-- **« Mon carnet de suivi », un écran à part** (planche 6, A, l'ordre d'aujourd'hui) : « ← Retour »,
-  le titre, la phrase du carnet, la mention de confidentialité, les tendances des sept derniers
-  jours, « + Noter une cigarette » (ouvre l'écran ci-dessus), l'en-tête « Historique » avec
-  « Effacer le carnet » (qui demande confirmation, comme aujourd'hui), puis les entrées. « Ouvrir mon
-  carnet » (outil « Une semaine d'observation ») y mène. Textes : ceux du code.
-- **Rappel — « Modifier » se fait sur place, dans le carnet** (acquis) : le crayon d'une entrée ouvre
-  le formulaire sous elle, sans quitter l'écran (« Modifier l'entrée », les trois champs,
-  « + Enregistrer », « ✕ Annuler ») ; une seule entrée ouverte à la fois.
-- Remarques sur les planches 4 à 6 : aucune.
-
-*Favoris* (planche 7 ; codé par S10) :
-- **Où se marque un favori : les deux** (C) — une étoile sur la carte de l'outil, dans l'écran d'une
-  situation, à côté du titre ; et une étoile dans la barre de l'outil ouvert (« ‹ Retour », le titre,
-  l'étoile). Étoile vide : « Ajouter aux favoris » ; pleine : « Retirer des favoris ». Les deux
-  étoiles disent toujours la même chose. Revers accepté : dans la barre, à 360 px, un titre long se
-  termine par « … ». Marquer un favori ne compte pas comme un outil essayé (acquis).
-- **La liste, hors envie** : sous le titre « Agir face à une situation », au-dessus de « Quelle
-  situation vous donne le plus envie de fumer ? », un bloc « Mes favoris », une ligne par favori dans
-  l'ordre où ils ont été marqués ; l'étoile pleine de la ligne le retire ; sans aucun favori, rien ne
-  s'affiche à cette place. Un favori ouvre l'outil directement, comme « Pour vous » ; « Retour »
-  ramène à la racine. Les favoris sont gardés sur le téléphone, sauvegardés, restaurés et effacés
-  avec le reste.
-- **En mode envie** (arrivée par « J'ai une envie de fumer ») : **c**, les favoris **en tête, juste
-  sous le curseur**, dépliés, avant « Pour vous » (replié en une ligne, comme aujourd'hui) et avant
-  le titre et les situations. Revers accepté : la racine n'a plus le même ordre en envie et hors
-  envie ; les situations passent sous le pli dès deux favoris avec une raison affichée.
-- **Doublon avec « Pour vous » : l'outil reste dans « Pour vous » et ne s'affiche pas dans « Mes
-  favoris »** (tranché le 2026-12-13). Choix coché : « Une fois : un favori quitte « Pour vous » ».
-  Remarque de Thibault, citée : « un favori n'apparaît pas dans les favoris s'il est déjà dans « Pour
-  vous » ». Les deux se contredisaient ; réponse de Thibault (question de P12/S7, option 2),
-  citée : « un outil proposé dans « Pour vous » ne s'affiche pas dans « Mes favoris » (« Pour vous »
-  est au-dessus des favoris) ». Pour le code : « Pour vous » se calcule comme aujourd'hui, sans lire
-  les favoris ; « Mes favoris » montre les favoris **moins** ceux que « Pour vous » propose à ce
-  moment, dans l'ordre où ils ont été marqués — un favori que « Pour vous » ne propose plus y reprend
-  sa place. Règle valable hors envie et en mode envie. Si tous les favoris sont proposés dans « Pour
-  vous », le bloc « Mes favoris » ne s'affiche pas (même règle que sans aucun favori). Revers
-  acceptés (option 2) : « Mes favoris » ne montre pas tous les favoris ; en mode envie, où les
-  favoris sont en tête et « Pour vous » replié, un tel outil passe à deux appuis.
-- **Question de Thibault**, citée : « qu'est-ce qui alimente « Pour vous » ? » — **ce que fait le code
-  aujourd'hui** : « Pour vous », en tête de Mes outils, montre les outils liés à une observation
-  tirée des réponses aux questionnaires de « Se comprendre » (CDS-12, Horn, Q-MAT), qu'ils soient
-  passés en entier ou répondus une question à la fois ; jamais d'un score
-  (`observations` et `outilsMisEnAvant`, `src/patient/tests/moteur.ts` ; filtre dans
-  `src/patient/situations/PatientSituations.tsx`). Sans réponse, il est vide. Il ne lit ni le
-  carnet ni les outils déjà faits.
-
-*Animations à reprendre* (maquette de S5, planches 1 à 3 ; codé par S15). Treize lignes : les dix
-cochées en planche 1, plus F3, « Respirer » et le « 4D », repris par leur proposition de planche 2.
-Les dessins des dossiers vivent dans `src/patient/dossiers/illustrations/` — images clés dans
-`illustrations.module.css`, dessins dans `pourquoiSiDur.tsx` (A), `nicotineEtFumee.tsx` (B),
-`risquesEtBenefices.tsx` (D), `fauxPasEtRechute.tsx` (F). Défaut coché : absent du texte recopié
-pour toutes (En attente, point 4). Remarques citées telles que recopiées.
-
-| Code | Animation (écran) | Fichier, images clés | Remarque de Thibault | Proposition retenue |
-| --- | --- | --- | --- | --- |
-| A1 | « Ce n'est pas une question de volonté » (« Pourquoi c'est si dur », écran 1) | `pourquoiSiDur.tsx` · `psdA1B1` à `psdA1B3` | aucune transmise — En attente, point 2 | — |
-| A3 | « Le corps réclame : le manque » (écran 3) | `pourquoiSiDur.tsx` · `psdA3Jauge`, `psdA3P1` à `psdA3P4`, `psdA3Main` | « la jauge ressemble à une cigarette, icône rose en dernier pas clair » | — |
-| B1 | « Deux rôles différents » (« Nicotine et fumée », écran 1) | `nicotineEtFumee.tsx` · `nefB1Cle`, `nefB1Nuage` | « le cerveau ne ressemble pas à un cerveau ; effet délétère de la fumée sur le cœur pas compris » | — |
-| B3 | « La nicotine n'est pas anodine pour autant » (écran 3) | `nicotineEtFumee.tsx` · `nefB3Cle`, `nefB3Coeur`, `nefB3Battements`, `nefB3Boite`, `nefB3Couvercle` | « boîte qui se ferme et se range pas comprise » | — |
-| B4 | « Pourquoi la cigarette accroche autant » (écran 4) | `nicotineEtFumee.tsx` · `nefB4Cle`, `nefB4Neuve` | « serrures à étapes croissantes à illustrer » | **oui** : les clés descendent jusqu'aux serrures (deux salves plus lentes, la nouvelle serrure au même moment, image finale inchangée ; images clés `propB4Cle` de la planche 2) |
-| D1 | « Ce que fait le tabac » (« Ce que l'arrêt répare », écran 1) | `risquesEtBenefices.tsx` · `rebD1Poumons`, `rebD1Vaisseaux`, `rebD1Coeur` | « silhouette du corps à refaire » (D1 et D3) | — |
-| D3 | « Il n'est jamais trop tard » (écran 2) | `risquesEtBenefices.tsx` · `rebD3Poumons`, `rebD3Coeur` | « silhouette du corps à refaire » (D1 et D3) | — |
-| F3 | « Repartir tout de suite » (« Un écart, et après ? », écran 4) | `fauxPasEtRechute.tsx` · `fprF3Marcheur` | — (non cochée en planche 1) | **oui** : elle trébuche, se rattrape, repart (même durée, même fin ; images clés `propF3` de la planche 2) |
-| F4 | « Garder son traitement » (écran 5) | `fauxPasEtRechute.tsx` · `fprF4Flamme`, `fprF4Bulle` | « le patch ressemble à un pansement » | — |
-| F6 | « Plusieurs tentatives » (écran 7) | `fauxPasEtRechute.tsx` · `fprF6S1` à `fprF6S3` | « les chemins ressemblent à des cigarettes ; les pierres dans un sac pas claires » | — |
-| F7 | « De l'aide, tout de suite » (écran 8) | `fauxPasEtRechute.tsx` · `fprF7Main` | « la main pas comprise » | — |
-| Respirer | « Respirer pour redescendre » : le cercle guidé (Mes outils) | `src/components/RespirationGuidee.tsx` (transition du cercle) — **partagé avec la consultation** | — | **oui** : il ralentit en fin de souffle (courbe `ease-in-out` au lieu de `linear` ; durées, tailles et rythmes inchangés) ; dans l'app seulement |
-| 4D | « 4D » : le cercle de « Se détendre » (Mes outils, « Laisser passer la vague — les 4D ») | `src/features/tabac/boite-a-outils/VagueCraving.module.css` (`etp-breathe-outil`) — **partagé avec la consultation** | — | **oui** : un cercle un tiers plus grand, même mouvement et même durée (10 s), et sous lui le mot de la phase (« Inspirez… », « Expirez… », repris de « Respirer ») à la place de la consigne fixe ; dans l'app seulement |
-
-**Sous « réduire les animations »** (planche 3, A sur les trois questions) : le cercle du « 4D »
-immobile, et les mots « Inspirez… / Expirez… » qui alternent toutes les 5 s ; le cercle de
-« Respirer » immobile, les mots « Inspirez… / Expirez… » guident seuls (plus de saut de taille à
-chaque phase) ; le point de la vague du « 4D » continue d'avancer (c'est le décompte de l'exercice).
-Les dessins des dossiers et le compagnon gardent leur règle (image finale fixe). Remarques sur les
-planches 2 et 3 : aucune.
-
-*Illustrations* (maquette de S5, planches 4 et 5 ; codé par S11 et S12) :
-- **Style : A, SVG en aplats doux**, le style des dossiers (surfaces pleines, sans contour ni
-  dégradé, teintes de l'app).
-- **Où** : sur l'écran de la fiche **et en vignette dans la liste** des fiches (sous-question 1).
-- **Mouvement** : **animée, d'un mouvement léger** (comme les dossiers, cycle de 9 s) (sous-question
-  2) ; sous « réduire les animations », une image fixe qui dit la même chose (règle des dossiers).
-- **« Bien utiliser mes substituts »** : **une illustration par section, six** (sous-question 3).
-- **Les treize sujets** (planche 5) : **aucune correction** ; les idées de la planche 5 valent telles
-  quelles.
-- **Images (PNG)** : non retenues ; aucune image à fournir, rien à déposer dans
-  `public/illustrations/tabac/`. S11 et S12 dessinent en SVG.
+**Le plan P12 (ouverture, Mon parcours, favoris, animations, illustrations, dossiers neufs) est codé
+et joué à l'écran** : ce qu'il livre est décrit plus haut, « Ce qu'elle fait aujourd'hui ». Sources :
+maquette de l'ouverture, de Mon parcours et des favoris
+(https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW, `design/maquettes/premier-lancement.html`) ;
+maquette des animations et des illustrations (https://claude.ai/artifact/FcVnqv3QDjvn4we27JMKv2,
+`design/maquettes/animations-illustrations.html`) ; choix de Thibault du 2026-12-13, recopiés dans
+`docs/patient/choix-maquettes-p12.md` ; textes de la présentation et des premiers pas :
+`docs/patient/premier-lancement.md` §G ; dossiers neufs : `docs/patient/L4-apprendre.md`. Les mots que
+la maquette montrait « provisoires » sont ceux de l'app, marqués `à revalider (Thibault)` dans le code :
+ils se jugent à l'écran (`docs/patient/VALIDATION.md`).
 
 ## Points ouverts
 
@@ -568,11 +502,9 @@ planches 2 et 3 : aucune.
     et l'écran « Et si je diminue ? » ne sont pas codés ; la question « Marc » du quiz non plus. Les deux
     phrases sur la diminution sont refusées par le contrôle de contenu commun (motif « cigarettes par
     jour ») : trois issues posées à Thibault (resserrer la règle, réécrire les phrases, ou s'en passer) ;
-  - **Respirer** : l'outil se ferme sans compter dans Mon parcours et n'a pas de « J'ai terminé » (il faut
-    une option du composant partagé de la consultation, hors de la zone du plan) ; son rythme par défaut
-    (5 s / 5 s) ne dit pas le même rythme que les textes (4-7-8) ;
-  - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à l'écran ;
-  - trois rattachements de la revue d'outils ne sont pas codés : fin de Respirer, journal vers carnet,
-    substituts vers le guide.
+  - **Respirer** : son rythme par défaut (5 s / 5 s) ne dit pas le même rythme que les textes
+    (4-7-8) ; à trancher (D25) ;
+  - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à
+    l'écran.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

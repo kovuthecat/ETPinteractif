@@ -120,25 +120,23 @@ installable et hors-ligne, atteinte par QR ; quatre espaces (Aujourd'hui · Comp
 Mon parcours) et « Mes données » (sauvegarde, restauration, effacement). Contenu générique via
 `src/content/tabac/` (source unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`.
 Lot L1 « Se comprendre » (CDS-12, test de Horn, Q-MAT) : `src/patient/tests/` (banque d'items, moteur
-pur, magasin des réponses `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon profil »,
-tests passés en entier, dans Mon parcours), `src/patient/questions/` (`QuestionRepartie` : une question
-à la fois, sur Aujourd'hui et en contexte), `src/patient/motivations/` (« Mes motivations », dans Mes
-outils). Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
-Lot L2 « Agir » : le protocole des substituts (`src/content/tabac/modulation.ts`, écrans
-`src/patient/substituts/Protocole.tsx`, dont « Ajuster mon patch » = `TitrationPatch` en variante
-patient) ; le compagnon (`src/patient/compagnon/` : `fiches.ts` les sept fiches, `regles.ts` les cinq
-règles et `proposer`, `Compagnon.tsx` la carte d'Aujourd'hui, `Fiche.tsx` l'écran d'une fiche,
-`aPropos.ts` le bloc « À propos ») ; lecture sûre du carnet : `src/patient/carnet/lireCarnet.ts`.
-Autorité : `docs/patient/L2-agir.md`.
+pur, magasin `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon profil »),
+`src/patient/questions/` (`QuestionRepartie` : une question à la fois, en contexte), `src/patient/motivations/`.
+Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
+Lot L2 « Agir » : protocole des substituts (`src/content/tabac/modulation.ts`, `src/patient/substituts/
+Protocole.tsx`, « Ajuster mon patch » = `TitrationPatch` en variante patient) ; compagnon (`src/patient/
+compagnon/` : `fiches.ts` les sept fiches, `regles.ts` les cinq règles et `proposer`, `Compagnon.tsx`,
+`Fiche.tsx`, `aPropos.ts`) ; lecture sûre du carnet : `carnet/lireCarnet.ts`. Autorité : `docs/patient/L2-agir.md`.
 Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
 - `src/patient/compagnon/` : la carte « À lire aujourd'hui » (fiches et outils proposés, scriptée, sans dessin).
 - `src/patient/monCompagnon/` : le compagnon choisi qui grandit avec les niveaux (P10) — `catalogue.ts`,
   `etat.ts` (clé `etp.patient.compagnon`), `regles.ts` (stade, détails dus et proposés, annonce),
   `dessins/` (SVG des six compagnons), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
   partagé avec `progression/Annonce.tsx` et `progression/CarteNiveau.tsx`), `textes.ts`.
-Lot L4 « Apprendre » (P11) : quatre dossiers illustrés, lus un écran à la fois, avec un quiz facultatif.
+Lot L4 « Apprendre » (P11, P12) : sept dossiers illustrés, lus un écran à la fois, avec un quiz facultatif.
 - `src/content/tabac/dossiers/` : le texte des dossiers (`pourquoi-si-dur.ts`, `nicotine-et-fumee.ts`,
-  `risques-et-benefices.ts`, `faux-pas-et-rechute.ts`, `index.ts` = registre `DOSSIERS`, `types.ts`) et leur
+  `risques-et-benefices.ts`, `faux-pas-et-rechute.ts`, `prise-de-poids.ts`, `vapoteuse.ts`,
+  `methodes-alternatives.ts`, `index.ts` = registre `DOSSIERS`, `types.ts`) et leur
   contrôle de vocabulaire (`controleDossiers.ts` + test : dose, durée d'envie, pronostic, étiquette sur la
   personne…). Contenu partagé, jamais de rendu ; l'identifiant d'un dossier garde son titre de travail.
 - `src/patient/dossiers/` : `ListeDossiers.tsx` (les tuiles de Comprendre), `LecteurDossier.tsx` (un écran à
@@ -147,21 +145,23 @@ Lot L4 « Apprendre » (P11) : quatre dossiers illustrés, lus un écran à la f
   `etp.patient.dossiers` : seuls les dossiers lus jusqu'au dernier écran, avec la date de première lecture ;
   aucune réponse de quiz), `illustrations/` (un fichier de dessins par dossier + `illustrations.module.css`,
   animations coupées par « réduire les animations »), `textes.ts`, `dossiers.module.css`.
-- Suggestions étendues aux dossiers : `src/patient/tests/moteur.ts` (table des règles → dossiers, ordre de
-  la table) et `src/patient/compagnon/regles.ts` (carte « À lire aujourd'hui », étiquette « Dossier »,
-  bloc « Pour vous » de Comprendre) ; Mon profil n'en montre pas.
+- Suggestions de dossiers : `src/patient/tests/moteur.ts` (table règles → dossiers) et
+  `src/patient/compagnon/regles.ts` (carte « À lire aujourd'hui », bloc « Pour vous » de Comprendre).
 - Outils refaits pour l'app (cadre commun barre haute + pied « J'ai terminé », `.portee` / `.cadreOutil` dans
   `src/patient/situations/PatientSituations.module.css`) : variantes pilotées par l'attribut `formeApp`
   (`data-liste`, `data-outil`) ; sans cet attribut, rendu inchangé pour la consultation.
 - Garde-fou de la consultation : `src/features/tabac/boite-a-outils/outils-interactifs/renduConsultation.test.tsx`
-  (+ `__snapshots__/`) fige le HTML de chacune des 13 entrées du registre `OUTILS_INTERACTIFS` tel que la
-  consultation le monte. Il échoue dès qu'un changement fait pour l'app modifie ce que la consultation
-  affiche. Un instantané ne se régénère (`-u`) que pour un texte validé ou un attribut `data-…` posé pour
-  l'app, entrée par entrée.
-Autorité : `docs/patient/L4-apprendre.md` (dossiers, quiz, « 4D », suggestions ; « Forme arrêtée » = ce que
-le code applique). Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une
-suggestion ; le quiz ne retient rien ; les règles de suggestion vivent dans `tests/moteur.ts` et
-`compagnon/regles.ts` seulement.
+  (+ `__snapshots__/`) fige le HTML des 13 entrées de `OUTILS_INTERACTIFS` tel que la consultation le monte ;
+  un instantané ne se régénère (`-u`) que pour un texte validé ou un attribut `data-…` posé pour l'app.
+Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
+- `src/patient/ouverture/` : `Presentation.tsx` (première ouverture, six écrans ; rouverte en cinq depuis
+  « À propos »), `etat.ts` (clés `etp.patient.presentation`, `.premiersPas`), `CartePremiersPas.tsx` +
+  `premiersPas.ts` (« Pour bien commencer », « Mes premiers pas »). Textes : `docs/patient/premier-lancement.md` §G.
+- `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (dessins
+  animés des sept fiches et des six sections du protocole) · `src/patient/carnet/` : écrans « Noter une
+  cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
+Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
+jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
@@ -170,10 +170,9 @@ Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patie
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
-Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; les règles de
-sélection (question suivante, outils mis en avant) vivent dans `tests/moteur.ts` seulement.
-Vigilance L2 : jamais de dose, de marque ni de constat sur la personne (`controleTextes.ts`) ; les
-règles du compagnon vivent dans `compagnon/regles.ts` seulement et ne lisent du carnet que l'heure.
+Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; règles de sélection
+dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de constat sur la personne
+(`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure).
 
 ### Thème diabète
 Rôle : 2e thème, 10 modules opérationnels. Contenu clinique dans `docs/diabete/` (fichier par
