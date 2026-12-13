@@ -20,14 +20,16 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Contrôles de source restants : « nicotinémie relativement constante » sur le PDF de la HAS ; citations françaises à revérifier au navigateur (Tabac Info Service F14, F26, F29, F44/F48 — lues via un outil qui résume) ; refrain du thème (G1 n° 9), à traiter à part · modèle: Sonnet, effort: medium
 - Mineurs de code et de documents de P11 (S1 à S16) → `docs/backlog-revues.md`
 
-## Revue du plan P10 (clos 2026-12-12) — 0 bloquant, backlog versé
-- Mineurs de P10 (2) → `docs/backlog-revues.md`
+## Essai « premier lancement » de l'app patient (2026-12-13) — détail : `docs/patient/essai-premier-lancement-2026-12-13.md`
+- [ ] **R7, bug** : date d'arrêt prévue choisie, mais le défi « Choisir ma date d'arrêt » reste proposé (`ordreDePropositions` ne lit pas l'objectif) ; lui donner aussi un lien vers Mon objectif · modèle: Sonnet, effort: low
+- [ ] **Ouverture et premiers pas (R1, R2)** : parcours qui présente l'app, puis « comment débuter » selon l'objectif (s'appuyer sur les défis existants) → au cadrage de L5 · modèle: Opus, effort: high
+- [ ] **Mon parcours réorganisé (R8, R9)** : « Noter une cigarette » et « Mon carnet de suivi » sur des écrans à part ; remplace l'arrivée au carnet de D29 → maquette puis `/nouveau-plan` · modèle: Opus, effort: medium
+- [ ] **Outils en favoris (R6)** : liste sous « Agir face à une situation » ; où marquer, mode envie, doublon avec « Pour vous » → maquette courte puis session (peut rejoindre le plan précédent) · modèle: Sonnet, effort: medium
+- [ ] **Visuel (R3, R5)** : session dédiée aux animations (lesquelles : à lister avec Thibault ; `prefers-reduced-motion`) ; illustrations des 7 fiches et des 6 sections du protocole (style à choisir sur maquette) · modèle: Opus, effort: medium
+- [ ] **Comprendre enrichi (R4)** : inventaire des dossiers de Tabac Info Service face aux quatre dossiers, sujets absents → `recherche-preuve-etp` puis G1 (reformuler, jamais recopier) · modèle: Opus, effort: high
 
-## Revue du plan P8 (clos 2026-12-12) — 0 bloquant, backlog versé
-- Mineurs de P8 (6) → `docs/backlog-revues.md`
-
-## Revue du plan P7 (clos 2026-12-11) — 0 bloquant, backlog versé
-- Mineurs de P7 (S1 à S15), N1 non joués, textes « à revalider » → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
+## Revues des plans P6 à P10 — mineurs versés (P7 : aussi N1 non joués et textes « à revalider »)
+- → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
 
 ## Revue du plan P5 (clos 2026-12-11) — 0 bloquant, backlog versé
 - [ ] Maquette L3 : CSS et script de copie dupliqués depuis `L3-tenir.html` (`design/maquettes/L3-tenir-etats.html`) ; police Google Fonts (réseau), à ne pas reprendre dans l'app · modèle: Sonnet, effort: low
@@ -47,12 +49,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Backlog — courbes (plan B, après P1)
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
-
-## Revue du plan P6 (clos 2026-12-11) — backlog versé
-- Mineurs de P6 (3) → `docs/backlog-revues.md`
-
-## Revue du plan P9 (clos 2026-12-12) — backlog versé
-- Mineurs de P9 (2) → `docs/backlog-revues.md`
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon) et P11 (« 4D », outils refaits, L4, suggestions) clos → `plans/P11/index.md` ; suite : lot L5 « diffuser » (non cadré)
