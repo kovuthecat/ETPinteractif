@@ -123,6 +123,25 @@
 .tRampe { stroke: var(--ill-or); stroke-width: 5; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .tPoteau { stroke: var(--ill-or); stroke-width: 3.5; }
 
+/* Traits des sections du protocole (S12), mêmes teintes. */
+.tCalme,
+.tVite,
+.tFouillis,
+.tFil,
+.tCoche,
+.tSentier {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tCalme { stroke: var(--ill-cig); stroke-width: 8; }
+.tVite { stroke: var(--ill-bleu-fonce); stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.tFouillis { stroke: var(--ill-encre); stroke-width: 3.5; }
+.tFil { stroke: var(--ill-gris); stroke-width: 4; }
+.tCoche { stroke: var(--ill-fond); stroke-width: 6; }
+.tSentier { stroke: var(--ill-sol); stroke-width: 18; }
+
 /* Points d'appui des mouvements (sans effet sur l'image fixe). */
 .emSoleil,
 .esSoleil,
@@ -146,6 +165,19 @@
 .fpBrasD {
   transform-box: fill-box;
   transform-origin: right center;
+}
+
+.paFlamme,
+.liBras,
+.dtMarcheur {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.ajFleau,
+.idClair {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -251,6 +283,90 @@
 .anime .coP4 { animation: coP4 9s ease-out infinite; }
 .anime .coMarcheur { animation: coMarcheur 9s ease-in-out infinite; }
 .anime .coBras { animation: coBras 9s ease-out infinite; }
+
+/* --- Les six sections de « Bien utiliser mes substituts » (S12), même cycle de 9 s. --- */
+
+/* « Associer deux formes » : la flamme d'envie naît ; la vague rapide de la pastille se trace. */
+@keyframes paFlamme {
+  0%, 12% { opacity: 0; transform: scale(0.3); }
+  26%, 38% { opacity: 1; transform: scale(1.25); }
+  52%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes paVague { 0%, 34% { stroke-dashoffset: 1; } 66%, 100% { stroke-dashoffset: 0; } }
+
+.anime .paFlamme { animation: paFlamme 9s ease-in-out infinite; }
+.anime .paVague { animation: paVague 9s ease-in-out infinite; }
+
+/* « Observer » : la loupe regarde le tas de gauche, celui de droite, puis se pose sur la lune. */
+@keyframes obLoupe {
+  0%, 30% { transform: translateX(-76px); }
+  58%, 66% { transform: translateX(76px); }
+  90%, 100% { transform: translateX(0); }
+}
+
+.anime .obLoupe { animation: obLoupe 9s ease-in-out infinite; }
+
+/* « Ajuster » : la balance penche côté flamme ; un patch arrive de l'autre côté, le fléau se redresse. */
+@keyframes ajFleau {
+  0%, 12% { transform: rotate(-8deg); }
+  50%, 100% { transform: rotate(0deg); }
+}
+@keyframes ajPanG {
+  0%, 12% { transform: translateY(10px); }
+  50%, 100% { transform: translateY(0); }
+}
+@keyframes ajPanD {
+  0%, 12% { transform: translateY(-10px); }
+  50%, 100% { transform: translateY(0); }
+}
+@keyframes ajPetit {
+  0%, 14% { opacity: 0; transform: translate(36px, -34px); }
+  40%, 100% { opacity: 1; transform: translate(0, 0); }
+}
+
+.anime .ajFleau { animation: ajFleau 9s ease-in-out infinite; }
+.anime .ajPanG { animation: ajPanG 9s ease-in-out infinite; }
+.anime .ajPanD { animation: ajPanD 9s ease-in-out infinite; }
+.anime .ajPetit { animation: ajPetit 9s ease-out infinite; }
+
+/* « Dans le temps » : la silhouette avance lentement sur le sentier. */
+@keyframes dtMarcheur {
+  0%, 6% { transform: translateX(-113px); }
+  80%, 100% { transform: translateX(0); }
+}
+
+.anime .dtMarcheur { animation: dtMarcheur 9s ease-in-out infinite; }
+
+/* « Les limites » : la main se lève vers le soignant ; l'écran du téléphone s'éclaire doucement. */
+@keyframes liBras {
+  0%, 10% { transform: rotate(165deg); }
+  40%, 100% { transform: rotate(0deg); }
+}
+@keyframes liHalo {
+  0%, 52% { opacity: 0; }
+  64%, 76% { opacity: 0.4; }
+  88%, 100% { opacity: 0; }
+}
+
+.anime .liBras { animation: liBras 9s ease-in-out infinite; }
+.anime .liHalo { animation: liHalo 9s ease-in-out infinite; }
+
+/* « Idées fausses » : le fouillis s'efface, le fil dénoué reste, la forme claire paraît (base : sans fouillis). */
+@keyframes idPelote {
+  0%, 26% { opacity: 1; }
+  44%, 100% { opacity: 0; }
+}
+@keyframes idClair {
+  0%, 40% { opacity: 0; transform: scale(0.6); }
+  60%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes idFil { 0%, 36% { opacity: 0; } 54%, 100% { opacity: 1; } }
+
+.idPelote { opacity: 0; }
+
+.anime .idPelote { animation: idPelote 9s ease-in-out infinite; }
+.anime .idClair { animation: idClair 9s ease-out infinite; }
+.anime .idFil { animation: idFil 9s ease-out infinite; }
 
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {

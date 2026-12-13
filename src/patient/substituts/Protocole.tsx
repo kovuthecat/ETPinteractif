@@ -7,6 +7,7 @@ import {
   type Bloc,
   type SectionId,
 } from '../../content/tabac/modulation';
+import { IllustrationPatient, ILLUSTRATION_SECTION } from '../illustrations';
 import { PHRASE_DOUTE, PROPS_TITRATION_PATIENT } from './titrationPatient';
 import { titreEcranSection } from './titresSections';
 import styles from './Protocole.module.css';
@@ -152,7 +153,8 @@ function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: 
 /**
  * Écran d'une section du protocole : un composant unique, qui rend n'importe quelle section à partir
  * de `modulation.ts`. Aucun texte médical n'est écrit ici ; seules les particularités de mise en page
- * de `observer`, `limites`, `ajuster` et `idees-fausses` sont codées.
+ * de `observer`, `limites`, `ajuster` et `idees-fausses` sont codées. Chaque section porte son
+ * illustration (`ILLUSTRATION_SECTION`, côté app : le contenu ne connaît pas ses images).
  */
 export default function Protocole({ section: id, onBack, onOuvrirOutil }: ProtocoleProps) {
   const section = SECTIONS_PROTOCOLE.find((s) => s.id === id);
@@ -185,6 +187,9 @@ export default function Protocole({ section: id, onBack, onOuvrirOutil }: Protoc
         Retour
       </button>
       <h1 className={styles.titre}>{titreEcranSection(section.id)}</h1>
+      {/* Le dessin de la section, décoratif, juste sous le titre — avant le corps, donc jamais entre
+          le titre du bloc d'alerte des limites et son texte. */}
+      <IllustrationPatient id={ILLUSTRATION_SECTION[section.id]} />
       <p className={styles.intro}>{section.accroche}</p>
       {corps}
     </div>

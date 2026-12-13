@@ -3,6 +3,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import { IDEES_FAUSSES, SECTIONS_PROTOCOLE, SIGNES_EXCES, SIGNES_MANQUE, SIGNES_URGENCE } from '../../content/tabac/modulation';
+import {
+  IllustrationPatient,
+  ILLUSTRATION_SECTION,
+  ILLUSTRATIONS_PATIENT,
+  illustrationPatientConnue,
+} from '../illustrations';
 import PatientSubstituts from './PatientSubstituts';
 import Protocole from './Protocole';
 
@@ -93,6 +99,69 @@ describe('Protocole — une section par écran', () => {
   it('idees-fausses : une entrée par idée, chacune suivie de son fait', () => {
     const rendu = html('idees-fausses');
     expect(rendu.match(/ideeTitre/g)).toHaveLength(IDEES_FAUSSES.length);
+  });
+});
+
+describe('Protocole — les six sections illustrées (R5)', () => {
+  it('chaque section de SECTIONS_PROTOCOLE a une illustration présente au registre', () => {
+    expect(SECTIONS_PROTOCOLE.length).toBeGreaterThan(0);
+    for (const section of SECTIONS_PROTOCOLE) {
+      const id = ILLUSTRATION_SECTION[section.id];
+      expect(id, `${section.id} : sans illustration`).toBeDefined();
+      expect(illustrationPatientConnue(id), `${section.id} : ${id} absent du registre`).toBe(true);
+    }
+  });
+
+  it('un dessin propre à chaque section, jamais le même pour deux', () => {
+    const ids = SECTIONS_PROTOCOLE.map((s) => ILLUSTRATION_SECTION[s.id]);
+    expect(new Set(ids).size).toBe(SECTIONS_PROTOCOLE.length);
+    const dessins = ids.map((id) => ILLUSTRATIONS_PATIENT[id].Dessin);
+    expect(new Set(dessins).size).toBe(SECTIONS_PROTOCOLE.length);
+    const rendus = ids.map((id) => renderToStaticMarkup(createElement(IllustrationPatient, { id })));
+    expect(new Set(rendus).size).toBe(SECTIONS_PROTOCOLE.length);
+  });
+
+  it('le rendu de chaque section contient son dessin : décoratif, sans texte ni image, sous le titre', () => {
+    for (const section of SECTIONS_PROTOCOLE) {
+      const id = ILLUSTRATION_SECTION[section.id];
+      const rendu = html(section.id);
+      const cadre = rendu.match(/<div[^>]*data-illustration="([^"]+)"[^>]*>/);
+      expect(cadre?.[1], section.id).toBe(id);
+      expect(cadre![0], section.id).toMatch(/aria-hidden="true"/);
+      expect(rendu, section.id).toMatch(/data-illustration="[^"]+"[^>]*><svg[^>]* viewBox="0 0 320 196"[^>]* aria-hidden="true"/);
+      expect(rendu, section.id).not.toMatch(/<text|<img|<image|href=/);
+      // un seul dessin par écran, juste après le titre et avant le texte de la section
+      expect(rendu.match(/data-illustration=/g), section.id).toHaveLength(1);
+      expect(rendu.indexOf('data-illustration='), section.id).toBeGreaterThan(rendu.indexOf('</h1>'));
+      expect(rendu.indexOf('data-illustration='), section.id).toBeLessThan(rendu.indexOf(section.accroche.slice(0, 20)));
+    }
+  });
+
+  it('limites : le dessin précède le bloc d’alerte, jamais entre son titre et son texte', () => {
+    const rendu = html('limites');
+    const alerte = rendu.indexOf('role="alert"');
+    expect(alerte).toBeGreaterThan(-1);
+    expect(rendu.indexOf('data-illustration=')).toBeLessThan(alerte);
+    // l'alerte est un bloc d'un seul tenant : aucun dessin dedans
+    const bloc = rendu.match(/<section[^>]*role="alert"[^>]*>.*?<\/section>/s);
+    expect(bloc?.[0]).not.toContain('data-illustration');
+    expect(bloc?.[0]).not.toContain('<svg');
+  });
+
+  it('aucun dessin ne suggère une dose : pas de graduation, ni de patchs alignés en série', () => {
+    for (const section of SECTIONS_PROTOCOLE) {
+      const svg = html(section.id).match(/<svg[^>]* viewBox="0 0 320 196".*?<\/svg>/s)?.[0] ?? '';
+      expect(svg, section.id).not.toBe('');
+      // Le patch (et la boîte) se dessine d'une seule forme teintée « cig » ; jamais deux côte à côte.
+      const patchs = svg.match(/class="[^"]*cCig[^"]*"/g) ?? [];
+      expect(patchs.length, `${section.id} : plusieurs patchs`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('modulation.ts ne porte aucun champ d’image : le contenu ignore sa mise en image', () => {
+    for (const section of SECTIONS_PROTOCOLE) {
+      expect(Object.keys(section).sort(), section.id).toEqual(['accroche', 'corps', 'id', 'titre']);
+    }
   });
 });
 

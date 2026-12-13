@@ -1,10 +1,17 @@
 import type { ReactElement } from 'react';
+import type { SectionId } from '../../content/tabac/modulation';
 import { DESSIN_APRES_CIGARETTE } from './apresCigarette';
 import { DESSIN_CONFIANCE } from './confiance';
 import { DESSIN_ENVIES_MATIN } from './enviesMatin';
 import { DESSIN_ENVIES_SOIR } from './enviesSoir';
 import { DESSIN_FAIRE_LE_POINT } from './faireLePoint';
 import styles from './illustrations.module.css';
+import { DESSIN_PROTOCOLE_AJUSTER } from './protocoleAjuster';
+import { DESSIN_PROTOCOLE_ASSOCIER } from './protocoleAssocier';
+import { DESSIN_PROTOCOLE_DANS_LE_TEMPS } from './protocoleDansLeTemps';
+import { DESSIN_PROTOCOLE_IDEES_FAUSSES } from './protocoleIdeesFausses';
+import { DESSIN_PROTOCOLE_LIMITES } from './protocoleLimites';
+import { DESSIN_PROTOCOLE_OBSERVER } from './protocoleObserver';
 import { DESSIN_SITUATIONS } from './situations';
 import { DESSIN_SOMMEIL } from './sommeil';
 
@@ -42,10 +49,31 @@ const TABLE = {
   'apres-cigarette': DESSIN_APRES_CIGARETTE,
   'faire-le-point': DESSIN_FAIRE_LE_POINT,
   confiance: DESSIN_CONFIANCE,
+  // Les six sections de « Bien utiliser mes substituts » (S12).
+  'protocole-associer': DESSIN_PROTOCOLE_ASSOCIER,
+  'protocole-observer': DESSIN_PROTOCOLE_OBSERVER,
+  'protocole-ajuster': DESSIN_PROTOCOLE_AJUSTER,
+  'protocole-dans-le-temps': DESSIN_PROTOCOLE_DANS_LE_TEMPS,
+  'protocole-limites': DESSIN_PROTOCOLE_LIMITES,
+  'protocole-idees-fausses': DESSIN_PROTOCOLE_IDEES_FAUSSES,
 } satisfies Record<string, DessinPatient>;
 
 /** Identifiant d'une illustration de la table. */
 export type IdIllustrationPatient = keyof typeof TABLE;
+
+/**
+ * Section du protocole → son dessin. Le lien vit ici, côté app : `modulation.ts` ne porte aucun champ
+ * d'image, le contenu reste indépendant de sa mise en image. `Record<SectionId, …>` : une septième
+ * section sans dessin ne compile pas.
+ */
+export const ILLUSTRATION_SECTION: Readonly<Record<SectionId, IdIllustrationPatient>> = {
+  associer: 'protocole-associer',
+  observer: 'protocole-observer',
+  ajuster: 'protocole-ajuster',
+  'dans-le-temps': 'protocole-dans-le-temps',
+  limites: 'protocole-limites',
+  'idees-fausses': 'protocole-idees-fausses',
+};
 
 /** Identifiant → dessin. */
 export const ILLUSTRATIONS_PATIENT: Readonly<Record<IdIllustrationPatient, DessinPatient>> = TABLE;

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "session": "P12/S12",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "d248a0347b154e9e4b577bb29ce479b09e706d9e1cda2cd2441753ec7dbfa898",
+  "nonSuivis": [
+    "src/patient/illustrations/protocoleAjuster.tsx",
+    "src/patient/illustrations/protocoleAssocier.tsx",
+    "src/patient/illustrations/protocoleDansLeTemps.tsx",
+    "src/patient/illustrations/protocoleIdeesFausses.tsx",
+    "src/patient/illustrations/protocoleLimites.tsx",
+    "src/patient/illustrations/protocoleObserver.tsx"
+  ],
+  "date": "2026-12-13T15:44:42.691Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 11076
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 9176
+    }
+  ]
+}
