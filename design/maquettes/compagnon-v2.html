@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compagnons redessinés</title>
-<meta name="claude:search" content="Maquette de vingt-quatre compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et six lieux, chacun en cinq stades de croissance. On coche ceux à garder, on répond à deux questions et on copie ses choix. Planches de dessins en aplats, comparaison avant et après des plantes, aperçu sur téléphone.">
+<meta name="claude:search" content="Maquette de vingt-quatre compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et six lieux, chacun en cinq stades de croissance, avec un mouvement passif et trois accessoires portés. On coche ce qui est à reprendre et on copie ses choix. Planches de dessins animés en aplats, aperçu sur téléphone.">
 <style>
 /* Mêmes jetons que les autres maquettes du dépôt (design/maquettes/compagnon.html). Page claire, un seul thème.
    Mise en page : une colonne de planches blanches ; chaque planche = un tableau compagnon × stade. */
@@ -76,37 +76,72 @@ textarea { width: 100%; min-height: 96px; font: inherit; padding: 10px 12px; bor
 #resultat { font-size: 14px; white-space: pre-wrap; background: var(--case); border-radius: 12px; padding: 12px; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 #etat-copie { font-size: 14px; color: var(--confort); min-height: 1.5em; }
 
-/* Mouvements passifs, comme dans l'app : l'être vivant respire, la tige ondule, la forme pulse. */
+/* Mouvements passifs. Uniquement transform et opacity (propriétés rotate, scale, translate, opacity).
+   Chaque groupe animé porte son pivot en ligne (transform-origin), en unités de la boîte 64 × 64. */
+[class^="m-"], .tige { transform-box: view-box; }
 @keyframes respire { 0%, 100% { scale: 1; } 50% { scale: 1.03; } }
-@keyframes ondule { 0%, 100% { rotate: -2.2deg; } 50% { rotate: 2.2deg; } }
-@keyframes pulse { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 1.03; opacity: 0.86; } }
-svg[data-famille="vivant"] { transform-origin: 50% 90%; animation: respire 4s ease-in-out infinite; }
-svg[data-famille="plante"] .tige { transform-box: view-box; transform-origin: 32px 47px; animation: ondule 7s ease-in-out infinite; }
-svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { svg[data-famille], svg[data-famille] .tige { animation: none !important; } }
+@keyframes ondule { 0%, 100% { rotate: calc(-1 * var(--amp, 2.4deg)); } 50% { rotate: var(--amp, 2.4deg); } }
+@keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
+@keyframes pulseFort { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
+@keyframes flotte { 0%, 100% { translate: 0 0.8px; } 50% { translate: 0 -0.8px; } }
+@keyframes derive { 0%, 100% { translate: -1.3px 0; } 50% { translate: 1.3px 0; } }
+@keyframes aile { 0%, 100% { rotate: 0deg; } 50% { rotate: 7deg; } }
+@keyframes remue { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@keyframes bat { 0%, 100% { scale: 1 1; } 50% { scale: 0.76 1; } }
+@keyframes fremit { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 0 -0.5px; } 86% { translate: 0 0.3px; } 93% { translate: 0 -0.4px; } }
+@keyframes tourne { to { rotate: 360deg; } }
+@keyframes scintille { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.35; scale: 0.86; } }
+@keyframes vague { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.7; scale: 0.93; } }
+@keyframes faisceau { 0%, 100% { opacity: 1; } 50% { opacity: 0.12; } }
+@keyframes tangue { 0%, 100% { rotate: -2.4deg; translate: 0 0.3px; } 50% { rotate: 2.4deg; translate: 0 -0.3px; } }
+@keyframes fanion { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+svg[data-famille="vivant"] { transform-origin: 50% 92%; animation: respire 4s ease-in-out infinite; }
+svg[data-id="vivant-4"] { animation: none; }
+svg[data-famille="plante"] .tige { transform-origin: 32px 47px; animation: ondule 7s ease-in-out infinite; }
+svg[data-id="plante-2"] { --amp: 1deg; } svg[data-id="plante-2"] .tige { animation-duration: 9s; }
+svg[data-id="plante-5"] { --amp: 1.5deg; }
+svg[data-id="plante-3"] .tige, svg[data-id="plante-6"] .tige { animation: none; }
+svg[data-id="plante-4"] .tige { animation: flotte 5s ease-in-out infinite; }
+svg[data-id="abstrait-3"], svg[data-id="abstrait-4"] { transform-origin: 50% 92%; animation: pulse 4.5s ease-in-out infinite; }
+.m-ondule { animation: ondule 5.5s ease-in-out infinite; }
+.m-palme { --amp: 1.6deg; animation: ondule 6s ease-in-out infinite; }
+.m-aile { animation: aile 2.6s ease-in-out infinite; }
+.m-remue { animation: remue 1.8s ease-in-out infinite; }
+.m-bat { animation: bat 1.5s ease-in-out infinite; }
+.m-fremit { animation: fremit 3.4s ease-in-out infinite; }
+.m-pulse { animation: pulseFort 4s ease-in-out infinite; }
+.m-flotte { animation: flotte 3.2s ease-in-out infinite; }
+.m-derive { animation: derive 8s ease-in-out infinite; }
+.m-tourne { animation: tourne var(--tour, 40s) linear infinite; }
+svg[data-id="abstrait-1"] { --tour: 140s; } svg[data-id="lieu-2"] { --tour: 16s; }
+.m-scintille { animation: scintille 2.8s ease-in-out infinite; }
+.m-vague { animation: vague 3.2s ease-in-out infinite; }
+.m-faisceau { animation: faisceau 5s ease-in-out infinite; }
+.m-tangue { animation: tangue 5s ease-in-out infinite; }
+.m-fanion { animation: fanion 1.6s ease-in-out infinite; }
+body.fige svg, body.fige svg * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { svg[data-famille], svg[data-famille] * { animation: none !important; } }
+.mouv { font-size: 13px; color: var(--soft); line-height: 1.35; }
+.grille.acc { grid-template-columns: minmax(150px, 1.3fr) repeat(5, minmax(84px, 1fr)); }
+.sous { font-size: 16px; font-weight: 600; margin-top: 6px; }
+.bascule { align-self: flex-start; font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; min-height: 40px; }
 </style>
 </head>
 <body>
 <main>
   <header class="intro">
     <h1>Compagnons redessinés</h1>
-    <p class="lede">Vingt-quatre compagnons au lieu de six : quatre familles de six, chacun en cinq stades. Les six existants sont redessinés, dix-huit sont nouveaux, dont une quatrième famille, les lieux.</p>
-    <p class="note">Ce qui change dans le dessin : toujours des aplats sans contour ni dégradé, mais chaque teinte reçoit une ombre et un reflet, et chaque compagnon a sa propre palette (avant : trois teintes partagées par famille). Rien n'est encore changé dans l'app : cette page sert à choisir. Cochez les compagnons à garder, répondez aux deux questions, puis « Copier mes choix » en bas de page.</p>
+    <p class="lede">Vingt-quatre compagnons, quatre familles de six. Cette version ajoute à chacun son mouvement et ses trois accessoires portés.</p>
+    <p class="note">Vos choix du tour précédent sont pris en compte : les vingt-quatre sont gardés, les premiers stades peuvent être petits, les accessoires sont portés et dessinés pour chaque compagnon. Reste à juger deux choses par compagnon : son mouvement (il se voit sur tous les dessins de la page) et ses accessoires. Cochez ce qui est à reprendre, puis « Copier mes choix » en bas de page.</p>
+    <button type="button" class="bascule" id="figer" aria-pressed="false">Figer les mouvements</button>
   </header>
-
-  <section class="planche" aria-labelledby="t1">
-    <p class="num">Planche 1</p>
-    <h2 id="t1">Les plantes, avant et après</h2>
-    <p class="note">Avant, la graine remplissait toute la case pour que chaque stade ait la même taille. Après, la pousse commence petite sur sa motte et grandit : feuilles à deux tons, racines qui s'étendent sous terre à chaque stade.</p>
-    <div class="defile"><div class="grille" id="avant-apres"></div></div>
-  </section>
 
   <div id="familles"></div>
 
   <section class="planche" aria-labelledby="t5">
     <p class="num" id="num-tel"></p>
     <h2 id="t5">L'écran de choix, sur téléphone</h2>
-    <p class="note">À 360 px de large, trois compagnons par rangée. Avec tout coché, l'écran de choix fait vingt-quatre cases et demande de défiler : c'est le revers d'un grand choix. Cet aperçu suit vos cases : un compagnon décoché disparaît. Le cadre bleu montre un compagnon choisi.</p>
+    <p class="note">À 360 px de large, trois compagnons par rangée : vingt-quatre cases, il faut défiler. Dans l'app, les compagnons d'une grille de choix ne bougent pas (c'est déjà le cas aujourd'hui) ; ici ils bougent pour que vous jugiez l'effet de vingt-quatre mouvements côte à côte.</p>
     <div class="stades" role="group" aria-label="Stade montré dans l'aperçu">
       <span>Stade montré :</span>
       <span id="boutons-stade"></span>
@@ -114,32 +149,10 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
     <div class="telephone" id="telephone"></div>
   </section>
 
-  <section class="planche" aria-labelledby="t6">
-    <p class="num" id="num-q"></p>
-    <h2 id="t6">Deux questions</h2>
-    <fieldset class="question">
-      <legend>1. Les premiers stades peuvent-ils être plus petits que les derniers ?</legend>
-      <p class="note">La règle du 12 décembre disait : même taille à chaque stade, seule la forme change. C'est elle qui donnait la graine géante. Les nouveaux dessins de plantes, de cristal, de cairn, d'arc-en-ciel et de lieux s'en écartent.</p>
-      <label class="option"><input type="radio" name="q-taille" id="q-taille-a" value="A — les premiers stades peuvent être petits (comme dessiné)" checked>
-        <span>Oui, comme dessiné <span class="reco">recommandé</span><small>Une pousse ressemble à une pousse. Revers : au premier stade, la case paraît plus vide, surtout pour les plantes.</small></span></label>
-      <label class="option"><input type="radio" name="q-taille" id="q-taille-b" value="B — chaque stade doit remplir la case (règle actuelle)">
-        <span>Non, chaque stade remplit la case<small>Plantes, cristal, cairn, arc-en-ciel et lieux sont à redessiner en gros plan aux stades 1 et 2. Revers : on retombe sur des formes moins naturelles.</small></span></label>
-    </fieldset>
-    <fieldset class="question">
-      <legend>2. Que deviennent les accessoires (écharpe, lunettes, ruban…) après le niveau 5 ?</legend>
-      <p class="note">Aujourd'hui, un accessoire est dessiné une fois par famille et posé au même endroit sur ses deux compagnons. Avec six silhouettes différentes par famille, ça ne tient plus : des lunettes ne tombent pas au même endroit sur un renard et sur un papillon. Les couleurs et les décors (herbes, étoiles, soleil) ne posent pas ce problème.</p>
-      <label class="option"><input type="radio" name="q-accessoires" id="q-acc-a" value="A — accessoires posés à côté, communs à la famille" checked>
-        <span>Des objets posés à côté du compagnon, communs à la famille <span class="reco">recommandé</span><small>Un seul dessin par objet, juste à tous les stades. Revers : moins personnel qu'une écharpe portée, et les accessoires actuels des êtres vivants sont à remplacer.</small></span></label>
-      <label class="option"><input type="radio" name="q-accessoires" id="q-acc-b" value="B — accessoires portés, redessinés pour chaque compagnon">
-        <span>Des accessoires portés, redessinés pour chaque compagnon<small>Plus attachant. Revers : trois accessoires × vingt-quatre compagnons à dessiner et à vérifier, et certains n'ont pas de sens partout (une écharpe sur un cristal).</small></span></label>
-    </fieldset>
-    <p class="note">Sans question : les six compagnons existants gardent leur identifiant. Une personne qui a déjà choisi « la pousse » ou « l'oiseau » retrouve le sien, redessiné, au même stade. Les « pétales » deviennent « la rosace ».</p>
-  </section>
-
   <section class="planche" aria-labelledby="t7">
     <p class="num">Vos choix</p>
     <h2 id="t7">Remarques et copie</h2>
-    <label for="remarques" class="note">Remarques libres (un dessin à reprendre, un compagnon qui manque, une couleur…)</label>
+    <label for="remarques" class="note">Remarques libres (un accessoire mal placé, un mouvement trop vif, une idée d'accessoire…)</label>
     <textarea id="remarques"></textarea>
     <button type="button" class="copier" id="copier">Copier mes choix</button>
     <p id="etat-copie" role="status"></p>
@@ -159,6 +172,7 @@ const DESSINS = (() => {
     `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}"${rot ? ` transform="rotate(${rot} ${x} ${y})"` : ''} ${x2}/>`;
   const g = (t, inner) => `<g transform="${t}">${inner}</g>`;
   const miroir = (inner) => g('translate(64 0) scale(-1 1)', inner);
+  const anim = (cls, ox, oy, inner, d = 0) => `<g class="${cls}" style="transform-origin:${ox}px ${oy}px;animation-delay:${-d}s">${inner}</g>`;
   const tige = (inner) => `<g class="tige">${inner}</g>`;
   const ombre = (rx = 20) => e(32, 59, rx, 2.4, SOL);
   /* Feuille ou pétale : base en (x, y), pointe à `len` dans la direction `ang` (0 = vers le haut). Deux tons. */
@@ -240,7 +254,7 @@ const DESSINS = (() => {
     const col = (y, w = 13) => s(`M32 44V${y + w / 2}`, C1, w) + s(`M${32 + w * 0.3} 44V${y + w / 2 + 1.5}`, C2, w * 0.2) + s(`M${32 - w * 0.2} 43V${y + w / 2 + 1}`, C3, 1.1) +
       (() => { let p = ''; for (let yy = y + 8; yy < 41; yy += 6.5) p += `M${32 - w / 2 - 0.8} ${yy}l-1.9 -1.1M${32 + w / 2 + 0.8} ${yy}l1.9 -1.1`; return p ? s(p, C2, 0.9) : ''; })();
     const bras = (d, w) => s(d, C1, w);
-    const fl = (x, y, k = 1) => { let p = ''; for (let i = 0; i < 5; i++) p += g(`rotate(${i * 72} ${x} ${y})`, e(x, y - 2.6 * k, 1.9 * k, 2.7 * k, i % 2 ? K2 : K1)); return p + c(x, y, 1.5 * k, '#f6c453'); };
+    const fl = (x, y, k = 1) => { let p = ''; for (let i = 0; i < 5; i++) p += g(`rotate(${i * 72} ${x} ${y})`, e(x, y - 2.6 * k, 1.9 * k, 2.7 * k, i % 2 ? K2 : K1)); return anim('m-pulse', x, y, p + c(x, y, 1.5 * k, '#f6c453'), x / 9); };
     let t = '';
     if (st === 1) t = c(32, 40.5, 8, C1) + s('M32 33.5V42M28 35q-1.5 3 -1.5 7M36 35q1.5 3 1.5 7', C3, 1) + s('M23.5 37l-2 -1M40.5 37l2 -1M32 32.5v-2.2M26.5 33.5l-1.3 -1.8M37.5 33.5l1.3 -1.8', C2, 0.9);
     if (st === 2) t = col(26);
@@ -283,15 +297,15 @@ const DESSINS = (() => {
     if (st === 2) return ombre(21) + e(24.5, 56, 5.6, 3, A2) + e(39.5, 56, 5.6, 3, A2) +
       f('M32 17C45 17 51 28 51 38.5C51 49 43 55.5 32 55.5C21 55.5 13 49 13 38.5C13 28 19 17 32 17Z', A1) +
       f('M42 20.5C48 25 51 32 51 38.5C51 49 43 55.5 32 55.5C41 53 47 46.5 47 38C47 31 45.5 25 42 20.5Z', A2, 'opacity=".4"') + e(32, 45.5, 11, 7.6, A3) +
-      e(14.5, 43, 3, 5.4, A2, 14) + e(49.5, 43, 3, 5.4, A2, -14) + joues(21, 43, 38.5) + yeux(26, 38, 33) + sourire(32, 39) + s('M32 17.5V12', V1, 2) + feuille(32, 12.5, 52, 9, 3.6, V2, V3);
+      e(14.5, 43, 3, 5.4, A2, 14) + e(49.5, 43, 3, 5.4, A2, -14) + joues(21, 43, 38.5) + yeux(26, 38, 33) + sourire(32, 39) + anim('m-ondule', 32, 17.5, s('M32 17.5V12', V1, 2) + feuille(32, 12.5, 52, 9, 3.6, V2, V3));
     if (st === 3) return ombre() + pieds(54.3) + e(14.8, 38.5, 3.1, 6.2, A2, 22) + e(49.2, 38.5, 3.1, 6.2, A2, -22) + corps() + visage(30, sourire(32, 36)) +
-      s('M32 14.5V9', V1, 2.1) + feuille(32, 9.8, -56, 9.5, 3.8, V2, V3) + feuille(32, 9.8, 56, 9.5, 3.8, V2, V3);
+      anim('m-ondule', 32, 14.5, s('M32 14.5V9', V1, 2.1) + feuille(32, 9.8, -56, 9.5, 3.8, V2, V3) + feuille(32, 9.8, 56, 9.5, 3.8, V2, V3));
     if (st === 4) return ombre() + pieds(54.3) + e(13.2, 27.5, 3.2, 7.2, A2, -42) + e(50.8, 27.5, 3.2, 7.2, A2, 42) + corps() + visage(30, sourire(32, 36, 3.6)) +
-      s('M32 14.5V8.5', V1, 2.1) + feuille(32, 11, -62, 10.5, 4, V2, V3) + feuille(32, 11, 62, 10.5, 4, V2, V3) + f('M32 2C34.6 4.6 34.8 7.6 32 9.4C29.2 7.6 29.4 4.6 32 2Z', R1) + f('M32 2C34.6 4.6 34.8 7.6 32 9.4Z', R2);
+      anim('m-ondule', 32, 14.5, s('M32 14.5V8.5', V1, 2.1) + feuille(32, 11, -62, 10.5, 4, V2, V3) + feuille(32, 11, 62, 10.5, 4, V2, V3) + f('M32 2C34.6 4.6 34.8 7.6 32 9.4C29.2 7.6 29.4 4.6 32 2Z', R1) + f('M32 2C34.6 4.6 34.8 7.6 32 9.4Z', R2));
     let p = '';
     for (let k = 0; k < 6; k++) p += g(`rotate(${k * 60} 32 7.6)`, e(32, 4, 2.3, 3.3, k % 2 ? R2 : R1));
     return ombre() + pieds(55.3) + e(11.5, 24.5, 3.3, 8.6, A2, -34) + e(52.5, 24.5, 3.3, 8.6, A2, 34) + corps(1) + joues(21.8, 42.2, 36) + yeux(26, 38, 31) + f('M28 35.6Q32 41.4 36 35.6Z', ENCRE) +
-      s('M32 15.5V10', V1, 2.1) + feuille(32, 13, -64, 11, 4.2, V2, V3) + feuille(32, 13, 64, 11, 4.2, V2, V3) + p + c(32, 7.6, 2.2, '#f6c453');
+      anim('m-ondule', 32, 15.5, s('M32 15.5V10', V1, 2.1) + feuille(32, 13, -64, 11, 4.2, V2, V3) + feuille(32, 13, 64, 11, 4.2, V2, V3) + p + c(32, 7.6, 2.2, '#f6c453'));
   }
 
   function oiseau(st) {
@@ -310,9 +324,9 @@ const DESSINS = (() => {
       e(32, 45.5, 10.5, 8, B3) + e(16.2, 41.5, 3.6, 6.4, B2, 20) + e(47.8, 41.5, 3.6, 6.4, B2, -20) + feuille(32, 23, -18, 7, 2.4, B2, B1) + feuille(32, 23, 20, 6, 2.2, B2, B1) + tete(33.5);
     if (st === 3) return ombre() + pattes + f('M17 28C10.5 32 9 41.5 11.5 48C16 46 19 41.5 20 35Z', B2) + s('M13 43q2.5 -1 4 -4M12.3 38.5q2.5 -0.8 4.5 -3.6', B1, 1) +
       miroir(f('M17 28C10.5 32 9 41.5 11.5 48C16 46 19 41.5 20 35Z', B2) + s('M13 43q2.5 -1 4 -4M12.3 38.5q2.5 -0.8 4.5 -3.6', B1, 1)) + corps() + crete(0.6) + tete(30);
-    const aile4 = f('M18.5 30.5C10 26 4.5 29 2.5 36.5C4 38 5.5 38 7 37.5C8 40 10 40.5 12 39.5C13.5 41.5 16 41 18.5 38.5Z', B2) + f('M18 33C13 31.5 9 32.5 6.5 35C10 36.5 14 36.5 18 35.5Z', B1);
+    const aile4 = anim('m-aile', 18.5, 35, f('M18.5 30.5C10 26 4.5 29 2.5 36.5C4 38 5.5 38 7 37.5C8 40 10 40.5 12 39.5C13.5 41.5 16 41 18.5 38.5Z', B2) + f('M18 33C13 31.5 9 32.5 6.5 35C10 36.5 14 36.5 18 35.5Z', B1));
     if (st === 4) return ombre() + pattes + aile4 + miroir(aile4) + corps() + crete(0.85) + tete(30);
-    const aile5 = f('M18.5 33C13.5 23 6.5 17.5 1.5 18C1.2 20.5 1.8 22.5 3 24C2 26 2.6 28.5 4.5 30C4 32.5 5.5 35 8 36C9 38.5 13 40.5 17.5 40.5Z', B2) + f('M18 34.5C13.5 28.5 8.5 25.5 5 25.5C6.5 30.5 11 35.5 17.5 37.5Z', B1) + f('M18 36.5C14.5 33.5 11.5 32.5 9.5 32.8C11 35.8 14 37.8 17.6 38.8Z', B3);
+    const aile5 = anim('m-aile', 18.5, 37, f('M18.5 33C13.5 23 6.5 17.5 1.5 18C1.2 20.5 1.8 22.5 3 24C2 26 2.6 28.5 4.5 30C4 32.5 5.5 35 8 36C9 38.5 13 40.5 17.5 40.5Z', B2) + f('M18 34.5C13.5 28.5 8.5 25.5 5 25.5C6.5 30.5 11 35.5 17.5 37.5Z', B1) + f('M18 36.5C14.5 33.5 11.5 32.5 9.5 32.8C11 35.8 14 37.8 17.6 38.8Z', B3));
     return ombre() + pattes + aile5 + miroir(aile5) + corps() + crete(1.15) + c(32, 5.2, 1.7, BEC) + tete(30);
   }
 
@@ -331,8 +345,8 @@ const DESSINS = (() => {
     if (st === 1) return ombre(22) + boule + queueLovee + tete(24.5, 43.5, 0.86, 10, 'clos');
     if (st === 2) return ombre(22) + boule + queueLovee + tete(26, 33.5, 0.92, 0, 'ouvert');
     if (st === 3) return ombre() + f('M41.5 57.8Q52.5 58.5 51 48.5Q47 50.5 42 50.5Z', O2) + assis() + pattes + tete(32, 24.5, 1, 0, 'ouvert');
-    const queue = (dy) => g(`translate(0 ${dy})`, f('M41 58C55 61 61.5 50 57.5 38.5C55.5 33.5 50 35.5 51.2 40C53 46.5 49 50.5 42 50.5Z', O1) + f('M53.5 55.5C59.5 51.5 60.5 45 57.5 38.5C58.5 45 56 50.5 50 52.5Z', O2, 'opacity=".55"') +
-      f('M57.5 38.5C55.5 33.5 50 35.5 51.2 40C51.6 41.4 51.7 42.6 51.6 43.8C54 43.6 56.6 42.6 58.4 41.2C58.2 40.3 57.9 39.4 57.5 38.5Z', W));
+    const queue = (dy) => anim('m-remue', 43, 54, g(`translate(0 ${dy})`, f('M41 58C55 61 61.5 50 57.5 38.5C55.5 33.5 50 35.5 51.2 40C53 46.5 49 50.5 42 50.5Z', O1) + f('M53.5 55.5C59.5 51.5 60.5 45 57.5 38.5C58.5 45 56 50.5 50 52.5Z', O2, 'opacity=".55"') +
+      f('M57.5 38.5C55.5 33.5 50 35.5 51.2 40C51.6 41.4 51.7 42.6 51.6 43.8C54 43.6 56.6 42.6 58.4 41.2C58.2 40.3 57.9 39.4 57.5 38.5Z', W)));
     if (st === 4) return ombre() + queue(0) + assis() + pattes + tete(32, 24, 1, 0, 'ouvert');
     return ombre() + g('rotate(-10 42 54)', queue(-3)) + assis(2.5) + pattes + tete(32, 21.5, 1, 0, 'rieur') + f('M29.6 31Q32 33.6 34.4 31Z', D);
   }
@@ -346,12 +360,12 @@ const DESSINS = (() => {
     if (st === 2) return ombre(22) + feuille(6, 56, 82, 54, 12, V2, V3) + s('M9 55.5Q30 50 56 49', V1, 1, 'opacity=".6"') +
       c(50, 45, 5, L2) + c(46, 38, 5.4, L1) + c(40, 33, 5.6, L2) + c(33, 32.5, 5.8, L1) + c(27, 36.5, 5.8, L2) + c(23, 30, 5.9, L1) + c(20.5, 21.5, 8, L1) +
       antennes(20.5, 14.5) + joues(15.5, 25.5, 24, '#f29c8a') + yeux(17.6, 23.6, 20.5, 1.8) + sourire(20.6, 24.4, 2);
-    if (st === 3) return brindille(9) + s('M32 9V15', '#d9d2c4', 1.2) +
+    if (st === 3) return brindille(9) + anim('m-ondule', 32, 9, s('M32 9V15', '#d9d2c4', 1.2) +
       f('M32 14.5C39.5 16.5 41.5 28 38.5 38.5C36.8 44.5 33.6 50 32 52.5C30.4 50 27.2 44.5 25.5 38.5C22.5 28 24.5 16.5 32 14.5Z', L1) + f('M32 14.5C39.5 16.5 41.5 28 38.5 38.5C36.8 44.5 33.6 50 32 52.5C33.5 45 35.5 36 35 27C34.7 21.5 33.8 17.5 32 14.5Z', L2) +
-      s('M25.2 26q7 3 13.8 0M25.6 33.5q6.5 3 12.8 0M27.6 41q4.5 2.4 8.8 0', L2, 1, 'opacity=".8"') + c(28.5, 21.5, 1.1, J) + c(31.5, 19.6, 1.1, J) + c(34.8, 21, 1.1, J);
+      s('M25.2 26q7 3 13.8 0M25.6 33.5q6.5 3 12.8 0M27.6 41q4.5 2.4 8.8 0', L2, 1, 'opacity=".8"') + c(28.5, 21.5, 1.1, J) + c(31.5, 19.6, 1.1, J) + c(34.8, 21, 1.1, J));
     const ailes = (k, cy) => {
-      const a = f('M33 30C39 13 55 6 60 12.5C63.5 21 54 33.5 34 35Z', M1) + f('M36.5 29.5C42 19 51.5 13.5 56 15.5C56.5 21.5 48.5 29.5 37.5 32Z', M3) + c(50.5, 20.5, 3.4, J) +
-        f('M34 35.5C50 36 57 44 53 52.5C47 59 36.5 50.5 33 38Z', M2) + c(46.5, 45.5, 3, M3) + c(40, 41.5, 1.6, J);
+      const a = anim('m-bat', 32, 34, f('M33 30C39 13 55 6 60 12.5C63.5 21 54 33.5 34 35Z', M1) + f('M36.5 29.5C42 19 51.5 13.5 56 15.5C56.5 21.5 48.5 29.5 37.5 32Z', M3) + c(50.5, 20.5, 3.4, J) +
+        f('M34 35.5C50 36 57 44 53 52.5C47 59 36.5 50.5 33 38Z', M2) + c(46.5, 45.5, 3, M3) + c(40, 41.5, 1.6, J));
       return g(`translate(32 ${cy}) scale(${k}) translate(-32 -34)`, a + miroir(a) + e(32, 34.5, 2.7, 11, D) + c(32, 22, 3.3, D) + antennes(32, 19.5, 1.5) + c(26, 12, 1, D) + c(38, 12, 1, D));
     };
     if (st === 4) return brindille(51) + ailes(0.62, 37);
@@ -363,12 +377,12 @@ const DESSINS = (() => {
     const T1 = '#5b8fd9', T2 = '#93b9ec', O1 = '#f29c6b', O2 = '#f8c7a6', J1 = '#f6c453', J2 = '#fbe19c', CX = 32, CY = 31;
     const tour = (n, len, w, c1, c2, dec = 0) => { let p = ''; for (let k = 0; k < n; k++) p += g(`rotate(${dec + (k * 360) / n} ${CX} ${CY})`, feuille(CX, CY, 0, len, w, c1, c2)); return p; };
     if (st === 1) return ombre(14) + feuille(32, 52, -17, 34, 11, T1, T2) + feuille(32, 52, 17, 34, 11, T1, T2) + feuille(32, 53, 0, 30, 10, O1, O2) + c(32, 50.5, 2.6, J1);
-    if (st === 2) return ombre(14) + tour(4, 24, 9.5, T1, T2) + c(CX, CY, 4.2, J1) + c(CX, CY, 2, O1);
-    if (st === 3) return ombre(14) + tour(6, 25, 8, T1, T2) + tour(6, 10, 4, O1, O2, 30) + c(CX, CY, 3.6, J1);
-    if (st === 4) return ombre(14) + tour(8, 26, 6.8, T1, T2) + tour(8, 15, 5, O1, O2, 22.5) + tour(8, 7, 2.8, J1, J2) + c(CX, CY, 2.2, O1);
+    if (st === 2) return ombre(14) + anim('m-tourne', CX, CY, tour(4, 24, 9.5, T1, T2) + c(CX, CY, 4.2, J1) + c(CX, CY, 2, O1));
+    if (st === 3) return ombre(14) + anim('m-tourne', CX, CY, tour(6, 25, 8, T1, T2) + tour(6, 10, 4, O1, O2, 30) + c(CX, CY, 3.6, J1));
+    if (st === 4) return ombre(14) + anim('m-tourne', CX, CY, tour(8, 26, 6.8, T1, T2) + tour(8, 15, 5, O1, O2, 22.5) + tour(8, 7, 2.8, J1, J2) + c(CX, CY, 2.2, O1));
     let pts = '';
     for (let k = 0; k < 12; k++) pts += g(`rotate(${15 + k * 30} ${CX} ${CY})`, c(CX, CY - 27.5, 1.2, k % 2 ? O1 : J1));
-    return ombre(14) + tour(12, 27, 5.6, T1, T2) + tour(12, 18, 4.6, O1, O2, 15) + tour(6, 10, 3.6, J1, J2) + c(CX, CY, 2.6, '#fff8e6') + pts;
+    return ombre(14) + anim('m-tourne', CX, CY, tour(12, 27, 5.6, T1, T2) + tour(12, 18, 4.6, O1, O2, 15) + tour(6, 10, 3.6, J1, J2) + c(CX, CY, 2.6, '#fff8e6') + pts);
   }
 
   function constellation(st) {
@@ -376,7 +390,7 @@ const DESSINS = (() => {
     const ciel = c(32, 31, 27.5, N1) + c(32, 31, 22.5, N2, 'opacity=".55"') +
       [[14, 22, 0.8], [50, 40, 0.8], [22, 50, 0.7], [44, 12, 0.7], [10, 36, 0.6], [53, 26, 0.6], [35, 54, 0.7]].map(([x, y, r]) => c(x, y, r, BL, 'opacity=".7"')).join('');
     const lien = (d) => s(d, LI, 1.1, 'opacity=".85"');
-    const E = (x, y, r, col = OR) => c(x, y, r * 0.62, col, 'opacity=".22"') + etoile(x, y, r, col);
+    const E = (x, y, r, col = OR) => anim('m-scintille', x, y, c(x, y, r * 0.62, col, 'opacity=".22"') + etoile(x, y, r, col), ((x * 7 + y * 3) % 26) / 10);
     if (st === 1) return ombre(14) + ciel + E(32, 31, 9);
     if (st === 2) return ombre(14) + ciel + lien('M21 40L41 23') + E(21, 40, 6, BL) + E(41, 23, 8);
     if (st === 3) return ombre(14) + ciel + lien('M14 42L26 33L38 39L47 20') + E(14, 42, 5, BL) + E(26, 33, 6) + E(38, 39, 5, BL) + E(47, 20, 7.5);
@@ -393,7 +407,7 @@ const DESSINS = (() => {
         f(`M${-w / 2} 0V${sh}L0 ${-h}L${-a} ${s2}V0Z`, cl) + f(`M${-a} 0V${s2}L0 ${-h}L${b} ${s2}V0Z`, cm) + f(`M${b} 0V${s2}L0 ${-h}L${w / 2} ${sh}V0Z`, cd));
     };
     const roche = f('M9 57.5Q11 53 20 53H45Q53 53 55 57.5Q55.6 60 52 60H12Q8.4 60 9 57.5Z', '#b9b3c6') + f('M9 57.5Q8.4 60 12 60H52Q55.6 60 55 57.5Q54 58.6 50.5 58.6H13.5Q10 58.6 9 57.5Z', '#9d96ad') + e(24, 54.8, 5, 0.8, '#d2cddc');
-    const ecl = (x, y, r) => etoile(x, y, r, '#f6c453');
+    const ecl = (x, y, r) => anim('m-scintille', x, y, etoile(x, y, r, '#f6c453'), (x % 13) / 5);
     let t = '';
     if (st === 1) t = X(32, 55, 27, 16, 0, TQ) + X(22.5, 55, 9, 6, -20, VI);
     if (st === 2) t = X(23, 55, 19, 9, -22, VI) + X(33, 55, 34, 15, 0, TQ) + X(41, 55.5, 8, 5, 18, TQ);
@@ -410,7 +424,7 @@ const DESSINS = (() => {
     const base = ombre(24) + herbe(7, 58.5, 0.9) + herbe(57, 58.5, 0.8);
     const p = [G(32, 50.5, 20, 8.2, AR, -2), G(33.5, 38.2, 14.5, 6, SA, 3), G(31, 28.6, 10.8, 5, SG, -4), G(32.8, 20.4, 7.8, 4, TC, 4), G(31.8, 13.8, 5.4, 3.1, LI, -3) + G(32.3, 8.8, 2.9, 2.1, OR)];
     const extra = st === 1 ? G(51, 56, 4, 2.4, SA, 8) + G(12.5, 56.5, 3, 1.9, SG, -6) : st === 2 ? G(51.5, 56.2, 3.6, 2.2, SG, 8) : '';
-    return base + extra + p.slice(0, st).join('') + (st === 5 ? etoile(48, 9, 3, '#f6c453') + etoile(16, 17, 2, '#f6c453') : '');
+    return base + extra + p.slice(0, st).join('') + (st === 5 ? anim('m-scintille', 48, 9, etoile(48, 9, 3, '#f6c453')) + anim('m-scintille', 16, 17, etoile(16, 17, 2, '#f6c453'), 1.3) : '');
   }
 
   /* ───────── Ajouts du 2e tour ───────── */
@@ -420,7 +434,7 @@ const DESSINS = (() => {
     const F1 = '#7cc36a', F2 = '#4f9a55', F3 = '#dff2c0', E1 = '#a9d3e0', E2 = '#c6e4ec';
     const mare = e(32, 47, 28.5, 12.5, E1) + e(32, 46, 27.5, 11.3, E2) + s('M10 49q4 1.3 8 0M44 53q4 1.3 8 0', '#eaf6f9', 1);
     const tetard = (k, pattes) => autour(28, 44, k,
-      f('M31 37.5C40 36.5 50 39.5 58.5 44C50 48.5 40 51.5 31 50.5Z', F2) + (pattes ? e(33, 51.5, 4.6, 2.2, F2, 24) + e(33, 36.5, 4.6, 2.2, F2, -24) : '') +
+      anim('m-remue', 31, 44, f('M31 37.5C40 36.5 50 39.5 58.5 44C50 48.5 40 51.5 31 50.5Z', F2)) + (pattes ? e(33, 51.5, 4.6, 2.2, F2, 24) + e(33, 36.5, 4.6, 2.2, F2, -24) : '') +
       c(25, 44, 10, F1) + e(24, 47.5, 6, 4, F3) + joues(18.5, 31, 46, '#f29c8a') + yeux(21, 29, 42, 2.1) + sourire(25, 46, 2.2));
     const pad = e(32, 56, 23, 4.6, V1) + e(32, 55.3, 23, 4.2, V2) + e(26, 54.6, 10, 1.6, V3, 0, 'opacity=".7"');
     const corps = (rieur, queue) =>
@@ -468,7 +482,7 @@ const DESSINS = (() => {
     const fronde = (ang, len) => {
       let p = s(`M0 0V${-len}`, V1, 1.3);
       for (let t = 0.16; t < 0.97; t += 0.115) { const l = len * 0.3 * (1.08 - t * 0.85), y = -len * t; p += feuille(0, y, -64, l, l * 0.3, V2, V3) + feuille(0, y, 64, l, l * 0.3, V2, V3); }
-      return g(`translate(32 44) rotate(${ang})`, p + feuille(0, -len + 1, 0, len * 0.09, len * 0.03, V2, V3));
+      return anim('m-ondule', 32, 44, g(`translate(32 44) rotate(${ang})`, p + feuille(0, -len + 1, 0, len * 0.09, len * 0.03, V2, V3)), (ang + 90) / 28);
     };
     const crosse = (x, hh, sens = 1) => g(`translate(${x} 44) scale(${sens} 1)`, s(`M0 0V${-hh}c0 -5.4 -7.6 -5.4 -7.6 -0.4c0 3.6 5 3.6 5 0.4c0 -1.8 -2.4 -1.8 -2.4 -0.2`, V2, 1.9));
     let t = '';
@@ -485,9 +499,9 @@ const DESSINS = (() => {
     const R = (k) => 7 + k * 4.9;
     let p = '';
     for (let k = st - 1; k >= 0; k--) p += `<path d="M${32 - R(k)} ${Y}A${R(k)} ${R(k)} 0 0 1 ${32 + R(k)} ${Y}" fill="none" stroke="${COUL[k]}" stroke-width="5.2"/>`;
-    const nuage = (x, k = 1) => autour(x, Y + 3, k, c(x - 5, Y + 3, 4.6, '#c9dcec') + c(x + 5.4, Y + 3.4, 4, '#c9dcec') + c(x, Y, 6, '#dbe9f4') + c(x - 5.6, Y + 2.4, 4.2, '#dbe9f4') + c(x + 5, Y + 2.6, 3.8, '#dbe9f4') + `<rect x="${x - 6}" y="${Y + 2}" width="12" height="5" fill="#dbe9f4"/>`);
+    const nuage = (x, k = 1) => anim('m-derive', x, Y, autour(x, Y + 3, k, c(x - 5, Y + 3, 4.6, '#c9dcec') + c(x + 5.4, Y + 3.4, 4, '#c9dcec') + c(x, Y, 6, '#dbe9f4') + c(x - 5.6, Y + 2.4, 4.2, '#dbe9f4') + c(x + 5, Y + 2.6, 3.8, '#dbe9f4') + `<rect x="${x - 6}" y="${Y + 2}" width="12" height="5" fill="#dbe9f4"/>`), x / 9);
     const d = R(st - 1);
-    const soleil = st === 5 ? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => g(`rotate(${a} 53 11)`, s('M53 3.2V1', '#f6c453', 1.6))).join('') + c(53, 11, 5.2, '#f6c453') + c(51.6, 9.6, 1.6, '#fbe19c') : '';
+    const soleil = st === 5 ? anim('m-tourne', 53, 11, [0, 45, 90, 135, 180, 225, 270, 315].map((a) => g(`rotate(${a} 53 11)`, s('M53 3.2V1', '#f6c453', 1.6))).join('')) + c(53, 11, 5.2, '#f6c453') + c(51.6, 9.6, 1.6, '#fbe19c') : '';
     return ombre(8 + d) + soleil + p + nuage(32 - d, 0.62 + st * 0.07) + nuage(32 + d, 0.56 + st * 0.07) + (st >= 4 ? etoile(10, 16, 2.2, '#f6c453') : '') + (st === 5 ? etoile(20, 7, 1.6, '#f6c453') : '');
   }
 
@@ -503,7 +517,7 @@ const DESSINS = (() => {
       const P = (a) => a.map(([px, py]) => `${px.toFixed(2)} ${py.toFixed(2)}`).join('L');
       return f(`M${P(v)}Z`, col) + f(`M${P([v[5], v[0], v[1], [x, y]])}Z`, '#fff', 'opacity=".28"') + f(`M${P([v[2], v[3], v[4], [x, y]])}Z`, '#000', 'opacity=".08"');
     };
-    return ombre(16) + pts.map(([x, y, q, r]) => hex(32 + x - mx, 31 + y - my, R - 0.7, q === 0 && r === 0 ? '#f6c453' : PAL[(((q * 2 + r * 3) % 5) + 5) % 5])).join('') +
+    return ombre(16) + pts.map(([x, y, q, r]) => anim('m-vague', 32 + x - mx, 31 + y - my, hex(32 + x - mx, 31 + y - my, R - 0.7, q === 0 && r === 0 ? '#f6c453' : PAL[(((q * 2 + r * 3) % 5) + 5) % 5]), 3.2 - Math.hypot(x - mx, y - my) / 9)).join('') +
       (st === 5 ? etoile(57, 8, 2.6, '#f6c453') + etoile(6, 52, 2, '#f6c453') : '');
   }
 
@@ -525,7 +539,7 @@ const DESSINS = (() => {
     if (st === 2) return mer + roc + tour(29.6) + porte + echafaud(29.6);
     if (st === 3) return mer + roc + tour(18) + porte + galerie + c(32, 30, 1.6, BO);
     if (st === 4) return mer + roc + tour(18) + porte + galerie + c(32, 30, 1.6, BO) + lanterne(false);
-    return mer + roc + f('M28 13.2L1 4V20Z', '#f6c453', 'opacity=".4"') + f('M36 13.2L63 4V20Z', '#f6c453', 'opacity=".4"') + tour(18) + porte + galerie + c(32, 30, 1.6, '#f6c453') + lanterne(true) +
+    return mer + roc + anim('m-faisceau', 28, 13, f('M28 13.2L1 4V20Z', '#f6c453', 'opacity=".5"')) + anim('m-faisceau', 36, 13, f('M36 13.2L63 4V20Z', '#f6c453', 'opacity=".5"'), 2.5) + tour(18) + porte + galerie + c(32, 30, 1.6, '#f6c453') + lanterne(true) +
       s('M9 30q2.4 -2.6 4.6 0q2.2 -2.6 4.6 0', BO, 1.2) + etoile(54, 30, 2.2, '#f6c453');
   }
 
@@ -550,7 +564,7 @@ const DESSINS = (() => {
       const [p, q] = piquants(33, 38, 16.5, 16.5, 0, 345, 15).split('|');
       const tete = st === 1
         ? e(24, 47, 8, 5.6, CR, -18) + yeuxClos(21.5, 27.5, 46, 1.7) + c(17, 49.6, 1.5, ENCRE)
-        : e(13, 54.6, 3.6, 1.9, CR2) + e(27, 57, 3.6, 1.9, CR2) + f('M27 53C16 55 8 50 5.5 44.5C11 40 19 37.5 26 39C30 44 30 49 27 53Z', CR) + c(22.5, 39.5, 3, H2) + joues(13.5, 21, 48.5) + yeux(13.5, 20.5, 45, 1.7) + c(6, 44.8, 1.7, ENCRE) + sourire(11.5, 49.6, 1.8);
+        : e(13, 54.6, 3.6, 1.9, CR2) + e(27, 57, 3.6, 1.9, CR2) + f('M27 53C16 55 8 50 5.5 44.5C11 40 19 37.5 26 39C30 44 30 49 27 53Z', CR) + c(22.5, 39.5, 3, H2) + joues(13.5, 21, 48.5) + yeux(13.5, 20.5, 45, 1.7) + anim('m-fremit', 6, 44.8, c(6, 44.8, 1.7, ENCRE)) + sourire(11.5, 49.6, 1.8);
       return ombre(20) + p + c(33, 38, 16.5, H1) + q + tete;
     }
     const [p, q] = piquants(36, 54, 20, 23, 192, 348, 15.6).split('|');
@@ -559,7 +573,7 @@ const DESSINS = (() => {
         [0, 72, 144, 216, 288].map((a, k) => g(`rotate(${a} 50 37)`, e(50, 34.6, 1.8, 2.5, k % 2 ? '#f9b9cb' : '#f27ea0'))).join('') + c(50, 37, 1.4, OR) : '');
     return ombre(24) + p + f('M16 54A20 23 0 0 1 56 54Z', H1) + q + dos + e(23, 55.6, 3.8, 1.9, CR2) + e(46, 55.6, 3.8, 1.9, CR2) +
       f('M25 54.5C13 55.5 6 51.5 3.5 46.5C9 42 17 39 25 40C29.5 45 29 50.5 25 54.5Z', CR) + c(22, 40.5, 3.2, H2) + c(22, 40.8, 1.6, CR2) + joues(13, 20, 50) +
-      (st === 5 ? yeuxRieurs(12.5, 19.5, 46.5, 1.8) + f('M9 50.2Q11.5 53.4 14 50.2Z', ENCRE) : yeux(12.5, 19.5, 46.2, 1.7) + sourire(11, 50.6, 1.8)) + c(4, 46.8, 1.8, ENCRE) +
+      (st === 5 ? yeuxRieurs(12.5, 19.5, 46.5, 1.8) + f('M9 50.2Q11.5 53.4 14 50.2Z', ENCRE) : yeux(12.5, 19.5, 46.2, 1.7) + sourire(11, 50.6, 1.8)) + anim('m-fremit', 4, 46.8, c(4, 46.8, 1.8, ENCRE)) +
       (st === 5 ? etoile(8, 22, 2.4, OR) + etoile(57, 20, 1.8, OR) : '');
   }
 
@@ -570,7 +584,7 @@ const DESSINS = (() => {
     const porte = f('M29.4 55V49.4Q29.4 46.8 32 46.8Q34.6 46.8 34.6 49.4V55Z', BOIS);
     const coiffe = f('M24.4 26.8Q24.4 15 32 15Q39.6 15 39.6 26.8Z', T1) + f('M32 15Q39.6 15 39.6 26.8H35Q36 19.5 32 15Z', T2);
     const aile = (ang, toile) => g(`rotate(${ang} 32 23)`, s('M32 23V2.5', BOIS, 1.3) + (toile ? rect(32.9, 3.6, 6, 14.6, '#efdcbd', 0.8) + s('M32.9 8.4H38.9M32.9 13.2H38.9', '#d4b98f', 0.8) : s('M32 4.4H38M32 10.6H38M32 16.8H38M38 4.4V16.8', BOIS, 0.9)));
-    const ailes = (toile, n) => [20, 110, 200, 290].slice(0, n).map((a) => aile(a, toile)).join('') + c(32, 23, 1.9, BOIS);
+    const ailes = (toile, n) => anim('m-tourne', 32, 23, [20, 110, 200, 290].slice(0, n).map((a) => aile(a, toile)).join('')) + c(32, 23, 1.9, BOIS);
     const fen = (allumee) => rect(30.2, 34, 3.6, 4.6, allumee ? OR : '#bcd8e6', 1.6);
     if (st === 1) return pre + tour(44) + porte + s(`M${32 - hw(44) - 1.5} 44V38.5M${32 + hw(44) + 1.5} 44V38.5`, BOIS, 1.2);
     if (st === 2) return pre + tour(26.5) + porte + fen(false);
@@ -586,13 +600,13 @@ const DESSINS = (() => {
     const moitie = 'M5 35H36V51H28V47A9.25 9.25 0 0 0 9.5 47V51H5Z';
     const joints = s('M5 39.5H59M14 35V39.5M24 35V39.5M32 39.5V44M40 35V39.5M50 35V39.5', PIERRE2, 0.8);
     const parapet = rect(4, 31, 56, 4.2, PIERRE2, 1.2) + s('M10 31V35M18 31V35M26 31V35M38 31V35M46 31V35M54 31V35', PIERRE, 0.9);
-    const lampe = (x, on) => s(`M${x} 31V22.5`, '#5a4034', 1.3) + c(x, 21, 2.4, on ? OR : '#cfe3ee') + (on ? c(x, 21, 4.4, OR, 'opacity=".28"') : '');
+    const lampe = (x, on) => s(`M${x} 31V22.5`, '#5a4034', 1.3) + c(x, 21, 2.4, on ? OR : '#cfe3ee') + (on ? anim('m-scintille', x, 21, c(x, 21, 4.6, OR, 'opacity=".4"'), x / 20) : '');
     if (st === 1) return riviere + rives + rect(5, 42, 4.5, 9, PIERRE, 0.6) + rect(54.5, 42, 4.5, 9, PIERRE, 0.6) + rect(28, 45, 8, 6, PIERRE, 0.6) + rect(28, 45, 8, 1.6, PIERRE2) + s('M29.5 45V40M34.5 45V40', BOIS, 1.1);
     if (st === 2) return riviere + rives + rect(54.5, 40, 4.5, 11, PIERRE, 0.6) + f(moitie, PIERRE) + s('M5 39.5H36M14 35V39.5M24 35V39.5', PIERRE2, 0.8) + s('M37.5 35V30M44 37H52', BOIS, 1.1);
     if (st === 3) return riviere + rives + f(corps, PIERRE) + joints;
     if (st === 4) return riviere + rives + f(corps, PIERRE) + joints + parapet + lampe(12, false) + lampe(52, false);
     return riviere + rives + f(corps, PIERRE) + joints + parapet + lampe(12, true) + lampe(52, true) +
-      f('M40.5 53H50L48.2 55.6H42.3Z', '#ee7f66') + f('M45.4 52.6V46L49.6 52.6Z', '#fff6ea') + s('M45.2 53V45.6', BOIS, 0.8) + fleurette(3, 40.5, '#ee88a9') + fleurette(61, 40, OR) + etoile(32, 14, 2.6, OR) + etoile(22, 22, 1.6, OR);
+      anim('m-derive', 45, 53, f('M40.5 53H50L48.2 55.6H42.3Z', '#ee7f66') + f('M45.4 52.6V46L49.6 52.6Z', '#fff6ea') + s('M45.2 53V45.6', BOIS, 0.8)) + fleurette(3, 40.5, '#ee88a9') + fleurette(61, 40, OR) + etoile(32, 14, 2.6, OR) + etoile(22, 22, 1.6, OR);
   }
 
   function ile(st) {
@@ -602,7 +616,7 @@ const DESSINS = (() => {
     const butte = (w, h) => f(`M${32 - w} 52C${32 - w * 0.6} ${52 - h * 1.3} ${32 + w * 0.6} ${52 - h * 1.3} ${32 + w} 52Z`, '#8fc46a') + f(`M${32 - w * 0.7} 51C${32 - w * 0.4} ${52 - h} ${32 + w * 0.2} ${52 - h} ${32 + w * 0.4} 51Z`, '#a9d382');
     const palmier = (x, y, h, pench, k = 1) => {
       const tx = x + pench, ty = y - h;
-      return s(`M${x} ${y}Q${x + pench * 0.2} ${y - h * 0.6} ${tx} ${ty}`, TR, 2.4 * k) + [-112, -62, -14, 34, 84, 122].map((a, i) => feuille(tx, ty, a, (i % 2 ? 12 : 10.5) * k, 3.4 * k, i % 2 ? V2 : V1, i % 2 ? V3 : V2)).join('') + c(tx - 1.2 * k, ty + 1.2 * k, 1.5 * k, BOIS) + c(tx + 1.4 * k, ty + 1.6 * k, 1.5 * k, BOIS);
+      return anim('m-palme', x, y, s(`M${x} ${y}Q${x + pench * 0.2} ${y - h * 0.6} ${tx} ${ty}`, TR, 2.4 * k) + [-112, -62, -14, 34, 84, 122].map((a, i) => feuille(tx, ty, a, (i % 2 ? 12 : 10.5) * k, 3.4 * k, i % 2 ? V2 : V1, i % 2 ? V3 : V2)).join('') + c(tx - 1.2 * k, ty + 1.2 * k, 1.5 * k, BOIS) + c(tx + 1.4 * k, ty + 1.6 * k, 1.5 * k, BOIS), x / 12);
     };
     if (st === 1) return merLieu + sable + f('M27 51.5q3 -4 6 0Z', '#f7ab95') + s('M36.5 51.5V47', V1, 1.3) + feuille(36.5, 47.6, -50, 5, 2.2, V2, V3) + feuille(36.5, 47.6, 50, 5, 2.2, V2, V3);
     if (st === 2) return merLieu + sable + butte(9, 5) + s('M32 48.5V39', TR, 1.8) + feuille(32, 40, -70, 8, 2.8, V2, V3) + feuille(32, 40, 60, 8, 2.8, V2, V3) + feuille(32, 39.5, -8, 8, 2.8, V1, V2);
@@ -618,8 +632,8 @@ const DESSINS = (() => {
     const n = [2, 4, 5, 7, 8][st - 1], fin = pts[n - 1];
     const sapin = (x, y, k = 1) => s(`M${x} ${y}V${y - 3 * k}`, BOIS, 1.1) + f(`M${x - 3.4 * k} ${y - 2.4 * k}L${x} ${y - 9 * k}L${x + 3.4 * k} ${y - 2.4 * k}Z`, V1) + f(`M${x - 2.6 * k} ${y - 6 * k}L${x} ${y - 11.5 * k}L${x + 2.6 * k} ${y - 6 * k}Z`, V2);
     const fanion = st === 5
-      ? s('M32 10.5V1.5', BOIS, 1.3) + f('M32.6 1.6L40.5 4L32.6 6.6Z', '#ee7f66')
-      : s(`M${fin[0]} ${fin[1]}V${fin[1] - 6}`, BOIS, 1.1) + f(`M${fin[0] + 0.5} ${fin[1] - 6}L${fin[0] + 5.2} ${fin[1] - 4.4}L${fin[0] + 0.5} ${fin[1] - 2.8}Z`, '#ee7f66');
+      ? s('M32 10.5V1.5', BOIS, 1.3) + anim('m-fanion', 32.6, 4, f('M32.6 1.6L40.5 4L32.6 6.6Z', '#ee7f66'))
+      : s(`M${fin[0]} ${fin[1]}V${fin[1] - 6}`, BOIS, 1.1) + anim('m-fanion', fin[0] + 0.5, fin[1] - 4.4, f(`M${fin[0] + 0.5} ${fin[1] - 6}L${fin[0] + 5.2} ${fin[1] - 4.4}L${fin[0] + 0.5} ${fin[1] - 2.8}Z`, '#ee7f66'));
     return e(32, 57, 29, 3.6, '#8fc46a') + f('M1 57L15 31L29 57Z', M3) + f('M15 31L29 57H20Z', M1, 'opacity=".5"') + f('M4 57L32 10L60 57Z', M1) + f('M32 10L60 57H40Z', M2) +
       f('M32 10L39.4 22.4L35.6 20.4L32 24.4L28.4 20.4L24.6 22.4Z', '#fff') + f('M32 10L39.4 22.4L35.6 20.4L32 24.4Z', '#e3ebf3') +
       `<path d="M${pts.slice(0, n).map((p) => p.join(' ')).join('L')}" fill="none" stroke="#fff6ea" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 3.4"/>` +
@@ -638,11 +652,98 @@ const DESSINS = (() => {
     const merFond = e(32, 56, 28.5, 5.4, '#a9d3e0'), merDevant = e(32, 57.6, 27.5, 4, '#c6e4ec') + s('M8 58q4 1.3 8 0M47 59q4 1.3 8 0M26 60q3 1.1 6 0', '#eaf6f9', 1);
     if (st === 1) return cale + coque + s('M57 56.6V50M59.5 56.6V52', BOIS, 1.2) + rect(5, 54.6, 7, 1.8, '#c99a6a', 0.6) + rect(6, 52.8, 7, 1.8, '#dcb888', 0.6);
     if (st === 2) return cale + mat + coque + s('M31 12H38', BOIS, 1.2);
-    if (st === 3) return merFond + mat + grandVoile + coque + merDevant;
-    if (st === 4) return merFond + mat + grandVoile + foc + fanion + coque + merDevant;
-    return merFond + c(53, 11, 4.6, OR) + c(51.8, 9.8, 1.4, '#fbe19c') + mat + grandVoile + foc + fanion + s('M31 39.5H52.5', BOIS, 1.2) + coque + merDevant +
+    if (st === 3) return merFond + anim('m-tangue', 32, 54, mat + grandVoile + coque) + merDevant;
+    if (st === 4) return merFond + anim('m-tangue', 32, 54, mat + grandVoile + foc + fanion + coque) + merDevant;
+    return merFond + c(53, 11, 4.6, OR) + c(51.8, 9.8, 1.4, '#fbe19c') + anim('m-tangue', 32, 54, mat + grandVoile + foc + fanion + s('M31 39.5H52.5', BOIS, 1.2) + coque) + merDevant +
       s('M7 22q2.2 -2.4 4.2 0q2 -2.4 4.2 0', '#5a4034', 1.1) + etoile(13, 10, 2.2, OR) + etoile(58, 28, 1.6, OR);
   }
+
+  /* ───────── Accessoires portés (détails 2, 3 et 6), posés sur le stade 5 de chaque compagnon ───────── */
+  const pose = (x, y, k, rot, inner) => g(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, inner);
+  const echarpe = (x, y, w, k = 1, rot = 0) => pose(x, y, k, rot,
+    f(`M${w * 0.16} 3.4l1.3 8.4l4.8 -0.9l-1.5 -8.1Z`, '#ee7f66') + s(`M${w * 0.16 + 1.9} 11.6v1.5M${w * 0.16 + 4.3} 11.2v1.5`, '#ee7f66', 0.8) +
+    f(`M${-w / 2} -2.2Q0 2.6 ${w / 2} -2.2L${w / 2 + 0.4} 2.2Q0 7.2 ${-w / 2 - 0.4} 2.2Z`, '#d9534f') + s(`M${-w * 0.3} 2.6l1 3.6M${w * 0.34} 2.2l-1 3.6`, '#ee7f66', 0.8, 'opacity=".7"'));
+  const lunettes = (x1, x2, y, r) => [x1, x2].map((x) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".32" stroke="#3d4a66" stroke-width="${Math.max(0.6, r * 0.34)}"/>`).join('') +
+    s(`M${x1 + r} ${y}H${x2 - r}M${x1 - r} ${y - r * 0.2}l${-r * 0.7} ${-r * 0.3}M${x2 + r} ${y - r * 0.2}l${r * 0.7} ${-r * 0.3}`, '#3d4a66', Math.max(0.6, r * 0.34));
+  const sacoche = (xa, ya, xb, yb, k = 1) => s(`M${xa} ${ya}L${xb} ${yb}`, '#7a5237', 1.9 * k) +
+    pose(xb, yb, k, 0, rect(-6.5, -1, 13, 10, '#c98f5a', 3) + f('M-6.5 2.8V2Q-6.5 -1 -3.5 -1H3.5Q6.5 -1 6.5 2V2.8Q0 6.4 -6.5 2.8Z', '#a0693c') + c(0, 4.4, 1, OR));
+  const ruban = (x, y, k = 1, rot = 0) => { const d = f('M0 0C-3 -5.4 -9.4 -5 -9.4 -0.4C-9.4 4.2 -3 3.6 0 0Z', '#ee88a9') + f('M0 0C-3 -1.2 -7 -1 -9.4 -0.4C-9.4 4.2 -3 3.6 0 0Z', '#d4628a', 'opacity=".5"') + f('M-0.8 1L-5.6 9L-2.4 8.2L0.2 3Z', '#d4628a');
+    return pose(x, y, k, rot, d + g('scale(-1 1)', d) + c(0, 0.2, 1.9, '#d4628a')); };
+  const papillonAcc = (x, y, k = 1, rot = 0) => { const d = anim('m-bat', 0, 0, f('M0 0C-2 -6.4 -8.4 -6.8 -8.8 -2.6C-8.8 1 -3 1.6 0 0Z', '#f6a85c') + f('M0 0C-3 0.4 -6.6 2.6 -5.6 5.6C-3.6 7 -0.8 4 0 0Z', OR) + c(-5.6, -3, 1.1, '#fbe19c'));
+    return anim('m-flotte', x, y, pose(x, y, k, rot, d + g('scale(-1 1)', d) + e(0, 0.4, 0.9, 3.6, '#5a4034') + s('M-0.4 -3q-1 -2.4 -2.6 -2.8M0.4 -3q1 -2.4 2.6 -2.8', '#5a4034', 0.6))); };
+  const coccinelle = (x, y, k = 1, rot = 0) => pose(x, y, k, rot, c(0, -2.7, 1.8, '#4a3b33') + e(0, 0.2, 3.5, 3.1, '#e2574c') + s('M0 -2.6V3.2', '#4a3b33', 0.6) +
+    c(-1.7, -0.6, 0.75, '#4a3b33') + c(1.7, -0.6, 0.75, '#4a3b33') + c(-1.4, 1.6, 0.65, '#4a3b33') + c(1.4, 1.6, 0.65, '#4a3b33') + e(-1.5, -1.4, 0.9, 0.5, '#f29c8a', -30));
+  const lune = (x, y, r) => f(`M${x} ${y - r}A${r} ${r} 0 1 0 ${x + r} ${y}A${r * 0.78} ${r * 0.78} 0 0 1 ${x} ${y - r}Z`, OR) + c(x - r * 0.35, y + r * 0.3, r * 0.16, '#fbe19c');
+  const anneau = (cx, cy, rx, ry, rot) => g(`rotate(${rot} ${cx} ${cy})`, `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${OR}" stroke-width="1.3"/>` + c(cx - rx, cy, 1.9, '#f29c6b') + c(cx + rx * 0.7, cy + ry * 0.71, 1.3, '#fbe19c'));
+  const eclatsAcc = (pts) => pts.map(([x, y, r = 2.6], i) => anim('m-scintille', x, y, etoile(x, y, r, '#ee88a9'), i * 0.9)).join('');
+  const guirlande = (x1, y1, x2, y2, n = 5, creux = 4.5) => {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + creux, COUL = ['#ee7f66', OR, '#5b8fd9', '#7cc3a8', '#ee88a9']; let p = '';
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * mx + t * t * x2, py = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * my + t * t * y2;
+      p += anim('m-fanion', px, py, f(`M${px - 1.8} ${py - 0.2}L${px + 1.8} ${py - 0.2}L${px} ${py + 3.8}Z`, COUL[i % 5]), i * 0.3); }
+    return s(`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`, '#5a4034', 0.7) + p; };
+  const lanterne = (x, y, k = 1) => anim('m-scintille', x, y, c(x, y + 0.4 * k, 5.6 * k, OR, 'opacity=".35"')) +
+    pose(x, y, k, 0, s('M0 -6.4V-3.4', '#5a4034', 0.9) + rect(-2.3, -3.7, 4.6, 1.3, '#5a4034', 0.4) + rect(-2.7, -2.5, 5.4, 5.7, OR, 1.2) + rect(-0.5, -2.5, 1, 5.7, '#fbe19c') + rect(-2.3, 3, 4.6, 1.2, '#5a4034', 0.4));
+  const oiseauAcc = (x, y, k = 1, sens = 1) => g(`translate(${x} ${y}) scale(${k * sens} ${k})`, f('M2.6 -3.2L7.4 -4.8L6.4 -1.4Z', '#4f8fbf') + e(0, -2.8, 3.6, 2.9, '#7fb7d9') + e(0.9, -2.5, 2.1, 1.5, '#4f8fbf', -15) + e(-1, -1.6, 2, 1.3, '#e9f4f9') +
+    c(-2.6, -5.3, 2.2, '#7fb7d9') + f('M-4.5 -5.6L-6.8 -4.9L-4.5 -4.3Z', '#f2a93b') + c(-3.1, -5.6, 0.55, ENCRE) + s('M-0.7 0V-0.6M0.9 0V-0.6', '#e08a3a', 0.7));
+
+  const ACCESSOIRES = {
+    'vivant-1': { 2: echarpe(32, 43, 30), 3: sacoche(44.5, 36, 18, 45.5), 6: lunettes(26, 38, 31, 4.6) },
+    'vivant-2': { 2: echarpe(32, 41.5, 27), 3: sacoche(43.5, 33.5, 19.5, 45.5, 0.9), 6: lunettes(26, 38, 30, 4.4) },
+    'vivant-3': { 2: echarpe(32, 36.6, 17, 0.95), 3: sacoche(38.5, 39, 23.5, 49.5, 0.75), 6: lunettes(25.5, 38.5, 20.6, 4.2) },
+    'vivant-4': { 2: echarpe(32, 25.2, 7, 0.62), 3: sacoche(33.6, 26.5, 28.6, 37, 0.45), 6: lunettes(30.3, 33.7, 20.8, 1.55) },
+    'vivant-5': { 2: echarpe(32, 44.6, 25), 3: sacoche(43.5, 42, 21, 50, 0.78), 6: lunettes(24.5, 39.5, 29.8, 5.2) },
+    'vivant-6': { 2: f('M26.5 51.5l-3 6.2l4.4 1l2.4 -6Z', '#ee7f66') + f('M22.4 40Q28 47 24.2 55.4L28.6 56Q33 47 26.4 38.8Z', '#d9534f'), 3: s('M30 35.5Q41 39 44 47', '#7a5237', 1.6) + pose(44, 46.5, 0.8, 8, rect(-6.5, -1, 13, 10, '#c98f5a', 3) + f('M-6.5 2.8V2Q-6.5 -1 -3.5 -1H3.5Q6.5 -1 6.5 2V2.8Q0 6.4 -6.5 2.8Z', '#a0693c') + c(0, 4.4, 1, OR)), 6: lunettes(12.5, 19.6, 46.3, 3.1) },
+    'plante-1': { 2: ruban(32, 23.5, 0.78), 3: papillonAcc(51, 9, 0.95, 24), 6: coccinelle(23.5, 38.6, 0.85, -70), tige: [2, 6] },
+    'plante-2': { 2: ruban(32, 41, 0.95), 3: papillonAcc(55, 9, 0.95, 20), 6: coccinelle(21, 19, 1, -30), tige: [2, 6] },
+    'plante-3': { 2: ruban(32, 44.6, 0.9), 3: papillonAcc(52.5, 9, 0.95, 22), 6: coccinelle(30.5, 31, 0.9, 0), tige: [] },
+    'plante-4': { 2: ruban(32, 41.5, 0.8), 3: papillonAcc(11, 20, 0.95, -20), 6: coccinelle(14.5, 50.4, 0.75, -80), tige: [2] },
+    'plante-5': { 2: ruban(32, 31.6, 0.8), 3: papillonAcc(9, 13, 0.95, -18), 6: coccinelle(21.5, 39.5, 0.75, 0), tige: [2, 6] },
+    'plante-6': { 2: ruban(32, 44.6, 0.9), 3: papillonAcc(55, 9, 0.95, 20), 6: coccinelle(32, 22, 0.85, 0), tige: [] },
+    'abstrait-1': { 2: lune(55, 9, 5), 3: anneau(32, 31, 30.5, 9.5, -20), 6: eclatsAcc([[6, 12], [58, 50], [8, 52, 2], [57, 30, 1.8]]) },
+    'abstrait-2': { 2: lune(56.5, 7.5, 5.2), 3: anneau(32, 31, 31, 9, -18), 6: eclatsAcc([[5, 8], [6, 55, 2], [59, 54], [3.5, 30, 1.6]]) },
+    'abstrait-3': { 2: lune(10.5, 9, 5), 3: anneau(32, 27, 18, 5.2, -14), 6: eclatsAcc([[6, 41], [58, 45, 2], [23, 5], [54, 24, 1.8]]) },
+    'abstrait-4': { 2: lune(53, 24, 5), 3: anneau(32, 21, 14.5, 4.4, -12), 6: eclatsAcc([[9, 37], [56, 44, 2], [24, 4, 2.2], [50, 36, 1.6]]) },
+    'abstrait-5': { 2: lune(9.5, 13, 4.6), 3: anneau(32, 37, 31, 6.5, -8), 6: eclatsAcc([[30, 7], [7, 44, 2], [58, 36, 2.2], [40, 13, 1.6]]) },
+    'abstrait-6': { 2: lune(8.5, 8.5, 4.8), 3: anneau(32, 31, 31, 9.5, -20), 6: eclatsAcc([[58, 30], [7, 16, 2], [50, 58, 2], [20, 59, 1.6]]) },
+    'lieu-1': { 2: guirlande(26.5, 18.5, 11, 46), 3: lanterne(38.6, 41.5, 0.8), 6: oiseauAcc(45, 49.5, 0.95, -1) },
+    'lieu-2': { 2: guirlande(25.5, 37, 7, 51), 3: lanterne(40.6, 47, 0.8), 6: oiseauAcc(49, 55, 0.95, -1) },
+    'lieu-3': { 2: guirlande(12, 20, 52, 20, 7, 3), 3: lanterne(19, 43.6, 0.7), 6: oiseauAcc(32, 31, 0.8) },
+    'lieu-4': { 2: guirlande(26, 19.5, 44.5, 30.5), 3: lanterne(22.6, 37.5, 0.75), 6: oiseauAcc(47.6, 50.6, 0.85, -1) },
+    'lieu-5': { 2: guirlande(32.3, 8, 49.5, 33, 6), 3: s('M12 56V48.5', BOIS, 1) + lanterne(12, 48, 0.75), 6: oiseauAcc(15, 31, 0.9) },
+    'lieu-6': { 2: guirlande(31, 8.5, 55, 42.5, 6), 3: lanterne(11.5, 39.6, 0.7), 6: oiseauAcc(52.5, 43, 0.85, -1) },
+  };
+  const LIBELLES_ACC = {
+    vivant: { 2: 'Écharpe', 3: 'Sacoche', 6: 'Lunettes' },
+    plante: { 2: 'Ruban', 3: 'Papillon', 6: 'Coccinelle' },
+    abstrait: { 2: 'Petite lune', 3: 'Anneau', 6: 'Éclats' },
+    lieu: { 2: 'Fanions', 3: 'Lanterne', 6: 'Oiseau posé' },
+  };
+  const MOUVEMENTS = {
+    'vivant-1': 'Il respire ; la pousse sur sa tête se balance.',
+    'vivant-2': 'Il respire ; ses ailes battent doucement.',
+    'vivant-3': 'Il respire ; sa queue remue.',
+    'vivant-4': 'Ses ailes battent ; la chrysalide se balance à sa branche.',
+    'vivant-5': 'Elle respire ; la queue du têtard ondule.',
+    'vivant-6': 'Il respire ; son museau frémit.',
+    'plante-1': 'La tige ondule depuis son pied.',
+    'plante-2': 'L’arbre oscille à peine, plus lentement.',
+    'plante-3': 'Le cactus reste droit ; ses fleurs s’ouvrent et se referment un peu.',
+    'plante-4': 'La fleur monte et descend avec l’eau.',
+    'plante-5': 'Les cannes penchent ensemble, comme sous un vent léger.',
+    'plante-6': 'Chaque fronde ondule à son rythme.',
+    'abstrait-1': 'Elle tourne très lentement sur elle-même.',
+    'abstrait-2': 'Les étoiles scintillent l’une après l’autre.',
+    'abstrait-3': 'Il pulse ; ses éclats scintillent.',
+    'abstrait-4': 'Il pulse à peine ; les pierres ne bougent pas, exprès.',
+    'abstrait-5': 'Les nuages dérivent ; les rayons du soleil tournent.',
+    'abstrait-6': 'Une vague de lumière part du centre.',
+    'lieu-1': 'Les deux faisceaux s’allument tour à tour.',
+    'lieu-2': 'Les ailes tournent.',
+    'lieu-3': 'Les lampes scintillent ; le petit bateau va et vient.',
+    'lieu-4': 'Les palmiers se balancent.',
+    'lieu-5': 'Le fanion flotte.',
+    'lieu-6': 'Il tangue sur l’eau.',
+  };
 
   const FAMILLES = [
     { id: 'vivant', nom: 'Êtres vivants', compagnons: [
@@ -674,51 +775,46 @@ const DESSINS = (() => {
       { id: 'lieu-5', nom: 'La montagne', etat: 'nouveau', dessin: montagne },
       { id: 'lieu-6', nom: 'Le voilier', etat: 'nouveau', dessin: voilier } ] },
   ];
-  return { FAMILLES };
+  /* Le compagnon au stade 5 avec des accessoires (numéros 2, 3, 6). Un accessoire « sur tige » bouge avec elle. */
+  const avecAccessoires = (id, dessin, nums) => {
+    const a = ACCESSOIRES[id] || {};
+    return dessin(5) + nums.map((n) => (a[n] ? ((a.tige || []).includes(n) ? tige(a[n]) : a[n]) : '')).join('');
+  };
+  return { FAMILLES, ACCESSOIRES, LIBELLES_ACC, MOUVEMENTS, avecAccessoires };
 })();
 if (typeof module !== 'undefined') module.exports = DESSINS;
 
-const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 44 40C44 48 39 53 32 53C25 53 20 48 20 40C20 32 24 22 32 22Z\" style=\"fill:var(--pla-3)\" /><ellipse cx=\"27\" cy=\"34\" rx=\"2.4\" ry=\"5\" fill=\"#fff\" opacity=\"0.35\" /></g><path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 50Q30 54 31.5 58\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 22.5Q31.5 16 36 12.5\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"2.6\" stroke-linecap=\"round\" /><path d=\"M36 12.5Q39 6.5 45.5 7Q43 13.5 36 12.5Z\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_1_S2":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V57M32 49Q25 51 20 56.5M32 49Q39 51 44 56.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 46V26\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"3\" stroke-linecap=\"round\" /><path d=\"M32 31Q19 33 10 21Q24 14 32 31Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 28Q45 30 54 18Q40 11 32 28Z\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_1_S3":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28 55 26.5 58.5M32 53Q36 55 37.5 58.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 46C32 36 31 22 32 8\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"3\" stroke-linecap=\"round\" /><path d=\"M32 40Q22 41 15.5 31.5Q28 28.5 32 40Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 32Q42 33 48.5 23.5Q36 20.5 32 32Z\" style=\"fill:var(--pla-2)\" /><path d=\"M32 24Q24 25 19.5 17Q29 14.5 32 24Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 16Q38.5 16.5 42 10Q34 8 32 16Z\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_1_S4":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5M24.5 52Q21 52.5 18.5 54\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 46C32 34 30.5 21 32 12\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"3\" stroke-linecap=\"round\" /><path d=\"M32 41Q19 42 12 31Q27 27.5 32 41Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 34Q45 35 52 25Q37 21 32 34Z\" style=\"fill:var(--pla-2)\" /><path d=\"M32 27Q22 28 16 19Q28 16 32 27Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 20Q41 20.5 46 13Q36 10 32 20Z\" style=\"fill:var(--pla-2)\" /><path d=\"M32 13.5C27.5 11.5 28 4.5 32 2.5C36 4.5 36.5 11.5 32 13.5Z\" style=\"fill:var(--pla-3)\" /><path d=\"M28.5 11.5Q32 15.5 35.5 11.5Q32 13.5 28.5 11.5Z\" style=\"fill:var(--pla-1)\" /></g>","PLANTE_1_S5":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 46C32 34 31 24 32 13\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"3\" stroke-linecap=\"round\" /><path d=\"M32 34Q25 30 21 22.5M32 30Q39 26 43 18.5\" fill=\"none\" style=\"stroke:var(--pla-1)\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><path d=\"M32 42Q19 43 11 33Q27 29 32 42Z\" style=\"fill:var(--pla-1)\" /><path d=\"M32 39Q45 40 53 31Q38 26 32 39Z\" style=\"fill:var(--pla-2)\" /><path d=\"M21 23Q13 23 8.5 16Q18 13.5 21 23Z\" style=\"fill:var(--pla-2)\" /><path d=\"M43 19Q51 19 55.5 12Q46 9.5 43 19Z\" style=\"fill:var(--pla-1)\" /><g style=\"fill:var(--pla-3)\"><ellipse cx=\"32\" cy=\"4.8\" rx=\"3\" ry=\"4.2\" /><ellipse cx=\"32\" cy=\"4.8\" rx=\"3\" ry=\"4.2\" transform=\"rotate(72 32 9.5)\" /><ellipse cx=\"32\" cy=\"4.8\" rx=\"3\" ry=\"4.2\" transform=\"rotate(144 32 9.5)\" /><ellipse cx=\"32\" cy=\"4.8\" rx=\"3\" ry=\"4.2\" transform=\"rotate(216 32 9.5)\" /><ellipse cx=\"32\" cy=\"4.8\" rx=\"3\" ry=\"4.2\" transform=\"rotate(288 32 9.5)\" /></g><circle cx=\"32\" cy=\"9.5\" r=\"2.6\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_2_S1":"<g class=\"tige\"><path d=\"M32 21C39.5 21 43.5 29 43.5 37C43.5 45.5 38.5 51 32 51C25.5 51 20.5 45.5 20.5 37C20.5 29 24.5 21 32 21Z\" style=\"fill:var(--pla-3)\" /><path d=\"M18.5 29.5C18.5 21.5 24.5 17 32 17C39.5 17 45.5 21.5 45.5 29.5Z\" style=\"fill:var(--cmp-racine)\" /><g style=\"fill:var(--cmp-terre)\" opacity=\"0.7\"><circle cx=\"25\" cy=\"25.5\" r=\"1.3\" /><circle cx=\"31\" cy=\"23.5\" r=\"1.3\" /><circle cx=\"37\" cy=\"24\" r=\"1.3\" /><circle cx=\"28\" cy=\"27.8\" r=\"1.3\" /><circle cx=\"34\" cy=\"27.8\" r=\"1.3\" /><circle cx=\"40\" cy=\"27.5\" r=\"1.3\" /><circle cx=\"22\" cy=\"28\" r=\"1.3\" /></g></g><path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 50Q33.5 54 31.5 58M32 53Q35.5 55 37 57.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 17.5V11\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><ellipse cx=\"27\" cy=\"9.5\" rx=\"5\" ry=\"3\" transform=\"rotate(20 27 9.5)\" style=\"fill:var(--pla-1)\" /><ellipse cx=\"37\" cy=\"9.5\" rx=\"5\" ry=\"3\" transform=\"rotate(-20 37 9.5)\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_2_S2":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V57M32 49Q26 51 21 56M32 49Q38 51 43 56\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M32 46V20M32 34L41 26M32 39L23 31\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"3\" stroke-linecap=\"round\" /><circle cx=\"32\" cy=\"15\" r=\"8\" style=\"fill:var(--pla-1)\" /><circle cx=\"44\" cy=\"22\" r=\"6.5\" style=\"fill:var(--pla-2)\" /><circle cx=\"20\" cy=\"27\" r=\"6.5\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_2_S3":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58M32 49Q25 51 19.5 57M32 49Q39 51 44.5 57M32 53Q28.5 55 27 58.5M32 53Q35.5 55 37 58.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M29.5 46L30.5 30H33.5L34.5 46Z\" style=\"fill:var(--cmp-racine)\" /><circle cx=\"32\" cy=\"22\" r=\"16\" style=\"fill:var(--pla-1)\" /><circle cx=\"26\" cy=\"17\" r=\"8\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_2_S4":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58.5M32 49Q24 51 17.5 57.5M32 49Q40 51 46.5 57.5M32 53Q27.5 55 25 58.5M32 53Q36.5 55 39 58.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M28.5 46L30 28H34L35.5 46Z\" style=\"fill:var(--cmp-racine)\" /><path d=\"M32 35L22 27M32 32L42 25\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"2.6\" stroke-linecap=\"round\" /><circle cx=\"19\" cy=\"24\" r=\"11\" style=\"fill:var(--pla-1)\" /><circle cx=\"45\" cy=\"22\" r=\"11\" style=\"fill:var(--pla-1)\" /><circle cx=\"32\" cy=\"15\" r=\"12.5\" style=\"fill:var(--pla-2)\" /></g>","PLANTE_2_S5":"<path d=\"M4 47Q32 43 60 47V56Q60 59 57 59H7Q4 59 4 56Z\" style=\"fill:var(--cmp-terre)\" /><path d=\"M32 46V58.5M32 49Q23 51 15.5 57.5M32 49Q41 51 48.5 57.5M32 53Q27 55 24 58.5M32 53Q37 55 40 58.5M23.5 52Q19.5 52.5 16 54.5M40.5 52Q44.5 52.5 48 54.5\" fill=\"none\" style=\"stroke:var(--cmp-racine)\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><g class=\"tige\"><path d=\"M27.5 46Q29.5 38 30 28H34Q34.5 38 36.5 46Z\" style=\"fill:var(--cmp-racine)\" /><circle cx=\"17\" cy=\"27\" r=\"10\" style=\"fill:var(--pla-1)\" /><circle cx=\"47\" cy=\"27\" r=\"10\" style=\"fill:var(--pla-1)\" /><circle cx=\"24\" cy=\"14\" r=\"11\" style=\"fill:var(--pla-2)\" /><circle cx=\"40\" cy=\"13\" r=\"11\" style=\"fill:var(--pla-2)\" /><circle cx=\"32\" cy=\"24\" r=\"12\" style=\"fill:var(--pla-1)\" /><g style=\"fill:var(--pla-3)\"><circle cx=\"19\" cy=\"24\" r=\"2.2\" /><circle cx=\"28\" cy=\"10\" r=\"2.2\" /><circle cx=\"43\" cy=\"11\" r=\"2.2\" /><circle cx=\"37\" cy=\"27\" r=\"2.2\" /><circle cx=\"46\" cy=\"30\" r=\"2.2\" /><circle cx=\"25\" cy=\"30\" r=\"2.2\" /></g></g>"};
 </script>
 <script>
 (() => {
-  const { FAMILLES } = DESSINS;
-  const svg = (famille, contenu, label, classe = '') =>
-    `<svg viewBox="0 0 64 64" role="img" aria-label="${label}" data-famille="${famille}" class="${classe}">${contenu}</svg>`;
-  const entetes = '<span></span>' + [1, 2, 3, 4, 5].map((n) => `<span class="entete">Stade ${n}</span>`).join('');
+  const { FAMILLES, LIBELLES_ACC, MOUVEMENTS, avecAccessoires } = DESSINS;
+  const svg = (fam, id, contenu, label) =>
+    `<svg viewBox="0 0 64 64" role="img" aria-label="${label}" data-famille="${fam}" data-id="${id}">${contenu}</svg>`;
+  const tous = FAMILLES.flatMap((fam) => fam.compagnons.map((cp) => ({ ...cp, famille: fam.id })));
 
-  // Planche 1 : plantes avant / après
-  let aa = entetes;
-  FAMILLES[1].compagnons.slice(0, 2).forEach((cp, i) => {
-    aa += `<div class="qui"><strong>${cp.nom}</strong><span class="badge ancien">avant</span></div>` +
-      [1, 2, 3, 4, 5].map((st) => `<div class="case">${svg('plante', ANCIENS[`PLANTE_${i + 1}_S${st}`], `${cp.nom}, ancien dessin, stade ${st}`, 'ancien-dessin')}</div>`).join('');
-    aa += `<div class="qui"><strong>${cp.nom}</strong><span class="badge">après</span></div>` +
-      [1, 2, 3, 4, 5].map((st) => `<div class="case">${svg('plante', cp.dessin(st), `${cp.nom}, nouveau dessin, stade ${st}`)}</div>`).join('');
-  });
-  document.getElementById('avant-apres').innerHTML = aa;
-
-  // Planches 2 à 4 : une par famille
   document.getElementById('familles').outerHTML = FAMILLES.map((fam, k) => {
-    const lignes = fam.compagnons.map((cp) =>
-      `<div class="qui" data-ligne="${cp.id}"><strong>${cp.nom}</strong><span class="badge ${cp.etat === 'nouveau' ? 'nouveau' : ''}">${cp.etat}</span>` +
-      `<label class="coche"><input type="checkbox" id="garder-${cp.id}" data-garder="${cp.id}" checked> Garder</label></div>` +
-      [1, 2, 3, 4, 5].map((st) => `<div class="case" data-ligne="${cp.id}">${svg(fam.id, cp.dessin(st), `${cp.nom}, stade ${st}`)}</div>`).join('')).join('');
-    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 2}</p><h2 id="tf${k}">${fam.nom} : ${fam.id === 'lieu' ? 'une nouvelle famille' : 'six compagnons'}</h2>` +
-      `<p class="note">${fam.id === 'lieu' ? 'Une quatrième famille : un lieu qui se construit, image de ce que la personne a bâti par ses gestes. Les lieux ne bougent pas (pas d’animation passive pour l’instant). Décochez ceux qui vous plaisent moins.' : 'Tous sont cochés d’avance. Décochez ceux qui vous plaisent moins : l’aperçu téléphone plus bas montre la longueur de l’écran de choix.'}</p>` +
-      `<div class="defile"><div class="grille">${entetes}${lignes}</div></div></section>`;
+    const L = LIBELLES_ACC[fam.id];
+    const stades = fam.compagnons.map((cp) =>
+      `<div class="qui"><strong>${cp.nom}</strong><span class="mouv">${MOUVEMENTS[cp.id]}</span></div>` +
+      [1, 2, 3, 4, 5].map((st) => `<div class="case">${svg(fam.id, cp.id, cp.dessin(st), `${cp.nom}, stade ${st}`)}</div>`).join('')).join('');
+    const acc = fam.compagnons.map((cp) =>
+      `<div class="qui"><strong>${cp.nom}</strong>` +
+      `<label class="coche"><input type="checkbox" id="acc-${cp.id}" data-reprendre="acc" data-nom="${cp.nom}"> Accessoires à reprendre</label>` +
+      `<label class="coche"><input type="checkbox" id="mouv-${cp.id}" data-reprendre="mouv" data-nom="${cp.nom}"> Mouvement à reprendre</label></div>` +
+      [[], [2], [3], [6], [2, 3, 6]].map((nums) => `<div class="case">${svg(fam.id, cp.id, avecAccessoires(cp.id, cp.dessin, nums), `${cp.nom}${nums.length ? ', avec ' + nums.map((n) => L[n].toLowerCase()).join(', ') : ''}`)}</div>`).join('')).join('');
+    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 1}</p><h2 id="tf${k}">${fam.nom}</h2>` +
+      `<h3 class="sous">Les cinq stades, en mouvement</h3>` +
+      `<div class="defile"><div class="grille"><span></span>${[1, 2, 3, 4, 5].map((n) => `<span class="entete">Stade ${n}</span>`).join('')}${stades}</div></div>` +
+      `<h3 class="sous">Les trois accessoires, sur le stade 5</h3>` +
+      `<p class="note">Un accessoire se choisit après le niveau 5 : il se pose donc toujours sur le dernier stade. La dernière colonne montre les trois ensemble, le cas le plus chargé.</p>` +
+      `<div class="defile"><div class="grille acc"><span></span><span class="entete">Sans</span>${[2, 3, 6].map((n) => `<span class="entete">${L[n]}</span>`).join('')}<span class="entete">Les trois</span>${acc}</div></div></section>`;
   }).join('');
 
-  // Planche 5 : aperçu téléphone
-  let stade = 3;
-  const gardes = () => new Set([...document.querySelectorAll('[data-garder]')].filter((i) => i.checked).map((i) => i.dataset.garder));
+  let stade = 5;
   const peindreTelephone = () => {
-    const g = gardes();
-    document.getElementById('telephone').innerHTML = '<h3>Choisir un compagnon</h3>' + FAMILLES.map((fam) => {
-      const cps = fam.compagnons.filter((cp) => g.has(cp.id));
-      if (!cps.length) return '';
-      return `<div><p class="fam">${fam.nom}</p><div class="rang">` +
-        cps.map((cp) => `<div class="choix${cp.id === 'plante-1' ? ' pris' : ''}">${svg(fam.id, cp.dessin(stade), cp.nom)}</div>`).join('') + '</div></div>';
-    }).join('');
+    document.getElementById('telephone').innerHTML = '<h3>Choisir un compagnon</h3>' + FAMILLES.map((fam) =>
+      `<div><p class="fam">${fam.nom}</p><div class="rang">` +
+      fam.compagnons.map((cp) => `<div class="choix${cp.id === 'plante-1' ? ' pris' : ''}">${svg(fam.id, cp.id, cp.dessin(stade), cp.nom)}</div>`).join('') + '</div></div>').join('');
   };
   const peindreStades = () => {
     document.getElementById('boutons-stade').innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button" data-stade="${n}" aria-pressed="${n === stade}">${n}</button>`).join(' ');
@@ -728,28 +824,21 @@ const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 4
     if (!b) return;
     stade = Number(b.dataset.stade); peindreStades(); peindreTelephone(); document.querySelector(`[data-stade="${stade}"]`).focus();
   });
+  document.getElementById('figer').addEventListener('click', (ev) => {
+    const fige = document.body.classList.toggle('fige');
+    ev.currentTarget.setAttribute('aria-pressed', String(fige));
+    ev.currentTarget.textContent = fige ? 'Relancer les mouvements' : 'Figer les mouvements';
+  });
 
-  // Texte des choix
+  const coches = (sorte) => [...document.querySelectorAll(`[data-reprendre="${sorte}"]`)].filter((i) => i.checked).map((i) => i.dataset.nom);
   const texte = () => {
-    const g = gardes();
-    const lignes = ['Maquette « Compagnons redessinés » — mes choix'];
-    FAMILLES.forEach((fam) => {
-      const oui = fam.compagnons.filter((cp) => g.has(cp.id)).map((cp) => cp.nom);
-      const non = fam.compagnons.filter((cp) => !g.has(cp.id)).map((cp) => cp.nom);
-      lignes.push(`${fam.nom} — garder : ${oui.join(', ') || 'aucun'}${non.length ? ` ; écarter : ${non.join(', ')}` : ''}`);
-    });
-    lignes.push(`Taille des premiers stades : ${document.querySelector('[name="q-taille"]:checked').value}`);
-    lignes.push(`Accessoires : ${document.querySelector('[name="q-accessoires"]:checked').value}`);
-    const r = document.getElementById('remarques').value.trim();
-    lignes.push(`Remarques : ${r || 'aucune'}`);
-    return lignes.join('\n');
+    const a = coches('acc'), m = coches('mouv'), r = document.getElementById('remarques').value.trim();
+    return ['Maquette « Compagnons redessinés » — accessoires et mouvements',
+      `Accessoires à reprendre : ${a.join(', ') || 'aucun, tous validés'}`,
+      `Mouvements à reprendre : ${m.join(', ') || 'aucun, tous validés'}`,
+      `Remarques : ${r || 'aucune'}`].join('\n');
   };
-  const maj = () => {
-    const g = gardes();
-    document.querySelectorAll('.case[data-ligne]').forEach((el) => el.classList.toggle('ecarte', !g.has(el.dataset.ligne)));
-    peindreTelephone();
-    document.getElementById('resultat').textContent = texte();
-  };
+  const maj = () => { document.getElementById('resultat').textContent = texte(); };
   document.addEventListener('change', maj);
   document.getElementById('remarques').addEventListener('input', maj);
   document.getElementById('copier').addEventListener('click', async () => {
@@ -763,8 +852,8 @@ const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 4
       etat.textContent = 'La copie automatique est refusée ici : le texte ci-dessous est sélectionné, copiez-le à la main.';
     }
   });
-  document.getElementById('num-tel').textContent = `Planche ${FAMILLES.length + 2}`; document.getElementById('num-q').textContent = `Planche ${FAMILLES.length + 3}`;
-  peindreStades(); maj();
+  document.getElementById('num-tel').textContent = `Planche ${FAMILLES.length + 1}`;
+  peindreStades(); peindreTelephone(); maj();
 })();
 </script>
 </body>

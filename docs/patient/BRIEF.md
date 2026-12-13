@@ -277,8 +277,10 @@ détails choisis. Choix de Thibault : faits le 2026-12-12
 le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13, choix
 en attente) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
 `design/maquettes/compagnon-v2.html` : vingt-quatre compagnons (six par famille, dont une
-quatrième famille proposée, les « lieux »), cinq stades chacun, plantes avant et après, deux questions (taille des
-premiers stades, accessoires).
+quatrième famille proposée, les « lieux »), cinq stades chacun, un mouvement passif et trois accessoires
+portés par compagnon. Tranché par Thibault le 2026-12-13 sur cette maquette : les vingt-quatre sont
+gardés, les premiers stades peuvent être petits, les accessoires sont portés et redessinés pour
+chaque compagnon ; reste le jugement des accessoires et des mouvements.
 
 Maquette des écrans d'outils refaits (plan P11) : https://claude.ai/artifact/HznfyAqkVsjyS7VKbFSjL9 ·
 source `design/maquettes/outils-patient.html`. Huit planches, chacune répondant à des défauts nommés
