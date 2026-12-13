@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P12/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "090409e019279030543c1db80af4990e081b7fbd2a05327f718c9d3ba514f918",
+  "nonSuivis": [
+    "docs/patient/comprendre-enrichi.md"
+  ],
+  "date": "2026-12-13T11:44:20.529Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8950
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 7390
+    }
+  ]
+}
