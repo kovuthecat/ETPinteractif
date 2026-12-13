@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P12/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "56a5c8351349a39e21d1845c314c30d42ebf7453848bd70659de8834fba692ad",
+  "nonSuivis": [
+    "design/maquettes/premier-lancement.html"
+  ],
+  "date": "2026-12-13T11:50:54.340Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8116
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 6640
+    }
+  ]
+}

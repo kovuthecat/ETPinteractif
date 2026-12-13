@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouverture, premiers pas, Mon parcours et favoris</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient autour du tabac, nommée Sans filtre : la présentation à la première ouverture, les premiers pas selon l'objectif, Mon parcours allégé avec ses écrans « Noter une cigarette » et « Mon carnet de suivi », et les outils en favoris. Sept questions de design, chacune avec deux ou trois variantes dessinées dans des cadres de téléphone. On coche une variante par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les variantes côte à côte dans des
+   cadres de téléphone qui reprennent les jetons réels de l'app (src/styles/tokens.css).
+   Squelette repris de design/maquettes/L4-dossiers.html (cadre d'en-tête, planches, « Pourquoi »,
+   sous-questions, remarques, « Mes choix »). Téléphone de 360 × 640 px à la taille réelle du texte
+   de l'app (16 px). Police : pile système, rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+main { max-width: 1280px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre li { margin-top: 4px; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+.planche { background: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante { flex: 1 1 380px; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid oklch(88% 0.012 230); border-radius: 14px; cursor: pointer; }
+.variante.large { flex-basis: 100%; }
+.variante.texte { flex-basis: 300px; }
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 74ch; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.paire { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.deborde { align-self: center; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.vu { font-size: 13px; color: oklch(34% 0.03 240); background: oklch(95% 0.012 230); border-radius: 10px; padding: 6px 10px; }
+.vu b { color: var(--ink); }
+/* Les téléphones gardent leur vraie largeur (372 px avec le cadre) : ils passent à la ligne plutôt
+   que de rétrécir, sinon la mesure à 360 px n'est plus juste. */
+.ecrans { display: flex; flex-wrap: wrap; gap: 20px; }
+.ecrans .paire { flex: 0 1 372px; max-width: 100%; }
+.commun { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px dashed oklch(85% 0.012 230); border-radius: 14px; }
+.commun > p { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 74ch; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: oklch(98% 0.01 80); border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.ecrit { display: flex; flex-direction: column; gap: 6px; background: var(--vigilance-soft); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.ecrit b { color: var(--vigilance-strong); }
+.ordre { margin: 0; padding-left: 22px; font-size: 13.5px; color: oklch(34% 0.03 240); }
+.ordre li.neuf { font-weight: 700; color: var(--ink); }
+.pas-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.pas-obj { background: #fff; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.pas-obj h4 { font-size: 15.5px; }
+.pas-obj ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.pas-obj .vers { color: var(--nav); font-weight: 600; }
+
+/* La mention des textes neufs : toujours visible, jamais seule couleur. */
+mark.prov, .pv::after { background: var(--vigilance-soft); color: var(--vigilance-strong); font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 5px; white-space: nowrap; font-style: normal; letter-spacing: 0; text-transform: none; vertical-align: 1px; }
+.pv::after { content: 'texte provisoire'; margin-left: 5px; display: inline-block; line-height: 1.5; }
+.btn.pv::after { background: rgba(255, 255, 255, 0.85); }
+.exemple { font-size: 11px; font-weight: 700; color: var(--soft); border: 1px dashed var(--soft); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+
+/* --- cadre de téléphone : 360 × 640, l'app elle-même --- */
+.tel { width: 100%; max-width: 372px; margin: 0 auto; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.45; cursor: auto; }
+.tel.extrait { border-radius: 18px; }
+.ecran { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.ecran.fixe { height: 590px; overflow-y: auto; scrollbar-width: none; }
+.tel.plein .ecran.fixe { height: 640px; }
+.ecran.fixe::-webkit-scrollbar { display: none; }
+.ecran > * { flex: none; }
+.ecran::after { content: ''; display: block; height: 4px; flex: none; }
+.barre { display: flex; background: var(--surface); border-top: 1px solid var(--line); flex: none; }
+.barre span { flex: 1 1 0; text-align: center; font-size: 12px; padding: 15px 2px; color: var(--soft); }
+.barre span.actif { color: var(--nav); font-weight: 700; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.t-app { font-size: 26px; font-weight: 600; line-height: 1.15; margin-top: -8px; }
+.t-titre { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.t-retour { font-size: 15px; color: var(--nav); font-weight: 600; }
+.serif { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--soft); }
+.petit { font-size: 14px; color: var(--soft); }
+.fort { font-weight: 700; }
+.carte { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.carte.navc { background: var(--nav-soft); box-shadow: none; }
+.carte.confort { background: var(--confort-soft); box-shadow: none; }
+.carte.sombre { background: oklch(26% 0.02 240); color: #fff; box-shadow: none; font-size: 15px; }
+.carte h4 { font-size: 17px; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chev { color: var(--soft); font-weight: 700; }
+.btn { align-self: flex-start; font-size: 15px; font-weight: 700; padding: 11px 18px; border-radius: 999px; background: var(--nav); color: #fff; text-align: center; }
+.btn.clair { background: var(--surface); color: var(--nav); box-shadow: var(--shadow-1); }
+.btn.contour { background: transparent; color: var(--nav); box-shadow: inset 0 0 0 1.5px var(--nav); }
+.btn.large { align-self: stretch; }
+.btn.danger { background: oklch(50% 0.15 25); }
+.duo-btn { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lien { font-size: 15px; font-weight: 600; color: var(--nav); }
+.gestes { display: flex; gap: 8px; }
+.geste { flex: 1 1 0; min-width: 0; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.25; min-height: 96px; }
+.pastille { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; }
+.pastille.n { background: var(--nav-soft); }
+.pastille.v { background: var(--vigilance-soft); }
+.pastille.c { background: var(--confort-soft); }
+.pastille i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+.pastille.n i { background: var(--nav); }
+.pastille.v i { background: var(--vigilance); }
+.pastille.c i { background: var(--confort); }
+.plie { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; font-size: 15.5px; }
+.choix-obj { background: var(--surface); border-radius: 12px; border: 1.5px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.choix-obj b { font-size: 16px; }
+.choix-obj span { font-size: 14px; color: var(--soft); }
+.dark-line { background: oklch(26% 0.02 240); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.4; }
+
+/* --- présentation --- */
+.pres-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-height: 22px; }
+.compte { font-size: 14px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pres-ill { border-radius: 18px; background: var(--surface); overflow: hidden; }
+.pres-ill svg { display: block; width: 100%; height: auto; }
+.e-titre { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.e-texte { display: flex; flex-direction: column; gap: 8px; }
+.espace { display: flex; gap: 10px; align-items: flex-start; }
+.espace b { display: block; font-size: 16px; }
+.espace span { font-size: 15px; }
+.nav-bas { position: sticky; bottom: 0; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 0 14px; background: linear-gradient(to bottom, transparent, var(--bg) 28%); }
+.nav-bas .btn { align-self: auto; }
+.pagination { display: flex; justify-content: center; gap: 7px; padding: 6px 0 14px; margin-top: auto; }
+.pagination i { width: 8px; height: 8px; border-radius: 50%; background: oklch(82% 0.02 75); }
+.pagination i.on { background: var(--nav); width: 20px; border-radius: 999px; }
+.indice { font-size: 13px; color: var(--soft); text-align: center; }
+.num-pas { width: 44px; height: 44px; border-radius: 50%; background: var(--nav); color: #fff; display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+
+/* --- premiers pas --- */
+.pas { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+.pas:first-of-type { border-top: 0; }
+.pas i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--nav-soft); color: var(--nav); font-style: normal; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.pas div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pas b { font-size: 15.5px; }
+.pas span { font-size: 14px; color: var(--nav); font-weight: 600; }
+
+/* --- carnet et saisie --- */
+.champ { display: flex; flex-direction: column; gap: 4px; }
+.champ span { font-size: 14px; font-weight: 600; }
+.saisie { background: var(--surface); border: 1.5px solid oklch(80% 0.015 230); border-radius: 10px; padding: 11px 12px; font-size: 16px; min-height: 46px; }
+.saisie.vide { color: var(--soft); }
+.confid { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--confort-strong); background: var(--confort-soft); border-radius: 12px; padding: 9px 12px; }
+.confid i { flex: none; width: 16px; height: 18px; border-radius: 4px 4px 8px 8px; border: 2px solid var(--confort-strong); margin-top: 1px; }
+.tranches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.tranches span { font-size: 12.5px; color: var(--soft); display: block; }
+.tranches b { font-size: 18px; display: block; }
+.entree { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; }
+.entree .tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.icones { display: flex; gap: 6px; }
+.icones i { width: 34px; height: 34px; border-radius: 10px; background: var(--nav-soft); display: grid; place-items: center; font-style: normal; font-size: 14px; color: var(--nav); font-weight: 700; }
+.entree.ouverte { box-shadow: 0 0 0 2px var(--nav); }
+.liste-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.liste-tete b { font-size: 17px; }
+
+/* --- Mon parcours --- */
+.acces { display: flex; gap: 8px; }
+.acces span { font-size: 14.5px; font-weight: 600; color: var(--nav); padding: 8px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.jauge { height: 8px; border-radius: 999px; background: oklch(90% 0.02 75); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--confort); }
+.case { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.case i { width: 18px; height: 18px; border-radius: 4px; background: var(--nav); flex: none; }
+.chiffre { font-size: 26px; font-weight: 700; line-height: 1.1; }
+
+/* --- Mes outils --- */
+.raison { background: var(--confort-soft); border-radius: 14px; padding: 10px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
+.raison b { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 16px; }
+.piste { height: 8px; border-radius: 999px; background: oklch(88% 0.02 75); margin: 6px 0 2px; }
+.bornes { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); }
+.famille { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--soft); }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 999px; }
+.puce.phy { background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.puce.psy { background: var(--nav-soft); color: var(--nav); }
+.puce.cpt { background: var(--confort-soft); color: var(--confort-strong); }
+.outil-ligne { background: var(--nav-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.outil-ligne .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.outil-ligne .txt b { font-size: 16px; }
+.outil-ligne .txt span { font-size: 14.5px; color: var(--soft); }
+.fav-ligne { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1); padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; }
+.fav-ligne .txt { flex: 1 1 auto; min-width: 0; }
+.etoile { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--vigilance-strong); }
+.etoile svg { width: 24px; height: 24px; }
+.fav-bloc { display: flex; flex-direction: column; gap: 8px; }
+.fav-bloc > b { font-size: 17px; }
+.t-situ { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.question-sit { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--soft); }
+.carte-outil { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.carte-outil .tete { display: flex; gap: 10px; align-items: center; }
+.vignette { width: 56px; height: 56px; border-radius: 12px; background: var(--nav-soft); flex: none; }
+.carte-outil .tete .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.carte-outil .tete b { font-size: 18px; line-height: 1.2; }
+.liste-v { display: flex; flex-direction: column; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); }
+.liste-v span { display: flex; justify-content: space-between; gap: 8px; padding: 11px 14px; font-size: 14.5px; font-weight: 600; border-top: 1px solid var(--line); }
+.liste-v span:first-child { border-top: 0; }
+/* l'outil ouvert : barre haute fixe, pied fixe (planche 1-A des outils) */
+.tel.outil .ecran.fixe { padding-top: 0; }
+.barre-outil { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; margin: 0 -16px; padding: 6px 4px 6px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.barre-outil .retour { flex: none; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--nav); white-space: nowrap; padding-right: 4px; }
+.barre-outil h4 { flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pied-outil { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); }
+.pied-outil .btn { align-self: stretch; }
+.pied-outil p { font-size: 14px; text-align: center; color: var(--soft); }
+.tel.outil .ecran.fixe { height: 486px; }
+.esquisse { height: 12px; border-radius: 6px; background: oklch(90% 0.012 75); }
+.esquisse.c { width: 70%; }
+
+/* --- bilan --- */
+.bilan { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.bilan p { color: oklch(88% 0.02 240); max-width: 70ch; }
+.bilan textarea { background: oklch(30% 0.03 240); color: #fff; border-color: oklch(42% 0.03 240); min-height: 320px; font-size: 14px; }
+.bilan button { align-self: flex-start; font: inherit; font-weight: 700; font-size: 17px; padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+#etat { font-size: 14.5px; min-height: 1.5em; }
+@media (max-width: 480px) {
+  main { padding: 24px 12px 48px; }
+  .planche, .bilan { padding: 20px 12px; }
+  .variante, .commun, .sous-question { padding: 10px; }
+  h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Pictogrammes, écrits une fois, recopiés par le script là où un élément porte data-ill="<nom>". -->
+<template id="t-etoile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></template>
+<template id="t-etoile-pleine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></template>
+<!-- Esquisses fixes des écrans de présentation : le style des illustrations se choisit dans l'autre maquette du plan (S5). -->
+<template id="t-p-app"><svg viewBox="0 0 320 120" role="img" aria-label="Esquisse fixe : deux bulles, une main tendue."><rect width="320" height="120" fill="#fff"/><circle cx="118" cy="62" r="34" fill="oklch(48% 0.08 230 / 0.16)"/><circle cx="190" cy="56" r="26" fill="oklch(58% 0.09 145 / 0.22)"/><path d="M146 92 h34 a9 9 0 0 0 0 -18 h-13 l7 -15 a6 6 0 0 0 -10 -5 l-18 21 Z" fill="oklch(87% 0.05 10)"/></svg></template>
+<template id="t-p-espaces"><svg viewBox="0 0 320 96" role="img" aria-label="Esquisse fixe : la barre des quatre espaces."><rect width="320" height="96" fill="#fff"/><g fill="oklch(48% 0.08 230 / 0.16)"><rect x="20" y="22" width="62" height="52" rx="12"/><rect x="94" y="22" width="62" height="52" rx="12"/><rect x="168" y="22" width="62" height="52" rx="12"/><rect x="242" y="22" width="62" height="52" rx="12"/></g><g fill="oklch(48% 0.08 230)"><rect x="43" y="40" width="16" height="16" rx="4"/><rect x="117" y="40" width="16" height="16" rx="4"/><rect x="191" y="40" width="16" height="16" rx="4"/><rect x="265" y="40" width="16" height="16" rx="4"/></g></svg></template>
+<template id="t-p-tel"><svg viewBox="0 0 320 110" role="img" aria-label="Esquisse fixe : un téléphone et un bouclier."><rect width="320" height="110" fill="#fff"/><rect x="128" y="12" width="64" height="88" rx="12" fill="none" stroke="oklch(45% 0.02 240)" stroke-width="4"/><path d="M160 36 L178 43 V56 C178 67 170 74 160 77 C150 74 142 67 142 56 V43 Z" fill="oklch(58% 0.09 145 / 0.3)" stroke="oklch(38% 0.09 145)" stroke-width="3" stroke-linejoin="round"/></svg></template>
+<template id="t-p-aide"><svg viewBox="0 0 320 96" role="img" aria-label="Esquisse fixe : un combiné de téléphone."><rect width="320" height="96" fill="#fff"/><path d="M140 26 c-6 0 -10 6 -8 12 c6 22 22 38 44 44 c6 2 12 -2 12 -8 v-8 l-14 -6 l-6 6 c-8 -4 -16 -12 -20 -20 l6 -6 l-6 -14 Z" fill="oklch(48% 0.08 230 / 0.25)" stroke="oklch(48% 0.08 230)" stroke-width="3" stroke-linejoin="round"/></svg></template>
+
+<main>
+  <header class="intro">
+    <span class="num">App patient « Sans filtre » · plan P12, les retours de l'essai du 13 décembre</span>
+    <h1>Sept choix de forme : l'ouverture, les premiers pas, Mon parcours allégé et les favoris</h1>
+    <p class="lede">À la première ouverture, une présentation de l'app ; à chaque objectif choisi, des premiers pas ; un Mon parcours plus court, avec la saisie et le carnet sur deux écrans à eux ; des outils en favoris. Ces planches montrent la forme de chacun ; les mots neufs ne sont pas encore écrits.</p>
+    <p>Cochez une variante par question. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. <b>Trois planches portent des sous-questions</b> qui changent ce que garde le téléphone : la présentation après « Tout effacer » (planche 1), quand les premiers pas quittent l'accueil (planche 3), le doublon d'un favori avec « Pour vous » (planche 7).</p>
+    <div class="cadre">
+      Ce qui est tenu pour acquis dans toutes les variantes (vos arbitrages du 13 décembre et les règles en place) :
+      <ul>
+        <li><b>la présentation est obligatoire une fois, sans « Passer »</b> (arbitrage n° 3) : aucune variante ne dessine de « Passer ». Elle s'ouvre en plein écran, sans la barre des quatre espaces, et n'a aucune sortie avant son dernier écran ;</li>
+        <li><b>si le stockage est indisponible</b> (navigation privée stricte, mémoire pleine), la présentation revient une fois à chaque ouverture de l'app : rien ne peut retenir qu'elle a été vue ;</li>
+        <li><b>« comment débuter » s'affiche à chaque choix d'objectif</b>, un changement d'objectif compris, et reste retrouvable dans Mon parcours ;</li>
+        <li><b>« Modifier » une entrée du carnet se fait sur place</b>, dans l'écran du carnet, formulaire ouvert sous l'entrée (planche 6) ;</li>
+        <li><b>un favori ne compte pas comme un outil essayé</b> : seul « J'ai terminé » compte dans Mon parcours ;</li>
+        <li><b>les textes</b> des écrans existants sont recopiés du code. <b>Tout texte neuf porte la marque <mark class="prov">texte provisoire</mark></b> : les vrais mots de la présentation et des premiers pas s'écrivent en parallèle (preuve, puis votre relecture) ; ici, ils ne servent qu'à juger la forme. Aucun ne contient de dose, de pronostic ni de promesse de résultat. Les chiffres et saisies d'exemple sont marqués <span class="exemple">exemple</span> ;</li>
+        <li><b>téléphone de 360 × 640 px</b>, texte à la taille de l'app (16 px). Un écran fixe qui ne tient pas est signalé « Ce texte déborde » ; sous les écrans qui défilent par nature (accueil, Mon parcours, Mes outils), une ligne dit ce qui se voit <b>sans défiler</b>. Les deux mesures sont faites par votre navigateur ;</li>
+        <li>rien ne quitte le téléphone, quelle que soit la variante. Tout ce qui s'écrit sur l'appareil part dans la sauvegarde de « Mes données » et disparaît avec « Tout effacer », sauf mention contraire sous la variante.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ PLANCHE 1 ============ -->
+  <section class="planche" data-planche="1. La présentation">
+    <div class="planche-tete">
+      <span class="num">Planche 1 · la présentation (R1)</span>
+      <h2>Combien d'écrans, et comment passe-t-on de l'un à l'autre ?</h2>
+      <p class="contrainte">Quatre choses à dire : ce qu'est l'app, ses quatre espaces, « rien ne quitte votre téléphone », où trouver de l'aide. Plein écran, sans barre des espaces, aucune sortie avant le dernier écran : son bouton « Commencer » ouvre l'app. Dessiné ici : « Précédent » et le retour du téléphone reculent d'un écran, jamais hors de la présentation (à corriger dans les remarques si vous le voulez autrement). Les esquisses sont fixes : le style des illustrations se choisit dans l'autre maquette du plan.</p>
+    </div>
+    <div class="variantes" data-question="Longueur">
+      <label class="variante large">
+        <span class="choix"><input type="radio" name="p1" value="A. Trois écrans" checked>A. Trois écrans</span>
+        <span class="reco">Recommandée</span>
+        <div class="ecrans">
+          <div class="paire">
+            <span class="legende">Écran 1 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">1 sur 3</span></div>
+              <div class="pres-ill" data-ill="p-app"></div>
+              <h3 class="e-titre pv">Bienvenue dans Sans filtre</h3>
+              <div class="e-texte">
+                <p>Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.</p>
+                <p class="pv">Vous y revenez quand vous voulez : pour une envie, une cigarette à noter, ou pour comprendre.</p>
+              </div>
+              <div class="nav-bas"><span></span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 2 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">2 sur 3</span></div>
+              <h3 class="e-titre pv">Quatre espaces</h3>
+              <div class="e-texte">
+                <div class="espace"><span class="pastille n"><i></i></span><div><b>Aujourd'hui</b><span class="pv">Vos deux gestes : une envie, une cigarette à noter. Et ce qui est à faire aujourd'hui.</span></div></div>
+                <div class="espace"><span class="pastille c"><i></i></span><div><b>Comprendre</b><span class="pv">Les substituts, les fiches et des dossiers à lire.</span></div></div>
+                <div class="espace"><span class="pastille v"><i></i></span><div><b>Mes outils</b><span class="pv">Que faire face à une envie, selon la situation.</span></div></div>
+                <div class="espace"><span class="pastille n"><i></i></span><div><b>Mon parcours</b><span class="pv">Votre objectif, votre carnet et ce que vous avez déjà fait.</span></div></div>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 3 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">3 sur 3</span></div>
+              <h3 class="e-titre pv">Rien ne quitte votre téléphone</h3>
+              <div class="e-texte">
+                <p>Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.</p>
+                <p class="pv">Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ».</p>
+                <p class="fort pv">Besoin d'aide ?</p>
+                <p>Si vous avez des idées de mort : appelez le <span class="lien">3114</span>, gratuit, jour et nuit. En cas de danger immédiat : le <span class="lien">15</span> ou le <span class="lien">112</span>.</p>
+                <p>Pour parler de votre tabac : Tabac Info Service, <span class="lien">39 89</span>.</p>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Commencer</span></div>
+            </div></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> trois appuis et l'on est dans l'app ; les quatre espaces tiennent sur un écran, une ligne chacun ; les numéros d'aide sont sur le dernier écran, juste avant d'entrer. Les phrases sans marque sont celles d'« À propos » et des numéros d'aide, déjà dans l'app.</span>
+        <span class="note"><b>Revers :</b> des écrans plus denses : le troisième porte deux idées (les données, l'aide) ; un espace se dit en une ligne, sans exemple.</span>
+      </label>
+
+      <label class="variante large">
+        <span class="choix"><input type="radio" name="p1" value="B. Cinq écrans">B. Cinq écrans</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="ecrans">
+          <div class="paire">
+            <span class="legende">Écran 1 sur 5</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">1 sur 5</span></div>
+              <div class="pres-ill" data-ill="p-app"></div>
+              <h3 class="e-titre pv">Bienvenue dans Sans filtre</h3>
+              <div class="e-texte">
+                <p>Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.</p>
+              </div>
+              <div class="nav-bas"><span></span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 2 sur 5</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">2 sur 5</span></div>
+              <h3 class="e-titre pv">Quand l'envie arrive</h3>
+              <div class="gestes">
+                <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+                <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+              </div>
+              <div class="e-texte">
+                <p class="pv">Sur Aujourd'hui, « J'ai une envie de fumer » ouvre Mes outils : choisissez votre situation, l'app propose quoi faire.</p>
+                <p class="pv">Une cigarette fumée se note d'un geste, sans commentaire.</p>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 3 sur 5</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">3 sur 5</span></div>
+              <div class="pres-ill" data-ill="p-espaces"></div>
+              <h3 class="e-titre pv">Comprendre, et suivre son chemin</h3>
+              <div class="e-texte">
+                <div class="espace"><span class="pastille c"><i></i></span><div><b>Comprendre</b><span class="pv">Les substituts, les fiches et des dossiers à lire, à votre rythme.</span></div></div>
+                <div class="espace"><span class="pastille n"><i></i></span><div><b>Mon parcours</b><span class="pv">Votre objectif, votre carnet et ce que vous avez déjà fait.</span></div></div>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 4 sur 5</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">4 sur 5</span></div>
+              <div class="pres-ill" data-ill="p-tel"></div>
+              <h3 class="e-titre pv">Rien ne quitte votre téléphone</h3>
+              <div class="e-texte">
+                <p>Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.</p>
+                <p class="pv">Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ».</p>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">Écran 5 sur 5</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">5 sur 5</span></div>
+              <div class="pres-ill" data-ill="p-aide"></div>
+              <h3 class="e-titre pv">Où trouver de l'aide</h3>
+              <div class="e-texte">
+                <p>Si vous avez des idées de mort : appelez le <span class="lien">3114</span>, gratuit, jour et nuit. En cas de danger immédiat : le <span class="lien">15</span> ou le <span class="lien">112</span>.</p>
+                <p>Pour parler de votre tabac : Tabac Info Service, <span class="lien">39 89</span>.</p>
+                <p class="pv">Ces numéros restent dans Mon parcours, « À propos ».</p>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Commencer</span></div>
+            </div></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une idée par écran, chacune avec son esquisse ; les deux gestes d'Aujourd'hui sont montrés tels qu'on les trouvera ; l'aide a son écran à elle.</span>
+        <span class="note"><b>Revers :</b> cinq appuis obligatoires avant d'entrer, pour quelqu'un venu peut-être noter une cigarette ; plus c'est long, plus l'absence de « Passer » se sent.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> la présentation est la seule chose imposée de l'app ; plus elle est courte, moins elle pèse sur qui l'ouvre pour la première fois, parfois au milieu d'une envie. Trois écrans suffisent à dire les quatre choses demandées. Si vous voulez que chaque espace soit montré pour lui-même, B le fait, au prix de deux écrans de plus sans moyen de les sauter.</p>
+
+    <div class="sous-question" data-question="Le geste pour avancer">
+      <h3>Comment passe-t-on d'un écran à l'autre ?</h3>
+      <p class="contrainte">Vaut pour les trois ou les cinq écrans. Dessiné sur l'écran 2 de la variante A.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1g" value="« Précédent » et « Suivant » en bas de l'écran" checked>« Précédent » et « Suivant » en bas de l'écran</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Écran 2 sur 3, boutons</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">2 sur 3</span></div>
+              <h3 class="e-titre pv">Quatre espaces</h3>
+              <div class="e-texte">
+                <div class="espace"><span class="pastille n"><i></i></span><div><b>Aujourd'hui</b><span class="pv">Vos deux gestes : une envie, une cigarette à noter. Et ce qui est à faire aujourd'hui.</span></div></div>
+                <div class="espace"><span class="pastille c"><i></i></span><div><b>Comprendre</b><span class="pv">Les substituts, les fiches et des dossiers à lire.</span></div></div>
+                <div class="espace"><span class="pastille v"><i></i></span><div><b>Mes outils</b><span class="pv">Que faire face à une envie, selon la situation.</span></div></div>
+                <div class="espace"><span class="pastille n"><i></i></span><div><b>Mon parcours</b><span class="pv">Votre objectif, votre carnet et ce que vous avez déjà fait.</span></div></div>
+              </div>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le même geste que dans les dossiers de Comprendre (« Précédent » / « Suivant ») : appris une fois, retrouvé ensuite.</span>
+          <span class="note"><b>Revers :</b> un appui par écran ; les boutons prennent le bas de l'écran.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1g" value="Balayage, avec des points en bas">Balayage, avec des points en bas</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Écran 1 sur 3, balayage</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span></span></div>
+              <div class="pres-ill" data-ill="p-app"></div>
+              <h3 class="e-titre pv">Bienvenue dans Sans filtre</h3>
+              <div class="e-texte">
+                <p>Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.</p>
+                <p class="pv">Vous y revenez quand vous voulez : pour une envie, une cigarette à noter, ou pour comprendre.</p>
+              </div>
+              <span class="indice pv">Balayez vers la gauche pour continuer ›</span>
+              <div class="pagination"><i class="on"></i><i></i><i></i></div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le geste des albums photo ; pas de boutons avant le dernier écran, qui garde « Commencer ».</span>
+          <span class="note"><b>Revers :</b> un geste invisible, à découvrir — et sans « Passer », qui ne le trouve pas reste bloqué au premier écran ; il faut quand même des boutons cachés pour le clavier et les lecteurs d'écran.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi les boutons :</b> sans « Passer », la présentation ne doit dépendre d'aucun geste à deviner ; les boutons se voient, se touchent sans viser, et c'est déjà le geste des dossiers. Si vous trouvez les boutons trop lourds pour une présentation, le balayage libère le bas de l'écran, au prix de ce risque de blocage.</p>
+    </div>
+
+    <div class="sous-question" data-question="Après « Tout effacer »">
+      <h3>Après « Tout effacer », la présentation revient-elle ?</h3>
+      <p class="contrainte">« Tout effacer » est dans Mon parcours, « Mes données ». Pour savoir qu'elle a été vue, l'app écrit une marque sur le téléphone.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1e" value="Oui : l'appareil est comme neuf" checked>Oui : l'appareil est comme neuf</span>
+          <span class="reco">Recommandée</span>
+          <div class="ecrit"><b>Ce que ça change à la sauvegarde :</b> la marque « présentation vue » est une donnée de l'app comme les autres. Elle part dans la sauvegarde de « Mes données » ; une restauration la remet, donc pas de présentation après une restauration ; « Tout effacer » l'efface, et la présentation revient à l'ouverture suivante.</div>
+          <span class="note"><b>Revers :</b> qui efface tout pour repartir de zéro revoit la présentation, sans pouvoir la passer.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1e" value="Non : elle ne revient pas">Non : elle ne revient pas</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="ecrit"><b>Ce que ça change à la sauvegarde :</b> la marque reste sur le téléphone après « Tout effacer » : c'est la seule chose qu'il n'efface pas, et « Mes données » doit le dire. Elle n'entre pas dans la sauvegarde ; sur un téléphone neuf, la présentation s'affiche donc avant toute restauration.</div>
+          <span class="note"><b>Revers :</b> « Tout effacer » n'efface plus tout ; et un téléphone confié à quelqu'un d'autre après effacement ne lui présente pas l'app.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi oui :</b> « Tout effacer » veut dire tout, sans exception à expliquer ; la marque se sauvegarde et s'efface comme le reste, sans code à part. Si vous pensez que la plupart effacent pour repartir de zéro, sans vouloir revoir la présentation, « non » leur évite trois écrans, au prix d'une exception dans « Mes données ».</p>
+    </div>
+
+    <div class="sous-question" data-question="La revoir depuis « À propos »">
+      <h3>Peut-on la revoir depuis « À propos » ?</h3>
+      <p class="contrainte">« À propos » est replié en bas de Mon parcours. Dessiné ouvert.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1r" value="Oui : « Revoir la présentation » en bas d'« À propos »" checked>Oui : « Revoir la présentation » en bas d'« À propos »</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire defile">
+            <span class="legende">Mon parcours, « À propos » ouvert (bas de l'écran)</span>
+            <div class="tel extrait"><div class="ecran">
+              <div class="plie"><span>À propos</span><span class="chev">⌃</span></div>
+              <p>Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.</p>
+              <p>Elle n'a pas fait l'objet d'un essai : les applications utilisées seules n'ont pas d'efficacité démontrée sur l'arrêt du tabac, alors que les substituts nicotiniques et l'accompagnement par un professionnel en ont une.</p>
+              <p>Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.</p>
+              <span class="lien pv">Revoir la présentation ›</span>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> la présentation reste à portée, pour soi ou pour la montrer à un proche. Ouverte d'ici, elle porte un « Fermer » en haut <mark class="prov">texte provisoire</mark> : ce n'est plus la première fois.</span>
+          <span class="note"><b>Revers :</b> une ligne de plus dans « À propos », et une seconde forme de la présentation (avec « Fermer ») à coder.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1r" value="Non : vue une fois, c'est tout">Non : vue une fois, c'est tout</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <span class="note"><b>Ce que ça donne :</b> « À propos » ne change pas ; ce que dit la présentation s'y trouve déjà en partie (ce qu'est l'app, les données, l'aide).</span>
+          <span class="note"><b>Revers :</b> les quatre espaces ne sont plus expliqués nulle part après la première ouverture.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi oui :</b> imposée une fois, elle doit pouvoir être retrouvée sans tout effacer ; c'est le seul endroit où les quatre espaces sont expliqués. Si vous voulez garder « À propos » à ses trois phrases, « non » ne coûte rien à coder.</p>
+    </div>
+    <label class="remarque" for="r1">Remarques sur la planche 1
+      <textarea id="r1" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 2 ============ -->
+  <section class="planche" data-planche="2. De la présentation à l'objectif">
+    <div class="planche-tete">
+      <span class="num">Planche 2 · l'enchaînement (R1, R2)</span>
+      <h2>Où la question « Où en êtes-vous ? » est-elle posée la première fois ?</h2>
+      <p class="contrainte">Aujourd'hui, la carte « Où en êtes-vous ? » attend sur l'accueil, avec « Plus tard ». « Plus tard » reste possible dans les deux variantes, et la carte revient comme aujourd'hui. Après un choix, viennent les premiers pas (planche 3). Les textes de la carte sont ceux du code.</p>
+    </div>
+    <div class="variantes" data-question="Choix">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. La présentation se termine sur « Où en êtes-vous ? »" checked>A. La présentation se termine sur « Où en êtes-vous ? »</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Dernier écran de la présentation (4 sur 4 avec la planche 1-A)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">4 sur 4</span></div>
+            <h3 class="e-titre">Où en êtes-vous ?</h3>
+            <p class="petit">Votre réponse change ce que l'app vous montre. Vous pourrez la changer quand vous voulez.</p>
+            <div class="choix-obj"><b>Je prépare un arrêt</b><span>J'ai une date en tête, ou je vais la choisir.</span></div>
+            <div class="choix-obj"><b>Je diminue</b><span>Je fume moins, sans viser l'arrêt pour l'instant.</span></div>
+            <div class="choix-obj"><b>J'ai arrêté</b><span>Je ne fume plus depuis une date.</span></div>
+            <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn contour">Plus tard</span></div>
+          </div></div>
+        </div>
+        <div class="paire pli">
+          <span class="legende">Après « Plus tard » : Aujourd'hui</span>
+          <div class="tel"><div class="ecran fixe">
+            <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+            <div class="gestes" data-vu="les deux gestes">
+              <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+              <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+            </div>
+            <p class="petit" data-vu="la phrase de « Plus tard »">Cette question reviendra. Vous pouvez aussi répondre dans Mon parcours.</p>
+            <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+            <div class="plie" data-vu="la question"><span>Une question pour mieux vous connaître</span><span class="chev">›</span></div>
+          </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> présentation, objectif, premiers pas s'enchaînent d'un seul fil ; la question arrive quand l'attention est là. Une réponse ouvre sur place sa question de suite (la date, le chiffre du moment), comme la carte d'aujourd'hui.</span>
+        <span class="note"><b>Revers :</b> un écran de plus dans la présentation ; la question est posée avant que la personne ait vu l'app ; « Plus tard » devient une sortie de la présentation, sur son dernier écran.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. La présentation se termine sur Aujourd'hui, où la carte pose la question">B. La présentation se termine sur Aujourd'hui, où la carte pose la question</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Dernier écran de la présentation (3 sur 3)</span>
+          <div class="tel plein"><div class="ecran fixe">
+            <div class="pres-tete"><span class="eyebrow">Sans filtre</span><span class="compte">3 sur 3</span></div>
+            <h3 class="e-titre pv">Rien ne quitte votre téléphone</h3>
+            <div class="e-texte">
+              <p>Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.</p>
+              <p class="pv">Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ».</p>
+              <p class="fort pv">Besoin d'aide ?</p>
+              <p>Si vous avez des idées de mort : appelez le <span class="lien">3114</span>, gratuit, jour et nuit. En cas de danger immédiat : le <span class="lien">15</span> ou le <span class="lien">112</span>.</p>
+              <p>Pour parler de votre tabac : Tabac Info Service, <span class="lien">39 89</span>.</p>
+            </div>
+            <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Commencer</span></div>
+          </div></div>
+        </div>
+        <div class="paire pli">
+          <span class="legende">Après « Commencer » : Aujourd'hui, la carte d'aujourd'hui</span>
+          <div class="tel"><div class="ecran fixe">
+            <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+            <div class="gestes" data-vu="les deux gestes">
+              <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+              <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+            </div>
+            <div class="carte" data-vu="la carte « Où en êtes-vous ? »">
+              <h4>Où en êtes-vous ?</h4>
+              <p class="petit">Votre réponse change ce que l'app vous montre. Vous pourrez la changer quand vous voulez.</p>
+              <div class="choix-obj"><b>Je prépare un arrêt</b><span>J'ai une date en tête, ou je vais la choisir.</span></div>
+              <div class="choix-obj"><b>Je diminue</b><span>Je fume moins, sans viser l'arrêt pour l'instant.</span></div>
+              <div class="choix-obj"><b>J'ai arrêté</b><span>Je ne fume plus depuis une date.</span></div>
+              <span class="lien">Plus tard</span>
+            </div>
+            <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+          </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la présentation ne fait que présenter ; on entre dans l'app telle qu'elle est aujourd'hui, la carte en place sous les deux gestes.</span>
+        <span class="note"><b>Revers :</b> la question arrive parmi les autres cartes de l'accueil, après une présentation qui vient de se fermer ; le « plus rien à faire » de l'essai (R2) reste possible pour qui passe la carte.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> l'essai a montré qu'une fois l'objectif choisi, on ne savait plus quoi faire ; A tient le fil jusqu'aux premiers pas, sans rien imposer de plus (« Plus tard » reste là). Si vous tenez à ce que la seule chose imposée reste la présentation elle-même, B laisse la question où elle est, au prix de ce fil coupé.</p>
+    <label class="remarque" for="r2">Remarques sur la planche 2
+      <textarea id="r2" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 3 ============ -->
+  <section class="planche" data-planche="3. « Comment débuter »">
+    <div class="planche-tete">
+      <span class="num">Planche 3 · les premiers pas (R2)</span>
+      <h2>Sous quelle forme les premiers pas sont-ils proposés, pour chacun des trois objectifs ?</h2>
+      <p class="contrainte">Ils s'affichent à chaque choix d'objectif. Chaque pas mène à un écran qui existe déjà : un outil, « Mon objectif », un écran de Comprendre. <b>Les pas eux-mêmes sont provisoires</b> : ils s'écrivent ailleurs, sourcés, et passeront par votre relecture ; ceux-ci servent à juger la forme.</p>
+    </div>
+    <div class="commun">
+      <p><b>Les trois pas de chaque objectif, tels que dessinés</b> (et où chacun mène) :</p>
+      <div class="pas-table">
+        <div class="pas-obj"><h4>Je prépare un arrêt</h4><ol>
+          <li><span class="pv">Choisir ma date d'arrêt</span> → <span class="vers">« Mon objectif »</span></li>
+          <li><span class="pv">Observer mes cigarettes pendant une semaine</span> → <span class="vers">outil « Une semaine d'observation »</span></li>
+          <li><span class="pv">Savoir comment utiliser les substituts</span> → <span class="vers">Comprendre, « Bien utiliser mes substituts »</span></li>
+        </ol></div>
+        <div class="pas-obj"><h4>Je diminue</h4><ol>
+          <li><span class="pv">Noter mes cigarettes</span> → <span class="vers">« Noter une cigarette » (planche 5)</span></li>
+          <li><span class="pv">Choisir un moment à passer sans cigarette</span> → <span class="vers">outil « Casser la routine »</span></li>
+          <li><span class="pv">Lire « Nicotine et fumée »</span> → <span class="vers">dossier de Comprendre</span></li>
+        </ol></div>
+        <div class="pas-obj"><h4>J'ai arrêté</h4><ol>
+          <li><span class="pv">Préparer ma réponse à une envie</span> → <span class="vers">outil « Laisser passer la vague — les 4D »</span></li>
+          <li><span class="pv">Préparer mon plan si j'ai un écart</span> → <span class="vers">outil « Si j'ai un écart — le plan de secours »</span></li>
+          <li><span class="pv">Lire « Un écart, et après ? »</span> → <span class="vers">dossier de Comprendre</span></li>
+        </ol></div>
+      </div>
+    </div>
+    <div class="variantes" data-question="Forme">
+      <label class="variante large">
+        <span class="choix"><input type="radio" name="p3" value="A. Une carte sur Aujourd'hui, avec les trois pas" checked>A. Une carte sur Aujourd'hui, avec les trois pas</span>
+        <span class="reco">Recommandée</span>
+        <div class="ecrans">
+          <div class="paire pli">
+            <span class="legende">Aujourd'hui, juste après « Je prépare un arrêt » (sans date)</span>
+            <div class="tel"><div class="ecran fixe">
+              <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+              <div class="gestes" data-vu="les deux gestes">
+                <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+                <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+              </div>
+              <p class="carte navc" data-vu="la phrase de renvoi">Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89.</p>
+              <div class="carte">
+                <h4 class="pv" data-vu="le titre de la carte des premiers pas">Pour bien commencer</h4>
+                <div class="pas" data-vu="le pas 1"><i>1</i><div><b class="pv">Choisir ma date d'arrêt</b><span>Mon objectif ›</span></div></div>
+                <div class="pas" data-vu="le pas 2"><i>2</i><div><b class="pv">Observer mes cigarettes pendant une semaine</b><span>Une semaine d'observation ›</span></div></div>
+                <div class="pas" data-vu="le pas 3"><i>3</i><div><b class="pv">Savoir comment utiliser les substituts</b><span>Bien utiliser mes substituts ›</span></div></div>
+                <span class="lien pv" data-vu="« Ranger »">Ranger dans Mon parcours</span>
+              </div>
+              <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+            </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+          <div class="paire pli">
+            <span class="legende">Aujourd'hui, juste après « Je diminue »</span>
+            <div class="tel"><div class="ecran fixe">
+              <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+              <div class="gestes" data-vu="les deux gestes">
+                <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+                <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+              </div>
+              <p class="carte navc" data-vu="la phrase de renvoi">Diminuer avec des substituts se fait mieux accompagné : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien.</p>
+              <div class="carte">
+                <h4 class="pv" data-vu="le titre de la carte des premiers pas">Pour bien commencer</h4>
+                <div class="pas" data-vu="le pas 1"><i>1</i><div><b class="pv">Noter mes cigarettes</b><span>Noter une cigarette ›</span></div></div>
+                <div class="pas" data-vu="le pas 2"><i>2</i><div><b class="pv">Choisir un moment à passer sans cigarette</b><span>Casser la routine ›</span></div></div>
+                <div class="pas" data-vu="le pas 3"><i>3</i><div><b class="pv">Lire « Nicotine et fumée »</b><span>Nicotine et fumée ›</span></div></div>
+                <span class="lien pv" data-vu="« Ranger »">Ranger dans Mon parcours</span>
+              </div>
+              <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+            </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+          <div class="paire pli">
+            <span class="legende">Aujourd'hui, juste après « J'ai arrêté »</span>
+            <div class="tel"><div class="ecran fixe">
+              <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+              <div class="gestes" data-vu="les deux gestes">
+                <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+                <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+              </div>
+              <p class="carte navc" data-vu="la phrase de renvoi">Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89.</p>
+              <div class="carte">
+                <h4 class="pv" data-vu="le titre de la carte des premiers pas">Pour bien commencer</h4>
+                <div class="pas" data-vu="le pas 1"><i>1</i><div><b class="pv">Préparer ma réponse à une envie</b><span>Laisser passer la vague — les 4D ›</span></div></div>
+                <div class="pas" data-vu="le pas 2"><i>2</i><div><b class="pv">Préparer mon plan si j'ai un écart</b><span>Si j'ai un écart — le plan de secours ›</span></div></div>
+                <div class="pas" data-vu="le pas 3"><i>3</i><div><b class="pv">Lire « Un écart, et après ? »</b><span>Un écart, et après ? ›</span></div></div>
+                <span class="lien pv" data-vu="« Ranger »">Ranger dans Mon parcours</span>
+              </div>
+              <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+            </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> les trois pas sont là où l'on revient chaque jour ; chacun s'ouvre d'un appui, et l'on retrouve la carte au retour. On peut faire un pas aujourd'hui, le suivant dans trois jours. La phrase de renvoi d'aujourd'hui reste au-dessus, dite une fois.</span>
+        <span class="note"><b>Revers :</b> une carte de plus sur un accueil déjà long. Juste après le choix, sous la phrase de renvoi, seuls deux pas sur trois tiennent dans le premier écran (mesuré sous chaque téléphone) ; aux visites suivantes, la phrase n'est plus là et la carte remonte. Elle repousse aussi le point du jour, la carte du compagnon et la question.</span>
+      </label>
+
+      <label class="variante large">
+        <span class="choix"><input type="radio" name="p3" value="B. Un court parcours plein écran, un pas par écran">B. Un court parcours plein écran, un pas par écran</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="ecrans">
+          <div class="paire">
+            <span class="legende">« Je prépare un arrêt », pas 1 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow pv">Pour bien commencer</span><span class="lien pv">Fermer</span></div>
+              <span class="compte">1 sur 3</span>
+              <span class="num-pas">1</span>
+              <h3 class="e-titre pv">Choisir ma date d'arrêt</h3>
+              <div class="e-texte">
+                <p>Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.</p>
+              </div>
+              <span class="btn clair">Ouvrir « Mon objectif » ›</span>
+              <div class="nav-bas"><span></span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">« Je diminue », pas 2 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow pv">Pour bien commencer</span><span class="lien pv">Fermer</span></div>
+              <span class="compte">2 sur 3</span>
+              <span class="num-pas">2</span>
+              <h3 class="e-titre pv">Choisir un moment à passer sans cigarette</h3>
+              <div class="e-texte">
+                <p class="pv">Un moment où vous fumez d'habitude : le café du matin, la pause, la voiture.</p>
+              </div>
+              <span class="btn clair">Ouvrir « Casser la routine » ›</span>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Suivant</span></div>
+            </div></div>
+          </div>
+          <div class="paire">
+            <span class="legende">« J'ai arrêté », pas 3 sur 3</span>
+            <div class="tel plein"><div class="ecran fixe">
+              <div class="pres-tete"><span class="eyebrow pv">Pour bien commencer</span><span class="lien pv">Fermer</span></div>
+              <span class="compte">3 sur 3</span>
+              <span class="num-pas">3</span>
+              <h3 class="e-titre pv">Lire « Un écart, et après ? »</h3>
+              <div class="e-texte">
+                <p class="pv">Un court dossier à lire, si vous voulez, pour savoir quoi faire si une cigarette arrive.</p>
+              </div>
+              <span class="btn clair">Ouvrir « Un écart, et après ? » ›</span>
+              <div class="nav-bas"><span class="btn clair pv">Précédent</span><span class="btn pv">Terminer</span></div>
+            </div></div>
+          </div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un pas à la fois, en grand, avec une phrase pour dire pourquoi ; le même geste que la présentation. Dessiné ici sur trois pas différents, un par objectif ; les autres pas suivent la même forme (liste ci-dessus).</span>
+        <span class="note"><b>Revers :</b> ouvrir un pas quitte le parcours : on ne voit pas les deux autres en revenant, il faut aller les chercher dans Mon parcours ; et c'est un deuxième plein écran juste après la présentation.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> les premiers pas se font sur plusieurs jours, pas d'un trait ; une carte sur l'accueil reste sous les yeux tant qu'on ne l'a pas rangée, et chaque pas y ramène. Si vous voulez que les premiers pas soient lus en entier, une fois, comme la présentation, B le fait, au prix de pas qu'on ne revoit qu'en allant les chercher.</p>
+
+    <div class="sous-question" data-question="Premiers pas et défi dans Mon parcours">
+      <h3>Dans Mon parcours, les premiers pas et le défi en cours se voient-ils ensemble ?</h3>
+      <p class="contrainte">Les premiers pas restent retrouvables dans Mon parcours (acquis). Le défi, lui, est proposé un à la fois sous le repère de l'objectif. Dessiné pour « je prépare un arrêt », sans date : le défi proposé et le premier pas disent alors la même chose (c'est le cas que corrige une autre session du plan, qui fera mener ce défi à « Mon objectif »).</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3d" value="Ensemble : une ligne « Mes premiers pas » au-dessus du défi" checked>Ensemble : une ligne « Mes premiers pas » au-dessus du défi</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire defile">
+            <span class="legende">Mon parcours, extrait</span>
+            <div class="tel extrait"><div class="ecran">
+              <span class="lien">Changer d'objectif ›</span>
+              <div class="carte"><b>Pas encore de date.</b><span class="btn">Choisir une date</span></div>
+              <div class="plie"><span class="pv">Mes premiers pas</span><span class="chev">›</span></div>
+              <div class="carte">
+                <h4>Un défi à essayer</h4>
+                <p>Choisir ma date d'arrêt.</p>
+                <span class="lien">Ouvrir « Mon objectif » ›</span>
+                <div class="duo-btn"><span class="btn">Choisir ce défi</span><span class="btn clair">Un autre</span></div>
+              </div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> une ligne courte, qui rouvre la carte des trois pas ; le défi ne change pas de place.</span>
+          <span class="note"><b>Revers :</b> deux propositions l'une sur l'autre, qui peuvent se répéter (comme ici).</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3d" value="L'un après l'autre : les premiers pas à la place du défi, jusqu'à ce qu'ils soient rangés">L'un après l'autre : les premiers pas à la place du défi, jusqu'à ce qu'ils soient rangés</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire defile">
+            <span class="legende">Mon parcours, extrait</span>
+            <div class="tel extrait"><div class="ecran">
+              <span class="lien">Changer d'objectif ›</span>
+              <div class="carte"><b>Pas encore de date.</b><span class="btn">Choisir une date</span></div>
+              <div class="carte">
+                <h4 class="pv">Mes premiers pas</h4>
+                <div class="pas"><i>1</i><div><b class="pv">Choisir ma date d'arrêt</b><span>Mon objectif ›</span></div></div>
+                <div class="pas"><i>2</i><div><b class="pv">Observer mes cigarettes pendant une semaine</b><span>Une semaine d'observation ›</span></div></div>
+                <div class="pas"><i>3</i><div><b class="pv">Savoir comment utiliser les substituts</b><span>Bien utiliser mes substituts ›</span></div></div>
+                <span class="lien pv">Ranger, et passer aux défis</span>
+              </div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> une seule proposition à la fois : d'abord les premiers pas, puis les défis.</span>
+          <span class="note"><b>Revers :</b> le défi disparaît tant que les pas ne sont pas rangés ; qui avait un défi en cours ne le voit plus en changeant d'objectif.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi ensemble :</b> rien de ce qui existe ne disparaît ; la ligne ne coûte qu'une hauteur de bouton. Si les deux propositions l'une sur l'autre vous paraissent trop, la seconde forme les fait se suivre, au prix d'un défi caché un temps.</p>
+    </div>
+
+    <div class="sous-question" data-question="Quand la carte quitte Aujourd'hui (forme A)">
+      <h3>Si la forme A est retenue : quand la carte quitte-t-elle Aujourd'hui ?</h3>
+      <p class="contrainte">Elle part dans Mon parcours (ligne ou carte, ci-dessus), jamais effacée. Sans objet si vous retenez B.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p3q" value="Quand la personne la range" checked>Quand la personne la range</span>
+          <span class="reco">Recommandée</span>
+          <div class="ecrit"><b>Ce qui s'écrit sur le téléphone :</b> une marque « premiers pas rangés », pour l'objectif en cours. Sauvegardée, restaurée et effacée avec le reste ; un nouveau choix d'objectif rapporte la carte.</div>
+          <span class="note"><b>Revers :</b> qui ne la range pas la garde longtemps sur l'accueil.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p3q" value="Quand ses trois pas ont été ouverts, ou rangée avant">Quand ses trois pas ont été ouverts, ou rangée avant</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="ecrit"><b>Ce qui s'écrit sur le téléphone :</b> la même marque, et en plus les pas déjà ouverts (un pas ouvert se coche). Sauvegardés, restaurés et effacés avec le reste.</div>
+          <span class="note"><b>Revers :</b> ouvrir un pas n'est pas le faire : l'app cocherait à la place de la personne ; une coche de plus à côté des points et des victoires.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi « quand on la range » :</b> l'app ne décide pas qu'un pas est fait ; la personne garde la main, comme pour « Plus tard ». Si vous voulez que la carte s'efface d'elle-même, la seconde le fait, au prix d'une coche qui ne prouve rien.</p>
+    </div>
+    <label class="remarque" for="r3">Remarques sur la planche 3
+      <textarea id="r3" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 4 ============ -->
+  <section class="planche" data-planche="4. Mon parcours allégé">
+    <div class="planche-tete">
+      <span class="num">Planche 4 · Mon parcours sans le carnet (R8, R9)</span>
+      <h2>Dans quel ordre, et comment le carnet s'y résume-t-il ?</h2>
+      <p class="contrainte">Le carnet part sur un écran à lui (planche 6) ; la racine de Mon parcours garde tout le reste, dans l'ordre d'aujourd'hui, et gagne une entrée vers le carnet et la ligne des premiers pas (planche 3). Dessiné pour « je prépare un arrêt », date choisie, sans compagnon ; faites défiler. Les deux téléphones montrent l'entrée en carte (sous-question).</p>
+    </div>
+    <div class="variantes" data-question="Ordre des blocs">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. Le carnet résumé juste sous le repère de l'objectif" checked>A. Le carnet résumé juste sous le repère de l'objectif</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire pli">
+          <span class="legende">Mon parcours, ordre A <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="acces" data-vu="Mon profil et Mes données"><span>Mon profil</span><span>Mes données</span></div>
+            <span class="lien" data-vu="« Changer d'objectif »">Changer d'objectif ›</span>
+            <div class="carte" data-vu="le repère de l'objectif"><b>Mon arrêt est prévu le 20 décembre</b><span class="petit">dans 7 jours</span><span class="lien">Déplacer la date</span><p class="petit">Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.</p></div>
+            <div class="carte" data-vu="le carnet"><h4>Mon carnet de suivi</h4><span class="chiffre">9</span><span class="petit pv">consommations notées ces 7 derniers jours</span><div class="duo-btn"><span class="btn">+ Noter une cigarette</span><span class="lien pv">Voir mon carnet ›</span></div></div>
+            <div class="plie" data-vu="les premiers pas"><span class="pv">Mes premiers pas</span><span class="chev">›</span></div>
+            <div class="carte" data-vu="le défi"><h4>Mon défi</h4><p>Écrire trois plans « si… alors… » pour mes moments difficiles.</p><div class="duo-btn"><span class="btn">✓ Je l'ai fait</span><span class="btn clair">Changer de défi</span></div></div>
+            <div class="carte" data-vu="le niveau"><div class="rang"><b>Niveau 2</b><span class="petit">40 points</span></div><div class="jauge"><i style="width:30%"></i></div><span class="petit">Prochain niveau à 100 points</span><span class="case"><i></i>Afficher mes points et niveaux</span><span class="lien">Choisir mon compagnon ›</span></div>
+            <div class="carte" data-vu="les envies traversées"><b>3 envies traversées</b><span class="petit">Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.</span><span class="btn clair">J'ai laissé passer une envie</span><span class="lien">Mes victoires ›</span></div>
+            <div class="plie" data-vu="les repères à épingler"><span>Ce que je veux voir en ouvrant l'app</span><span class="chev">›</span></div>
+            <div class="plie" data-vu="« À propos »"><span>À propos</span><span class="chev">⌄</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+          <span class="vu"></span>
+          <ol class="ordre"><li>Mon profil · Mes données</li><li>Changer d'objectif</li><li>Repère de l'objectif</li><li class="neuf">Mon carnet de suivi (entrée neuve)</li><li class="neuf">Mes premiers pas (ligne neuve)</li><li>Défi</li><li>Niveau et compagnon</li><li>Envies traversées, Mes victoires</li><li>Repères à épingler</li><li>Ce que j'ai remarqué (s'il y a des phrases)</li><li>À propos</li></ol>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le chiffre du carnet est juste sous la date ou les chiffres de l'objectif, comme vous l'aviez choisi pour qui diminue (« la tendance des sept derniers jours du carnet vient dessous, à côté des chiffres ») ; « Noter » est dans le premier écran.</span>
+        <span class="note"><b>Revers :</b> le défi et le niveau descendent d'une carte ; pour qui a arrêté, le chiffre des cigarettes notées est la deuxième chose vue.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. L'ordre d'aujourd'hui : le carnet résumé à la place qu'il quitte, en bas">B. L'ordre d'aujourd'hui : le carnet résumé à la place qu'il quitte, en bas</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire pli">
+          <span class="legende">Mon parcours, ordre B <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="acces" data-vu="Mon profil et Mes données"><span>Mon profil</span><span>Mes données</span></div>
+            <span class="lien" data-vu="« Changer d'objectif »">Changer d'objectif ›</span>
+            <div class="carte" data-vu="le repère de l'objectif"><b>Mon arrêt est prévu le 20 décembre</b><span class="petit">dans 7 jours</span><span class="lien">Déplacer la date</span><p class="petit">Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.</p></div>
+            <div class="plie" data-vu="les premiers pas"><span class="pv">Mes premiers pas</span><span class="chev">›</span></div>
+            <div class="carte" data-vu="le défi"><h4>Mon défi</h4><p>Écrire trois plans « si… alors… » pour mes moments difficiles.</p><div class="duo-btn"><span class="btn">✓ Je l'ai fait</span><span class="btn clair">Changer de défi</span></div></div>
+            <div class="carte" data-vu="le niveau"><div class="rang"><b>Niveau 2</b><span class="petit">40 points</span></div><div class="jauge"><i style="width:30%"></i></div><span class="petit">Prochain niveau à 100 points</span><span class="case"><i></i>Afficher mes points et niveaux</span><span class="lien">Choisir mon compagnon ›</span></div>
+            <div class="carte" data-vu="les envies traversées"><b>3 envies traversées</b><span class="petit">Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.</span><span class="btn clair">J'ai laissé passer une envie</span><span class="lien">Mes victoires ›</span></div>
+            <div class="plie" data-vu="les repères à épingler"><span>Ce que je veux voir en ouvrant l'app</span><span class="chev">›</span></div>
+            <div class="carte" data-vu="le carnet"><h4>Mon carnet de suivi</h4><span class="chiffre">9</span><span class="petit pv">consommations notées ces 7 derniers jours</span><div class="duo-btn"><span class="btn">+ Noter une cigarette</span><span class="lien pv">Voir mon carnet ›</span></div></div>
+            <div class="plie" data-vu="« À propos »"><span>À propos</span><span class="chev">⌄</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+          <span class="vu"></span>
+          <ol class="ordre"><li>Mon profil · Mes données</li><li>Changer d'objectif</li><li>Repère de l'objectif</li><li class="neuf">Mes premiers pas (ligne neuve)</li><li>Défi</li><li>Niveau et compagnon</li><li>Envies traversées, Mes victoires</li><li>Repères à épingler</li><li class="neuf">Mon carnet de suivi (entrée neuve)</li><li>Ce que j'ai remarqué (s'il y a des phrases)</li><li>À propos</li></ol>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien ne bouge pour qui connaît déjà Mon parcours : le carnet est remplacé par son résumé, au même endroit, et l'écran raccourcit de toute la hauteur de l'historique.</span>
+        <span class="note"><b>Revers :</b> le carnet reste sous le pli, et « Noter » avec lui : depuis Mon parcours, il faut descendre pour noter.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> le carnet est ce qu'on utilise le plus souvent dans Mon parcours ; en A, son chiffre et « Noter » sont dans le premier écran, à côté de l'objectif, comme vos choix des 10 et 11 décembre le voulaient. Si vous voulez que Mon parcours reste d'abord l'écran des progrès (défi, niveau, victoires), B le garde, au prix d'un carnet sous le pli.</p>
+
+    <div class="sous-question" data-question="L'entrée vers le carnet">
+      <h3>L'entrée vers le carnet : une carte avec le chiffre, ou une ligne ?</h3>
+      <p class="contrainte">Le chiffre est le nombre de cigarettes notées sur les sept derniers jours, à partir d'une seule. Sans aucune : « Aucune cigarette notée ces 7 derniers jours. » <mark class="prov">texte provisoire</mark></p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4e" value="Une carte, avec le chiffre des sept derniers jours et « Noter »" checked>Une carte, avec le chiffre des sept derniers jours et « Noter »</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire defile">
+            <span class="legende">Extrait <span class="exemple">exemple</span></span>
+            <div class="tel extrait"><div class="ecran">
+              <div class="carte"><h4>Mon carnet de suivi</h4><span class="chiffre">9</span><span class="petit pv">consommations notées ces 7 derniers jours</span><div class="duo-btn"><span class="btn">+ Noter une cigarette</span><span class="lien pv">Voir mon carnet ›</span></div></div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> la tendance se voit sans ouvrir le carnet, et l'on note depuis Mon parcours d'un appui.</span>
+          <span class="note"><b>Revers :</b> un chiffre de plus à l'écran ; pour qui a arrêté, ce sont ses écarts qui s'affichent à chaque visite.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4e" value="Une ligne « Mon carnet de suivi › »">Une ligne « Mon carnet de suivi › »</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire defile">
+            <span class="legende">Extrait</span>
+            <div class="tel extrait"><div class="ecran">
+              <div class="plie"><span>Mon carnet de suivi</span><span class="chev">›</span></div>
+            </div></div>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> la racine la plus courte ; aucun chiffre hors du carnet.</span>
+          <span class="note"><b>Revers :</b> la tendance est à un appui, ce qui revient sur votre choix du 10 décembre (« la tendance des sept derniers jours d'abord »).</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi la carte :</b> elle garde le choix du 10 décembre — voir sa tendance d'abord — sans garder le carnet entier. Si le chiffre vous gêne pour qui a arrêté, la ligne n'en montre aucun.</p>
+    </div>
+    <label class="remarque" for="r4">Remarques sur la planche 4
+      <textarea id="r4" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" data-planche="5. L'écran « Noter une cigarette »">
+    <div class="planche-tete">
+      <span class="num">Planche 5 · la saisie sur un écran à part (R8)</span>
+      <h2>Après « Ajouter », où se retrouve-t-on ?</h2>
+      <p class="contrainte">« Noter une cigarette » ouvre directement l'écran de saisie, depuis Aujourd'hui comme depuis le carnet : un geste de moins qu'aujourd'hui. La saisie est celle du carnet, préremplie à maintenant. Pour qui a arrêté, la phrase après un écart (déjà validée, au plus une fois par jour) suit la saisie qui la déclenche. Rien ne change à ce qui est gardé.</p>
+    </div>
+    <div class="commun">
+      <p><b>L'écran de saisie, le même dans les deux variantes.</b> « Retour » ramène d'où l'on vient, sans rien noter.</p>
+      <div class="ecrans">
+        <div class="paire">
+          <span class="legende">Noter une cigarette, ouvert depuis Aujourd'hui <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">← Retour</span>
+            <h3 class="t-titre">Noter une cigarette</h3>
+            <div class="champ"><span>Date et heure</span><div class="saisie">13/12/2026 · 14:32</div></div>
+            <div class="champ"><span>Contexte</span><div class="saisie vide">Ex. pause café, stress au travail…</div></div>
+            <div class="champ"><span>Ressenti</span><div class="saisie vide">Ex. envie forte, soulagement…</div></div>
+            <div class="duo-btn"><span class="btn">+ Ajouter</span><span class="btn clair">✕ Annuler</span></div>
+            <div class="confid"><i></i><span>Ces données restent uniquement sur cet appareil : elles ne sont jamais envoyées ni partagées.</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="variantes" data-question="Après « Ajouter »">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="A. Retour d'où l'on vient, avec une ligne « C'est noté »" checked>A. Retour d'où l'on vient, avec une ligne « C'est noté »</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire pli">
+          <span class="legende">Retour à Aujourd'hui</span>
+          <div class="tel"><div class="ecran fixe">
+            <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+            <div class="gestes" data-vu="les deux gestes">
+              <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+              <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+            </div>
+            <p class="dark-line pv" data-vu="la ligne « C'est noté »">C'est noté : la cigarette est dans votre carnet.</p>
+            <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+          </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <div class="paire pli">
+          <span class="legende">Retour à Aujourd'hui, pour qui a arrêté (phrase due)</span>
+          <div class="tel"><div class="ecran fixe">
+            <div data-vu="l'en-tête"><span class="eyebrow">Mon accompagnement</span><h3 class="t-app">Sans filtre</h3></div>
+            <div class="gestes" data-vu="les deux gestes">
+              <div class="geste"><span class="pastille n"><i></i></span>J'ai une envie de fumer</div>
+              <div class="geste"><span class="pastille v"><i></i></span>Noter une cigarette</div>
+            </div>
+            <div class="carte" data-vu="la phrase après un écart">
+              <p><b>C'est noté.</b> Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.</p>
+              <span class="lien">Lire « Un écart après l'arrêt » ›</span>
+            </div>
+            <div class="plie" data-vu="le point du jour"><span>Le point du jour</span><span class="chev">›</span></div>
+          </div><div class="barre"><span class="actif">Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span>Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on note et l'on est revenu, en deux appuis ; la ligne « C'est noté » vit le temps de l'écran. Depuis le carnet, même chose : retour au carnet, l'entrée neuve en tête de l'historique.</span>
+        <span class="note"><b>Revers :</b> la phrase après un écart arrive sur l'écran d'arrivée, parmi ses cartes, où elle se remarque moins ; et pour lire son carnet après avoir noté, il faut aller le chercher.</span>
+      </label>
+
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="B. On reste sur un écran « C'est noté », avec « Voir mon carnet »">B. On reste sur un écran « C'est noté », avec « Voir mon carnet »</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">L'accusé</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">← Retour</span>
+            <h3 class="t-titre">C'est noté.</h3>
+            <p class="pv">La cigarette est dans votre carnet.</p>
+            <span class="btn large pv">Voir mon carnet</span>
+            <span class="btn clair large pv">Revenir à Aujourd'hui</span>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">L'accusé, pour qui a arrêté (phrase due)</span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour">← Retour</span>
+            <h3 class="t-titre">C'est noté.</h3>
+            <p>Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.</p>
+            <span class="lien">Lire « Un écart après l'arrêt » ›</span>
+            <span class="btn large pv">Voir mon carnet</span>
+            <span class="btn clair large pv">Revenir à Aujourd'hui</span>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un écran calme, qui dit que c'est fait ; la phrase après un écart y est seule, sans rien autour ; le carnet est à un appui.</span>
+        <span class="note"><b>Revers :</b> un appui de plus à chaque cigarette notée — pour qui diminue et note dix fois par jour, dix écrans de plus.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> noter doit rester un geste de quelques secondes (c'est ce que promet le bouton d'Aujourd'hui : « Ajoutez-la à votre carnet de suivi en quelques secondes ») ; l'écran à part règle la page qui s'allongeait, A règle le temps perdu. Si la phrase après un écart vous paraît devoir être lue seule, B lui donne un écran, au prix d'un appui à chaque saisie.</p>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 6 ============ -->
+  <section class="planche" data-planche="6. L'écran « Mon carnet de suivi »">
+    <div class="planche-tete">
+      <span class="num">Planche 6 · le carnet sur un écran à part (R9)</span>
+      <h2>Dans quel ordre l'écran du carnet se lit-il ?</h2>
+      <p class="contrainte">L'écran reprend tout le carnet d'aujourd'hui : sa phrase, la mention de confidentialité, les tendances des sept derniers jours, « Noter une cigarette » (qui ouvre l'écran de la planche 5), l'historique, « Effacer le carnet ». « Ouvrir mon carnet » (outil « Une semaine d'observation ») y mène. Les textes sont ceux du code ; les saisies sont d'exemple.</p>
+    </div>
+    <div class="variantes" data-question="Ordre de l'écran">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="A. Les tendances d'abord, puis « Noter », puis l'historique (l'ordre d'aujourd'hui)" checked>A. Les tendances d'abord, puis « Noter », puis l'historique (l'ordre d'aujourd'hui)</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire pli">
+          <span class="legende">Mon carnet de suivi, ordre A <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour" data-vu="« Retour »">← Retour</span>
+            <h3 class="t-titre" data-vu="le titre">Mon carnet de suivi</h3>
+            <p class="serif" data-vu="la phrase">Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme.</p>
+            <div class="confid" data-vu="la confidentialité"><i></i><span>Ces données restent uniquement sur cet appareil : elles ne sont jamais envoyées ni partagées.</span></div>
+            <div class="carte" data-vu="les tendances"><b>Vos tendances — 7 derniers jours</b><span>9 consommations notées.</span><div class="tranches"><div><span>Matin</span><b>3</b></div><div><span>Midi</span><b>1</b></div><div><span>Après-midi</span><b>2</b></div><div><span>Soir</span><b>3</b></div></div><span class="petit">Contextes les plus fréquents : pause café (3) · après le repas (2)</span></div>
+            <span class="btn large" data-vu="« Noter une cigarette »">+ Noter une cigarette</span>
+            <div class="liste-tete" data-vu="l'en-tête de l'historique"><b>Historique</b><span class="lien">Effacer le carnet</span></div>
+            <div class="entree" data-vu="l'historique"><div class="tete"><span>13 déc. 2026, 08:10</span><span class="icones"><i>✎</i><i>✕</i></span></div><span><b>Contexte —</b> pause café</span><span><b>Ressenti —</b> envie forte</span></div>
+            <div class="entree"><div class="tete"><span>12 déc. 2026, 19:45</span><span class="icones"><i>✎</i><i>✕</i></span></div><span><b>Contexte —</b> après le repas</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> le carnet d'aujourd'hui, tel quel, sur son écran : on ouvre le carnet pour lire, d'abord ce qu'il dit.</span>
+        <span class="note"><b>Revers :</b> « Noter » vient après les tendances ; l'historique commence sous le pli.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="B. « Noter » en tête, puis les tendances et l'historique ; « Effacer le carnet » en bas de la liste">B. « Noter » en tête, puis les tendances et l'historique ; « Effacer le carnet » en bas de la liste</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire pli">
+          <span class="legende">Mon carnet de suivi, ordre B <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <span class="t-retour" data-vu="« Retour »">← Retour</span>
+            <h3 class="t-titre" data-vu="le titre">Mon carnet de suivi</h3>
+            <span class="btn large" data-vu="« Noter une cigarette »">+ Noter une cigarette</span>
+            <p class="serif" data-vu="la phrase">Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme.</p>
+            <div class="confid" data-vu="la confidentialité"><i></i><span>Ces données restent uniquement sur cet appareil : elles ne sont jamais envoyées ni partagées.</span></div>
+            <div class="carte" data-vu="les tendances"><b>Vos tendances — 7 derniers jours</b><span>9 consommations notées.</span><div class="tranches"><div><span>Matin</span><b>3</b></div><div><span>Midi</span><b>1</b></div><div><span>Après-midi</span><b>2</b></div><div><span>Soir</span><b>3</b></div></div><span class="petit">Contextes les plus fréquents : pause café (3) · après le repas (2)</span></div>
+            <div class="liste-tete" data-vu="l'en-tête de l'historique"><b>Historique</b></div>
+            <div class="entree" data-vu="l'historique"><div class="tete"><span>13 déc. 2026, 08:10</span><span class="icones"><i>✎</i><i>✕</i></span></div><span><b>Contexte —</b> pause café</span><span><b>Ressenti —</b> envie forte</span></div>
+            <div class="entree"><div class="tete"><span>12 déc. 2026, 19:45</span><span class="icones"><i>✎</i><i>✕</i></span></div><span><b>Contexte —</b> après le repas</span></div>
+            <span class="lien">Effacer le carnet</span>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span>Mes outils</span><span class="actif">Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> « Noter » sous le titre, toujours au même endroit ; « Effacer le carnet », le geste lourd, s'éloigne de la main, en bas de la liste.</span>
+        <span class="note"><b>Revers :</b> l'ordre change par rapport à votre choix du 10 décembre (la tendance d'abord) ; avec un long historique, « Effacer le carnet » est tout en bas.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> avec l'écran de saisie à part, on n'ouvre plus le carnet pour noter (« Noter » est déjà sur Aujourd'hui et dans Mon parcours) mais pour lire : ce qu'il dit vient en premier, comme vous l'aviez choisi. Si vous voulez éloigner « Effacer le carnet » du haut de l'historique, dites-le dans les remarques : cela se prend sans le reste de B.</p>
+    <div class="commun">
+      <p><b>« Modifier » sur place, et l'effacement : les mêmes dans les deux variantes.</b> Le crayon ouvre le formulaire sous l'entrée, sans quitter l'écran ; une seule entrée s'ouvre à la fois. « Effacer le carnet » demande confirmation, comme aujourd'hui.</p>
+      <div class="ecrans">
+        <div class="paire defile">
+          <span class="legende">Une entrée ouverte pour être modifiée <span class="exemple">exemple</span></span>
+          <div class="tel extrait"><div class="ecran">
+            <div class="liste-tete"><b>Historique</b><span class="lien">Effacer le carnet</span></div>
+            <div class="entree ouverte">
+              <div class="tete"><span>13 déc. 2026, 08:10</span><span class="icones"><i>✎</i><i>✕</i></span></div>
+              <span class="fort">Modifier l'entrée</span>
+              <div class="champ"><span>Date et heure</span><div class="saisie">13/12/2026 · 08:10</div></div>
+              <div class="champ"><span>Contexte</span><div class="saisie">pause café</div></div>
+              <div class="champ"><span>Ressenti</span><div class="saisie">envie forte</div></div>
+              <div class="duo-btn"><span class="btn">+ Enregistrer</span><span class="btn clair">✕ Annuler</span></div>
+            </div>
+            <div class="entree"><div class="tete"><span>12 déc. 2026, 19:45</span><span class="icones"><i>✎</i><i>✕</i></span></div><span><b>Contexte —</b> après le repas</span></div>
+          </div></div>
+        </div>
+        <div class="paire defile">
+          <span class="legende">« Effacer le carnet », la confirmation</span>
+          <div class="tel extrait"><div class="ecran">
+            <div class="liste-tete"><b>Historique</b></div>
+            <div class="carte"><span>Effacer tout le carnet ?</span><div class="duo-btn"><span class="btn clair">Annuler</span><span class="btn danger">Confirmer</span></div></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <label class="remarque" for="r6">Remarques sur la planche 6
+      <textarea id="r6" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 7 ============ -->
+  <section class="planche" data-planche="7. Les favoris">
+    <div class="planche-tete">
+      <span class="num">Planche 7 · les outils en favoris (R6)</span>
+      <h2>Où marque-t-on un favori, et où le retrouve-t-on, y compris en pleine envie ?</h2>
+      <p class="contrainte">Une étoile marque un outil ; les favoris s'affichent sous « Agir face à une situation », au-dessus de « Quelle situation vous donne le plus envie de fumer ? ». Un favori ouvre l'outil directement, comme « Pour vous » ; « Retour » ramène à la racine. Marquer un favori ne compte pas. Les favoris sont gardés sur le téléphone, sauvegardés et effacés avec le reste.</p>
+    </div>
+    <div class="variantes" data-question="Où se marque un favori">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="A. Une étoile sur la carte de l'outil (écran d'une situation)">A. Une étoile sur la carte de l'outil (écran d'une situation)</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">L'écran d'une situation (Stress)</span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="duo-btn"><span class="t-retour">← Accueil</span><span class="t-retour">← Autre situation</span></div>
+            <h3 class="t-situ">Stress</h3>
+            <p class="question-sit">Voici ce qui peut vous aider dans cette situation.</p>
+            <div class="carte-outil">
+              <div class="tete"><span class="vignette"></span><div class="txt"><b>Respirer pour redescendre</b><span class="petit">Recommandé par les experts en tabacologie</span></div><span class="etoile" data-ill="etoile" title="Ajouter aux favoris"></span></div>
+              <span class="btn">▶ Démarrer</span>
+              <p class="petit">Deux minutes de respiration lente calment plus durablement qu'une cigarette.</p>
+              <span class="lien">Comment faire ⌄</span>
+            </div>
+            <span class="eyebrow">Autres idées pour cette situation</span>
+            <div class="liste-v"><span>Mes plans “SI… ALORS…” <b class="chev">›</b></span><span>Bouger 10 minutes <b class="chev">›</b></span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> l'étoile est à côté du titre, là où l'on choisit son outil ; elle se retire aussi depuis la liste des favoris (étoile pleine sur chaque ligne).</span>
+        <span class="note"><b>Revers :</b> un outil ouvert directement (depuis « Pour vous », un défi, la carte « À lire aujourd'hui ») n'a pas de carte : on ne peut le marquer qu'en passant par une situation. Et l'on ne marque qu'avant d'essayer.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="B. Une étoile dans la barre de l'outil ouvert" checked>B. Une étoile dans la barre de l'outil ouvert</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">L'outil ouvert, avec le titre le plus long des quatorze</span>
+          <div class="tel outil"><div class="ecran fixe">
+            <div class="barre-outil"><span class="retour">‹ Retour</span><h4>Si j'ai un écart — le plan de secours</h4><span class="etoile" data-ill="etoile" title="Ajouter aux favoris"></span></div>
+            <p class="petit">Le contenu de l'outil, inchangé.</p>
+            <div class="esquisse"></div><div class="esquisse c"></div><div class="esquisse"></div><div class="esquisse c"></div>
+          </div>
+          <div class="pied-outil"><span class="btn">✓ J'ai terminé</span><p>L'outil compte dans Mon parcours.</p></div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un seul endroit, par où passe chaque outil, quel que soit le chemin (situation, « Pour vous », favori, défi, carte de l'accueil) ; on marque l'outil pendant ou après l'avoir essayé.</span>
+        <span class="note"><b>Revers :</b> la barre est pleine à 360 px : avec l'étoile, le titre le plus long ne tient plus et se termine par « … » (dessiné tel que votre navigateur le coupe) ; l'étoile n'est pas visible avant d'ouvrir l'outil.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="C. Les deux : sur la carte et dans la barre">C. Les deux : sur la carte et dans la barre</span>
+        <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">La carte et la barre, chacune avec son étoile</span>
+          <div class="tel outil"><div class="ecran fixe">
+            <div class="barre-outil"><span class="retour">‹ Retour</span><h4>Respirer pour redescendre</h4><span class="etoile" data-ill="etoile-pleine" title="Retirer des favoris"></span></div>
+            <p class="petit">Le contenu de l'outil, inchangé. L'étoile pleine dit que l'outil est déjà un favori ; la même étoile est sur sa carte, dans l'écran de la situation.</p>
+            <div class="esquisse"></div><div class="esquisse c"></div><div class="esquisse"></div>
+          </div>
+          <div class="pied-outil"><span class="btn">✓ J'ai terminé</span><p>L'outil compte dans Mon parcours.</p></div>
+          <div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on marque où l'on se trouve, avant ou après avoir essayé.</span>
+        <span class="note"><b>Revers :</b> deux étoiles pour la même chose, qui doivent toujours dire pareil ; le titre coupé de B reste.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> un favori, c'est un outil qui a marché ; on le marque après l'avoir essayé, dans l'outil lui-même, et tous les chemins y passent. Le prix est un titre coupé dans la barre pour les plus longs. Si vous voulez qu'on puisse marquer un outil sans l'ouvrir, A le permet, au prix des outils ouverts directement, qu'on ne peut plus marquer.</p>
+
+    <div class="commun">
+      <p><b>La liste, hors envie</b> (l'onglet Mes outils) : sous le titre « Agir face à une situation », au-dessus de la question des situations. Une ligne par favori, dans l'ordre où ils ont été marqués ; l'étoile pleine le retire. Sans aucun favori, rien ne s'affiche à cette place. La ligne sous le téléphone dit si la liste tient dans le premier écran, « Pour vous » ouvert.</p>
+      <div class="ecrans">
+        <div class="paire pli">
+          <span class="legende">Mes outils, racine, deux favoris <span class="exemple">exemple</span></span>
+          <div class="tel"><div class="ecran fixe">
+            <div class="carte" data-vu="« Pour vous »"><h4>Pour vous</h4><p class="petit">D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous les autres restent à votre disposition, juste en dessous.</p>
+              <div class="outil-ligne"><div class="txt"><b>Casser la routine</b><span>Changer un détail du rituel suffit souvent à désamorcer le geste.</span></div></div>
+              <div class="outil-ligne"><div class="txt"><b>Bouger 10 minutes</b><span>L'effet anti-envie le plus rapide : le corps en mouvement.</span></div></div>
+            </div>
+            <div class="carte" data-vu="« Mes motivations »"><b>Mes motivations</b><span class="petit">Mes raisons de changer, et où j'en suis.</span></div>
+            <h3 class="t-situ" data-vu="le titre « Agir face à une situation »">Agir face à une situation</h3>
+            <div class="fav-bloc" data-vu="les favoris">
+              <b class="pv">Mes favoris</b>
+              <div class="fav-ligne"><span class="txt">Respirer pour redescendre</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+              <div class="fav-ligne"><span class="txt">Ma phrase de refus</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+            </div>
+            <p class="question-sit" data-vu="la question des situations">Quelle situation vous donne le plus envie de fumer ?</p>
+            <span class="famille" data-vu="les situations">Signes physiques du manque</span>
+            <div class="puces"><span class="puce phy">Manque</span><span class="puce phy">Irritabilité</span><span class="puce phy">Nervosité</span><span class="puce phy">Concentration difficile</span></div>
+          </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+          <span class="vu"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sous-question" data-question="En mode envie">
+      <h3>En pleine envie (arrivée par « J'ai une envie de fumer ») : sous quelle forme, et où ?</h3>
+      <p class="contrainte">Aujourd'hui, en mode envie, la racine montre une raison, le curseur, « Pour vous » replié en une ligne, puis les situations (correction D6 : les situations dans le premier écran). Trois formes pour les favoris. Chaque téléphone fait 360 × 640, barre des espaces comprise ; la ligne dessous dit ce qui se voit sans défiler.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p7e" value="a. Dépliés, à leur place sous le titre" checked>a. Dépliés, à leur place sous le titre</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire pli">
+            <span class="legende">Mode envie, favoris dépliés <span class="exemple">exemple</span></span>
+            <div class="tel"><div class="ecran fixe">
+              <div class="raison" data-vu="la raison"><span class="petit">Vous avez noté :</span><b>« Pour monter les escaliers sans souffler »</b></div>
+              <div class="carte" data-vu="le curseur"><b>Votre envie, en ce moment ?</b><div class="piste"></div><div class="bornes"><span>0 · pas d'envie</span><span>10 · très forte</span></div><span class="lien">Passer</span></div>
+              <div class="plie" data-vu="« Pour vous » replié"><span>Pour vous · 2 outils</span><span class="chev">›</span></div>
+              <h3 class="t-situ" data-vu="le titre">Agir face à une situation</h3>
+              <div class="fav-bloc" data-vu="les favoris">
+                <b class="pv">Mes favoris</b>
+                <div class="fav-ligne"><span class="txt">Respirer pour redescendre</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+                <div class="fav-ligne"><span class="txt">Ma phrase de refus</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+              </div>
+              <p class="question-sit" data-vu="la question des situations">Quelle situation vous donne le plus envie de fumer ?</p>
+              <span class="famille" data-vu="la première famille de situations">Signes physiques du manque</span>
+              <div class="puces" data-vu="les premières situations"><span class="puce phy">Manque</span><span class="puce phy">Irritabilité</span><span class="puce phy">Nervosité</span><span class="puce phy">Concentration difficile</span><span class="puce phy">Sommeil perturbé</span><span class="puce phy">Fringales</span><span class="puce phy">Envie irrépressible</span></div>
+              <span class="famille">Émotions propices au tabac</span>
+              <div class="puces"><span class="puce psy">Stress</span><span class="puce psy">Anxiété</span><span class="puce psy">Ennui</span></div>
+            </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> l'outil qui a déjà marché pour la personne est à un appui, sans chercher sa situation ; la place est la même qu'hors envie.</span>
+          <span class="note"><b>Revers :</b> chaque favori repousse les situations d'une ligne : avec une raison affichée et deux favoris, elles passent sous le pli (mesuré dessous) — le défaut D6, corrigé pour « Pour vous », revient pour qui a des favoris.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p7e" value="b. Repliés en une ligne, comme « Pour vous »">b. Repliés en une ligne, comme « Pour vous »</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire pli">
+            <span class="legende">Mode envie, favoris repliés <span class="exemple">exemple</span></span>
+            <div class="tel"><div class="ecran fixe">
+              <div class="raison" data-vu="la raison"><span class="petit">Vous avez noté :</span><b>« Pour monter les escaliers sans souffler »</b></div>
+              <div class="carte" data-vu="le curseur"><b>Votre envie, en ce moment ?</b><div class="piste"></div><div class="bornes"><span>0 · pas d'envie</span><span>10 · très forte</span></div><span class="lien">Passer</span></div>
+              <div class="plie" data-vu="« Pour vous » replié"><span>Pour vous · 2 outils</span><span class="chev">›</span></div>
+              <h3 class="t-situ" data-vu="le titre">Agir face à une situation</h3>
+              <div class="plie" data-vu="les favoris repliés"><span class="pv">Mes favoris · 2 outils</span><span class="chev">›</span></div>
+              <p class="question-sit" data-vu="la question des situations">Quelle situation vous donne le plus envie de fumer ?</p>
+              <span class="famille" data-vu="la première famille de situations">Signes physiques du manque</span>
+              <div class="puces" data-vu="les premières situations"><span class="puce phy">Manque</span><span class="puce phy">Irritabilité</span><span class="puce phy">Nervosité</span><span class="puce phy">Concentration difficile</span><span class="puce phy">Sommeil perturbé</span><span class="puce phy">Fringales</span><span class="puce phy">Envie irrépressible</span></div>
+              <span class="famille" data-vu="la deuxième famille de situations">Émotions propices au tabac</span>
+              <div class="puces"><span class="puce psy">Stress</span><span class="puce psy">Anxiété</span><span class="puce psy">Ennui</span></div>
+            </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> une hauteur de ligne quel que soit le nombre de favoris ; les situations ne bougent plus.</span>
+          <span class="note"><b>Revers :</b> en pleine envie, l'outil qui marche est à deux appuis ; deux lignes repliées l'une après l'autre (« Pour vous », « Mes favoris »).</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p7e" value="c. En tête, juste sous le curseur, avant « Pour vous » et les situations">c. En tête, juste sous le curseur, avant « Pour vous » et les situations</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire pli">
+            <span class="legende">Mode envie, favoris en tête <span class="exemple">exemple</span></span>
+            <div class="tel"><div class="ecran fixe">
+              <div class="raison" data-vu="la raison"><span class="petit">Vous avez noté :</span><b>« Pour monter les escaliers sans souffler »</b></div>
+              <div class="carte" data-vu="le curseur"><b>Votre envie, en ce moment ?</b><div class="piste"></div><div class="bornes"><span>0 · pas d'envie</span><span>10 · très forte</span></div><span class="lien">Passer</span></div>
+              <div class="fav-bloc" data-vu="les favoris">
+                <b class="pv">Mes favoris</b>
+                <div class="fav-ligne"><span class="txt">Respirer pour redescendre</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+                <div class="fav-ligne"><span class="txt">Ma phrase de refus</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+              </div>
+              <div class="plie" data-vu="« Pour vous » replié"><span>Pour vous · 2 outils</span><span class="chev">›</span></div>
+              <h3 class="t-situ" data-vu="le titre">Agir face à une situation</h3>
+              <p class="question-sit" data-vu="la question des situations">Quelle situation vous donne le plus envie de fumer ?</p>
+              <span class="famille" data-vu="la première famille de situations">Signes physiques du manque</span>
+              <div class="puces" data-vu="les premières situations"><span class="puce phy">Manque</span><span class="puce phy">Irritabilité</span><span class="puce phy">Nervosité</span><span class="puce phy">Concentration difficile</span><span class="puce phy">Sommeil perturbé</span><span class="puce phy">Fringales</span><span class="puce phy">Envie irrépressible</span></div>
+            </div><div class="barre"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+            <span class="vu"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> en pleine envie, ses propres outils d'abord, avant ceux que l'app propose et avant de chercher une situation.</span>
+          <span class="note"><b>Revers :</b> la racine n'a plus le même ordre en envie et hors envie ; les situations descendent sous les favoris et « Pour vous », sous le pli dès deux favoris avec une raison affichée (mesuré dessous).</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi dépliés :</b> en pleine envie, l'outil que la personne a elle-même marqué est l'action utile la plus directe : dépliés, les favoris sont dans le premier écran, à un appui, et à la même place qu'hors envie. Le revers est mesuré sous les téléphones : avec une raison et deux favoris, les situations passent sous le pli, ce que la correction D6 voulait éviter — mais elle visait des outils choisis par l'app, pas par la personne. Si vous tenez à ce que les situations restent dans le premier écran quoi qu'il arrive, b le garantit, au prix d'un appui de plus vers les favoris.</p>
+    </div>
+
+    <div class="sous-question" data-question="Doublon avec « Pour vous »">
+      <h3>Un outil à la fois favori et dans « Pour vous » : montré deux fois, ou une seule ?</h3>
+      <p class="contrainte">Hors envie, « Pour vous » est ouvert en tête de la racine. Dessiné avec « Respirer pour redescendre » dans les deux listes.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p7d" value="Deux fois : chaque liste garde tous ses outils" checked>Deux fois : chaque liste garde tous ses outils</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire defile">
+            <span class="legende">Mes outils, extrait <span class="exemple">exemple</span></span>
+            <div class="tel extrait"><div class="ecran">
+              <div class="carte"><h4>Pour vous</h4>
+                <div class="outil-ligne"><div class="txt"><b>Respirer pour redescendre</b><span>Deux minutes de respiration lente calment plus durablement qu'une cigarette.</span></div></div>
+                <div class="outil-ligne"><div class="txt"><b>Bouger 10 minutes</b><span>L'effet anti-envie le plus rapide : le corps en mouvement.</span></div></div>
+              </div>
+              <h3 class="t-situ">Agir face à une situation</h3>
+              <div class="fav-bloc"><b class="pv">Mes favoris</b>
+                <div class="fav-ligne"><span class="txt">Respirer pour redescendre</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+                <div class="fav-ligne"><span class="txt">Ma phrase de refus</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+              </div>
+            </div></div>
+          </div>
+          <span class="ecrit"><b>Ce qui s'écrit sur le téléphone :</b> la liste des favoris, rien d'autre ; « Pour vous » ne change pas.</span>
+          <span class="note"><b>Revers :</b> le même titre deux fois sur l'écran.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p7d" value="Une fois : un favori quitte « Pour vous »">Une fois : un favori quitte « Pour vous »</span>
+          <span class="reco" style="visibility:hidden" aria-hidden="true">.</span>
+          <div class="paire defile">
+            <span class="legende">Mes outils, extrait <span class="exemple">exemple</span></span>
+            <div class="tel extrait"><div class="ecran">
+              <div class="carte"><h4>Pour vous</h4>
+                <div class="outil-ligne"><div class="txt"><b>Bouger 10 minutes</b><span>L'effet anti-envie le plus rapide : le corps en mouvement.</span></div></div>
+              </div>
+              <h3 class="t-situ">Agir face à une situation</h3>
+              <div class="fav-bloc"><b class="pv">Mes favoris</b>
+                <div class="fav-ligne"><span class="txt">Respirer pour redescendre</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+                <div class="fav-ligne"><span class="txt">Ma phrase de refus</span><span class="etoile" data-ill="etoile-pleine"></span></div>
+              </div>
+            </div></div>
+          </div>
+          <span class="ecrit"><b>Ce qui s'écrit sur le téléphone :</b> la liste des favoris, rien d'autre ; « Pour vous » se recalcule à l'écran.</span>
+          <span class="note"><b>Revers :</b> « Pour vous » change sous les doigts quand on marque un outil, et disparaît si tous ses outils deviennent des favoris ; son compte en mode envie (« Pour vous · n outils ») baisse.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi deux fois :</b> chaque liste garde son sens — « Pour vous » vient des réponses, « Mes favoris » de la personne — et aucune ne change quand on touche l'autre. Si le doublon vous gêne, la seconde forme l'évite, au prix d'un « Pour vous » qui fond à mesure qu'on marque.</p>
+    </div>
+    <label class="remarque" for="r7">Remarques sur la planche 7
+      <textarea id="r7" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="bilan">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation. Il dit aussi quels écrans fixes débordent à 360 × 640 et ce qui se voit sans défiler en mode envie, mesurés par votre navigateur.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)
+      <textarea id="rg" style="min-height:64px"></textarea>
+    </label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller
+      <textarea id="sortie" readonly></textarea>
+    </label>
+  </section>
+</main>
+<script>
+{
+  // 1. Pictogrammes : chaque élément data-ill reçoit une copie de son modèle <template id="t-…">.
+  document.querySelectorAll('[data-ill]').forEach(function (el) {
+    var modele = document.getElementById('t-' + el.dataset.ill);
+    if (modele) el.appendChild(modele.content.cloneNode(true));
+  });
+
+  function ouEst(paire) {
+    var planche = paire.closest('.planche');
+    var leg = paire.querySelector('.legende');
+    var ou = '';
+    var sq = paire.closest('.sous-question');
+    if (sq) ou = 'question « ' + sq.dataset.question + ' », ';
+    else if (paire.closest('.commun')) ou = 'écran commun, ';
+    if (paire.closest('.variante')) ou += 'variante ' + paire.closest('.variante').querySelector('input').value.split(/[.:]/)[0] + ', ';
+    return (planche ? 'planche ' + planche.dataset.planche.split('.')[0] + ', ' : '') + ou + (leg ? leg.textContent.replace(/\s*exemple\s*$/, '').trim() : 'écran');
+  }
+
+  // 2. Mesures, faites par le navigateur. Débordement : un écran fixe (360 × 640) dont le contenu
+  //    dépasse reçoit « Ce texte déborde ». Écrans qui défilent par nature (.pli) : la ligne dessous
+  //    dit quels blocs (data-vu) se voient en entier sans défiler, et lequel est coupé au pli.
+  var trop = [];
+  var plis = [];
+  var etroit = false;
+  function mesurer() {
+    trop = [];
+    plis = [];
+    etroit = false;
+    document.querySelectorAll('.paire').forEach(function (paire) {
+      var ecran = paire.querySelector('.ecran.fixe');
+      if (!ecran || paire.classList.contains('defile')) return;
+      var reel = ecran.clientWidth >= 355;
+      if (!reel) etroit = true;
+      if (paire.classList.contains('pli')) {
+        var ligne = paire.querySelector('.vu');
+        var haut = ecran.getBoundingClientRect().top - ecran.scrollTop;
+        var limite = ecran.clientHeight;
+        var vus = [];
+        var coupe = null;
+        ecran.querySelectorAll('[data-vu]').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var debut = r.top - haut;
+          var fin = r.bottom - haut;
+          if (fin <= limite + 1) vus.push(el.dataset.vu);
+          else if (debut < limite && coupe === null) coupe = el.dataset.vu;
+        });
+        var texte = reel
+          ? 'Visible sans défiler : ' + (vus.length ? vus.join(', ') : 'rien') + (coupe ? ' ; coupé au pli : ' + coupe : '') + '.'
+          : 'Mesure non faite : page affichée trop étroite.';
+        if (ligne) ligne.innerHTML = '<b>Mesuré par votre navigateur.</b> ' + texte.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        if (reel && paire.closest('[data-question="En mode envie"]')) plis.push(ouEst(paire) + ' — ' + texte);
+        return;
+      }
+      var badge = paire.querySelector('.deborde');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'deborde';
+        badge.textContent = 'Ce texte déborde : il faut faire défiler l’écran';
+        paire.insertBefore(badge, paire.querySelector('.tel'));
+      }
+      var deborde = reel && ecran.scrollHeight > ecran.clientHeight + 2;
+      badge.hidden = !deborde;
+      if (deborde) trop.push(ouEst(paire));
+    });
+  }
+
+  // 3. Copie des choix : chaque planche, chacune de ses questions (cases), ses remarques.
+  var sortie = document.getElementById('sortie');
+  var etat = document.getElementById('etat');
+  function texte() {
+    var lignes = ['Maquette P12, ouverture, premiers pas, Mon parcours allégé et favoris (sept planches) : mes choix', ''];
+    document.querySelectorAll('.planche').forEach(function (p) {
+      lignes.push('Planche ' + p.dataset.planche);
+      var noms = [];
+      p.querySelectorAll('input[type=radio]').forEach(function (r) { if (noms.indexOf(r.name) < 0) noms.push(r.name); });
+      noms.forEach(function (nom) {
+        var coche = p.querySelector('input[name="' + nom + '"]:checked');
+        var q = p.querySelector('input[name="' + nom + '"]').closest('[data-question]');
+        lignes.push('  ' + (q ? q.dataset.question : 'Choix') + ' : ' + (coche ? coche.value : 'aucun'));
+      });
+      var rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    if (etroit) {
+      lignes.push('Mesures à 360 × 640 : non faites (page affichée trop étroite).');
+    } else {
+      lignes.push('Écrans fixes qui débordent à 360 × 640 (mesure de ce navigateur) : ' + (trop.length ? trop.join(' ; ') : 'aucun') + '.');
+      if (plis.length) lignes.push('Mode envie, ce qui se voit sans défiler (mesure de ce navigateur) :\n  ' + plis.join('\n  '));
+    }
+    var rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    mesurer();
+    maj();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  var attente = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(attente);
+    attente = setTimeout(function () { mesurer(); maj(); }, 150);
+  });
+  mesurer();
+  maj();
+}
+</script>
+</body>
+</html>

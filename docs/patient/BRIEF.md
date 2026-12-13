@@ -398,6 +398,9 @@ niveaux et points jamais retirés, indicateurs de l'accueil choisis par la perso
 facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus :
 `docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md` (elle seule fait foi).
 
+Maquette du plan P12 (ouverture, Mon parcours, favoris) : https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW
+· source `design/maquettes/premier-lancement.html` · choix de Thibault : pas encore faits.
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si
