@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P12/S13",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "497a336b13f81cbfc42ad540f8c123a3fafec60d74f71a9b54d3a4d51697e771",
+  "nonSuivis": [
+    "docs/patient/L4-apprendre-suite.md"
+  ],
+  "date": "2026-12-13T14:03:43.164Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 9433
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8206
+    }
+  ]
+}
