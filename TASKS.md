@@ -27,7 +27,7 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Documents à aligner : `docs/patient/premier-lancement.md` (« En attente » n° 1 et 2, sans la réponse reçue) ; `docs/patient/L4-apprendre.md` (ligne de B4, « salves rapides ») · modèle: Sonnet, effort: low
 - [ ] Défauts listés à l'écran, non corrigés : liens d'appel de l'écran 5 de la présentation et d'« À propos » à 24 px (seuil 44) ; « Mon parcours » sur deux lignes dans la barre d'onglets à 360 px ; case « Afficher mes points et niveaux » à 22 px · modèle: Sonnet, effort: low
 - [ ] `/purge-contexte` dû : `PROJECT_MAP.md` à 220 lignes pour 200
-- [ ] Idée à cadrer (`/cadrer`) : séquences animées sonorisées pour laisser passer l'envie — banc d'écoute son fabriqué / son enregistré `design/maquettes/sons-envie.html` (https://claude.ai/artifact/Qw97Vuv9PfbB5SxGJBoqPP) et planche d'animations `design/maquettes/animations-envie.html` (https://claude.ai/artifact/17eJG9FEaiDJC8Zk67PA9o), choix de Thibault attendus · modèle: Opus, effort: medium
+- [ ] Idée à cadrer (`/cadrer`) : séquences animées sonorisées pour laisser passer l'envie — choix de maquette faits pour les animations, attendus pour le son → `docs/patient/animations-envie.md` · modèle: Opus, effort: medium
 - Mineurs de code et de documents de P12 (S9 à S18) → `docs/backlog-revues.md`
 
 ## Revues des plans P6 à P10 — mineurs versés (P7 : aussi N1 non joués et textes « à revalider »)

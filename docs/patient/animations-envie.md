@@ -1,0 +1,31 @@
+# Animations pour laisser passer l'envie — choix de maquette
+
+Idée **non cadrée** (ni décision, ni plan) : des séquences animées de 2 à 3 minutes, à regarder
+pendant qu'une envie passe, en parallèle des mini-jeux de distraction. Ce fichier garde les choix
+faits sur maquette pour le cadrage à venir.
+
+- Planche d'animations : https://claude.ai/artifact/17eJG9FEaiDJC8Zk67PA9o · source `design/maquettes/animations-envie.html` (version 3)
+- Banc d'écoute des sons : https://claude.ai/artifact/Qw97Vuv9PfbB5SxGJBoqPP · source `design/maquettes/sons-envie.html`
+
+## Choix de Thibault — 2026-12-13
+
+| Question | Choix |
+|---|---|
+| Animations à garder | les cinq : la vague, le ciel qui se dégage, le lever du jour, les ronds dans l'eau, les pierres |
+| Temps qui reste | une barre discrète |
+| Phrases à l'écran | oui, des phrases courtes |
+| Fin de séquence | demander si l'envie est passée |
+
+Retours en cours de maquette : le souffle est écarté (doublon avec l'outil de respiration) ; la
+richesse visuelle est une exigence (éléments qui transitent, variété, mouvement, jeux d'équilibre).
+
+## Encore ouvert
+
+- **Source du son** : fabriqué par le code ou enregistré — choix attendus sur le banc d'écoute.
+- **Phrases** : toutes provisoires dans la maquette, à valider médicalement avant tout code
+  (skill `recherche-preuve-etp`, gate G1).
+- **Technique de dessin** : la maquette peint en `<canvas>` ; la décision du 2026-12-09 prévoit du
+  SVG/CSS pour les dossiers animés. À trancher au cadrage.
+- **Place dans l'app**, lien avec les outils existants (surf de l'envie) et avec les mini-jeux.
+- **Toucher** : les ronds dans l'eau et les pierres réagissent au doigt dans la maquette.
+- **Ciel** : vérifier que les nuages gris n'évoquent pas la fumée.
