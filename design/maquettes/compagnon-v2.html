@@ -626,21 +626,22 @@ const DESSINS = (() => {
       sapin(52, 57.5, 0.95) + sapin(57, 58, 0.7) + sapin(7, 58, 0.8) + fanion + (st >= 4 ? c(53, 12, 4.4, OR) + c(51.8, 10.8, 1.3, '#fbe19c') : '') + (st === 5 ? etoile(17, 14, 2.4, OR) + etoile(45, 6, 1.6, OR) : '');
   }
 
-  function chateau(st) {
-    const TB = '#5b8fd9', TB2 = '#4474bb';
-    const creneaux = (x, y, w, n, col = PIERRE) => { let p = ''; const pas = w / (2 * n - 1); for (let i = 0; i < n; i++) p += rect(x + i * 2 * pas, y - 3, pas, 3.4, col); return p; };
-    const mur = (h) => rect(14, 55 - h, 36, h, PIERRE) + rect(41, 55 - h, 9, h, PIERRE2, 0, 'opacity=".55"') + creneaux(14, 55 - h, 36, 6) + s(`M14 ${55 - h + 6}H50`, PIERRE2, 0.8);
-    const portail = (on) => f('M27 55V47Q27 42.5 32 42.5Q37 42.5 37 47V55Z', BOIS) + s('M32 43V55', '#6f4a33', 0.8) + (on ? c(30.4, 49.5, 0.7, OR) + c(33.6, 49.5, 0.7, OR) : '');
-    const tour = (x, toit, on) => rect(x, 28, 10, 27, PIERRE) + rect(x + 6.5, 28, 3.5, 27, PIERRE2, 0, 'opacity=".6"') + rect(x + 3.4, 35, 3.2, 5, on ? OR : '#8f8372', 1.6) +
-      (toit ? f(`M${x - 1.5} 28.5L${x + 5} 15L${x + 11.5} 28.5Z`, TB) + f(`M${x + 5} 15L${x + 11.5} 28.5H${x + 7}Z`, TB2) : creneaux(x, 28, 10, 3));
-    const donjon = rect(25, 20, 14, 18, PIERRE) + rect(34.5, 20, 4.5, 18, PIERRE2, 0, 'opacity=".6"') + rect(30.3, 26, 3.4, 5.4, OR, 1.7) + f('M23 20.5L32 6.5L41 20.5Z', TB) + f('M32 6.5L41 20.5H35Z', TB2) +
-      s('M32 6.5V0.8', BOIS, 1.2) + f('M32.6 0.9L39.5 2.8L32.6 4.8Z', '#ee7f66');
-    if (st === 1) return pre + rect(14, 48, 36, 7, PIERRE) + rect(14, 48, 36, 1.4, PIERRE2) + rect(18, 44.6, 7, 3.4, PIERRE) + rect(27, 44.6, 7, 3.4, PIERRE2) + s('M12 48V42M52 48V42', BOIS, 1.2);
-    if (st === 2) return pre + mur(17) + portail(false);
-    if (st === 3) return pre + tour(8, false, false) + mur(17) + portail(false);
-    if (st === 4) return pre + tour(8, true, false) + tour(46, true, false) + mur(17) + portail(false);
-    return pre + donjon + tour(8, true, true) + tour(46, true, true) + mur(17) + portail(true) + s('M13 15V10.5M51 15V10.5', BOIS, 1) + f('M13.5 10.6L18 12L13.5 13.4Z', OR) + f('M51.5 10.6L56 12L51.5 13.4Z', OR) +
-      fleurette(5, 52, '#ee88a9') + fleurette(59.5, 52.5, '#b592e0') + etoile(55, 4, 1.8, OR);
+  function voilier(st) {
+    const C1 = '#4474bb', C2 = '#365f9d', LI = '#fff6ea', V_1 = '#fbe7b0', V_2 = '#f6c453', F1 = '#f7ab95', F2 = '#ee7f66';
+    const coque = f('M8.5 43H55.5L51 51.6Q50 53.6 47.4 53.6H18.6Q15.4 53.6 14 51Z', C1) + f('M43 43H55.5L51 51.6Q50 53.6 47.4 53.6H40Q44 49 43 43Z', C2) + f('M8.5 43H55.5L54.4 45.5H9.9Z', LI) +
+      c(22, 48.6, 1.3, LI) + c(29, 48.6, 1.3, LI) + c(36, 48.6, 1.3, LI);
+    const mat = s('M31 43V7.5', BOIS, 1.7);
+    const grandVoile = f('M33 10.5L52.5 39.5H33Z', V_1) + f('M33 10.5L39.5 39.5H33Z', V_2, 'opacity=".55"') + s('M33.4 30.5H46.4M33.4 21.5H40.4', V_2, 0.9);
+    const foc = f('M29 14L11.5 39.5H29Z', F1) + f('M29 14L23.5 39.5H29Z', F2, 'opacity=".6"');
+    const fanion = f('M31.7 7.6L39 5.5L31.7 3.2Z', '#ee7f66');
+    const cale = e(32, 57.6, 27.5, 3.8, '#dcc08a') + e(32, 57, 26.5, 3.2, '#f0d9a8') + s('M19.5 58L22 53.2M44.5 58L42 53.2M16 58H26M38 58H48', BOIS, 1.5);
+    const merFond = e(32, 56, 28.5, 5.4, '#a9d3e0'), merDevant = e(32, 57.6, 27.5, 4, '#c6e4ec') + s('M8 58q4 1.3 8 0M47 59q4 1.3 8 0M26 60q3 1.1 6 0', '#eaf6f9', 1);
+    if (st === 1) return cale + coque + s('M57 56.6V50M59.5 56.6V52', BOIS, 1.2) + rect(5, 54.6, 7, 1.8, '#c99a6a', 0.6) + rect(6, 52.8, 7, 1.8, '#dcb888', 0.6);
+    if (st === 2) return cale + mat + coque + s('M31 12H38', BOIS, 1.2);
+    if (st === 3) return merFond + mat + grandVoile + coque + merDevant;
+    if (st === 4) return merFond + mat + grandVoile + foc + fanion + coque + merDevant;
+    return merFond + c(53, 11, 4.6, OR) + c(51.8, 9.8, 1.4, '#fbe19c') + mat + grandVoile + foc + fanion + s('M31 39.5H52.5', BOIS, 1.2) + coque + merDevant +
+      s('M7 22q2.2 -2.4 4.2 0q2 -2.4 4.2 0', '#5a4034', 1.1) + etoile(13, 10, 2.2, OR) + etoile(58, 28, 1.6, OR);
   }
 
   const FAMILLES = [
@@ -671,7 +672,7 @@ const DESSINS = (() => {
       { id: 'lieu-3', nom: 'Le pont', etat: 'nouveau', dessin: pont },
       { id: 'lieu-4', nom: 'L’île', etat: 'nouveau', dessin: ile },
       { id: 'lieu-5', nom: 'La montagne', etat: 'nouveau', dessin: montagne },
-      { id: 'lieu-6', nom: 'Le château', etat: 'nouveau', dessin: chateau } ] },
+      { id: 'lieu-6', nom: 'Le voilier', etat: 'nouveau', dessin: voilier } ] },
   ];
   return { FAMILLES };
 })();
