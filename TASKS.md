@@ -20,14 +20,14 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] Contrôles de source restants : « nicotinémie relativement constante » sur le PDF de la HAS ; citations françaises à revérifier au navigateur (Tabac Info Service F14, F26, F29, F44/F48 — lues via un outil qui résume) ; refrain du thème (G1 n° 9), à traiter à part · modèle: Sonnet, effort: medium
 - Mineurs de code et de documents de P11 (S1 à S16) → `docs/backlog-revues.md`
 
-## Essai « premier lancement » de l'app patient (2026-12-13) — détail : `docs/patient/essai-premier-lancement-2026-12-13.md`
-- R7 — le défi « Choisir ma date d'arrêt » suit la date choisie · → plans/P12/S1.md
-- R1, R2 — présentation à la première ouverture, puis « comment débuter » (preuve, textes, maquette, code) · → plans/P12/S3.md, S4.md, S6.md, S7.md, S14.md
-- R8, R9 — Noter une cigarette et Mon carnet sur des écrans à part (remplace l'arrivée au carnet de D29) · → plans/P12/S4.md, S9.md
-- R6 — outils en favoris · → plans/P12/S4.md, S10.md
-- R3, R5 — animations reprises ; fiches et protocole illustrés · → plans/P12/S5.md, S11.md, S12.md, S15.md
-- R4 — Comprendre enrichi, au plus trois dossiers neufs · → plans/P12/S2.md, S8.md, S13.md, S16.md, S17.md
-- Passe d'ensemble à l'écran, brief, jugements à rendre · → plans/P12/S18.md
+## Revue du plan P12 (clos 2026-12-13) — 0 bloquant de revue, backlog versé · essai d'origine : `docs/patient/essai-premier-lancement-2026-12-13.md`
+- [ ] **À rejouer à l'écran après la fusion dans `main`** (trois correctifs de S18 prouvés par test seulement) : présentation, écran 5 à 360 × 640 sans défilement ; Mon parcours après le défi de la date (« 5 points » tout de suite) ; puis le doublon de réserve du lecteur de dossier (`.ecranLecture` 96 px + 64 px de `<main>`, 3 à 4 px de défilement inutile, piste : 32 px) · env: Desktop · modèle: Sonnet, effort: low
+- [ ] Dossiers neufs : cible de lien « outil » (A3 et A6 de « Et le poids ? », C5 de « Hypnose… » vers « Surfer sur l'envie » : type, lecteur, `PatientApp.tsx`) ; règles « Pour vous » / « À lire aujourd'hui » des trois dossiers, à écrire et relire en G1 ; relevé de `mangerbouger.fr` (§E 1 de `L4-apprendre-suite.md`, accord de Thibault) qui lèverait les deux « preuve à compléter » · modèle: Opus, effort: medium
+- [ ] Sources non relevées au navigateur : citations TIS/Santé.fr de `docs/evidence-tabac/2026-12-13-sources-documentaires-premiers-pas.md` et `…-comprendre-suite.md` (textes HAS en PDF et Santé publique France non relevés), à revérifier avant reprise mot pour mot · modèle: Sonnet, effort: medium
+- [ ] Documents à aligner : `docs/patient/premier-lancement.md` (« En attente » n° 1 et 2, sans la réponse reçue) ; `docs/patient/L4-apprendre.md` (ligne de B4, « salves rapides ») · modèle: Sonnet, effort: low
+- [ ] Défauts listés à l'écran, non corrigés : liens d'appel de l'écran 5 de la présentation et d'« À propos » à 24 px (seuil 44) ; « Mon parcours » sur deux lignes dans la barre d'onglets à 360 px ; case « Afficher mes points et niveaux » à 22 px · modèle: Sonnet, effort: low
+- [ ] `/purge-contexte` dû : `PROJECT_MAP.md` à 220 lignes pour 200
+- Mineurs de code et de documents de P12 (S9 à S18) → `docs/backlog-revues.md`
 
 ## Revues des plans P6 à P10 — mineurs versés (P7 : aussi N1 non joués et textes « à revalider »)
 - → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
@@ -52,6 +52,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
 
 ## Backlog (Phases suivantes — non cadré)
-- Plans P8 à P10 (compagnon) et P11 (« 4D », outils refaits, L4, suggestions) clos → `plans/P11/index.md` ; suite : lot L5 « diffuser » (non cadré)
+- Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
 - [ ] Occurrences résiduelles du mot « craving » hors périmètre (`registry.ts`, `NicotineModule.tsx`, `PlanArretModule.tsx`) — signalées, non bloquantes.
