@@ -15,6 +15,7 @@ import {
   ouvrirFiche,
   ouvrirMesVictoires,
   ouvrirMonObjectif,
+  ouvrirNoter,
   ouvrirOutil,
   ouvrirSousEcran,
   racine,
@@ -404,29 +405,98 @@ describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
   });
 });
 
-describe('Arrivée au carnet de Mon parcours (D29)', () => {
-  it('« Noter une cigarette » ou « Ouvrir mon carnet » : EMPILE la racine de Mon parcours, avec le repère du carnet', () => {
+describe('« Mon carnet de suivi » — sous-écran de Mon parcours (P12/S9, remplace l\'arrivée de D29)', () => {
+  it('« Ouvrir mon carnet » (journal) ou « Voir mon carnet » : EMPILE l\'écran du carnet, d\'où que l\'on vienne', () => {
     const depuisOutil = ouvrirCarnet({ espace: 'outils', situation: 's1', outil: 'outil-journal', idx: 2 });
     expect(depuisOutil).toEqual({ espace: 'parcours', carnet: true, idx: 3 });
-    expect(ouvrirCarnet(ACCUEIL)).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
+    expect(ouvrirCarnet(racine('parcours'))).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
+    expect(ouvrirSousEcran(racine('parcours'), { carnet: true })).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
   });
 
-  it('un repère, pas un sous-écran : la racine reste la racine, titre « Mon parcours », survit au rechargement', () => {
-    const ouvert = ouvrirCarnet(ACCUEIL);
-    expect(estRacine(ouvert)).toBe(true);
-    expect(titrePage(ouvert)).toBe(`Mon parcours — ${NOM_APP}`);
+  it('un sous-écran, plus un repère : pas la racine, titre « Mon carnet de suivi », survit au rechargement', () => {
+    const ouvert = ouvrirCarnet(racine('parcours'));
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Mon carnet de suivi — ${NOM_APP}`);
+    expect(lireEtat(ouvert)).toEqual(ouvert);
     expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
   });
 
-  it('un sous-écran prime sur le repère ; hors de Mon parcours, il est écarté ; une valeur non vraie aussi', () => {
+  it('ancien état d\'historique `{ espace: parcours, carnet: true }` (version D29) : se relit comme l\'écran du carnet', () => {
+    const ancien = JSON.parse('{"espace":"parcours","carnet":true,"idx":1}');
+    const lu = lireEtat(ancien);
+    expect(lu).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
+    expect(estRacine(lu!)).toBe(false);
+    expect(titrePage(lu!)).toBe(`Mon carnet de suivi — ${NOM_APP}`);
+  });
+
+  it('retour : « précédent » ramène d\'où l\'on vient (une entrée) ; un onglet remonte à l\'entrée de base', () => {
+    const ouvert = ouvrirCarnet(racine('parcours'));
+    expect(changerEspace(ouvert, 'parcours')).toEqual({ retour: 1, cible: racine('parcours') });
+    const depuisOutil = ouvrirCarnet({ espace: 'outils', outil: 'outil-journal', idx: 1 });
+    expect(changerEspace(depuisOutil, 'outils')).toEqual({ retour: 2, cible: racine('outils') });
+  });
+
+  it('les autres sous-écrans priment sur lui ; hors de Mon parcours, ou à une valeur non vraie, il est écarté', () => {
     expect(lireEtat({ espace: 'parcours', donnees: true, carnet: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', victoires: true, carnet: true, idx: 1 })).toEqual({ espace: 'parcours', victoires: true, idx: 1 });
     expect(lireEtat({ espace: 'outils', carnet: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'aujourdhui', carnet: true, idx: 0 })).toEqual(ACCUEIL);
     expect(lireEtat({ espace: 'parcours', carnet: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
   });
 
-  it('l\'onglet Mon parcours, lui, arrive en haut (pas de repère)', () => {
+  it('l\'onglet Mon parcours, lui, arrive à la racine', () => {
     expect(changerEspace(ouvrirCarnet(ACCUEIL), 'parcours').cible).toEqual(racine('parcours'));
     expect(ouvrirEspace(ACCUEIL, 'parcours')).toEqual({ espace: 'parcours', idx: 1 });
+  });
+});
+
+describe('« Noter une cigarette » — sous-écran de Mon parcours (P12/S9, R8)', () => {
+  it('depuis Aujourd\'hui : EMPILE l\'écran de saisie dans Mon parcours, « précédent » ramène à Aujourd\'hui', () => {
+    const ouvert = ouvrirNoter(ACCUEIL);
+    expect(ouvert).toEqual({ espace: 'parcours', noter: true, idx: 1 });
+    expect(changerEspace(ouvert, 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
+  });
+
+  it('depuis le carnet : EMPILE au-dessus du carnet (« précédent » y ramène), sans garder le carnet', () => {
+    const carnet = ouvrirCarnet(racine('parcours'));
+    const ouvert = ouvrirNoter(carnet);
+    expect(ouvert).toEqual({ espace: 'parcours', noter: true, idx: 2 });
+    // Ouvert comme sous-écran du carnet, l'écran Noter l'emporte : un seul sous-écran à la fois.
+    expect(ouvrirSousEcran(carnet, { noter: true })).toEqual(ouvert);
+    // La pile relue au popstate : l'entrée d'avant est bien le carnet.
+    expect(etatOuAccueil(JSON.parse(JSON.stringify(carnet)))).toEqual(carnet);
+  });
+
+  it('pas la racine, titre « Noter une cigarette », survit à un aller-retour JSON', () => {
+    const ouvert = ouvrirNoter(racine('parcours'));
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Noter une cigarette — ${NOM_APP}`);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+  });
+
+  it('priorité : les autres sous-écrans d\'abord, puis Noter, puis le carnet', () => {
+    expect(lireEtat({ espace: 'parcours', noter: true, carnet: true, idx: 2 })).toEqual({ espace: 'parcours', noter: true, idx: 2 });
+    expect(lireEtat({ espace: 'parcours', donnees: true, noter: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', test: 'cds', noter: true, carnet: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      test: 'cds',
+      idx: 1,
+    });
+  });
+
+  it('n\'existe que dans Mon parcours, et seulement à `true` ; ne garde aucune saisie dans l\'historique', () => {
+    expect(lireEtat({ espace: 'aujourdhui', noter: true, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', noter: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', noter: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    const avecSaisie = lireEtat({ espace: 'parcours', noter: true, dateHeure: '2026-12-13T10:00', contexte: 'café', idx: 1 });
+    expect(Object.keys(avecSaisie!).sort()).toEqual(['espace', 'idx', 'noter']);
+  });
+
+  it('les états existants de Mon parcours gardent leur forme (aucun champ ajouté)', () => {
+    expect(ouvrirSousEcran(racine('parcours'), { victoires: true })).toEqual({ espace: 'parcours', victoires: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', idx: 0 })).toEqual({ espace: 'parcours', idx: 0 });
+    expect(Object.keys(ouvrirNoter(ACCUEIL)).sort()).toEqual(['espace', 'idx', 'noter']);
+    expect(Object.keys(ouvrirCarnet(ACCUEIL)).sort()).toEqual(['carnet', 'espace', 'idx']);
   });
 });
 

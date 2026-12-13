@@ -73,10 +73,13 @@ export interface Nav {
   /** Mon parcours : écran « Choisir mon compagnon » / « Changer de compagnon » ouvert (P10/S3). */
   compagnon?: boolean;
   /**
-   * Mon parcours, racine : arrivée au carnet de suivi plutôt qu'en haut de l'écran (D29). Un repère
-   * d'arrivée, pas un sous-écran : la racine reste la racine (`estRacine`).
+   * Mon parcours : écran « Mon carnet de suivi » ouvert (P12/S9, R9). Ancien repère d'arrivée de
+   * D29 converti en sous-écran : un état `{ espace: 'parcours', carnet: true }` resté dans
+   * l'historique d'une version précédente se relit comme cet écran.
    */
   carnet?: boolean;
+  /** Mon parcours : écran « Noter une cigarette » ouvert (P12/S9, R8). */
+  noter?: boolean;
   idx: number;
 }
 
@@ -98,6 +101,8 @@ export type SousEcran = Partial<
     | 'vers'
     | 'victoires'
     | 'compagnon'
+    | 'carnet'
+    | 'noter'
   >
 >;
 
@@ -177,7 +182,8 @@ function normaliser(nav: Nav): Nav {
     case 'parcours':
       // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur « Mes
       // victoires », qui prime sur l'écran du compagnon, qui prime sur le profil, qui prime sur
-      // « Mes données ».
+      // « Mes données », qui prime sur « Noter une cigarette », qui prime sur le carnet (« Noter »
+      // s'ouvre depuis le carnet : l'écran ouvert l'emporte sur celui d'où l'on vient).
       if (estTest(nav.test)) return { espace, idx, test: nav.test };
       if (nav.monObjectif) {
         return estObjectif(nav.vers) ? { espace, idx, monObjectif: true, vers: nav.vers } : { espace, idx, monObjectif: true };
@@ -186,6 +192,7 @@ function normaliser(nav: Nav): Nav {
       if (nav.compagnon) return { espace, idx, compagnon: true };
       if (nav.profil) return { espace, idx, profil: true };
       if (nav.donnees) return { espace, idx, donnees: true };
+      if (nav.noter) return { espace, idx, noter: true };
       return nav.carnet ? { espace, idx, carnet: true } : { espace, idx };
     default:
       return { espace, idx };
@@ -230,7 +237,9 @@ export function lireEtat(state: unknown): Nav | null {
     vers: estObjectif(s.vers) ? s.vers : undefined,
     victoires: s.victoires === true ? true : undefined,
     compagnon: s.compagnon === true ? true : undefined,
+    // Aussi l'ancien repère d'arrivée de D29 : il se relit comme l'écran du carnet.
     carnet: s.carnet === true ? true : undefined,
+    noter: s.noter === true ? true : undefined,
   });
 }
 
@@ -255,7 +264,9 @@ export function estRacine(nav: Nav): boolean {
     nav.test === undefined &&
     !nav.monObjectif &&
     !nav.victoires &&
-    !nav.compagnon
+    !nav.compagnon &&
+    !nav.carnet &&
+    !nav.noter
   );
 }
 
@@ -340,11 +351,21 @@ export function ouvrirMesVictoires(nav: Nav): Nav {
 }
 
 /**
- * Ouvre Mon parcours à hauteur du carnet de suivi (« Noter une cigarette » d'Aujourd'hui, « Ouvrir
- * mon carnet » du journal, D29) : EMPILE, pour que « précédent » ramène d'où l'on vient.
+ * Ouvre l'écran « Mon carnet de suivi » (sous-écran de Mon parcours) depuis n'importe quel écran
+ * (« Ouvrir mon carnet » du journal, « Voir mon carnet » de Mon parcours) : EMPILE, pour que
+ * « précédent » ramène d'où l'on vient.
  */
 export function ouvrirCarnet(nav: Nav): Nav {
-  return { espace: 'parcours', carnet: true, idx: nav.idx + 1 };
+  return normaliser({ espace: 'parcours', carnet: true, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre l'écran « Noter une cigarette » (sous-écran de Mon parcours) depuis n'importe quel écran
+ * (Aujourd'hui, l'entrée du carnet de Mon parcours, le carnet) : EMPILE, pour que « précédent »
+ * ramène d'où l'on vient.
+ */
+export function ouvrirNoter(nav: Nav): Nav {
+  return normaliser({ espace: 'parcours', noter: true, idx: nav.idx + 1 });
 }
 
 /**
@@ -420,6 +441,8 @@ export function titrePage(nav: Nav): string {
   if (nav.compagnon) return `Mon compagnon — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
+  if (nav.noter) return `Noter une cigarette — ${NOM_APP}`;
+  if (nav.carnet) return `Mon carnet de suivi — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];
   return titre ? `${titre} — ${NOM_APP}` : NOM_APP;
 }
