@@ -21,12 +21,13 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - Mineurs de code et de documents de P11 (S1 à S16) → `docs/backlog-revues.md`
 
 ## Essai « premier lancement » de l'app patient (2026-12-13) — détail : `docs/patient/essai-premier-lancement-2026-12-13.md`
-- [ ] **R7, bug** : date d'arrêt prévue choisie, mais le défi « Choisir ma date d'arrêt » reste proposé (`ordreDePropositions` ne lit pas l'objectif) ; lui donner aussi un lien vers Mon objectif · modèle: Sonnet, effort: low
-- [ ] **Ouverture et premiers pas (R1, R2)** : parcours qui présente l'app, puis « comment débuter » selon l'objectif (s'appuyer sur les défis existants) → au cadrage de L5 · modèle: Opus, effort: high
-- [ ] **Mon parcours réorganisé (R8, R9)** : « Noter une cigarette » et « Mon carnet de suivi » sur des écrans à part ; remplace l'arrivée au carnet de D29 → maquette puis `/nouveau-plan` · modèle: Opus, effort: medium
-- [ ] **Outils en favoris (R6)** : liste sous « Agir face à une situation » ; où marquer, mode envie, doublon avec « Pour vous » → maquette courte puis session (peut rejoindre le plan précédent) · modèle: Sonnet, effort: medium
-- [ ] **Visuel (R3, R5)** : session dédiée aux animations (lesquelles : à lister avec Thibault ; `prefers-reduced-motion`) ; illustrations des 7 fiches et des 6 sections du protocole (style à choisir sur maquette) · modèle: Opus, effort: medium
-- [ ] **Comprendre enrichi (R4)** : inventaire des dossiers de Tabac Info Service face aux quatre dossiers, sujets absents → `recherche-preuve-etp` puis G1 (reformuler, jamais recopier) · modèle: Opus, effort: high
+- R7 — le défi « Choisir ma date d'arrêt » suit la date choisie · → plans/P12/S1.md
+- R1, R2 — présentation à la première ouverture, puis « comment débuter » (preuve, textes, maquette, code) · → plans/P12/S3.md, S4.md, S6.md, S7.md, S14.md
+- R8, R9 — Noter une cigarette et Mon carnet sur des écrans à part (remplace l'arrivée au carnet de D29) · → plans/P12/S4.md, S9.md
+- R6 — outils en favoris · → plans/P12/S4.md, S10.md
+- R3, R5 — animations reprises ; fiches et protocole illustrés · → plans/P12/S5.md, S11.md, S12.md, S15.md
+- R4 — Comprendre enrichi, au plus trois dossiers neufs · → plans/P12/S2.md, S8.md, S13.md, S16.md, S17.md
+- Passe d'ensemble à l'écran, brief, jugements à rendre · → plans/P12/S18.md
 
 ## Revues des plans P6 à P10 — mineurs versés (P7 : aussi N1 non joués et textes « à revalider »)
 - → `docs/backlog-revues.md` et `docs/patient/VALIDATION.md`
