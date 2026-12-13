@@ -100,3 +100,10 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
 - [ ] Décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources (la phrase d'`IDEES_FAUSSES` n° 5 est remplacée par le texte validé de L4, plan P11) · modèle: Sonnet, effort: low
 - [ ] Textes de présentation à trancher (bilan `plans/P4/S4.md`) : mot « traitement » (fiche « faire le point »), exergue d'Aujourd'hui et intro de Comprendre qui supposent un soignant présent · modèle: Sonnet, effort: low
 - [ ] Mineurs : `TitrationPatch.tsx` boutons jour/nuit dupliqués (`pasDemi`) ; `labels.revenir` non surchargé côté patient ; gabarit bouton + chevron répété (`Compagnon.tsx`, `PatientSubstituts.tsx`) ; `Fiche.tsx` liste vide si renvois inconnus ; `lireCarnet.ts` `dateHeure` non parsable non testé ; types nommés pour `SITUATIONS_RENVOI` / `SIGNES_URGENCE` · modèle: Sonnet, effort: low
+
+## Revue du plan P14 (clos 2026-12-13) — 0 bloquant, backlog versé
+- [ ] `monCompagnon.module.css` : classes `.noms` / `.noms span` sans usage depuis que la grille est rangée par famille (S3) · modèle: Sonnet, effort: low
+- [ ] `dessins/generes.test.tsx` : l'en-tête de commentaire parle d'une lecture « sans node:fs », alors que la feuille CSS passe par `process.getBuiltinModule` (amendement de S1) · modèle: Sonnet, effort: low
+- [ ] `ChoixCompagnon.tsx` : le titre de chaque famille est un `<span>` ; un titre sémantique serait plus propre (le groupe reste annoncé par `role="group"`) · modèle: Sonnet, effort: low
+- [ ] Famille « Lieux » : libellé et contenu à revalider par Thibault (marqué `// à revalider` dans le code) · modèle: —, effort: —
+- [ ] N1 non fait : contrôle à la main de `/patient/` à 360 px puis 768 px (carte de choix à quatre groupes, en-tête d'Aujourd'hui, « Changer de compagnon », consoles) ; checklist dans `plans/P14/S3.md` · env: Desktop

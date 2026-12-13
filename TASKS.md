@@ -43,15 +43,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - P13/S10/T1 — Passe d'écran de l'outil « Jouer », petits correctifs · → plans/P13/S10.md
 - P13/S10/T2 — Brief, jugements à rendre, carte du projet · → plans/P13/S10.md
 
-## Plan P14 — vingt-quatre compagnons redessinés (avancement : `plans/P14/index.md`)
-- P14/S1/T1 — Script de génération et dessins générés · → plans/P14/S1.md
-- P14/S1/T2 — Feuille des mouvements · → plans/P14/S1.md
-- P14/S1/T3 — Parité avec la maquette, fichiers à jour, poids mesuré · → plans/P14/S1.md
-- P14/S2/T1 — Catalogue à vingt-quatre, quatre familles · → plans/P14/S2.md
-- P14/S2/T2 — Dessin branché sur les fichiers générés · → plans/P14/S2.md
-- P14/S3/T1 — Grille de choix en quatre familles · → plans/P14/S3.md
-- P14/S3/T2 — Choix d'un détail et compagnon en tête · → plans/P14/S3.md
-- P14/S4/T1 — Brief, cartes, jugements d'écran · → plans/P14/S4.md
+## Plan P14 — vingt-quatre compagnons redessinés (clos 2026-12-13 · `plans/P14/index.md`)
+- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P14)
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
