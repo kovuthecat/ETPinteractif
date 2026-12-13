@@ -17,7 +17,7 @@ Ce que la personne verra de différent dans l'app, une fois câblé :
 5. **Huit détails par compagnon, et non plus par famille** : trois accessoires propres à lui, portés et dessinés pour sa forme ; deux couleurs propres à lui ; trois décors communs à sa famille, peints derrière lui.
 6. **Un mouvement passif propre à chaque compagnon** (la queue du renard remue, les ailes du moulin tournent, les étoiles scintillent), coupé quand l'appareil demande moins de mouvement.
 
-Les listes exactes (accessoires, couleurs, décors, mouvements) font foi dans la source : `design/maquettes/compagnon-v2-dessins.js` (`SERIES`, `COULEURS`, `DECORS`, `MOUVEMENTS`).
+Les listes exactes (accessoires, couleurs, décors, mouvements) font foi dans la source : `design/maquettes/compagnon-v2-dessins.cjs` (`SERIES`, `COULEURS`, `DECORS`, `MOUVEMENTS`).
 
 ### Contexte
 
@@ -41,4 +41,4 @@ Le compagnon n'a de valeur que si la personne le trouve beau et le sent sien : u
 
 ### Impact IA
 
-Source visuelle unique : `design/maquettes/compagnon-v2-dessins.js` (fonctions pures, stade → SVG). Le câblage la porte dans `src/patient/monCompagnon/` sans ajouter de dépendance ; les garde-fous du compagnon (rien au hasard, jamais de régression ni d'état triste, aucun nom évoquant arrêt ou santé, aucun texte prêté au compagnon, ni fumée ni flamme dans les dessins) valent pour les vingt-quatre.
+Source visuelle unique : `design/maquettes/compagnon-v2-dessins.cjs` (fonctions pures, stade → SVG). Le câblage la porte dans `src/patient/monCompagnon/` sans ajouter de dépendance ; les garde-fous du compagnon (rien au hasard, jamais de régression ni d'état triste, aucun nom évoquant arrêt ou santé, aucun texte prêté au compagnon, ni fumée ni flamme dans les dessins) valent pour les vingt-quatre.
