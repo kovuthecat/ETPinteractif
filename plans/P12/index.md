@@ -70,7 +70,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
 | [S15](S15.md) | T1 | Animations reprises | Opus | high | — | S7, S10 | `src/patient/dossiers/illustrations/` `src/patient/monCompagnon/dessins/` `src/patient/situations/` `src/features/tabac/boite-a-outils/` `src/components/RespirationGuidee.tsx` | [x] 2026-12-13 |
 | [S16](S16.md) | T1-T2 | Réponses de relecture, et le premier dossier neuf | Opus | high | — | S13, S15 | `docs/patient/L4-apprendre-suite.md` `src/content/tabac/dossiers/` `src/patient/dossiers/` | [x] 2026-12-13 |
 | [S17](S17.md) | T1 | Les autres dossiers neufs | Sonnet | high | — | S16 | `src/content/tabac/dossiers/` `src/patient/dossiers/` | [x] 2026-12-13 |
-| [S18](S18.md) | T1-T2 | Passe d'ensemble à l'écran, brief et jugements consignés | Sonnet | high | — | S12, S14, S17 | `docs/patient/BRIEF.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/` | [ ] |
+| [S18](S18.md) | T1-T2 | Passe d'ensemble à l'écran, brief et jugements consignés | Sonnet | high | — | S12, S14, S17 | `docs/patient/BRIEF.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/` | [x] 2026-12-13 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
