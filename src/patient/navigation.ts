@@ -454,6 +454,11 @@ const TITRES_LISTE: Record<ListeComprendre, string> = {
   fiches: 'Les fiches',
 };
 
+/** Titre d'une liste de Comprendre, tel que l'écran l'affiche (nom de cible des premiers pas). */
+export function titreListe(liste: ListeComprendre): string {
+  return TITRES_LISTE[liste];
+}
+
 const TITRES_ESPACE: Record<Espace, string | null> = {
   aujourdhui: null,
   comprendre: 'Comprendre',

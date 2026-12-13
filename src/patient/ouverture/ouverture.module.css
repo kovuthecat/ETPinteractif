@@ -173,3 +173,131 @@
 .navBasInterieur :global(.btn) {
   min-width: 120px;
 }
+
+/* ============================================================================================
+ * « Pour bien commencer » (P12/S14/T2) — planche 3 A : une carte sur Aujourd'hui ; dans Mon
+ * parcours, une ligne « Mes premiers pas › » qui la rouvre sur place. L'entrée sous le titre, le
+ * texte de chaque pas toujours visible sous son titre (réponse (1-i)).
+ * ========================================================================================== */
+
+.carte,
+.ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+}
+
+.ligne {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.carteTitre {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pasEntree {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.pas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.unPas {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pasNumero {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.pasCorps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pasTitre {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pasTexte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pasLien {
+  color: var(--color-nav);
+  gap: 2px;
+  text-align: left;
+}
+
+.ranger {
+  align-self: flex-start;
+}
+
+.ligneTitre {
+  margin: 0;
+  font-size: inherit;
+}
+
+.ligneBouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font: 600 16px 'Work Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ligneCorps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.accuseRange {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P12/S14",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "6bbd6609ff2bc3a33b37c4dff55e168693c32c4c6c511a3ea8165b9df221d239",
+  "nonSuivis": [
+    "src/patient/ouverture/CartePremiersPas.tsx",
+    "src/patient/ouverture/premiersPas.test.ts",
+    "src/patient/ouverture/premiersPas.ts"
+  ],
+  "date": "2026-12-13T16:28:42.474Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 8435
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 7125
+    }
+  ]
+}

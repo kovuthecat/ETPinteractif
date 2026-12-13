@@ -1,0 +1,142 @@
+/**
+ * La table des premiers pas (P12/S14/T2, étape 1) : trois objectifs couverts, au plus trois pas,
+ * chaque cible existe dans le code et s'ouvre par une ouverture existante de `navigation.ts`, chaque
+ * texte est celui du doc validé et passe `controlerTexte`, aucun libellé de défi n'est repris.
+ */
+import { describe, expect, it } from 'vitest';
+import doc from '../../../docs/patient/premier-lancement.md?raw';
+import { trouverDossier } from '../../content/tabac/dossiers';
+import { controlerTexte } from '../../content/tabac/controleTextes';
+import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
+import { OUTILS } from '../../content/tabac/outils';
+import { tousLesDefis } from '../defis/registreDefis';
+import { ACCUEIL, ouvrirComprendre, ouvrirDossier, ouvrirMonObjectif, ouvrirOutil } from '../navigation';
+import { OBJECTIFS } from '../objectif/objectif';
+import {
+  ACCUSE_RANGE,
+  JOUR_CHOISI_TITRE,
+  jourChoisiTexte,
+  MES_PREMIERS_PAS,
+  nomCible,
+  pasAMontrer,
+  PREMIERS_PAS,
+  RANGER,
+  TITRE_CARTE_PREMIERS_PAS,
+  type CiblePas,
+} from './premiersPas';
+
+const DOC = doc.replace(/\s+/g, ' ');
+
+/** L'état de navigation qu'ouvre une cible, depuis Aujourd'hui. */
+function etatOuvert(cible: CiblePas) {
+  switch (cible.type) {
+    case 'objectif':
+      return ouvrirMonObjectif(ACCUEIL, cible.vers);
+    case 'outil':
+      return ouvrirOutil(ACCUEIL, cible.id);
+    case 'comprendre':
+      return ouvrirComprendre(ACCUEIL, cible.cible);
+    case 'dossier':
+      return ouvrirDossier(ACCUEIL, cible.id);
+  }
+}
+
+describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
+  it('trois objectifs couverts, une entrée et trois pas chacun (« au plus trois »)', () => {
+    expect(Object.keys(PREMIERS_PAS).sort()).toEqual([...OBJECTIFS].sort());
+    for (const o of OBJECTIFS) {
+      expect(PREMIERS_PAS[o].entree.trim()).not.toBe('');
+      expect(PREMIERS_PAS[o].pas).toHaveLength(3);
+    }
+  });
+
+  it('chaque cible existe : outil dans OUTILS, section du protocole, liste, dossier, objectif', () => {
+    for (const o of OBJECTIFS) {
+      for (const { cible, titre } of PREMIERS_PAS[o].pas) {
+        expect(nomCible(cible), titre).not.toBeNull();
+        if (cible.type === 'outil') expect(OUTILS.some((x) => x.id === cible.id), cible.id).toBe(true);
+        if (cible.type === 'dossier') expect(trouverDossier(cible.id), cible.id).toBeDefined();
+        if (cible.type === 'objectif') expect(OBJECTIFS).toContain(cible.vers);
+        if (cible.type === 'comprendre' && cible.cible.section !== undefined) {
+          expect(SECTIONS_PROTOCOLE.some((s) => s.id === cible.cible.section)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("chaque cible s'ouvre par une ouverture existante, qui garde l'écran demandé (aucune cible morte)", () => {
+    const ouverts = OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].pas.map((p) => etatOuvert(p.cible)));
+    expect(ouverts).toEqual([
+      { espace: 'parcours', monObjectif: true, vers: 'prepare', idx: 1 },
+      { espace: 'comprendre', liste: 'protocole', idx: 1 },
+      { espace: 'outils', outil: 'outil-si-alors', idx: 1 },
+      { espace: 'outils', outil: 'outil-routine', idx: 1 },
+      { espace: 'comprendre', liste: 'protocole', idx: 1 },
+      { espace: 'outils', outil: 'outil-place-nette', idx: 1 },
+      { espace: 'comprendre', dossier: 'pourquoi-si-dur', phase: 'ecran', ecran: 0, idx: 1 },
+      { espace: 'comprendre', section: 'dans-le-temps', idx: 1 },
+      { espace: 'outils', outil: 'outil-faux-pas', idx: 1 },
+    ]);
+  });
+
+  it("le nom affiché sous chaque titre est celui de l'écran cible", () => {
+    const noms = OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].pas.map((p) => nomCible(p.cible)));
+    expect(noms).toEqual([
+      'Mon objectif',
+      'Bien utiliser mes substituts',
+      'Mes plans “SI… ALORS…”',
+      'Casser la routine',
+      'Bien utiliser mes substituts',
+      'Faire place nette',
+      "Pourquoi c'est si dur",
+      'Dans le temps',
+      "Si j'ai un écart — le plan de secours",
+    ]);
+  });
+
+  it('chaque texte est celui du doc validé, mot pour mot, et passe `controlerTexte`', () => {
+    const textes = [
+      ...OBJECTIFS.flatMap((o) => [PREMIERS_PAS[o].entree, ...PREMIERS_PAS[o].pas.flatMap((p) => [p.titre, p.texte])]),
+      TITRE_CARTE_PREMIERS_PAS,
+      MES_PREMIERS_PAS,
+      RANGER,
+      ACCUSE_RANGE,
+      JOUR_CHOISI_TITRE,
+      jourChoisiTexte('2026-12-20', '2026-12-13'),
+    ];
+    for (const t of textes) {
+      expect(DOC, t).toContain(t);
+      expect(controlerTexte(t), t).toEqual([]);
+    }
+    // Interdits de L3 pour « je prépare » et « je diminue ».
+    const b1b2 = [...PREMIERS_PAS.prepare.pas, ...PREMIERS_PAS.diminue.pas].flatMap((p) => [p.titre, p.texte]).join(' ');
+    expect(b1b2).not.toMatch(/bravo|rechute|échec|d'affilée|risque|santé|poumon|cœur|traitement/i);
+  });
+
+  it('aucun libellé de défi recopié (arbitrage n° 4) : ni en titre, ni en texte', () => {
+    const libelles = tousLesDefis().map((d) => d.libelle.replace(/\.$/, ''));
+    for (const o of OBJECTIFS) {
+      for (const p of PREMIERS_PAS[o].pas) {
+        for (const l of libelles) {
+          expect(p.titre, l).not.toContain(l);
+          expect(p.texte, l).not.toContain(l);
+        }
+      }
+    }
+  });
+});
+
+describe('Le seul pas que l’app sait fait : la date d’arrêt (§C, tranché n° 3)', () => {
+  it('« je prépare » avec une date : B1-1 se montre fait, la date en toutes lettres ; les autres pas inchangés', () => {
+    const pas = pasAMontrer('prepare', { datePrevue: '2026-12-20' }, '2026-12-13');
+    expect(pas[0].titre).toBe("Mon jour d'arrêt est choisi");
+    expect(pas[0].texte).toBe('Le 20 décembre. Vous pouvez le déplacer quand vous voulez, dans Mon objectif.');
+    expect(pas[0].cible).toEqual({ type: 'objectif', vers: 'prepare' });
+    expect(pas.slice(1)).toEqual(PREMIERS_PAS.prepare.pas.slice(1));
+  });
+
+  it('sans date (« Je ne sais pas encore »), ou pour un autre objectif : rien de marqué', () => {
+    expect(pasAMontrer('prepare', {}, '2026-12-13')).toEqual(PREMIERS_PAS.prepare.pas);
+    expect(pasAMontrer('diminue', { datePrevue: '2026-12-20' })).toEqual(PREMIERS_PAS.diminue.pas);
+  });
+});

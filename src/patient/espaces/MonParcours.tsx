@@ -16,6 +16,7 @@ import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import { LignePremiersPas } from '../ouverture/CartePremiersPas';
 import { REVOIR_LA_PRESENTATION } from '../ouverture/textes';
 import CarteNiveau from '../progression/CarteNiveau';
 import ChoixReperes from '../progression/ChoixReperes';
@@ -49,6 +50,8 @@ interface MonParcoursProps {
   accuse?: ReactNode;
   /** « Revoir la présentation », en bas d'« À propos » (P12/S14) ; absent : pas de lien. */
   onRevoirPresentation?: () => void;
+  /** Un premier pas qui mène à un dossier de Comprendre (P12/S14). */
+  onOuvrirDossier?: (dossierId: string) => void;
 }
 
 /**
@@ -73,6 +76,7 @@ export default function MonParcours({
   onOuvrirCarnet,
   accuse,
   onRevoirPresentation,
+  onOuvrirDossier,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
   const { etat: gestes, contexte, modifier: modifierGestes } = useProgression();
@@ -115,6 +119,19 @@ export default function MonParcours({
       {/* L'entrée du carnet, juste sous le repère (P12/S9, planche 4-A) : le carnet a son écran. */}
       <CarteCarnet onNoter={onNoter} onOuvrirCarnet={onOuvrirCarnet} />
       {accuse}
+      {/* « Mes premiers pas › », juste au-dessus du défi (P12/S14, planche 3 « ensemble ») ; sans objectif, rien. */}
+      {etat.objectif !== null && (
+        <LignePremiersPas
+          key={`premiers-pas-${etat.objectif}`}
+          objectif={etat.objectif}
+          etat={etat}
+          jour={jour}
+          onOuvrirMonObjectif={onOuvrirMonObjectif}
+          onOuvrirOutil={onOuvrirOutil}
+          onOuvrirComprendre={onOuvrirComprendre}
+          onOuvrirDossier={onOuvrirDossier}
+        />
+      )}
       {/* Un défi à la fois, sous le repère (P7/S12) ; sans objectif, aucun défi. */}
       {etat.objectif !== null && (
         <Defis

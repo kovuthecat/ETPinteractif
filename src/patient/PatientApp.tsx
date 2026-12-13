@@ -225,6 +225,7 @@ function PatientApp() {
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
             onOuvrirParcours={() => aller('parcours')}
+            onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
             onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
             onOuvrirVictoires={() => empiler(ouvrirMesVictoires(nav))}
             depuisPresentation={sortie !== null && (sortie.arrivee === null || sortie.arrivee === nav) ? sortie.fin : undefined}
@@ -339,6 +340,7 @@ function PatientApp() {
               onOuvrirVictoires={() => ouvrir({ victoires: true })}
               onOuvrirCompagnon={() => ouvrir({ compagnon: true })}
               onRevoirPresentation={() => empiler(allerDansPresentation(nav, 0))}
+              onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
             />
           ))}
       </main>

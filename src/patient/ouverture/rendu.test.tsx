@@ -1,5 +1,5 @@
 /**
- * L'ouverture (P12/S14) : la présentation (T1). Rendus statiques avec un stockage simulé — sans DOM
+ * L'ouverture (P12/S14) : la présentation (T1), puis « comment débuter » (T2). Rendus statiques avec un stockage simulé — sans DOM
  * dans la suite (aucune bibliothèque de test ajoutée), un geste se prouve par la fonction même que
  * l'écran appelle, par ce qui est relu dans le stockage, et par le câblage lu dans la source.
  * (Les écrans se jouent au navigateur en S18.)
@@ -15,7 +15,14 @@ import { PHRASE_PLUS_TARD, PLUS_TARD, REPONSES, renvoiPour, SOUS_TITRE_CARTE, TI
 import PatientApp from '../PatientApp';
 import sourceApp from '../PatientApp.tsx?raw';
 import { NUMEROS_AIDE } from '../pointDuJour/etatPointDuJour';
-import { CLE_PRESENTATION } from './etat';
+import { effacerDonneesPatient } from '../lib/storage';
+import sourceMonObjectif from '../objectif/MonObjectif.tsx?raw';
+import sourceAccueil from '../espaces/Aujourdhui.tsx?raw';
+import sourceUseObjectif from '../objectif/useObjectif.ts?raw';
+import { choisirObjectif } from '../objectif/useObjectif';
+import { CartePremiersPas, LignePremiersPas, ouvrirCiblePas } from './CartePremiersPas';
+import { CLE_PREMIERS_PAS, CLE_PRESENTATION, lirePremiersPas, oublierMemoirePremiersPas, rangerPremiersPas } from './etat';
+import { ACCUSE_RANGE, MES_PREMIERS_PAS, PREMIERS_PAS, RANGER, TITRE_CARTE_PREMIERS_PAS } from './premiersPas';
 import sourceEtat from './etat.ts?raw';
 import Presentation, { terminerPlusTard, terminerSurChoix } from './Presentation';
 import sourcePresentation from './Presentation.tsx?raw';
@@ -75,6 +82,7 @@ function boutons(html: string): string[] {
 }
 
 afterEach(() => {
+  oublierMemoirePremiersPas();
   delete (globalThis as { localStorage?: unknown }).localStorage;
   delete (globalThis as { window?: unknown }).window;
 });
@@ -256,8 +264,10 @@ describe('La porte, en mémoire (PatientApp)', () => {
     expect(sourceApp).toMatch(/useState\(\(\) => presentationAMontrer\(etatDonnees\)\)/);
     expect(sourceApp.match(/setPresentationOuverte\(/g)).toHaveLength(2);
     expect(sourceApp).not.toMatch(/surChangementDonnees|surEffacementDonnees/);
-    // Le module de la marque n'offre aucun abonnement.
-    expect(sourceEtat).not.toMatch(/surChangementDonnees|surEffacementDonnees|useEffect|useState/);
+    // La partie « présentation vue » du module n'offre aucun abonnement (les premiers pas, eux, en ont un).
+    const partiePresentation = sourceEtat.slice(sourceEtat.indexOf('// La présentation vue'), sourceEtat.indexOf('// Les premiers pas proposés'));
+    expect(partiePresentation).toContain('export function presentationAMontrer');
+    expect(partiePresentation).not.toMatch(/surChangementDonnees|surEffacementDonnees|useEffect|useState|abonnes/);
   });
 });
 
@@ -296,5 +306,213 @@ describe('Rouverte depuis « À propos » (En attente n° 2, réponse (2-i))', (
     const m = simulerStockage({ [CLE_OBJECTIF]: '{}' });
     for (let i = 0; i < NOMBRE_ECRANS_REVUE; i++) ecranRevue(i);
     expect(m.has(CLE_PRESENTATION)).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// T2 — « Comment débuter », à chaque choix d'objectif
+// ---------------------------------------------------------------------------------------
+
+const PROPS_ACCUEIL = {
+  onEnvie: rien,
+  onNoter: rien,
+  onOuvrirFiche: rien,
+  onOuvrirOutil: rien,
+  onOuvrirParcours: rien,
+  onOuvrirMonObjectif: rien,
+};
+
+function accueil(depuisPresentation?: Parameters<typeof Aujourdhui>[0]['depuisPresentation']): string {
+  return texte(renderToStaticMarkup(<Aujourdhui {...PROPS_ACCUEIL} depuisPresentation={depuisPresentation} />));
+}
+
+function parcours(): string {
+  return texte(
+    renderToStaticMarkup(
+      <MonParcours onOuvrirDonnees={rien} onOuvrirProfil={rien} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onOuvrirComprendre={rien} />,
+    ),
+  );
+}
+
+describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1-i))', () => {
+  it("premier choix → les premiers pas de cet objectif, sous la phrase de renvoi : l'entrée, puis chaque titre, son texte, son écran", () => {
+    simulerStockage();
+    choisirObjectif('prepare', { datePrevue: null });
+    expect(lirePremiersPas()).toEqual({ objectif: 'prepare', range: false });
+    const t = accueil({ objectif: 'prepare', de: null });
+    const { entree, pas } = PREMIERS_PAS.prepare;
+    const ordre = [
+      renvoiPour('prepare'),
+      TITRE_CARTE_PREMIERS_PAS,
+      entree,
+      pas[0].titre,
+      pas[0].texte,
+      'Mon objectif',
+      pas[1].titre,
+      pas[1].texte,
+      'Bien utiliser mes substituts',
+      pas[2].titre,
+      pas[2].texte,
+      'Mes plans “SI… ALORS…”',
+      RANGER,
+    ].map((r) => t.indexOf(r));
+    expect(ordre.every((i) => i >= 0), JSON.stringify(ordre)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+  });
+
+  it('changement d’objectif → ceux du nouveau objectif, carte revenue même rangée', () => {
+    simulerStockage();
+    choisirObjectif('prepare', { datePrevue: null });
+    rangerPremiersPas('prepare');
+    expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
+    choisirObjectif('diminue', { cigsParJour: 12 });
+    const t = accueil();
+    expect(t).toContain(PREMIERS_PAS.diminue.entree);
+    expect(t).not.toContain(PREMIERS_PAS.prepare.entree);
+    for (const p of PREMIERS_PAS.diminue.pas) expect(t).toContain(p.texte);
+    choisirObjectif('arrete', { dateArret: '2026-12-01' });
+    expect(accueil()).toContain(PREMIERS_PAS.arrete.entree);
+  });
+
+  it('le même objectif rechoisi (date corrigée) → rien : la carte rangée reste rangée', () => {
+    simulerStockage();
+    choisirObjectif('prepare', { datePrevue: null });
+    rangerPremiersPas('prepare');
+    choisirObjectif('prepare', { datePrevue: '2027-01-10' });
+    expect(lirePremiersPas()).toEqual({ objectif: 'prepare', range: true });
+    expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
+  });
+
+  it('« je prépare », date choisie : le premier pas se montre fait (§C)', () => {
+    simulerStockage();
+    choisirObjectif('prepare', { datePrevue: '2027-01-10' });
+    const t = accueil();
+    expect(t).toContain("Mon jour d'arrêt est choisi Le 10 janvier 2027. Vous pouvez le déplacer quand vous voulez, dans Mon objectif.");
+    expect(t).not.toContain(PREMIERS_PAS.prepare.pas[0].titre);
+  });
+
+  it("utilisateur d'avant ce plan (objectif sans premiers pas proposés) : pas de carte sur Aujourd'hui", () => {
+    simulerStockage({ [CLE_OBJECTIF]: JSON.stringify({ objectif: 'diminue', choisiLe: '2026-12-01', journeesSansTabac: [], silences: {} }) });
+    expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
+    expect(parcours()).toContain(MES_PREMIERS_PAS);
+  });
+
+  it('« Ranger dans Mon parcours » : la carte part, l’accusé se dit (rendu de la carte, lien présent ; accusé au texte du doc)', () => {
+    simulerStockage();
+    choisirObjectif('arrete', { dateArret: '2026-12-01' });
+    const appels: string[] = [];
+    const html = renderToStaticMarkup(
+      <CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={() => appels.push('ranger')} />,
+    );
+    expect(boutons(html).at(-1)).toBe(RANGER);
+    rangerPremiersPas('arrete');
+    expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
+    expect(sourceAccueil).toMatch(/onRanger=\{\(\) => \{\s*rangerPremiersPas\(etat\.objectif!\);\s*setRangeIci\(true\);/);
+    expect(sourceAccueil).toMatch(/\{ACCUSE_RANGE\}/);
+    expect(DOC).toContain(ACCUSE_RANGE);
+  });
+});
+
+describe('Le déclenchement, où que se fasse le choix', () => {
+  it('la carte d’Aujourd’hui, ses cartes de suivi, « Mon objectif » et la présentation passent par `choisirObjectif`', () => {
+    // Le hook ne fait que l'appeler ; c'est elle qui propose les premiers pas, sur un changement.
+    expect(sourceUseObjectif).toMatch(/const resultat = choisirObjectif\(objectif, saisie\);/);
+    expect(sourceUseObjectif).toMatch(/if \(objectif !== avant\) proposerPremiersPas\(objectif\);/);
+    expect(sourceAccueil).toMatch(/onValider=\{\(objectif, saisie\) => \{\s*choisir\(objectif, saisie\);/);
+    expect(sourceAccueil).toMatch(/<CartesSuivi[\s\S]*?choisir=\{choisir\}/);
+    expect(sourceMonObjectif).toMatch(/const changer = \(objectif: Objectif, saisie: SaisieObjectif\) => \{[\s\S]*?choisir\(objectif, saisie\);/);
+    expect(sourcePresentation).toMatch(/choisirObjectif\(objectif, saisie\);/);
+  });
+
+  it('fin de la présentation sur un choix → les premiers pas de cet objectif, sur Aujourd’hui', () => {
+    simulerStockage();
+    terminerSurChoix('arrete', { dateArret: '2026-12-10' }, null);
+    expect(lirePremiersPas()).toEqual({ objectif: 'arrete', range: false });
+    const t = accueil({ objectif: 'arrete', de: null });
+    expect(t.indexOf(renvoiPour('arrete'))).toBeLessThan(t.indexOf(TITRE_CARTE_PREMIERS_PAS));
+    expect(t).toContain(PREMIERS_PAS.arrete.entree);
+  });
+
+  it('« Plus tard » : aucun premier pas (il n’y a pas d’objectif)', () => {
+    simulerStockage();
+    terminerPlusTard();
+    expect(lirePremiersPas()).toBeNull();
+  });
+});
+
+describe('Retrouvables depuis Mon parcours (§C : « Mes premiers pas », au-dessus du défi)', () => {
+  it('après rechargement, même rangés : la ligne juste au-dessus du défi ; sans objectif, pas de ligne', () => {
+    simulerStockage();
+    choisirObjectif('diminue', { cigsParJour: 12 });
+    rangerPremiersPas('diminue');
+    const t = parcours();
+    expect(t).toContain(MES_PREMIERS_PAS);
+    expect(t.indexOf(MES_PREMIERS_PAS)).toBeLessThan(t.indexOf('Un défi à essayer'));
+    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf(MES_PREMIERS_PAS));
+    simulerStockage();
+    expect(parcours()).not.toContain(MES_PREMIERS_PAS);
+  });
+
+  it('la ligne, ouverte, rouvre les pas de l’objectif en cours (sans « Ranger ») ; fermée, elle ne montre que son titre', () => {
+    const fermee = renderToStaticMarkup(<LignePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} />);
+    expect(fermee).toContain('aria-expanded="false"');
+    expect(texte(fermee)).toBe(MES_PREMIERS_PAS);
+    const ouverte = texte(
+      renderToStaticMarkup(<LignePremiersPas ouvertAuDepart objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} />),
+    );
+    expect(ouverte).toContain(PREMIERS_PAS.arrete.entree);
+    for (const p of PREMIERS_PAS.arrete.pas) expect(ouverte).toContain(`${p.titre} ${p.texte}`);
+    expect(ouverte).not.toContain(RANGER);
+  });
+
+  it('les pas, l’objectif et la marque « rangés » partent avec « Tout effacer »', () => {
+    const m = simulerStockage();
+    choisirObjectif('diminue', { cigsParJour: 12 });
+    expect(m.has(CLE_PREMIERS_PAS)).toBe(true);
+    effacerDonneesPatient();
+    expect(m.has(CLE_PREMIERS_PAS)).toBe(false);
+    expect(lirePremiersPas()).toBeNull();
+  });
+
+  it('stockage qui refuse l’écriture : les premiers pas valent pour la séance, sans erreur', () => {
+    const m = simulerStockage();
+    (globalThis as { localStorage: { setItem: unknown } }).localStorage.setItem = () => {
+      throw new Error('QuotaExceededError');
+    };
+    expect(() => choisirObjectif('prepare', { datePrevue: null })).not.toThrow();
+    expect(m.has(CLE_PREMIERS_PAS)).toBe(false);
+    expect(lirePremiersPas()).toEqual({ objectif: 'prepare', range: false });
+  });
+});
+
+describe('Un pas ouvre sa cible', () => {
+  it('chaque pas appelle l’ouverture de son écran, avec sa cible', () => {
+    const appels: unknown[] = [];
+    const ouvertures = {
+      onOuvrirMonObjectif: (vers?: string) => appels.push(['objectif', vers]),
+      onOuvrirOutil: (id: string) => appels.push(['outil', id]),
+      onOuvrirComprendre: (cible: unknown) => appels.push(['comprendre', cible]),
+      onOuvrirDossier: (id: string) => appels.push(['dossier', id]),
+    };
+    for (const o of ['prepare', 'diminue', 'arrete'] as const) for (const p of PREMIERS_PAS[o].pas) ouvrirCiblePas(p.cible, ouvertures);
+    expect(appels).toEqual([
+      ['objectif', 'prepare'],
+      ['comprendre', { liste: 'protocole' }],
+      ['outil', 'outil-si-alors'],
+      ['outil', 'outil-routine'],
+      ['comprendre', { liste: 'protocole' }],
+      ['outil', 'outil-place-nette'],
+      ['dossier', 'pourquoi-si-dur'],
+      ['comprendre', { section: 'dans-le-temps' }],
+      ['outil', 'outil-faux-pas'],
+    ]);
+  });
+
+  it('chaque pas est un bouton qui porte le nom de son écran ; PatientApp câble les quatre ouvertures', () => {
+    const html = renderToStaticMarkup(<CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={rien} />);
+    expect(boutons(html)).toEqual(["Pourquoi c'est si dur", 'Dans le temps', "Si j'ai un écart — le plan de secours", RANGER]);
+    expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirComprendre=\{\(cible\) => empiler\(ouvrirComprendre\(nav, cible\)\)\}[\s\S]*?\/>/);
+    expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
+    expect(sourceApp).toMatch(/<MonParcours[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
   });
 });

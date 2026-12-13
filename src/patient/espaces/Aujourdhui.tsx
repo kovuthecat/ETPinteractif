@@ -13,7 +13,11 @@ import type { Objectif } from '../objectif/objectif';
 import { carteObjectifDue } from '../objectif/regles';
 import { PHRASE_PLUS_TARD } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import { carteAMontrer, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
 import type { FinPresentation } from '../ouverture/Presentation';
+import { CartePremiersPas } from '../ouverture/CartePremiersPas';
+import { ACCUSE_RANGE } from '../ouverture/premiersPas';
+import type { CibleComprendre } from '../navigation';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
 import { demanderChoixReperes } from '../progression/ChoixReperes';
@@ -36,6 +40,8 @@ interface AujourdhuiProps {
   onOuvrirDossier?: (dossierId: string) => void;
   /** Le repère d'accueil : ouvre Mon parcours. */
   onOuvrirParcours: () => void;
+  /** Un pas de « Pour bien commencer » qui mène à Comprendre (liste ou section). */
+  onOuvrirComprendre?: (cible: CibleComprendre) => void;
   /**
    * Ouvre « Mon objectif » (dans Mon parcours), avec un objectif ouvert d'emblée si `vers` est
    * donné : le rappel de l'arrêt (« Préparer un arrêt ») et le jour choisi (« Je diminue pour
@@ -68,6 +74,7 @@ export default function Aujourdhui({
   onOuvrirOutil,
   onOuvrirDossier,
   onOuvrirParcours,
+  onOuvrirComprendre,
   onOuvrirMonObjectif,
   onOuvrirVictoires,
   accuse,
@@ -82,6 +89,9 @@ export default function Aujourdhui({
   const [plusTardDit] = useState(() => depuisPresentation === 'plus-tard');
   const due = carteObjectifDue(etat, jour);
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
+  const premiersPas = usePremiersPas();
+  /** « Ranger dans Mon parcours » pendant cette visite : l'accusé se dit une fois, à la place de la carte. */
+  const [rangeIci, setRangeIci] = useState(false);
 
   return (
     <div className={styles.container}>
@@ -128,6 +138,28 @@ export default function Aujourdhui({
                 jour={jour}
                 ecritureImpossible={ecritureImpossible}
               />
+            )}
+            {/* « Pour bien commencer », sous la phrase de renvoi (planche 3 A), jusqu'à ce qu'elle soit rangée. */}
+            {carteAMontrer(premiersPas, etat.objectif) ? (
+              <CartePremiersPas
+                objectif={etat.objectif}
+                etat={etat}
+                jour={jour}
+                onOuvrirMonObjectif={onOuvrirMonObjectif}
+                onOuvrirOutil={onOuvrirOutil}
+                onOuvrirComprendre={onOuvrirComprendre}
+                onOuvrirDossier={onOuvrirDossier}
+                onRanger={() => {
+                  rangerPremiersPas(etat.objectif!);
+                  setRangeIci(true);
+                }}
+              />
+            ) : (
+              rangeIci && (
+                <p className={styles.plusTard} role="status">
+                  {ACCUSE_RANGE}
+                </p>
+              )
             )}
             <Indicateurs
               etat={etat}

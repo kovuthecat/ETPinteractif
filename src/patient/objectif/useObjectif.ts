@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { surChangementDonnees } from '../lib/storage';
+import { proposerPremiersPas } from '../ouverture/etat';
 import {
   changerObjectif,
   ecrireObjectif,
@@ -54,9 +55,17 @@ export function appliquerObjectif(transformation: (etat: EtatObjectif, jour: Jou
   return resultat;
 }
 
-/** Choisir (ou garder en corrigeant sa saisie) un objectif — où que ce soit. */
+/**
+ * Choisir (ou garder en corrigeant sa saisie) un objectif — où que ce soit : la carte d'Aujourd'hui,
+ * ses cartes de suivi, l'écran « Mon objectif », la fin de la présentation. Un **changement**
+ * d'objectif (le premier choix compris) propose ses premiers pas (P12/S14, R2) ; rechoisir le même,
+ * pour corriger sa date, ne les relance pas.
+ */
 export function choisirObjectif(objectif: Objectif, saisie: SaisieObjectif = {}): ResultatEcriture {
-  return appliquerObjectif((e, jour) => changerObjectif(e, objectif, jour, saisie));
+  const avant = lireCourant().objectif;
+  const resultat = appliquerObjectif((e, jour) => changerObjectif(e, objectif, jour, saisie));
+  if (objectif !== avant) proposerPremiersPas(objectif);
+  return resultat;
 }
 
 /** « Plus tard » sur la question de l'objectif : elle revient le lendemain (règle de S6). */
