@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P14/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "038197c1d523d27ea715ccfc67292e0fec3c65646f0986f98231098d354c9e88",
+  "nonSuivis": [
+    "docs/workflow/incidents/2026-12-13-worktree-sans-le-plan.md",
+    "src/patient/monCompagnon/dessins/generes.test.tsx"
+  ],
+  "date": "2026-12-13T23:16:52.409Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16884
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 11283
+    }
+  ]
+}
