@@ -39,3 +39,31 @@ describe('RespirationGuidee — bouton de fin (D24)', () => {
     expect(avec).toBe(sans);
   });
 });
+
+describe('RespirationGuidee — forme de l\'app (P12/S15)', () => {
+  /** La balise du cercle guidé (le seul élément qui porte une échelle en style en ligne). */
+  function cercle(html: string): string {
+    const balise = /<div[^>]*style="transform:scale\([^"]*"[^>]*>/.exec(html)?.[0];
+    expect(balise, 'cercle introuvable').toBeTruthy();
+    return balise!;
+  }
+
+  it('sans la prop, le rendu d\'avant : courbe de la feuille (linear), aucun attribut pour l\'app', () => {
+    const sans = renderToStaticMarkup(createElement(RespirationGuidee, { onClose: () => {} }));
+    expect(renderToStaticMarkup(createElement(RespirationGuidee, { onClose: () => {}, formeApp: false }))).toBe(sans);
+    // Le style en ligne d'avant, à l'identique : l'échelle et la durée de la phase, rien d'autre.
+    expect(cercle(sans)).toMatch(/style="transform:scale\(0\.55\);transition-duration:5s"/);
+    expect(sans).not.toContain('data-respirer');
+    expect(sans).not.toContain('ease-in-out');
+  });
+
+  it('avec la prop : le cercle ralentit en fin de souffle et porte l\'attribut de l\'app', () => {
+    const sans = renderToStaticMarkup(createElement(RespirationGuidee, { onClose: () => {} }));
+    const avec = renderToStaticMarkup(createElement(RespirationGuidee, { onClose: () => {}, formeApp: true }));
+    expect(cercle(avec)).toContain('transform:scale(0.55);transition-duration:5s;transition-timing-function:ease-in-out');
+    expect(cercle(avec)).toContain('data-respirer="cercle"');
+    // Rien d'autre ne change : sans ces deux ajouts au cercle, le reste du rendu est le même.
+    const ramene = avec.replace(';transition-timing-function:ease-in-out', '').replace(' data-respirer="cercle"', '');
+    expect(ramene).toBe(sans);
+  });
+});
