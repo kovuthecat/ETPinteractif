@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sons pour laisser passer l'envie</title>
+<meta name="claude:search" content="Banc d'écoute pour comparer deux façons de produire une ambiance sonore dans une app d'aide à l'arrêt du tabac : des sons fabriqués par le code du navigateur et des boucles enregistrées. On écoute vagues, pluie, vent, nappe, carillon, souffle guidé, ruisseau, oiseaux et feu, on coche ses préférences, on ajoute ses remarques, puis on copie ses choix sous forme de texte. Planche de maquette sonore, claire, avec boutons Écouter et cases à cocher.">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les deux sources côte à côte
+   (A fabriqué par le code, B enregistré), chacune avec son bouton d'écoute et sa case.
+   Jetons repris de design/maquettes/premier-lancement.html (eux-mêmes tirés de src/styles/tokens.css).
+   Police : pile système, rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --page: oklch(93% 0.012 230);
+  --surface: #ffffff;
+  --ink: oklch(22% 0.03 240);
+  --soft: oklch(38% 0.03 240);
+  --line: oklch(88% 0.012 230);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; }
+a { color: var(--nav); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: var(--soft); }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+.cadre li { margin-top: 4px; }
+
+.reglage { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 16px; font-size: 15px; }
+.reglage label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.reglage input[type=range] { width: 160px; accent-color: #fff; }
+.reglage .etat { flex: 1 1 200px; min-width: 0; }
+.reglage button { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.reglage button:disabled { opacity: 0.45; cursor: default; }
+
+.planche { background: var(--surface); border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: var(--soft); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid var(--line); border-radius: 14px; }
+.variante:has(.choix input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; cursor: pointer; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.choix.seul { font-weight: 400; font-size: 15px; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.source { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--nav-soft); color: var(--nav); }
+.source.b { background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.note { font-size: 14.5px; color: var(--soft); }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 74ch; }
+.jouer { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 700; font-size: 16px; color: #fff; background: var(--nav); border: 0; border-radius: 999px; padding: 11px 20px 11px 16px; cursor: pointer; min-height: 46px; }
+.jouer::before { content: ''; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
+.jouer[aria-pressed=true] { background: var(--ink); }
+.jouer[aria-pressed=true]::before { width: 12px; height: 12px; border: 0; background: #fff; border-radius: 2px; }
+.jouer.charge { opacity: 0.7; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+/* Le souffle guidé : le cercle suit l'horloge du son, c'est ce que seule la source A permet. */
+.souffle { display: flex; align-items: center; gap: 16px; }
+.scene { flex: none; width: 96px; height: 96px; border-radius: 50%; background: var(--nav-soft); display: grid; place-items: center; }
+.rond { width: 80px; height: 80px; border-radius: 50%; background: var(--nav); transform: scale(0.45); will-change: transform; }
+.consigne { font-family: var(--font-serif); font-size: 19px; }
+
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+.copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--confort-strong); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+#sortie { min-height: 200px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+.credits { font-size: 13.5px; color: var(--soft); max-width: 80ch; }
+.credits ul { margin: 6px 0 0; padding-left: 20px; }
+@media (max-width: 480px) { h1 { font-size: 26px; } .planche { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Sons pour laisser passer l'envie</h1>
+    <p class="lede">Deux façons d'obtenir le son d'une séquence de 2 à 3 minutes. À départager à l'oreille, pas sur le papier.</p>
+    <div class="cadre">
+      <p><b>A, fabriqué par le code.</b> Le téléphone calcule le son au moment de l'écoute. Aucun fichier, aucun poids, et le son peut suivre l'animation à la seconde près.</p>
+      <p><b>B, enregistré.</b> Un vrai enregistrement de 30 secondes rejoué en boucle. Plus naturel, mais chaque son pèse dans l'app et ne suit pas l'animation.</p>
+      <ul>
+        <li>Écoutez au moins une fois <b>sur le haut-parleur du téléphone</b> : c'est l'usage réel, et les graves y disparaissent.</li>
+        <li>Sur iPhone, le bouton silencieux peut couper le son de la page.</li>
+        <li>Laissez tourner chaque son 30 secondes au moins : une boucle se trahit quand elle revient.</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="reglage">
+    <label for="volume">Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7"></label>
+    <span class="etat" id="etat" role="status">Aucun son en cours.</span>
+    <button type="button" id="stop" disabled>Arrêter</button>
+  </div>
+
+  <section class="planche" data-q="Vagues">
+    <div class="planche-tete">
+      <span class="num">Écoute 1 · même sujet des deux côtés</span>
+      <h2>Vagues</h2>
+      <p class="contrainte">Le son naturel du « surf de l'envie » : ça monte, ça culmine, ça retombe.</p>
+    </div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <button type="button" class="jouer" data-son="a-vagues" aria-pressed="false">Écouter</button>
+        <p class="note">Souffle grave filtré, avec un flux et un reflux d'environ 10 secondes et une écume plus aiguë. <b>0 Ko.</b></p>
+        <label class="choix"><input type="radio" name="vagues" id="vagues-a" value="A, fabriqué par le code"> Je préfère A</label>
+      </div>
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <button type="button" class="jouer" data-son="b-vagues" aria-pressed="false">Écouter</button>
+        <p class="note">Vraies vagues sur une plage. <b>294 Ko</b> pour 30 secondes. Licence CC BY : l'auteur doit être cité dans l'app.</p>
+        <label class="choix"><input type="radio" name="vagues" id="vagues-b" value="B, enregistré"> Je préfère B</label>
+      </div>
+    </div>
+    <label class="choix seul"><input type="radio" name="vagues" id="vagues-0" value="aucun des deux"> Aucun des deux ne convient</label>
+  </section>
+
+  <section class="planche" data-q="Pluie">
+    <div class="planche-tete">
+      <span class="num">Écoute 2 · même sujet des deux côtés</span>
+      <h2>Pluie</h2>
+      <p class="contrainte">Un fond régulier, sans événement : il occupe l'oreille sans demander d'attention.</p>
+    </div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <button type="button" class="jouer" data-son="a-pluie" aria-pressed="false">Écouter</button>
+        <p class="note">Bruit aigu continu, plus des gouttes tirées au hasard : jamais deux fois la même seconde. <b>0 Ko.</b></p>
+        <label class="choix"><input type="radio" name="pluie" id="pluie-a" value="A, fabriqué par le code"> Je préfère A</label>
+      </div>
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <button type="button" class="jouer" data-son="b-pluie" aria-pressed="false">Écouter</button>
+        <p class="note">Vraie pluie. <b>294 Ko</b> pour 30 secondes. Licence CC BY : l'auteur doit être cité.</p>
+        <label class="choix"><input type="radio" name="pluie" id="pluie-b" value="B, enregistré"> Je préfère B</label>
+      </div>
+    </div>
+    <label class="choix seul"><input type="radio" name="pluie" id="pluie-0" value="aucun des deux"> Aucun des deux ne convient</label>
+  </section>
+
+  <section class="planche" data-q="Vent">
+    <div class="planche-tete">
+      <span class="num">Écoute 3 · même sujet des deux côtés</span>
+      <h2>Vent</h2>
+      <p class="contrainte">Le son le plus proche d'un souffle, donc de la respiration.</p>
+    </div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <button type="button" class="jouer" data-son="a-vent" aria-pressed="false">Écouter</button>
+        <p class="note">Souffle dont la hauteur et la force dérivent lentement. <b>0 Ko.</b></p>
+        <label class="choix"><input type="radio" name="vent" id="vent-a" value="A, fabriqué par le code"> Je préfère A</label>
+      </div>
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <button type="button" class="jouer" data-son="b-vent" aria-pressed="false">Écouter</button>
+        <p class="note">Vrai vent. <b>146 Ko</b> pour 15 secondes : la boucle revient vite. Licence CC0, sans obligation.</p>
+        <label class="choix"><input type="radio" name="vent" id="vent-b" value="B, enregistré"> Je préfère B</label>
+      </div>
+    </div>
+    <label class="choix seul"><input type="radio" name="vent" id="vent-0" value="aucun des deux"> Aucun des deux ne convient</label>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">Écoute 4 · ce que seul A sait faire</span>
+      <h2>Sons musicaux et son qui suit l'animation</h2>
+      <p class="contrainte">Pas d'équivalent enregistré ici : il faudrait de la musique sous licence, ou une prise de son calée sur chaque animation. Cochez ceux que vous garderiez.</p>
+    </div>
+    <div class="liste">
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <h3>Souffle guidé</h3>
+        <div class="souffle">
+          <div class="scene" aria-hidden="true"><div class="rond" id="rond"></div></div>
+          <p class="consigne" id="consigne">Lancez le son : le cercle le suit.</p>
+        </div>
+        <button type="button" class="jouer" data-son="a-souffle" aria-pressed="false">Écouter</button>
+        <p class="note">Le son gonfle 4 secondes, retombe 6 secondes, exactement avec le cercle. C'est l'argument principal pour A.</p>
+        <label class="choix"><input type="checkbox" id="garder-souffle" value="souffle guidé"> À garder</label>
+      </div>
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <h3>Nappe douce</h3>
+        <button type="button" class="jouer" data-son="a-nappe" aria-pressed="false">Écouter</button>
+        <p class="note">Accord tenu, dont les notes respirent chacune à leur rythme. Grave : à vérifier sur le haut-parleur du téléphone.</p>
+        <label class="choix"><input type="checkbox" id="garder-nappe" value="nappe douce"> À garder</label>
+      </div>
+      <div class="variante">
+        <span class="source">A · fabriqué par le code</span>
+        <h3>Carillon</h3>
+        <button type="button" class="jouer" data-son="a-carillon" aria-pressed="false">Écouter</button>
+        <p class="note">Notes claires tirées au hasard dans une gamme sans fausse note, avec un écho léger.</p>
+        <label class="choix"><input type="checkbox" id="garder-carillon" value="carillon"> À garder</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">Écoute 5 · ce que seul B sait faire</span>
+      <h2>Sons vivants</h2>
+      <p class="contrainte">Trop riches en détails pour être imités de façon crédible par le code. Cochez ceux que vous garderiez.</p>
+    </div>
+    <div class="liste">
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <h3>Ruisseau</h3>
+        <button type="button" class="jouer" data-son="b-ruisseau" aria-pressed="false">Écouter</button>
+        <p class="note"><b>294 Ko.</b> Licence CC0, sans obligation.</p>
+        <label class="choix"><input type="checkbox" id="garder-ruisseau" value="ruisseau"> À garder</label>
+      </div>
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <h3>Oiseaux</h3>
+        <button type="button" class="jouer" data-son="b-oiseaux" aria-pressed="false">Écouter</button>
+        <p class="note"><b>294 Ko.</b> Licence CC0, sans obligation.</p>
+        <label class="choix"><input type="checkbox" id="garder-oiseaux" value="oiseaux"> À garder</label>
+      </div>
+      <div class="variante">
+        <span class="source b">B · enregistré</span>
+        <h3>Feu de cheminée</h3>
+        <button type="button" class="jouer" data-son="b-feu" aria-pressed="false">Écouter</button>
+        <p class="note"><b>250 Ko.</b> Domaine public. Un feu évoque la flamme et la fumée : à écarter si cela rappelle la cigarette.</p>
+        <label class="choix"><input type="checkbox" id="garder-feu" value="feu de cheminée"> À garder</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">Décision</span>
+      <h2>Quelle source pour l'app ?</h2>
+      <p class="avis">Ma recommandation reste A, cochée d'avance, pour une raison qui ne s'entend pas ici : zéro poids et un son calé sur l'animation. Je n'ai pas pu écouter ces sons. Si A vous paraît artificiel, c'est votre oreille qui tranche.</p>
+    </div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="reco">Recommandé</span>
+        <label class="choix"><input type="radio" name="verdict" id="verdict-a" value="A seul : tout fabriqué par le code" checked> A seul</label>
+        <p class="note">Tout est fabriqué par le code. Revers : une ambiance plus abstraite, aucun son vivant.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="verdict" id="verdict-mixte" value="Mixte : A pour ce qui suit l'animation, une ou deux boucles enregistrées en fond"> Mixte</label>
+        <p class="note">A pour ce qui suit l'animation, plus une ou deux boucles enregistrées en fond. Revers : environ 300 Ko par boucle et des auteurs à citer.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="verdict" id="verdict-b" value="B seul : tout enregistré"> B seul</label>
+        <p class="note">Tout est enregistré. Revers : le son ne suit plus l'animation, et l'app grossit à chaque séquence.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="verdict" id="verdict-0" value="Pas de son : séquences muettes"> Pas de son</label>
+        <p class="note">Les séquences restent muettes. À choisir si rien ici ne vous convainc.</p>
+      </div>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+      <legend style="font-weight:600;padding:0;margin-bottom:6px">J'ai écouté sur</legend>
+      <label class="choix seul"><input type="checkbox" id="sur-tel" value="haut-parleur du téléphone"> Le haut-parleur du téléphone</label>
+      <label class="choix seul"><input type="checkbox" id="sur-ecouteurs" value="écouteurs"> Des écouteurs</label>
+      <label class="choix seul"><input type="checkbox" id="sur-ordi" value="ordinateur"> Un ordinateur</label>
+    </fieldset>
+    <label class="remarque" for="remarques">Remarques libres (trop aigu, trop fort, boucle audible, idée d'un autre son…)
+      <textarea id="remarques"></textarea>
+    </label>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <h2>Mes choix</h2>
+      <p class="contrainte">Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    </div>
+    <button type="button" class="copier" id="copier">Copier mes choix</button>
+    <textarea id="sortie" readonly aria-label="Mes choix, en texte"></textarea>
+  </section>
+
+  <footer class="credits">
+    <p>Enregistrements tirés du projet libre Blanket, raccourcis à 30 secondes et ramenés au même volume :</p>
+    <ul>
+      <li>Vagues : <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a>, CC BY.</li>
+      <li>Pluie : <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a>, CC BY.</li>
+      <li>Vent : <a href="https://freesound.org/people/felix.blume/sounds/217506/">felix.blume</a>, CC0.</li>
+      <li>Ruisseau : <a href="https://freesound.org/people/gluckose/sounds/333987/">gluckose</a>, CC0.</li>
+      <li>Oiseaux : <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a>, CC0.</li>
+      <li>Feu de cheminée : <a href="https://soundbible.com/1543-Fireplace.html">ezwa</a>, domaine public.</li>
+    </ul>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var ctx = null, master = null, voix = null, jeton = 0, souffleT0 = null;
+  var volume = document.getElementById('volume');
+  var etat = document.getElementById('etat');
+  var stopBtn = document.getElementById('stop');
+  var rond = document.getElementById('rond');
+  var consigne = document.getElementById('consigne');
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NOMS = {
+    'a-vagues': 'Vagues, A', 'b-vagues': 'Vagues, B', 'a-pluie': 'Pluie, A', 'b-pluie': 'Pluie, B',
+    'a-vent': 'Vent, A', 'b-vent': 'Vent, B', 'a-souffle': 'Souffle guidé', 'a-nappe': 'Nappe douce',
+    'a-carillon': 'Carillon', 'b-ruisseau': 'Ruisseau', 'b-oiseaux': 'Oiseaux', 'b-feu': 'Feu de cheminée'
+  };
+
+  function pret() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('audio');
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = Number(volume.value);
+      var comp = ctx.createDynamicsCompressor();
+      master.connect(comp);
+      comp.connect(ctx.destination);
+      // Sur iPhone : demander la catégorie « lecture », que le bouton silencieux ne coupe pas.
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* sans effet ailleurs */ }
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  /* ---------- A : sons fabriqués par le code (Web Audio API) ---------- */
+  var bruits = {};
+  function bruit(type) {
+    if (bruits[type]) return bruits[type];
+    var sr = ctx.sampleRate, len = sr * 6, fondu = Math.floor(sr * 0.5);
+    var buf = ctx.createBuffer(2, len, sr);
+    for (var c = 0; c < 2; c++) {
+      var brut = new Float32Array(len + fondu), b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, dernier = 0;
+      for (var i = 0; i < brut.length; i++) {
+        var w = Math.random() * 2 - 1;
+        if (type === 'blanc') brut[i] = w * 0.5;
+        else if (type === 'rose') {
+          b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+          b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+          brut[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+        } else { dernier = (dernier + 0.02 * w) / 1.02; brut[i] = dernier * 3.5; }
+      }
+      // La fin du tampon est fondue dans son début : la boucle revient sans clic.
+      var d = buf.getChannelData(c);
+      for (var j = 0; j < len; j++) d[j] = brut[j];
+      for (var k = 0; k < fondu; k++) { var p = k / fondu; d[k] = brut[k] * p + brut[len + k] * (1 - p); }
+    }
+    bruits[type] = buf;
+    return buf;
+  }
+  function source(type, v) { var s = ctx.createBufferSource(); s.buffer = bruit(type); s.loop = true; s.start(); v.sources.push(s); return s; }
+  function filtre(type, freq, q) { var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7; return f; }
+  function gain(val) { var g = ctx.createGain(); g.gain.value = val; return g; }
+  function chaine() { for (var i = 0; i < arguments.length - 1; i++) arguments[i].connect(arguments[i + 1]); }
+  function lfo(freq, profondeur, param, v) { var o = ctx.createOscillator(); o.frequency.value = freq; var g = gain(profondeur); o.connect(g); g.connect(param); o.start(); v.sources.push(o); }
+  function sinus(freq, v, desaccord) { var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq; o.detune.value = desaccord || 0; o.start(); v.sources.push(o); return o; }
+
+  var FABRIQUES = {
+    'a-vagues': function (v) {
+      var lp = filtre('lowpass', 520, 0.5), g1 = gain(0.45);
+      chaine(source('brun', v), lp, g1, v.sortie);
+      lfo(0.1, 0.33, g1.gain, v); lfo(0.1, 340, lp.frequency, v); lfo(0.037, 0.1, g1.gain, v);
+      var g2 = gain(0.035);
+      chaine(source('blanc', v), filtre('highpass', 2500), g2, v.sortie);
+      lfo(0.1, 0.03, g2.gain, v);
+    },
+    'a-pluie': function (v) {
+      chaine(source('blanc', v), filtre('highpass', 1500), filtre('lowpass', 8000), gain(0.16), v.sortie);
+      chaine(source('rose', v), filtre('bandpass', 500, 0.7), gain(0.2), v.sortie);
+      v.minuteurs.push(setInterval(function () {
+        if (Math.random() > 0.55) return;
+        var t = ctx.currentTime + Math.random() * 0.08, o = ctx.createOscillator(), g = gain(0);
+        o.frequency.value = 1800 + Math.random() * 3200;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.02 + Math.random() * 0.03, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+        o.connect(g);
+        if (ctx.createStereoPanner) { var pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 2 - 1; g.connect(pan); pan.connect(v.sortie); }
+        else g.connect(v.sortie);
+        o.start(t); o.stop(t + 0.07);
+      }, 70));
+    },
+    'a-vent': function (v) {
+      var bp = filtre('bandpass', 420, 1.8), g1 = gain(0.9);
+      chaine(source('rose', v), bp, g1, v.sortie);
+      lfo(0.06, 170, bp.frequency, v); lfo(0.17, 70, bp.frequency, v); lfo(0.09, 0.4, g1.gain, v);
+      chaine(source('brun', v), filtre('lowpass', 220), gain(0.25), v.sortie);
+    },
+    'a-nappe': function (v) {
+      var lp = filtre('lowpass', 1200, 0.5);
+      lp.connect(v.sortie);
+      [110, 164.81, 220, 277.18, 329.63].forEach(function (f, i) {
+        var g = gain(0.07);
+        sinus(f, v, -4).connect(g); sinus(f, v, 4).connect(g);
+        g.connect(lp);
+        lfo(0.05 + i * 0.021, 0.045, g.gain, v);
+      });
+    },
+    'a-carillon': function (v) {
+      var gamme = [392, 440, 523.25, 587.33, 659.25, 783.99];
+      var echo = ctx.createDelay(1), retour = gain(0.35);
+      echo.delayTime.value = 0.38;
+      chaine(echo, retour, echo);
+      echo.connect(v.sortie);
+      function note() {
+        var t = ctx.currentTime + 0.05, f = gamme[Math.floor(Math.random() * gamme.length)], g = gain(0);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
+        var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = gain(0.2);
+        o1.frequency.value = f; o2.frequency.value = f * 2;
+        o1.connect(g); chaine(o2, g2, g);
+        g.connect(v.sortie); g.connect(echo);
+        o1.start(t); o2.start(t); o1.stop(t + 3.1); o2.stop(t + 3.1);
+        v.minuteurs.push(setTimeout(note, 1400 + Math.random() * 2600));
+      }
+      note();
+    },
+    'a-souffle': function (v) {
+      var bp = filtre('bandpass', 300, 0.9), g = gain(0.03), t0 = ctx.currentTime + 0.3, prochain = 0;
+      chaine(source('rose', v), bp, g, v.sortie);
+      var fond = gain(0.05);
+      sinus(110, v).connect(fond); sinus(164.81, v).connect(fond);
+      fond.connect(v.sortie);
+      function programmer() {
+        while (t0 + prochain * 10 < ctx.currentTime + 25) {
+          var t = t0 + prochain * 10;
+          g.gain.setValueAtTime(0.03, t); g.gain.linearRampToValueAtTime(0.75, t + 4); g.gain.linearRampToValueAtTime(0.03, t + 10);
+          bp.frequency.setValueAtTime(300, t); bp.frequency.linearRampToValueAtTime(900, t + 4); bp.frequency.linearRampToValueAtTime(300, t + 10);
+          prochain++;
+        }
+      }
+      programmer();
+      v.minuteurs.push(setInterval(programmer, 5000));
+      souffleT0 = t0;
+      v.fin = function () { souffleT0 = null; };
+    }
+  };
+
+  /* ---------- B : boucles enregistrées, enchaînées en fondu ---------- */
+  var tampons = {};
+  function charger(nom) {
+    if (tampons[nom]) return Promise.resolve(tampons[nom]);
+    return fetch('sons-envie/' + nom + '.mp3').then(function (r) {
+      if (!r.ok) throw new Error('fichier');
+      return r.arrayBuffer();
+    }).then(function (ab) {
+      return new Promise(function (ok, ko) { ctx.decodeAudioData(ab, ok, ko); });
+    }).then(function (buf) { tampons[nom] = buf; return buf; });
+  }
+  var MONTEE = new Float32Array(64), DESCENTE = new Float32Array(64);
+  for (var n = 0; n < 64; n++) { MONTEE[n] = Math.sin(n / 63 * Math.PI / 2); DESCENTE[n] = Math.cos(n / 63 * Math.PI / 2); }
+  function boucle(buf, v) {
+    var X = 2.5;
+    function lancer(debut) {
+      if (v.arretee) return;
+      var s = ctx.createBufferSource(), g = gain(0), fin = debut + buf.duration;
+      s.buffer = buf;
+      g.gain.setValueCurveAtTime(MONTEE, debut, X);
+      g.gain.setValueCurveAtTime(DESCENTE, fin - X, X);
+      chaine(s, g, v.sortie);
+      s.start(debut);
+      v.sources.push(s);
+      v.minuteurs.push(setTimeout(function () { lancer(fin - X); }, (fin - X - ctx.currentTime - 1) * 1000));
+    }
+    lancer(ctx.currentTime + 0.05);
+  }
+
+  /* ---------- Une seule voix à la fois ---------- */
+  function nouvelleVoix(id) {
+    var v = { id: id, sources: [], minuteurs: [], sortie: gain(0), arretee: false, fin: null, element: null };
+    v.sortie.connect(master);
+    v.sortie.gain.setValueAtTime(0, ctx.currentTime);
+    v.sortie.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.6);
+    return v;
+  }
+  function arreter() {
+    jeton++;
+    var v = voix;
+    voix = null;
+    if (v) {
+      v.arretee = true;
+      v.minuteurs.forEach(function (m) { clearTimeout(m); clearInterval(m); });
+      if (v.fin) v.fin();
+      if (v.element) v.element.pause();
+      var t = ctx.currentTime;
+      v.sortie.gain.cancelScheduledValues(t);
+      v.sortie.gain.setValueAtTime(v.sortie.gain.value, t);
+      v.sortie.gain.linearRampToValueAtTime(0, t + 0.4);
+      setTimeout(function () {
+        v.sources.forEach(function (s) { try { s.stop(); } catch (e) { /* déjà arrêtée */ } });
+        v.sortie.disconnect();
+      }, 600);
+    }
+    afficher(null);
+  }
+  function afficher(id, message) {
+    document.querySelectorAll('.jouer').forEach(function (b) {
+      var actif = b.dataset.son === id;
+      b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+      b.textContent = actif ? 'Arrêter' : 'Écouter';
+      b.classList.remove('charge');
+    });
+    etat.textContent = message || (id ? 'En cours : ' + NOMS[id] + '.' : 'Aucun son en cours.');
+    stopBtn.disabled = !id;
+  }
+  function jouer(id, bouton) {
+    try { pret(); } catch (e) { etat.textContent = 'Ce navigateur ne sait pas produire de son dans une page.'; return; }
+    if (voix && voix.id === id) { arreter(); return; }
+    arreter();
+    var moi = ++jeton;
+    if (FABRIQUES[id]) {
+      voix = nouvelleVoix(id);
+      FABRIQUES[id](voix);
+      afficher(id);
+      return;
+    }
+    var nom = id.slice(2);
+    bouton.classList.add('charge');
+    etat.textContent = 'Chargement de ' + NOMS[id] + '…';
+    charger(nom).then(function (buf) {
+      if (moi !== jeton) return;
+      voix = nouvelleVoix(id);
+      boucle(buf, voix);
+      afficher(id);
+    }).catch(function () {
+      if (moi !== jeton) return;
+      // Page ouverte depuis un fichier local : fetch est refusé, on se rabat sur une balise audio.
+      var a = new Audio('sons-envie/' + nom + '.mp3');
+      a.loop = true;
+      a.volume = Number(volume.value);
+      voix = nouvelleVoix(id);
+      voix.element = a;
+      a.play().then(function () { if (moi === jeton) afficher(id); }).catch(function () {
+        if (moi !== jeton) return;
+        arreter();
+        etat.textContent = 'Impossible de lire ' + NOMS[id] + ' : le fichier son n\'a pas pu être chargé.';
+      });
+    });
+  }
+  document.querySelectorAll('.jouer').forEach(function (b) { b.addEventListener('click', function () { jouer(b.dataset.son, b); }); });
+  stopBtn.addEventListener('click', function () { if (ctx) arreter(); });
+  volume.addEventListener('input', function () {
+    if (master) master.gain.setTargetAtTime(Number(volume.value), ctx.currentTime, 0.05);
+    if (voix && voix.element) voix.element.volume = Number(volume.value);
+  });
+
+  /* Le cercle lit l'horloge du son : image et son ne peuvent pas se décaler. */
+  function image() {
+    if (souffleT0 !== null && ctx) {
+      var t = ctx.currentTime - souffleT0;
+      if (t >= 0) {
+        var p = t % 10, inspire = p < 4, x = inspire ? p / 4 : 1 - (p - 4) / 6;
+        if (!calme) rond.style.transform = 'scale(' + (0.45 + 0.55 * x).toFixed(3) + ')';
+        consigne.textContent = inspire ? 'Inspirez…' : 'Soufflez doucement…';
+      }
+    } else if (consigne.dataset.repos !== '1') {
+      rond.style.transform = '';
+      consigne.textContent = 'Lancez le son : le cercle le suit.';
+    }
+    consigne.dataset.repos = souffleT0 === null ? '1' : '0';
+    requestAnimationFrame(image);
+  }
+  requestAnimationFrame(image);
+
+  /* ---------- Mes choix ---------- */
+  var sortie = document.getElementById('sortie');
+  function coche(nom) { var r = document.querySelector('input[name="' + nom + '"]:checked'); return r ? r.value : 'pas encore choisi'; }
+  function gardes(ids) {
+    var l = ids.map(function (i) { return document.getElementById(i); }).filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
+    return l.length ? l.join(', ') : 'aucun';
+  }
+  function resume() {
+    var r = document.getElementById('remarques').value.trim();
+    sortie.value = [
+      'Sons pour laisser passer l\'envie : mes choix',
+      '',
+      'Vagues : ' + coche('vagues'),
+      'Pluie : ' + coche('pluie'),
+      'Vent : ' + coche('vent'),
+      'Sons fabriqués à garder : ' + gardes(['garder-souffle', 'garder-nappe', 'garder-carillon']),
+      'Sons enregistrés à garder : ' + gardes(['garder-ruisseau', 'garder-oiseaux', 'garder-feu']),
+      'Source pour l\'app : ' + coche('verdict'),
+      'Écouté sur : ' + gardes(['sur-tel', 'sur-ecouteurs', 'sur-ordi']),
+      'Remarques : ' + (r || 'aucune')
+    ].join('\n');
+  }
+  document.addEventListener('input', resume);
+  resume();
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    resume();
+    function fait() { copier.textContent = 'Copié'; setTimeout(function () { copier.textContent = 'Copier mes choix'; }, 2000); }
+    function secours() { sortie.focus(); sortie.select(); copier.textContent = 'Texte sélectionné : copiez-le'; }
+    try { navigator.clipboard.writeText(sortie.value).then(fait, secours); } catch (e) { secours(); }
+  });
+})();
+</script>
+</body>
+</html>
