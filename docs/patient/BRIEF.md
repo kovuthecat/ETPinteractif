@@ -399,7 +399,152 @@ facultatif ; « Surfer sur l'envie » à approfondir. Détail, reports et refus 
 `docs/decisions/2026-12-11-app-patient-idees-transposees-de-kwit.md` (elle seule fait foi).
 
 Maquette du plan P12 (ouverture, Mon parcours, favoris) : https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW
-· source `design/maquettes/premier-lancement.html` · choix de Thibault : pas encore faits.
+· source `design/maquettes/premier-lancement.html` · choix de Thibault : faits le 2026-12-13 (arrêt
+de la vague 2 du plan P12) ; texte recopié depuis la maquette : `docs/patient/choix-maquettes-p12.md`
+(commit `a10c317`). Planche par planche : **1**, B (cinq écrans), « Précédent » et « Suivant » en
+bas, après « Tout effacer » la présentation revient (l'appareil est comme neuf), « Revoir la
+présentation » en bas d'« À propos » — remarque : « remplacer « idées de mort » par « idées
+noires » » · **2**, A (la présentation se termine sur « Où en êtes-vous ? ») · **3**, A (une carte
+sur Aujourd'hui avec les trois pas), une ligne « Mes premiers pas » au-dessus du défi dans Mon
+parcours, la carte quitte Aujourd'hui quand la personne la range · **4**, A (carnet résumé juste sous
+le repère de l'objectif), en carte avec le chiffre des sept derniers jours et « Noter » · **5**, A
+(retour d'où l'on vient, avec « C'est noté ») · **6**, A (tendances, puis « Noter », puis
+l'historique) · **7**, C (étoile sur la carte et dans la barre), c (en mode envie, en tête, juste
+sous le curseur), « Une fois : un favori quitte « Pour vous » », avec une remarque et une question
+(bloc « Favoris », ci-dessous). Planches 1 à 3 écrites pour le code dans
+`docs/patient/premier-lancement.md`, §G « Forme arrêtée » ; planches 4 à 7 ci-dessous.
+
+Maquette du plan P12 (animations à reprendre, style des illustrations) :
+https://claude.ai/artifact/FcVnqv3QDjvn4we27JMKv2 · source `design/maquettes/animations-illustrations.html`
+(lien pris au bilan de `plans/P12/S5.md`) · choix de Thibault : faits le 2026-12-13 (arrêt de la
+vague 2 du plan P12), même texte recopié (`docs/patient/choix-maquettes-p12.md`). Planche 1 : dix
+animations cochées « à reprendre » sur 33 ; planche 2 : les quatre propositions prises ; planche 3 :
+A sur les trois questions ; planche 4 : A (SVG en aplats doux), sur la fiche et en vignette, animée,
+une par section ; planche 5 : aucune correction. Écrits pour le code dans les blocs « Animations à
+reprendre » et « Illustrations », ci-dessous.
+
+Les quatre blocs qui suivent se codent tels quels. Les mots que la maquette montrait sur les
+variantes retenues, marqués « texte provisoire » sur la planche, sont repris mot pour mot (choisis
+sans remarque) et notés **(mot de la maquette)** : ils se jugent à l'écran, en fin de plan (S18).
+
+**En attente (P12)** — rien de ceci ne se tranche par défaut :
+1. **Favori et « Pour vous » : lequel des deux garde l'outil** — le choix coché et la remarque disent
+   l'inverse l'un de l'autre (bloc « Favoris »). **Bloque S10** sur ce point ; question posée
+   (`plans/P12/S7.question.md`).
+2. **A1 coché sans défaut ni remarque transmis** : rien ne dit ce qui gêne dans A1 (bloc
+   « Animations à reprendre »). **Bloque S15 pour A1 seulement.**
+3. **Des remarques qui portent sur le dessin, pas sur le mouvement** (A3, B1, B3, D1, D3, F4, F6, F7 :
+   « la jauge ressemble à une cigarette », « le cerveau ne ressemble pas à un cerveau », « silhouette
+   du corps à refaire », « le patch ressemble à un pansement »…). La fiche de S15 exclut « les dessins
+   eux-mêmes hors ce que la reprise d'un mouvement exige ». À arbitrer par l'orchestrateur avant S15
+   (étendre la reprise au dessin, ou garder ces remarques pour plus tard). **Bloque S15 sur ces
+   remarques.**
+4. **Les défauts cochés** (rythme · fluidité · sens) de chaque animation **ne sont pas dans le texte
+   recopié**, seulement les remarques. S15 reprend d'après la remarque ; ne bloque pas, sauf A1
+   (point 2).
+
+*Mon parcours allégé* (planches 4 à 6 ; codé par S9) :
+- **Ordre des blocs de la racine** (planche 4, A), de haut en bas : Mon profil · Mes données ;
+  « Changer d'objectif › » ; le repère de l'objectif (date, chiffres) ; **l'entrée « Mon carnet de
+  suivi »** (neuve) ; **la ligne « Mes premiers pas › »** (neuve, codée par S14) ; le défi ; le niveau
+  et le compagnon ; les envies traversées et « Mes victoires » ; « Ce que je veux voir en ouvrant
+  l'app » (repères à épingler) ; « Ce que j'ai remarqué » (s'il y a des phrases) ; « À propos ». Le
+  carnet entier quitte la racine pour son écran. Revers accepté : le défi et le niveau descendent
+  d'une carte ; pour qui a arrêté, le chiffre des cigarettes notées est la deuxième chose vue.
+- **L'entrée vers le carnet : une carte** (planche 4, sous-question) — le titre « Mon carnet de
+  suivi », le nombre de cigarettes notées sur les sept derniers jours (dès une seule), dessous
+  « consommations notées ces 7 derniers jours » (mot de la maquette), puis « + Noter une cigarette »
+  (ouvre l'écran « Noter une cigarette ») et « Voir mon carnet › » (ouvre l'écran du carnet). Sans
+  aucune cigarette notée : « Aucune cigarette notée ces 7 derniers jours. » (mot de la maquette).
+- **« Noter une cigarette », un écran à part** (planche 5) : le bouton d'Aujourd'hui l'ouvre
+  directement, de même que « Noter » du carnet et de l'entrée ci-dessus. L'écran : « ← Retour »
+  (ramène d'où l'on vient, sans rien noter), le titre « Noter une cigarette », la saisie du carnet
+  préremplie à maintenant (date et heure, contexte, ressenti), « + Ajouter » et « ✕ Annuler », la
+  mention de confidentialité. **Ce qui suit « Ajouter »** (A) : retour d'où l'on vient, avec une
+  ligne « C'est noté : la cigarette est dans votre carnet. » (mot de la maquette) qui vit le temps de
+  l'écran ; depuis le carnet, retour au carnet, l'entrée neuve en tête de l'historique. Pour qui a
+  arrêté, la phrase après un écart (texte validé, au plus une fois par jour) arrive sur l'écran
+  d'arrivée, avec « Lire « Un écart après l'arrêt » › ». Rien ne change à ce qui est gardé. Revers
+  accepté : la phrase après un écart se remarque moins parmi les cartes de l'écran d'arrivée.
+- **« Mon carnet de suivi », un écran à part** (planche 6, A, l'ordre d'aujourd'hui) : « ← Retour »,
+  le titre, la phrase du carnet, la mention de confidentialité, les tendances des sept derniers
+  jours, « + Noter une cigarette » (ouvre l'écran ci-dessus), l'en-tête « Historique » avec
+  « Effacer le carnet » (qui demande confirmation, comme aujourd'hui), puis les entrées. « Ouvrir mon
+  carnet » (outil « Une semaine d'observation ») y mène. Textes : ceux du code.
+- **Rappel — « Modifier » se fait sur place, dans le carnet** (acquis) : le crayon d'une entrée ouvre
+  le formulaire sous elle, sans quitter l'écran (« Modifier l'entrée », les trois champs,
+  « + Enregistrer », « ✕ Annuler ») ; une seule entrée ouverte à la fois.
+- Remarques sur les planches 4 à 6 : aucune.
+
+*Favoris* (planche 7 ; codé par S10) :
+- **Où se marque un favori : les deux** (C) — une étoile sur la carte de l'outil, dans l'écran d'une
+  situation, à côté du titre ; et une étoile dans la barre de l'outil ouvert (« ‹ Retour », le titre,
+  l'étoile). Étoile vide : « Ajouter aux favoris » ; pleine : « Retirer des favoris ». Les deux
+  étoiles disent toujours la même chose. Revers accepté : dans la barre, à 360 px, un titre long se
+  termine par « … ». Marquer un favori ne compte pas comme un outil essayé (acquis).
+- **La liste, hors envie** : sous le titre « Agir face à une situation », au-dessus de « Quelle
+  situation vous donne le plus envie de fumer ? », un bloc « Mes favoris », une ligne par favori dans
+  l'ordre où ils ont été marqués ; l'étoile pleine de la ligne le retire ; sans aucun favori, rien ne
+  s'affiche à cette place. Un favori ouvre l'outil directement, comme « Pour vous » ; « Retour »
+  ramène à la racine. Les favoris sont gardés sur le téléphone, sauvegardés, restaurés et effacés
+  avec le reste.
+- **En mode envie** (arrivée par « J'ai une envie de fumer ») : **c**, les favoris **en tête, juste
+  sous le curseur**, dépliés, avant « Pour vous » (replié en une ligne, comme aujourd'hui) et avant
+  le titre et les situations. Revers accepté : la racine n'a plus le même ordre en envie et hors
+  envie ; les situations passent sous le pli dès deux favoris avec une raison affichée.
+- **Doublon avec « Pour vous » — en attente** (point 1 ci-dessus). Choix coché : « Une fois : un
+  favori quitte « Pour vous » ». Remarque de Thibault, citée : « un favori n'apparaît pas dans les
+  favoris s'il est déjà dans « Pour vous » ». Les deux disent « une fois », mais pas dans la même
+  liste. S10 ne code pas ce point avant la réponse.
+- **Question de Thibault**, citée : « qu'est-ce qui alimente « Pour vous » ? » — **ce que fait le code
+  aujourd'hui** : « Pour vous », en tête de Mes outils, montre les outils liés à une observation
+  tirée des réponses aux questionnaires de « Se comprendre » (CDS-12, Horn, Q-MAT), qu'ils soient
+  passés en entier ou répondus une question à la fois ; jamais d'un score
+  (`observations` et `outilsMisEnAvant`, `src/patient/tests/moteur.ts` ; filtre dans
+  `src/patient/situations/PatientSituations.tsx`). Sans réponse, il est vide. Il ne lit ni le
+  carnet ni les outils déjà faits.
+
+*Animations à reprendre* (maquette de S5, planches 1 à 3 ; codé par S15). Treize lignes : les dix
+cochées en planche 1, plus F3, « Respirer » et le « 4D », repris par leur proposition de planche 2.
+Les dessins des dossiers vivent dans `src/patient/dossiers/illustrations/` — images clés dans
+`illustrations.module.css`, dessins dans `pourquoiSiDur.tsx` (A), `nicotineEtFumee.tsx` (B),
+`risquesEtBenefices.tsx` (D), `fauxPasEtRechute.tsx` (F). Défaut coché : absent du texte recopié
+pour toutes (En attente, point 4). Remarques citées telles que recopiées.
+
+| Code | Animation (écran) | Fichier, images clés | Remarque de Thibault | Proposition retenue |
+| --- | --- | --- | --- | --- |
+| A1 | « Ce n'est pas une question de volonté » (« Pourquoi c'est si dur », écran 1) | `pourquoiSiDur.tsx` · `psdA1B1` à `psdA1B3` | aucune transmise — En attente, point 2 | — |
+| A3 | « Le corps réclame : le manque » (écran 3) | `pourquoiSiDur.tsx` · `psdA3Jauge`, `psdA3P1` à `psdA3P4`, `psdA3Main` | « la jauge ressemble à une cigarette, icône rose en dernier pas clair » | — |
+| B1 | « Deux rôles différents » (« Nicotine et fumée », écran 1) | `nicotineEtFumee.tsx` · `nefB1Cle`, `nefB1Nuage` | « le cerveau ne ressemble pas à un cerveau ; effet délétère de la fumée sur le cœur pas compris » | — |
+| B3 | « La nicotine n'est pas anodine pour autant » (écran 3) | `nicotineEtFumee.tsx` · `nefB3Cle`, `nefB3Coeur`, `nefB3Battements`, `nefB3Boite`, `nefB3Couvercle` | « boîte qui se ferme et se range pas comprise » | — |
+| B4 | « Pourquoi la cigarette accroche autant » (écran 4) | `nicotineEtFumee.tsx` · `nefB4Cle`, `nefB4Neuve` | « serrures à étapes croissantes à illustrer » | **oui** : les clés descendent jusqu'aux serrures (deux salves plus lentes, la nouvelle serrure au même moment, image finale inchangée ; images clés `propB4Cle` de la planche 2) |
+| D1 | « Ce que fait le tabac » (« Ce que l'arrêt répare », écran 1) | `risquesEtBenefices.tsx` · `rebD1Poumons`, `rebD1Vaisseaux`, `rebD1Coeur` | « silhouette du corps à refaire » (D1 et D3) | — |
+| D3 | « Il n'est jamais trop tard » (écran 2) | `risquesEtBenefices.tsx` · `rebD3Poumons`, `rebD3Coeur` | « silhouette du corps à refaire » (D1 et D3) | — |
+| F3 | « Repartir tout de suite » (« Un écart, et après ? », écran 4) | `fauxPasEtRechute.tsx` · `fprF3Marcheur` | — (non cochée en planche 1) | **oui** : elle trébuche, se rattrape, repart (même durée, même fin ; images clés `propF3` de la planche 2) |
+| F4 | « Garder son traitement » (écran 5) | `fauxPasEtRechute.tsx` · `fprF4Flamme`, `fprF4Bulle` | « le patch ressemble à un pansement » | — |
+| F6 | « Plusieurs tentatives » (écran 7) | `fauxPasEtRechute.tsx` · `fprF6S1` à `fprF6S3` | « les chemins ressemblent à des cigarettes ; les pierres dans un sac pas claires » | — |
+| F7 | « De l'aide, tout de suite » (écran 8) | `fauxPasEtRechute.tsx` · `fprF7Main` | « la main pas comprise » | — |
+| Respirer | « Respirer pour redescendre » : le cercle guidé (Mes outils) | `src/components/RespirationGuidee.tsx` (transition du cercle) — **partagé avec la consultation** | — | **oui** : il ralentit en fin de souffle (courbe `ease-in-out` au lieu de `linear` ; durées, tailles et rythmes inchangés) ; dans l'app seulement |
+| 4D | « 4D » : le cercle de « Se détendre » (Mes outils, « Laisser passer la vague — les 4D ») | `src/features/tabac/boite-a-outils/VagueCraving.module.css` (`etp-breathe-outil`) — **partagé avec la consultation** | — | **oui** : un cercle un tiers plus grand, même mouvement et même durée (10 s), et sous lui le mot de la phase (« Inspirez… », « Expirez… », repris de « Respirer ») à la place de la consigne fixe ; dans l'app seulement |
+
+**Sous « réduire les animations »** (planche 3, A sur les trois questions) : le cercle du « 4D »
+immobile, et les mots « Inspirez… / Expirez… » qui alternent toutes les 5 s ; le cercle de
+« Respirer » immobile, les mots « Inspirez… / Expirez… » guident seuls (plus de saut de taille à
+chaque phase) ; le point de la vague du « 4D » continue d'avancer (c'est le décompte de l'exercice).
+Les dessins des dossiers et le compagnon gardent leur règle (image finale fixe). Remarques sur les
+planches 2 et 3 : aucune.
+
+*Illustrations* (maquette de S5, planches 4 et 5 ; codé par S11 et S12) :
+- **Style : A, SVG en aplats doux**, le style des dossiers (surfaces pleines, sans contour ni
+  dégradé, teintes de l'app).
+- **Où** : sur l'écran de la fiche **et en vignette dans la liste** des fiches (sous-question 1).
+- **Mouvement** : **animée, d'un mouvement léger** (comme les dossiers, cycle de 9 s) (sous-question
+  2) ; sous « réduire les animations », une image fixe qui dit la même chose (règle des dossiers).
+- **« Bien utiliser mes substituts »** : **une illustration par section, six** (sous-question 3).
+- **Les treize sujets** (planche 5) : **aucune correction** ; les idées de la planche 5 valent telles
+  quelles.
+- **Images (PNG)** : non retenues ; aucune image à fournir, rien à déposer dans
+  `public/illustrations/tabac/`. S11 et S12 dessinent en SVG.
 
 ## Points ouverts
 

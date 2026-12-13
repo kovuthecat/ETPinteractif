@@ -1,11 +1,18 @@
 # Premier lancement — doc d'autorité : la présentation de l'app, et « comment débuter » selon l'objectif
 
-> **Statut : à relire (G1).** Rien de ce doc ne part au code avant ta relecture : S14 recopie ces
-> mots, il n'en écrit aucun. Tes réponses arrivent à l'arrêt de la vague 2 (liste complète au §E) ;
-> S7 les reporte ici, en « Décisions tranchées », puis dans chaque section.
+> **Statut : validé (G1, 2026-12-13)** (arrêt de la vague 2 du plan P12). Les treize arbitrages sont
+> tranchés — toutes les recommandations retenues (`docs/patient/arbitrages-tranches-p12.md`) — et la
+> forme est choisie sur la maquette (`docs/patient/choix-maquettes-p12.md`) : réponses au §D
+> (« Décisions tranchées »), reportées dans les sections ; forme codable au §G (« Forme arrêtée »).
+> Seule la présentation en cinq écrans reste ; la version en trois écrans et les variantes non
+> retenues sont retirées. Ce qui reste ouvert est juste en dessous (« En attente »), avec la session
+> qu'il bloque. Une phrase marquée **« à revalider »** a été réécrite en S7 à la demande de la
+> relecture, dans les limites de sa source : elle repasse sous tes yeux avant d'être codée. S14
+> recopie ces mots, il n'en écrit aucun.
 >
-> Rédigé le 2026-12-13 (plan P12, session S6). Étape 4 du circuit `recherche-preuve-etp` : la preuve
-> est déposée (P12/S3), ce doc la cite sans la retoucher.
+> Rédigé le 2026-12-13 (plan P12, session S6) ; réponses G1 et choix de maquette intégrés le même
+> jour (P12/S7). Étape 4 du circuit `recherche-preuve-etp` : la preuve est déposée (P12/S3), ce doc
+> la cite sans la retoucher.
 >
 > **Sources** : rapport OpenEvidence `docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-premiers-pas.md`
 > (« OE », complet, une requête, prompt à côté : `…-prompt-openevidence-app-patient-premiers-pas.md`) ·
@@ -22,21 +29,59 @@
 > le préfixe SD évite la confusion avec la gate G1. **Les sources françaises priment sur le rapport
 > quand elles divergent** ; chaque divergence est dite là où elle joue. **sans source** = phrase de
 > présentation ou d'interface, qui n'avance aucun fait de santé. Toute phrase entre guillemets
-> destinée à l'app est **proposée**, non validée.
+> destinée à l'app est du **texte validé** (G1 du 2026-12-13) : elle se recopie mot pour mot, sauf
+> mention **« à revalider »** (réécrite en S7, voir le statut).
 >
 > Ce doc décide **les mots, écran par écran**. La forme (cartes ou plein écran, boutons, place des
-> blocs) se décide sur la maquette de S4 (https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW) : les
-> textes sont écrits pour tenir dans chacune de ses variantes.
+> blocs) est choisie sur la maquette de S4 (https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW) le
+> 2026-12-13 : §G.
+
+## En attente
+
+Ce que l'arrêt de la vague 2 n'a pas tranché, ou ce que la forme choisie ne loge pas. Rien de ceci ne
+se tranche par défaut ; chaque point dit ce qu'il bloque.
+
+1. **Où s'affichent l'entrée et le texte des pas, sur la carte d'Aujourd'hui** (§B, forme A de la
+   planche 3). La carte dessinée et choisie ne montre que le titre « Pour bien commencer », le
+   **titre** de chaque pas et le nom de son écran cible ; ni la phrase d'entrée de l'objectif, ni le
+   **texte** des pas (une à deux phrases chacun). Ces textes ont été écrits « pour l'écran de la
+   variante B, et la carte s'il y a la place » ; la variante B n'est pas retenue, et quatre des
+   arbitrages tranchés portent justement sur ces textes (n° 4, 8, 11, 12). Sans réponse, ils ne
+   s'afficheraient nulle part. Le texte n'est pas raccourci ici. Issues possibles, à trancher :
+   - (i) l'entrée sous le titre de la carte, et le texte de chaque pas sous son titre, toujours
+     visibles — la carte s'allonge (la maquette mesurait déjà, juste après le choix, deux pas sur
+     trois dans le premier écran) ;
+   - (ii) l'entrée sous le titre de la carte ; le texte d'un pas s'ouvre sous son titre au toucher,
+     avec dessous le lien vers l'écran cible ;
+   - (iii) une autre forme, à dessiner.
+
+   **Bloque S14** (« comment débuter »). Ne bloque pas la présentation.
+2. **Le dernier écran de la présentation rouverte depuis « À propos »** (§A, §G). Rouverte, elle porte
+   « Fermer » en haut (maquette, planche 1, « ce n'est plus la première fois ») ; l'écran « Où en
+   êtes-vous ? » n'y est pas, par lecture de la planche 2, qui demande où la question est posée « la
+   première fois » — lecture à confirmer avec le point suivant. Le bouton en bas de l'écran 5, dans ce
+   cas, n'est dessiné nulle part. Issues : (i) « Fermer » aussi en bas de l'écran 5 ; (ii)
+   « Terminer » ; (iii) rouverte, la présentation garde l'écran de l'objectif. **Bloque S14 sur ce
+   seul point.**
+3. **« Idées noires » ailleurs que dans la présentation** (H1, §A). La remarque de la planche 1
+   remplace « idées de mort » par « idées noires » dans la présentation (H1, **à revalider**). La même
+   phrase vit dans « Le point du jour » (`lignesAide`, `src/patient/pointDuJour/etatPointDuJour.ts`,
+   et son test) et dans « À propos » ; la remarque ne dit pas si elle vaut aussi là. Tant que ce n'est
+   pas dit, ces écrans gardent leur texte. **Ne bloque aucune session du plan** (S14 code H1 avec
+   « idées noires » dans la présentation seule). Point clinique signalé à la relecture : le 3114 est
+   le numéro national de prévention du suicide ; « idées noires » est plus large et plus flou
+   qu'« idées de mort » (relevé des numéros d'aide du 2026-12-11) — à confirmer en clinicien.
 
 ## En trois lignes
 
-- **La présentation** existe en deux longueurs (trois écrans, cinq écrans), avec les mêmes idées :
-  ce qu'est l'app et ce qu'elle n'est pas, ses quatre espaces, « rien ne quitte votre téléphone »,
-  les numéros d'aide. Aucune promesse de résultat.
+- **La présentation** a cinq écrans, puis l'écran « Où en êtes-vous ? » (§A) : ce qu'est l'app et ce
+  qui a fait ses preuves, les deux gestes, Comprendre et Mon parcours, « rien ne quitte votre
+  téléphone », les numéros d'aide. Aucune promesse de résultat.
 - **« Comment débuter »** donne, pour chaque objectif, une phrase d'entrée et trois premiers pas, chacun
-  menant à un écran qui existe déjà et portant sa source. Les textes sont neufs : aucun libellé de défi
-  n'est recopié.
-- **Treize arbitrages** (§D) attendent ta réponse, et **cinq choses** sont à rendre à cet arrêt (§E).
+  menant à un écran qui existe déjà et portant sa source, sur une carte d'Aujourd'hui. Les textes sont
+  neufs : aucun libellé de défi n'est recopié.
+- **Les treize arbitrages** sont tranchés (§D), la forme est arrêtée (§G) ; trois points restent en
+  attente (ci-dessus).
 
 ## Ce qui affaiblit la preuve, à lire avant le reste
 
@@ -98,8 +143,9 @@ main (§F) — le test `controleTextes.ts` ne lit pas ce doc.
 ## A. La présentation (R1)
 
 Ce que la décision demande (fiche S6, §A) : ce qu'est l'app et ce qu'elle n'est pas ; les quatre
-espaces, une phrase chacun ; « rien ne quitte votre téléphone » ; où trouver de l'aide. Deux
-longueurs, pour suivre la maquette quelle que soit la variante choisie (planche 1 de S4).
+espaces, une phrase chacun ; « rien ne quitte votre téléphone » ; où trouver de l'aide. **Longueur
+retenue : cinq écrans** (planche 1 de S4, variante B, choix du 2026-12-13), suivis de l'écran « Où en
+êtes-vous ? » (planche 2, A). La version en trois écrans est retirée.
 
 ### Ce que disent les sources
 
@@ -126,87 +172,69 @@ longueurs, pour suivre la maquette quelle que soit la variante choisie (planche 
   3114).
 - **Aucune source française** ne traite d'un parcours d'accueil (SD §4).
 
-### Les phrases communes aux deux longueurs
+### Les phrases de la présentation
 
-Une phrase n'a qu'un texte, quelle que soit la longueur ; seule sa répartition en écrans change.
-
-| Repère | Phrase proposée | Source |
+| Repère | Phrase validée | Source |
 | --- | --- | --- |
 | P1 | « Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme. » | `A_PROPOS`, phrase 1 (fond) ; OE §4 À dire (« à votre rythme ») |
-| P2 | « Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé. » | OE §4 (ce qu'elle n'est pas) ; `A_PROPOS`, phrase 1 — arbitrage n° 1 |
-| P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — arbitrage n° 1 |
-| E1 | **Aujourd'hui** — « Deux gestes toujours à portée : une envie à traverser, une cigarette à noter. Et ce qui vous est proposé pour la journée. » | sans source (description de l'app) |
+| P2 | « Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé. » | OE §4 (ce qu'elle n'est pas) ; `A_PROPOS`, phrase 1 — tranché n° 1 (a) |
+| P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — tranché n° 1 (a), réduite par la remarque nocebo |
 | E2 | **Comprendre** — « Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe. » | sans source (description de l'app) |
-| E3 | **Mes outils** — « Que faire face à une envie, selon le moment où elle arrive. » | sans source (description de l'app) |
 | E4 | **Mon parcours** — « Votre objectif, votre carnet de suivi, et le chemin déjà fait. » | sans source (description de l'app) |
 | D-a | « Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé. » | `A_PROPOS`, phrase 3 (fond) ; invariant n° 1 de `CLAUDE.md` |
 | D-b | « Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ». » | sans source (écran « Mes données », bloc « Tout effacer », `src/patient/espaces/MesDonnees.tsx`) |
-| H0 | « Besoin d'aide ? » | sans source (intertitre) |
-| H1 | « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » | **texte existant, recopié** de `lignesAide` (numéros vérifiés, relevé du 2026-12-11) ; OE §4 [5] |
+| H1 | « Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » **à revalider** | texte de `lignesAide` (numéros vérifiés, relevé du 2026-12-11 ; OE §4 [5]), un mot changé par la remarque de la planche 1 (« remplacer « idées de mort » par « idées noires » », Thibault, 2026-12-13) — portée et point clinique : En attente, n° 3 |
 | H2 | « Pour parler de votre tabac : Tabac Info Service, 39 89. » | **texte existant, recopié** de `lignesAide` |
 | H3 | « Ces numéros restent dans Mon parcours, « À propos ». » | sans source (`NUMEROS_A_PROPOS`, `aPropos.ts`) |
 
 Les numéros de H1 et H2 sont des liens d'appel, comme dans « À propos » ; ils se recomposent si un
-numéro cesse d'être vérifié (`lignesAide`). E1 nomme les deux gestes sans leurs libellés (« J'ai
-une envie de fumer », « Noter une cigarette ») : la variante longue les montre en boutons dessinés
-(écran 2), la courte n'a pas la place.
+numéro cesse d'être vérifié (`lignesAide`). E1 (Aujourd'hui) et E3 (Mes outils), écrits pour la
+version courte, sont retirés avec elle : l'écran 2 montre ces deux espaces par les gestes eux-mêmes.
+H0 (« Besoin d'aide ? ») l'est aussi : l'écran 5 a son titre.
 
-### Version courte — trois écrans (planche 1, variante A)
+### Les cinq écrans (planche 1, variante B), puis l'écran 6
 
-**Écran 1 sur 3 — « Bienvenue dans Sans filtre »**
-- P1, P2, P3.
-- *Illustration* : celle de la maquette (`p-app`), dans le style choisi sur la maquette de S5.
-
-**Écran 2 sur 3 — « Quatre espaces »**
-- E1, E2, E3, E4, chacune sous le nom de son espace, avec la pastille de couleur de l'onglet.
-
-**Écran 3 sur 3 — « Rien ne quitte votre téléphone »**
-- D-a, D-b ; puis H0, H1, H2.
-- Bouton : « Commencer ».
-
-*Densité* : l'écran 1 porte trois phrases (contre deux sur la maquette), l'écran 3 deux idées (les
-données, l'aide) — c'est le revers déjà dit de la variante A. Si l'écran 1 déborde à 360 × 640, P3
-passe en tête de l'écran 3, avant H0 (arbitrage n° 2).
-
-### Version longue — cinq écrans (planche 1, variante B)
-
-**Écran 1 sur 5 — « Bienvenue dans Sans filtre »**
+**Écran 1 sur 6 — « Bienvenue dans Sans filtre »**
 - P1, P2.
+- *Illustration* : celle de la maquette (`p-app`), dans le style des illustrations retenu sur la
+  maquette de S5 (aplats doux).
 
-**Écran 2 sur 5 — « Quand l'envie arrive »**
+**Écran 2 sur 6 — « Quand l'envie arrive »**
 - Les deux gestes dessinés : « J'ai une envie de fumer », « Noter une cigarette ».
 - « Sur Aujourd'hui, « J'ai une envie de fumer » ouvre Mes outils : dites ce qui se passe, l'app
   propose quoi faire. » [sans source — description de l'app : `ouvrirEnvie`, `src/patient/navigation.ts`]
 - « « Noter une cigarette » la garde dans votre carnet, sans commentaire. » [sans source —
   description de l'app]
 
-**Écran 3 sur 5 — « Comprendre, et suivre son chemin »**
+**Écran 3 sur 6 — « Comprendre, et suivre son chemin »**
 - E2 (sous « Comprendre »), E4 (sous « Mon parcours »).
 
-**Écran 4 sur 5 — « Rien ne quitte votre téléphone »**
+**Écran 4 sur 6 — « Rien ne quitte votre téléphone »**
 - D-a, D-b.
 
-**Écran 5 sur 5 — « Où trouver de l'aide »**
+**Écran 5 sur 6 — « Où trouver de l'aide »**
 - P3 ; puis H1, H2, H3.
-- Bouton : « Commencer ».
+- Bouton : « Suivant » (l'écran « Où en êtes-vous ? » suit, ci-dessous).
 
-*Note* : E1 et E3 ne s'affichent pas en toutes lettres dans la version longue ; l'écran 2 les montre
-par les gestes eux-mêmes. P3 passe sur l'écran de l'aide : la limite de l'app y est dite juste avant
-les aides qui marchent.
+*Note* : P3 est sur l'écran de l'aide : la limite de l'app y est dite juste avant les aides qui
+marchent. L'arbitrage n° 2 (P3 à l'écran 1) visait la version courte, retirée : il est sans objet
+(§D).
 
-### Si la présentation se termine sur « Où en êtes-vous ? » (planche 2, variante A)
+### Le dernier écran : « Où en êtes-vous ? » (planche 2, variante A)
 
-Un écran de plus, en dernier (4 sur 4, ou 6 sur 6) : la carte de l'objectif, **avec ses textes
-actuels, inchangés** (`TITRE_CARTE`, `SOUS_TITRE_CARTE`, `REPONSES`, `PLUS_TARD`,
-`src/patient/objectif/textes.ts`) — aucun mot neuf. Le bouton « Commencer » quitte alors l'écran
-précédent pour « Suivant ». Variante B de la planche 2 : rien à ajouter.
+Un écran de plus, en dernier (**6 sur 6**) : la carte de l'objectif, **avec ses textes actuels,
+inchangés** (`TITRE_CARTE`, `SOUS_TITRE_CARTE`, `REPONSES`, `PLUS_TARD`,
+`src/patient/objectif/textes.ts`) — aucun mot neuf. « Plus tard » y est la sortie de la
+présentation ; un choix d'objectif ouvre sur place sa question de suite (la date, le chiffre du
+moment), comme la carte d'aujourd'hui (planche 2, A).
 
 ### Les mots d'interface (sans source)
 
-- « Précédent », « Suivant », « Commencer » : les mots des dossiers de Comprendre.
-- Revoir la présentation depuis « À propos » (planche 1 de S4, sous-question) : lien « Revoir la
-  présentation » ; en haut de la présentation rouverte, « Fermer ».
-- Compteur d'écran : « 1 sur 3 » (forme de la maquette).
+- « Précédent », « Suivant » : les mots des dossiers de Comprendre.
+- Revoir la présentation depuis « À propos » (planche 1, sous-question, « oui ») : lien « Revoir la
+  présentation » en bas d'« À propos » ; en haut de la présentation rouverte, « Fermer ». Son
+  dernier bouton : En attente, n° 2.
+- Compteur d'écran : « 1 sur 6 » (forme de la maquette ; rouverte : En attente, n° 2).
 
 ### Ce qui ne s'affiche pas
 
@@ -222,13 +250,14 @@ précédent pour « Suivant ». Variante B de la planche 2 : rien à ajouter.
 
 ## B. « Comment débuter » (R2)
 
-Pour chaque objectif : une phrase d'entrée, puis trois premiers pas. Chaque pas a un **titre** (ce
-que montre la carte de la variante A de la planche 3, à la première personne), un **texte** d'une à
-deux phrases (ce que montre l'écran de la variante B, et la carte s'il y a la place), un **écran
-cible** vérifié dans le code, et sa **source**.
+Pour chaque objectif : une phrase d'entrée, puis trois premiers pas, sur une **carte d'Aujourd'hui**
+(planche 3, variante A, retenue ; le parcours plein écran de la variante B est retiré). Chaque pas a
+un **titre** (ce que montre la carte, à la première personne), un **texte** d'une à deux phrases, un
+**écran cible** vérifié dans le code, et sa **source**. Où l'entrée et le texte s'affichent sur la
+carte : **En attente, n° 1** (bloque S14).
 
-Le titre de la carte (variante A) et l'en-tête du parcours (variante B) : « Pour bien commencer »
-[sans source — intertitre ; mot de la maquette, arbitrage n° 13].
+Le titre de la carte, sur Aujourd'hui : « Pour bien commencer » ; la ligne qui la rouvre, dans Mon
+parcours : « Mes premiers pas » [sans source — intertitres ; mots de la maquette, tranché n° 13 (a)].
 
 ### Ce que disent les sources, pour les trois objectifs
 
@@ -251,8 +280,8 @@ source — phrase de présentation ; « à votre rythme » : OE §4 À dire]
 
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
-| 1 | « Choisir le jour où j'arrête » | « Un jour proche donne un repère pour se préparer. Si vous vous sentez prêt dès aujourd'hui, aujourd'hui convient aussi. » | « Mon objectif », ouvert sur « je prépare » | D1 p. 30 (B), « fixer une date d'arrêt » ; SD-G1 (programmer la date à l'avance) ; OE §1 « Choisir une date proche » [13-17] — la seconde phrase : arbitrage n° 4 |
-| 2 | « Prévoir mes aides » | « Les substituts nicotiniques augmentent nettement les chances de réussir, et être accompagné aussi. Un pharmacien ou un médecin vous conseille sur le choix ; Tabac Info Service répond au 39 89. » | Comprendre, « Bien utiliser mes substituts » | OE §1 « Prévoir des substituts » [1-2, 18-19] et « Contacter une aide » [2, 6, 20] ; OE chiffres (« nettement » : affichable sous forme qualitative) ; D1 p. 22, p. 29 — arbitrage n° 11 |
+| 1 | « Choisir le jour où j'arrête » | « Un jour proche donne un repère pour se préparer. Si vous vous sentez prêt dès aujourd'hui, aujourd'hui convient aussi. » | « Mon objectif », ouvert sur « je prépare » | D1 p. 30 (B), « fixer une date d'arrêt » ; SD-G1 (programmer la date à l'avance) ; OE §1 « Choisir une date proche » [13-17] — la seconde phrase : tranché n° 4 (a) |
+| 2 | « Prévoir mes aides » | « Les substituts nicotiniques augmentent nettement les chances de réussir, et être accompagné aussi. Un pharmacien ou un médecin vous conseille sur le choix ; Tabac Info Service répond au 39 89. » | Comprendre, « Bien utiliser mes substituts » | OE §1 « Prévoir des substituts » [1-2, 18-19] et « Contacter une aide » [2, 6, 20] ; OE chiffres (« nettement » : affichable sous forme qualitative) ; D1 p. 22, p. 29 — tranché n° 11 (a) |
 | 3 | « Repérer mes moments difficiles » | « Pensez à deux ou trois moments où l'envie sera sans doute forte, et décidez à l'avance de ce que vous ferez à ce moment-là. » | Mes outils, « Mes plans “SI… ALORS…” » | OE §1 « Repérer ses situations à risque » [20-21] (composante habituelle des thérapies, sans preuve isolée) ; D1 p. 32 (repris en L4 A5) ; SD-G1 (éviter les situations à risque) |
 
 **Cibles, vérifiées dans le code** :
@@ -267,12 +296,12 @@ fait — texte au §C.
 
 **Pourquoi cet ordre** : c'est celui du rapport (date, puis aide, puis situations à risque) ;
 mettre la préparation en tête risque de retarder une tentative qui aurait pu réussir (OE §1 [15-16]).
-Le rapport place substituts et aide « sur le même écran » : le pas 2 les réunit. Arbitrage n° 5.
+Le rapport place substituts et aide « sur le même écran » : le pas 2 les réunit. Tranché n° 5 (a).
 
 **Écartés des trois pas** :
 - *Observer sa consommation une semaine* : facultatif selon le rapport, sans essai (OE §1
   [21]) ; absent de la page de Tabac Info Service lue (SD-G1). Il reste proposé comme défi dans Mon
-  parcours. Arbitrage n° 6.
+  parcours. Tranché n° 6 (a).
 - *Prévenir un proche* : les interventions sur le soutien du partenaire n'ont pas montré d'effet
   (OE §1 [22-24]) ; c'est déjà un défi gardé par décision (L3 G1 n° 12).
 - *Commencer les substituts avant la date* : certitude modérée, essais en services spécialisés
@@ -288,8 +317,8 @@ de réussir. » [OE §5 À dire (« un premier pas que vous êtes presque sûr d
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
 | 1 | « Un premier moment sans cigarette » | « Choisissez un moment où vous fumez d'habitude, le café ou la pause par exemple, et essayez de le passer sans fumer. Prenez-en un que vous êtes presque sûr de tenir. » | Mes outils, « Casser la routine » | OE §2 « Périodes sans fumer » [31, 34] ; OE §5 À dire [21][46] ; D1 p. 37 (la réduction, étape possible) |
-| 2 | « Parler des substituts à un pharmacien » | « Les substituts peuvent s'utiliser pendant qu'on fume encore, et rendent un arrêt plus probable ensuite. Un pharmacien ou un médecin vous conseille sur le choix. » | Comprendre, « Bien utiliser mes substituts » | OE §2 « Substituts pendant la diminution » [26, 31] et puce [29] ; D1 p. 37 (B) (réduction de préférence avec substituts) ; texte validé de L3 (`SUBSTITUTS_EN_FUMANT`, « Fumer avec un patch n'est pas dangereux ») — arbitrage n° 7 |
-| 3 | « Un lieu sans tabac » | « Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. Cela protège aussi vos proches de la fumée. » | Mes outils, « Faire place nette » | OE §2 « Espaces sans tabac » [2, 21] ; Tabac Info Service, « Je protège mon entourage » (page M3 de `comprendre-enrichi.md` §1a, lue par S2, sujet seulement) ; L4 D4 (« votre entourage n'est plus exposé », validé) — la seconde phrase : arbitrage n° 8 |
+| 2 | « Parler des substituts à un pharmacien » | « Les substituts peuvent s'utiliser pendant qu'on fume encore, et rendent un arrêt plus probable ensuite. Un pharmacien ou un médecin vous conseille sur le choix. » | Comprendre, « Bien utiliser mes substituts » | OE §2 « Substituts pendant la diminution » [26, 31] et puce [29] ; D1 p. 37 (B) (réduction de préférence avec substituts) ; texte validé de L3 (`SUBSTITUTS_EN_FUMANT`, « Fumer avec un patch n'est pas dangereux ») — tranché n° 7 (a) |
+| 3 | « Un lieu sans tabac » | « Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. Cela protège aussi vos proches de la fumée. » | Mes outils, « Faire place nette » | OE §2 « Espaces sans tabac » [2, 21] ; Tabac Info Service, « Je protège mon entourage » (page M3 de `comprendre-enrichi.md` §1a, lue par S2, sujet seulement) ; L4 D4 (« votre entourage n'est plus exposé », validé) — la seconde phrase : tranché n° 8 (a) |
 
 **Cibles, vérifiées dans le code** :
 1. `ouvrirOutil(nav, 'outil-routine')` (`outils.ts`, titre « Casser la routine » ; son principe parle
@@ -309,7 +338,7 @@ arrêter ».
 
 **Écartés** : *« Diminuer, c'est déjà la moitié du chemin »* (OE §2, à éviter) ; *une méthode
 présentée comme la meilleure* (OE §2) ; *tout quota chiffré* (L3 §F, `controleTextes.ts`) ; *noter
-ses cigarettes* (arbitrage n° 9).
+ses cigarettes* (tranché n° 9 (a)).
 
 ### B3. « J'ai arrêté »
 
@@ -319,9 +348,9 @@ premières semaines sont les plus difficiles », validé)]
 
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
-| 1 | « Savoir ce qui est normal au début » | « Nervosité, tristesse, sommeil perturbé, faim, mal à se concentrer : ce sont des signes fréquents du manque. Ils sont le plus forts les premiers jours, puis diminuent nettement au fil des semaines. » | Comprendre, dossier « Pourquoi c'est si dur » | OE §3 « Calendrier du manque » [13, 21] et « Informer sur les symptômes » [2, 36] ; D1 p. 31 ; L4 A3 et A4 (liste des signes sans la fatigue, durée sans compte à rebours, validés) — arbitrage n° 10 |
+| 1 | « Savoir ce qui est normal au début » | « Nervosité, tristesse, sommeil perturbé, faim, mal à se concentrer : ce sont des signes fréquents du manque. Ils sont le plus forts les premiers jours, puis diminuent nettement au fil des semaines. » | Comprendre, dossier « Pourquoi c'est si dur » | OE §3 « Calendrier du manque » [13, 21] et « Informer sur les symptômes » [2, 36] ; D1 p. 31 ; L4 A3 et A4 (liste des signes sans la fatigue, durée sans compte à rebours, validés) — tranché n° 10 (a) |
 | 2 | « Garder mes substituts assez longtemps » | « Si vous utilisez des substituts, ne les arrêtez pas trop tôt : un pharmacien ou un médecin vous dit combien de temps les garder. Si le manque est fort sans substitut, il n'est pas trop tard pour en parler à l'un d'eux. » | Comprendre, « Bien utiliser mes substituts », section « Dans le temps » | OE §3 « Substituts » [21, 24] (poursuite recommandée, durée non affichable) ; L4 A3 (« il existe des aides contre eux : un pharmacien ou un médecin peut vous conseiller », validé) |
-| 3 | « Savoir quoi faire si je fume une cigarette » | « Mieux vaut éviter même une seule cigarette. Si elle arrive, ce n'est pas la fin : on repart tout de suite, et les jours tenus restent. » | Mes outils, « Si j'ai un écart — le plan de secours » | OE §3 « Écart » [20-21, 37] ; L4 F2 et F3 (« Un écart n'efface pas le chemin fait », « on peut repartir tout de suite », validés) ; Tabac Info Service F59 (relevé L4) — la première phrase : arbitrage n° 12 |
+| 3 | « Savoir quoi faire si je fume une cigarette » | « Mieux vaut éviter même une seule cigarette. Si elle arrive, ce n'est pas la fin : on repart tout de suite, et les jours tenus restent. » | Mes outils, « Si j'ai un écart — le plan de secours » | OE §3 « Écart » [20-21, 37] ; L4 F2 et F3 (« Un écart n'efface pas le chemin fait », « on peut repartir tout de suite », validés) ; Tabac Info Service F59 (relevé L4) — la première phrase : tranché n° 12 (a) |
 
 **Cibles, vérifiées dans le code** :
 1. `ouvrirDossier(nav, 'pourquoi-si-dur')` (`src/content/tabac/dossiers/pourquoi-si-dur.ts`) : le
@@ -355,26 +384,26 @@ brefs plutôt qu'une formation.
 | B3-1 · B3-2 · B3-3 | aucun | — |
 
 Les « moments difficiles » de B1-3 reprennent deux mots du défi ; ce sont aussi ceux de l'app
-(`outils.ts`, « Mes plans si… alors… »). À changer si tu veux un écart plus net (correction de texte,
-§E point 1). Les textes ne reprennent aucune phrase des défis.
+(`outils.ts`, « Mes plans si… alors… »). Gardés : aucune correction rendue à l'arrêt (§D, hors
+arbitrages). Les textes ne reprennent aucune phrase des défis.
 
 ---
 
 ## C. Ce que l'app dit quand on revient
 
 Le parcours revient à chaque choix d'objectif (décision du 2026-12-13, R2) et se retrouve dans Mon
-parcours (planche 3 de S4, sous-question « premiers pas et défi »).
+parcours, par une ligne au-dessus du défi (planche 3, sous-question « premiers pas et défi » :
+ensemble). La carte quitte Aujourd'hui **quand la personne la range** (planche 3, dernière
+sous-question) ; aucun pas ne se marque, sauf la date d'arrêt (tranché n° 3 (a)) : la mention « Déjà
+ouvert » et la phrase des trois pas ouverts, écrites pour l'autre réponse, sont retirées.
 
-| Où | Texte proposé | Source |
+| Où | Texte validé | Source |
 | --- | --- | --- |
-| Mon parcours, la ligne qui rouvre les pas | « Mes premiers pas » | sans source (libellé ; mot de la maquette) |
-| La carte d'Aujourd'hui (variante A), le lien qui la range | « Ranger dans Mon parcours » | sans source (libellé ; mot de la maquette) |
+| Mon parcours, la ligne qui rouvre les pas | « Mes premiers pas » | sans source (libellé ; mot de la maquette ; tranché n° 13 (a)) |
+| La carte d'Aujourd'hui, le lien qui la range | « Ranger dans Mon parcours » | sans source (libellé ; mot de la maquette) |
 | Juste après « Ranger » | « C'est rangé : vos premiers pas restent dans Mon parcours. » | sans source (accusé) |
-| Le parcours plein écran (variante B) : le dernier bouton, et celui du haut | « Terminer » ; « Fermer » | sans source (mots de la maquette) |
 | B1-1, **date déjà choisie** : le titre du pas | « Mon jour d'arrêt est choisi » | sans source (constat de l'app : `datePrevue` renseignée) |
 | B1-1, date déjà choisie : le texte du pas | « Le 20 décembre. Vous pouvez le déplacer quand vous voulez, dans Mon objectif. » (la date en toutes lettres, `dateEnLettres`) | sans source ; reprend le fond de `PHRASE_SOUS_DATE` (« Elle se change quand vous voulez », validé en L3) |
-| Un pas déjà ouvert, **si tu retiens la coche** (planche 3, dernière sous-question, variante 2) | la mention « Déjà ouvert », sous le titre | sans source — jamais « fait » : ouvrir un pas n'est pas le faire (revers dit sur la maquette) ; arbitrage n° 3 |
-| Les trois pas ouverts, si tu retiens la coche | « Vous avez vu vos trois premiers pas. Les défis de Mon parcours prennent la suite, un à la fois. » | sans source (renvoi vers les défis, L3 §F) |
 | Au retour sur un objectif déjà choisi une fois | la même carte, avec les mêmes trois pas ; aucune phrase de plus | — |
 
 **Ce que l'app sait d'un pas « fait »** : seulement la date d'arrêt (B1-1), qu'elle lit dans
@@ -387,146 +416,78 @@ viennent au choix, quel qu'en soit le moment.
 
 ---
 
-## D. Arbitrages
+## D. Décisions tranchées (G1, 2026-12-13)
 
-Chaque point : les options, ma recommandation, **et son revers**. Aucun ne se tranche ici (fiche S6,
-« Si bloqué ») ; tant qu'un point n'est pas tranché, S14 attend.
+Réponses de Thibault à l'arrêt de la vague 2 du plan P12 : **toutes les recommandations sont
+retenues** (`docs/patient/arbitrages-tranches-p12.md`, commit `d7fb7bb`), avec la remarque nocebo
+sur P3 (commit `a10c317`). Pour chacune : la réponse, ce qu'elle écarte, le revers accepté, et où
+elle est reportée. Les options non retenues sont retirées des sections.
 
-1. **Ce que l'app n'est pas** (P2, P3).
-   - (a) Deux phrases : P2 (ni dose ni avis médical, ne remplace pas un professionnel) et P3 (ce qui
-     a fait ses preuves).
-   - (b) P2 seule ; la limite d'efficacité reste dans « À propos ».
-   - (c) Les trois phrases d'« À propos », mot pour mot.
-   **Recommandation : (a).** P3 change la limite en orientation : c'est le point le plus solide du
-   rapport (orienter vers les aides efficaces, OE synthèse), et l'essai Stop-Tabac montre qu'une app
-   peut au moins y conduire. **Revers** : l'écran 1 de la version courte porte trois phrases ; une
-   personne qui ouvre l'app pour la première fois lit d'abord ce qui a fait ses preuves.
-   **Remarque nocebo (Thibault, 2026-12-13)** : la phrase « Elle n'a pas été évaluée dans un essai »
-   est retirée de P3, parce qu'elle peut produire l'effet nocebo ; P3 ne garde que la phrase sur les
-   substituts et l'accompagnement. (b) est plus léger mais ne dit la limite qu'à qui ouvre « À propos » ; (c)
-   recopie un texte encore « à revalider », plus long (sa phrase 2 fait deux lignes de plus).
-2. **Place de P3 dans la version courte.**
-   - (a) Écran 1, avec P1 et P2.
-   - (b) Écran 3, avant « Besoin d'aide ? ».
-   **Recommandation : (a)**, tout ce que l'app est et n'est pas au même endroit. **Revers** : l'écran
-   1 risque de déborder à 360 × 640 (à mesurer sur la forme choisie) ; (b) le soulage, mais charge
-   l'écran 3, qui porte déjà les données et l'aide.
-3. **Ce qui marque un pas.**
-   - (a) Rien, sauf la date d'arrêt (B1-1), que l'app connaît.
-   - (b) En plus, « Déjà ouvert » sur un pas ouvert.
-   **Recommandation : (a)**, cohérente avec la recommandation de la maquette (la carte part quand la
-   personne la range). **Revers** : la personne ne voit pas ce qu'elle a déjà regardé ; avec trois
-   pas, c'est peu de chose. (b) se lit vite, au prix d'une marque qui ne prouve rien et d'une donnée
-   de plus sur le téléphone. Lié à la dernière sous-question de la planche 3 : les deux réponses
-   doivent aller ensemble.
-4. **« Aujourd'hui convient aussi »** (B1-1, seconde phrase).
-   - (a) La garder.
-   - (b) La retirer : « Un jour proche donne un repère pour se préparer. »
-   **Recommandation : (a).** Les tentatives non planifiées réussissent au moins aussi bien
-   (observationnel, OE §1 [15-17]) ; la phrase n'empêche personne de choisir plus loin. **Revers** :
-   Tabac Info Service conseille de programmer la date à l'avance (SD-G1) et la HAS de « fixer une
-   date » (D1 p. 30) : aucune des deux ne parle du jour même, et la phrase s'écarte de leur ton — or
-   les sources françaises priment. Elle ne les contredit pas (aujourd'hui est une date), mais elle
-   met l'accent ailleurs qu'elles.
-5. **Ordre des pas de « je prépare ».**
-   - (a) Date, aides, moments difficiles (ordre du rapport), numérotés.
-   - (b) Date, moments difficiles, aides.
-   - (c) Sans numéros : trois pas, dans l'ordre que la personne veut.
-   **Recommandation : (a)**, l'ordre du seul document qui en propose un (OE §1). **Revers** : aucune
-   source française ne le donne ; les numéros suggèrent une marche à suivre, quand l'entrée dit « à
-   votre rythme ». (c) est plus libre, au prix d'une carte qui ne dit plus par où commencer.
-6. **« Observer sa consommation une semaine »** pour « je prépare ».
-   - (a) Hors des trois pas ; reste un défi de Mon parcours.
-   - (b) À la place du pas 3 (moments difficiles), vers « Une semaine d'observation ».
-   - (c) En quatrième pas, marqué « si vous voulez ».
-   **Recommandation : (a).** Le rapport le dit facultatif et sans essai (OE §1 [21]) ; la page de
-   Tabac Info Service lue ne le cite pas (SD-G1) ; trois pas au plus. **Revers** : la maquette l'avait
-   en pas 2 ; l'outil existe et son texte dit « la première étape recommandée » (`outils.ts`,
-   `outil-journal`, texte de consultation) — le parcours dira moins que l'outil. (b) garde un pas
-   concret et outillé, mais remplace le pas qui prépare la réponse aux moments difficiles ; (c) passe
-   la limite de trois.
-7. **Les substituts dès les premiers pas de « je diminue »** (B2-2).
-   - (a) En pas 2, comme écrit.
-   - (b) En pas 1.
-   - (c) Hors des pas : Mon parcours les dit déjà (« Les substituts pendant qu'on fume encore »,
-     bloc ouvert, validé en L3).
-   **Recommandation : (a).** C'est l'aide qui a un effet démontré quand on diminue (OE §2 [29] ;
-   D1 p. 37 (B)), et le rapport place « l'aide » après une action principale. **Revers** : la preuve
-   vient d'essais encadrés (transposition, OE [29]) et la recommandation VA/DoD 2026 est plus réservée
-   (OE §2 [30]) ; pour qui veut seulement fumer moins, parler de substituts dès le début peut sembler
-   pousser vers un médicament. (b) le met en tête, au prix d'un premier pas qui n'est pas « presque
-   sûr de réussir » ; (c) l'enlève du parcours, au prix du pas le mieux étayé.
-8. **« Cela protège aussi vos proches de la fumée »** (B2-3, seconde phrase).
-   - (a) La garder.
-   - (b) La retirer : « Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. »
-   **Recommandation : (a)** : c'est la raison que donne le rapport (OE §2 [2, 21]), Tabac Info
-   Service a une page entière sur le sujet (M3, lue par S2), et le dossier 3 le dit déjà (L4 D4).
-   **Revers** : en L3, le défi « domicile » a été écrit sans cette raison, parce qu'elle s'approche
-   d'un bénéfice de santé (pour les autres) et que sa source n'était pas française (L3 §F) ; la page
-   M3 n'a été lue que pour son sujet, aucune de ses phrases n'est relevée. (b) reste au plus près du
-   défi déjà relu.
-9. **« Noter mes cigarettes »** pour « je diminue » (pas de la maquette, retiré ici).
-   - (a) Hors des pas (comme écrit).
-   - (b) À la place de B2-3, vers « Noter une cigarette ».
-   **Recommandation : (a).** Le rapport ne le cite pas pour qui diminue ; il en parle pour qui prépare,
-   sans essai (OE §1 [21]). **Revers** : sans notes, Mon parcours de « je diminue » n'a pas de chiffre
-   de la semaine à montrer (`repereDiminue`) ; le carnet est ce qui rend la baisse visible. (b) le
-   rendrait, au prix du pas « lieu sans tabac » et d'une source transposée de la préparation.
-10. **Cible du premier pas de « j'ai arrêté »** (B3-1).
-    - (a) Le dossier « Pourquoi c'est si dur ».
-    - (b) L'outil « Laisser passer la vague — les 4D ».
-    **Recommandation : (a)** : le pas dit ce qui est normal, et le dossier l'explique (écrans A3, A4).
-    **Revers** : le dossier s'ouvre à son premier écran (A1, « pas une question de volonté ») ; les
-    signes du manque sont deux écrans plus loin. (b) donne un geste tout de suite, au prix d'un pas
-    qui ne mène pas à ce qu'il annonce ; l'outil est de toute façon à un appui (« J'ai une envie de
-    fumer »).
-11. **Le 39 89 dans le pas 2 de « je prépare »** (B1-2).
-    - (a) Le garder (« Tabac Info Service répond au 39 89 »).
-    - (b) Le retirer : la phrase de renvoi (`RENVOI_ARRET`), dite juste au-dessus au moment du choix,
-      le donne déjà.
-    **Recommandation : (a).** La phrase de renvoi ne s'affiche qu'une fois, au choix (`ConfirmationObjectif`) ;
-    la carte, elle, reste, et le plein écran (variante B) ne montre pas la phrase de renvoi.
-    **Revers** : à l'instant du choix, le 39 89 se lit deux fois en quelques lignes.
-12. **« Mieux vaut éviter même une seule cigarette »** (B3-3, première phrase).
-    - (a) La garder.
-    - (b) La retirer : « Si une cigarette arrive, ce n'est pas la fin : on repart tout de suite, et les
-      jours tenus restent. »
-    **Recommandation : (a).** C'est le conseil standard (OE §3 [20-21]), et le dossier 4 le dit à sa
-    façon (L4 F2, « le but reste de ne plus fumer du tout »). **Revers** : posée en premier, la phrase
-    peut faire culpabiliser qui vient justement de fumer ; le rapport n'a aucune étude sur la
-    culpabilité induite par une app (OE §5). (b) garde le message sans la consigne.
-13. **Le titre de la carte et du parcours.**
-    - (a) « Pour bien commencer ».
-    - (b) « Comment débuter ».
-    - (c) « Mes premiers pas » partout (Aujourd'hui et Mon parcours).
-    **Recommandation : (a)** sur Aujourd'hui, « Mes premiers pas » dans Mon parcours. **Revers** :
-    deux noms pour la même liste ; (c) n'en garde qu'un, au prix d'un titre moins accueillant au
-    moment du choix.
+1. **Ce que l'app n'est pas** (P2, P3) : **(a)**, deux phrases, P3 réduite à « Ce qui a fait ses
+   preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un
+   professionnel. » — la remarque nocebo retire « Elle n'a pas été évaluée dans un essai » : les
+   textes d'ouverture ne posent ni l'absence d'effet de l'app ni une promesse sur l'arrêt. Écartées :
+   P2 seule (b), les trois phrases d'« À propos » (c). Revers accepté : la limite de l'app se dit par
+   l'orientation vers les aides qui marchent, non par un constat. « À propos » (`aPropos.ts`, à
+   revalider) garde sa propre phrase sur l'absence d'essai : la remarque visait les textes
+   d'ouverture, et « À propos » n'est pas dans ce plan. → §A.
+2. **Place de P3 dans la version courte** : **(a)**, écran 1 — **sans objet** : la version courte
+   n'est pas retenue (planche 1, B). Dans les cinq écrans, P3 reste à l'écran 5, avant les numéros,
+   comme le portait le texte relu. → §A.
+3. **Ce qui marque un pas** : **(a)**, rien, sauf la date d'arrêt (B1-1), que l'app connaît.
+   Écartée : « Déjà ouvert » (b). Revers accepté : la personne ne voit pas ce qu'elle a déjà
+   regardé. Va avec la planche 3 : la carte part quand la personne la range. → §C.
+4. **« Aujourd'hui convient aussi »** (B1-1) : **(a)**, gardée. Écartée : la retirer (b). Revers
+   accepté : la phrase met l'accent ailleurs que Tabac Info Service (SD-G1) et la HAS (D1 p. 30),
+   sans les contredire. → §B1.
+5. **Ordre des pas de « je prépare »** : **(a)**, date, aides, moments difficiles, numérotés.
+   Écartés : (b), sans numéros (c). Revers accepté : aucune source française ne donne cet ordre ; les
+   numéros suggèrent une marche à suivre. → §B1.
+6. **« Observer sa consommation une semaine »** : **(a)**, hors des trois pas ; reste un défi de Mon
+   parcours. Écartés : à la place du pas 3 (b), en quatrième pas (c). Revers accepté : le parcours dit
+   moins que l'outil, dont le texte parle de « la première étape recommandée ». → §B1.
+7. **Les substituts dans les premiers pas de « je diminue »** : **(a)**, en pas 2. Écartés : en pas 1
+   (b), hors des pas (c). Revers accepté : la preuve vient d'essais encadrés ; pour qui veut seulement
+   fumer moins, cela peut sembler pousser vers un médicament. → §B2.
+8. **« Cela protège aussi vos proches de la fumée »** (B2-3) : **(a)**, gardée. Écartée : la retirer
+   (b). Revers accepté : la raison s'approche d'un bénéfice de santé, et aucune phrase de la page M3
+   n'est encore relevée (« Ce qui reste à chercher », n° 3). → §B2.
+9. **« Noter mes cigarettes »** pour « je diminue » : **(a)**, hors des pas. Écartée : à la place de
+   B2-3 (b). Revers accepté : sans notes, Mon parcours de « je diminue » n'a pas de chiffre de la
+   semaine. → §B2.
+10. **Cible du premier pas de « j'ai arrêté »** : **(a)**, le dossier « Pourquoi c'est si dur ».
+    Écartée : l'outil « 4D » (b). Revers accepté : le dossier s'ouvre à son premier écran, les signes
+    du manque sont deux écrans plus loin. → §B3.
+11. **Le 39 89 dans le pas 2 de « je prépare »** : **(a)**, gardé. Écartée : le retirer (b). Revers
+    accepté : au moment du choix, le 39 89 se lit deux fois en quelques lignes. → §B1.
+12. **« Mieux vaut éviter même une seule cigarette »** (B3-3) : **(a)**, gardée. Écartée : la
+    retirer (b). Revers accepté : posée en premier, elle peut faire culpabiliser qui vient de fumer.
+    → §B3.
+13. **Le titre de la carte et du parcours** : **(a)**, « Pour bien commencer » sur Aujourd'hui,
+    « Mes premiers pas » dans Mon parcours. Écartés : (b), (c). Revers accepté : deux noms pour la
+    même liste. → §B, §C.
+
+### Hors arbitrages (même arrêt)
+
+- **H1** : la remarque de la planche 1 remplace « idées de mort » par « idées noires ». → §A, **à
+  revalider** ; portée hors de la présentation et point clinique : En attente, n° 3.
+- **Aucune autre correction de texte** n'a été rendue sur les §A à §C : leurs phrases sont validées
+  telles qu'écrites, y compris les « moments difficiles » de B1-3 (deux mots repris du défi).
 
 ---
 
-## E. À rendre à cet arrêt
+## E. Ce qui a été rendu à cet arrêt
 
-Tout ce que l'arrêt de la vague 2 attend de toi, pour que rien ne se perde. S7 intègre ces réponses ;
-S8 attend les points 4 ; S11 et S12 attendent le point 5.
-
-1. **Tes réponses aux treize arbitrages du §D**, et tes **corrections de texte** sur les §A à §C
-   (exactitude, ton) — une réponse par numéro suffit (« 1a, 2a, … »).
-2. **Le texte copié depuis la maquette de S4** (bouton « Copier mes choix ») :
-   https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW — lien aussi dans `docs/patient/BRIEF.md`
-   (« Maquette du plan P12 »). Sept planches : présentation, enchaînement vers l'objectif, premiers
-   pas, Mon parcours allégé, « Noter une cigarette », le carnet, les favoris. Tes réponses aux
-   planches 1 à 3 décident quelle version du §A et quelle forme du §B S14 code.
-3. **Le texte copié depuis la maquette de S5** : https://claude.ai/artifact/FcVnqv3QDjvn4we27JMKv2
-   (lien dans le bilan de `plans/P12/S5.md`) — **dont la liste des animations à reprendre** (case « à
-   reprendre », défaut, remarque) et le style des illustrations (images ou aplats SVG).
-4. **Les sujets retenus pour Comprendre**, de zéro à trois, parmi ceux de
-   `docs/patient/comprendre-enrichi.md` §4 (la prise de poids à l'arrêt, la vapoteuse pour arrêter de
-   fumer, les méthodes dites alternatives ; un quatrième en réserve), **et le nombre de requêtes
-   OpenEvidence que tu accordes** pour eux (S8 les pose, une à la fois, dans cette limite).
-5. **Si tu choisis le style « images » pour les fiches** : les **treize images** (les sept fiches du
-   compagnon, les six sections de « Bien utiliser mes substituts »), **déposées dans
-   `public/illustrations/tabac/`** avant de relancer — sinon S11 et S12 dessinent en SVG, et le disent.
+1. **Les treize arbitrages et les corrections de texte** : §D (`arbitrages-tranches-p12.md`).
+2. **Les choix sur la maquette de S4** (sept planches) : `docs/patient/choix-maquettes-p12.md`
+   (commit `a10c317`). Planches 1 à 3 : §G de ce doc ; planches 4 à 7 : `docs/patient/BRIEF.md`,
+   « Feuille de route ».
+3. **Les choix sur la maquette de S5** (animations, style des illustrations) : même fichier ; écrits
+   pour le code dans `docs/patient/BRIEF.md`, blocs « Animations à reprendre » et « Illustrations ».
+4. **Les sujets de Comprendre et les requêtes** : les trois sujets, une requête OpenEvidence par
+   sujet — `docs/patient/comprendre-enrichi.md`, « Sujets retenus (2026-12-13) ».
+5. **Les images** : le style retenu est le SVG en aplats doux (planche 4 de S5, A), pas les images :
+   aucune image à fournir ; S11 et S12 dessinent en SVG.
 
 ---
 
@@ -553,6 +514,61 @@ Chaque phrase proposée aux §A, §B et §C a été relue contre les règles du 
 - **Aucune promesse** : « augmentent nettement les chances » (B1-2) et « rendent un arrêt plus
   probable » (B2-2) disent un effet de groupe, affichable sous forme qualitative (OE chiffres) ;
   rien ne dit ce qui arrivera à la personne.
+- **Repassé en S7** (P3 réduite, H1 « idées noires ») : les deux phrases restent dans les règles
+  ci-dessus ; P3 ne dit plus rien de l'app elle-même (remarque nocebo).
+
+## G. Forme arrêtée — maquette de S4, planches 1 à 3, choix du 2026-12-13
+
+Maquette `design/maquettes/premier-lancement.html` (https://claude.ai/artifact/BfnqbpGnpzwAH2ei7bdHiW).
+Choix de Thibault à l'arrêt de la vague 2 du plan P12, recopiés dans `docs/patient/choix-maquettes-p12.md`
+(commit `a10c317`). Ce qui suit se code tel quel. Les mots d'interface montrés par les variantes
+retenues sont ceux des §A à §C ; les textes sont ceux des §A à §C, avec leurs points ouverts (En
+attente, n° 1 à 3). Les planches 4 à 7 (Mon parcours, « Noter une cigarette », le carnet, les
+favoris) sont écrites pour le code dans `docs/patient/BRIEF.md`, « Feuille de route ».
+
+### 1. La présentation — planche 1, B (cinq écrans) ; planche 2, A (puis « Où en êtes-vous ? »)
+
+- **Acquis, rappelé** : obligatoire une fois, sans « Passer » ; plein écran, barre des quatre espaces
+  masquée, aucune sortie avant le dernier écran ; stockage indisponible : elle revient une fois par
+  ouverture.
+- **Six écrans** : les cinq du §A, puis l'écran « Où en êtes-vous ? » (6 sur 6). En tête de chaque
+  écran, « Sans filtre » et le compteur « n sur 6 » ; puis, comme sur la maquette, l'illustration
+  (écran 1 `p-app`, écran 3 `p-espaces`, écran 4 `p-tel`, écran 5 `p-aide` ; l'écran 2 montre les
+  deux gestes dessinés ; l'écran 6, la carte de l'objectif), le titre, le texte.
+- **Le geste pour avancer** : « Précédent » et « Suivant » en bas de l'écran (variante retenue, la
+  recommandée), comme dans les dossiers de Comprendre ; pas de balayage. « Précédent » est absent du
+  premier écran. Sur l'écran 6 : « Précédent » et « Plus tard » ; un choix d'objectif termine la
+  présentation et ouvre sur place sa question de suite.
+- **Après « Tout effacer »** : la présentation revient (« Oui : l'appareil est comme neuf »). La marque
+  « présentation vue » est une donnée de l'app comme les autres : elle part dans la sauvegarde de
+  « Mes données », une restauration la remet (pas de présentation après une restauration), « Tout
+  effacer » l'efface et la présentation revient à l'ouverture suivante.
+- **La revoir depuis « À propos »** : oui, « Revoir la présentation » en bas d'« À propos » ;
+  rouverte, elle porte « Fermer » en haut. Son dernier écran : En attente, n° 2.
+- **Remarque de la planche 1**, citée : « remplacer « idées de mort » par « idées noires » » → H1
+  (§A, à revalider).
+- **Les textes validés tiennent-ils ?** L'écran 5 porte une phrase de plus que la maquette (P3, avant
+  les numéros), l'écran 1 une de plus (P2). Estimé sur les dimensions de la maquette (360 × 640, texte
+  16 px, illustration `p-aide` d'environ 100 px de haut), chacun tient sans défiler ; **ce n'est pas
+  une mesure au navigateur** : S14 le vérifie, S18 le regarde à l'écran. S'il ne tient pas, le texte
+  n'est pas raccourci : S14 s'arrête sur ce point.
+
+### 2. Les premiers pas — planche 3, A (une carte sur Aujourd'hui)
+
+- **Juste après un choix d'objectif**, une carte sur Aujourd'hui, sous la phrase de renvoi
+  d'aujourd'hui (`ConfirmationObjectif`, dite une fois, au choix) : le titre « Pour bien
+  commencer », les trois pas numérotés — le titre du pas, et dessous le nom de son écran cible suivi
+  de « › » —, puis le lien « Ranger dans Mon parcours ». Où s'affichent l'entrée et le texte des pas :
+  **En attente, n° 1** (bloque S14).
+- **Chaque pas ouvre son écran cible** (§B, cibles vérifiées) ; au retour, la carte est toujours là.
+- **La carte quitte Aujourd'hui quand la personne la range** (la recommandée) : une marque « premiers
+  pas rangés », pour l'objectif en cours, sauvegardée, restaurée et effacée avec le reste ; un nouveau
+  choix d'objectif rapporte la carte. Juste après « Ranger », l'accusé du §C.
+- **Dans Mon parcours**, premiers pas et défi **ensemble** (la recommandée) : une ligne « Mes premiers
+  pas › » juste au-dessus du défi, qui rouvre la carte des trois pas ; le défi ne change pas de place.
+  Revers accepté : deux propositions l'une sur l'autre, qui peuvent se répéter (pour « je prépare »
+  sans date, le défi et le premier pas disent la même chose).
+- **Remarques sur les planches 2 et 3** : aucune.
 
 ## Chiffres non affichables (pour mémoire)
 
@@ -567,9 +583,10 @@ n'est affiché.
 ## Ce qui reste à chercher (aucune requête posée : chaque point attend ton accord)
 
 1. **Le guide PDF de Tabac Info Service « J'arrête de fumer »** : à ouvrir au navigateur ; il pourrait
-   donner un ordre des premières étapes, et le « journal du fumeur » (arbitrage n° 6).
+   donner un ordre des premières étapes, et le « journal du fumeur » (pour mémoire : tranché n° 6 (a),
+   l'observation reste hors des trois pas).
 2. **Les pages SD-G1 à SD-G3** : à relire au navigateur avant toute reprise mot pour mot.
-3. **La page « Je protège mon entourage »** (TIS, M3) : relever la phrase qui soutiendrait B2-3, si
-   l'arbitrage n° 8 garde la seconde phrase.
+3. **La page « Je protège mon entourage »** (TIS, M3) : relever la phrase qui soutient B2-3 — le
+   tranché n° 8 (a) garde la seconde phrase.
 4. **Société francophone de tabacologie** : site non ouvert ; sa position sur les premières actions
    reste inconnue.

@@ -1,7 +1,30 @@
 # Comprendre enrichi — inventaire de Tabac Info Service face à l'app, et trois sujets proposés
 
 Rédigé le 2026-12-13 (plan P12, session S2). Lecture du site au navigateur intégré de l'application de bureau, le **2026-12-13**.
-Ce document est un **inventaire** : il ne contient aucun texte destiné au patient. Tu y choisis, à l'arrêt de la vague 2, les sujets qui deviennent des dossiers (section finale « À décider par Thibault »).
+Ce document est un **inventaire** : il ne contient aucun texte destiné au patient. Les sujets qui deviennent des dossiers ont été choisis à l'arrêt de la vague 2 : section « Sujets retenus (2026-12-13) », juste en dessous.
+
+## Sujets retenus (2026-12-13)
+
+Décision de Thibault à l'arrêt de la vague 2 du plan P12 (`docs/patient/arbitrages-tranches-p12.md`, commits `d7fb7bb` et `c33b517`). Elle répond aux trois points de la section finale « À décider par Thibault ».
+
+**Les trois sujets proposés sont retenus**, dans cet ordre (celui de la décision, qui est celui de la proposition, §4) :
+
+1. **La prise de poids à l'arrêt** — un dossier, comme proposé (huit écrans).
+2. **La vapoteuse pour arrêter de fumer** — un dossier.
+3. **Les méthodes dites alternatives** (hypnose, acupuncture et autres) — un dossier.
+
+Pas de quatrième sujet en réserve : « humeur, sommeil, concentration » n'est pas retenu.
+
+**Requêtes OpenEvidence accordées : trois, une par sujet** (« une par sujet, trois au plus »). S8 les pose une à la fois, dans l'ordre ci-dessus.
+
+**Questions de périmètre (point 3), réponses citées** :
+
+- Grossesse et allaitement : « une **fiche** « arrêter pendant la grossesse : avec qui en parler, ce qui est possible », pas un dossier ».
+- Alcool, cannabis, toux, constipation, « la cigarette me manque » : « **plusieurs fiches** ».
+- Vapoteuse : « la fiche « Mes substituts » **renvoie au dossier**, en étant refondue avec lui ».
+- Prise de poids : « **un dossier**, comme proposé (huit écrans) ».
+
+**Hors du plan P12, à verser au backlog à la clôture** (ne bloque aucune session du plan) : les fiches neuves — grossesse et allaitement ; alcool, cannabis, toux, constipation, « la cigarette me manque » — et la refonte de la fiche vapoteuse de « Mes substituts » (`src/content/tabac/substituts.ts`, partagé avec la consultation, texte « à revalider »). Aucune n'est dans la zone d'une session de ce plan ; chacune passera par le circuit de preuve (`recherche-preuve-etp`). Le dossier « vapoteuse » s'écrit dans ce plan (S13, S16-S17) ; la fiche qui lui renverra et sa refonte viennent ensuite.
 
 ## En trois lignes
 
@@ -222,6 +245,8 @@ Forme visée : celle des quatre dossiers existants, soit six à huit écrans de 
 - **La fréquence** de chaque sujet n'est mesurée que là où un thème Q/R existe.
 
 ## À décider par Thibault
+
+> **Tranché le 2026-12-13** : les trois sujets, trois requêtes, et les quatre questions de périmètre — section « Sujets retenus (2026-12-13) », en tête du fichier. Les options ci-dessous restent pour mémoire.
 
 1. **Quels sujets, zéro à trois ?** Ma recommandation : les trois, dans cet ordre (prise de poids, vapoteuse, méthodes alternatives). Revers : chaque dossier est une relecture clinique de plus à ta charge à la vague 4 ; le troisième est le moins étayé par la fréquence sur TIS et le plus exposé à une preuve mince. Options : trois ; deux (prise de poids, vapoteuse) ; un seul ; aucun (S8, S13, S16 et S17 se déclarent alors sans objet) ; ou remplacer le troisième par la réserve « humeur, sommeil, concentration ».
 2. **Combien de requêtes OpenEvidence accordes-tu ?** Une par sujet retenu, soit trois au plus, sur ton compte (le prompt de chaque sujet est résumé en sous-questions ci-dessus). Revers d'en accorder moins : le dossier correspondant s'appuie sur TIS et la HAS seules, avec des chiffres que l'on ne peut pas confronter.
