@@ -277,8 +277,8 @@ détails choisis. Choix de Thibault : faits le 2026-12-12
 le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13, choix
 en attente) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
 `design/maquettes/compagnon-v2.html` : vingt-quatre compagnons (six par famille, dont une
-quatrième famille proposée, les « lieux »), cinq stades chacun, un mouvement passif et trois accessoires
-portés par compagnon. Tranché par Thibault le 2026-12-13 sur cette maquette : les vingt-quatre sont
+quatrième famille proposée, les « lieux »), cinq stades chacun, un mouvement passif et huit détails
+par compagnon (trois accessoires propres à lui, deux couleurs, trois décors communs à sa famille). Tranché par Thibault le 2026-12-13 sur cette maquette : les vingt-quatre sont
 gardés, les premiers stades peuvent être petits, les accessoires sont portés et redessinés pour
 chaque compagnon ; reste le jugement des accessoires et des mouvements.
 

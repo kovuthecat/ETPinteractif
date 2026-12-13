@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compagnons redessinés</title>
-<meta name="claude:search" content="Maquette de vingt-quatre compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et six lieux, chacun en cinq stades de croissance, avec un mouvement passif et trois accessoires portés. On coche ce qui est à reprendre et on copie ses choix. Planches de dessins animés en aplats, aperçu sur téléphone.">
+<meta name="claude:search" content="Maquette de vingt-quatre compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et six lieux, chacun en cinq stades de croissance, avec un mouvement passif et huit détails (accessoires, couleurs, décors). On coche ce qui est à reprendre et on copie ses choix. Planches de dessins animés en aplats, aperçu sur téléphone.">
 <style>
 /* Mêmes jetons que les autres maquettes du dépôt (design/maquettes/compagnon.html). Page claire, un seul thème.
    Mise en page : une colonne de planches blanches ; chaque planche = un tableau compagnon × stade. */
@@ -76,25 +76,25 @@ textarea { width: 100%; min-height: 96px; font: inherit; padding: 10px 12px; bor
 #resultat { font-size: 14px; white-space: pre-wrap; background: var(--case); border-radius: 12px; padding: 12px; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 #etat-copie { font-size: 14px; color: var(--confort); min-height: 1.5em; }
 
-/* Mouvements passifs. Uniquement transform et opacity (propriétés rotate, scale, translate, opacity).
-   Chaque groupe animé porte son pivot en ligne (transform-origin), en unités de la boîte 64 × 64. */
+/* Mouvements passifs. Uniquement transform et opacity. Chaque groupe animé est un <g> sans attribut
+   transform, qui porte son pivot en ligne (transform-origin), en unités de la boîte 64 × 64. */
 [class^="m-"], .tige { transform-box: view-box; }
-@keyframes respire { 0%, 100% { scale: 1; } 50% { scale: 1.03; } }
-@keyframes ondule { 0%, 100% { rotate: calc(-1 * var(--amp, 2.4deg)); } 50% { rotate: var(--amp, 2.4deg); } }
-@keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
-@keyframes pulseFort { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
-@keyframes flotte { 0%, 100% { translate: 0 0.8px; } 50% { translate: 0 -0.8px; } }
-@keyframes derive { 0%, 100% { translate: -1.3px 0; } 50% { translate: 1.3px 0; } }
-@keyframes aile { 0%, 100% { rotate: 0deg; } 50% { rotate: 7deg; } }
-@keyframes remue { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
-@keyframes bat { 0%, 100% { scale: 1 1; } 50% { scale: 0.76 1; } }
-@keyframes fremit { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 0 -0.5px; } 86% { translate: 0 0.3px; } 93% { translate: 0 -0.4px; } }
-@keyframes tourne { to { rotate: 360deg; } }
-@keyframes scintille { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.35; scale: 0.86; } }
-@keyframes vague { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.7; scale: 0.93; } }
+@keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes ondule { 0%, 100% { transform: rotate(calc(-1 * var(--amp, 2.4deg))); } 50% { transform: rotate(var(--amp, 2.4deg)); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes pulseFort { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes flotte { 0%, 100% { transform: translateY(0.8px); } 50% { transform: translateY(-0.8px); } }
+@keyframes derive { 0%, 100% { transform: translateX(-1.3px); } 50% { transform: translateX(1.3px); } }
+@keyframes aile { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+@keyframes remue { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes bat { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.76); } }
+@keyframes fremit { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(-0.5px); } 86% { transform: translateY(0.3px); } 93% { transform: translateY(-0.4px); } }
+@keyframes tourne { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes scintille { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.86); } }
+@keyframes vague { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.93); } }
 @keyframes faisceau { 0%, 100% { opacity: 1; } 50% { opacity: 0.12; } }
-@keyframes tangue { 0%, 100% { rotate: -2.4deg; translate: 0 0.3px; } 50% { rotate: 2.4deg; translate: 0 -0.3px; } }
-@keyframes fanion { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+@keyframes tangue { 0%, 100% { transform: rotate(-2.4deg) translateY(0.3px); } 50% { transform: rotate(2.4deg) translateY(-0.3px); } }
+@keyframes fanion { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 svg[data-famille="vivant"] { transform-origin: 50% 92%; animation: respire 4s ease-in-out infinite; }
 svg[data-id="vivant-4"] { animation: none; }
 svg[data-famille="plante"] .tige { transform-origin: 32px 47px; animation: ondule 7s ease-in-out infinite; }
@@ -120,7 +120,18 @@ svg[data-id="abstrait-1"] { --tour: 140s; } svg[data-id="lieu-2"] { --tour: 16s;
 .m-tangue { animation: tangue 5s ease-in-out infinite; }
 .m-fanion { animation: fanion 1.6s ease-in-out infinite; }
 body.fige svg, body.fige svg * { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) { svg[data-famille], svg[data-famille] * { animation: none !important; } }
+/* « Moins de mouvement » demandé par l'appareil : tout s'arrête, comme dans l'app (classe posée par le script). */
+body.calme svg, body.calme svg * { animation: none !important; }
+.avis { background: oklch(65% 0.13 80 / 0.16); border-radius: 12px; padding: 12px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; max-width: 70ch; }
+.avis[hidden] { display: none; }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#etat-mouv { font-size: 14px; color: var(--soft); }
+.serie { display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.vignettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.vignettes figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.vignettes figcaption { font-size: 12px; line-height: 1.25; color: var(--soft); text-align: center; }
+.vignettes .sorte { display: block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--nav); }
+@media (max-width: 560px) { .serie { grid-template-columns: 1fr; } }
 .mouv { font-size: 13px; color: var(--soft); line-height: 1.35; }
 .grille.acc { grid-template-columns: minmax(150px, 1.3fr) repeat(5, minmax(84px, 1fr)); }
 .sous { font-size: 16px; font-weight: 600; margin-top: 6px; }
@@ -131,9 +142,16 @@ body.fige svg, body.fige svg * { animation-play-state: paused !important; }
 <main>
   <header class="intro">
     <h1>Compagnons redessinés</h1>
-    <p class="lede">Vingt-quatre compagnons, quatre familles de six. Cette version ajoute à chacun son mouvement et ses trois accessoires portés.</p>
-    <p class="note">Vos choix du tour précédent sont pris en compte : les vingt-quatre sont gardés, les premiers stades peuvent être petits, les accessoires sont portés et dessinés pour chaque compagnon. Reste à juger deux choses par compagnon : son mouvement (il se voit sur tous les dessins de la page) et ses accessoires. Cochez ce qui est à reprendre, puis « Copier mes choix » en bas de page.</p>
-    <button type="button" class="bascule" id="figer" aria-pressed="false">Figer les mouvements</button>
+    <p class="lede">Vingt-quatre compagnons, quatre familles de six. Chacun a maintenant sa série complète de huit détails : trois accessoires qui ne sont qu'à lui, deux couleurs, trois décors.</p>
+    <p class="note">Après le niveau 5, la personne choisit un détail par niveau, huit en tout. Les accessoires sont propres à chaque compagnon, les couleurs aussi ; les décors sont communs à une famille et se peignent derrière le compagnon. Cochez ce qui est à reprendre, puis « Copier mes choix » en bas de page.</p>
+    <div class="avis" id="avis-calme" hidden>
+      <span>Votre appareil demande « moins de mouvement » : la page a donc coupé les mouvements, comme le fera l'app. C'est sans doute pour cela que vous ne les voyiez pas.</span>
+      <button type="button" class="bascule" id="forcer">Montrer les mouvements quand même</button>
+    </div>
+    <div class="commandes">
+      <button type="button" class="bascule" id="figer" aria-pressed="false">Figer les mouvements</button>
+      <span id="etat-mouv" role="status"></span>
+    </div>
   </header>
 
   <div id="familles"></div>
@@ -686,38 +704,6 @@ const DESSINS = (() => {
   const oiseauAcc = (x, y, k = 1, sens = 1) => g(`translate(${x} ${y}) scale(${k * sens} ${k})`, f('M2.6 -3.2L7.4 -4.8L6.4 -1.4Z', '#4f8fbf') + e(0, -2.8, 3.6, 2.9, '#7fb7d9') + e(0.9, -2.5, 2.1, 1.5, '#4f8fbf', -15) + e(-1, -1.6, 2, 1.3, '#e9f4f9') +
     c(-2.6, -5.3, 2.2, '#7fb7d9') + f('M-4.5 -5.6L-6.8 -4.9L-4.5 -4.3Z', '#f2a93b') + c(-3.1, -5.6, 0.55, ENCRE) + s('M-0.7 0V-0.6M0.9 0V-0.6', '#e08a3a', 0.7));
 
-  const ACCESSOIRES = {
-    'vivant-1': { 2: echarpe(32, 43, 30), 3: sacoche(44.5, 36, 18, 45.5), 6: lunettes(26, 38, 31, 4.6) },
-    'vivant-2': { 2: echarpe(32, 41.5, 27), 3: sacoche(43.5, 33.5, 19.5, 45.5, 0.9), 6: lunettes(26, 38, 30, 4.4) },
-    'vivant-3': { 2: echarpe(32, 36.6, 17, 0.95), 3: sacoche(38.5, 39, 23.5, 49.5, 0.75), 6: lunettes(25.5, 38.5, 20.6, 4.2) },
-    'vivant-4': { 2: echarpe(32, 25.2, 7, 0.62), 3: sacoche(33.6, 26.5, 28.6, 37, 0.45), 6: lunettes(30.3, 33.7, 20.8, 1.55) },
-    'vivant-5': { 2: echarpe(32, 44.6, 25), 3: sacoche(43.5, 42, 21, 50, 0.78), 6: lunettes(24.5, 39.5, 29.8, 5.2) },
-    'vivant-6': { 2: f('M26.5 51.5l-3 6.2l4.4 1l2.4 -6Z', '#ee7f66') + f('M22.4 40Q28 47 24.2 55.4L28.6 56Q33 47 26.4 38.8Z', '#d9534f'), 3: s('M30 35.5Q41 39 44 47', '#7a5237', 1.6) + pose(44, 46.5, 0.8, 8, rect(-6.5, -1, 13, 10, '#c98f5a', 3) + f('M-6.5 2.8V2Q-6.5 -1 -3.5 -1H3.5Q6.5 -1 6.5 2V2.8Q0 6.4 -6.5 2.8Z', '#a0693c') + c(0, 4.4, 1, OR)), 6: lunettes(12.5, 19.6, 46.3, 3.1) },
-    'plante-1': { 2: ruban(32, 23.5, 0.78), 3: papillonAcc(51, 9, 0.95, 24), 6: coccinelle(23.5, 38.6, 0.85, -70), tige: [2, 6] },
-    'plante-2': { 2: ruban(32, 41, 0.95), 3: papillonAcc(55, 9, 0.95, 20), 6: coccinelle(21, 19, 1, -30), tige: [2, 6] },
-    'plante-3': { 2: ruban(32, 44.6, 0.9), 3: papillonAcc(52.5, 9, 0.95, 22), 6: coccinelle(30.5, 31, 0.9, 0), tige: [] },
-    'plante-4': { 2: ruban(32, 41.5, 0.8), 3: papillonAcc(11, 20, 0.95, -20), 6: coccinelle(14.5, 50.4, 0.75, -80), tige: [2] },
-    'plante-5': { 2: ruban(32, 31.6, 0.8), 3: papillonAcc(9, 13, 0.95, -18), 6: coccinelle(21.5, 39.5, 0.75, 0), tige: [2, 6] },
-    'plante-6': { 2: ruban(32, 44.6, 0.9), 3: papillonAcc(55, 9, 0.95, 20), 6: coccinelle(32, 22, 0.85, 0), tige: [] },
-    'abstrait-1': { 2: lune(55, 9, 5), 3: anneau(32, 31, 30.5, 9.5, -20), 6: eclatsAcc([[6, 12], [58, 50], [8, 52, 2], [57, 30, 1.8]]) },
-    'abstrait-2': { 2: lune(56.5, 7.5, 5.2), 3: anneau(32, 31, 31, 9, -18), 6: eclatsAcc([[5, 8], [6, 55, 2], [59, 54], [3.5, 30, 1.6]]) },
-    'abstrait-3': { 2: lune(10.5, 9, 5), 3: anneau(32, 27, 18, 5.2, -14), 6: eclatsAcc([[6, 41], [58, 45, 2], [23, 5], [54, 24, 1.8]]) },
-    'abstrait-4': { 2: lune(53, 24, 5), 3: anneau(32, 21, 14.5, 4.4, -12), 6: eclatsAcc([[9, 37], [56, 44, 2], [24, 4, 2.2], [50, 36, 1.6]]) },
-    'abstrait-5': { 2: lune(9.5, 13, 4.6), 3: anneau(32, 37, 31, 6.5, -8), 6: eclatsAcc([[30, 7], [7, 44, 2], [58, 36, 2.2], [40, 13, 1.6]]) },
-    'abstrait-6': { 2: lune(8.5, 8.5, 4.8), 3: anneau(32, 31, 31, 9.5, -20), 6: eclatsAcc([[58, 30], [7, 16, 2], [50, 58, 2], [20, 59, 1.6]]) },
-    'lieu-1': { 2: guirlande(26.5, 18.5, 11, 46), 3: lanterne(38.6, 41.5, 0.8), 6: oiseauAcc(45, 49.5, 0.95, -1) },
-    'lieu-2': { 2: guirlande(25.5, 37, 7, 51), 3: lanterne(40.6, 47, 0.8), 6: oiseauAcc(49, 55, 0.95, -1) },
-    'lieu-3': { 2: guirlande(12, 20, 52, 20, 7, 3), 3: lanterne(19, 43.6, 0.7), 6: oiseauAcc(32, 31, 0.8) },
-    'lieu-4': { 2: guirlande(26, 19.5, 44.5, 30.5), 3: lanterne(22.6, 37.5, 0.75), 6: oiseauAcc(47.6, 50.6, 0.85, -1) },
-    'lieu-5': { 2: guirlande(32.3, 8, 49.5, 33, 6), 3: s('M12 56V48.5', BOIS, 1) + lanterne(12, 48, 0.75), 6: oiseauAcc(15, 31, 0.9) },
-    'lieu-6': { 2: guirlande(31, 8.5, 55, 42.5, 6), 3: lanterne(11.5, 39.6, 0.7), 6: oiseauAcc(52.5, 43, 0.85, -1) },
-  };
-  const LIBELLES_ACC = {
-    vivant: { 2: 'Écharpe', 3: 'Sacoche', 6: 'Lunettes' },
-    plante: { 2: 'Ruban', 3: 'Papillon', 6: 'Coccinelle' },
-    abstrait: { 2: 'Petite lune', 3: 'Anneau', 6: 'Éclats' },
-    lieu: { 2: 'Fanions', 3: 'Lanterne', 6: 'Oiseau posé' },
-  };
   const MOUVEMENTS = {
     'vivant-1': 'Il respire ; la pousse sur sa tête se balance.',
     'vivant-2': 'Il respire ; ses ailes battent doucement.',
@@ -743,6 +729,168 @@ const DESSINS = (() => {
     'lieu-4': 'Les palmiers se balancent.',
     'lieu-5': 'Le fanion flotte.',
     'lieu-6': 'Il tangue sur l’eau.',
+  };
+
+  /* ───────── Séries complètes : 3 accessoires propres à chaque compagnon, 2 couleurs, 3 décors par famille ───────── */
+  const noeudPap = (x, y, k = 1, col = '#d9534f', col2 = '#b9403d') => pose(x, y, k, 0, f('M0 0L-6 -3.6V3.6Z', col) + f('M0 0L6 -3.6V3.6Z', col) + f('M0 0L-6 1V3.6Z', col2, 'opacity=".6"') + f('M0 0L6 1V3.6Z', col2, 'opacity=".6"') + c(0, 0, 1.7, col2));
+  const fleurMini = (x, y, col, k = 1) => [0, 72, 144, 216, 288].map((a) => g(`rotate(${a} ${x} ${y})`, e(x, y - 1.7 * k, 1.2 * k, 1.7 * k, col))).join('') + c(x, y, 0.9 * k, '#fbe19c');
+  const bouee = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff6ea" stroke-width="${r * 0.8}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e2574c" stroke-width="${r * 0.8}" stroke-dasharray="${r * 0.785} ${r * 0.785}"/>`;
+  const SERIES = {
+    'vivant-1': [['Écharpe rayée', echarpe(32, 43, 30)], ['Sacoche', sacoche(44.5, 36, 18, 45.5)], ['Lunettes rondes', lunettes(26, 38, 31, 4.6)]],
+    'vivant-2': [
+      ['Nœud papillon', noeudPap(32, 43, 0.95)],
+      ['Brin fleuri au bec', s('M33.5 36Q40 36.5 46.5 32.5', V1, 1.2) + feuille(40, 36, 60, 5, 2, V2, V3) + feuille(43.5, 34.6, -10, 5, 2, V2, V3) + fleurMini(47.5, 31.5, '#ee88a9', 1.15)],
+      ['Lunettes d’aviateur', s('M17.5 25.5Q32 20.5 46.5 25.5', '#7a5237', 1.5) + [27.4, 36.6].map((x) => `<circle cx="${x}" cy="24" r="3.5" fill="#bfe0ee" stroke="#7a5237" stroke-width="1.3"/>`).join('') + c(26.4, 23, 0.9, '#fff') + c(35.6, 23, 0.9, '#fff') + s('M30.9 24H33.1', '#7a5237', 1.3)]],
+    'vivant-3': [
+      ['Bandana', f('M23.5 34.2Q32 38.6 40.5 34.2L32.6 46Z', '#3fa98a') + f('M32 37.6L40.5 34.2L32.6 46Z', '#2f8a70', 'opacity=".6"') + c(29, 38.6, 0.7, '#fff6ea') + c(33, 41.4, 0.7, '#fff6ea') + c(35.6, 37.8, 0.7, '#fff6ea') + c(24, 34.6, 1.5, '#2f8a70')],
+      ['Béret', g('rotate(-10 31 10)', e(31, 10.4, 9.6, 3.9, '#3d4a66') + e(29, 9.4, 4.6, 1.5, '#55648a') + s('M31 6.8V4.8', '#3d4a66', 1.3))],
+      ['Panier de pommes', s('M25.5 51.5Q32 42.5 38.5 51.5', '#a0693c', 1.4) + c(29, 50.6, 2.6, '#ee7f66') + c(34.6, 50.4, 2.6, '#e2574c') + c(31.8, 49.2, 2.4, '#f29c6b') + f('M24.5 51.5H39.5L37.8 58Q37.5 59 36.4 59H27.6Q26.5 59 26.2 58Z', '#d9a45f') + s('M25.6 54H38.4M26.4 56.6H37.6M29 51.6V59M32 51.6V59M35 51.6V59', '#b9823f', 0.6)]],
+    'vivant-4': [
+      ['Haut-de-forme', pose(32, 18.6, 0.62, -8, rect(-5.6, -1, 11.2, 1.8, '#3d4a66', 0.8) + rect(-3.6, -8.6, 7.2, 8, '#3d4a66', 0.8) + rect(-3.6, -3.4, 7.2, 1.7, '#d9534f'))],
+      ['Nœud papillon', noeudPap(32, 25.6, 0.55, '#f6c453', '#d5ae52')],
+      ['Traînée de paillettes', [[10, 52, 2.6], [18, 57.5, 1.8], [5, 44, 1.8], [54, 57, 2.4], [59.5, 49, 1.8], [46, 60, 1.4]].map(([x, y, r], i) => anim('m-scintille', x, y, etoile(x, y, r, i % 2 ? '#ee88a9' : OR), i * 0.6)).join('')]],
+    'vivant-5': [
+      ['Couronne', f('M26.6 27.6L25.4 19.8L29.4 23.4L32 18.4L34.6 23.4L38.6 19.8L37.4 27.6Z', OR) + f('M32 18.4L34.6 23.4L38.6 19.8L37.4 27.6H32Z', '#d5ae52', 'opacity=".55"') + c(32, 25, 1, '#e2574c') + c(28.4, 25.4, 0.7, '#5b8fd9') + c(35.6, 25.4, 0.7, '#5b8fd9')],
+      ['Feuille-parapluie', s('M51 33.5Q50.5 20 48.5 10', V1, 1.5) + f('M34.5 12.5Q47 -2.5 62 10.5Q57.5 9 55 11.6Q51.5 8.6 48.5 11.4Q45 8.8 41.5 12Q38 10 34.5 12.5Z', V2) + f('M48.5 3.4Q56 4 62 10.5Q57.5 9 55 11.6Q51.5 8.6 48.5 11.4Z', V1, 'opacity=".5"')],
+      ['Collier de fleurs', s('M21.5 41.5Q32 49.5 42.5 41.5', V1, 0.8) + fleurMini(23.4, 43, '#ee88a9', 1.1) + fleurMini(27.6, 45.2, OR, 1.1) + fleurMini(32, 46, '#b592e0', 1.1) + fleurMini(36.4, 45.2, OR, 1.1) + fleurMini(40.6, 43, '#ee88a9', 1.1)]],
+    'vivant-6': [
+      ['Bonnet à pompon', f('M7.5 43.4Q8 32.5 16.5 32.5Q24.6 33 25 42Q16 39.6 7.5 43.4Z', '#5b8fd9') + f('M16.5 32.5Q24.6 33 25 42Q21 40.8 17.5 40.6Q19.5 36 16.5 32.5Z', '#4474bb', 'opacity=".6"') + f('M6.8 44.6Q16 40.2 25.6 43L25 40.4Q16 37.6 7.2 41.8Z', '#fff6ea') + c(12, 31.6, 2.6, '#fff6ea')],
+      ['Champignon sur le dos', rect(41.8, 27.5, 3.4, 5.5, '#fff6ea', 1.2) + f('M36.6 28Q37 20.5 43.5 20.5Q50 20.5 50.4 28Q43.5 29.6 36.6 28Z', '#e2574c') + c(41, 24.4, 1, '#fff6ea') + c(45.6, 23.4, 0.9, '#fff6ea') + c(47.4, 26.4, 0.8, '#fff6ea') + c(39, 26.8, 0.7, '#fff6ea')],
+      ['Petit sac à dos', s('M33.5 37Q31 44 34 51', '#7a5237', 1.3) + rect(33.5, 41.5, 10.5, 10.5, '#3fa98a', 3) + f('M33.5 45V44.5Q33.5 41.5 36.5 41.5H41Q44 41.5 44 44.5V45Q38.7 47.6 33.5 45Z', '#2f8a70') + rect(36.3, 47.6, 5, 2.8, '#2f8a70', 1) + c(38.8, 45.6, 0.8, OR)]],
+    'plante-1': [
+      ['Ruban noué', ruban(32, 23.5, 0.78), true],
+      ['Abeille', anim('m-flotte', 51, 9, e(49.5, 6.4, 2.6, 1.7, '#dbe9f4', -30) + e(52.6, 6, 2.6, 1.7, '#eaf4f9', 24) + e(51, 9.4, 3.8, 2.8, OR) + s('M49.8 7V11.8M52.2 6.9V11.9', '#4a3b33', 1) + c(47.6, 9.2, 1.5, '#4a3b33') + s('M54.8 9.6L56.2 9.8', '#4a3b33', 0.8))],
+      ['Tuteur', s('M37 50V19.5', '#c99a6a', 1.5) + s('M37 19.5V21', '#a67a58', 1.5) + s('M31.6 34.5Q34.5 36.4 37.4 34.5M31.6 27Q34.5 28.8 37.4 27', '#e8c98a', 1)]],
+    'plante-2': [
+      ['Balançoire', anim('m-palme', 49, 36, s('M45.6 35.5V47.4M52.6 34.5V47.4', '#c99a6a', 0.8) + rect(44, 47, 10.2, 1.8, '#a0693c', 0.7))],
+      ['Nichoir', s('M19.5 21V25', '#7a5237', 0.7) + rect(16.2, 27, 6.6, 6.6, '#f1e2c8', 0.6) + f('M14.8 27.6L19.5 23.4L24.2 27.6Z', '#e2674f') + c(19.5, 30, 1.3, '#5a4034') + s('M19.5 32V33.4', '#7a5237', 0.8)],
+      ['Lampions', (() => { const P = [[13, 30, '#ee7f66'], [20.5, 33.4, OR], [28.5, 35, '#5b8fd9'], [36.5, 35, '#ee88a9'], [44, 33.6, '#7cc3a8'], [51, 30.4, OR]];
+        return s('M9 26Q32 41 55 26.5', '#5a4034', 0.6) + P.map(([x, y, col], i) => anim('m-scintille', x, y + 2, e(x, y + 2, 1.9, 2.3, col) + rect(x - 0.8, y - 0.6, 1.6, 0.8, '#5a4034', 0.2), i * 0.5)).join(''); })()]],
+    'plante-3': [
+      ['Chapeau de paille', e(32, 15.6, 11.5, 2.8, '#e8c98a') + f('M25 15.6Q25.4 8 32 8Q38.6 8 39 15.6Q32 17.2 25 15.6Z', '#f1dba6') + f('M25.2 13.6Q32 15.4 38.8 13.6L39 15.6Q32 17.2 25 15.6Z', '#e2574c') + e(36.5, 16.6, 6.6, 1.2, '#cfae6c', 0, 'opacity=".6"')],
+      ['Lunettes de soleil', rect(26.2, 23.4, 5.2, 4.2, '#3d4a66', 1.8) + rect(32.6, 23.4, 5.2, 4.2, '#3d4a66', 1.8) + s('M31.2 24.6H32.8M26.2 24.4L24.4 23.6M37.8 24.4L39.6 23.6', '#3d4a66', 1) + s('M27.4 24.6L28.6 26M33.8 24.6L35 26', '#8fa0c4', 0.7)],
+      ['Nœud sur le pot', ruban(32, 44.8, 0.9)]],
+    'plante-4': [
+      ['Libellule', anim('m-flotte', 12, 17, g('rotate(-25 12 17)', e(9, 14.6, 4.4, 1.6, '#bfe0ee', 24) + e(15, 14.6, 4.4, 1.6, '#bfe0ee', -24) + e(9.4, 18, 3.6, 1.3, '#dcecf5', -14) + e(14.6, 18, 3.6, 1.3, '#dcecf5', 14) + s('M12 14V25', '#3fa98a', 1.5) + c(12, 13.4, 1.5, '#2f8a70')))],
+      ['Gouttes de rosée', [[24, 27.5, 1.6], [40.5, 23.5, 1.4], [33, 17.5, 1.2], [14.5, 50, 1.3], [48.5, 51, 1.1]].map(([x, y, r], i) => anim('m-scintille', x, y, c(x, y, r, '#cfeaf5') + c(x - r * 0.3, y - r * 0.3, r * 0.35, '#fff'), i * 0.7)).join('')],
+      ['Poisson rouge', anim('m-derive', 22, 57.6, f('M25.4 57.6L28.6 55.6V59.6Z', '#f29c6b') + e(22.4, 57.6, 3.6, 1.9, '#ee7f66') + c(20.6, 57.2, 0.5, '#4a3b33') + s('M22.6 56.4Q23.6 57.6 22.6 58.8', '#f7ab95', 0.6))]],
+    'plante-5': [
+      ['Carillon', anim('m-palme', 52.5, 22, s('M52.5 22V26', '#5a4034', 0.7) + rect(48.4, 26, 8.2, 1.4, '#a0693c', 0.6) + s('M50 27.4V33.5M52.5 27.4V36M55 27.4V32.5', '#cfd8e2', 1.5) + s('M52.5 36V38.5', '#5a4034', 0.6) + f('M51 38.5H54L52.5 41.5Z', '#ee7f66'))],
+      ['Lanterne en papier', s('M19.2 24.5Q13 23.5 12.5 27.5', '#5a4034', 0.7) + anim('m-scintille', 12.5, 32, e(12.5, 32, 5.6, 5.6, '#f29c6b', 0, 'opacity=".3"')) + rect(10.6, 27.2, 3.8, 1.2, '#5a4034', 0.3) + e(12.5, 32, 4, 3.8, '#e2574c') + s('M10.6 29.2Q9.8 32 10.6 34.8M12.5 28.4V35.6M14.4 29.2Q15.2 32 14.4 34.8', '#f29c6b', 0.6) + rect(11.1, 35.6, 2.8, 1, '#5a4034', 0.3) + s('M12.5 36.6V39', OR, 0.8)],
+      ['Vœux suspendus', [[26.5, 15.5, '#ee88a9'], [38.6, 20.5, OR], [47.6, 33, '#5b8fd9'], [17, 33.5, '#7cc3a8']].map(([x, y, col], i) => anim('m-fanion', x, y, s(`M${x} ${y}V${y + 2}`, '#5a4034', 0.5) + rect(x - 1.3, y + 2, 2.6, 6.4, col, 0.4), i * 0.4)).join('')]],
+    'plante-6': [
+      ['Coccinelle', coccinelle(32, 22, 0.85, 0)],
+      ['Étiquette de jardin', s('M40.5 46V37.5', '#c99a6a', 1.3) + g('rotate(8 40.5 34)', rect(36.6, 30.6, 8, 6.4, '#fff6ea', 1) + s('M38.2 32.8H43M38.2 34.8H41.6', '#c2b39f', 0.7))],
+      ['Pot à pois', [[26.6, 51.2], [32, 53.6], [37.2, 50.8], [29.2, 56.4], [35.4, 56.8]].map(([x, y]) => c(x, y, 1.3, '#fff6ea')).join('')]],
+    'abstrait-1': [
+      ['Anneau', anneau(32, 31, 30.5, 9.5, -20)],
+      ['Perles', [0, 60, 120, 180, 240, 300].map((a) => g(`rotate(${a} 32 31)`, c(32, 4.4, 1.9, '#fff6ea') + c(31.5, 3.9, 0.6, '#fff'))).join('')],
+      ['Rayons', [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => g(`rotate(${a} 32 31)`, s('M32 1.6V-0.6', OR, 1.3))).join('')]],
+    'abstrait-2': [
+      ['Planète à anneau', c(56, 8, 4, '#f29c6b') + c(54.8, 6.8, 1.3, '#f8c7a6') + g('rotate(-22 56 8)', `<ellipse cx="56" cy="8" rx="7" ry="1.9" fill="none" stroke="${OR}" stroke-width="1"/>`)],
+      ['Étoile filante', f('M43 46.5L21 54.5L22.4 51.6Z', '#fbe3a0', 'opacity=".85"') + anim('m-scintille', 43, 46.5, etoile(43, 46.5, 3.6, '#fff'))],
+      ['Orbite', anneau(32, 31, 31, 9, -18)]],
+    'abstrait-3': [
+      ['Reflets de prisme', f('M36.5 24L61 11.5V15.5Z', '#ee7f66', 'opacity=".75"') + f('M36.5 24L61 15.5V19.5Z', OR, 'opacity=".75"') + f('M36.5 24L61 19.5V23.5Z', '#7cc3a8', 'opacity=".75"') + f('M36.5 24L61 23.5V27.5Z', '#5b8fd9', 'opacity=".75"')],
+      ['Gemme rose', f('M8 56.5L11.5 52H17.5L21 56.5L14.5 62Z', '#ee88a9') + f('M11.5 52H17.5L14.5 56.5Z', '#f9b9cb') + f('M17.5 52L21 56.5H14.5Z', '#d4628a') + f('M14.5 56.5H21L14.5 62Z', '#d4628a', 'opacity=".6"')],
+      ['Halo', anneau(32, 27, 18, 5.2, -14)]],
+    'abstrait-4': [
+      ['Plume', g('rotate(38 47 38)', feuille(47, 44, 0, 14, 3.4, '#93b9ec', '#c6dcf5') + s('M47 46V31', '#5b8fd9', 0.6))],
+      ['Ruban noué', s('M12.6 49.6Q32 55.5 51.4 49.6', '#ee88a9', 1.8) + ruban(32, 53, 0.62)],
+      ['Papillon posé', papillonAcc(42, 23.4, 0.8, 18)]],
+    'abstrait-5': [
+      ['Cerf-volant', anim('m-flotte', 14, 9, f('M14 2L19.5 9L14 17.5L8.5 9Z', '#ee88a9') + f('M14 2L19.5 9H14Z', '#f9b9cb') + f('M14 9H19.5L14 17.5Z', '#d4628a') + s('M14 17.5Q11.5 20.5 14.5 23Q17 25 15 28', '#5a4034', 0.6) + f('M13 20.6l2.4 -0.6l-0.8 2Z', OR) + f('M15 24.4l2 1l-2 1Z', '#5b8fd9'))],
+      ['Deux oiseaux', anim('m-derive', 34, 9, s('M28 8q2.2 -2.4 4.2 0q2 -2.4 4.2 0M37 13.6q1.7 -1.9 3.3 0q1.6 -1.9 3.3 0', '#5a4034', 1.1))],
+      ['Étoiles sur les nuages', anim('m-scintille', 6, 45.5, etoile(6, 45.5, 3, OR)) + anim('m-scintille', 58.5, 45, etoile(58.5, 45, 3, OR), 1.2)]],
+    'abstrait-6': [
+      ['Cadre doré', `<path d="M${[0, 60, 120, 180, 240, 300].map((a) => `${(32 + 31 * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(31 + 31 * Math.sin((a * Math.PI) / 180)).toFixed(1)}`).join('L')}Z" fill="none" stroke="${OR}" stroke-width="1.3" stroke-linejoin="round"/>`],
+      ['Tuile étoilée', anim('m-scintille', 32, 31, etoile(32, 31, 4.2, '#fff'))],
+      ['Éclats', eclatsAcc([[59, 30], [5, 31, 2], [47, 58.5, 2], [17, 3.5, 1.8]])]],
+    'lieu-1': [['Fanions', guirlande(26.5, 18.5, 11, 46)], ['Bouée', bouee(32, 38.3, 2.5)], ['Oiseau posé', oiseauAcc(45, 49.5, 0.95, -1)]],
+    'lieu-2': [
+      ['Girouette', s('M32 15V7.5M27.5 9.6H36.5', '#5a4034', 1) + f('M36.5 8.1L39.4 9.6L36.5 11.1Z', '#5a4034') + f('M27.5 8L25.4 9.6L27.5 11.2Z', OR) + c(32, 7, 1.1, OR)],
+      ['Jardinière', rect(28.2, 39, 7.6, 2.2, '#a0693c', 0.6) + s('M29.6 39.2Q29 37.6 28.6 37M34.4 39.2Q35 37.6 35.4 37', V2, 0.8) + fleurMini(30, 37.4, '#ee88a9', 0.85) + fleurMini(32.2, 36.6, OR, 0.85) + fleurMini(34.2, 37.6, '#e2574c', 0.85)],
+      ['Sacs de grains', f('M43.5 56Q42 50.5 45.5 49Q46.6 48 48 49Q51.5 50.5 50 56Z', '#efdcbd') + s('M44.8 49.6H48.8', '#a0693c', 0.9) + f('M49.5 56.4Q48.6 52.4 51.2 51.2Q52.2 50.4 53.2 51.2Q55.8 52.4 55 56.4Z', '#e2cfa3') + s('M50.8 51.8H53.8', '#a0693c', 0.8)]],
+    'lieu-3': [
+      ['Fanions', guirlande(12, 20, 52, 20, 7, 3)],
+      ['Jardinières', [20, 32, 44].map((x, i) => rect(x - 3.2, 29.4, 6.4, 1.9, '#a0693c', 0.5) + fleurMini(x - 1.8, 28, ['#ee88a9', OR, '#e2574c'][i], 0.85) + fleurMini(x + 0.2, 27.2, ['#f6c453', '#ee88a9', '#f6c453'][i], 0.85) + fleurMini(x + 2, 28.2, ['#e2574c', '#b592e0', '#ee88a9'][i], 0.85)).join('')],
+      ['Canard', anim('m-derive', 19, 53.6, e(19.4, 53.8, 3.4, 2, '#fff6ea') + f('M21.6 53L24 51.6L23 54.2Z', '#e8dcc6') + c(16.8, 51.6, 1.7, '#fff6ea') + f('M15.3 51.4L13.6 52L15.3 52.6Z', '#f2a93b') + c(16.4, 51.3, 0.4, '#4a3b33'), 2)]],
+    'lieu-4': [
+      ['Hamac', s('M26.8 36.4L29 38M42.6 38.6L40.6 40', '#5a4034', 0.6) + f('M28.6 37.6Q34.5 47.5 41 39.6Q34.6 42.4 28.6 37.6Z', '#ee7f66') + s('M31 40.6Q34.6 43.6 38.6 41.6', '#fff6ea', 0.8)],
+      ['Coffre', rect(50, 50.4, 7.4, 4.8, '#a0693c', 0.8) + f('M50 51.4Q50 48.2 53.7 48.2Q57.4 48.2 57.4 51.4Z', '#7a5237') + s('M50 51.4H57.4', OR, 0.8) + rect(53, 50.6, 1.4, 1.8, OR, 0.3)],
+      ['Parasol', s('M12.6 53V38', '#5a4034', 1) + f('M3.6 39.4Q4.4 31.4 12.6 31.4Q20.8 31.4 21.6 39.4Q17 37.8 12.6 39.4Q8.2 37.8 3.6 39.4Z', '#e2574c') + f('M9.2 38.4Q9.6 33 12.6 31.4Q15.6 33 16 38.4Q14.2 38.2 12.6 39.4Q11 38.2 9.2 38.4Z', '#fff6ea')]],
+    'lieu-5': [
+      ['Drapeaux de prière', guirlande(32.3, 8, 49.5, 33, 6)],
+      ['Tente', f('M35 57.5L41.5 47.5L48 57.5Z', '#f29c6b') + f('M41.5 47.5L48 57.5H44Z', '#d9793f') + f('M39.8 57.5L41.5 52.5L43.2 57.5Z', '#5a4034') + s('M41.5 47.5V45.8', '#5a4034', 0.8)],
+      ['Aigle', anim('m-flotte', 14, 11, f('M4 9.5Q9 6.5 14 10.8Q19 6.5 24 9.5Q19.5 9.4 16 13.4L14 12.2L12 13.4Q8.5 9.4 4 9.5Z', '#5a4034'))]],
+    'lieu-6': [
+      ['Pavillons', guirlande(31, 8.5, 55, 42.5, 6)],
+      ['Ancre', s('M46.6 46.4V51.4M44.9 47.8H48.3M44 50Q46.6 53.2 49.2 50', '#fff6ea', 1.1) + `<circle cx="46.6" cy="45.9" r="0.9" fill="none" stroke="#fff6ea" stroke-width="0.8"/>`],
+      ['Bouée', bouee(16.6, 48.6, 2.2)]],
+  };
+  /* Couleurs : pour chaque compagnon, deux jeux de remplacement « teinte d'origine → nouvelle teinte ». */
+  const tourner = (hex, deg) => {
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, gg = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, d = mx - mn;
+    const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let h = d === 0 ? 0 : mx === r ? ((gg - b) / d) % 6 : mx === gg ? (b - r) / d + 2 : (r - gg) / d + 4;
+    h = (h * 60 + deg + 720) % 360;
+    const C = (1 - Math.abs(2 * l - 1)) * sat, X = C * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - C / 2;
+    const [r1, g1, b1] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    return '#' + [r1, g1, b1].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
+  };
+  const parTeinte = (cles, deg) => Object.fromEntries(cles.map((k) => [k, tourner(k, deg)]));
+  const paire = (cles, vals) => Object.fromEntries(cles.map((k, i) => [k, vals[i]]));
+  const COULEURS = {
+    'vivant-1': [parTeinte(['#f2b872', '#d98f4e', '#fbe6c4'], -55), parTeinte(['#f2b872', '#d98f4e', '#fbe6c4'], 150)],
+    'vivant-2': [parTeinte(['#7fb7d9', '#4f8fbf', '#e9f4f9'], 150), parTeinte(['#7fb7d9', '#4f8fbf', '#e9f4f9'], -75)],
+    'vivant-3': [paire(['#ee8a4a', '#cf6c36'], ['#b9c4d4', '#93a2b8']), paire(['#ee8a4a', '#cf6c36'], ['#b9744a', '#96583a'])],
+    'vivant-4': [parTeinte(['#b592e0', '#8a66c4', '#dccbf3'], 120), parTeinte(['#b592e0', '#8a66c4', '#dccbf3'], -65)],
+    'vivant-5': [parTeinte(['#7cc36a', '#4f9a55', '#dff2c0'], 70), parTeinte(['#7cc36a', '#4f9a55', '#dff2c0'], -75)],
+    'vivant-6': [paire(['#8a5f43', '#b08660'], ['#70727f', '#9ea1ae']), paire(['#8a5f43', '#b08660'], ['#5f4636', '#86664f'])],
+    'plante-1': [parTeinte(['#ee7f66', '#f7ab95'], 235), parTeinte(['#ee7f66', '#f7ab95'], 35)],
+    'plante-2': [paire(['#3f8f5c', '#5fae68', '#8fcb7a'], ['#c8702f', '#e8963a', '#f6c453']), paire(['#3f8f5c', '#5fae68', '#8fcb7a'], ['#d4628a', '#ee88a9', '#f9b9cb'])],
+    'plante-3': [parTeinte(['#45a07c', '#2f7f63', '#8fd0ad'], 50), parTeinte(['#45a07c', '#2f7f63', '#8fd0ad'], -65)],
+    'plante-4': [parTeinte(['#ee88a9', '#f7b8cb', '#fde0e8'], 75), parTeinte(['#ee88a9', '#f7b8cb', '#fde0e8'], -80)],
+    'plante-5': [paire(['#9ccb6b', '#6fae57', '#4f8f4a'], ['#ecd27c', '#cfae52', '#a8893a']), parTeinte(['#9ccb6b', '#6fae57', '#4f8f4a'], 70)],
+    'plante-6': [paire(['#3f8f5c', '#6db56a', '#a4d484'], ['#b5653a', '#dd8c4a', '#f3bf7c']), parTeinte(['#3f8f5c', '#6db56a', '#a4d484'], 55)],
+    'abstrait-1': [parTeinte(['#5b8fd9', '#93b9ec'], 115), parTeinte(['#5b8fd9', '#93b9ec'], -75)],
+    'abstrait-2': [parTeinte(['#27365f', '#31447a'], 60), parTeinte(['#27365f', '#31447a'], -50)],
+    'abstrait-3': [parTeinte(['#d3f3ee', '#8fd9cf', '#52b5ae'], 150), parTeinte(['#d3f3ee', '#8fd9cf', '#52b5ae'], 45)],
+    'abstrait-4': [parTeinte(['#93a3b8', '#74849b', '#bcc8d6', '#dcbc9c', '#c09c7a', '#efd9c2', '#b2c4a2', '#92a883', '#d2dfc6', '#e6a388', '#c98269', '#f4c9b6', '#c6badb', '#a698c0', '#e0d8ee'], 150), parTeinte(['#93a3b8', '#74849b', '#bcc8d6', '#dcbc9c', '#c09c7a', '#efd9c2', '#b2c4a2', '#92a883', '#d2dfc6', '#e6a388', '#c98269', '#f4c9b6', '#c6badb', '#a698c0', '#e0d8ee'], -60)],
+    'abstrait-5': [paire(['#5b8fd9', '#7cc3a8', '#f6a85c', '#ee7f66'], ['#a9c4ec', '#b5dfd0', '#fbcb9b', '#f7b3a5']), paire(['#5b8fd9', '#7cc3a8', '#f6a85c', '#ee7f66'], ['#b592e0', '#5b8fd9', '#ee88a9', '#d4628a'])],
+    'abstrait-6': [parTeinte(['#5b8fd9', '#f29c6b', '#7cc3a8', '#b592e0', '#ee88a9'], 45), parTeinte(['#5b8fd9', '#f29c6b', '#7cc3a8', '#b592e0', '#ee88a9'], -45)],
+    'lieu-1': [paire(['#e2674f'], ['#4474bb']), paire(['#e2674f'], ['#3fa98a'])],
+    'lieu-2': [paire(['#e2674f', '#c24f3b'], ['#5b8fd9', '#4474bb']), paire(['#e2674f', '#c24f3b'], ['#6db56a', '#3f8f5c'])],
+    'lieu-3': [paire(['#ddd0bd', '#c2b39f'], ['#e6bba8', '#c9937e']), paire(['#ddd0bd', '#c2b39f'], ['#cbd4df', '#a3b0bf'])],
+    'lieu-4': [paire(['#f0d9a8', '#dcc08a'], ['#f4cdbb', '#dba995']), paire(['#f0d9a8', '#dcc08a'], ['#f6efe2', '#ddd2bf'])],
+    'lieu-5': [paire(['#9aa9bd', '#7d8da3', '#bcc8d6'], ['#c9a98f', '#a98a72', '#dcc7b5']), paire(['#9aa9bd', '#7d8da3', '#bcc8d6'], ['#a99ac4', '#8a7aa8', '#c6badb'])],
+    'lieu-6': [paire(['#4474bb', '#365f9d'], ['#d9534f', '#b9403d']), paire(['#4474bb', '#365f9d'], ['#3fa98a', '#2f8a70'])],
+  };
+  const recolorer = (svg, map) => Object.keys(map).reduce((acc, k) => acc.split(k).join('\u0001' + Object.keys(map).indexOf(k) + '\u0002'), svg).replace(/\u0001(\d+)\u0002/g, (_, i) => Object.values(map)[Number(i)]);
+  /* Décors : trois par famille, peints DERRIÈRE le compagnon. */
+  const nuageDecor = (x, y, k) => autour(x, y, k, c(x - 4.6, y + 1.4, 3.8, '#dbe9f4') + c(x + 4.8, y + 1.8, 3.4, '#dbe9f4') + c(x, y - 1, 5, '#e6f0f8') + rect(x - 5, y + 1, 10, 3.8, '#dbe9f4', 1.5));
+  const DECORS = {
+    vivant: [
+      ['Herbes et fleurs', herbe(5, 59.5, 1.1) + herbe(60, 59.5, 1) + fleurette(3.6, 50, '#ee88a9') + fleurette(60.6, 49, OR) + fleurette(8.6, 53.6, '#b592e0')],
+      ['Étoiles autour', [[7, 6, 3], [57, 5.5, 2.6], [19, 3.4, 1.6], [3.6, 30, 1.8], [60.5, 34, 1.8]].map(([x, y, r], i) => anim('m-scintille', x, y, etoile(x, y, r, OR), i * 0.6)).join('')],
+      ['Feuilles au vent', [[6, 16, 60, '#f29c6b', '#f8c7a6'], [58, 21, -40, V2, V3], [5.6, 41, 110, OR, '#fbe19c'], [59, 44, 30, '#f29c6b', '#f8c7a6']].map(([x, y, a, c1, c2], i) => anim('m-derive', x, y, feuille(x, y, a, 6.4, 2.6, c1, c2), i * 1.7)).join('')]],
+    plante: [
+      ['Cailloux', e(7.5, 59.2, 3.6, 2, '#b9b3c6') + e(6.6, 58.6, 1.4, 0.6, '#d2cddc') + e(13, 60.2, 2.4, 1.4, '#cfc6b6') + e(56.5, 59.6, 3.2, 1.8, '#cfc6b6') + e(60.4, 60.6, 1.8, 1.1, '#b9b3c6')],
+      ['Soleil', anim('m-tourne', 8, 8, [0, 45, 90, 135, 180, 225, 270, 315].map((a) => g(`rotate(${a} 8 8)`, s('M8 1.4V-0.4', OR, 1.4))).join('')) + c(8, 8, 4.6, OR) + c(6.8, 6.8, 1.4, '#fbe19c')],
+      ['Petite barrière', [[2.5, 6.5, 10.5], [53.5, 57.5, 61.5]].map((xs) => s(`M${xs[0] - 1} 52.5H${xs[2] + 1}`, '#c99a6a', 1.2) + xs.map((x) => f(`M${x - 1.3} 58.5V49L${x} 47.4L${x + 1.3} 49V58.5Z`, '#e8c98a')).join('')).join('')]],
+    abstrait: [
+      ['Collines', f('M0 60Q10 47 22 55Q34 44 46 54Q55 48 64 55V62H0Z', '#d5e6c8') + f('M0 62Q14 53 28 59Q44 51 64 60V62Z', '#c2dab2')],
+      ['Cadre rond', `<circle cx="32" cy="31" r="31.2" fill="#fbf3df" stroke="${OR}" stroke-width="1.1"/>`],
+      ['Vagues', s('M1 56q4 -3 8 0t8 0t8 0t8 0t8 0t8 0t8 0', '#93b9ec', 1.3) + s('M1 60q4 -3 8 0t8 0t8 0t8 0t8 0t8 0t8 0', '#c6dcf5', 1.3)]],
+    lieu: [
+      ['Nuages', anim('m-derive', 12, 9, nuageDecor(12, 9, 1.1)) + anim('m-derive', 50, 24, nuageDecor(50, 24, 0.8), 3)],
+      ['Nuit étoilée', lune(9, 9, 4.4) + [[20, 5, 1.6], [44, 4, 1.4], [58, 22, 1.8], [5, 26, 1.3], [26, 13, 1]].map(([x, y, r], i) => anim('m-scintille', x, y, etoile(x, y, r, OR), i * 0.7)).join('')],
+      ['Vol d’oiseaux', anim('m-derive', 14, 8, s('M5 8q2.2 -2.4 4.2 0q2 -2.4 4.2 0M15 13.6q1.7 -1.9 3.3 0q1.6 -1.9 3.3 0M19 5.2q1.5 -1.7 3 0q1.5 -1.7 3 0', '#5a4034', 1.1))]],
+  };
+  /* Stade 5 avec une sélection : { couleur: 0 | 1 | null, acc: [indices 0..2], decor: [indices 0..2] }. */
+  const composer = (id, famille, dessin, { couleur = null, acc = [], decor = [] } = {}) => {
+    const base = couleur === null ? dessin(5) : recolorer(dessin(5), COULEURS[id][couleur]);
+    return decor.map((i) => DECORS[famille][i][1]).join('') + base + acc.map((i) => { const a = SERIES[id][i]; return a[2] ? tige(a[1]) : a[1]; }).join('');
   };
 
   const FAMILLES = [
@@ -775,39 +923,38 @@ const DESSINS = (() => {
       { id: 'lieu-5', nom: 'La montagne', etat: 'nouveau', dessin: montagne },
       { id: 'lieu-6', nom: 'Le voilier', etat: 'nouveau', dessin: voilier } ] },
   ];
-  /* Le compagnon au stade 5 avec des accessoires (numéros 2, 3, 6). Un accessoire « sur tige » bouge avec elle. */
-  const avecAccessoires = (id, dessin, nums) => {
-    const a = ACCESSOIRES[id] || {};
-    return dessin(5) + nums.map((n) => (a[n] ? ((a.tige || []).includes(n) ? tige(a[n]) : a[n]) : '')).join('');
-  };
-  return { FAMILLES, ACCESSOIRES, LIBELLES_ACC, MOUVEMENTS, avecAccessoires };
+  return { FAMILLES, SERIES, COULEURS, DECORS, MOUVEMENTS, composer };
 })();
 if (typeof module !== 'undefined') module.exports = DESSINS;
 
 </script>
 <script>
 (() => {
-  const { FAMILLES, LIBELLES_ACC, MOUVEMENTS, avecAccessoires } = DESSINS;
+  const { FAMILLES, SERIES, DECORS, MOUVEMENTS, composer } = DESSINS;
   const svg = (fam, id, contenu, label) =>
     `<svg viewBox="0 0 64 64" role="img" aria-label="${label}" data-famille="${fam}" data-id="${id}">${contenu}</svg>`;
   const tous = FAMILLES.flatMap((fam) => fam.compagnons.map((cp) => ({ ...cp, famille: fam.id })));
 
   document.getElementById('familles').outerHTML = FAMILLES.map((fam, k) => {
-    const L = LIBELLES_ACC[fam.id];
+    const vignette = (cp, sorte, nom, sel) => `<figure><div class="case">${svg(fam.id, cp.id, composer(cp.id, fam.id, cp.dessin, sel), `${cp.nom}, ${nom}`)}</div><figcaption><span class="sorte">${sorte}</span>${nom}</figcaption></figure>`;
     const stades = fam.compagnons.map((cp) =>
       `<div class="qui"><strong>${cp.nom}</strong><span class="mouv">${MOUVEMENTS[cp.id]}</span></div>` +
       [1, 2, 3, 4, 5].map((st) => `<div class="case">${svg(fam.id, cp.id, cp.dessin(st), `${cp.nom}, stade ${st}`)}</div>`).join('')).join('');
     const acc = fam.compagnons.map((cp) =>
-      `<div class="qui"><strong>${cp.nom}</strong>` +
-      `<label class="coche"><input type="checkbox" id="acc-${cp.id}" data-reprendre="acc" data-nom="${cp.nom}"> Accessoires à reprendre</label>` +
-      `<label class="coche"><input type="checkbox" id="mouv-${cp.id}" data-reprendre="mouv" data-nom="${cp.nom}"> Mouvement à reprendre</label></div>` +
-      [[], [2], [3], [6], [2, 3, 6]].map((nums) => `<div class="case">${svg(fam.id, cp.id, avecAccessoires(cp.id, cp.dessin, nums), `${cp.nom}${nums.length ? ', avec ' + nums.map((n) => L[n].toLowerCase()).join(', ') : ''}`)}</div>`).join('')).join('');
+      `<div class="serie"><div class="qui"><strong>${cp.nom}</strong>` +
+      ['acc:Accessoires', 'coul:Couleurs', 'mouv:Mouvement'].map((x) => { const [cle, mot] = x.split(':'); return `<label class="coche"><input type="checkbox" id="${cle}-${cp.id}" data-reprendre="${cle}" data-nom="${cp.nom}"> ${mot} à reprendre</label>`; }).join('') +
+      `</div><div class="vignettes">` +
+      vignette(cp, 'Départ', 'Stade 5', {}) +
+      vignette(cp, 'Couleur', 'Première', { couleur: 0 }) + vignette(cp, 'Couleur', 'Seconde', { couleur: 1 }) +
+      SERIES[cp.id].map((a, n) => vignette(cp, 'Accessoire', a[0], { acc: [n] })).join('') +
+      DECORS[fam.id].map((d, n) => vignette(cp, 'Décor', d[0], { decor: [n] })).join('') +
+      vignette(cp, 'Ensemble', 'Tout à la fois', { acc: [0, 1, 2], decor: [0, 1, 2] }) + `</div></div>`).join('');
     return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 1}</p><h2 id="tf${k}">${fam.nom}</h2>` +
       `<h3 class="sous">Les cinq stades, en mouvement</h3>` +
       `<div class="defile"><div class="grille"><span></span>${[1, 2, 3, 4, 5].map((n) => `<span class="entete">Stade ${n}</span>`).join('')}${stades}</div></div>` +
-      `<h3 class="sous">Les trois accessoires, sur le stade 5</h3>` +
-      `<p class="note">Un accessoire se choisit après le niveau 5 : il se pose donc toujours sur le dernier stade. La dernière colonne montre les trois ensemble, le cas le plus chargé.</p>` +
-      `<div class="defile"><div class="grille acc"><span></span><span class="entete">Sans</span>${[2, 3, 6].map((n) => `<span class="entete">${L[n]}</span>`).join('')}<span class="entete">Les trois</span>${acc}</div></div></section>`;
+      `<h3 class="sous">Les huit détails de chacun, sur le stade 5</h3>` +
+      `<p class="note">Un détail se choisit après le niveau 5 : il se pose donc toujours sur le dernier stade. La dernière vignette montre les trois accessoires et les trois décors ensemble, le cas le plus chargé.</p>` +
+      acc + `<label class="coche"><input type="checkbox" id="decor-${fam.id}" data-reprendre="decor" data-nom="${fam.nom}"> Décors de cette famille à reprendre</label></section>`;
   }).join('');
 
   let stade = 5;
@@ -829,13 +976,21 @@ if (typeof module !== 'undefined') module.exports = DESSINS;
     ev.currentTarget.setAttribute('aria-pressed', String(fige));
     ev.currentTarget.textContent = fige ? 'Relancer les mouvements' : 'Figer les mouvements';
   });
+  // « Moins de mouvement » demandé par l'appareil : on coupe, on le dit, et on laisse voir quand même.
+  const etatMouv = () => { document.getElementById('etat-mouv').textContent = document.body.classList.contains('calme') ? 'Mouvements coupés (réglage de votre appareil).' : 'Mouvements actifs : le voilier doit tanguer, le moulin tourner.'; };
+  let calme = false;
+  try { calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { calme = false; }
+  if (calme) { document.body.classList.add('calme'); document.getElementById('avis-calme').hidden = false; }
+  document.getElementById('forcer').addEventListener('click', () => { document.body.classList.remove('calme'); document.getElementById('avis-calme').hidden = true; etatMouv(); maj(); });
+  etatMouv();
 
   const coches = (sorte) => [...document.querySelectorAll(`[data-reprendre="${sorte}"]`)].filter((i) => i.checked).map((i) => i.dataset.nom);
   const texte = () => {
-    const a = coches('acc'), m = coches('mouv'), r = document.getElementById('remarques').value.trim();
-    return ['Maquette « Compagnons redessinés » — accessoires et mouvements',
-      `Accessoires à reprendre : ${a.join(', ') || 'aucun, tous validés'}`,
-      `Mouvements à reprendre : ${m.join(', ') || 'aucun, tous validés'}`,
+    const r = document.getElementById('remarques').value.trim();
+    const ligne = (mot, cle) => `${mot} à reprendre : ${coches(cle).join(', ') || 'aucun, tous validés'}`;
+    return ['Maquette « Compagnons redessinés » — détails et mouvements',
+      ligne('Accessoires', 'acc'), ligne('Couleurs', 'coul'), ligne('Décors (par famille)', 'decor'), ligne('Mouvements', 'mouv'),
+      `Mouvements vus à l’écran : ${document.body.classList.contains('calme') ? 'non (coupés par le réglage de l’appareil)' : 'oui, ou à confirmer'}`,
       `Remarques : ${r || 'aucune'}`].join('\n');
   };
   const maj = () => { document.getElementById('resultat').textContent = texte(); };
