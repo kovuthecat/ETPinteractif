@@ -26,3 +26,8 @@ Avance rapide de la branche du worktree sur `claude/eager-lamport-947kt0` (`git 
 15 commits, aucun conflit possible), puis `npm ci`. La session a ensuite déroulé S1 normalement. À
 corriger côté moteur : ouvrir la copie isolée depuis la branche qui porte le plan (celle de
 l'orchestrateur), pas depuis `origin/main`, et y installer les dépendances (ou le dire au prompt).
+
+**Récidive, P14/S2** (copie `agent-a864af4022360d3ed`, vague 2) : même départ de `0d8f644`, sans
+`plans/P14/` ni `node_modules` ; même remède (`git merge --ff-only claude/eager-lamport-947kt0`,
+avance rapide jusqu'à `8314ffa`, puis `npm ci`). Le défaut moteur n'est donc pas ponctuel : il touche
+chaque copie isolée de ce plan.

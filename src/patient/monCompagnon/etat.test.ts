@@ -83,6 +83,30 @@ describe('normalisation', () => {
     expect(e).toEqual({ choisi: 'abstrait-2', plusTard: true, details: {}, epuisementDit: ['plante-1'] });
   });
 
+  it('un état écrit avec l\'ancien catalogue (six compagnons) se relit identique, sans migration', () => {
+    // Tel que l'app d'avant P14 l'écrivait : la rosace s'appelait « des pétales », mêmes id et numéros.
+    const ancien: EtatCompagnon = {
+      choisi: 'abstrait-1',
+      plusTard: false,
+      details: { 'abstrait-1': [3, 1, 4], 'vivant-2': [2, 5], 'plante-2': [1, 2, 3, 4, 5, 6, 7, 8] },
+      epuisementDit: ['plante-2'],
+    };
+    fake.store.set(CLE_COMPAGNON, JSON.stringify(ancien));
+    expect(normaliserCompagnon(JSON.parse(JSON.stringify(ancien)))).toEqual(ancien);
+    expect(lireCompagnon()).toEqual(ancien);
+  });
+
+  it('un id des nouvelles familles est accepté (lieu-3), un rang hors de 1-6 refusé (lieu-7)', () => {
+    const e = normaliserCompagnon({
+      choisi: 'lieu-3',
+      details: { 'lieu-3': [2, 4], 'lieu-7': [1], 'vivant-6': [5] },
+      epuisementDit: ['lieu-7', 'lieu-3'],
+    });
+    expect(e).toEqual({ choisi: 'lieu-3', plusTard: false, details: { 'lieu-3': [2, 4], 'vivant-6': [5] }, epuisementDit: ['lieu-3'] });
+    expect(normaliserCompagnon({ choisi: 'lieu-7' }).choisi).toBeNull();
+    expect(normaliserCompagnon({ choisi: 'abstrait-0' }).choisi).toBeNull();
+  });
+
   it('chaîne JSON invalide sur le disque → état vide, sans exception', () => {
     fake.store.set(CLE_COMPAGNON, '{pas du json');
     expect(lireCompagnon()).toEqual(etatCompagnonVide());

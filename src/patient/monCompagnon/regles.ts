@@ -19,6 +19,7 @@ import {
   sorteDuDetail,
   type Compagnon,
   type Famille,
+  type Variante,
 } from './catalogue';
 import type { EtatCompagnon } from './etat';
 
@@ -116,7 +117,7 @@ export interface VueCompagnon {
   /** Le compagnon choisi, ou `null`. */
   compagnon: Compagnon | null;
   famille: Famille | null;
-  variante: 1 | 2 | null;
+  variante: Variante | null;
   /** Stade du dessin, de 1 à 5 (calculé même sans compagnon choisi). */
   stade: number;
   /** Numéro du détail de couleur à appliquer, `null` = couleur d'origine. */
