@@ -20,16 +20,17 @@
  * - Fonctions de transition PURES `(état, …) → état` ; aucune horloge.
  */
 import type { CibleComprendre } from '../navigation';
-import { OBJECTIFS, type Objectif } from '../objectif/objectif';
+import { OBJECTIFS, type Jour, type Objectif } from '../objectif/objectif';
 import { releverDefi, type EtatProgression } from '../progression/gestes';
 import { ecrireBrut, readJSON } from '../lib/storage';
 
 export const CLE_DEFIS = 'etp.patient.defis';
 
-/** Ce que le défi ouvre : un outil de Mes outils (par identifiant), un écran de Comprendre, ou rien. */
+/** Ce que le défi ouvre : un outil de Mes outils (par identifiant), un écran de Comprendre, « Mon objectif », ou rien. */
 export type LienDefi =
   | { type: 'outil'; id: string }
-  | { type: 'comprendre'; cible: CibleComprendre; titre: string };
+  | { type: 'comprendre'; cible: CibleComprendre; titre: string }
+  | { type: 'objectif'; vers: Objectif; titre: string };
 
 export interface Defi {
   /** Identifiant stable : jamais réutilisé pour un autre défi, c'est lui qui est gardé sur l'appareil. */
@@ -66,7 +67,11 @@ export const DEFIS: Readonly<Record<Objectif, readonly Defi[]>> = {
     { id: 'diminue-voiture', libelle: 'Ne plus fumer dans la voiture.', lien: outil('outil-place-nette') },
   ],
   prepare: [
-    { id: 'prepare-date', libelle: "Choisir ma date d'arrêt.", lien: null },
+    {
+      id: 'prepare-date',
+      libelle: "Choisir ma date d'arrêt.",
+      lien: { type: 'objectif', vers: 'prepare', titre: 'Mon objectif' },
+    },
     {
       id: 'prepare-observation',
       libelle: 'Noter chaque cigarette pendant une semaine.',
@@ -177,24 +182,35 @@ export function ecrireDefis(etat: EtatDefis): ResultatEcriture {
 // Transitions pures
 // ---------------------------------------------------------------------------------------
 
+/** Le défi qui demande de choisir une date d'arrêt : il ne se propose plus une fois la date choisie. */
+const ID_DEFI_DATE = 'prepare-date';
+
+/** Une date d'arrêt est-elle choisie ? Elle entre en paramètre : le registre ne lit jamais le disque pour elle. */
+const dateChoisie = (datePrevue: Jour | null | undefined): boolean => datePrevue !== undefined && datePrevue !== null;
+
 /**
  * L'ordre dans lequel les défis d'un objectif sont proposés : ceux pas encore faits d'abord, dans
- * l'ordre de la liste, puis ceux déjà faits (un défi fait peut se refaire).
+ * l'ordre de la liste, puis ceux déjà faits (un défi fait peut se refaire). « Choisir ma date
+ * d'arrêt » n'est plus proposé (à aucun rang) dès qu'une date est choisie.
  */
-export function ordreDePropositions(objectif: Objectif, etat: EtatDefis): Defi[] {
-  const liste = DEFIS[objectif];
+export function ordreDePropositions(objectif: Objectif, etat: EtatDefis, datePrevue?: Jour | null): Defi[] {
+  const liste = DEFIS[objectif].filter((d) => !(d.id === ID_DEFI_DATE && dateChoisie(datePrevue)));
   return [...liste.filter((d) => !etat.faits.includes(d.id)), ...liste.filter((d) => etat.faits.includes(d.id))];
 }
 
 /** Le défi proposé au rang donné (« Un autre » passe au rang suivant, en boucle). */
-export function defiPropose(objectif: Objectif, etat: EtatDefis, rang: number): Defi {
-  const ordre = ordreDePropositions(objectif, etat);
+export function defiPropose(objectif: Objectif, etat: EtatDefis, rang: number, datePrevue?: Jour | null): Defi {
+  const ordre = ordreDePropositions(objectif, etat, datePrevue);
   return ordre[((rang % ordre.length) + ordre.length) % ordre.length];
 }
 
-/** Le défi en cours de l'objectif, s'il y en a un. */
-export function defiEnCours(objectif: Objectif, etat: EtatDefis): Defi | undefined {
+/**
+ * Le défi en cours de l'objectif, s'il y en a un. « Choisir ma date d'arrêt » n'est plus « en
+ * cours » une fois la date choisie (il est alors compté fait : `compterDateChoisie`).
+ */
+export function defiEnCours(objectif: Objectif, etat: EtatDefis, datePrevue?: Jour | null): Defi | undefined {
   const id = etat.enCours[objectif];
+  if (id === ID_DEFI_DATE && dateChoisie(datePrevue)) return undefined;
   return id === undefined ? undefined : DEFIS[objectif].find((d) => d.id === id);
 }
 
@@ -232,6 +248,23 @@ export function jeLaiFait(
     progression: releverDefi(progression),
     fait: true,
   };
+}
+
+/**
+ * La date d'arrêt vient d'être choisie alors que « Choisir ma date d'arrêt » était en cours : le défi
+ * est compté fait, avec son geste, par le chemin de « Je l'ai fait » — une seule fois (une fois
+ * compté, il n'est plus en cours). Sans cette situation, rien ne change.
+ */
+export function compterDateChoisie(
+  defis: EtatDefis,
+  progression: EtatProgression,
+  objectif: Objectif,
+  datePrevue: Jour | null | undefined,
+): { defis: EtatDefis; progression: EtatProgression; fait: boolean } {
+  if (objectif !== 'prepare' || !dateChoisie(datePrevue) || defis.enCours.prepare !== ID_DEFI_DATE) {
+    return { defis, progression, fait: false };
+  }
+  return jeLaiFait(defis, progression, 'prepare');
 }
 
 /** Les défis faits à afficher : tous, quel que soit l'objectif du moment, sans doublon, dans l'ordre. */

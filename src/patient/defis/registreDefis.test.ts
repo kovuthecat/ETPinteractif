@@ -14,6 +14,7 @@ import {
   DEFIS,
   changerDeDefi,
   choisirDefi,
+  compterDateChoisie,
   defiEnCours,
   defiPropose,
   defisFaits,
@@ -104,13 +105,15 @@ describe('les trois listes de défis', () => {
     }
   });
 
-  it("rattachent « Protocole de L2 » à l'écran « Bien utiliser mes substituts » de Comprendre, et un défi à rien", () => {
+  it("rattachent « Protocole de L2 » à l'écran « Bien utiliser mes substituts » de Comprendre, et « Choisir ma date » à « Mon objectif »", () => {
     const protocole = tousLesDefis().filter((d) => d.lien?.type === 'comprendre');
     expect(protocole.map((d) => d.id)).toEqual(['prepare-substituts', 'diminue-substitut']);
     for (const d of protocole) {
       expect(d.lien).toMatchObject({ cible: { liste: 'protocole' }, titre: 'Bien utiliser mes substituts' });
     }
-    expect(tousLesDefis().filter((d) => d.lien === null).map((d) => d.id)).toEqual(['prepare-date']);
+    expect(tousLesDefis().filter((d) => d.lien === null).map((d) => d.id)).toEqual([]);
+    expect(tousLesDefis().filter((d) => d.lien?.type === 'objectif').map((d) => d.id)).toEqual(['prepare-date']);
+    expect(DEFIS.prepare[0].lien).toEqual({ type: 'objectif', vers: 'prepare', titre: 'Mon objectif' });
   });
 
   it('gardent « Prévenir l\'entourage » pour « je prépare » (G1 n° 12)', () => {
@@ -215,6 +218,61 @@ describe('« Je l\'ai fait »', () => {
     const p = progressionVide();
     const suite = jeLaiFait(vide, p, 'diminue');
     expect(suite).toEqual({ defis: vide, progression: p, fait: false });
+  });
+});
+
+describe('« Choisir ma date d\'arrêt » suit la date choisie (R7)', () => {
+  const DATE = '2026-12-14';
+  const idsPropose = (e: EtatDefis, date?: string | null) =>
+    ordreDePropositions('prepare', e, date).map((d) => d.id);
+
+  it('(a) date choisie, rien de pris : le défi n\'est proposé à aucun rang', () => {
+    const vide = etatDefisVide();
+    expect(idsPropose(vide, DATE)).not.toContain('prepare-date');
+    expect(idsPropose(vide, DATE)).toHaveLength(DEFIS.prepare.length - 1);
+    for (let r = 0; r < 12; r++) expect(defiPropose('prepare', vide, r, DATE).id).not.toBe('prepare-date');
+    // Même déjà fait : il ne se repropose pas quand la date est là.
+    expect(idsPropose({ enCours: {}, faits: ['prepare-date'] }, DATE)).not.toContain('prepare-date');
+  });
+
+  it('(b) sans date (absente ou null) : il est proposé en tête, comme avant', () => {
+    for (const date of [undefined, null]) {
+      expect(defiPropose('prepare', etatDefisVide(), 0, date).id).toBe('prepare-date');
+    }
+  });
+
+  it('(c) en cours, puis date choisie : compté fait avec son geste, une seule fois, plus en cours', () => {
+    const pris = choisirDefi(etatDefisVide(), 'prepare', 'prepare-date');
+    expect(defiEnCours('prepare', pris, DATE)).toBeUndefined();
+    const suite = compterDateChoisie(pris, progressionVide(), 'prepare', DATE);
+    expect(suite.fait).toBe(true);
+    expect(suite.defis.faits).toEqual(['prepare-date']);
+    expect(defiEnCours('prepare', suite.defis)).toBeUndefined();
+    expect(suite.progression.defisFaits).toBe(1);
+    const encore = compterDateChoisie(suite.defis, suite.progression, 'prepare', DATE);
+    expect(encore.fait).toBe(false);
+    expect(encore.progression.defisFaits).toBe(1);
+  });
+
+  it('(c) rien à compter sans date, ou si le défi pris est un autre', () => {
+    const pris = choisirDefi(etatDefisVide(), 'prepare', 'prepare-date');
+    expect(compterDateChoisie(pris, progressionVide(), 'prepare', undefined).fait).toBe(false);
+    expect(compterDateChoisie(pris, progressionVide(), 'prepare', null).fait).toBe(false);
+    expect(defiEnCours('prepare', pris, null)?.id).toBe('prepare-date');
+    const autre = choisirDefi(etatDefisVide(), 'prepare', 'prepare-observation');
+    expect(compterDateChoisie(autre, progressionVide(), 'prepare', DATE).fait).toBe(false);
+    expect(compterDateChoisie(pris, progressionVide(), 'arrete', DATE).fait).toBe(false);
+  });
+
+  it('(d) date retirée ensuite : il redevient proposable s\'il n\'est pas déjà fait', () => {
+    const vide = etatDefisVide();
+    expect(idsPropose(vide, DATE)).not.toContain('prepare-date');
+    expect(idsPropose(vide, null)[0]).toBe('prepare-date');
+    // Déjà dans les faits : proposable, mais en dernier (un défi fait peut se refaire).
+    const fait: EtatDefis = { enCours: {}, faits: ['prepare-date'] };
+    const ids = idsPropose(fait, undefined);
+    expect(ids).toContain('prepare-date');
+    expect(ids[ids.length - 1]).toBe('prepare-date');
   });
 });
 
@@ -331,8 +389,18 @@ describe('la clé etp.patient.defis', () => {
 // ---------------------------------------------------------------------------------------
 
 describe('rendu de la carte', () => {
-  const rendre = (objectif: (typeof OBJECTIFS)[number] | null) =>
-    texte(renderToStaticMarkup(createElement(Defis, { objectif, onOuvrirOutil: rien, onOuvrirComprendre: rien })));
+  const rendre = (objectif: (typeof OBJECTIFS)[number] | null, datePrevue?: string) =>
+    texte(
+      renderToStaticMarkup(
+        createElement(Defis, {
+          objectif,
+          onOuvrirOutil: rien,
+          onOuvrirComprendre: rien,
+          onOuvrirMonObjectif: rien,
+          datePrevue,
+        }),
+      ),
+    );
 
   it('sans objectif : aucun défi, rien n\'est rendu', () => {
     expect(rendre(null)).toBe('');
@@ -357,10 +425,21 @@ describe('rendu de la carte', () => {
     expect(t).not.toContain('Choisir ce défi');
   });
 
-  it("« Protocole de L2 » ouvre « Bien utiliser mes substituts » ; « Choisir sa date » n'a pas de lien", () => {
+  it("« Protocole de L2 » ouvre « Bien utiliser mes substituts » ; « Choisir ma date » ouvre « Mon objectif »", () => {
     ecrireDefis(choisirDefi(choisirDefi(etatDefisVide(), 'diminue', 'diminue-substitut'), 'prepare', 'prepare-date'));
     expect(rendre('diminue')).toContain('Ouvrir « Bien utiliser mes substituts »');
-    expect(rendre('prepare')).not.toContain('Ouvrir');
+    expect(rendre('prepare')).toContain('Ouvrir « Mon objectif »');
+  });
+
+  it("date choisie : « Choisir ma date » n'est ni proposé ni affiché « en cours » (R7)", () => {
+    const t = rendre('prepare', '2026-12-14');
+    expect(t).not.toContain(DEFIS.prepare[0].libelle);
+    expect(t).toContain(DEFIS.prepare[1].libelle);
+    ecrireDefis(choisirDefi(etatDefisVide(), 'prepare', 'prepare-date'));
+    const pris = rendre('prepare', '2026-12-14');
+    expect(pris).not.toContain(DEFIS.prepare[0].libelle);
+    expect(pris).not.toContain("Je l'ai fait");
+    expect(rendre('prepare')).toContain(DEFIS.prepare[0].libelle);
   });
 
   it('les défis faits sont rappelés dessous, tous objectifs confondus, sans date ni total', () => {

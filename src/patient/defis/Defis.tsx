@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
 import type { CibleComprendre } from '../navigation';
-import type { Objectif } from '../objectif/objectif';
+import type { Jour, Objectif } from '../objectif/objectif';
 import { ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { ecrireProgression, lireProgression } from '../progression/gestes';
 import { surChangementDonnees } from '../lib/storage';
 import {
   changerDeDefi,
   choisirDefi,
+  compterDateChoisie,
   defiEnCours,
   defiPropose,
   defisFaits,
@@ -27,6 +28,10 @@ interface DefisProps {
   onOuvrirOutil: (outilId: string) => void;
   /** Ouvre un écran de Comprendre (« Bien utiliser mes substituts »). */
   onOuvrirComprendre: (cible: CibleComprendre) => void;
+  /** Ouvre l'écran « Mon objectif », avec un objectif ouvert d'emblée si `vers` est donné. */
+  onOuvrirMonObjectif: (vers?: Objectif) => void;
+  /** Date d'arrêt choisie (`useObjectif`), reçue en prop pour que la carte suive un changement sur le même écran. */
+  datePrevue?: Jour | null;
 }
 
 /** État gardé en mémoire après une écriture refusée ; `null` = le disque fait foi (modèle : `useObjectif`). */
@@ -40,7 +45,7 @@ function lireCourant(): EtatDefis {
 function lienDuDefi(defi: Defi): { titre: string } | null {
   const lien = defi.lien;
   if (lien === null) return null;
-  if (lien.type === 'comprendre') return { titre: lien.titre };
+  if (lien.type === 'comprendre' || lien.type === 'objectif') return { titre: lien.titre };
   const trouve = OUTILS.find((o) => o.id === lien.id);
   return trouve === undefined ? null : { titre: trouve.titre };
 }
@@ -52,7 +57,13 @@ function lienDuDefi(defi: Defi): { titre: string } | null {
  * ni total mis en avant. Un seul défi à la fois ; changer d'objectif met de côté, sans un mot, le
  * défi en cours de l'autre objectif.
  */
-export default function Defis({ objectif, onOuvrirOutil, onOuvrirComprendre }: DefisProps) {
+export default function Defis({
+  objectif,
+  onOuvrirOutil,
+  onOuvrirComprendre,
+  onOuvrirMonObjectif,
+  datePrevue,
+}: DefisProps) {
   const [etat, setEtat] = useState<EtatDefis>(lireCourant);
   /** Rang du défi proposé ; « Un autre » l'avance. Repart de zéro quand l'objectif change (clé du composant). */
   const [rang, setRang] = useState(0);
@@ -70,10 +81,24 @@ export default function Defis({ objectif, onOuvrirOutil, onOuvrirComprendre }: D
     [],
   );
 
+  // « Choisir ma date d'arrêt » pris, puis la date choisie : le défi est compté fait, une seule fois.
+  // On relit l'état courant (pas la fermeture) : un second passage de l'effet ne recompte rien.
+  useEffect(() => {
+    if (objectif === null) return;
+    const courant = lireCourant();
+    const suite = compterDateChoisie(courant, lireProgression(), objectif, datePrevue);
+    if (!suite.fait) return;
+    const geste = ecrireProgression(suite.progression);
+    const resultat = ecrireDefis(suite.defis);
+    enMemoire = resultat.ok ? null : suite.defis;
+    setEtat(suite.defis);
+    setEcritureImpossible(!resultat.ok || !geste.ok);
+  }, [objectif, datePrevue, etat]);
+
   if (objectif === null) return null;
 
   const faits = defisFaits(etat);
-  const enCours = defiEnCours(objectif, etat);
+  const enCours = defiEnCours(objectif, etat, datePrevue);
 
   function appliquer(suivant: EtatDefis, progressionOk = true) {
     const resultat = ecrireDefis(suivant);
@@ -104,10 +129,11 @@ export default function Defis({ objectif, onOuvrirOutil, onOuvrirComprendre }: D
   function ouvrir(defi: Defi) {
     if (defi.lien === null) return;
     if (defi.lien.type === 'outil') onOuvrirOutil(defi.lien.id);
+    else if (defi.lien.type === 'objectif') onOuvrirMonObjectif(defi.lien.vers);
     else onOuvrirComprendre(defi.lien.cible);
   }
 
-  const propose = enCours === undefined ? defiPropose(objectif, etat, rang) : undefined;
+  const propose = enCours === undefined ? defiPropose(objectif, etat, rang, datePrevue) : undefined;
   const montre = enCours ?? propose;
   const lien = montre === undefined ? null : lienDuDefi(montre);
 

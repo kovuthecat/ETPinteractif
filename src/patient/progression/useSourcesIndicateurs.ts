@@ -19,7 +19,7 @@ export function useSourcesIndicateurs(objectif: EtatObjectif, jour: Jour) {
     jour,
     progression: gestes,
     contexte,
-    defi: objectif.objectif === null ? undefined : defiEnCours(objectif.objectif, lireDefis())?.libelle,
+    defi: objectif.objectif === null ? undefined : defiEnCours(objectif.objectif, lireDefis(), objectif.datePrevue)?.libelle,
     raison: lireMotivations().raisons[0],
   };
   return { gestes, proposes, sources, modifier };

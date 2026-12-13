@@ -106,6 +106,8 @@ export default function MonParcours({
                 objectif={etat.objectif}
                 onOuvrirOutil={onOuvrirOutil}
                 onOuvrirComprendre={onOuvrirComprendre}
+                onOuvrirMonObjectif={onOuvrirMonObjectif}
+                datePrevue={etat.datePrevue}
               />
             )}
             {/* Niveau et envies traversées : avec ou sans objectif (les gestes valent pour tous). Le
