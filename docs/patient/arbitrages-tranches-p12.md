@@ -20,5 +20,13 @@ nicotiniques et l'accompagnement par un professionnel. » (remarque nocebo, arbi
 | 12 | « Mieux vaut éviter même une seule cigarette » | (a) : garder |
 | 13 | Titre de la carte et du parcours | (a) : « Pour bien commencer » sur Aujourd'hui, « Mes premiers pas » dans Mon parcours |
 
-**Restent ouverts** (non tranchés, §E points 4 et hors §D) : les sujets retenus pour Comprendre et le
-nombre de requêtes OpenEvidence accordé ; les quatre questions de périmètre de `comprendre-enrichi.md`.
+## Sujets de Comprendre et périmètre (décidés par Thibault, 2026-12-13)
+
+- **Sujets retenus** : les trois (prise de poids à l'arrêt, vapoteuse pour arrêter, méthodes dites
+  alternatives). Pas de quatrième en réserve.
+- **Requêtes OpenEvidence** : une par sujet, trois au plus (lecture de « Les 3 sujets » : une par sujet).
+- **Grossesse et allaitement** : une **fiche** « arrêter pendant la grossesse : avec qui en parler, ce
+  qui est possible », pas un dossier.
+- **Alcool, cannabis, toux, constipation, « la cigarette me manque »** : **plusieurs fiches**.
+- **Vapoteuse** : la fiche « Mes substituts » **renvoie au dossier**, en étant refondue avec lui.
+- **Prise de poids** : **un dossier**, comme proposé (huit écrans).
