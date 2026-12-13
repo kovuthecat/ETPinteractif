@@ -124,7 +124,8 @@ P12 ouverture, favoris, illustrations, carnet) : `docs/patient/CARTE.md`. Autori
 `docs/patient/L1-se-comprendre.md`, `L2-agir.md`, `L4-apprendre.md`.
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi qui grandit avec les
-niveaux : `catalogue.ts`, `etat.ts`, `regles.ts`, `dessins/`).
+niveaux : `catalogue.ts`, `etat.ts`, `regles.ts`, `dessins/` dont `generes/` généré par
+`scripts/generer-compagnons.mjs`, ne pas éditer ; `mouvements.module.css`).
 Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le
 quiz ne retient rien.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),

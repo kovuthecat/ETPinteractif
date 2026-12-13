@@ -16,7 +16,10 @@ Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
 - `src/patient/compagnon/` : la carte « À lire aujourd'hui » (fiches et outils proposés, scriptée, sans dessin).
 - `src/patient/monCompagnon/` : le compagnon choisi qui grandit avec les niveaux (P10) — `catalogue.ts`,
   `etat.ts` (clé `etp.patient.compagnon`), `regles.ts` (stade, détails dus et proposés, annonce),
-  `dessins/` (SVG des six compagnons), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
+  `dessins/` (`DessinCompagnon.tsx` ; `generes/` : les vingt-quatre compagnons et les décors des
+  quatre familles, **générés, à ne pas éditer**, fabriqués par `scripts/generer-compagnons.mjs`
+  (`npm run generer:compagnons`) depuis `design/maquettes/compagnon-v2-dessins.cjs` ;
+  `mouvements.module.css` : les mouvements ; `formes.tsx` et `details.tsx` n'existent plus), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
   partagé avec `progression/Annonce.tsx` et `progression/CarteNiveau.tsx`), `textes.ts`.
 Lot L4 « Apprendre » (P11, P12) : sept dossiers illustrés, lus un écran à la fois, avec un quiz facultatif.
 - `src/content/tabac/dossiers/` : le texte des dossiers (`pourquoi-si-dur.ts`, `nicotine-et-fumee.ts`,
