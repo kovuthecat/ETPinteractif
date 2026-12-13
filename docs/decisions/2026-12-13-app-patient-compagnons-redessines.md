@@ -1,6 +1,6 @@
 ## 2026-12-13 — App patient : vingt-quatre compagnons redessinés, quatre familles, détails propres à chacun
 
-Brief : `docs/patient/BRIEF.md` — la ligne de lien vers la maquette est mise à jour ; le reste garde sa rédaction.
+Brief : inchangé — le brief de l'app patient, `docs/patient/BRIEF.md`, a sa ligne de lien vers la maquette mise à jour dans le même commit ; le reste garde sa rédaction.
 Règles : inchangées
 Amende `2026-12-12-app-patient-compagnon-choix-de-la-maquette.md` sur ses choix 1 à 4 (style, taille, nombre de compagnons, catalogue de détails). Ses choix 5 à 9 (carte de choix, place sur Aujourd'hui, annonce sobre, chiffres masqués, changer ne fait rien perdre) et tous les garde-fous de `2026-12-12-app-patient-compagnon-qui-evolue.md` restent entiers.
 
