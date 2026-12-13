@@ -1,4 +1,5 @@
-import { COMPAGNONS, descriptionCompagnon, descriptionImage, type IdCompagnon } from './catalogue';
+import { useId } from 'react';
+import { COMPAGNONS, FAMILLES, descriptionCompagnon, descriptionImage, type Famille, type IdCompagnon } from './catalogue';
 import DessinCompagnon from './dessins/DessinCompagnon';
 import type { EtatCompagnon } from './etat';
 import { STADE_MAX, couleurAffichee, detailsAffiches } from './regles';
@@ -51,18 +52,31 @@ interface ChoixCompagnonProps {
 }
 
 /**
- * La grille des vingt-quatre compagnons (planches 5 et 8), partagée par la carte d'Aujourd'hui et
- * l'écran de Mon parcours : dans l'ordre du catalogue, par famille, à la suite (P14/S2 ; le
- * regroupement par famille, titres compris, vient avec P14/S3). Chaque
- * option montre ce compagnon avec ses propres détails déjà choisis (rien ne se perd, cela se voit),
- * immobile. Le compagnon actuel porte « le vôtre ». Toucher une option la sélectionne ; c'est
- * l'appelant qui valide (« Choisir »).
+ * Le titre de chaque groupe de la grille : seul endroit où l'écran nomme une famille. Le moteur de
+ * la grille boucle sur `FAMILLES` du catalogue et ne connaît aucune famille par son nom.
+ * « Lieux » est un mot neuf à l'écran. // à revalider (Thibault)
  */
-export default function ChoixCompagnon({ etat, stade, selection, onSelection }: ChoixCompagnonProps) {
+export const TITRES_FAMILLES: Readonly<Record<Famille, string>> = {
+  vivant: 'Êtres vivants',
+  plante: 'Plantes',
+  abstrait: 'Formes',
+  lieu: 'Lieux',
+};
+
+interface GroupeFamilleProps extends ChoixCompagnonProps {
+  famille: Famille;
+}
+
+/** Un groupe nommé par son titre : les six compagnons de la famille, dans l'ordre du catalogue. */
+function GroupeFamille({ famille, etat, stade, selection, onSelection }: GroupeFamilleProps) {
+  const titre = useId();
   return (
-    <div className={styles.choix}>
+    <div className={styles.groupe} role="group" aria-labelledby={titre}>
+      <span id={titre} className={styles.titreFamille}>
+        {TITRES_FAMILLES[famille]}
+      </span>
       <div className={styles.grille}>
-        {COMPAGNONS.map(({ id }) => {
+        {COMPAGNONS.filter((c) => c.famille === famille).map(({ id }) => {
           const touche = selection === id;
           const actuel = etat.choisi === id;
           return (
@@ -86,6 +100,23 @@ export default function ChoixCompagnon({ etat, stade, selection, onSelection }: 
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/**
+ * La grille des vingt-quatre compagnons (planches 5 et 8), partagée par la carte d'Aujourd'hui et
+ * l'écran de Mon parcours : quatre groupes titrés, un par famille, six compagnons chacun, trois par
+ * rangée sur un téléphone étroit (six au-delà de 480 px). Chaque option montre ce compagnon avec ses
+ * propres détails déjà choisis (rien ne se perd, cela se voit), immobile. Le compagnon actuel porte
+ * « le vôtre ». Toucher une option la sélectionne ; c'est l'appelant qui valide (« Choisir »).
+ */
+export default function ChoixCompagnon({ etat, stade, selection, onSelection }: ChoixCompagnonProps) {
+  return (
+    <div className={styles.choix}>
+      {FAMILLES.map((famille) => (
+        <GroupeFamille key={famille} famille={famille} etat={etat} stade={stade} selection={selection} onSelection={onSelection} />
+      ))}
     </div>
   );
 }

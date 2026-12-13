@@ -14,7 +14,8 @@ import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
-import { IDS_COMPAGNONS } from './catalogue';
+import { COMPAGNONS, FAMILLES, IDS_COMPAGNONS, type Famille, type IdCompagnon } from './catalogue';
+import { TITRES_FAMILLES } from './ChoixCompagnon';
 import mouvements from './dessins/mouvements.module.css';
 import EcranCompagnon from './EcranCompagnon';
 import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from './etat';
@@ -112,6 +113,34 @@ function classesDesDessins(html: string): string[][] {
   return [...html.matchAll(/<svg\b[^>]*\sclass="([^"]*)"[^>]*\sdata-id="/g)].map((m) => m[1].split(/\s+/));
 }
 
+/** Un groupe de la grille de choix : son titre (celui qui le nomme) et les dessins qu'il contient, dans l'ordre. */
+interface GroupeRendu {
+  titre: string;
+  ids: string[];
+  pressed: number;
+}
+
+/**
+ * Les groupes nommés d'un rendu (`role="group"` + `aria-labelledby` vers le titre). L'appartenance
+ * d'une option à son groupe se lit dans la tranche du rendu qui suit son titre, jusqu'au groupe suivant.
+ */
+function groupes(html: string): GroupeRendu[] {
+  const debuts = [...html.matchAll(/role="group" aria-labelledby="([^"]+)"[^>]*><span id="\1"[^>]*>([^<]*)<\/span>/g)];
+  return debuts.map((m, i) => {
+    const tranche = html.slice(m.index, debuts[i + 1]?.index ?? html.length);
+    return {
+      titre: m[2],
+      ids: [...tranche.matchAll(/data-id="([\w-]+)"/g)].map((x) => x[1]),
+      pressed: (tranche.match(/aria-pressed="/g) ?? []).length,
+    };
+  });
+}
+
+/** Les ids du catalogue d'une famille, dans l'ordre. */
+function idsDeLaFamille(famille: Famille): IdCompagnon[] {
+  return COMPAGNONS.filter((c) => c.famille === famille).map((c) => c.id);
+}
+
 afterEach(() => {
   vi.useRealTimers();
   delete (globalThis as { localStorage?: unknown }).localStorage;
@@ -166,15 +195,24 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
     expect(html).toContain('Plus tard');
   });
 
-  it('vingt-quatre options, dans l\'ordre du catalogue, au stade atteint, immobiles, sans libellé chiffré', () => {
+  it('vingt-quatre options, rangées en quatre groupes nommés de six, au stade atteint, immobiles, sans libellé chiffré', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, null);
     const carte = accueil().match(CARTE)![0];
     expect(carte.match(/aria-pressed="false"/g)).toHaveLength(24);
     expect(carte.match(/data-stade="3"/g)).toHaveLength(24);
-    // Ordre : celui du catalogue, par famille puis par rang (le regroupement titré vient avec P14/S3).
+    // Ordre global : celui du catalogue, par famille puis par rang.
     const ordre = [...carte.matchAll(/data-id="([\w-]+)"/g)].map((m) => m[1]);
     expect(ordre).toEqual([...IDS_COMPAGNONS]);
+    // Rangement : chaque option est dans le groupe de SA famille, pas seulement comptée au total.
+    const g = groupes(carte);
+    expect(g.map((x) => x.titre)).toEqual(FAMILLES.map((f) => TITRES_FAMILLES[f]));
+    expect(g.map((x) => x.titre)).toEqual(['Êtres vivants', 'Plantes', 'Formes', 'Lieux']);
+    FAMILLES.forEach((famille, i) => {
+      expect(g[i].ids, TITRES_FAMILLES[famille]).toEqual(idsDeLaFamille(famille));
+      expect(g[i].ids).toHaveLength(6);
+      expect(g[i].pressed).toBe(6);
+    });
     const classes = classesDesDessins(carte);
     expect(classes).toHaveLength(24);
     for (const c of classes) expect(c).not.toContain(mouvements.anime);
@@ -259,6 +297,7 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
     expect(html).toContain('Choisir mon compagnon');
     expect(html.match(/aria-pressed="false"/g)).toHaveLength(24);
     expect(html).not.toContain('le vôtre');
+    expect(groupes(html).map((x) => x.titre)).toEqual(['Êtres vivants', 'Plantes', 'Formes', 'Lieux']);
   });
 
   it('avec un compagnon : « Changer de compagnon », la phrase sans chiffre, « le vôtre » sous lui seul, chacun avec ses détails', () => {
@@ -270,6 +309,16 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
     expect(html.match(/le vôtre/g)).toHaveLength(1);
     const option = html.slice(html.indexOf('data-id="abstrait-1"'));
     expect(option.indexOf('le vôtre')).toBeLessThan(option.indexOf('<button'));
+    // « le vôtre » est dans le groupe de la famille du compagnon actuel, et seulement là.
+    const familleActuelle = FAMILLES.indexOf('abstrait');
+    const g = groupes(html);
+    expect(g).toHaveLength(4);
+    const marques = html.split('role="group"').slice(1).map((tranche) => (tranche.match(/le vôtre/g) ?? []).length);
+    expect(marques).toEqual(FAMILLES.map((_, i) => (i === familleActuelle ? 1 : 0)));
+    // Chaque groupe reste rangé par famille avec cet état-là aussi, tous les boutons à l'état non pressé.
+    FAMILLES.forEach((famille, i) => expect(g[i].ids).toEqual(idsDeLaFamille(famille)));
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(24);
+    expect(html).not.toContain('aria-pressed="true"');
     // Une option n'est pas (encore) « votre compagnon » : son libellé dit le compagnon et ses détails.
     expect(html).toContain('aria-label="une pousse fleurie, un ruban noué"');
     expect(html).not.toContain(IMAGE);

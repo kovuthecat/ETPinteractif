@@ -23,7 +23,7 @@ interface EcranCompagnonProps {
 
 /**
  * L'écran « Choisir mon compagnon » / « Changer de compagnon », sous-écran de Mon parcours
- * (planche 8) : les six compagnons au stade atteint, chacun avec ses propres détails, le compagnon
+ * (planche 8) : les vingt-quatre compagnons (quatre familles de six) au stade atteint, chacun avec ses propres détails, le compagnon
  * actuel marqué « le vôtre ». « Choisir » écrit le choix (`choisirCompagnon`, qui efface aussi
  * « Plus tard ») et ramène à Mon parcours. Aucun chiffre de niveau.
  */
