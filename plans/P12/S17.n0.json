@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P12/S17",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "ae985aa5a03088b0f078064c0d9b4b96df4495fee68146ef3d87d7a351a86394",
+  "nonSuivis": [
+    "src/content/tabac/dossiers/vapoteuse.ts",
+    "src/patient/dossiers/illustrations/vapoteuse.tsx"
+  ],
+  "date": "2026-12-13T18:23:56.952Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 11543
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8766
+    }
+  ]
+}

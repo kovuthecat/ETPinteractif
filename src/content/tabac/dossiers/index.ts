@@ -1,7 +1,8 @@
 /**
  * Registre des dossiers de l'app patient (plan P11). Vide à la fin de S10 : S12, S13 et S14 y
  * ajoutent chacun leurs dossiers, dans l'ordre d'affichage (dossiers 1 à 4) ; P12 les suivants, après
- * les quatre premiers (`docs/patient/L4-apprendre-suite.md`, décision n° 2 a : dossier 5 par S16).
+ * les quatre premiers (`docs/patient/L4-apprendre-suite.md`, décision n° 2 a : dossier 5 par S16,
+ * dossiers 6 et 7 par S17).
  * Chaque entrée est gardée par `controleDossiers.test.ts`.
  */
 import { FAUX_PAS_ET_RECHUTE } from './faux-pas-et-rechute';
@@ -10,6 +11,7 @@ import { POURQUOI_SI_DUR } from './pourquoi-si-dur';
 import { PRISE_DE_POIDS } from './prise-de-poids';
 import { CE_QUE_L_ARRET_REPARE } from './risques-et-benefices';
 import type { Dossier } from './types';
+import { VAPOTEUSE } from './vapoteuse';
 
 export type {
   CibleLien,
@@ -28,6 +30,7 @@ export const DOSSIERS: Dossier[] = [
   CE_QUE_L_ARRET_REPARE,
   FAUX_PAS_ET_RECHUTE,
   PRISE_DE_POIDS,
+  VAPOTEUSE,
 ];
 
 /** Le dossier d'identifiant `id`, ou `undefined`. */

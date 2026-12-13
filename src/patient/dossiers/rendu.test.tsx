@@ -732,7 +732,8 @@ describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
   const poids = () => trouverReel('prise-de-poids');
 
   it('vient après les quatre premiers, à la cinquième place du registre (décision n° 2 a)', () => {
-    expect(DOSSIERS_REELS().map((d) => d.id)).toEqual([
+    // Ceinture refixée par P12/S17 : les cinq premiers, dans l'ordre ; la suite est gardée par les blocs 6 et 7.
+    expect(DOSSIERS_REELS().map((d) => d.id).slice(0, 5)).toEqual([
       'pourquoi-si-dur',
       'nicotine-et-fumee',
       'ce-que-l-arret-repare',
@@ -849,6 +850,123 @@ describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
 
   it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
     const source = lireFichier('../../content/tabac/dossiers/prise-de-poids.ts');
+    expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
+  });
+});
+
+/** Les classes `styles.<nom>` d'un fichier de dessins existent toutes dans la feuille (sinon : classe `undefined`, rien ne s'affiche). */
+function classesDeDessinAbsentes(fichierDessins: string): string[] {
+  const source = lireFichier(fichierDessins);
+  const css = lireFichier('./illustrations/illustrations.module.css');
+  const utilisees = new Set([...source.matchAll(/styles\.([A-Za-z0-9]+)/g)].map((m) => m[1]));
+  return [...utilisees].filter((nom) => !new RegExp(`\\.${nom}\\b`).test(css));
+}
+
+describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
+  const DOC_SUITE = '../../../docs/patient/L4-apprendre-suite.md';
+  /** Écran `v<n>` du code → repère `B<n>` du doc (identifiants du doc, §B). */
+  const repereB = (id: string) => id.replace(/^v/, 'B');
+  const vapoteuse = () => trouverReel('vapoteuse');
+
+  it('vient à la sixième place du registre, juste après « Et le poids ? » (décision n° 2 a)', () => {
+    expect(DOSSIERS_REELS().map((d) => d.id).slice(4, 6)).toEqual(['prise-de-poids', 'vapoteuse']);
+    expect(vapoteuse().titre).toBe('La vapoteuse pour arrêter');
+  });
+
+  it('chaque texte est recopié mot pour mot du doc validé (titres, phrases, quiz)', () => {
+    const dossier = vapoteuse();
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']);
+    expect(dossier.quiz.map((q) => q.id)).toEqual(['q1', 'q2', 'q3', 'q4']);
+    verifierRecopie(dossier, DOC_SUITE, repereB);
+  });
+
+  it('huit écrans pour les trois objectifs : aucune restriction ; le seul lien est le lien de sécurité de B8', () => {
+    simulerStockage();
+    const dossier = vapoteuse();
+    expect(dossier.ecrans.filter((e) => e.pourObjectifs !== undefined)).toEqual([]);
+    for (const objectif of ['prepare', 'diminue', 'arrete', null] as const) {
+      expect(texte(lecteur({ phase: 'ecran', ecran: 0 }, objectif, dossier)), String(objectif)).toContain('1 sur 8');
+    }
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined).map((e) => [e.id, e.lien])).toEqual([['v8', { cible: 'securite' }]]);
+    const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
+    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).toContain(texte(accroche));
+  });
+
+  it('chaque écran a son dessin et la vignette le sien, tous dans la table ; seul B8 reprend un dessin, celui de A7, comme le doc le dit', () => {
+    const dossier = vapoteuse();
+    expect(dossier.vignette).toBe('vap-vignette');
+    expect(illustrationConnue(dossier.vignette)).toBe(true);
+    const autres = new Set(
+      DOSSIERS_REELS()
+        .filter((d) => d.id !== dossier.id)
+        .flatMap((d) => [d.vignette, ...d.ecrans.map((e) => e.illustration)]),
+    );
+    for (const ecran of dossier.ecrans) {
+      expect(ecran.illustration, ecran.id).toBeDefined();
+      expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+      if (ecran.id === 'v8') expect(ecran.illustration).toBe('psd-a7');
+      else {
+        expect(ecran.illustration, ecran.id).toBe(`vap-${ecran.id}`);
+        expect(autres.has(ecran.illustration), ecran.id).toBe(false);
+      }
+    }
+    // Les dessins du dossier précédent ne sont repris sous aucun nouvel identifiant.
+    const poids = new Set(trouverReel('prise-de-poids').ecrans.map((e) => e.illustration));
+    for (const ecran of dossier.ecrans) expect(poids.has(ecran.illustration), ecran.id).toBe(false);
+  });
+
+  it('aucun chiffre, ni dans les textes (hors le 39 89 de B8) ni dans les dessins ; aucun mot dans les dessins', () => {
+    simulerStockage();
+    const d = vapoteuse();
+    const affiches = [
+      d.titre,
+      ...d.ecrans.flatMap((e) => [e.titre, ...e.texte]),
+      ...d.quiz.flatMap((q) => [q.enonce, ...q.choix.flatMap((c) => [c.texte, c.retour])]),
+    ].join(' | ');
+    expect(affiches.replaceAll('39 89', '')).not.toMatch(/\d/);
+    for (const ecran of d.ecrans.filter((e) => e.id !== 'v8')) expect(texte(dessin(ecran.illustration)).trim(), ecran.id).toBe('');
+  });
+
+  it('aucune cigarette valorisée : celles des dessins sont grises et dites telles, sans cRouge ; la vapoteuse reste un boîtier debout', () => {
+    const source = lireFichier('./illustrations/vapoteuse.tsx').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(source).not.toMatch(/styles\.cRouge\b/);
+    for (const ecran of vapoteuse().ecrans.filter((e) => e.id !== 'v8')) {
+      const html = dessin(ecran.illustration);
+      expect(html, ecran.id).not.toMatch(/paquet|marque|malade|danger|alerte|\bmg\b/i);
+      if (/cigarette/i.test(html)) expect(html, ecran.id).toMatch(/aria-label="[^"]*cigarette grise/);
+    }
+  });
+
+  it('chaque classe des dessins existe dans la feuille', () => {
+    expect(classesDeDessinAbsentes('./illustrations/vapoteuse.tsx')).toEqual([]);
+  });
+
+  it('le dossier se lit de bout en bout : premier écran, proposition et première question du quiz, fin', () => {
+    simulerStockage();
+    const dossier = vapoteuse();
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 8');
+    expect(t).toContain("La vapoteuse s'adresse aux personnes qui fument et veulent arrêter.");
+    const dernier = texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier));
+    expect(dernier).toContain('8 sur 8');
+    expect(dernier).toContain('Terminer');
+    expect(texte(lecteur({ phase: 'proposition', ecran: 0 }, null, dossier))).toContain('Quatre questions sur ce que dit le dossier.');
+    const q = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(q).toContain('Question 1 sur 4');
+    expect(q).toContain("À qui s'adresse la vapoteuse ?");
+    expect(q).not.toContain('Oui :');
+    expect(q).not.toContain('Pas tout à fait :');
+    const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
+    expect(fin).toContain('Fin du dossier');
+    expect(fin).toContain(RETOUR_AUX_DOSSIERS);
+    expect(fin).toContain(REFAIRE_LE_QUIZ);
+  });
+
+  it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
+    const source = lireFichier('../../content/tabac/dossiers/vapoteuse.ts');
     expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
   });
 });

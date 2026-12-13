@@ -814,6 +814,102 @@
 .anime .pdpP8Porte { animation: pdpP8Porte 9s ease-in-out infinite; }
 .anime .pdpP8Halo { animation: pdpP8Halo 9s ease-in-out infinite; }
 
+/* --- Dossier 6, « La vapoteuse pour arrêter » (P12/S17) --- Formes, points d'appui et images fixes, puis mouvements. */
+
+.vapVignetteFond { fill: oklch(84% 0.07 145 / 0.45); }
+
+.vapAnse {
+  fill: none;
+  stroke: var(--ill-encre);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Points d'appui des échelles : la cigarette de B4 rapetisse vers son filtre ; la bouffée de B5 part de la
+   vapoteuse ; la flamme de B5 baisse sur son pied ; la porte de B6 pivote sur ses gonds. */
+.vapV4Cigarette {
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+.vapV5Bouffee {
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+.vapV5Flamme {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.vapV6Porte {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* Images fixes : B1 allumée (halo doux) ; B4, la cigarette courte et sans fumée ; B5, la flamme basse. */
+.vapV1Halo { opacity: 0.4; }
+.vapV4Cigarette { transform: scaleX(0.22); }
+.vapV4Fumee { opacity: 0; }
+.vapV5Flamme { transform: scale(0.6); }
+
+/* B1 : le halo de la vapoteuse s'allume devant celle qui fume ; l'autre personne n'a rien devant elle. */
+@keyframes vapV1Halo { 0%, 20% { opacity: 0; } 46%, 100% { opacity: 0.4; } }
+
+.anime .vapV1Halo { animation: vapV1Halo 9s ease-in-out infinite; }
+
+/* B2 : la fumée grise monte, chargée ; la volute claire monte plus tard, plus légère. */
+@keyframes vapV2Fumee { 0%, 6% { opacity: 0; transform: translateY(20px); } 36%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes vapV2Vapeur { 0%, 30% { opacity: 0; transform: translateY(20px); } 62%, 100% { opacity: 1; transform: translateY(0); } }
+
+.anime .vapV2Fumee { animation: vapV2Fumee 9s ease-out infinite; }
+.anime .vapV2Vapeur { animation: vapV2Vapeur 9s ease-out infinite; }
+
+/* B3 : sur chaque chemin, la personne et celle qui l'accompagne montent ensemble ; le second chemin suit de peu. */
+@keyframes vapV3Marche { 0%, 6% { transform: translate(-72px, 72px); } 60%, 100% { transform: translate(0, 0); } }
+
+.anime .vapV3A { animation: vapV3Marche 9s ease-in-out infinite; }
+.anime .vapV3B { animation: vapV3Marche 9s ease-in-out 0.6s infinite; }
+
+/* B4 : la cigarette rapetisse peu à peu vers son filtre, sa fumée s'éteint ; la volute claire reste seule. */
+@keyframes vapV4Cigarette { 0%, 10% { transform: scaleX(1); } 70%, 100% { transform: scaleX(0.22); } }
+@keyframes vapV4Fumee { 0%, 10% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+.anime .vapV4Cigarette { animation: vapV4Cigarette 9s ease-in-out infinite; }
+.anime .vapV4Fumee { animation: vapV4Fumee 9s ease-in-out infinite; }
+
+/* B5 : la flamme d'envie paraît ; la bouffée de vapeur l'enveloppe ; la flamme baisse. */
+@keyframes vapV5Flamme {
+  0%, 4% { opacity: 0; transform: scale(0.2); }
+  16%, 34% { opacity: 1; transform: scale(1.25); }
+  70%, 100% { opacity: 1; transform: scale(0.6); }
+}
+@keyframes vapV5Bouffee { 0%, 32% { opacity: 0; transform: scaleX(0.2); } 56%, 100% { opacity: 1; transform: scaleX(1); } }
+
+.anime .vapV5Flamme { animation: vapV5Flamme 9s ease-in-out infinite; }
+.anime .vapV5Bouffee { animation: vapV5Bouffee 9s ease-out infinite; }
+
+/* B6 : le flacon monte du bras levé jusqu'à l'étagère ; la porte se ferme ; le cadenas se pose. */
+@keyframes vapV6Flacon {
+  0%, 6% { opacity: 0; transform: translate(-150px, 40px); }
+  12% { opacity: 1; transform: translate(-150px, 40px); }
+  38%, 100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes vapV6Porte { 0%, 42% { transform: scaleX(0.25); } 58%, 100% { transform: scaleX(1); } }
+@keyframes vapV6Cadenas { 0%, 58% { opacity: 0; transform: translateY(-12px); } 72%, 100% { opacity: 1; transform: translateY(0); } }
+
+.anime .vapV6Flacon { animation: vapV6Flacon 9s ease-in-out infinite; }
+.anime .vapV6Porte { animation: vapV6Porte 9s ease-in-out infinite; }
+.anime .vapV6Cadenas { animation: vapV6Cadenas 9s ease-out infinite; }
+
+/* B7 : la silhouette descend l'escalier marche par marche, la main sur la rampe, jusqu'à la vapoteuse. */
+@keyframes vapV7Marcheur {
+  0%, 8% { transform: translate(-192px, -84px); }
+  16%, 24% { transform: translate(-128px, -56px); }
+  32%, 40% { transform: translate(-64px, -28px); }
+  48%, 100% { transform: translate(0, 0); }
+}
+
+.anime .vapV7Marcheur { animation: vapV7Marcheur 9s ease-in-out infinite; }
+
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {
   .anime,

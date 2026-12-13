@@ -6,6 +6,7 @@ import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
 import { ILLUSTRATIONS_PRISE_DE_POIDS } from './priseDePoids';
 import { ILLUSTRATIONS_RISQUES_ET_BENEFICES } from './risquesEtBenefices';
+import { ILLUSTRATIONS_VAPOTEUSE } from './vapoteuse';
 
 /**
  * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
@@ -29,6 +30,7 @@ export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_RISQUES_ET_BENEFICES,
   ...ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE,
   ...ILLUSTRATIONS_PRISE_DE_POIDS,
+  ...ILLUSTRATIONS_VAPOTEUSE,
 };
 
 /** Le dessin existe dans la table. */
