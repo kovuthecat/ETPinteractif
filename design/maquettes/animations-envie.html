@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animations pour laisser passer l'envie</title>
-<meta name="claude:search" content="Planche de maquettes animées pour une app d'aide à l'arrêt du tabac : quatre séquences à regarder pendant qu'une envie passe, jouées dans des cadres de téléphone. Une vague qui monte et retombe, un lever du jour sur un lac, un étang avec poissons et libellule où l'on fait des ronds dans l'eau, des pierres en équilibre qui s'empilent. On lance chaque animation, avec ou sans son, on coche celles à garder, on choisit comment montrer le temps restant et la fin, puis on copie ses choix sous forme de texte.">
+<meta name="claude:search" content="Planche de maquettes animées pour une app d'aide à l'arrêt du tabac : cinq séquences à regarder pendant qu'une envie passe, jouées dans des cadres de téléphone. Une vague qui monte et retombe sous un phare, un ciel d'orage dont les nuages se dissipent, un lever du jour sur un lac, un étang avec poissons et libellule où l'on fait des ronds dans l'eau, des pierres en équilibre qui s'empilent. On lance chaque animation, avec ou sans son, on coche celles à garder, on choisit comment montrer le temps restant et la fin, puis on copie ses choix sous forme de texte.">
 <style>
-/* Mise en page : une colonne de planches ; la première aligne quatre cadres de téléphone, chacun
+/* Mise en page : une colonne de planches ; la première aligne cinq cadres de téléphone, chacun
    avec son animation jouable. Les planches suivantes règlent ce qui entoure l'animation (temps
    restant, phrases, fin) et modifient les cadres en direct.
    Jetons repris de design/maquettes/sons-envie.html (tirés de src/styles/tokens.css).
@@ -104,7 +104,7 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
 <main>
   <header class="intro">
     <h1>Animations pour laisser passer l'envie</h1>
-    <p class="lede">Quatre séquences à regarder pendant qu'une envie passe, reprises après vos premiers retours. Lancez-les, puis cochez celles qui méritent d'entrer dans l'app.</p>
+    <p class="lede">Cinq séquences à regarder pendant qu'une envie passe, reprises après vos retours. Lancez-les, puis cochez celles qui méritent d'entrer dans l'app.</p>
     <div class="cadre">
       <ul>
         <li>Une vraie séquence dure <b>3 minutes</b>. Ici elle est jouée en <b>30 secondes</b> pour être jugée vite ; le réglage ci-dessous rend la durée réelle.</li>
@@ -129,7 +129,7 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
     <div class="planche-tete">
       <span class="num">Question 1 · plusieurs réponses possibles</span>
       <h2>Quelles animations garder ?</h2>
-      <p class="avis">Version 2, après vos retours. <b>Le souffle est retiré</b> : il doublait l'outil de respiration. <b>La vague</b> est inchangée. <b>Les ronds dans l'eau</b> et <b>les pierres</b> sont enrichis, et cochés d'avance avec la vague puisque vous les avez retenus. <b>Le lever du jour</b> est étoffé mais reste décoché : à vous de dire s'il passe maintenant.</p>
+      <p class="avis">Version 3, après vos retours. <b>La vague</b> est enrichie. <b>Le ciel qui se dégage</b> est nouveau, à la place du souffle. Les ronds dans l'eau, les pierres et le lever du jour sont ceux de la version 2. La vague, les ronds et les pierres restent cochés d'avance puisque vous les avez retenus ; le ciel et le lever du jour attendent votre avis.</p>
     </div>
     <div class="variantes">
       <div class="variante anim">
@@ -137,7 +137,14 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
         <label class="choix"><input type="checkbox" id="garder-vague" value="la vague" checked> La vague</label>
         <div class="tel" data-anim="vague"></div>
         <button type="button" class="jouer" aria-pressed="false">Lancer</button>
-        <p class="note">La mer monte, culmine, retombe : l'image même du surf de l'envie. Le bateau reste à flot du début à la fin.</p>
+        <p class="note">La mer monte, culmine, retombe, et le voilier reste à flot. <b>Enrichi :</b> ciel qui s'assombrit puis s'éclaircit, phare qui s'allume, écume et embruns au sommet, mouettes, reflets et dauphin quand la mer se calme.</p>
+      </div>
+      <div class="variante anim">
+        <div class="etiquettes"><span class="reco">Nouveau</span><span class="genre">Raconte l'envie</span></div>
+        <label class="choix"><input type="checkbox" id="garder-ciel" value="le ciel qui se dégage"> Le ciel qui se dégage</label>
+        <div class="tel" data-anim="ciel"></div>
+        <button type="button" class="jouer" aria-pressed="false">Lancer</button>
+        <p class="note">Ciel chargé, averse, vent qui couche les herbes et emballe le moulinet. Puis les nuages se défont un à un : le soleil perce, un arc-en-ciel paraît, les oiseaux reviennent.</p>
       </div>
       <div class="variante anim">
         <div class="etiquettes"><span class="genre">Fait patienter</span></div>
@@ -241,7 +248,7 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
   var W = 280, H = 330, PI = Math.PI;
   var dureeSel = document.getElementById('duree'), sonBox = document.getElementById('son'), volume = document.getElementById('volume');
   var etat = document.getElementById('etat'), stopBtn = document.getElementById('stop');
-  var NOMS = { vague: 'La vague', jour: 'Le lever du jour', ronds: 'Les ronds dans l\'eau', cairn: 'Les pierres' };
+  var NOMS = { vague: 'La vague', ciel: 'Le ciel qui se dégage', jour: 'Le lever du jour', ronds: 'Les ronds dans l\'eau', cairn: 'Les pierres' };
 
   function lerp(a, b, k) { return a + (b - a) * k; }
   function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -303,6 +310,14 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
         lp.frequency.setTargetAtTime(380 + 900 * d.I, ac.currentTime, 0.1);
       };
     },
+    ciel: function (v) {
+      var bp = filtre('bandpass', 500, 1.2), gn = g(0.1);
+      souffleDe('rose', v).connect(bp); bp.connect(gn); gn.connect(v.sortie);
+      v.maj = function (d, t) {
+        gn.gain.setTargetAtTime(0.06 + 0.6 * d.A * (0.7 + 0.3 * Math.sin(t * 0.9)), ac.currentTime, 0.15);
+        bp.frequency.setTargetAtTime(330 + 420 * d.A + 90 * Math.sin(t * 0.6), ac.currentTime, 0.15);
+      };
+    },
     jour: function (v) {
       var lp = filtre('lowpass', 250, 0.5);
       lp.connect(v.sortie);
@@ -348,39 +363,221 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
   }
   volume.addEventListener('input', function () { if (master) master.gain.setTargetAtTime(Number(volume.value), ac.currentTime, 0.05); });
 
-  /* ---------- Les quatre animations ---------- */
+  /* ---------- Les cinq animations ---------- */
   var GAMME = [392, 440, 523.25, 587.33, 659.25, 783.99];
   var ANIMS = {
     vague: {
-      repos: 0.3,
+      repos: 0.3, tRepos: 12,
+      init: function (d) {
+        var r = graine(11);
+        d.nuages = []; for (var i = 0; i < 4; i++) d.nuages.push([r() * (W + 160), H * (0.06 + r() * 0.2), 0.6 + r() * 0.6, 3 + r() * 4]);
+        d.embruns = []; d.vx = 20; d.tp = null;
+      },
       dessin: function (c, t, p, d) {
-        var I = Math.exp(-Math.pow((p - 0.42) / 0.24, 2));
-        d.I = I;
-        c.fillStyle = mix([236, 242, 246], [206, 222, 234], I);
-        c.fillRect(0, 0, W, H);
+        var I = Math.exp(-Math.pow((p - 0.42) / 0.24, 2)), dt = d.actif && d.tp !== null ? Math.min(0.05, Math.max(0, t - d.tp)) : 0, i;
+        d.I = I; d.tp = t; d.vx += dt * (1 + I * 4);
+        // Le ciel s'assombrit quand la vague est au plus fort, puis s'éclaircit.
+        var ciel = c.createLinearGradient(0, 0, 0, H * 0.7);
+        ciel.addColorStop(0, mix([150, 200, 232], [112, 136, 162], I)); ciel.addColorStop(1, mix([244, 236, 218], [190, 204, 216], I));
+        c.fillStyle = ciel; c.fillRect(0, 0, W, H);
+        var halo = c.createRadialGradient(W * 0.74, H * 0.16, 6, W * 0.74, H * 0.16, 80);
+        halo.addColorStop(0, 'rgba(255,232,170,' + (0.7 - 0.5 * I).toFixed(3) + ')'); halo.addColorStop(1, 'rgba(255,232,170,0)');
+        c.fillStyle = halo; c.fillRect(0, 0, W, H * 0.6);
+        c.fillStyle = 'rgba(255,220,130,' + (1 - 0.6 * I).toFixed(3) + ')'; c.beginPath(); c.arc(W * 0.74, H * 0.16, 19, 0, 2 * PI); c.fill();
+        // Nuages : blancs et lents par temps calme, gris et rapides au sommet.
+        d.nuages.forEach(function (n) {
+          var x = ((n[0] + d.vx * n[3]) % (W + 160)) - 80, s = n[2];
+          c.fillStyle = mix([255, 255, 255], [138, 150, 168], I, 0.88);
+          c.beginPath(); c.ellipse(x, n[1], 34 * s, 9 * s, 0, 0, 2 * PI); c.ellipse(x - 16 * s, n[1] - 6 * s, 16 * s, 9 * s, 0, 0, 2 * PI); c.ellipse(x + 12 * s, n[1] - 8 * s, 20 * s, 11 * s, 0, 0, 2 * PI); c.fill();
+        });
+        // Mouettes qui planent.
+        c.strokeStyle = 'rgba(50,62,84,0.75)'; c.lineWidth = 1.6; c.lineCap = 'round';
+        for (i = 0; i < 3; i++) {
+          var mx = ((t * 13 * (1 + i * 0.3) + i * 95) % (W + 80)) - 40, my = H * 0.24 + i * 13 + Math.sin(t * 0.9 + i * 2) * 8, bat = Math.sin(t * 3 + i) * 3;
+          c.beginPath(); c.moveTo(mx - 8, my - bat); c.quadraticCurveTo(mx - 3, my - 3, mx, my); c.quadraticCurveTo(mx + 3, my - 3, mx + 8, my - bat); c.stroke();
+        }
         function y(x, k) {
           var amp = (5 + I * 30) * (1 - k * 0.25), base = H * (0.68 + k * 0.07) - I * H * 0.22 * (1 - k * 0.3);
           return base + Math.sin(x * 0.022 * (1 + k * 0.3) + t * (1.1 - k * 0.2) + k * 2) * amp + Math.sin(x * 0.051 + t * 0.7 + k) * amp * 0.3;
         }
+        // Un phare sur son rocher, à l'horizon : il s'allume quand la mer grossit.
+        var py = y(44, 2) + 4, feu = borne((I - 0.3) * 2) * (0.5 + 0.5 * Math.sin(t * 2.2));
+        if (feu > 0.01) { c.fillStyle = 'rgba(255,236,170,' + (feu * 0.3).toFixed(3) + ')'; c.beginPath(); c.moveTo(44, py - 40); c.lineTo(190, py - 62); c.lineTo(190, py - 22); c.closePath(); c.fill(); }
+        c.fillStyle = '#4a5560'; c.beginPath(); c.moveTo(18, py + 8); c.lineTo(34, py - 10); c.lineTo(56, py - 10); c.lineTo(74, py + 8); c.closePath(); c.fill();
+        c.fillStyle = '#f6f1e6'; c.fillRect(39, py - 38, 10, 28);
+        c.fillStyle = '#c8563c'; c.fillRect(39, py - 30, 10, 6); c.fillRect(39, py - 18, 10, 6);
+        c.fillStyle = '#39424c'; c.fillRect(37, py - 44, 14, 6);
+        c.fillStyle = 'rgba(255,236,170,' + (0.4 + 0.6 * feu).toFixed(3) + ')'; c.fillRect(41, py - 43, 6, 4);
         var teintes = [[59, 108, 140], [96, 150, 184], [150, 190, 214]];
         for (var k = 2; k >= 0; k--) {
           if (k === 0) {
+            // Par mer calmée, un dauphin saute entre deux vagues.
+            if (p > 0.66) {
+              var u = (t % 5) / 1.3;
+              if (u < 1) {
+                var dx0 = 40 + (Math.floor(t / 5) * 67) % 130, dxx = dx0 + u * 50, dyy = y(dxx, 1) + 6 - Math.sin(u * PI) * 34;
+                c.save(); c.translate(dxx, dyy); c.rotate(lerp(-0.95, 0.95, u));
+                c.fillStyle = '#44607a';
+                c.beginPath(); c.ellipse(0, 0, 14, 4.6, 0, 0, 2 * PI); c.fill();
+                c.beginPath(); c.moveTo(-12, 0); c.lineTo(-21, -5); c.lineTo(-18, 0); c.lineTo(-21, 5); c.closePath(); c.fill();
+                c.beginPath(); c.moveTo(-2, -4); c.lineTo(-7, -10); c.lineTo(3, -4); c.closePath(); c.fill();
+                c.restore();
+              }
+            }
             var bx = W / 2, by = y(bx, 0), pente = Math.atan((y(bx + 6, 0) - y(bx - 6, 0)) / 12);
             c.save(); c.translate(bx, by - 2); c.rotate(pente);
+            c.strokeStyle = '#5a4630'; c.lineWidth = 2; c.beginPath(); c.moveTo(1, -6); c.lineTo(1, -48); c.stroke();
             c.fillStyle = '#fbf7f0';
-            c.beginPath(); c.moveTo(2, -40); c.lineTo(2, -8); c.lineTo(24, -8); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(3, -42); c.quadraticCurveTo(16 + I * 6, -26, 26, -9); c.lineTo(3, -9); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-1, -38); c.lineTo(-1, -9); c.lineTo(-15, -9); c.closePath(); c.fill();
+            c.fillStyle = '#c8563c';
+            c.beginPath(); c.moveTo(1, -48); c.lineTo(-11, -45 + Math.sin(t * 9) * 2); c.lineTo(1, -42); c.closePath(); c.fill();
             c.fillStyle = '#c9962e';
-            c.beginPath(); c.moveTo(-22, -6); c.lineTo(26, -6); c.lineTo(18, 8); c.lineTo(-14, 8); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-24, -6); c.lineTo(28, -6); c.lineTo(19, 8); c.lineTo(-15, 8); c.closePath(); c.fill();
+            c.fillStyle = '#8a6418'; c.fillRect(-24, -7, 52, 2.5);
             c.restore();
           }
-          c.fillStyle = mix(teintes[k], teintes[k], 0);
+          c.fillStyle = mix(teintes[k], [36 + k * 30, 74 + k * 26, 104 + k * 24], I * 0.7);
           c.beginPath(); c.moveTo(0, H);
           for (var x = 0; x <= W; x += 4) c.lineTo(x, y(x, k));
           c.lineTo(W, H); c.closePath(); c.fill();
+          // Écume sur les crêtes, qui court avec la vague.
+          c.strokeStyle = 'rgba(255,255,255,' + ((0.22 + 0.5 * I) * (1 - k * 0.25)).toFixed(3) + ')'; c.lineWidth = 1.5 + I * 2.5 * (1 - k * 0.3);
+          c.setLineDash([16 - k * 3, 12 + k * 4]); c.lineDashOffset = -t * (22 - k * 6);
+          c.beginPath();
+          for (var xe = 0; xe <= W; xe += 4) { if (xe) c.lineTo(xe, y(xe, k) + 1); else c.moveTo(0, y(0, k) + 1); }
+          c.stroke(); c.setLineDash([]);
+          // Reflets du soleil sur l'eau calme.
+          if (k === 1) {
+            for (i = 0; i < 14; i++) {
+              var gx = (i * 53 + t * 8) % W, sc = Math.sin(t * 3 + i);
+              c.fillStyle = 'rgba(255,244,200,' + (borne(1 - I * 2.4) * 0.6 * sc * sc).toFixed(3) + ')';
+              c.fillRect(gx, y(gx, 1) + 7 + (i % 4) * 6, 8, 1.6);
+            }
+          }
         }
+        // Embruns projetés quand la vague est haute.
+        if (d.actif && I > 0.45 && Math.random() < I * 0.7 && d.embruns.length < 70) {
+          var ex = Math.random() * W;
+          d.embruns.push({ x: ex, y: y(ex, 0), vx: 10 + Math.random() * 30, vy: -30 - Math.random() * 60, n: t });
+        }
+        d.embruns = d.embruns.filter(function (e) { return t - e.n < 1.1; });
+        d.embruns.forEach(function (e) {
+          e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 190 * dt;
+          c.fillStyle = 'rgba(255,255,255,' + (0.8 * (1 - (t - e.n) / 1.1)).toFixed(3) + ')';
+          c.beginPath(); c.arc(e.x, e.y, 1.6, 0, 2 * PI); c.fill();
+        });
       },
       phrase: function (p) {
         return p < 0.28 ? 'L\'envie monte. Laissez-la venir.' : p < 0.55 ? 'Elle est au plus fort. Elle ne montera pas plus haut.' : p < 0.88 ? 'Elle retombe. Vous êtes resté à flot.' : 'Elle est passée.';
+      }
+    },
+    ciel: {
+      repos: 0.35, tRepos: 14,
+      init: function (d) {
+        var r = graine(23), i;
+        d.nuages = [];
+        for (i = 0; i < 17; i++) d.nuages.push({ x: r() * (W + 240), y: H * (0.03 + r() * 0.5), s: 0.75 + r() * 0.9, v: 10 + r() * 16, g: r(), seuil: 0.14 + (i / 17) * 0.8, ph: r() * 6 });
+        d.nuages.sort(function (a, b) { return a.s - b.s; });
+        d.feuilles = []; for (i = 0; i < 8; i++) d.feuilles.push([r() * W, H * (0.15 + r() * 0.6), r() * 6, 0.6 + r() * 0.8]);
+        d.vx = 30; d.rot = 0; d.tp = null; d.chant = 0;
+      },
+      dessin: function (c, t, p, d) {
+        // A : l'agitation, de 1 (ciel chargé, vent fort) à 0 (ciel clair, air calme).
+        var A = 1 - doux(p / 0.9), C = 1 - A, dt = d.actif && d.tp !== null ? Math.min(0.05, Math.max(0, t - d.tp)) : 0, i;
+        d.A = A; d.tp = t; d.vx += dt * (0.5 + A * 3.2); d.rot += dt * (0.8 + A * 14);
+        var sol = H * 0.8;
+        var ciel = c.createLinearGradient(0, 0, 0, sol);
+        ciel.addColorStop(0, mix([88, 100, 122], [86, 158, 222], C)); ciel.addColorStop(1, mix([150, 156, 168], [216, 236, 246], C));
+        c.fillStyle = ciel; c.fillRect(0, 0, W, H);
+        // Le soleil perce peu à peu.
+        var sx = W * 0.68, sy = H * 0.2, halo = c.createRadialGradient(sx, sy, 8, sx, sy, 130);
+        halo.addColorStop(0, 'rgba(255,236,180,' + (0.15 + 0.6 * C).toFixed(3) + ')'); halo.addColorStop(1, 'rgba(255,236,180,0)');
+        c.fillStyle = halo; c.fillRect(0, 0, W, sol);
+        c.fillStyle = 'rgba(255,224,140,' + borne((C - 0.2) * 1.6).toFixed(3) + ')'; c.beginPath(); c.arc(sx, sy, 22, 0, 2 * PI); c.fill();
+        // Rais de lumière entre les nuages, à mi-parcours.
+        var rais = 0.16 * Math.sin(PI * borne(C * 1.15));
+        c.fillStyle = 'rgba(255,240,196,' + rais.toFixed(3) + ')';
+        for (i = 0; i < 4; i++) { var rx = sx - 150 + i * 62 + Math.sin(t * 0.3 + i) * 8; c.beginPath(); c.moveTo(sx - 12 + i * 8, sy); c.lineTo(sx + 2 + i * 8, sy); c.lineTo(rx + 34, sol); c.lineTo(rx, sol); c.closePath(); c.fill(); }
+        // Un arc-en-ciel apparaît quand la pluie a cessé.
+        var arc = borne((C - 0.55) * 3) * 0.5;
+        if (arc > 0) {
+          c.lineWidth = 4;
+          ['214,80,70', '236,150,60', '240,214,90', '110,180,110', '90,150,214', '130,110,190'].forEach(function (col, j) {
+            c.strokeStyle = 'rgba(' + col + ',' + arc.toFixed(3) + ')'; c.beginPath(); c.arc(W * 0.26, sol + 20, 150 - j * 4, PI, 2 * PI); c.stroke();
+          });
+        }
+        // Les nuages : sombres, bousculés par le vent, ils s'éclaircissent et se défont un à un.
+        d.nuages.forEach(function (n) {
+          var al = borne((n.seuil - C) / 0.16);
+          if (al <= 0) return;
+          var x = ((n.x + d.vx * n.v * 0.4) % (W + 240)) - 120, yy = n.y + Math.sin(t * (0.6 + A * 1.6) + n.ph) * (2 + A * 7), s = n.s * (1 + (1 - al) * 0.5);
+          var sombre = [lerp(66, 124, n.g), lerp(74, 132, n.g), lerp(94, 148, n.g)];
+          c.globalAlpha = al * 0.92;
+          c.fillStyle = mix([sombre[0] - 22, sombre[1] - 22, sombre[2] - 18], [226, 232, 240], C * 1.1);
+          c.beginPath(); c.ellipse(x, yy + 7 * s, 44 * s, 11 * s, 0, 0, 2 * PI); c.fill();
+          c.fillStyle = mix(sombre, [255, 255, 255], C * 1.1);
+          c.beginPath();
+          [[0, 0, 40, 13], [-26, -5, 22, 13], [-6, -13, 24, 15], [20, -9, 26, 14], [36, 2, 18, 9]].forEach(function (b, j) {
+            var gonfle = 1 + A * 0.14 * Math.sin(t * 2.3 + j * 1.7 + n.ph);
+            c.moveTo(x + (b[0] + b[2] * gonfle) * s, yy + b[1] * s);
+            c.ellipse(x + b[0] * s, yy + b[1] * s, b[2] * s * gonfle, b[3] * s * gonfle, 0, 0, 2 * PI);
+          });
+          c.fill();
+          c.globalAlpha = 1;
+        });
+        // Une averse au début, qui s'arrête.
+        var pluie = borne((A - 0.55) * 2.2);
+        if (pluie > 0) {
+          c.strokeStyle = 'rgba(214,226,238,' + (pluie * 0.55).toFixed(3) + ')'; c.lineWidth = 1.2;
+          c.beginPath();
+          for (i = 0; i < 46; i++) { var px = ((i * 37 + t * 150) % (W + 60)) - 30, pyy = (i * 61 + t * 520) % sol; c.moveTo(px, pyy); c.lineTo(px - 4, pyy + 11); }
+          c.stroke();
+        }
+        // Oiseaux de retour quand le ciel est dégagé.
+        var ob = borne((C - 0.7) * 4);
+        if (ob > 0) {
+          c.strokeStyle = 'rgba(40,52,72,' + (ob * 0.8).toFixed(3) + ')'; c.lineWidth = 1.6; c.lineCap = 'round';
+          for (i = 0; i < 4; i++) {
+            var bx = ((t * 20 + i * 26) % (W + 160)) - 80, by = H * 0.32 + (i % 2 ? 1 : -1) * i * 5 + Math.sin(t * 0.8 + i) * 4, bat = Math.sin(t * 7 + i) * 4;
+            c.beginPath(); c.moveTo(bx - 7, by - bat); c.quadraticCurveTo(bx - 3, by - 2, bx, by); c.quadraticCurveTo(bx + 3, by - 2, bx + 7, by - bat); c.stroke();
+          }
+          if (d.actif && t > d.chant) { note(1900 + Math.random() * 900, 0.14, 0.035); d.chant = t + 0.5 + Math.random() * 2.5; }
+        }
+        // La prairie : colline, arbre courbé par le vent puis redressé.
+        c.fillStyle = mix([58, 80, 68], [112, 176, 104], C);
+        c.beginPath(); c.moveTo(0, H); c.lineTo(0, sol - 8); c.bezierCurveTo(W * 0.3, sol - 34, W * 0.6, sol + 6, W, sol - 20); c.lineTo(W, H); c.closePath(); c.fill();
+        var penche = A * 0.2 + Math.sin(t * (1.2 + A * 2.6)) * (0.03 + A * 0.14);
+        c.save(); c.translate(W * 0.74, sol - 8); c.rotate(penche);
+        c.fillStyle = mix([40, 34, 30], [92, 66, 44], C); c.fillRect(-3, -40, 6, 42);
+        c.fillStyle = mix([38, 66, 52], [72, 146, 84], C);
+        c.beginPath(); c.arc(0, -52, 19, 0, 2 * PI); c.arc(-14, -42, 13, 0, 2 * PI); c.arc(14, -42 + Math.sin(t * 3) * A * 2, 13, 0, 2 * PI); c.fill();
+        c.restore();
+        // Un moulinet qui s'emballe dans le vent, puis tourne doucement.
+        var mx2 = W * 0.2, my2 = sol - 30;
+        c.strokeStyle = mix([40, 34, 30], [92, 66, 44], C); c.lineWidth = 2.5; c.beginPath(); c.moveTo(mx2, H * 0.9); c.lineTo(mx2, my2); c.stroke();
+        c.save(); c.translate(mx2, my2); c.rotate(d.rot);
+        for (i = 0; i < 4; i++) { c.rotate(PI / 2); c.fillStyle = i % 2 ? '#e08a3c' : '#f6f1e6'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(10, -16, 0, -18); c.quadraticCurveTo(-4, -8, 0, 0); c.fill(); }
+        c.restore();
+        // Herbes hautes au premier plan : couchées par le vent, puis droites.
+        c.strokeStyle = mix([46, 74, 58], [92, 158, 84], C); c.lineWidth = 2; c.lineCap = 'round';
+        for (i = 0; i < 44; i++) {
+          var hx = i * 6.6 - 4, hh = 20 + (i * 29) % 22, pli = A * 15 + Math.sin(t * (1.5 + A * 3) + i * 0.5) * (2.5 + A * 8);
+          c.beginPath(); c.moveTo(hx, H); c.quadraticCurveTo(hx + pli * 0.3, H - hh * 0.6, hx + pli, H - hh); c.stroke();
+        }
+        // Feuilles emportées tant que le vent souffle.
+        var fe = borne((A - 0.2) * 3);
+        if (fe > 0) {
+          d.feuilles.forEach(function (f) {
+            var fx = ((f[0] + d.vx * 30 * f[3]) % (W + 40)) - 20, fy = f[1] + Math.sin(t * 3 * f[3] + f[2]) * 16;
+            c.save(); c.translate(fx, fy); c.rotate(t * 5 * f[3] + f[2]);
+            c.fillStyle = 'rgba(201,150,46,' + fe.toFixed(3) + ')'; c.beginPath(); c.ellipse(0, 0, 5.5, 2.4, 0, 0, 2 * PI); c.fill();
+            c.restore();
+          });
+        }
+      },
+      phrase: function (p) {
+        return p < 0.3 ? 'Le ciel est chargé, le vent souffle. Laissez passer.' : p < 0.62 ? 'Les nuages s\'en vont un à un, sans qu\'on les pousse.' : p < 0.9 ? 'Le ciel se dégage.' : 'Le ciel est clair.';
       }
     },
     jour: {
@@ -729,7 +926,7 @@ textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-hei
   }
   function resume() {
     appliquer();
-    var gardees = ['vague', 'jour', 'ronds', 'cairn'].map(function (n) { return document.getElementById('garder-' + n); })
+    var gardees = ['vague', 'ciel', 'jour', 'ronds', 'cairn'].map(function (n) { return document.getElementById('garder-' + n); })
       .filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
     var r = document.getElementById('remarques').value.trim();
     sortie.value = [
