@@ -78,6 +78,12 @@ export function useProgression() {
       setEcritureImpossible(false);
       setEtat(lireProgression());
     });
+    // Un effet d'un écran enfant (le défi « Choisir ma date d'arrêt » compté fait à l'arrivée sur Mon
+    // parcours) s'exécute AVANT cet abonnement, celui du parent : son écriture n'a prévenu personne et
+    // la carte du niveau gardait l'état d'avant (« 0 point » jusqu'au rechargement ; mesuré au
+    // navigateur, P12/S18). On relit donc l'état courant une fois abonné.
+    setEtat(lireCourant());
+    setEcritureImpossible(enMemoire !== null);
     return () => {
       desabonnerEcriture();
       desabonnerDonnees();

@@ -516,3 +516,23 @@ describe('Un pas ouvre sa cible', () => {
     expect(sourceApp).toMatch(/<MonParcours[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
   });
 });
+
+/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS). */
+function lireFichier(cheminRelatif: string): string {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+}
+
+describe('Passe d\'ensemble (P12/S18) : la présentation tient sans défiler à 360 × 640', () => {
+  it('la place réservée aux deux boutons fixes n\'est pas comptée deux fois (32 px ici + 64 px de `<main>`)', () => {
+    // Mesuré au navigateur : avec 96 px ici en plus des 64 px de `<main>`, l'écran 5 (« Où trouver de
+    // l'aide ») débordait de 17 px à 360 × 640. Un rendu sans DOM ne peut pas le voir : on garde le contrat.
+    const css = lireFichier('./ouverture.module.css');
+    const ecran = css.split('.ecran {')[1].split('}')[0];
+    expect(ecran).toMatch(/padding:\s*16px 20px calc\(32px \+ env\(safe-area-inset-bottom\)\);/);
+    const contenu = lireFichier('../PatientApp.module.css').split('.contenu {')[1].split('}')[0];
+    expect(contenu).toMatch(/padding-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom\)\);/);
+  });
+});

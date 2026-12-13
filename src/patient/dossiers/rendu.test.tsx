@@ -1120,3 +1120,12 @@ describe('le bouton « Question suivante » en vue (P11/S16)', () => {
     expect(css).toMatch(/\.suite \{[^}]*scroll-margin-bottom: 96px;/);
   });
 });
+
+describe('Passe d\'ensemble (P12/S18)', () => {
+  it('B4 : la description du dessin ne parle plus de « salves rapides » (les salves ont été ralenties en S15)', () => {
+    const b4 = trouverReel('nicotine-et-fumee').ecrans.find((e) => e.id === 'b4')!;
+    const html = dessin(b4.illustration);
+    expect(html).toMatch(/aria-label="Des clés arrivent par salves sur une rangée de serrures/);
+    expect(html).not.toMatch(/aria-label="[^"]*rapides/);
+  });
+});

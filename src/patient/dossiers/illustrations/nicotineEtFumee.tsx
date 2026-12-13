@@ -242,7 +242,7 @@ function B3() {
   );
 }
 
-// --- B4 : des clés arrivent par salves rapides sur une rangée de serrures ; de nouvelles serrures apparaissent
+// --- B4 : des clés arrivent par salves sur une rangée de serrures ; de nouvelles serrures apparaissent
 
 const SERRURES = [36, 92, 148, 204];
 
@@ -261,7 +261,7 @@ function B4() {
     <svg
       viewBox={VUE}
       role="img"
-      aria-label="Des clés arrivent par salves rapides sur une rangée de serrures ; au fil des salves, une nouvelle serrure apparaît au bout de la rangée."
+      aria-label="Des clés arrivent par salves sur une rangée de serrures ; au fil des salves, une nouvelle serrure apparaît au bout de la rangée."
     >
       {[
         { x: 46, y: 62, delai: '0s' },
