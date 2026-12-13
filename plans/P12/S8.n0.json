@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P12/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "8318ea0a0d4cb4af801405931b6ce6758b16c012b39427e1b000d77093651143",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-13-sources-documentaires-comprendre-suite.md"
+  ],
+  "date": "2026-12-13T13:50:13.530Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 9117
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 7759
+    }
+  ]
+}
