@@ -330,6 +330,34 @@
   overflow-wrap: anywhere;
 }
 
+/* --- Favoris (P12/S10 ; l'étoile et le bloc « Mes favoris » vivent dans src/patient/favoris/) --- */
+
+/* Zone d'annonce de l'étoile (`role="status"`) : lue par le lecteur d'écran, sortie du flux — elle ne
+   laisse ni espace ni trait à l'écran. */
+.annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Le favori ne sera pas gardé (stockage indisponible) : dit une fois, lisible, sans alarme. */
+.avertissement {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 /* Titres d'arrivée : cible de focus programmatique (tabIndex -1), sans anneau (global.css). */
 
 /* --- Cadre commun d'un outil (planche 1-A) --- */

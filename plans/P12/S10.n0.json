@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "session": "P12/S10",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "c6bfaba311a6b5534be0532e82d9f37ba050ac2bc544e2165c99d91e5a781481",
+  "nonSuivis": [
+    "src/patient/favoris/AffichageFavoris.module.css",
+    "src/patient/favoris/AffichageFavoris.tsx",
+    "src/patient/favoris/favoris.test.ts",
+    "src/patient/favoris/favoris.ts",
+    "src/patient/favoris/rendu.test.tsx",
+    "src/patient/favoris/useFavoris.ts"
+  ],
+  "date": "2026-12-13T13:58:27.905Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 12249
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 9072
+    }
+  ]
+}

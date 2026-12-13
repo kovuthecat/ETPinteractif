@@ -9,7 +9,10 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { OUTILS } from '../../content/tabac/outils';
+import { OUTILS, selectionnerOutilsPertinents } from '../../content/tabac/outils';
+import { CLE_FAVORIS } from '../favoris/favoris';
+import { effacerDonneesPatient } from '../lib/storage';
+import { QUESTION_AVANT } from '../envie/textes';
 import { SITUATIONS } from '../../content/tabac/situations';
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import OutilChecklist from '../../features/tabac/boite-a-outils/outils-interactifs/OutilChecklist';
@@ -641,5 +644,191 @@ describe('la racine de Mes outils (planche 7-A)', () => {
     expect(texte(html)).toContain('Ce n\'est pas une prédiction');
     expect(html).not.toContain('pourVousLigne');
     expect(texte(html).indexOf('Mes raisons de changer')).toBeLessThan(texte(html).indexOf('Quelle situation'));
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P12/S10 — les outils en favoris (planche 7, bloc « Favoris » du brief)
+// ---------------------------------------------------------------------------------------
+
+describe('les favoris dans Mes outils (P12/S10)', () => {
+  const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
+
+  function avecReponseHorn(): void {
+    // Même réponse que ci-dessus : « Pour vous » propose Respirer.
+    const item = itemsDuTest('horn').find((i) => i.dimension === 'anxiete-soutien')!;
+    localStorage.setItem(CLE_REPONSES, JSON.stringify({ [item.id]: { valeur: 1, date: '2026-12-09T10:00:00.000Z' } }));
+  }
+  function marquer(...ids: string[]): void {
+    localStorage.setItem(CLE_FAVORIS, JSON.stringify(ids));
+  }
+  /** Le bloc « Mes favoris » seul (de son titre à la fin de sa section), ou '' s'il n'est pas rendu. */
+  function blocFavoris(html: string): string {
+    const debut = html.indexOf('<section class="_bloc_');
+    return debut < 0 ? '' : html.slice(debut, html.indexOf('</section>', debut));
+  }
+  const titresDuBloc = (html: string) =>
+    [...blocFavoris(html).matchAll(/<button type="button" class="_ouvrir_[0-9a-f]+">([^<]+)<\/button>/g)].map((m) =>
+      m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'"),
+    );
+
+  it('hors envie : le bloc est entre « Agir face à une situation » et « Quelle situation… », dans l\'ordre où ils ont été marqués', () => {
+    marquer(VAGUE.id, PLACE_NETTE.id);
+    const html = ecran({});
+    const t = texte(html);
+    expect(t.indexOf('Agir face à une situation')).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf('Agir face à une situation')).toBeLessThan(t.indexOf('Mes favoris'));
+    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Quelle situation'));
+    expect(titresDuBloc(html)).toEqual([VAGUE.titre, PLACE_NETTE.titre]);
+  });
+
+  it('chaque ligne porte une étoile pleine, qui dit « Retirer des favoris » avec le nom de l\'outil', () => {
+    marquer(PLACE_NETTE.id);
+    const bloc = blocFavoris(ecran({}));
+    expect(bloc).toMatch(/<button type="button" class="_etoile_[0-9a-f]+" aria-pressed="true" aria-label="Retirer des favoris : /);
+    expect(texte(bloc)).toContain(PLACE_NETTE.titre);
+  });
+
+  it('sans aucun favori : rien à cette place, pas de titre vide', () => {
+    const html = ecran({});
+    expect(texte(html)).not.toContain('Mes favoris');
+    expect(html).not.toContain('mes-favoris-titre');
+    expect(texte(html)).toContain('Quelle situation vous donne le plus envie de fumer');
+  });
+
+  it('un identifiant qui n\'est plus un outil est ignoré, sans erreur : s\'il n\'y a que lui, rien ne s\'affiche', () => {
+    marquer('outil-disparu');
+    expect(texte(ecran({}))).not.toContain('Mes favoris');
+    marquer('outil-disparu', PLACE_NETTE.id);
+    expect(titresDuBloc(ecran({}))).toEqual([PLACE_NETTE.titre]);
+  });
+
+  it('une valeur abîmée en stockage n\'est pas une erreur : la racine s\'affiche sans le bloc', () => {
+    localStorage.setItem(CLE_FAVORIS, '{pas du json');
+    expect(texte(ecran({}))).not.toContain('Mes favoris');
+    localStorage.setItem(CLE_FAVORIS, JSON.stringify({ a: 1 }));
+    expect(texte(ecran({}))).not.toContain('Mes favoris');
+  });
+
+  it('en mode envie : les favoris en tête, dépliés, juste sous le curseur, avant « Pour vous » et avant le titre', () => {
+    avecReponseHorn();
+    marquer(PLACE_NETTE.id, VAGUE.id);
+    const html = ecran({ envie: true });
+    const t = texte(html);
+    expect(t.indexOf(QUESTION_AVANT)).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Mes favoris'));
+    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Pour vous ·'));
+    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Agir face à une situation'));
+    // Dépliés : les deux titres sont lus, sans geste ; « Pour vous », lui, reste replié en une ligne.
+    expect(titresDuBloc(html)).toEqual([PLACE_NETTE.titre, VAGUE.titre]);
+    expect(html).toMatch(/aria-expanded="false" aria-controls="pour-vous-corps"/);
+    // Une seule fois, et pas non plus sous le titre : l'ordre de la racine change en envie.
+    expect(html.match(/mes-favoris-titre/g)).toHaveLength(2); // id du titre + aria-labelledby, un seul bloc
+    expect(t.indexOf('Mes favoris')).toBe(t.lastIndexOf('Mes favoris'));
+  });
+
+  it('en mode envie sans favori : rien ne s\'ajoute, la racine garde sa forme', () => {
+    const t = texte(ecran({ envie: true }));
+    expect(t).not.toContain('Mes favoris');
+    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Agir face à une situation'));
+  });
+
+  it('doublon : l\'outil proposé dans « Pour vous » ne s\'affiche pas dans « Mes favoris », hors envie comme en envie', () => {
+    avecReponseHorn();
+    marquer(RESPIRER.id, PLACE_NETTE.id);
+    for (const envie of [false, true]) {
+      const html = ecran({ envie });
+      expect(texte(html), `envie=${envie}`).toMatch(/Pour vous/);
+      expect(titresDuBloc(html), `envie=${envie}`).toEqual([PLACE_NETTE.titre]);
+    }
+    // Hors envie, « Pour vous » est ouvert et nomme bien Respirer : il le garde.
+    expect(texte(ecran({}))).toContain(RESPIRER.titre);
+  });
+
+  it('doublon : tous les favoris sont dans « Pour vous » → le bloc ne s\'affiche pas ; un favori que « Pour vous » ne propose plus reprend sa place', () => {
+    avecReponseHorn();
+    marquer(RESPIRER.id);
+    expect(texte(ecran({}))).not.toContain('Mes favoris');
+    localStorage.removeItem(CLE_REPONSES); // plus de réponse : « Pour vous » ne propose plus rien
+    expect(titresDuBloc(ecran({}))).toEqual([RESPIRER.titre]);
+  });
+
+  it('« Pour vous » se calcule sans lire les favoris : il ne change pas quand on marque un outil', () => {
+    avecReponseHorn();
+    const sans = texte(ecran({}));
+    marquer(RESPIRER.id, PLACE_NETTE.id);
+    const avec = texte(ecran({}));
+    const pourVous = (t: string) => t.slice(t.indexOf('Pour vous'), t.indexOf('Mes motivations'));
+    expect(pourVous(avec)).toBe(pourVous(sans));
+  });
+
+  it('« Tout effacer » vide la liste', () => {
+    marquer(PLACE_NETTE.id);
+    expect(texte(ecran({}))).toContain('Mes favoris');
+    effacerDonneesPatient();
+    expect(localStorage.getItem(CLE_FAVORIS)).toBeNull();
+    expect(texte(ecran({}))).not.toContain('Mes favoris');
+  });
+
+  it('l\'étoile de la carte d\'une situation : vide « Ajouter aux favoris », pleine « Retirer des favoris », avec le nom de l\'outil', () => {
+    const premier = selectionnerOutilsPertinents(OUTILS, [SITUATION])[0];
+    const carte = (html: string) => html.slice(html.search(classe('cardHead')), html.indexOf('</article>'));
+    const vide = carte(ecran({ situation: SITUATION.id }));
+    expect(vide).toMatch(/<button type="button" class="_etoile_[0-9a-f]+" aria-pressed="false" aria-label="Ajouter aux favoris : /);
+    expect(texte(vide)).toContain(premier.titre);
+    marquer(premier.id);
+    const pleine = carte(ecran({ situation: SITUATION.id }));
+    expect(pleine).toMatch(/aria-pressed="true" aria-label="Retirer des favoris : /);
+    // La carte ne montre pas « Mes favoris » : la liste est à la racine.
+    expect(texte(ecran({ situation: SITUATION.id }))).not.toContain('Mes favoris');
+  });
+
+  it('l\'étoile de la barre de l\'outil ouvert : après le titre, dans la barre, et dit la même chose que celle de la carte', () => {
+    for (const favori of [false, true]) {
+      effacerDonneesPatient();
+      if (favori) marquer(PLACE_NETTE.id);
+      const html = ecran({ outil: PLACE_NETTE.id });
+      const barre = html.slice(html.search(classe('barreOutil')), html.search(classe('corpsOutil')));
+      expect(barre.indexOf('<h1')).toBeGreaterThanOrEqual(0);
+      expect(barre.indexOf('<h1')).toBeLessThan(barre.indexOf('_etoile_'));
+      expect(barre).toContain(`aria-pressed="${favori}"`);
+      expect(barre).toContain(`aria-label="${favori ? 'Retirer des favoris' : 'Ajouter aux favoris'} : `);
+      // Une seule étoile dans la barre, aucune dans le pied.
+      expect(barre.match(/_etoile_/g)).toHaveLength(1);
+      expect(html.slice(html.search(classe('piedOutil')))).not.toContain('_etoile_');
+    }
+  });
+
+  it('une zone d\'annonce `role="status"` existe sur les trois écrans, hors du flux, vide au départ', () => {
+    for (const h of [ecran({}), ecran({ situation: SITUATION.id }), ecran({ outil: PLACE_NETTE.id })]) {
+      expect(h).toMatch(/<p class="_annonce_[0-9a-f]+" role="status"><\/p>/);
+      expect(texte(h)).not.toContain("n'a pas pu être enregistré"); // l'avertissement ne paraît qu'après un échec d'écriture
+    }
+  });
+
+  it('classes : l\'étoile garde 44 px et ne rétrécit pas ; le titre long de la barre se coupe par « … » à 360 px', () => {
+    const favorisCss = lireFichier('../favoris/AffichageFavoris.module.css').replace(/\r\n/g, '\n');
+    const etoile = favorisCss.slice(favorisCss.indexOf('.etoile {'), favorisCss.indexOf('}', favorisCss.indexOf('.etoile {')));
+    expect(etoile).toMatch(/flex: none;/);
+    expect(etoile).toMatch(/min-width: 44px;/);
+    expect(etoile).toMatch(/min-height: 44px;/);
+    const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
+    const titre = css.slice(css.indexOf('.titreOutil {'), css.indexOf('}', css.indexOf('.titreOutil {')));
+    expect(titre).toMatch(/min-width: 0;/);
+    expect(titre).toMatch(/overflow: hidden;/);
+    expect(titre).toMatch(/text-overflow: ellipsis;/);
+    expect(titre).toMatch(/white-space: nowrap;/);
+    // L'étoile et le titre sont dans la même barre (le titre prend la place qui reste).
+    expect(titre).toMatch(/flex: 1 1 auto;/);
+  });
+
+  it('marquer un favori n\'est pas un outil essayé : ni la progression ni aucune autre clé n\'est touchée', () => {
+    const avant = new Set<string>();
+    for (let i = 0; i < localStorage.length; i++) avant.add(localStorage.key(i)!);
+    marquer(PLACE_NETTE.id);
+    ecran({});
+    const apres: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) apres.push(localStorage.key(i)!);
+    expect(apres.filter((k) => !avant.has(k))).toEqual([CLE_FAVORIS]);
   });
 });

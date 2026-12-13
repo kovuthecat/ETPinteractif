@@ -14,6 +14,9 @@ import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/
 import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
 import EnteteEnvie from '../envie/EnteteEnvie';
 import FinEnvie from '../envie/FinEnvie';
+import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
+import { favorisAffichables } from '../favoris/favoris';
+import { useFavoris } from '../favoris/useFavoris';
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { J_AI_TERMINE, NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
@@ -243,6 +246,36 @@ export default function PatientSituations({
   const idsLies = new Set(observationsPatient.flatMap((o) => o.outils));
   const pourVous = outilsMisEnAvant(observationsPatient).filter((o) => idsLies.has(o.id));
 
+  // Favoris (P12/S10) : « Pour vous » se calcule sans les lire ; « Mes favoris » montre les favoris moins
+  // ceux que « Pour vous » propose à ce moment (« Pour vous » est au-dessus). Marquer un favori n'est
+  // pas un outil essayé : seul « J'ai terminé » compte (`sortir`).
+  const { favoris, estFavori, basculer } = useFavoris();
+  const favorisListe = favorisAffichables(
+    favoris,
+    pourVous.map((o) => o.id),
+  );
+  // Ce qu'annonce la zone `role="status"` après un appui, et — une fois — que le stockage n'a pas pu garder le favori.
+  const [texteAnnonce, setTexteAnnonce] = useState('');
+  const [favoriNonGarde, setFavoriNonGarde] = useState(false);
+  const basculerFavori = (outil: Outil) => {
+    const ajoute = !estFavori(outil.id);
+    if (!basculer(outil.id).ok) setFavoriNonGarde(true);
+    setTexteAnnonce(annonceFavori(outil.titre, ajoute));
+  };
+  const zoneFavoris = (
+    <>
+      {/* Hors du flux (`.annonce`) : annoncée au lecteur d'écran, sans laisser d'espace à l'écran. */}
+      <p className={styles.annonce} role="status">
+        {texteAnnonce}
+      </p>
+      {favoriNonGarde && (
+        <p className={styles.avertissement} role="status">
+          {FAVORI_NON_GARDE}
+        </p>
+      )}
+    </>
+  );
+
   // Outil ouvert directement, sans situation choisie (lien depuis un autre écran). Un identifiant
   // inconnu n'ouvre rien : on retombe sur la racine de Mes outils, sans erreur.
   const outilDirect =
@@ -335,7 +368,10 @@ export default function PatientSituations({
             {RETOUR_OUTIL}
           </button>
           <h1 className={styles.titreOutil}>{outil.titre}</h1>
+          {/* Favori (P12/S10, planche 7-C) : à 360 px, un titre long se termine par « … », jamais l'étoile. */}
+          <EtoileFavori titre={outil.titre} favori={estFavori(outil.id)} onBasculer={() => basculerFavori(outil)} />
         </div>
+        {zoneFavoris}
         <div className={styles.corpsOutil}>{contenu}</div>
         <div className={styles.piedOutil}>
           <button type="button" className={`btn btn--primary ${styles.termine}`} onClick={() => sortir(true)}>
@@ -465,6 +501,7 @@ export default function PatientSituations({
     return (
       <div className={`${styles.screen} ${styles.portee}`}>
         {backRow}
+        {zoneFavoris}
         {!outilDirect && (
           <>
             <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
@@ -492,6 +529,11 @@ export default function PatientSituations({
                 <h2 className={styles.cardTitre}>{displayedOutil.titre}</h2>
                 <p className={styles.preuve}>{PREUVE_LABELS[displayedOutil.preuve]}</p>
               </div>
+              <EtoileFavori
+                titre={displayedOutil.titre}
+                favori={estFavori(displayedOutil.id)}
+                onBasculer={() => basculerFavori(displayedOutil)}
+              />
             </div>
             {displayedOutil.interactif && OUTILS_INTERACTIFS[displayedOutil.interactif] && (
               <button
@@ -568,14 +610,25 @@ export default function PatientSituations({
     </button>
   );
 
+  // « Mes favoris » (P12/S10, planche 7) : l'outil s'ouvre par `ouvrirOutil`, le chemin de « Pour vous »
+  // (le rappel de `PatientApp` garde le mode envie : la mesure de fin d'envie n'est pas perdue).
+  const blocFavoris = (
+    <BlocFavoris
+      outils={favorisListe}
+      onOuvrir={ouvrirOutil}
+      onRetirer={basculerFavori}
+    />
+  );
+
   return (
     <div className={`${styles.screen} ${styles.portee}`}>
-      {/* Retour d'un outil ouvert depuis « Pour vous », après « J'ai terminé » (planche 1-A). */}
+      {/* Retour d'un outil ouvert depuis « Pour vous » ou « Mes favoris », après « J'ai terminé » (planche 1-A). */}
       {accuseIci !== null && (
         <p className={styles.accuse} role="status">
           {accuseOutil(accuseIci)}
         </p>
       )}
+      {zoneFavoris}
 
       {envie && (
         <EnteteEnvie
@@ -589,6 +642,9 @@ export default function PatientSituations({
           }}
         />
       )}
+
+      {/* Mode envie (planche 7, c) : les favoris en tête, juste sous le curseur, dépliés, avant « Pour vous ». */}
+      {envie && blocFavoris}
 
       {pourVous.length > 0 && (
         <section className={`${styles.pourVous} card`} aria-labelledby="pour-vous-titre">
@@ -640,6 +696,8 @@ export default function PatientSituations({
       <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
         Agir face à une situation
       </h1>
+      {/* Hors envie : sous le titre, au-dessus de la question des situations (planche 7). */}
+      {!envie && blocFavoris}
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>Quelle situation vous donne le plus envie de fumer ?</p>
 
