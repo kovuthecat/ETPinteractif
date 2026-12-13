@@ -82,7 +82,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
   - **S3** — Un rapport OpenEvidence brut (une requête sur ton compte) et un relevé de sources publiques françaises sur les premiers pas utiles selon l'objectif : préparer un arrêt, diminuer, avoir arrêté.
   - **S4** — Une maquette publiée, avec cases à cocher : la présentation de l'app, « comment débuter », Mon parcours allégé avec ses écrans « Noter » et « Carnet », les favoris dans Mes outils. Les textes d'ouverture y sont provisoires et marqués comme tels.
   - **S5** — Une maquette publiée où chaque animation de l'app tourne à côté d'une case « à reprendre » et d'un champ pour dire ce qui gêne, et où deux styles d'illustration sont montrés sur une vraie fiche. C'est là que tu donnes ta liste d'animations.
-- **Vague 2 — validation-humaine** : S6 (après S2, S3, S4, S5).
+- **Vague 2 — validation-humaine · validée** : S6 (après S2, S3, S4, S5).
   *Pourquoi maintenant* : c'est le seul arrêt où tout ce qui dépend de toi se décide d'un coup — tes réponses aux deux maquettes et à l'inventaire de la vague 1 s'y donnent aussi.
   - **S6** — Un document que tu relis en clinicien : le texte de chaque écran de la présentation, et, pour chacun des trois objectifs, les premiers pas proposés avec leur source. Il se termine par ses arbitrages numérotés et par la liste de tout ce que tu as à rendre à cet arrêt (maquettes, sujets, requêtes, images si tu choisis des images).
 - **Vague 3** : S7 (après S2, S4, S5, S6) · S8 (après S2, S6).
