@@ -106,6 +106,25 @@ function formatClock(seconds: number): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+/**
+ * Forme de l'app seulement (P12/S15 ; `docs/patient/BRIEF.md`, « Animations à reprendre ») : sous le
+ * cercle de « Se détendre », le mot de la phase, repris de « Respirer », à la place de la consigne
+ * fixe. Une demi-période de `etp-breathe-outil` chacun (le cercle grandit, puis se resserre) ; monté
+ * avec le cercle, il part avec lui. Sous « réduire les animations », le cercle s'arrête et les mots
+ * continuent d'alterner : ce sont eux qui donnent le rythme.
+ */
+const MOTS_DE_LA_PHASE = ['Inspirez…', 'Expirez…'] as const;
+const DEMI_PERIODE_MS = 5000;
+
+function MotDeLaPhase() {
+  const [indice, setIndice] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setIndice((i) => 1 - i), DEMI_PERIODE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+  return <p data-vague="phase">{MOTS_DE_LA_PHASE[indice]}</p>;
+}
+
 interface VagueCravingProps {
   /** Retour à la grille des outils. */
   onBack: () => void;
@@ -318,14 +337,12 @@ export default function VagueCraving({ onBack, formeApp = false }: VagueCravingP
                     <p data-vague="carte-d-titre">{info.titre}</p>
                     <p>{info.corps}</p>
                     {activeD === 'detendre' && (
-                      <div className={styles.respiration}>
+                      <div className={styles.respiration} data-vague="respiration">
                         <svg viewBox="0 0 120 120" className={styles.respirationSvg} aria-hidden="true">
                           <circle cx="60" cy="60" r="42" className={styles.respirationOutline} />
                           <circle cx="60" cy="60" r="22" className={styles.respirationCercle} />
                         </svg>
-                        <p className={styles.respirationHint}>
-                          Inspirez 5s en le regardant grandir, expirez 5s
-                        </p>
+                        <MotDeLaPhase />
                       </div>
                     )}
                   </div>

@@ -240,6 +240,12 @@
   transform-origin: left center;
 }
 
+/* F3 (P12/S15) : elle trébuche en pivotant sous ses pieds. */
+.fprF3Marcheur {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
 .nefB3Couvercle {
   transform-box: fill-box;
   transform-origin: left bottom;
@@ -408,16 +414,20 @@
 .anime .nefB3Couvercle { animation: nefB3Couvercle 9s ease-in-out infinite; }
 .anime .nefB3Boite { animation: nefB3Boite 9s ease-in-out infinite; }
 
-/* B4 : trois salves de clés vers les serrures ; une nouvelle serrure apparaît au bout de la rangée. */
+/* B4 : les clés descendent jusqu'aux serrures, en deux salves plus lentes, puis se posent ; une nouvelle
+   serrure apparaît au bout de la rangée, au même moment qu'avant. Image finale inchangée.
+   Reprise P12/S15 (proposition de la maquette, planche 2, images clés `propB4Cle`, reprises telles quelles). */
 @keyframes nefB4Cle {
-  0% { opacity: 0; transform: translateY(-40px); }
-  8% { opacity: 1; transform: translateY(0); }
-  14% { opacity: 0; transform: translateY(60px); }
-  20% { opacity: 0; transform: translateY(-40px); }
-  28% { opacity: 1; transform: translateY(0); }
-  34% { opacity: 0; transform: translateY(60px); }
-  40% { opacity: 0; transform: translateY(-40px); }
-  48%, 100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(-30px); }
+  6% { opacity: 1; transform: translateY(0); }
+  19% { opacity: 1; transform: translateY(54px); }
+  23% { opacity: 0; transform: translateY(54px); }
+  27% { opacity: 0; transform: translateY(-30px); }
+  33% { opacity: 1; transform: translateY(0); }
+  46% { opacity: 1; transform: translateY(54px); }
+  50% { opacity: 0; transform: translateY(54px); }
+  54% { opacity: 0; transform: translateY(-30px); }
+  64%, 100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes nefB4Neuve { 0%, 50% { opacity: 0; transform: scale(0.5); } 60%, 100% { opacity: 1; transform: scale(1); } }
 
@@ -542,15 +552,18 @@
 
 .anime .fprF0Marcheur { animation: fprF0Marcheur 9s ease-in-out infinite; }
 
-/* F3 : elle monte, rate la troisième marche, se rattrape aussitôt, puis monte jusqu'en haut. */
+/* F3 : elle monte, trébuche sur la troisième marche (elle penche en avant), se rattrape, puis repart
+   jusqu'en haut. Même durée, même fin. Reprise P12/S15 (proposition de la maquette, planche 2, images
+   clés `propF3`, reprises telles quelles) ; le pivot est sous ses pieds (points d'appui, en tête). */
 @keyframes fprF3Marcheur {
-  0%, 4% { transform: translate(-225px, 88px); }
-  14%, 22% { transform: translate(-171px, 66px); }
-  32% { transform: translate(-130px, 60px); }
-  38% { transform: translate(-117px, 58px); }
-  46%, 54% { transform: translate(-117px, 44px); }
-  66%, 72% { transform: translate(-63px, 22px); }
-  84%, 100% { transform: translate(0, 0); }
+  0%, 4% { transform: translate(-225px, 88px) rotate(0deg); }
+  14%, 22% { transform: translate(-171px, 66px) rotate(0deg); }
+  30% { transform: translate(-136px, 60px) rotate(0deg); }
+  35% { transform: translate(-122px, 64px) rotate(24deg); }
+  40% { transform: translate(-119px, 60px) rotate(10deg); }
+  46%, 54% { transform: translate(-117px, 44px) rotate(0deg); }
+  66%, 72% { transform: translate(-63px, 22px) rotate(0deg); }
+  84%, 100% { transform: translate(0, 0) rotate(0deg); }
 }
 
 .anime .fprF3Marcheur { animation: fprF3Marcheur 9s ease-in-out infinite; }

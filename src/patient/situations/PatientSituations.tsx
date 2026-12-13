@@ -443,10 +443,12 @@ export default function PatientSituations({
     // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
     // Respirer (D24) : la feuille plein écran recouvre le pied du cadre ; son « J'ai terminé » est
     // donc dans la feuille, à la fin de l'exercice. La croix reste la sortie qui ne compte pas.
+    // `formeApp` (P12/S15) : le cercle ralentit en fin de souffle, et s'immobilise sous « réduire
+    // les animations » (règle `data-respirer` de PatientSituations.module.css).
     if (activeOutil && activeOutil.interactif === 'respiration') {
       return cadreOutil(
         activeOutil,
-        <RespirationGuidee onClose={fermer} onTerminer={() => sortir(true)} libelleTerminer={J_AI_TERMINE} />,
+        <RespirationGuidee onClose={fermer} onTerminer={() => sortir(true)} libelleTerminer={J_AI_TERMINE} formeApp />,
       );
     }
 

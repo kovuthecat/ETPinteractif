@@ -567,6 +567,38 @@
   font-weight: 700;
 }
 
+/* « Se détendre » (P12/S15 ; BRIEF, « Animations à reprendre », planches 2 et 3 de la maquette S5) :
+   un cercle un tiers plus grand (90 → 120 px), même mouvement et même durée ; sous lui, le mot de la
+   phase à la place de la consigne fixe. */
+.portee [data-vague='respiration'] svg {
+  width: 120px;
+  height: 120px;
+}
+
+.portee [data-vague='phase'] {
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Sous « réduire les animations » : le cercle immobile, plein, à sa taille de base (posé ici plutôt
+   que laissé à la règle globale) ; les mots continuent d'alterner, et le point de la vague d'avancer
+   (c'est le décompte de l'exercice, pas une animation). */
+@media (prefers-reduced-motion: reduce) {
+  .portee [data-vague='respiration'] circle {
+    animation: none;
+  }
+}
+
+/* « Respirer » (P12/S15, planche 3) : sous « réduire les animations », le cercle ne saute plus d'une
+   taille à l'autre à chaque phase ; immobile, il laisse les mots guider. La feuille est en portail,
+   hors de `.portee` : on la reconnaît à `data-respirer`, que seul `formeApp` pose. `!important`
+   l'emporte sur l'échelle que le composant pose en style en ligne à chaque phase. */
+@media (prefers-reduced-motion: reduce) {
+  :global([data-respirer='cercle']) {
+    transform: scale(0.8) !important;
+  }
+}
+
 /* La fin : titre, texte, « Recommencer », le lien de la carte, l'encart du 39 89. */
 .portee [data-vague='annonce']:empty {
   display: none;

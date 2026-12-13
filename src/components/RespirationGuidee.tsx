@@ -79,6 +79,14 @@ export interface RespirationGuideeProps {
   onTerminer?: () => void;
   /** Libellé du bouton de fin (défaut « J'ai terminé »). */
   libelleTerminer?: string;
+  /**
+   * Forme de l'app patient (P12/S15 ; `docs/patient/BRIEF.md`, « Animations à reprendre ») : le
+   * cercle ralentit en fin de souffle (courbe `ease-in-out` au lieu de `linear` ; durées, tailles et
+   * rythmes inchangés) et porte `data-respirer="cercle"`, où l'app accroche son image fixe sous
+   * « réduire les animations » (`PatientSituations.module.css`). Absente (consultation) : le rendu
+   * d'avant, à l'octet près.
+   */
+  formeApp?: boolean;
 }
 
 /**
@@ -91,6 +99,7 @@ export default function RespirationGuidee({
   dureeSeconde = DUREE_DEFAUT,
   onTerminer,
   libelleTerminer = "J'ai terminé",
+  formeApp = false,
 }: RespirationGuideeProps) {
   const [rythmeId, setRythmeId] = useState<RythmeId>('coherence');
   const [etat, setEtat] = useState<Etat>('idle');
@@ -176,6 +185,7 @@ export default function RespirationGuidee({
   const cercleStyle = {
     transform: `scale(${cercleScale})`,
     transitionDuration: `${phase.duree}s`,
+    ...(formeApp ? { transitionTimingFunction: 'ease-in-out' } : {}),
   } as CSSProperties;
 
   return createPortal(
@@ -215,7 +225,12 @@ export default function RespirationGuidee({
 
         <div className={styles.stage}>
           <div className={styles.circleHalo} aria-hidden="true" />
-          <div className={styles.circle} style={cercleStyle} aria-hidden="true" />
+          <div
+            className={styles.circle}
+            style={cercleStyle}
+            aria-hidden="true"
+            data-respirer={formeApp ? 'cercle' : undefined}
+          />
         </div>
 
         <div aria-live="polite">

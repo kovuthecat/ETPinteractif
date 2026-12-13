@@ -81,12 +81,45 @@ describe('Respirer dans l\'app patient (D24)', () => {
     expect(fermer).toHaveBeenCalledTimes(1);
   });
 
+  it('la feuille est ouverte dans sa forme de l\'app (P12/S15 : souffle ralenti, image fixe sous « réduire les animations »)', () => {
+    ouvrir({ outil: 'outil-respiration' });
+    expect(recu?.formeApp).toBe(true);
+  });
+
   it('la croix ferme sans compter', () => {
     const fermer = vi.fn();
     ouvrir({ outil: 'outil-respiration', onCloseOutil: fermer });
     recu?.onClose();
     expect(foisCompte('outil-respiration')).toBe(0);
     expect(fermer).toHaveBeenCalledTimes(1);
+  });
+});
+
+/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS). */
+function lireFichier(cheminRelatif: string): string {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+}
+
+describe('« Respirer » et le « 4D » sous « réduire les animations » (P12/S15, planche 3)', () => {
+  const css = lireFichier('./PatientSituations.module.css');
+
+  it('Respirer : le cercle immobile, à une taille fixe, quelle que soit la phase (plus de saut)', () => {
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*:global\(\[data-respirer='cercle'\]\) \{\s*transform: scale\(0\.8\) !important;\s*\}\s*\}/,
+    );
+  });
+
+  it('4D : le cercle de « Se détendre » immobile (les mots alternent, le point de la vague avance)', () => {
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.portee \[data-vague='respiration'\] circle \{\s*animation: none;\s*\}\s*\}/,
+    );
+  });
+
+  it('4D : le cercle un tiers plus grand dans l\'app (la consultation garde le sien)', () => {
+    expect(css).toMatch(/\.portee \[data-vague='respiration'\] svg \{\s*width: 120px;\s*height: 120px;\s*\}/);
   });
 });
 
