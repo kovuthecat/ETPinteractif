@@ -410,8 +410,9 @@ parcours, la carte quitte Aujourd'hui quand la personne la range · **4**, A (ca
 le repère de l'objectif), en carte avec le chiffre des sept derniers jours et « Noter » · **5**, A
 (retour d'où l'on vient, avec « C'est noté ») · **6**, A (tendances, puis « Noter », puis
 l'historique) · **7**, C (étoile sur la carte et dans la barre), c (en mode envie, en tête, juste
-sous le curseur), « Une fois : un favori quitte « Pour vous » », avec une remarque et une question
-(bloc « Favoris », ci-dessous). Planches 1 à 3 écrites pour le code dans
+sous le curseur), « Une fois » — coché « un favori quitte « Pour vous » », mais retenu selon la
+remarque, sur réponse de Thibault le 2026-12-13 : l'outil proposé dans « Pour vous » ne s'affiche pas
+dans « Mes favoris » —, avec une question (bloc « Favoris », ci-dessous). Planches 1 à 3 écrites pour le code dans
 `docs/patient/premier-lancement.md`, §G « Forme arrêtée » ; planches 4 à 7 ci-dessous.
 
 Maquette du plan P12 (animations à reprendre, style des illustrations) :
@@ -428,9 +429,8 @@ variantes retenues, marqués « texte provisoire » sur la planche, sont repris 
 sans remarque) et notés **(mot de la maquette)** : ils se jugent à l'écran, en fin de plan (S18).
 
 **En attente (P12)** — rien de ceci ne se tranche par défaut :
-1. **Favori et « Pour vous » : lequel des deux garde l'outil** — le choix coché et la remarque disent
-   l'inverse l'un de l'autre (bloc « Favoris »). **Bloque S10** sur ce point ; question posée
-   (`plans/P12/S7.question.md`).
+1. *Tranché le 2026-12-13* (favori et « Pour vous ») : « Pour vous » garde l'outil — bloc
+   « Favoris », « Doublon avec « Pour vous » ». Ne bloque plus S10.
 2. **A1 coché sans défaut ni remarque transmis** : rien ne dit ce qui gêne dans A1 (bloc
    « Animations à reprendre »). **Bloque S15 pour A1 seulement.**
 3. **Des remarques qui portent sur le dessin, pas sur le mouvement** (A3, B1, B3, D1, D3, F4, F6, F7 :
@@ -492,10 +492,18 @@ sans remarque) et notés **(mot de la maquette)** : ils se jugent à l'écran, e
   sous le curseur**, dépliés, avant « Pour vous » (replié en une ligne, comme aujourd'hui) et avant
   le titre et les situations. Revers accepté : la racine n'a plus le même ordre en envie et hors
   envie ; les situations passent sous le pli dès deux favoris avec une raison affichée.
-- **Doublon avec « Pour vous » — en attente** (point 1 ci-dessus). Choix coché : « Une fois : un
-  favori quitte « Pour vous » ». Remarque de Thibault, citée : « un favori n'apparaît pas dans les
-  favoris s'il est déjà dans « Pour vous » ». Les deux disent « une fois », mais pas dans la même
-  liste. S10 ne code pas ce point avant la réponse.
+- **Doublon avec « Pour vous » : l'outil reste dans « Pour vous » et ne s'affiche pas dans « Mes
+  favoris »** (tranché le 2026-12-13). Choix coché : « Une fois : un favori quitte « Pour vous » ».
+  Remarque de Thibault, citée : « un favori n'apparaît pas dans les favoris s'il est déjà dans « Pour
+  vous » ». Les deux se contredisaient ; réponse de Thibault (question de P12/S7, option 2),
+  citée : « un outil proposé dans « Pour vous » ne s'affiche pas dans « Mes favoris » (« Pour vous »
+  est au-dessus des favoris) ». Pour le code : « Pour vous » se calcule comme aujourd'hui, sans lire
+  les favoris ; « Mes favoris » montre les favoris **moins** ceux que « Pour vous » propose à ce
+  moment, dans l'ordre où ils ont été marqués — un favori que « Pour vous » ne propose plus y reprend
+  sa place. Règle valable hors envie et en mode envie. Si tous les favoris sont proposés dans « Pour
+  vous », le bloc « Mes favoris » ne s'affiche pas (même règle que sans aucun favori). Revers
+  acceptés (option 2) : « Mes favoris » ne montre pas tous les favoris ; en mode envie, où les
+  favoris sont en tête et « Pour vous » replié, un tel outil passe à deux appuis.
 - **Question de Thibault**, citée : « qu'est-ce qui alimente « Pour vous » ? » — **ce que fait le code
   aujourd'hui** : « Pour vous », en tête de Mes outils, montre les outils liés à une observation
   tirée des réponses aux questionnaires de « Se comprendre » (CDS-12, Horn, Q-MAT), qu'ils soient

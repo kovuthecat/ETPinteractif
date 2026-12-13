@@ -59,7 +59,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
 | [S4](S4.md) | T1 | Maquette : ouverture, premiers pas, Mon parcours allégé, favoris | Opus | high | — | — | `design/maquettes/premier-lancement.html` `docs/patient/BRIEF.md` | [x] 2026-12-13 |
 | [S5](S5.md) | T1 | Maquette : animations à reprendre, style des illustrations | Opus | high | — | — | `design/maquettes/animations-illustrations.html` | [x] 2026-12-13 |
 | [S6](S6.md) | T1 | Doc d'autorité des textes d'ouverture et de premiers pas | Opus | high | — | S2, S3, S4, S5 | `docs/patient/premier-lancement.md` | [x] 2026-12-13 |
-| [S7](S7.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4, S5, S6 | `docs/patient/premier-lancement.md` `docs/patient/BRIEF.md` `docs/patient/comprendre-enrichi.md` | [ ] |
+| [S7](S7.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4, S5, S6 | `docs/patient/premier-lancement.md` `docs/patient/BRIEF.md` `docs/patient/comprendre-enrichi.md` | [x] 2026-12-13 |
 | [S8](S8.md) | T1-T2 | Preuve des dossiers neufs de Comprendre | Sonnet | medium | — | S2, S6 | `docs/evidence-tabac/` | [ ] |
 | [S9](S9.md) | T1-T2 | Noter une cigarette et Mon carnet, deux écrans à part | Opus | high | — | S1, S7 | `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/espaces/` `src/patient/carnet/` `src/patient/objectif/MonObjectif.test.ts` `src/patient/objectif/reperes.test.ts` | [ ] |
 | [S10](S10.md) | T1 | Outils en favoris | Sonnet | high | — | S7 | `src/patient/situations/` `src/patient/favoris/` | [ ] |
