@@ -100,7 +100,7 @@ function idsFiches(e: EntreesCompagnon): string[] {
     .map((p) => p.id);
 }
 
-/** Les quatre dossiers lus : aucun n'est à proposer, la carte est celle d'avant L4 (§I, point 4). */
+/** Tous les dossiers lus : aucun n'est à proposer, la carte est celle d'avant L4 (§I, point 4). */
 const TOUS_LUS: EtatDossiers = { lus: Object.fromEntries(DOSSIERS.map((d) => [d.id, '2026-12-01'])) };
 
 const horn = (dimension: string) => itemsDuTest('horn').filter((i) => i.dimension === dimension);
@@ -590,8 +590,10 @@ describe('dossier déjà lu (G1 n° 14, « Forme arrêtée » §5)', () => {
   });
 
   it('un dossier lu reste listé : le registre ne change pas', () => {
+    // Comparé au registre d'avant l'appel, pas à un nombre figé : P12 y ajoute des dossiers.
+    const avant = [...DOSSIERS];
     proposer({ ...profil(), dossiersLus: TOUS_LUS });
-    expect(DOSSIERS).toHaveLength(4);
+    expect(DOSSIERS).toEqual(avant);
   });
 
   it('ne lit que « lu ou non » : la date de lecture ne change rien', () => {
