@@ -12,7 +12,7 @@ import styles from './illustrations.module.css';
  * qui revient à zéro, aucune barre qui se vide, aucune flèche qui redescend. Un pas gris est un pas
  * comme les autres, et la ligne continue après lui ; ce qui a été déposé (pas allumés, pierres dans
  * le sac) reste. Aucun rouge d'alerte, aucune croix posée sur la personne. Aucun chiffre, sauf le
- * 39 89 de F7, qui est celui du texte de l'écran.
+ * 39 89 de F7, qui est celui du texte de l'écran ; un seul mot, « Patch », sous le patch de F4 (P12/S15).
  *
  * Boîte commune : 320 × 196. La base de chaque élément est son état final (l'image fixe, sous
  * « réduire les animations ») ; les mouvements sont dans `illustrations.module.css`, sous `.anime`.
@@ -128,15 +128,25 @@ function F3() {
 
 // --- F4 : un patch reste en place sur un bras, la flamme d'envie se calme ; une bulle s'ouvre vers une croix de pharmacie
 
+// Reprise P12/S15 (remarque de Thibault : « le patch ressemble à un pansement ») : le patch n'est plus
+// un petit carré au milieu d'une bande, mais un carré plein, posé de biais, un coin décollé (le dos,
+// plus clair), et nommé dessous du mot « Patch » — le mot que les dessins du dossier 2 emploient déjà.
+
 function F4() {
   return (
     <svg
       viewBox={VUE}
       role="img"
-      aria-label="Un patch reste en place sur un bras pendant qu'une petite flamme d'envie se calme ; une bulle de dialogue s'ouvre vers une croix de pharmacie."
+      aria-label="Un patch, collé de biais sur un bras, reste en place pendant qu'une petite flamme d'envie se calme ; une bulle de dialogue s'ouvre vers une croix de pharmacie."
     >
-      <rect className={styles.cRose} x="20" y="104" width="136" height="42" rx="21" />
-      <rect className={styles.cEau} x="68" y="108" width="34" height="34" rx="8" />
+      <rect className={styles.cRose} x="16" y="100" width="140" height="50" rx="25" />
+      <g transform="rotate(-8 80 125)">
+        <path className={styles.cEau} d="M67 106 H88 L99 117 V138 a6 6 0 0 1 -6 6 H67 a6 6 0 0 1 -6 -6 V112 a6 6 0 0 1 6 -6 Z" />
+        <path className={styles.cSol} d="M88 106 L99 117 H92 a4 4 0 0 1 -4 -4 Z" />
+      </g>
+      <text className={styles.mot} x="62" y="170">
+        Patch
+      </text>
       {/* Sur l'image fixe, la flamme est petite et calme (jamais absente : le patch diminue l'envie, il ne la supprime pas). */}
       <g transform="translate(112 102) scale(0.6)">
         <g className={styles.fprF4Flamme}>
@@ -188,43 +198,93 @@ function F5() {
 
 // --- F6 : plusieurs petits chemins côte à côte, de même longueur ; chacun dépose une pierre claire dans un même sac
 
-const CHEMINS_F6 = [46, 96, 146];
-const PIERRES_F6 = [
-  { x: 250, y: 98, cls: styles.fprF6S1 },
-  { x: 268, y: 92, cls: styles.fprF6S2 },
-  { x: 286, y: 100, cls: styles.fprF6S3 },
+// Reprise P12/S15 (remarque de Thibault : « les chemins ressemblent à des cigarettes ; les pierres dans
+// un sac pas claires ») : chaque chemin est une sente qui ondule, marquée de pas (ceux de F1), et non
+// plus une barre claire ; les pierres sont des galets gris ; le sac est un sac ouvert, son col noué
+// d'un lien, et les galets s'y posent par un bond, puis dépassent de son ouverture (le bord avant du
+// sac passe devant eux). Les trois sentes ont toujours la même forme et la même longueur.
+
+const SENTES_F6 = [42, 96, 150];
+
+/** Point de la sente de hauteur `y0` au paramètre `t` ∈ [0, 1] (courbe de Bézier cubique). */
+function pointSente(y0: number, t: number): { x: number; y: number } {
+  const p = [
+    { x: 22, y: y0 },
+    { x: 62, y: y0 - 16 },
+    { x: 116, y: y0 + 16 },
+    { x: 162, y: y0 },
+  ];
+  const u = 1 - t;
+  const b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return {
+    x: b.reduce((s, c, i) => s + c * p[i].x, 0),
+    y: b.reduce((s, c, i) => s + c * p[i].y, 0),
+  };
+}
+
+const PAS_SENTE = [0.16, 0.38, 0.6, 0.82];
+
+const GALETS_F6 = [
+  { x: 254, y: 106, cls: styles.fprF6S1 },
+  { x: 270, y: 101, cls: styles.fprF6S2 },
+  { x: 285, y: 107, cls: styles.fprF6S3 },
 ];
 
+/** Le sac : ouverture (l'intérieur, foncé) en (268, 110), demi-largeur 30. */
+const SAC = { x: 268, y: 110, rx: 30, ry: 8 };
+
 function F6() {
+  const { x, y, rx, ry } = SAC;
   return (
     <svg
       viewBox={VUE}
       role="img"
-      aria-label="Trois petits chemins côte à côte, de même longueur ; au bout de chacun, une pierre claire part rejoindre les autres dans un même sac."
+      aria-label="Trois petits sentiers côte à côte, de même longueur, marqués de pas ; au bout de chacun, un galet clair part d'un bond dans un même sac ouvert, où il rejoint les autres."
     >
-      {CHEMINS_F6.map((y) => (
-        <path key={y} className={styles.tSentier} d={`M20 ${y} H170`} />
+      {SENTES_F6.map((y0) => (
+        <g key={y0}>
+          <path className={styles.tSente} d={`M22 ${y0} C62 ${y0 - 16} 116 ${y0 + 16} 162 ${y0}`} />
+          {PAS_SENTE.map((t, i) => {
+            const p = pointSente(y0, t);
+            return <ellipse key={t} className={styles.cVertFonce} cx={p.x.toFixed(1)} cy={(p.y + (i % 2 === 0 ? -3 : 3)).toFixed(1)} rx="6.5" ry="4" />;
+          })}
+        </g>
       ))}
-      {PIERRES_F6.map(({ x, y, cls }) => (
-        <circle key={x} className={`${styles.cOr} ${cls}`} cx={x} cy={y} r="8" />
+      {/* l'intérieur du sac, puis les galets, puis le corps du sac dont le bord avant passe devant eux */}
+      <ellipse className={styles.cSacFonce} cx={x} cy={y} rx={rx} ry={ry} />
+      {GALETS_F6.map(({ x: gx, y: gy, cls }) => (
+        <ellipse key={gx} className={`${styles.cGris} ${cls}`} cx={gx} cy={gy} rx="9" ry="6.5" />
       ))}
       <path
-        className={styles.cTirelire}
-        d="M240 104 C236 130 232 156 246 170 C262 180 282 180 296 170 C310 156 306 130 296 104 Q268 114 240 104 Z"
+        className={styles.cSac}
+        d={`M${x - rx} ${y} A${rx} ${ry} 0 0 0 ${x + rx} ${y} C${x + 44} ${y + 26} ${x + 42} ${y + 58} ${x + 22} ${y + 66} C${x + 8} ${y + 72} ${x - 8} ${y + 72} ${x - 22} ${y + 66} C${x - 42} ${y + 58} ${x - 44} ${y + 26} ${x - rx} ${y} Z`}
       />
-      <path className={styles.tSillon} d="M242 105 Q268 115 294 105" />
+      {/* le lien noué au col */}
+      <path className={styles.tLien} d={`M${x - rx + 4} ${y + 12} Q${x} ${y + 20} ${x + rx - 4} ${y + 12} M${x + rx - 8} ${y + 14} q10 6 6 18 M${x + rx - 8} ${y + 14} q14 0 16 10`} />
     </svg>
   );
 }
 
 // --- F7 : un téléphone dont l'écran affiche 39 89 ; une main se tend depuis l'écran --------------------
+//
+// Reprise P12/S15 (remarque de Thibault : « la main pas comprise ») : la barre terminée d'une ellipse
+// devient une main ouverte, tendue comme pour aider à se relever — une manche qui sort de l'écran,
+// un poignet, la paume, quatre doigts serrés et le pouce levé. Elle glisse hors de l'écran au lieu de
+// s'étirer (un étirement déformait la main).
+
+const DOIGTS_F7: Array<[number, number]> = [
+  [106, 26],
+  [113.5, 29],
+  [121, 27],
+  [128.5, 22],
+];
 
 function F7() {
   return (
     <svg
       viewBox={VUE}
       role="img"
-      aria-label="Un téléphone dont l'écran affiche 39 89 ; une main se tend depuis l'écran, vers vous."
+      aria-label="Un téléphone dont l'écran affiche 39 89 ; une main ouverte sort de l'écran et se tend vers vous."
     >
       <rect className={styles.cEncre} x="104" y="16" width="92" height="164" rx="16" />
       <rect className={styles.cSol} x="112" y="30" width="76" height="136" rx="8" />
@@ -232,8 +292,15 @@ function F7() {
         39 89
       </text>
       <g className={styles.fprF7Main}>
-        <rect className={styles.cRose} x="140" y="108" width="112" height="20" rx="10" />
-        <ellipse className={styles.cRose} cx="262" cy="118" rx="18" ry="15" />
+        {/* la manche, depuis l'écran, et son poignet */}
+        <rect className={styles.cBleu} x="150" y="104" width="72" height="32" rx="10" />
+        <rect className={styles.cBleuFonce} x="214" y="102" width="10" height="36" rx="4" />
+        {/* le pouce, levé, puis la paume et les doigts serrés */}
+        <rect className={styles.cRose} x="232" y="82" width="11" height="30" rx="5.5" transform="rotate(28 237.5 108)" />
+        <rect className={styles.cRose} x="222" y="104" width="30" height="32" rx="10" />
+        {DOIGTS_F7.map(([y, longueur]) => (
+          <rect key={y} className={styles.cRose} x="240" y={y} width={longueur + 10} height="6.5" rx="3.25" />
+        ))}
       </g>
     </svg>
   );

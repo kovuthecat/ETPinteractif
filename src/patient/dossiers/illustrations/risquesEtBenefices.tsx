@@ -35,12 +35,20 @@ const VAISSEAUX = 'M160 130 V172 M160 148 L142 174 M160 148 L178 174';
 /**
  * Une silhouette, ses poumons, son cœur et ses vaisseaux, en couleur. Par-dessus chaque organe, un
  * voile gris, invisible sur l'image fixe, que le dessin de l'écran fait passer (classes `voiles`).
+ *
+ * Reprise P12/S15 (remarque de Thibault sur D1 et D3 : « silhouette du corps à refaire ») : le dôme
+ * d'avant, qui se lisait comme une cloche, devient un buste — une tête, un cou, des épaules, deux bras
+ * le long du corps, séparés du torse par une ligne de la couleur du fond ; la trachée relie les
+ * poumons au cou. Les organes, leurs places et les voiles ne changent pas.
  */
 function Silhouette({ voiles }: { voiles: { coeur?: string; poumons?: string; vaisseaux?: string } }) {
   return (
     <g>
-      <circle className={styles.cCorps} cx="160" cy="32" r="20" />
-      <path className={styles.cCorps} d="M108 196 C108 122 116 62 160 58 C204 62 212 122 212 196 Z" />
+      <circle className={styles.cCorps} cx="160" cy="24" r="17" />
+      <rect className={styles.cCorps} x="151" y="36" width="18" height="24" rx="6" />
+      <path className={styles.cCorps} d="M96 196 V92 C96 70 116 58 144 56 H176 C204 58 224 70 224 92 V196 Z" />
+      <path className={styles.tSeparation} d="M118 100 V196 M202 100 V196" />
+      <path className={styles.tTrachee} d="M160 52 V70 M160 70 L150 78 M160 70 L170 78" />
       {/* organes en couleur */}
       <ellipse className={styles.cRose} cx="142" cy="102" rx="15" ry="27" />
       <ellipse className={styles.cRose} cx="178" cy="102" rx="15" ry="27" />

@@ -42,6 +42,9 @@
   --ill-corps: oklch(90% 0.015 240);
   --ill-tirelire: oklch(87% 0.05 10);
   --ill-tirelire-fonce: oklch(78% 0.07 10);
+  /* Dossier 4, F6 (P12/S15) : un sac de toile, son intérieur plus sombre. */
+  --ill-sac: oklch(80% 0.05 75);
+  --ill-sac-fonce: oklch(60% 0.05 65);
 }
 
 .illustration svg {
@@ -99,6 +102,14 @@
 .cTirelire { fill: var(--ill-tirelire); }
 .cTirelireFonce { fill: var(--ill-tirelire-fonce); }
 .cVertFonce { fill: var(--ill-vert-fonce); }
+.cSac { fill: var(--ill-sac); }
+.cSacFonce { fill: var(--ill-sac-fonce); }
+
+/* B1 (P12/S15) : le voile gris que la fumée pose sur les poumons et le cœur ; visible sur l'image fixe. */
+.cVoileFumee {
+  fill: var(--ill-gris);
+  opacity: 0.6;
+}
 
 /* Mot repris du texte de l'écran (dossier 2 : « Cigarette », « Patch », « Substitut »). */
 .mot {
@@ -140,7 +151,11 @@
 .tTrachee,
 .tLoupe,
 .tFlecheCarte,
-.tSentier {
+.tSentier,
+.tSeparation,
+.tSente,
+.tLien,
+.tAiguilleCadran {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -172,6 +187,12 @@
 .tSentier { stroke: var(--ill-sol); stroke-width: 16; }
 .tLoupe { stroke: var(--ill-encre); stroke-width: 5; }
 .tFlecheCarte { stroke: var(--ill-encre); stroke-width: 3.5; }
+/* Reprises P12/S15 : l'aiguille du cadran (A3), la ligne qui détache les bras du torse (D1, D3), les
+   sentes ondulées (F6) et le lien du sac (F6). */
+.tAiguilleCadran { stroke: var(--ill-encre); stroke-width: 5; }
+.tSeparation { stroke: var(--ill-fond); stroke-width: 3; }
+.tSente { stroke: var(--ill-sol); stroke-width: 14; }
+.tLien { stroke: var(--ill-sac-fonce); stroke-width: 3; }
 
 /* Le numéro d'aide de l'écran F7 (dossier 4) : le seul chiffre des dessins, celui du texte. */
 .chiffre {
@@ -206,18 +227,24 @@
 
 /* Points d'appui des mouvements (sans effet sur l'image fixe). */
 .boucle,
-.psdA3Jauge,
-.psdA3Main,
 .flamme,
 .nefB4Neuve {
   transform-box: fill-box;
   transform-origin: center bottom;
 }
 
+/* A3 : l'aiguille tourne sur son pivot, au centre de sa boîte (un cercle sans couleur la centre). */
 .nefB3Coeur,
-.rebD4Souffle {
+.rebD4Souffle,
+.psdA3Aiguille {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+/* A3 : la bulle de conseil s'ouvre depuis sa pointe, côté silhouette. */
+.psdA3Aide {
+  transform-box: fill-box;
+  transform-origin: left bottom;
 }
 
 .fprF4Flamme {
@@ -299,23 +326,25 @@
 
 .anime .psdA2Lueur { animation: psdA2Lueur 9s ease-in-out infinite; }
 
-/* A3 : la jauge baisse, les signes s'allument un à un, puis la main se tend. */
-@keyframes psdA3Jauge { 0%, 6% { transform: scaleY(3.85); } 30%, 100% { transform: scaleY(1); } }
+/* A3 : l'aiguille de la jauge descend de la zone haute à la zone basse, les signes s'allument un à un,
+   puis, en dernier, la bulle de conseil s'ouvre. Reprise P12/S15 : l'aiguille tourne (au lieu d'une
+   barre qui se vidait, lue comme une cigarette), la bulle remplace la main ; mêmes moments qu'avant. */
+@keyframes psdA3Aiguille { 0%, 6% { transform: rotate(140deg); } 30%, 100% { transform: rotate(0deg); } }
 @keyframes psdA3P1 { 0%, 22% { opacity: 0; } 28%, 100% { opacity: 1; } }
 @keyframes psdA3P2 { 0%, 32% { opacity: 0; } 38%, 100% { opacity: 1; } }
 @keyframes psdA3P3 { 0%, 42% { opacity: 0; } 48%, 100% { opacity: 1; } }
 @keyframes psdA3P4 { 0%, 52% { opacity: 0; } 58%, 100% { opacity: 1; } }
-@keyframes psdA3Main {
-  0%, 64% { opacity: 0; transform: translateX(24px); }
-  74%, 100% { opacity: 1; transform: translateX(0); }
+@keyframes psdA3Aide {
+  0%, 64% { opacity: 0; transform: scale(0.4); }
+  74%, 100% { opacity: 1; transform: scale(1); }
 }
 
-.anime .psdA3Jauge { animation: psdA3Jauge 9s ease-in-out infinite; }
+.anime .psdA3Aiguille { animation: psdA3Aiguille 9s ease-in-out infinite; }
 .anime .psdA3P1 { animation: psdA3P1 9s ease-out infinite; }
 .anime .psdA3P2 { animation: psdA3P2 9s ease-out infinite; }
 .anime .psdA3P3 { animation: psdA3P3 9s ease-out infinite; }
 .anime .psdA3P4 { animation: psdA3P4 9s ease-out infinite; }
-.anime .psdA3Main { animation: psdA3Main 9s ease-out infinite; }
+.anime .psdA3Aide { animation: psdA3Aide 9s ease-out infinite; }
 
 /* A5 : chaque moment s'allume et se relie à la cigarette ; puis le lien de la pause se détourne. */
 @keyframes psdA5Halo1 { 0%, 4% { opacity: 0; } 10%, 20% { opacity: 0.35; } 26%, 100% { opacity: 0; } }
@@ -361,8 +390,13 @@
   42%, 100% { opacity: 1; transform: translate(0, 0); }
 }
 
+/* B1, reprise P12/S15 : le nuage arrivé, un voile gris se pose sur les poumons et le cœur, et reste
+   (l'image fixe le montre : c'est la fumée qui rend malade) ; le cerveau, où va la clé, reste rose. */
+@keyframes nefB1Voile { 0%, 44% { opacity: 0; } 60%, 100% { opacity: 0.6; } }
+
 .anime .nefB1Cle { animation: nefB1Cle 9s ease-out infinite; }
 .anime .nefB1Nuage { animation: nefB1Nuage 9s ease-out infinite; }
+.anime .nefB1Voile { animation: nefB1Voile 9s ease-in-out infinite; }
 
 /* B2 (maquette, planche 2) : les globules dérivent ; la fumée entre ; des points gris prennent la place de deux bulles. */
 @keyframes nefB2Flux { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
@@ -379,7 +413,9 @@
 .anime .nefB2BullePrise { animation: nefB2BullePrise 9s ease-in-out infinite; }
 .anime .nefB2Co { animation: nefB2Co 9s ease-in-out infinite; }
 
-/* B3 : le cœur bat lentement ; la clé arrive ; il bat un peu plus vite ; puis la boîte se ferme et monte. */
+/* B3 : le cœur bat lentement ; la clé arrive ; il bat un peu plus vite ; puis la boîte se ferme et monte.
+   Reprise P12/S15 : la boîte part du sol, à côté de l'enfant (104 px plus bas, au lieu de 96), et
+   monte hors de sa portée ; mêmes moments qu'avant. */
 @keyframes nefB3Cle {
   0%, 16% { opacity: 0; transform: translate(-30px, -24px); }
   26%, 100% { opacity: 1; transform: translate(0, 0); }
@@ -406,7 +442,7 @@
   0%, 58% { transform: translate(8px, -14px) rotate(-18deg); }
   64%, 100% { transform: translate(0, 0) rotate(0deg); }
 }
-@keyframes nefB3Boite { 0%, 64% { transform: translateY(96px); } 80%, 100% { transform: translateY(0); } }
+@keyframes nefB3Boite { 0%, 64% { transform: translateY(104px); } 80%, 100% { transform: translateY(0); } }
 
 .anime .nefB3Cle { animation: nefB3Cle 9s ease-out infinite; }
 .anime .nefB3Coeur { animation: nefB3Coeur 9s linear infinite; }
@@ -591,17 +627,32 @@
 .anime .fprF5Loupe { animation: fprF5Loupe 9s ease-in-out infinite; }
 .anime .fprF5Carte { animation: fprF5Carte 9s ease-out infinite; }
 
-/* F6 : au bout de chaque chemin, une pierre part dans le sac ; les trois chemins ont la même longueur. */
-@keyframes fprF6S1 { 0%, 10% { transform: translate(-74px, -52px); } 24%, 100% { transform: translate(0, 0); } }
-@keyframes fprF6S2 { 0%, 34% { transform: translate(-92px, 4px); } 48%, 100% { transform: translate(0, 0); } }
-@keyframes fprF6S3 { 0%, 58% { transform: translate(-110px, 46px); } 72%, 100% { transform: translate(0, 0); } }
+/* F6 : au bout de chaque chemin, une pierre part dans le sac ; les trois chemins ont la même longueur.
+   Reprise P12/S15 : le galet part du bout de sa sente (x = 162) et gagne le sac par un bond (au
+   milieu du trajet, 30 px plus haut que la ligne droite) ; mêmes moments qu'avant. */
+@keyframes fprF6S1 {
+  0%, 10% { transform: translate(-92px, -64px); }
+  17% { transform: translate(-46px, -62px); }
+  24%, 100% { transform: translate(0, 0); }
+}
+@keyframes fprF6S2 {
+  0%, 34% { transform: translate(-108px, -5px); }
+  41% { transform: translate(-54px, -32px); }
+  48%, 100% { transform: translate(0, 0); }
+}
+@keyframes fprF6S3 {
+  0%, 58% { transform: translate(-123px, 43px); }
+  65% { transform: translate(-61px, -8px); }
+  72%, 100% { transform: translate(0, 0); }
+}
 
 .anime .fprF6S1 { animation: fprF6S1 9s ease-in-out infinite; }
 .anime .fprF6S2 { animation: fprF6S2 9s ease-in-out infinite; }
 .anime .fprF6S3 { animation: fprF6S3 9s ease-in-out infinite; }
 
-/* F7 : la main se tend depuis l'écran. */
-@keyframes fprF7Main { 0%, 12% { opacity: 0; transform: scaleX(0.1); } 40%, 100% { opacity: 1; transform: scaleX(1); } }
+/* F7 : la main se tend depuis l'écran. Reprise P12/S15 : elle glisse hors de l'écran (translation)
+   au lieu de s'étirer, qui déformait la main redessinée ; mêmes moments qu'avant. */
+@keyframes fprF7Main { 0%, 12% { opacity: 0; transform: translateX(-64px); } 40%, 100% { opacity: 1; transform: translateX(0); } }
 
 .anime .fprF7Main { animation: fprF7Main 9s ease-out infinite; }
 

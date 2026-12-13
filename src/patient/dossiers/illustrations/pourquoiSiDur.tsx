@@ -103,17 +103,38 @@ function A2() {
   );
 }
 
-// --- A3 : la jauge de nicotine descend ; de petits signes s'allument ; une main se tend ------------
+// --- A3 : l'aiguille de la jauge de nicotine descend ; de petits signes s'allument ; l'aide arrive en dernier
+//
+// Reprise P12/S15 (remarque de Thibault : « la jauge ressemble à une cigarette, icône rose en dernier
+// pas clair ») : la jauge devient un cadran à aiguille, qui ne se lit plus comme un bâton ; la main
+// rose, illisible, devient une bulle de conseil marquée d'une croix de pharmacie (le motif de F4),
+// ce que dit la dernière phrase de l'écran (« un pharmacien ou un médecin peut vous conseiller »).
+
+/** Pivot de l'aiguille du cadran. */
+const CADRAN = { x: 48, y: 98, r: 34 };
 
 function A3() {
+  const { x, y, r } = CADRAN;
+  // Sur l'image fixe, l'aiguille est basse, couchée vers la gauche (le taux a baissé).
+  const angle = (200 * Math.PI) / 180;
+  const pointe = { x: x + (r - 8) * Math.cos(angle), y: y + (r - 8) * Math.sin(angle) };
   return (
     <svg
       viewBox={VUE}
       role="img"
-      aria-label="Une jauge de nicotine descend ; autour d'une silhouette s'allument un à un de petits signes : un éclair, un nuage, une lune barrée, une assiette ; une main tendue apparaît."
+      aria-label="L'aiguille d'une jauge de nicotine descend ; autour d'une silhouette s'allument un à un de petits signes : un éclair, un nuage, une lune barrée, une assiette ; en dernier, une bulle de conseil marquée d'une croix de pharmacie apparaît."
     >
-      <rect className={styles.cSol} x="26" y="36" width="24" height="124" rx="12" />
-      <rect className={`${styles.cCig} ${styles.psdA3Jauge}`} x="26" y="128" width="24" height="32" rx="12" />
+      {/* le cadran : un demi-disque, la zone haute à droite plus foncée */}
+      <path className={styles.cSol} d={`M${x - r} ${y} A${r} ${r} 0 0 1 ${x + r} ${y} Z`} />
+      <path className={styles.cOr} d={`M${x} ${y} L${x + r * Math.cos(-Math.PI / 4)} ${y + r * Math.sin(-Math.PI / 4)} A${r} ${r} 0 0 1 ${x + r} ${y} Z`} />
+      <path className={styles.cFond} d={`M${x - r + 12} ${y} A${r - 12} ${r - 12} 0 0 1 ${x + r - 12} ${y} Z`} />
+      <rect className={styles.cSol} x={x - r - 4} y={y} width={2 * r + 8} height="4" rx="2" />
+      {/* l'aiguille : le cercle invisible centre sa boîte sur le pivot, autour duquel elle tourne */}
+      <g className={styles.psdA3Aiguille}>
+        <circle cx={x} cy={y} r={r - 6} fill="none" />
+        <path className={styles.tAiguilleCadran} d={`M${x} ${y} L${pointe.x.toFixed(1)} ${pointe.y.toFixed(1)}`} />
+        <circle className={styles.cEncre} cx={x} cy={y} r="5" />
+      </g>
       <circle className={styles.cEncre} cx="160" cy="76" r="20" />
       <path className={styles.cEncre} d="M126 166 C126 118 194 118 194 166 Z" />
       {/* éclair */}
@@ -134,8 +155,12 @@ function A3() {
         <ellipse className={styles.cSol} cx="98" cy="122" rx="18" ry="7" />
         <ellipse className={styles.cGris} cx="98" cy="120" rx="9" ry="3" />
       </g>
-      {/* main tendue */}
-      <path className={`${styles.cRose} ${styles.psdA3Main}`} d="M262 150 h30 a8 8 0 0 0 0 -16 h-12 l6 -14 a5 5 0 0 0 -9 -4 l-15 18 Z" />
+      {/* en dernier, l'aide : une bulle de conseil, une croix de pharmacie ; sa pointe vers la silhouette */}
+      <g className={styles.psdA3Aide}>
+        <path className={styles.cSol} d="M260 138 H294 a10 10 0 0 1 10 10 V170 a10 10 0 0 1 -10 10 H252 L234 188 L240 176 V148 a10 10 0 0 1 10 -10 Z" />
+        <rect className={styles.cVertFonce} x="266" y="144" width="12" height="32" rx="2.5" />
+        <rect className={styles.cVertFonce} x="256" y="154" width="32" height="12" rx="2.5" />
+      </g>
     </svg>
   );
 }

@@ -431,14 +431,13 @@ sans remarque) et notés **(mot de la maquette)** : ils se jugent à l'écran, e
 **En attente (P12)** — rien de ceci ne se tranche par défaut :
 1. *Tranché le 2026-12-13* (favori et « Pour vous ») : « Pour vous » garde l'outil — bloc
    « Favoris », « Doublon avec « Pour vous » ». Ne bloque plus S10.
-2. **A1 coché sans défaut ni remarque transmis** : rien ne dit ce qui gêne dans A1 (bloc
-   « Animations à reprendre »). **Bloque S15 pour A1 seulement.**
-3. **Des remarques qui portent sur le dessin, pas sur le mouvement** (A3, B1, B3, D1, D3, F4, F6, F7 :
-   « la jauge ressemble à une cigarette », « le cerveau ne ressemble pas à un cerveau », « silhouette
-   du corps à refaire », « le patch ressemble à un pansement »…). La fiche de S15 exclut « les dessins
-   eux-mêmes hors ce que la reprise d'un mouvement exige ». À arbitrer par l'orchestrateur avant S15
-   (étendre la reprise au dessin, ou garder ces remarques pour plus tard). **Bloque S15 sur ces
-   remarques.**
+2. *Tranché le 2026-12-13* (A1 coché sans remarque) : réponse de Thibault (question de P12/S15),
+   citée : « A1 : dis ce qui gêne si tu veux, sinon elle reste telle quelle ». Aucune gêne dite : A1
+   reste tel quel. Ne bloque plus S15.
+3. *Tranché le 2026-12-13* (remarques sur le dessin : A3, B1, B3, D1, D3, F4, F6, F7) : réponse de
+   Thibault (question de P12/S15, option 1), citée : « redessiner et reprendre le mouvement ». S15
+   redessine ce que les remarques nomment et revoit l'ordre de ce qui bouge ; les quatre dessins des
+   dossiers entrent dans sa zone. Ne bloque plus S15.
 4. **Les défauts cochés** (rythme · fluidité · sens) de chaque animation **ne sont pas dans le texte
    recopié**, seulement les remarques. S15 reprend d'après la remarque ; ne bloque pas, sauf A1
    (point 2).
