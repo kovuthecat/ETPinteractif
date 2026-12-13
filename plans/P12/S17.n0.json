@@ -3,24 +3,24 @@
   "session": "P12/S17",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "ae985aa5a03088b0f078064c0d9b4b96df4495fee68146ef3d87d7a351a86394",
+  "empreinte": "f27e671e3ab8dcdb31c1672fab02a53cfd5aaa87aa75ad4af950fb64dc665a97",
   "nonSuivis": [
-    "src/content/tabac/dossiers/vapoteuse.ts",
-    "src/patient/dossiers/illustrations/vapoteuse.tsx"
+    "src/content/tabac/dossiers/methodes-alternatives.ts",
+    "src/patient/dossiers/illustrations/methodesAlternatives.tsx"
   ],
-  "date": "2026-12-13T18:23:56.952Z",
+  "date": "2026-12-13T18:27:51.543Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 11543
+      "dureeMs": 10547
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 8766
+      "dureeMs": 8445
     }
   ]
 }

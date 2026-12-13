@@ -6,6 +6,7 @@
  * Chaque entrée est gardée par `controleDossiers.test.ts`.
  */
 import { FAUX_PAS_ET_RECHUTE } from './faux-pas-et-rechute';
+import { METHODES_ALTERNATIVES } from './methodes-alternatives';
 import { NICOTINE_ET_FUMEE } from './nicotine-et-fumee';
 import { POURQUOI_SI_DUR } from './pourquoi-si-dur';
 import { PRISE_DE_POIDS } from './prise-de-poids';
@@ -31,6 +32,7 @@ export const DOSSIERS: Dossier[] = [
   FAUX_PAS_ET_RECHUTE,
   PRISE_DE_POIDS,
   VAPOTEUSE,
+  METHODES_ALTERNATIVES,
 ];
 
 /** Le dossier d'identifiant `id`, ou `undefined`. */

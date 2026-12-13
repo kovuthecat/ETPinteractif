@@ -971,6 +971,118 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
   });
 });
 
+describe('le dossier 7, « Hypnose, acupuncture et autres » (P12/S17, T1)', () => {
+  const DOC_SUITE = '../../../docs/patient/L4-apprendre-suite.md';
+  /** Écran `m<n>` du code → repère `C<n>` du doc (identifiants du doc, §C). */
+  const repereC = (id: string) => id.replace(/^m/, 'C');
+  const methodes = () => trouverReel('methodes-alternatives');
+
+  it('vient à la septième et dernière place du registre, après la vapoteuse (décision n° 2 a)', () => {
+    expect(DOSSIERS_REELS().map((d) => d.id)).toEqual([
+      'pourquoi-si-dur',
+      'nicotine-et-fumee',
+      'ce-que-l-arret-repare',
+      'faux-pas-et-rechute',
+      'prise-de-poids',
+      'vapoteuse',
+      'methodes-alternatives',
+    ]);
+    expect(methodes().titre).toBe('Hypnose, acupuncture et autres');
+  });
+
+  it('chaque texte est recopié mot pour mot du doc validé (titres, phrases, quiz)', () => {
+    const dossier = methodes();
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']);
+    expect(dossier.quiz.map((q) => q.id)).toEqual(['q1', 'q2', 'q3', 'q4']);
+    verifierRecopie(dossier, DOC_SUITE, repereC);
+  });
+
+  it('sept écrans pour les trois objectifs, aucun lien : celui de C5 vers un outil est « En attente » au doc, et C7 n’en porte pas', () => {
+    simulerStockage();
+    const dossier = methodes();
+    expect(dossier.ecrans.filter((e) => e.pourObjectifs !== undefined)).toEqual([]);
+    for (const objectif of ['prepare', 'diminue', 'arrete', null] as const) {
+      expect(texte(lecteur({ phase: 'ecran', ecran: 0 }, objectif, dossier)), String(objectif)).toContain('1 sur 7');
+    }
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined)).toEqual([]);
+    // C5 garde son texte entier, dont la phrase sur les outils contre l'envie ; seul le bouton manque.
+    expect(dossier.ecrans.find((e) => e.id === 'm5')!.texte).toHaveLength(3);
+  });
+
+  it('chaque écran a son dessin, propre au dossier, et chaque dessin est dans la table (aucun écran rendu sans dessin)', () => {
+    const dossier = methodes();
+    expect(dossier.vignette).toBe('alt-vignette');
+    expect(illustrationConnue(dossier.vignette)).toBe(true);
+    const autres = new Set(
+      DOSSIERS_REELS()
+        .filter((d) => d.id !== dossier.id)
+        .flatMap((d) => [d.vignette, ...d.ecrans.map((e) => e.illustration)]),
+    );
+    for (const ecran of dossier.ecrans) {
+      expect(ecran.illustration, ecran.id).toBe(`alt-${ecran.id}`);
+      expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
+      expect(autres.has(ecran.illustration), ecran.id).toBe(false);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+    }
+  });
+
+  it('les seuls chiffres : le 39 89 du texte de C7, seul chiffre des dessins ; aucun mot dans les dessins', () => {
+    simulerStockage();
+    const d = methodes();
+    const affiches = [
+      d.titre,
+      ...d.ecrans.flatMap((e) => [e.titre, ...e.texte]),
+      ...d.quiz.flatMap((q) => [q.enonce, ...q.choix.flatMap((c) => [c.texte, c.retour])]),
+    ].join(' | ');
+    expect(affiches.replaceAll('39 89', '')).not.toMatch(/\d/);
+    for (const ecran of d.ecrans) {
+      const t = texte(dessin(ecran.illustration)).trim();
+      if (ecran.id === 'm7') expect(t).toBe('39 89');
+      else expect(t, ecran.id).toBe('');
+    }
+  });
+
+  it('aucune cigarette, aucun paquet, aucune marque, aucun corps piqué ni malade, aucune promesse écrite dans les dessins', () => {
+    const source = lireFichier('./illustrations/methodesAlternatives.tsx').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(source).not.toMatch(/styles\.cRouge\b|styles\.cCig\b/);
+    for (const ecran of methodes().ecrans) {
+      expect(dessin(ecran.illustration), ecran.id).not.toMatch(/cigarette|paquet|marque|malade|piq|plant[ée]e? dans|garanti|\bmg\b/i);
+    }
+  });
+
+  it('chaque classe des dessins existe dans la feuille', () => {
+    expect(classesDeDessinAbsentes('./illustrations/methodesAlternatives.tsx')).toEqual([]);
+  });
+
+  it('le dossier se lit de bout en bout : premier écran, proposition et première question du quiz, fin', () => {
+    simulerStockage();
+    const dossier = methodes();
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 7');
+    expect(t).toContain('Leur efficacité pour arrêter de fumer n\'a pas été prouvée, contrairement à celle des substituts nicotiniques.');
+    const dernier = texte(lecteur({ phase: 'ecran', ecran: 6 }, null, dossier));
+    expect(dernier).toContain('7 sur 7');
+    expect(dernier).toContain('Terminer');
+    expect(texte(lecteur({ phase: 'proposition', ecran: 0 }, null, dossier))).toContain('Quatre questions sur ce que dit le dossier.');
+    const q = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(q).toContain('Question 1 sur 4');
+    expect(q).toContain("Que veut dire « l'efficacité de l'hypnose n'a pas été prouvée » ?");
+    expect(q).not.toContain('Oui :');
+    expect(q).not.toContain('Pas tout à fait :');
+    const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
+    expect(fin).toContain('Fin du dossier');
+    expect(fin).toContain(RETOUR_AUX_DOSSIERS);
+    expect(fin).toContain(REFAIRE_LE_QUIZ);
+  });
+
+  it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
+    const source = lireFichier('../../content/tabac/dossiers/methodes-alternatives.ts');
+    expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
+  });
+});
+
 describe('les animations des illustrations', () => {
   // Source brute de la feuille. Vitest ne traite pas le CSS (un import `?raw` d'une feuille rend un
   // objet vide) : lecture directe du fichier, par le chargeur de modules intégrés de Node (sans

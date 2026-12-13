@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
 import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './fauxPasEtRechute';
 import styles from './illustrations.module.css';
+import { ILLUSTRATIONS_METHODES_ALTERNATIVES } from './methodesAlternatives';
 import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
 import { ILLUSTRATIONS_PRISE_DE_POIDS } from './priseDePoids';
@@ -31,6 +32,7 @@ export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE,
   ...ILLUSTRATIONS_PRISE_DE_POIDS,
   ...ILLUSTRATIONS_VAPOTEUSE,
+  ...ILLUSTRATIONS_METHODES_ALTERNATIVES,
 };
 
 /** Le dessin existe dans la table. */

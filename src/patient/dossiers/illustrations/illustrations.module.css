@@ -910,6 +910,153 @@
 
 .anime .vapV7Marcheur { animation: vapV7Marcheur 9s ease-in-out infinite; }
 
+/* --- Dossier 7, « Hypnose, acupuncture et autres » (P12/S17) --- Formes, points d'appui et images fixes, puis mouvements. */
+
+.altVignetteFond { fill: oklch(85% 0.06 300 / 0.4); }
+
+.altFin,
+.altSpirale,
+.altInterro,
+.altHelix,
+.altRayon,
+.altNervure,
+.altCordon,
+.altVignetteLoupe {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.altFin { stroke: var(--ill-encre); stroke-width: 3; }
+.altSpirale { stroke: var(--ill-bleu-fonce); stroke-width: 3; }
+.altInterro { stroke: var(--ill-encre); stroke-width: 3.2; }
+.altHelix { stroke: var(--ill-tirelire-fonce); stroke-width: 4; }
+.altRayon { stroke: var(--ill-eau); stroke-width: 4; opacity: 0; }
+.altNervure { stroke: var(--ill-vert); stroke-width: 2; }
+.altCordon { stroke: var(--ill-encre); stroke-width: 2; }
+.altVignetteLoupe { stroke: var(--ill-encre); stroke-width: 3; }
+
+/* Points d'appui : le pendule de C2 pivote en haut de son fil ; la vague de C5 retombe sur sa base ; la
+   feuille de C7 se plie vers le bas ; l'étiquette de C6 tourne sur elle-même. */
+.altC2Pendule {
+  transform-box: view-box;
+  transform-origin: 160px 30px;
+}
+.altC5Vague {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.altC7Feuille {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.altC6Etiquette {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Images fixes : les points de C3 éteints (gris), la vague de C5 retombée, l'étiquette de C6 tombée, la
+   feuille de C7 entrée dans l'enveloppe. */
+.altC3P1,
+.altC3P2,
+.altC3P3,
+.altC3P4,
+.altC3P5 {
+  opacity: 0;
+}
+.altC5Vague { transform: scale(0.55); }
+.altC6Etiquette { transform: translate(8px, 66px) rotate(26deg); }
+.altC7Halo { opacity: 0; }
+
+/* C1 : la loupe passe de gauche à droite sur les trois objets, puis revient au milieu ; les points
+   d'interrogation clignotent doucement, l'un après l'autre. */
+@keyframes altC1Loupe {
+  0%, 8% { transform: translateX(-90px); }
+  40%, 50% { transform: translateX(90px); }
+  76%, 100% { transform: translateX(0); }
+}
+@keyframes altC1Q { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.anime .altC1Loupe { animation: altC1Loupe 9s ease-in-out infinite; }
+.anime .altC1Q1 { animation: altC1Q 3s ease-in-out infinite; }
+.anime .altC1Q2 { animation: altC1Q 3s ease-in-out 0.5s infinite; }
+.anime .altC1Q3 { animation: altC1Q 3s ease-in-out 1s infinite; }
+
+/* C2 : le pendule oscille de moins en moins, puis s'arrête ; le point d'interrogation paraît dessous. */
+@keyframes altC2Pendule {
+  0% { transform: rotate(-32deg); }
+  12% { transform: rotate(26deg); }
+  24% { transform: rotate(-18deg); }
+  36% { transform: rotate(11deg); }
+  48% { transform: rotate(-5deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+@keyframes altC2Q { 0%, 50% { opacity: 0; } 70%, 100% { opacity: 1; } }
+
+.anime .altC2Pendule { animation: altC2Pendule 9s ease-in-out infinite; }
+.anime .altC2Q { animation: altC2Q 9s ease-out infinite; }
+
+/* C3 : les points de l'oreille s'allument un à un, puis s'éteignent ; un fin rayon passe, puis s'efface. */
+@keyframes altC3P1 { 0%, 6% { opacity: 0; } 12%, 22% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes altC3P2 { 0%, 16% { opacity: 0; } 22%, 32% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes altC3P3 { 0%, 26% { opacity: 0; } 32%, 42% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes altC3P4 { 0%, 36% { opacity: 0; } 42%, 52% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes altC3P5 { 0%, 46% { opacity: 0; } 52%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes altC3Rayon {
+  0%, 64% { opacity: 0; transform: translateX(-40px); }
+  74% { opacity: 0.9; transform: translateX(40px); }
+  88%, 100% { opacity: 0; transform: translateX(90px); }
+}
+
+.anime .altC3P1 { animation: altC3P1 9s ease-in-out infinite; }
+.anime .altC3P2 { animation: altC3P2 9s ease-in-out infinite; }
+.anime .altC3P3 { animation: altC3P3 9s ease-in-out infinite; }
+.anime .altC3P4 { animation: altC3P4 9s ease-in-out infinite; }
+.anime .altC3P5 { animation: altC3P5 9s ease-in-out infinite; }
+.anime .altC3Rayon { animation: altC3Rayon 9s ease-in-out infinite; }
+
+/* C4 : le flacon monte du sol jusqu'à l'étagère haute ; la croix de pharmacie s'allume ensuite. */
+@keyframes altC4Flacon {
+  0%, 6% { opacity: 0; transform: translate(-140px, 112px); }
+  14% { opacity: 1; transform: translate(-140px, 112px); }
+  46%, 100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes altC4Croix { 0%, 50% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
+
+.anime .altC4Flacon { animation: altC4Flacon 9s ease-in-out infinite; }
+.anime .altC4Croix { animation: altC4Croix 9s ease-out infinite; }
+
+/* C5 : la silhouette marche d'un pas régulier ; la vague se lève, puis retombe. */
+@keyframes altC5Marcheur { 0% { transform: translateX(-60px); } 80%, 100% { transform: translateX(0); } }
+@keyframes altC5Vague {
+  0%, 10% { transform: scale(0.4); }
+  40%, 52% { transform: scale(1.15); }
+  80%, 100% { transform: scale(0.55); }
+}
+
+.anime .altC5Marcheur { animation: altC5Marcheur 9s linear infinite; }
+.anime .altC5Vague { animation: altC5Vague 9s ease-in-out infinite; }
+
+/* C6 : le second chemin rejoint le premier ; l'étiquette se décroche du panneau et tombe. */
+@keyframes altC6Droite { 0%, 12% { opacity: 0; } 36%, 100% { opacity: 1; } }
+@keyframes altC6Etiquette {
+  0%, 40% { transform: translate(0, 0) rotate(0deg); }
+  48% { transform: translate(0, 4px) rotate(-8deg); }
+  70%, 100% { transform: translate(8px, 66px) rotate(26deg); }
+}
+
+.anime .altC6Droite { animation: altC6Droite 9s ease-out infinite; }
+.anime .altC6Etiquette { animation: altC6Etiquette 9s ease-in infinite; }
+
+/* C7 : l'ordonnance, dépliée, se plie et entre dans l'enveloppe ; puis le téléphone s'éclaire un moment. */
+@keyframes altC7Feuille {
+  0%, 8% { transform: translateY(-34px) scaleY(1.5); }
+  56%, 100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes altC7Halo { 0%, 56% { opacity: 0; } 66%, 80% { opacity: 0.35; } 92%, 100% { opacity: 0; } }
+
+.anime .altC7Feuille { animation: altC7Feuille 9s ease-in-out infinite; }
+.anime .altC7Halo { animation: altC7Halo 9s ease-in-out infinite; }
+
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {
   .anime,
