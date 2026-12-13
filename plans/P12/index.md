@@ -89,7 +89,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
   *Pourquoi maintenant* : le code lit tes choix dans le dépôt, pas dans une conversation ; et la preuve des dossiers neufs ne peut partir qu'une fois les sujets choisis.
   - **S7** — Le brief et les documents disent ce que tu as tranché : textes validés, forme retenue écran par écran, liste des animations à reprendre, style des illustrations, sujets neufs retenus. Tu le verras en les relisant : plus aucune option en suspens.
   - **S8** — Pour chaque sujet neuf retenu, un rapport OpenEvidence brut (dans la limite de ton accord) et les passages de Tabac Info Service et de la HAS relevés mot pour mot au navigateur.
-- **Vague 4 — validation-humaine** : S9 (après S1, S7) · S10 (après S7) · S11 (après S7) · S13 (après S7, S8).
+- **Vague 4 — validation-humaine · validée** : S9 (après S1, S7) · S10 (après S7) · S11 (après S7) · S13 (après S7, S8).
   *Pourquoi maintenant* : les trois chantiers de code ne se touchent pas et attendaient seulement tes choix ; les textes des dossiers neufs s'écrivent en même temps pour que ta seconde relecture n'attende pas le code.
   - **S9** — « Noter une cigarette » ouvre un écran de saisie à lui, depuis Aujourd'hui comme depuis le carnet ; « Mon carnet de suivi » est un écran à part, résumé par une entrée sur Mon parcours, qui raccourcit d'autant. « Modifier » une entrée se fait sur place, dans le carnet.
   - **S10** — Une étoile marque un outil en favori ; les favoris s'affichent sous « Agir face à une situation », à l'endroit et sous la forme choisis sur maquette, y compris en pleine envie. Ils sont sauvegardés, restaurés et effacés avec le reste.
