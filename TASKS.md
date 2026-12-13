@@ -51,6 +51,25 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Backlog — courbes (plan B, après P1)
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
 
+## Plan P13 — outil « Jouer », quatre mini-jeux (avancement : `plans/P13/index.md`)
+- P13/S1/T1 — Prompt et deux requêtes OpenEvidence de l'outil « Jouer » · → plans/P13/S1.md
+- P13/S1/T2 — Sources publiques françaises de l'outil « Jouer » · → plans/P13/S1.md
+- P13/S2/T1 — Maquette de l'outil « Jouer » et de ses quatre jeux · → plans/P13/S2.md
+- P13/S3/T1 — Un outil peut être réservé à l'app : la consultation l'écarte · → plans/P13/S3.md
+- P13/S4/T1 — Doc d'autorité de l'outil « Jouer » (relecture G1) · → plans/P13/S4.md
+- P13/S5/T1 — Réponses de l'arrêt intégrées au doc et au brief · → plans/P13/S5.md
+- P13/S6/T1 — L'outil « Jouer » entre dans l'app, hors consultation · → plans/P13/S6.md
+- P13/S6/T2 — Cadre commun des jeux · → plans/P13/S6.md
+- P13/S6/T3 — Jeu « Dessin en miroir » · → plans/P13/S6.md
+- P13/S7/T1 — Relier d'un trait : générateur et règle de fin · → plans/P13/S7.md
+- P13/S7/T2 — Relier d'un trait : le jeu à l'écran · → plans/P13/S7.md
+- P13/S8/T1 — Tuiles à pivoter : générateur et règle de fin · → plans/P13/S8.md
+- P13/S8/T2 — Tuiles à pivoter : le jeu à l'écran · → plans/P13/S8.md
+- P13/S9/T1 — Emboîter : règles, jamais bloqué · → plans/P13/S9.md
+- P13/S9/T2 — Emboîter : le jeu à l'écran · → plans/P13/S9.md
+- P13/S10/T1 — Passe d'écran de l'outil « Jouer », petits correctifs · → plans/P13/S10.md
+- P13/S10/T2 — Brief, jugements à rendre, carte du projet · → plans/P13/S10.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
