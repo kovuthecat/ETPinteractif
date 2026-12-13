@@ -3,23 +3,21 @@
   "session": "P12/S4",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "56a5c8351349a39e21d1845c314c30d42ebf7453848bd70659de8834fba692ad",
-  "nonSuivis": [
-    "design/maquettes/premier-lancement.html"
-  ],
-  "date": "2026-12-13T11:50:54.340Z",
+  "empreinte": "ebe61ceb3a9f5cf0129ccc98ab6794a12c11bc3b00430a4765338b7f6fc747ce",
+  "nonSuivis": [],
+  "date": "2026-12-13T11:52:14.932Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 8116
+      "dureeMs": 8329
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 6640
+      "dureeMs": 6463
     }
   ]
 }
