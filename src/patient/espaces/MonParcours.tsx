@@ -16,6 +16,7 @@ import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import { REVOIR_LA_PRESENTATION } from '../ouverture/textes';
 import CarteNiveau from '../progression/CarteNiveau';
 import ChoixReperes from '../progression/ChoixReperes';
 import { reglerAffichagePoints } from '../progression/gestes';
@@ -46,6 +47,8 @@ interface MonParcoursProps {
   onOuvrirCarnet?: () => void;
   /** L'accusé d'une cigarette notée depuis cette racine, au retour (`AccuseNote`), sous l'entrée du carnet. */
   accuse?: ReactNode;
+  /** « Revoir la présentation », en bas d'« À propos » (P12/S14) ; absent : pas de lien. */
+  onRevoirPresentation?: () => void;
 }
 
 /**
@@ -69,6 +72,7 @@ export default function MonParcours({
   onNoter,
   onOuvrirCarnet,
   accuse,
+  onRevoirPresentation,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
   const { etat: gestes, contexte, modifier: modifierGestes } = useProgression();
@@ -178,6 +182,12 @@ export default function MonParcours({
                 )}
               </p>
             ))}
+            {onRevoirPresentation && (
+              <button type="button" className={`btn btn--tertiary ${styles.lienObjectif}`} onClick={onRevoirPresentation}>
+                {REVOIR_LA_PRESENTATION}
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </details>
       </div>

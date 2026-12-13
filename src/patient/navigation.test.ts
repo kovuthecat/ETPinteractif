@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ACCUEIL,
   allerDansDossier,
+  allerDansPresentation,
   changerEspace,
   estRacine,
   etatOuAccueil,
@@ -20,6 +21,7 @@ import {
   ouvrirSousEcran,
   racine,
   retourFinEnvie,
+  retourFinPresentation,
   titrePage,
 } from './navigation';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
@@ -966,5 +968,46 @@ describe('Dossiers — lus dans Comprendre, un écran par entrée d\'historique 
     expect(ouvrirSousEcran(comprendre, { liste: 'fiches' })).toEqual({ espace: 'comprendre', liste: 'fiches', idx: 1 });
     expect(ouvrirFiche(ACCUEIL, 'fiche-envies-matin')).toEqual({ espace: 'comprendre', fiche: 'fiche-envies-matin', idx: 1 });
     expect(lireEtat({ espace: 'comprendre', idx: 0 })).toEqual(comprendre);
+  });
+});
+
+describe('La présentation de l\'app (P12/S14, R1) : un écran par entrée d\'historique', () => {
+  it('« Suivant » EMPILE l\'écran suivant dans l\'espace courant : « précédent » recule d\'un écran', () => {
+    const e1 = allerDansPresentation(ACCUEIL, 1);
+    expect(e1).toEqual({ espace: 'aujourdhui', presentation: 1, idx: 1 });
+    expect(allerDansPresentation(e1, 2)).toEqual({ espace: 'aujourdhui', presentation: 2, idx: 2 });
+    // Rouverte depuis « À propos » (Mon parcours) : écran 0, empilé sur Mon parcours.
+    expect(allerDansPresentation({ espace: 'parcours', idx: 0 }, 0)).toEqual({ espace: 'parcours', presentation: 0, idx: 1 });
+  });
+
+  it('exclusive de tout sous-écran, dans tout espace ; un index invalide est écarté', () => {
+    expect(lireEtat({ espace: 'parcours', presentation: 3, donnees: true, carnet: true, idx: 4 })).toEqual({
+      espace: 'parcours',
+      presentation: 3,
+      idx: 4,
+    });
+    expect(lireEtat({ espace: 'comprendre', presentation: 0, section: 'ajuster', idx: 1 })).toEqual({
+      espace: 'comprendre',
+      presentation: 0,
+      idx: 1,
+    });
+    for (const mauvais of [-1, 1.5, '2', null, {}]) {
+      expect(lireEtat({ espace: 'aujourdhui', presentation: mauvais, idx: 0 })).toEqual(ACCUEIL);
+    }
+    expect(estRacine({ espace: 'aujourdhui', presentation: 0, idx: 0 })).toBe(false);
+    // Les états existants gardent leur forme : aucun champ ajouté.
+    expect(Object.keys(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })!).sort()).toEqual(['donnees', 'espace', 'idx']);
+  });
+
+  it('« Fermer » (rouverte) remonte jusqu\'à l\'écran d\'où elle a été ouverte ; 0 si l\'entrée de départ manque', () => {
+    expect(retourFinPresentation({ espace: 'parcours', presentation: 0, idx: 1 })).toBe(1);
+    expect(retourFinPresentation({ espace: 'parcours', presentation: 4, idx: 5 })).toBe(5);
+    expect(retourFinPresentation({ espace: 'aujourdhui', presentation: 2, idx: 1 })).toBe(0);
+    expect(retourFinPresentation({ espace: 'parcours', idx: 3 })).toBe(0);
+  });
+
+  it('titre de page : le titre de l\'écran ; au-delà des cinq, la question de l\'objectif', () => {
+    expect(titrePage({ espace: 'aujourdhui', presentation: 0, idx: 0 })).toBe(`Bienvenue dans Sans filtre — ${NOM_APP}`);
+    expect(titrePage({ espace: 'aujourdhui', presentation: 5, idx: 5 })).toBe(`Où en êtes-vous ? — ${NOM_APP}`);
   });
 });

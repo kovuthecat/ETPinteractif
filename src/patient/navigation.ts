@@ -10,7 +10,9 @@ import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation'
 import { trouverFiche } from './compagnon/fiches';
 import type { EtatLecture, Phase } from './dossiers/lecture';
 import { NOM_APP } from './identite';
+import { ECRANS_PRESENTATION } from './ouverture/textes';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
+import { TITRE_CARTE } from './objectif/textes';
 import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
 
@@ -80,6 +82,14 @@ export interface Nav {
   carnet?: boolean;
   /** Mon parcours : écran « Noter une cigarette » ouvert (P12/S9, R8). */
   noter?: boolean;
+  /**
+   * La présentation de l'app (P12/S14, R1) : index de l'écran affiché (0 = le premier). Une entrée
+   * d'historique par écran : « précédent » recule d'un écran. Exclusive de tout sous-écran, dans
+   * n'importe quel espace. À la première ouverture, `PatientApp` montre la présentation quel que
+   * soit l'état (absent = le premier écran) ; ensuite, ce champ désigne la présentation rouverte
+   * depuis « À propos ».
+   */
+  presentation?: number;
   idx: number;
 }
 
@@ -152,6 +162,8 @@ export const ACCUEIL: Nav = racine('aujourdhui');
 /** Garde, pour un espace donné, uniquement les champs de sous-écran qui lui appartiennent. */
 function normaliser(nav: Nav): Nav {
   const { espace, idx } = nav;
+  // La présentation passe avant tout sous-écran, dans tout espace.
+  if (estIndex(nav.presentation)) return { espace, idx, presentation: nav.presentation };
   switch (espace) {
     case 'comprendre':
       // Un seul sous-écran à la fois : une section du protocole prime sur une fiche du compagnon,
@@ -240,6 +252,8 @@ export function lireEtat(state: unknown): Nav | null {
     // Aussi l'ancien repère d'arrivée de D29 : il se relit comme l'écran du carnet.
     carnet: s.carnet === true ? true : undefined,
     noter: s.noter === true ? true : undefined,
+    // Index d'écran invalide : écarté (l'écran ramené dans les bornes se décide à l'affichage).
+    presentation: estIndex(s.presentation) ? s.presentation : undefined,
   });
 }
 
@@ -266,7 +280,8 @@ export function estRacine(nav: Nav): boolean {
     !nav.victoires &&
     !nav.compagnon &&
     !nav.carnet &&
-    !nav.noter
+    !nav.noter &&
+    nav.presentation === undefined
   );
 }
 
@@ -369,6 +384,26 @@ export function ouvrirNoter(nav: Nav): Nav {
 }
 
 /**
+ * Un écran de la présentation (« Suivant », ou la présentation rouverte depuis « À propos », écran
+ * 0) : EMPILE l'écran, dans l'espace courant, pour que « précédent » (bouton ou retour du
+ * téléphone) recule d'un écran — et, depuis le premier, revienne d'où l'on vient.
+ */
+export function allerDansPresentation(nav: Nav, ecran: number): Nav {
+  return normaliser({ espace: nav.espace, presentation: ecran, idx: nav.idx + 1 });
+}
+
+/**
+ * « Fermer » sur la présentation rouverte : nombre d'entrées à remonter pour revenir à l'écran d'où
+ * elle a été ouverte (`presentation + 1`). `0` si l'état ne le permet pas (entrée de départ
+ * introuvable) : l'appelant revient alors à la racine de l'espace, comme un changement d'onglet.
+ */
+export function retourFinPresentation(nav: Nav): number {
+  if (nav.presentation === undefined) return 0;
+  const n = nav.presentation + 1;
+  return n <= nav.idx ? n : 0;
+}
+
+/**
  * Raccourci vers la racine d'un autre espace (ex. « J'ai une envie de fumer ») : EMPILE une
  * entrée, pour que « précédent » ramène à l'écran d'où l'on vient.
  */
@@ -408,6 +443,11 @@ export function changerEspace(nav: Nav, espace: Espace): { retour: number; cible
   return { retour: nav.idx, cible: racine(espace) };
 }
 
+/** Titre d'un écran de la présentation ; au-delà des cinq écrans, celui de la carte de l'objectif. */
+function titreEcranPresentation(ecran: number): string {
+  return ECRANS_PRESENTATION[ecran]?.titre ?? TITRE_CARTE;
+}
+
 const TITRES_LISTE: Record<ListeComprendre, string> = {
   substituts: 'Mes substituts',
   protocole: 'Bien utiliser mes substituts',
@@ -423,6 +463,7 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 
 /** Titre de page (`document.title`) : « <écran> — <nom de l'app> ». */
 export function titrePage(nav: Nav): string {
+  if (nav.presentation !== undefined) return `${titreEcranPresentation(nav.presentation)} — ${NOM_APP}`;
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
   if (nav.section !== undefined) return `${titreEcranSection(nav.section)} — ${NOM_APP}`;
   if (nav.dossier !== undefined) {

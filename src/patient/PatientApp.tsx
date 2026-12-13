@@ -19,9 +19,12 @@ import PatientSubstituts from './substituts/PatientSubstituts';
 import Protocole from './substituts/Protocole';
 import PatientSituations from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
+import { presentationAMontrer } from './ouverture/etat';
+import Presentation, { type FinPresentation } from './ouverture/Presentation';
 import {
   ACCUEIL,
   allerDansDossier,
+  allerDansPresentation,
   changerEspace,
   etatOuAccueil,
   lectureDe,
@@ -38,6 +41,7 @@ import {
   ouvrirOutil,
   ouvrirSousEcran,
   retourFinEnvie,
+  retourFinPresentation,
   titrePage,
   type Espace,
   type Nav,
@@ -49,9 +53,18 @@ function PatientApp() {
   // Amorçage du magasin de données : UNE fois, synchrone, avant le premier rendu des écrans
   // (qui lisent `localStorage` dans leurs propres initialiseurs). Idempotent, ne lève jamais.
   const [etatDonnees] = useState(() => initialiserDonnees());
+  /**
+   * La porte de la présentation (P12/S14, R1) : décidée UNE fois, au lancement, juste après
+   * l'amorçage, puis gardée en mémoire — jamais abonnée aux changements de données : « Tout
+   * effacer » en cours de séance ne la fait pas surgir ; elle revient au lancement suivant, faute de
+   * marque. Stockage indisponible : montrée à chaque lancement, jamais deux fois dans une séance.
+   */
+  const [presentationOuverte, setPresentationOuverte] = useState(() => presentationAMontrer(etatDonnees));
   const [nav, setNav] = useState<Nav>(() => etatOuAccueil(window.history.state));
   /** Entrée de base à écrire une fois revenu en arrière (changement d'onglet depuis un sous-écran). */
   const enAttente = useRef<Nav | null>(null);
+  /** Fin de la présentation au-delà du premier écran : la porte se ferme au retour sur l'entrée de base. */
+  const fermerAuRetour = useRef(false);
 
   useEffect(() => {
     // Premier chargement : état absent ou d'un ancien format → Aujourd'hui est l'entrée de base
@@ -62,6 +75,10 @@ function PatientApp() {
       if (cible) {
         enAttente.current = null;
         window.history.replaceState(cible, '');
+        if (fermerAuRetour.current) {
+          fermerAuRetour.current = false;
+          setPresentationOuverte(false);
+        }
         setNav(cible);
         return;
       }
@@ -72,8 +89,22 @@ function PatientApp() {
   }, []);
 
   useEffect(() => {
-    document.title = titrePage(nav);
+    // Présentation à la première ouverture : son écran, quel que soit l'état (absent = le premier).
+    document.title = titrePage(presentationOuverte ? { ...nav, presentation: nav.presentation ?? 0 } : nav);
     window.scrollTo(0, 0);
+  }, [nav, presentationOuverte]);
+
+  /**
+   * Comment la présentation s'est terminée (un objectif choisi, ou « Plus tard ») : dit une fois sur
+   * Aujourd'hui, où elle mène — même mécanique que l'accusé ci-dessous. En mémoire seulement.
+   */
+  const [sortie, setSortie] = useState<{ fin: FinPresentation; arrivee: Nav | null } | null>(null);
+  useEffect(() => {
+    setSortie((s) => {
+      if (s === null) return null;
+      if (s.arrivee === null) return { ...s, arrivee: nav };
+      return s.arrivee === nav ? s : null;
+    });
   }, [nav]);
 
   /**
@@ -117,11 +148,39 @@ function PatientApp() {
     [nav, back],
   );
 
+  /**
+   * Fin de la présentation (première ouverture ; la marque est déjà écrite) : retour à l'entrée de
+   * base, remplacée par Aujourd'hui — « précédent » quitte alors l'app, jamais un écran de la
+   * présentation. La porte se ferme à l'arrivée, pour qu'aucun écran de la présentation rouverte ne
+   * s'affiche entre-temps.
+   */
+  const terminerPresentation = (fin: FinPresentation) => {
+    setSortie({ fin, arrivee: null });
+    if (nav.idx === 0) {
+      setPresentationOuverte(false);
+      window.history.replaceState(ACCUEIL, '');
+      setNav(ACCUEIL);
+    } else {
+      fermerAuRetour.current = true;
+      enAttente.current = ACCUEIL;
+      back(nav.idx);
+    }
+  };
+
+  /** La présentation rouverte depuis « À propos » : « Fermer » ramène d'où l'on vient. */
+  const fermerPresentation = () => {
+    const retour = retourFinPresentation(nav);
+    if (retour > 0) back(retour);
+    else choisirEspace(nav.espace);
+  };
+
   // Dossier ouvert dans Comprendre : sa position de lecture vient de la navigation. Plein écran
   // pendant les écrans, la proposition et le quiz : la barre des espaces revient à la fin.
   const lecture = nav.espace === 'comprendre' ? lectureDe(nav) : null;
   const dossierOuvert = lecture !== null && nav.dossier !== undefined ? trouverDossier(nav.dossier) : undefined;
-  const sansBarre = dossierOuvert !== undefined && lecture !== null && pleinEcran(lecture);
+  /** La présentation, à la première ouverture (porte ouverte) ou rouverte depuis « À propos ». */
+  const presentation = presentationOuverte ? 'premiere' : nav.presentation !== undefined ? 'revue' : null;
+  const sansBarre = presentation !== null || (dossierOuvert !== undefined && lecture !== null && pleinEcran(lecture));
 
   // La zone de l'accusé est montée sur l'écran d'arrivée dès le retour, vide, puis remplie : son
   // contenu est ainsi annoncé (`role="status"`). Hors d'une saisie, rien n'est monté.
@@ -147,7 +206,17 @@ function PatientApp() {
         </p>
       )}
       <main className={styles.contenu}>
-        {nav.espace === 'aujourdhui' && (
+        {presentation !== null && (
+          <Presentation
+            mode={presentation}
+            ecran={nav.presentation ?? 0}
+            onAller={(ecran) => empiler(allerDansPresentation(nav, ecran))}
+            onPrecedent={() => back(1)}
+            onTerminer={terminerPresentation}
+            onFermer={fermerPresentation}
+          />
+        )}
+        {presentation === null && nav.espace === 'aujourdhui' && (
           <Aujourdhui
             onEnvie={() => empiler(ouvrirEnvie(nav))}
             onNoter={() => empiler(ouvrirNoter(nav))}
@@ -158,9 +227,10 @@ function PatientApp() {
             onOuvrirParcours={() => aller('parcours')}
             onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
             onOuvrirVictoires={() => empiler(ouvrirMesVictoires(nav))}
+            depuisPresentation={sortie !== null && (sortie.arrivee === null || sortie.arrivee === nav) ? sortie.fin : undefined}
           />
         )}
-        {nav.espace === 'comprendre' &&
+        {presentation === null && nav.espace === 'comprendre' &&
           (nav.section ? (
             <Protocole
               section={nav.section}
@@ -198,8 +268,8 @@ function PatientApp() {
               onOpenDossier={(id) => empiler(ouvrirDossier(nav, id))}
             />
           ))}
-        {nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
-        {nav.espace === 'outils' && !nav.motivations && (
+        {presentation === null && nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
+        {presentation === null && nav.espace === 'outils' && !nav.motivations && (
           <PatientSituations
             // Le mode envie remonte l'écran à chaque entrée ou sortie du mode : le curseur repart
             // sans valeur, rien d'un parcours ne passe au suivant.
@@ -230,7 +300,8 @@ function PatientApp() {
             }
           />
         )}
-        {nav.espace === 'parcours' &&
+        {presentation === null &&
+          nav.espace === 'parcours' &&
           (nav.test ? (
             <EcranTest test={nav.test} onBack={() => back(1)} />
           ) : nav.monObjectif ? (
@@ -267,6 +338,7 @@ function PatientApp() {
               onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
               onOuvrirVictoires={() => ouvrir({ victoires: true })}
               onOuvrirCompagnon={() => ouvrir({ compagnon: true })}
+              onRevoirPresentation={() => empiler(allerDansPresentation(nav, 0))}
             />
           ))}
       </main>

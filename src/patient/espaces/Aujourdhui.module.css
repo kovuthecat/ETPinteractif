@@ -106,6 +106,14 @@
   margin-top: 24px;
 }
 
+/* La phrase de « Plus tard », une fois, au sortir de la présentation (P12/S14, planche 2 A). */
+.plusTard {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
 /* Vide une fois le point du jour répondu ou passé : pas de marge fantôme. */
 .pointDuJour:not(:empty) {
   margin-top: 24px;

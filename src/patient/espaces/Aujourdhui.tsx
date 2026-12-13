@@ -11,7 +11,9 @@ import CartesSuivi from '../objectif/CartesSuivi';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
 import type { Objectif } from '../objectif/objectif';
 import { carteObjectifDue } from '../objectif/regles';
+import { PHRASE_PLUS_TARD } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import type { FinPresentation } from '../ouverture/Presentation';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
 import { demanderChoixReperes } from '../progression/ChoixReperes';
@@ -42,6 +44,12 @@ interface AujourdhuiProps {
   onOuvrirMonObjectif: (vers?: Objectif) => void;
   /** « Mes victoires » (carte d'annonce) : ouvre l'écran des victoires ; absent : pas de lien. */
   onOuvrirVictoires?: () => void;
+  /**
+   * Arrivée depuis la fin de la présentation (P12/S14, planche 2 A) : la réponse donnée sur son
+   * dernier écran, dite ici une fois (phrase de renvoi, comme après la carte), ou, après « Plus
+   * tard », la phrase de « Plus tard ». Lue au montage seulement.
+   */
+  depuisPresentation?: FinPresentation;
 }
 
 /**
@@ -63,10 +71,15 @@ export default function Aujourdhui({
   onOuvrirMonObjectif,
   onOuvrirVictoires,
   accuse,
+  depuisPresentation,
 }: AujourdhuiProps) {
   const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
-  const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(null);
+  const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(() =>
+    depuisPresentation !== undefined && depuisPresentation !== 'plus-tard' ? depuisPresentation : null,
+  );
+  /** « Plus tard » sur le dernier écran de la présentation : sa phrase se dit une fois, ici. */
+  const [plusTardDit] = useState(() => depuisPresentation === 'plus-tard');
   const due = carteObjectifDue(etat, jour);
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
 
@@ -134,6 +147,11 @@ export default function Aujourdhui({
       </div>
       {/* L'objectif : la carte tant qu'elle est due, puis, quand sa règle le dit, une seule carte de suivi. */}
       <div className={styles.objectif}>
+        {plusTardDit && !due && etat.objectif === null && (
+          <p className={styles.plusTard} role="status">
+            {PHRASE_PLUS_TARD}
+          </p>
+        )}
         {due ? (
           <ChoixObjectif
             etat={etat}

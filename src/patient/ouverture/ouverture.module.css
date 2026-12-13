@@ -1,0 +1,175 @@
+/*
+ * Présentation de l'app (P12/S14/T1) — forme arrêtée sur `design/maquettes/premier-lancement.html`,
+ * planche 1 B, planche 2 A (`docs/patient/premier-lancement.md` §G.1). Même geste que les dossiers
+ * de Comprendre. Jetons de l'app seulement (`src/styles/tokens.css`) ; cibles ≥ 44 px
+ * (`--target-min`) ; aucune animation.
+ */
+
+.ecran {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 20px calc(96px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* --- en tête : « Sans filtre », le compteur, et « Fermer » une fois rouverte ----------------- */
+
+.tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--target-min);
+}
+
+.teteDroite {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compte {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fermer {
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 4px;
+  background: none;
+  border: none;
+  color: var(--color-nav);
+  font: 600 15px 'Work Sans', sans-serif;
+  cursor: pointer;
+}
+
+/* --- un écran : esquisse, titre, texte --------------------------------------------------------- */
+
+.esquisse {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+}
+
+.titre {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.titre:focus {
+  outline: none;
+}
+
+.titre:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 4px;
+}
+
+.sousTitre {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.texte p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.espace {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.numero {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--color-nav);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Les deux gestes d'Aujourd'hui, dessinés (écran 2) : la forme des boutons de l'accueil, inertes. */
+.gestes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.geste {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 14px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pastille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+}
+
+.vigilance {
+  background: var(--color-vigilance-soft);
+  color: var(--color-vigilance);
+}
+
+/* --- les deux boutons, fixes en bas (comme les dossiers) --------------------------------------- */
+
+.navBas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 18px 20px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--color-bg) 30%);
+}
+
+.navBasInterieur {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.navBasInterieur :global(.btn) {
+  min-width: 120px;
+}
