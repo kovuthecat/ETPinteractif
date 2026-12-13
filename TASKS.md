@@ -11,10 +11,10 @@ Historique des tâches faites : `git log` + `plans/<chantier>/index.md` (statut 
 **Entrée dans un plan** (statut dans l'`index.md` du plan, pas ici) : `- T-ID — titre · → plans/<chantier>/S<k>.md`.
 Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le navigateur in-app (N1).
 
-## Revues des plans P1 à P12 — backlog déplacé (toujours à faire) → 
-- P11 et P12 (clos 2026-12-13) : défauts restants de la revue des outils, **contenus à trancher et textes à relire par Thibault**, contrôles de source, écrans à rejouer après fusion dans ,  dû sur 
+## Revues des plans P1 à P12 — backlog déplacé (toujours à faire) → `docs/backlog-revues.md`
+- P11 et P12 (clos 2026-12-13) : défauts restants de la revue des outils, **contenus à trancher et textes à relire par Thibault**, contrôles de source, écrans à rejouer après fusion dans `main`, `/purge-contexte` dû sur `PROJECT_MAP.md`
 - P4 et P5 : numéro d'aide 3114 à décider, textes de présentation à trancher, maquette L3, N1 non fait, mineurs
-- P6 à P10 : mineurs (P7 : aussi N1 non joués et textes « à revalider ») — aussi 
+- P6 à P10 : mineurs (P7 : aussi N1 non joués et textes « à revalider ») — aussi `docs/patient/VALIDATION.md`
 - P1 à P3 : 12 tâches (focus visible, doublons, stockage patient, textes des tests, mineurs)
 
 ## Backlog — contenu à fournir par Thibault (non bloquant)
