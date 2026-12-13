@@ -50,7 +50,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Les envies de fumer au réveil sont fréquentes. Un patch met du temps à agir : il ne répond pas à une envie qui arrive dès le lever. Des formes à action rapide existent, et c'est une question à poser à votre pharmacien ou à votre médecin. Un patch porté la nuit sert aussi à cela : ne pas se réveiller en manque.",
     renvois: [{ type: 'section', id: 'associer' }],
-    illustration: 'essai',
+    illustration: 'envies-matin',
   },
   {
     id: 'fiche-envies-soir',
@@ -62,6 +62,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'section', id: 'associer' },
       { type: 'outil', id: 'outil-vague-4d' },
     ],
+    illustration: 'envies-soir',
   },
   {
     id: 'fiche-situations',
@@ -73,6 +74,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-si-alors' },
       { type: 'outil', id: 'outil-routine' },
     ],
+    illustration: 'situations',
   },
   {
     id: 'fiche-sommeil',
@@ -84,6 +86,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'section', id: 'observer' },
       { type: 'section', id: 'ajuster' },
     ],
+    illustration: 'sommeil',
   },
   {
     id: 'fiche-apres-cigarette',
@@ -95,6 +98,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-faux-pas' },
       { type: 'section', id: 'dans-le-temps' },
     ],
+    illustration: 'apres-cigarette',
   },
   {
     id: 'fiche-faire-le-point',
@@ -103,6 +107,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Un pharmacien ou un médecin peut faire le point quand l'envie de fumer ne cède pas, quand des signes gênants durent, ou dès qu'un doute apparaît sur la façon d'utiliser ses substituts. Ce n'est pas un échec : un traitement s'ajuste souvent en cours de route.",
     renvois: [{ type: 'section', id: 'limites' }],
+    illustration: 'faire-le-point',
   },
   {
     id: 'fiche-confiance',
@@ -111,6 +116,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Douter fait partie du chemin, et beaucoup de personnes y passent. Une confiance fragile se soutient avec un plan précis : décider à l'avance quoi faire dans chaque moment difficile, sous la forme « si… alors… ».",
     renvois: [{ type: 'outil', id: 'outil-si-alors' }],
+    illustration: 'confiance',
   },
 ];
 

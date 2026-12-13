@@ -3,25 +3,29 @@
   "session": "P12/S11",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "b38a886112252bbdb38ebf5478013a9a6af0a86393753a3bd44904e83c6a5b04",
+  "empreinte": "38ef8485b2a3ba6eca4a7b7f75c24828b38aee49d2db1afc985d65e0e7e3d2d4",
   "nonSuivis": [
-    "src/patient/illustrations/illustrations.module.css",
-    "src/patient/illustrations/index.tsx",
-    "src/patient/illustrations/rendu.test.tsx"
+    "src/patient/illustrations/apresCigarette.tsx",
+    "src/patient/illustrations/confiance.tsx",
+    "src/patient/illustrations/enviesMatin.tsx",
+    "src/patient/illustrations/enviesSoir.tsx",
+    "src/patient/illustrations/faireLePoint.tsx",
+    "src/patient/illustrations/situations.tsx",
+    "src/patient/illustrations/sommeil.tsx"
   ],
-  "date": "2026-12-13T13:58:33.380Z",
+  "date": "2026-12-13T14:04:39.485Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 12496
+      "dureeMs": 10980
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 9905
+      "dureeMs": 11388
     }
   ]
 }

@@ -62,7 +62,8 @@ function listeFiches(): string {
 /** Le bouton de la ligne dont le titre est `titre`, dans la liste rendue. */
 function ligne(html: string, titre: string): string {
   const lignes = html.split('<li>').slice(1);
-  const trouvee = lignes.find((l) => l.includes(`>${titre}<`));
+  const echappe = titre.replace(/'/g, '&#x27;');
+  const trouvee = lignes.find((l) => l.includes(`>${echappe}<`));
   expect(trouvee, titre).toBeDefined();
   return trouvee!;
 }
@@ -141,6 +142,35 @@ describe('la liste « Les fiches »', () => {
     expect(cssIllustrations).toMatch(/\.vignette \{[^}]*width: 44px;[^}]*height: 44px;/);
     expect(lireFichier('../substituts/PatientSubstituts.module.css')).toMatch(/\.sectionCard \{[^}]*min-height: var\(--target-min\);/);
     expect(lireFichier('../../styles/tokens.css')).toMatch(/--target-min: 44px;/);
+  });
+});
+
+describe('les sept fiches illustrées (R5)', () => {
+  it('chaque fiche de FICHES porte un identifiant présent au registre', () => {
+    expect(FICHES.length).toBeGreaterThan(0);
+    for (const fiche of FICHES) {
+      expect(fiche.illustration, `${fiche.id} : sans illustration`).toBeDefined();
+      expect(illustrationPatientConnue(fiche.illustration!), `${fiche.id} : ${fiche.illustration} absent du registre`).toBe(true);
+    }
+  });
+
+  it('un dessin par fiche, jamais le même pour deux fiches', () => {
+    const dessins = FICHES.map((f) => ILLUSTRATIONS_PATIENT[f.illustration!].Dessin);
+    expect(new Set(dessins).size).toBe(FICHES.length);
+    const rendus = FICHES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
+    expect(new Set(rendus).size).toBe(FICHES.length);
+  });
+
+  it('chaque écran de fiche montre son dessin, et chaque ligne de la liste sa vignette', () => {
+    const liste = listeFiches();
+    for (const fiche of FICHES) {
+      expect(ecranFiche(fiche.id), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
+      expect(ligne(liste, fiche.titre), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
+    }
+  });
+
+  it('l’illustration d’essai de T1 a quitté le registre', () => {
+    expect(illustrationPatientConnue('essai')).toBe(false);
   });
 });
 

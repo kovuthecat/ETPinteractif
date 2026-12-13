@@ -1,5 +1,12 @@
 import type { ReactElement } from 'react';
+import { DESSIN_APRES_CIGARETTE } from './apresCigarette';
+import { DESSIN_CONFIANCE } from './confiance';
+import { DESSIN_ENVIES_MATIN } from './enviesMatin';
+import { DESSIN_ENVIES_SOIR } from './enviesSoir';
+import { DESSIN_FAIRE_LE_POINT } from './faireLePoint';
 import styles from './illustrations.module.css';
+import { DESSIN_SITUATIONS } from './situations';
+import { DESSIN_SOMMEIL } from './sommeil';
 
 /**
  * Les illustrations de l'app patient hors dossiers (plan P12, S11 : les fiches du compagnon ; S12 :
@@ -25,19 +32,16 @@ export interface DessinPatient {
   vignette: string;
 }
 
-// --- Illustration d'essai (T1) : prouve le câblage avant les vrais dessins -------------------------
-
-function Essai({ vue }: { vue: string }) {
-  return (
-    <svg viewBox={vue} aria-hidden="true" focusable="false">
-      <rect className={styles.cFond} width="320" height="196" />
-      <circle className={styles.cOr} cx="160" cy="98" r="40" />
-    </svg>
-  );
-}
-
+/** Un fichier par dessin, nommé comme la fiche ou la section (convention des dossiers). */
 const TABLE = {
-  essai: { Dessin: Essai, vignette: '110 48 100 100' },
+  // Les sept fiches du compagnon (S11).
+  'envies-matin': DESSIN_ENVIES_MATIN,
+  'envies-soir': DESSIN_ENVIES_SOIR,
+  situations: DESSIN_SITUATIONS,
+  sommeil: DESSIN_SOMMEIL,
+  'apres-cigarette': DESSIN_APRES_CIGARETTE,
+  'faire-le-point': DESSIN_FAIRE_LE_POINT,
+  confiance: DESSIN_CONFIANCE,
 } satisfies Record<string, DessinPatient>;
 
 /** Identifiant d'une illustration de la table. */
