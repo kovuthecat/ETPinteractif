@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compagnons redessinés</title>
-<meta name="claude:search" content="Maquette de vingt compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et deux lieux, chacun en cinq stades de croissance. On coche ceux à garder, on répond à deux questions et on copie ses choix. Planches de dessins en aplats, comparaison avant et après des plantes, aperçu sur téléphone.">
+<meta name="claude:search" content="Maquette de vingt-quatre compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et six lieux, chacun en cinq stades de croissance. On coche ceux à garder, on répond à deux questions et on copie ses choix. Planches de dessins en aplats, comparaison avant et après des plantes, aperçu sur téléphone.">
 <style>
 /* Mêmes jetons que les autres maquettes du dépôt (design/maquettes/compagnon.html). Page claire, un seul thème.
    Mise en page : une colonne de planches blanches ; chaque planche = un tableau compagnon × stade. */
@@ -90,7 +90,7 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
 <main>
   <header class="intro">
     <h1>Compagnons redessinés</h1>
-    <p class="lede">Vingt compagnons au lieu de six : six par famille, chacun en cinq stades, et une quatrième famille proposée, les lieux. Les six existants sont redessinés, quatorze sont nouveaux.</p>
+    <p class="lede">Vingt-quatre compagnons au lieu de six : quatre familles de six, chacun en cinq stades. Les six existants sont redessinés, dix-huit sont nouveaux, dont une quatrième famille, les lieux.</p>
     <p class="note">Ce qui change dans le dessin : toujours des aplats sans contour ni dégradé, mais chaque teinte reçoit une ombre et un reflet, et chaque compagnon a sa propre palette (avant : trois teintes partagées par famille). Rien n'est encore changé dans l'app : cette page sert à choisir. Cochez les compagnons à garder, répondez aux deux questions, puis « Copier mes choix » en bas de page.</p>
   </header>
 
@@ -106,7 +106,7 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
   <section class="planche" aria-labelledby="t5">
     <p class="num" id="num-tel"></p>
     <h2 id="t5">L'écran de choix, sur téléphone</h2>
-    <p class="note">À 360 px de large, trois compagnons par rangée. Avec tout coché, l'écran de choix fait vingt cases et demande de défiler : c'est le revers d'un grand choix. Cet aperçu suit vos cases : un compagnon décoché disparaît. Le cadre bleu montre un compagnon choisi.</p>
+    <p class="note">À 360 px de large, trois compagnons par rangée. Avec tout coché, l'écran de choix fait vingt-quatre cases et demande de défiler : c'est le revers d'un grand choix. Cet aperçu suit vos cases : un compagnon décoché disparaît. Le cadre bleu montre un compagnon choisi.</p>
     <div class="stades" role="group" aria-label="Stade montré dans l'aperçu">
       <span>Stade montré :</span>
       <span id="boutons-stade"></span>
@@ -131,7 +131,7 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
       <label class="option"><input type="radio" name="q-accessoires" id="q-acc-a" value="A — accessoires posés à côté, communs à la famille" checked>
         <span>Des objets posés à côté du compagnon, communs à la famille <span class="reco">recommandé</span><small>Un seul dessin par objet, juste à tous les stades. Revers : moins personnel qu'une écharpe portée, et les accessoires actuels des êtres vivants sont à remplacer.</small></span></label>
       <label class="option"><input type="radio" name="q-accessoires" id="q-acc-b" value="B — accessoires portés, redessinés pour chaque compagnon">
-        <span>Des accessoires portés, redessinés pour chaque compagnon<small>Plus attachant. Revers : trois accessoires × vingt compagnons à dessiner et à vérifier, et certains n'ont pas de sens partout (une écharpe sur un cristal).</small></span></label>
+        <span>Des accessoires portés, redessinés pour chaque compagnon<small>Plus attachant. Revers : trois accessoires × vingt-quatre compagnons à dessiner et à vérifier, et certains n'ont pas de sens partout (une écharpe sur un cristal).</small></span></label>
     </fieldset>
     <p class="note">Sans question : les six compagnons existants gardent leur identifiant. Une personne qui a déjà choisi « la pousse » ou « l'oiseau » retrouve le sien, redessiné, au même stade. Les « pétales » deviennent « la rosace ».</p>
   </section>
@@ -438,18 +438,6 @@ const DESSINS = (() => {
     return ombre(22) + pad + e(13, 36, 3.4, 7, F2, -40) + e(51, 36, 3.4, 7, F2, 40) + autour(32, 55, 1, corps(true, false)) + p + c(52.5, 49, 1.4, '#f6c453') + etoile(9, 18, 2.4, '#f6c453') + etoile(55, 14, 3, '#f6c453');
   }
 
-  function escargot(st) {
-    const C1 = '#f3d9a4', C2 = '#dcb878', S1 = '#e58a6a', S2 = '#c96b4f', S3 = '#f6b89b';
-    const r = [7, 10, 13, 15.5, 17.5][st - 1], cx = 37, cy = 51.5 - r, h = [5, 7, 9, 10, 11][st - 1];
-    const coquille = c(cx + 0.8, cy + 1.2, r, S2) + c(cx, cy, r, S1) + (st > 1 ? c(cx + r * 0.1, cy + r * 0.1, r * 0.7, S2) : '') + (st > 2 ? c(cx + r * 0.17, cy + r * 0.17, r * 0.46, S1) : '') +
-      (st > 3 ? c(cx + r * 0.22, cy + r * 0.22, r * 0.24, S2) : '') + e(cx - r * 0.45, cy - r * 0.55, r * 0.26, r * 0.13, S3, -35) +
-      (st === 5 ? [20, 65, 110, 155, 200, 245, 290, 335].map((a) => g(`rotate(${a} ${cx} ${cy})`, c(cx, cy - r * 0.85, 0.9, '#fbe3a0'))).join('') : '');
-    const corps = f('M7 56.5C5 51.5 8 49.5 13 50.5L52 50.5C57 51 59.5 54 59 56.5C58.6 58.4 57 58.6 55 58.6H10C8.4 58.6 7.4 57.9 7 56.5Z', C1) + f('M7 56.5C7.4 57.9 8.4 58.6 10 58.6H55C57 58.6 58.6 58.4 59 56.5C56 57.4 10 57.4 7 56.5Z', C2);
-    const tete = s(`M12.5 ${44 - 0}L${11 - st * 0.3} ${44 - h}M18 43.6L${19.5 + st * 0.3} ${43.6 - h}`, C2, 1.6) + c(11 - st * 0.3, 44 - h, 1.9, ENCRE) + c(19.5 + st * 0.3, 43.6 - h, 1.9, ENCRE) +
-      c(11.6 - st * 0.3, 43.4 - h, 0.6, '#fff') + c(20.1 + st * 0.3, 43 - h, 0.6, '#fff') +
-      f('M8 54C6 47 9 41.5 15 41.5C21 41.5 23.5 46 23 51L24 56H9Z', C1) + joues(11.5, 19.5, 49.5) + (st === 5 ? f('M13 48.4Q15.5 51.6 18 48.4Z', ENCRE) : sourire(15.5, 48.6, 2.2));
-    return ombre(25) + (st >= 4 ? feuille(50, 58, 60, 11, 4, V2, V3) : '') + coquille + corps + tete + (st === 5 ? etoile(55, 22, 2.6, '#f6c453') + etoile(8, 24, 1.8, '#f6c453') : '');
-  }
 
   function bambou(st) {
     const B1 = '#9ccb6b', B2 = '#6fae57', N = '#4f8f4a';
@@ -521,21 +509,6 @@ const DESSINS = (() => {
 
   /* Lieux : une quatrième famille proposée. */
   const pre = e(32, 57, 28, 4.6, '#8fc46a') + e(32, 56.2, 27, 3.8, '#a9d382');
-  function cabane(st) {
-    const M1 = '#ecd0a6', M2 = '#d4b185', BO = '#8a5f43', T1 = '#e2674f', T2 = '#c24f3b', PL = '#c99a6a';
-    const plancher = `<rect x="13" y="50.5" width="38" height="4" rx="1.2" fill="${PL}"/>` + f('M13 53H51V54Q51 54.5 50 54.5H14Q13 54.5 13 54Z', BO, 'opacity=".5"');
-    const murs = `<rect x="16" y="30" width="32" height="21" fill="${M1}"/><rect x="40" y="30" width="8" height="21" fill="${M2}"/>` + s('M16 37H48M16 44H48', M2, 0.9);
-    const toit = f('M10.5 31.5L32 12.5L53.5 31.5Z', T1) + f('M32 12.5L53.5 31.5H40Z', T2) + s('M19 27.5H45M24.5 22.5H39.5', T2, 0.9, 'opacity=".7"');
-    const porte = f('M27.5 51V40.5Q27.5 37 32 37Q36.5 37 36.5 40.5V51Z', BO) + c(34.6, 45, 0.8, '#f6c453');
-    const fenetre = (x, allumee) => `<rect x="${x}" y="35.5" width="6.4" height="6.4" rx="1" fill="${allumee ? '#f6c453' : '#bcd8e6'}"/>` + s(`M${x + 3.2} 35.5V41.9M${x} 38.7H${x + 6.4}`, '#fff6ea', 0.9);
-    const fleur = (x, y, col) => s(`M${x} ${y + 5}V${y}`, V1, 1.1) + c(x, y, 2, col) + c(x, y, 0.8, '#fbe19c');
-    if (st === 1) return pre + plancher + s('M17 50.5V37M47 50.5V41', BO, 2.2) + g('rotate(-8 34 46)', `<rect x="24" y="44.5" width="18" height="2.4" rx="0.8" fill="${M2}"/><rect x="26" y="41.8" width="18" height="2.4" rx="0.8" fill="${M1}"/>`);
-    if (st === 2) return pre + plancher + murs + `<rect x="27.5" y="38" width="9" height="13" fill="#fff6ea" opacity=".6"/>` + s('M16 30V26M48 30V26', BO, 2.2);
-    if (st === 3) return pre + plancher + murs + toit + porte;
-    if (st === 4) return pre + plancher + murs + toit + porte + fenetre(19, false) + fenetre(39, false) + herbe(8, 56.5, 0.9) + herbe(56.5, 56.5, 0.8);
-    return pre + c(8, 47, 5.2, V1) + c(11.5, 50, 4.4, '#5fae68') + c(7, 49.6, 3, '#8fcb7a') + plancher + murs + toit + porte + fenetre(19, true) + fenetre(39, true) +
-      s('M32 12.5V4.5', BO, 1.3) + f('M32.6 4.6L40 6.8L32.6 9.2Z', '#5b8fd9') + fleur(54, 50, '#ee88a9') + fleur(57.5, 52, '#f6c453') + fleur(50.5, 52.4, '#b592e0') + e(26, 57, 3, 1.1, '#dcd3c2') + e(33, 58.4, 3.4, 1.1, '#dcd3c2');
-  }
 
   function phare(st) {
     const E1 = '#a9d3e0', E2 = '#c6e4ec', RO = '#9d96ad', RD = '#857d97', BL = '#f6ead8', RG = '#e2674f', BO = '#5a4034';
@@ -556,6 +529,120 @@ const DESSINS = (() => {
       s('M9 30q2.4 -2.6 4.6 0q2.2 -2.6 4.6 0', BO, 1.2) + etoile(54, 30, 2.2, '#f6c453');
   }
 
+  /* ───────── Ajouts du 3e tour ───────── */
+  const rect = (x, y, w, h, col, rx = 0, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${col}" ${x2}/>`;
+  const OR = '#f6c453', PIERRE = '#ddd0bd', PIERRE2 = '#c2b39f', BOIS = '#8a5f43';
+  const merLieu = e(32, 56.5, 28.5, 5, '#a9d3e0') + e(32, 55.8, 27.5, 4.2, '#c6e4ec') + s('M8 57q4 1.3 8 0M47 58q4 1.3 8 0', '#eaf6f9', 1);
+  const fleurette = (x, y, col) => s(`M${x} ${y + 5}V${y}`, V1, 1.1) + c(x, y, 2, col) + c(x, y, 0.8, '#fbe19c');
+
+  function herisson(st) {
+    const H1 = '#8a5f43', H2 = '#b08660', CR = '#f3d9a4', CR2 = '#dcb878';
+    const piquants = (cx, cy, rx, ry, a0, a1, pas) => {
+      let p = '', q = '';
+      for (let a = a0; a <= a1; a += pas) {
+        const P = (ang, k) => `${(cx + rx * k * Math.cos((ang * Math.PI) / 180)).toFixed(1)} ${(cy + ry * k * Math.sin((ang * Math.PI) / 180)).toFixed(1)}`;
+        p += f(`M${P(a - pas * 0.62, 0.97)}L${P(a, 1.2)}L${P(a + pas * 0.62, 0.97)}Z`, H1);
+        q += f(`M${P(a + pas / 2 - 5, 0.6)}L${P(a + pas / 2, 0.8)}L${P(a + pas / 2 + 5, 0.6)}Z`, H2) + f(`M${P(a - 6, 0.3)}L${P(a, 0.48)}L${P(a + 6, 0.3)}Z`, H2);
+      }
+      return p + '|' + q;
+    };
+    if (st <= 2) {
+      const [p, q] = piquants(33, 38, 16.5, 16.5, 0, 345, 15).split('|');
+      const tete = st === 1
+        ? e(24, 47, 8, 5.6, CR, -18) + yeuxClos(21.5, 27.5, 46, 1.7) + c(17, 49.6, 1.5, ENCRE)
+        : e(13, 54.6, 3.6, 1.9, CR2) + e(27, 57, 3.6, 1.9, CR2) + f('M27 53C16 55 8 50 5.5 44.5C11 40 19 37.5 26 39C30 44 30 49 27 53Z', CR) + c(22.5, 39.5, 3, H2) + joues(13.5, 21, 48.5) + yeux(13.5, 20.5, 45, 1.7) + c(6, 44.8, 1.7, ENCRE) + sourire(11.5, 49.6, 1.8);
+      return ombre(20) + p + c(33, 38, 16.5, H1) + q + tete;
+    }
+    const [p, q] = piquants(36, 54, 20, 23, 192, 348, 15.6).split('|');
+    const dos = (st >= 4 ? feuille(40, 30, 28, 11, 4.4, V2, V3) : '') +
+      (st === 5 ? c(27.5, 27.5, 5, '#ee7f66') + c(26, 26, 1.5, '#f7ab95') + s('M27.5 23V20.5', BOIS, 1.2) + feuille(27.5, 21.5, 60, 4.5, 1.8, V2, V3) +
+        [0, 72, 144, 216, 288].map((a, k) => g(`rotate(${a} 50 37)`, e(50, 34.6, 1.8, 2.5, k % 2 ? '#f9b9cb' : '#f27ea0'))).join('') + c(50, 37, 1.4, OR) : '');
+    return ombre(24) + p + f('M16 54A20 23 0 0 1 56 54Z', H1) + q + dos + e(23, 55.6, 3.8, 1.9, CR2) + e(46, 55.6, 3.8, 1.9, CR2) +
+      f('M25 54.5C13 55.5 6 51.5 3.5 46.5C9 42 17 39 25 40C29.5 45 29 50.5 25 54.5Z', CR) + c(22, 40.5, 3.2, H2) + c(22, 40.8, 1.6, CR2) + joues(13, 20, 50) +
+      (st === 5 ? yeuxRieurs(12.5, 19.5, 46.5, 1.8) + f('M9 50.2Q11.5 53.4 14 50.2Z', ENCRE) : yeux(12.5, 19.5, 46.2, 1.7) + sourire(11, 50.6, 1.8)) + c(4, 46.8, 1.8, ENCRE) +
+      (st === 5 ? etoile(8, 22, 2.4, OR) + etoile(57, 20, 1.8, OR) : '');
+  }
+
+  function moulin(st) {
+    const T1 = '#e2674f', T2 = '#c24f3b', hw = (y) => 6.6 + (4.6 * (y - 26)) / 29;
+    const tour = (haut) => f(`M${32 - hw(55)} 55L${32 - hw(haut)} ${haut}H${32 + hw(haut)}L${32 + hw(55)} 55Z`, PIERRE) + f(`M${32 + hw(55) * 0.3} 55L${32 + hw(haut) * 0.3} ${haut}H${32 + hw(haut)}L${32 + hw(55)} 55Z`, PIERRE2) +
+      s(`M${32 - hw(48)} 48H${32 - 1}M${32 - 3} 41H${32 + hw(41) * 0.3}`, PIERRE2, 0.9);
+    const porte = f('M29.4 55V49.4Q29.4 46.8 32 46.8Q34.6 46.8 34.6 49.4V55Z', BOIS);
+    const coiffe = f('M24.4 26.8Q24.4 15 32 15Q39.6 15 39.6 26.8Z', T1) + f('M32 15Q39.6 15 39.6 26.8H35Q36 19.5 32 15Z', T2);
+    const aile = (ang, toile) => g(`rotate(${ang} 32 23)`, s('M32 23V2.5', BOIS, 1.3) + (toile ? rect(32.9, 3.6, 6, 14.6, '#efdcbd', 0.8) + s('M32.9 8.4H38.9M32.9 13.2H38.9', '#d4b98f', 0.8) : s('M32 4.4H38M32 10.6H38M32 16.8H38M38 4.4V16.8', BOIS, 0.9)));
+    const ailes = (toile, n) => [20, 110, 200, 290].slice(0, n).map((a) => aile(a, toile)).join('') + c(32, 23, 1.9, BOIS);
+    const fen = (allumee) => rect(30.2, 34, 3.6, 4.6, allumee ? OR : '#bcd8e6', 1.6);
+    if (st === 1) return pre + tour(44) + porte + s(`M${32 - hw(44) - 1.5} 44V38.5M${32 + hw(44) + 1.5} 44V38.5`, BOIS, 1.2);
+    if (st === 2) return pre + tour(26.5) + porte + fen(false);
+    if (st === 3) return pre + tour(26.5) + porte + fen(false) + coiffe + c(32, 23, 1.9, BOIS);
+    if (st === 4) return pre + herbe(9, 56.5, 0.9) + tour(26.5) + porte + fen(false) + coiffe + ailes(false, 4);
+    return pre + tour(26.5) + porte + fen(true) + coiffe + ailes(true, 4) + fleurette(51, 50.5, '#ee88a9') + fleurette(55, 52.4, OR) + fleurette(10, 51.5, '#b592e0') + fleurette(14, 53, '#ee7f66') + etoile(55, 12, 2.2, OR);
+  }
+
+  function pont(st) {
+    const riviere = e(32, 54.5, 29, 6.4, '#a9d3e0') + e(32, 53.8, 28, 5.6, '#c6e4ec') + s('M17 56q3 1.2 6 0M40 57q3 1.2 6 0', '#eaf6f9', 1);
+    const rives = f('M0.5 58V46Q5 42.5 9.5 47.5Q11.5 53 7 58Z', '#8fc46a') + f('M63.5 58V46Q59 42.5 54.5 47.5Q52.5 53 57 58Z', '#8fc46a') + f('M0.5 51V46Q5 42.5 9.5 47.5Q5 46 0.5 51Z', '#a9d382') + f('M63.5 51V46Q59 42.5 54.5 47.5Q59 46 63.5 51Z', '#a9d382');
+    const corps = 'M5 35H59V51H54.5V47A9.25 9.25 0 0 0 36 47V51H28V47A9.25 9.25 0 0 0 9.5 47V51H5Z';
+    const moitie = 'M5 35H36V51H28V47A9.25 9.25 0 0 0 9.5 47V51H5Z';
+    const joints = s('M5 39.5H59M14 35V39.5M24 35V39.5M32 39.5V44M40 35V39.5M50 35V39.5', PIERRE2, 0.8);
+    const parapet = rect(4, 31, 56, 4.2, PIERRE2, 1.2) + s('M10 31V35M18 31V35M26 31V35M38 31V35M46 31V35M54 31V35', PIERRE, 0.9);
+    const lampe = (x, on) => s(`M${x} 31V22.5`, '#5a4034', 1.3) + c(x, 21, 2.4, on ? OR : '#cfe3ee') + (on ? c(x, 21, 4.4, OR, 'opacity=".28"') : '');
+    if (st === 1) return riviere + rives + rect(5, 42, 4.5, 9, PIERRE, 0.6) + rect(54.5, 42, 4.5, 9, PIERRE, 0.6) + rect(28, 45, 8, 6, PIERRE, 0.6) + rect(28, 45, 8, 1.6, PIERRE2) + s('M29.5 45V40M34.5 45V40', BOIS, 1.1);
+    if (st === 2) return riviere + rives + rect(54.5, 40, 4.5, 11, PIERRE, 0.6) + f(moitie, PIERRE) + s('M5 39.5H36M14 35V39.5M24 35V39.5', PIERRE2, 0.8) + s('M37.5 35V30M44 37H52', BOIS, 1.1);
+    if (st === 3) return riviere + rives + f(corps, PIERRE) + joints;
+    if (st === 4) return riviere + rives + f(corps, PIERRE) + joints + parapet + lampe(12, false) + lampe(52, false);
+    return riviere + rives + f(corps, PIERRE) + joints + parapet + lampe(12, true) + lampe(52, true) +
+      f('M40.5 53H50L48.2 55.6H42.3Z', '#ee7f66') + f('M45.4 52.6V46L49.6 52.6Z', '#fff6ea') + s('M45.2 53V45.6', BOIS, 0.8) + fleurette(3, 40.5, '#ee88a9') + fleurette(61, 40, OR) + etoile(32, 14, 2.6, OR) + etoile(22, 22, 1.6, OR);
+  }
+
+  function ile(st) {
+    const SA = '#f0d9a8', SA2 = '#dcc08a', TR = '#a67a58';
+    const rx = [13, 17, 20, 22, 23][st - 1];
+    const sable = e(32, 53.5, rx, 4.6, SA2) + e(32, 52.6, rx, 4, SA);
+    const butte = (w, h) => f(`M${32 - w} 52C${32 - w * 0.6} ${52 - h * 1.3} ${32 + w * 0.6} ${52 - h * 1.3} ${32 + w} 52Z`, '#8fc46a') + f(`M${32 - w * 0.7} 51C${32 - w * 0.4} ${52 - h} ${32 + w * 0.2} ${52 - h} ${32 + w * 0.4} 51Z`, '#a9d382');
+    const palmier = (x, y, h, pench, k = 1) => {
+      const tx = x + pench, ty = y - h;
+      return s(`M${x} ${y}Q${x + pench * 0.2} ${y - h * 0.6} ${tx} ${ty}`, TR, 2.4 * k) + [-112, -62, -14, 34, 84, 122].map((a, i) => feuille(tx, ty, a, (i % 2 ? 12 : 10.5) * k, 3.4 * k, i % 2 ? V2 : V1, i % 2 ? V3 : V2)).join('') + c(tx - 1.2 * k, ty + 1.2 * k, 1.5 * k, BOIS) + c(tx + 1.4 * k, ty + 1.6 * k, 1.5 * k, BOIS);
+    };
+    if (st === 1) return merLieu + sable + f('M27 51.5q3 -4 6 0Z', '#f7ab95') + s('M36.5 51.5V47', V1, 1.3) + feuille(36.5, 47.6, -50, 5, 2.2, V2, V3) + feuille(36.5, 47.6, 50, 5, 2.2, V2, V3);
+    if (st === 2) return merLieu + sable + butte(9, 5) + s('M32 48.5V39', TR, 1.8) + feuille(32, 40, -70, 8, 2.8, V2, V3) + feuille(32, 40, 60, 8, 2.8, V2, V3) + feuille(32, 39.5, -8, 8, 2.8, V1, V2);
+    if (st === 3) return merLieu + sable + butte(12, 6) + palmier(31, 48, 20, 3, 0.9) + e(43, 51.6, 2.6, 1.6, '#b9b3c6');
+    if (st === 4) return merLieu + sable + butte(14, 7) + palmier(38, 48.5, 17, 6, 0.8) + palmier(28, 47.5, 27, -3) + e(46.5, 52, 2.8, 1.7, '#b9b3c6') + fleurette(18, 47.5, '#ee88a9');
+    return merLieu + sable + butte(15, 7.5) + palmier(39.5, 48.5, 20, 7, 0.85) + palmier(27.5, 47.5, 31, -3, 1.08) + e(47.5, 52.2, 2.8, 1.7, '#b9b3c6') + fleurette(17, 47.5, '#ee88a9') + fleurette(21, 49, OR) +
+      c(54, 12, 4.6, OR) + c(52.8, 10.8, 1.4, '#fbe19c') + s('M6 26q2.2 -2.4 4.2 0q2 -2.4 4.2 0', '#5a4034', 1.1) + f('M5 57.5H13L11.6 59.8H6.6Z', '#ee7f66') + f('M9.2 57V51.6L12.6 57Z', '#fff6ea');
+  }
+
+  function montagne(st) {
+    const M1 = '#9aa9bd', M2 = '#7d8da3', M3 = '#bcc8d6';
+    const pts = [[13, 56], [25, 51], [19.5, 45], [31, 39.5], [26, 32.5], [34, 26], [30.5, 18.5], [32, 10.5]];
+    const n = [2, 4, 5, 7, 8][st - 1], fin = pts[n - 1];
+    const sapin = (x, y, k = 1) => s(`M${x} ${y}V${y - 3 * k}`, BOIS, 1.1) + f(`M${x - 3.4 * k} ${y - 2.4 * k}L${x} ${y - 9 * k}L${x + 3.4 * k} ${y - 2.4 * k}Z`, V1) + f(`M${x - 2.6 * k} ${y - 6 * k}L${x} ${y - 11.5 * k}L${x + 2.6 * k} ${y - 6 * k}Z`, V2);
+    const fanion = st === 5
+      ? s('M32 10.5V1.5', BOIS, 1.3) + f('M32.6 1.6L40.5 4L32.6 6.6Z', '#ee7f66')
+      : s(`M${fin[0]} ${fin[1]}V${fin[1] - 6}`, BOIS, 1.1) + f(`M${fin[0] + 0.5} ${fin[1] - 6}L${fin[0] + 5.2} ${fin[1] - 4.4}L${fin[0] + 0.5} ${fin[1] - 2.8}Z`, '#ee7f66');
+    return e(32, 57, 29, 3.6, '#8fc46a') + f('M1 57L15 31L29 57Z', M3) + f('M15 31L29 57H20Z', M1, 'opacity=".5"') + f('M4 57L32 10L60 57Z', M1) + f('M32 10L60 57H40Z', M2) +
+      f('M32 10L39.4 22.4L35.6 20.4L32 24.4L28.4 20.4L24.6 22.4Z', '#fff') + f('M32 10L39.4 22.4L35.6 20.4L32 24.4Z', '#e3ebf3') +
+      `<path d="M${pts.slice(0, n).map((p) => p.join(' ')).join('L')}" fill="none" stroke="#fff6ea" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 3.4"/>` +
+      sapin(52, 57.5, 0.95) + sapin(57, 58, 0.7) + sapin(7, 58, 0.8) + fanion + (st >= 4 ? c(53, 12, 4.4, OR) + c(51.8, 10.8, 1.3, '#fbe19c') : '') + (st === 5 ? etoile(17, 14, 2.4, OR) + etoile(45, 6, 1.6, OR) : '');
+  }
+
+  function chateau(st) {
+    const TB = '#5b8fd9', TB2 = '#4474bb';
+    const creneaux = (x, y, w, n, col = PIERRE) => { let p = ''; const pas = w / (2 * n - 1); for (let i = 0; i < n; i++) p += rect(x + i * 2 * pas, y - 3, pas, 3.4, col); return p; };
+    const mur = (h) => rect(14, 55 - h, 36, h, PIERRE) + rect(41, 55 - h, 9, h, PIERRE2, 0, 'opacity=".55"') + creneaux(14, 55 - h, 36, 6) + s(`M14 ${55 - h + 6}H50`, PIERRE2, 0.8);
+    const portail = (on) => f('M27 55V47Q27 42.5 32 42.5Q37 42.5 37 47V55Z', BOIS) + s('M32 43V55', '#6f4a33', 0.8) + (on ? c(30.4, 49.5, 0.7, OR) + c(33.6, 49.5, 0.7, OR) : '');
+    const tour = (x, toit, on) => rect(x, 28, 10, 27, PIERRE) + rect(x + 6.5, 28, 3.5, 27, PIERRE2, 0, 'opacity=".6"') + rect(x + 3.4, 35, 3.2, 5, on ? OR : '#8f8372', 1.6) +
+      (toit ? f(`M${x - 1.5} 28.5L${x + 5} 15L${x + 11.5} 28.5Z`, TB) + f(`M${x + 5} 15L${x + 11.5} 28.5H${x + 7}Z`, TB2) : creneaux(x, 28, 10, 3));
+    const donjon = rect(25, 20, 14, 18, PIERRE) + rect(34.5, 20, 4.5, 18, PIERRE2, 0, 'opacity=".6"') + rect(30.3, 26, 3.4, 5.4, OR, 1.7) + f('M23 20.5L32 6.5L41 20.5Z', TB) + f('M32 6.5L41 20.5H35Z', TB2) +
+      s('M32 6.5V0.8', BOIS, 1.2) + f('M32.6 0.9L39.5 2.8L32.6 4.8Z', '#ee7f66');
+    if (st === 1) return pre + rect(14, 48, 36, 7, PIERRE) + rect(14, 48, 36, 1.4, PIERRE2) + rect(18, 44.6, 7, 3.4, PIERRE) + rect(27, 44.6, 7, 3.4, PIERRE2) + s('M12 48V42M52 48V42', BOIS, 1.2);
+    if (st === 2) return pre + mur(17) + portail(false);
+    if (st === 3) return pre + tour(8, false, false) + mur(17) + portail(false);
+    if (st === 4) return pre + tour(8, true, false) + tour(46, true, false) + mur(17) + portail(false);
+    return pre + donjon + tour(8, true, true) + tour(46, true, true) + mur(17) + portail(true) + s('M13 15V10.5M51 15V10.5', BOIS, 1) + f('M13.5 10.6L18 12L13.5 13.4Z', OR) + f('M51.5 10.6L56 12L51.5 13.4Z', OR) +
+      fleurette(5, 52, '#ee88a9') + fleurette(59.5, 52.5, '#b592e0') + etoile(55, 4, 1.8, OR);
+  }
+
   const FAMILLES = [
     { id: 'vivant', nom: 'Êtres vivants', compagnons: [
       { id: 'vivant-1', nom: 'Le petit être', etat: 'redessiné', dessin: lutin },
@@ -563,7 +650,7 @@ const DESSINS = (() => {
       { id: 'vivant-3', nom: 'Le renard', etat: 'nouveau', dessin: renard },
       { id: 'vivant-4', nom: 'Le papillon', etat: 'nouveau', dessin: papillon },
       { id: 'vivant-5', nom: 'La grenouille', etat: 'nouveau', dessin: grenouille },
-      { id: 'vivant-6', nom: 'L’escargot', etat: 'nouveau', dessin: escargot } ] },
+      { id: 'vivant-6', nom: 'Le hérisson', etat: 'nouveau', dessin: herisson } ] },
     { id: 'plante', nom: 'Plantes', compagnons: [
       { id: 'plante-1', nom: 'La pousse fleurie', etat: 'redessiné', dessin: fleur },
       { id: 'plante-2', nom: 'L’arbre', etat: 'redessiné', dessin: arbre },
@@ -579,8 +666,12 @@ const DESSINS = (() => {
       { id: 'abstrait-5', nom: 'L’arc-en-ciel', etat: 'nouveau', dessin: arcEnCiel },
       { id: 'abstrait-6', nom: 'La mosaïque', etat: 'nouveau', dessin: mosaique } ] },
     { id: 'lieu', nom: 'Lieux', compagnons: [
-      { id: 'lieu-1', nom: 'La cabane', etat: 'nouveau', dessin: cabane },
-      { id: 'lieu-2', nom: 'Le phare', etat: 'nouveau', dessin: phare } ] },
+      { id: 'lieu-1', nom: 'Le phare', etat: 'nouveau', dessin: phare },
+      { id: 'lieu-2', nom: 'Le moulin', etat: 'nouveau', dessin: moulin },
+      { id: 'lieu-3', nom: 'Le pont', etat: 'nouveau', dessin: pont },
+      { id: 'lieu-4', nom: 'L’île', etat: 'nouveau', dessin: ile },
+      { id: 'lieu-5', nom: 'La montagne', etat: 'nouveau', dessin: montagne },
+      { id: 'lieu-6', nom: 'Le château', etat: 'nouveau', dessin: chateau } ] },
   ];
   return { FAMILLES };
 })();
@@ -611,8 +702,8 @@ const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 4
       `<div class="qui" data-ligne="${cp.id}"><strong>${cp.nom}</strong><span class="badge ${cp.etat === 'nouveau' ? 'nouveau' : ''}">${cp.etat}</span>` +
       `<label class="coche"><input type="checkbox" id="garder-${cp.id}" data-garder="${cp.id}" checked> Garder</label></div>` +
       [1, 2, 3, 4, 5].map((st) => `<div class="case" data-ligne="${cp.id}">${svg(fam.id, cp.dessin(st), `${cp.nom}, stade ${st}`)}</div>`).join('')).join('');
-    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 2}</p><h2 id="tf${k}">${fam.nom} : ${fam.compagnons.length === 2 ? 'une nouvelle famille ?' : 'six compagnons'}</h2>` +
-      `<p class="note">${fam.id === 'lieu' ? 'Une quatrième famille, proposée : un lieu qui se construit, image de ce que la personne a bâti par ses gestes. Deux dessins pour juger l’idée ; si elle vous plaît, je la complète à six. Décochez les deux pour l’écarter. Aucune fumée de cheminée sur la cabane, exprès.' : 'Tous sont cochés d’avance. Décochez ceux qui vous plaisent moins : l’aperçu téléphone plus bas montre la longueur de l’écran de choix.'}</p>` +
+    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 2}</p><h2 id="tf${k}">${fam.nom} : ${fam.id === 'lieu' ? 'une nouvelle famille' : 'six compagnons'}</h2>` +
+      `<p class="note">${fam.id === 'lieu' ? 'Une quatrième famille : un lieu qui se construit, image de ce que la personne a bâti par ses gestes. Les lieux ne bougent pas (pas d’animation passive pour l’instant). Décochez ceux qui vous plaisent moins.' : 'Tous sont cochés d’avance. Décochez ceux qui vous plaisent moins : l’aperçu téléphone plus bas montre la longueur de l’écran de choix.'}</p>` +
       `<div class="defile"><div class="grille">${entetes}${lignes}</div></div></section>`;
   }).join('');
 
