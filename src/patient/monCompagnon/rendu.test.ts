@@ -17,7 +17,9 @@ import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/
 import { COMPAGNONS, FAMILLES, IDS_COMPAGNONS, type Famille, type IdCompagnon } from './catalogue';
 import { TITRES_FAMILLES } from './ChoixCompagnon';
 import mouvements from './dessins/mouvements.module.css';
+import ChoixDetail from './ChoixDetail';
 import EcranCompagnon from './EcranCompagnon';
+import { detailsProposes, STADE_MAX } from './regles';
 import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from './etat';
 
 const JOUR = new Date(2026, 11, 11, 10, 0);
@@ -322,6 +324,46 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
     // Une option n'est pas (encore) « votre compagnon » : son libellé dit le compagnon et ses détails.
     expect(html).toContain('aria-label="une pousse fleurie, un ruban noué"');
     expect(html).not.toContain(IMAGE);
+    expect(html).not.toMatch(CHIFFRE_NIVEAU);
+  });
+});
+
+describe('Un lieu — en tête d\'Aujourd\'hui, dans Mon parcours, et le choix d\'un détail', () => {
+  it('en tête d\'Aujourd\'hui : le lieu choisi, animé, au stade 3, un seul dessin, sans chiffre de niveau', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'lieu-1' }));
+    const html = accueil();
+    expect(html).toContain('data-id="lieu-1" data-famille="lieu"');
+    expect(html).toContain('aria-label="Votre compagnon, un phare"');
+    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
+    const classes = classesDesDessins(html);
+    expect(classes).toHaveLength(1);
+    expect(classes[0]).toContain(mouvements.anime);
+    expect(html).not.toContain('data-carte-compagnon');
+  });
+
+  it('dans Mon parcours : le lieu dans la carte du niveau, points masqués compris, sans chiffre de niveau', () => {
+    aujourdhui();
+    simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'lieu-6' }));
+    const html = parcours();
+    expect(html).toContain('data-id="lieu-6" data-famille="lieu"');
+    expect(html).toContain('aria-label="Votre compagnon, un voilier"');
+    expect(html).toContain('Changer de compagnon');
+    expect(html).not.toMatch(CHIFFRE_NIVEAU);
+  });
+
+  it('le choix d\'un détail pour un lieu : trois options sous-titrées de leur sorte, le lieu au stade 5, immobile', () => {
+    const proposes = detailsProposes(6, []);
+    const html = renderToStaticMarkup(createElement(ChoixDetail, { id: 'lieu-3', choisis: [], proposes, onChoisir: rien }));
+    expect(proposes).toHaveLength(3);
+    expect(html.match(/<button\b/g)).toHaveLength(3);
+    // Trois sous-titres, un par sorte, dans l'ordre proposé.
+    const sousTitres = [...html.matchAll(/<span class="[^"]*sorte[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]);
+    expect(sousTitres).toEqual(['Couleur', 'Accessoire', 'Décor']);
+    expect(html.match(new RegExp(`data-id="lieu-3" data-famille="lieu" data-stade="${STADE_MAX}"`, 'g'))).toHaveLength(3);
+    for (const c of classesDesDessins(html)) expect(c).not.toContain(mouvements.anime);
+    // Un détail est posé dans chaque option : le libellé de l'option dit « un pont » et son détail.
+    expect(html.match(/aria-label="un pont, /g)).toHaveLength(3);
     expect(html).not.toMatch(CHIFFRE_NIVEAU);
   });
 });
