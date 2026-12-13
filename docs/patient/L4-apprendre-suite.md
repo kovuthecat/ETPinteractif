@@ -1,25 +1,22 @@
 # Comprendre, suite — doc d'autorité des trois dossiers neufs : prise de poids, vapoteuse, méthodes dites alternatives
 
-> **Statut : à relire (G1).** Aucun texte de ce doc n'est validé. Rien ne part au code avant ta
-> relecture clinique : S16 (premier dossier) et S17 (les deux autres) recopient ces mots, mot pour
-> mot, une fois tes réponses intégrées.
+> **Statut : validé (G1, 2026-12-13).** Thibault a relu le doc et l'a validé tel qu'il est : les
+> 23 écrans (A1 à A8, B1 à B8, C1 à C7) et les 12 questions de quiz (A-1 à C-4), en propre, plus un
+> écran A0 et une phrase de B8 réécrite d'après ses réponses ; ses dix réponses aux arbitrages sont
+> reportées à leur place et listées en fin de doc (« Décisions tranchées »). S16 (premier dossier)
+> et S17 (les deux autres) recopient ces mots, mot pour mot — **sauf ce qui est sous « En attente »**,
+> juste en dessous, qui ne se code pas.
 >
-> Rédigé le 2026-12-13 (plan P12, session S13). Étape 4 du circuit `recherche-preuve-etp` : la source
-> brute est déposée (P12/S8), ce doc la cite.
+> Rédigé le 2026-12-13 (plan P12, session S13) ; relecture intégrée le 2026-12-13 (P12, S16). Étape 4
+> du circuit `recherche-preuve-etp` : la source brute est déposée (P12/S8), ce doc la cite.
 >
-> **Ce que tu as à rendre à cette relecture** :
-> 1. l'exactitude et le ton de chaque écran (sections A, B, C) ;
-> 2. **les douze questions de quiz, en propre** (même section que leur dossier) — en L4, les quiz
->    n'avaient pas reçu de réponse propre et sont restés « non relus » ;
-> 3. une réponse à chacun des **dix arbitrages** numérotés en fin de doc.
->
-> **Les trois dossiers, dans l'ordre de la liste de Comprendre** (proposé, arbitrage n° 2) : après les
+> **Les trois dossiers, dans l'ordre de la liste de Comprendre** (tranché, n° 2 a) : après les
 > quatre dossiers existants, qui ne bougent pas —
-> 5. **« Et le poids ? »** (A, huit écrans) ;
+> 5. **« Et le poids ? »** (A, huit écrans, plus l'écran A0 pour « je diminue ») ;
 > 6. **« La vapoteuse pour arrêter »** (B, huit écrans) ;
 > 7. **« Hypnose, acupuncture et autres »** (C, sept écrans).
 > C'est l'ordre de ta décision du 2026-12-13 (`docs/patient/comprendre-enrichi.md`, « Sujets
-> retenus »). Titres et vignettes : proposés, arbitrage n° 1.
+> retenus »). Titres et vignettes : tranchés, n° 1 a.
 >
 > **Sources** :
 > - **Rapports OpenEvidence** (bruts, non retouchés, posés le 2026-12-13, P12/S8) :
@@ -47,8 +44,8 @@
 > « Messages : formulations soutenues, à éviter, chiffres affichables » (Q2, Q3 : leurs tableaux de
 > chiffres, « Q2 chiffres », « Q3 chiffres ») ; « D1 p. 39 (AE) » = HAS 2014, page 39, accord
 > d'experts. **Les sources françaises priment sur les rapports quand elles divergent** (convention de
-> L4) ; la seule divergence qui touche un écran (vapoteuse, B3) est posée en arbitrage (n° 4) au lieu
-> d'être tranchée. Une phrase marquée **« preuve à compléter »** s'appuie sur un document français que
+> L4) ; la seule divergence qui touche un écran (vapoteuse, B3) a été posée en arbitrage au lieu
+> d'être tranchée par la convention, et Thibault l'a tranchée (n° 4 a : les deux). Une phrase marquée **« preuve à compléter »** s'appuie sur un document français que
 > le rapport résume mais qui n'a pas été relevé au navigateur : elle attend ce relevé avant d'être
 > codée. **Aucune phrase d'écran n'est « sans source ».**
 >
@@ -62,13 +59,36 @@
 - **Ce que ça change pour toi** : Comprendre passera de quatre à sept dossiers ; la personne y
   trouvera ce que l'app ne disait nulle part — le poids à l'arrêt, la vapoteuse, l'hypnose et
   l'acupuncture —, chaque fois écran par écran puis en quatre questions.
-- **Ce que tu verras en relisant** : 23 écrans et 12 questions, chaque phrase avec sa source en
-  regard ; deux phrases marquées « preuve à compléter » (repères nationaux de nutrition, non relevés
-  au navigateur) ; dix arbitrages, dont un qui compte plus que les autres : sur l'efficacité de la
-  vapoteuse, les études récentes et les avis français ne disent pas la même chose (n° 4).
+- **Ce qui est validé** : 23 écrans et 12 questions, chaque phrase avec sa source en regard, plus
+  l'écran A0 (« je diminue ») ; sur l'efficacité de la vapoteuse, B3 dit les études récentes et la
+  position française, dans cet ordre (n° 4 a). Restent en attente deux phrases « preuve à compléter »
+  (repères nationaux de nutrition, non relevés au navigateur) et les trois liens vers un outil, dont
+  la mécanique n'existe pas encore (voir « En attente »).
 - **Ce que je ne fais pas** : aucun chiffre de risque, aucune dose ni marque, aucun mot « grossesse »
   à l'écran (le contrôle des dossiers le refuse, et c'est une catégorie de personne) ; ce qui relève
   d'un avis individuel renvoie à un professionnel et au lien de sécurité déjà en place.
+
+## En attente — ne se code pas
+
+Ce que la relecture du 2026-12-13 laisse ouvert, avec ce que chaque point bloque. **Rien ici ne se
+tranche par défaut ; un élément en attente ne se code pas.** Aucun dossier entier n'est en attente.
+
+1. **Deux phrases « preuve à compléter »** — A5, phrase 3 (« Les repères habituels suffisent : … ») et
+   A6, phrase 3 (« Le repère national : au moins 30 minutes d'activité par jour. »). Validées dans
+   leurs mots, elles attendent le relevé au navigateur des repères de `mangerbouger.fr` (§E, point 1 ;
+   aucune requête posée, chaque recherche attend ton accord). **Bloque** : ces deux phrases dans le
+   dossier « Et le poids ? » (S16/T2). Le reste de A5 et de A6 n'en dépend pas.
+2. **Les liens vers un outil** — A3 → « Occuper les mains et la bouche », A6 → « Bouger 10 minutes »,
+   C5 → « Surfer sur l'envie » : retenus (n° 6 a). Le type des dossiers ne connaît que `securite` et
+   `frise` (`CibleLien`) ; il faut l'étendre, ainsi que le lecteur (`LecteurDossier.tsx`) et
+   l'ouverture des liens dans `PatientApp.tsx` — mécanique que le plan P12 exclut (S16, « Hors
+   périmètre » : aucun changement du lecteur ni de la navigation). Le libellé du bouton n'est pas
+   écrit dans ce doc. **Bloque** : les liens de A3 et A6 (S16/T2) et de C5 (S17) ; pas le texte de
+   ces écrans.
+3. **Les règles « Pour vous » et « À lire aujourd'hui »** pour les trois dossiers neufs : retenues
+   (n° 9 b), à écrire, avec leur propre relecture G1 (comme la table du §I de `L4-apprendre.md`).
+   Hors du plan P12 (S16, « Hors périmètre ») : à inscrire au backlog (`TASKS.md`). **Bloque** :
+   aucune session de P12 — sans elles, les dossiers neufs se trouvent par la liste de Comprendre.
 
 ## Ce qui manque, dit d'emblée
 
@@ -110,8 +130,8 @@ Les règles du §0 de `L4-apprendre.md` valent ici telles quelles ; celles qui j
   personne ; le lien les porte sans que le dossier les nomme (même choix qu'en L4, écran B7).
 - **Les trois objectifs** : chaque écran dit s'il vaut pour « je prépare un arrêt », « je diminue »,
   « j'ai arrêté ». Ici, tous les écrans valent pour les trois : ils parlent de l'arrêt, que la
-  personne qui diminue lit comme un arrêt à venir. La question d'un écran propre à « je diminue » est
-  l'arbitrage n° 8.
+  personne qui diminue lit comme un arrêt à venir. Seule exception : le dossier « Et le poids ? »
+  s'ouvre, pour « je diminue » seulement, sur un écran propre, A0 (n° 8 b, sur le modèle de L4 F0).
 
 **Contrôle fait à la main** (étape 3 du plan) : chaque phrase d'écran, chaque énoncé, chaque choix et
 chaque retour ci-dessous a été passé au crible des `INTERDITS` de `src/content/tabac/controleTextes.ts`
@@ -122,16 +142,17 @@ pour le cœur » ; pas de « un échec personnel » (étiquette) ; pas de « vou
 (promesse de traitement) ; pas de « votre traitement », « vos envies » (tournure d'observation) ; pas
 de « grossesse » ni « enceinte » ; aucun pourcentage (le « 16 % » de Tabac Info Service s'écrit
 « environ une sur six ») ; aucune durée en « N à M jours, semaines ou mois » ; « 4 à 5 kilos » et
-« 30 minutes » passent les motifs, mais ce sont des chiffres : arbitrage n° 3.
+« 30 minutes » passent les motifs, mais ce sont des chiffres : retenus (n° 3 a). Repassés au même
+crible à l'intégration de la relecture : l'écran A0 et la phrase 1 de B8 réécrite (n° 5 b).
 
 ---
 
-## A. Dossier 5 — « Et le poids ? »   (titre proposé, arbitrage n° 1)
+## A. Dossier 5 — « Et le poids ? »   (titre tranché, n° 1 a)
 
-Vignette proposée : une assiette et une chaussure de marche posées côte à côte, la chaussure qui se
+Vignette : une assiette et une chaussure de marche posées côte à côte, la chaussure qui se
 balance doucement (repas réguliers, bouger ; pas de balance ni de mètre ruban, qui fixent l'attention
-sur le chiffre). Identifiants proposés : dossier `prise-de-poids`, vignette `pdp-vignette`, écrans
-`p1` à `p8`, illustrations `pdp-p1` à `pdp-p8`.
+sur le chiffre). Identifiants : dossier `prise-de-poids`, vignette `pdp-vignette`, écrans
+`p0` (A0, « je diminue » seulement) et `p1` à `p8`, illustrations `pdp-p0` à `pdp-p8`.
 
 ### Ce que disent les sources
 
@@ -180,11 +201,23 @@ liste déjà l'insuline et les médicaments à signaler. **Aucun seuil de prise 
 **Transpositions** (Q1 §1, §5) : essais encadrés, fumeurs quotidiens demandeurs d'aide, hors de
 France ; « je diminue » non étudié (Q1, dernier paragraphe).
 
-### Les écrans — à relire (G1)
+### Les écrans — texte validé (G1 du 2026-12-13)
+
+**A0 — Si vous diminuez** (montré seulement à « je diminue », avant A1 ; n° 8 b)
+- « Ce dossier parle du poids à l'arrêt complet du tabac. » [Q1, dernier paragraphe]
+- « Quand on diminue, les études ne disent pas ce qui se passe pour le poids. » [Q1, dernier
+  paragraphe]
+- *Titre* : celui de L4 F0, repris mot pour mot (titre validé, même rôle : la décision n° 8 b
+  prend F0 pour modèle).
+- *Illustration* : aucune idée écrite à la relecture ; dans le style du dossier, sans balance ni
+  chiffre (piste : l'assiette et la chaussure de la vignette, vues de loin, comme F0 reprend de loin
+  le dessin d'un autre écran).
+- *Objectifs* : « je diminue » seulement. Pour elle, le dossier compte neuf écrans, un de plus que la
+  limite de huit : revers assumé de la décision n° 8 b.
 
 **A1 — Fréquente, pas obligatoire**
 - « La plupart des personnes prennent un peu de poids après l'arrêt, mais pas toutes : environ une
-  sur six en perd. » [Q1 messages, « Fréquence du gain » ; Q1 §1 [1] ; S1-a] — chiffre : arbitrage n° 3.
+  sur six en perd. » [Q1 messages, « Fréquence du gain » ; Q1 §1 [1] ; S1-a] — chiffre retenu (n° 3 a).
 - « D'une personne à l'autre, les différences sont grandes. » [Q1 §2 [4] ; Q1 messages, « Variabilité »]
 - « Personne ne peut prévoir à l'avance ce qui se passera pour vous. » [Q1 §8 (l'app « ne peut ni
   prédire un gain individuel ») ; Q1 messages (« Vous allez prendre 5 kg » à éviter)]
@@ -194,7 +227,7 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
 
 **A2 — Combien, et quand**
 - « En moyenne, on prend environ 4 à 5 kilos la première année, surtout pendant les trois premiers
-  mois. » [Q1 §2 [1] ; Q1 messages, « Ampleur et délai » ; S1-a] — chiffre : arbitrage n° 3.
+  mois. » [Q1 §2 [1] ; Q1 messages, « Ampleur et délai » ; S1-a] — chiffre retenu (n° 3 a).
 - « Ensuite, la prise de poids ralentit nettement. » [Q1 §2 [1][4]]
 - « Une minorité prend nettement plus : dans ce cas, mieux vaut en parler à un médecin. » [Q1 messages,
   « Variabilité » (« à relier à “parlez-en à un soignant” ») ; Q1 §1 [1, 4]]
@@ -211,7 +244,7 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
 - *Illustration* : une main qui cherchait une cigarette se tend vers un bol ; le bol s'efface et laisse
   la place à un verre d'eau.
 - *Lien* : vers l'outil « Occuper les mains et la bouche » (`outil-mains-bouche`) — **cible neuve**,
-  arbitrage n° 6.
+  retenue (n° 6 a) ; **en attente** (point 2) : la mécanique n'existe pas encore.
 - *Objectifs* : les trois.
 
 **A4 — La faim du manque, et les substituts**
@@ -232,8 +265,8 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
   prix. » [Q1 synthèse ; Q1 §5 [5] (ACC, « maintenir, ne pas prendre »)]
 - « Les repères habituels suffisent : plus de fruits, de légumes et de légumes secs, moins de boissons
   sucrées et de produits gras ou sucrés. » [Q1 §7 (repères nationaux 2019) ; S1-b et S1-c renvoient à
-  `mangerbouger.fr`] — **preuve à compléter** : les repères ne sont pas relevés au navigateur sur
-  `mangerbouger.fr` ; la phrase en reprend le résumé du rapport.
+  `mangerbouger.fr`] — **preuve à compléter**, **en attente** (point 1) : les repères ne sont pas
+  relevés au navigateur sur `mangerbouger.fr` ; la phrase en reprend le résumé du rapport.
 - *Illustration* : deux plateaux ; sur l'un s'empilent cigarette et régime (une balance, un carnet de
   calories) et il penche ; on retire le régime, il se redresse, une assiette ordinaire à côté.
 - *Objectifs* : les trois.
@@ -244,11 +277,12 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
 - « Cela pourrait aussi limiter un peu la prise de poids sur le long terme. » [Q1 §5 [4] (certitude
   faible)]
 - « Le repère national : au moins 30 minutes d'activité par jour. » [Q1 §7 ;
-  Q1 messages (« repère national général », affichable)] — **preuve à compléter** (même raison qu'A5) ;
-  chiffre : arbitrage n° 3.
+  Q1 messages (« repère national général », affichable)] — **preuve à compléter** (même raison qu'A5),
+  **en attente** (point 1) ; chiffre retenu (n° 3 a).
 - *Illustration* : une silhouette marche d'un pas régulier sur un chemin qui défile ; de petites
   flammes d'envie s'éteignent une à une sur son passage.
-- *Lien* : vers l'outil « Bouger 10 minutes » (`outil-bouger`) — **cible neuve**, arbitrage n° 6.
+- *Lien* : vers l'outil « Bouger 10 minutes » (`outil-bouger`) — **cible neuve**, retenue (n° 6 a) ;
+  **en attente** (point 2).
 - *Objectifs* : les trois.
 
 **A7 — Le poids et la santé**
@@ -270,13 +304,13 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
 - « Si votre poids vous inquiète beaucoup, ou si vous sautez souvent des repas pour le contrôler,
   parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service
   au 39 89. » [Q1 §8 [8, 25] ; Q1 messages, « Orientation » ; S1-b ; liste de `RENVOI_ARRET`] —
-  formulation du repérage : arbitrage n° 7.
+  formulation du repérage tranchée (n° 7 a).
 - *Illustration* : une porte s'entrouvre sur un cabinet ; un combiné de téléphone affiche « 39 89 ».
 - *Lien* : **lien de sécurité** (cible `securite`, existante ; libellé « Quand demander conseil avant
-  d'ajuster seul. ») — arbitrage n° 6, point (c).
+  d'ajuster seul. ») — n° 6 (c), libellé actuel gardé.
 - *Objectifs* : les trois.
 
-### Le quiz — à relire (G1)
+### Le quiz — texte validé (G1 du 2026-12-13)
 
 **A-1** « Inès va arrêter de fumer et craint de grossir. Qu'est-ce qui est le plus juste ? »
 - ✔ « La plupart des personnes prennent un peu de poids, mais pas toutes. » → « Oui : les différences
@@ -307,7 +341,7 @@ plus probablement ? »
   signe de manque fréquent, pas une faute de sa part. » [Q1 §3 [5, 11] ; D1 p. 31]
 - « Le signe que l'arrêt n'est pas fait pour lui. » → « Pas tout à fait : cette faim est attendue au
   début. Il existe des aides contre le manque : un pharmacien ou un médecin peut conseiller. » [Q1 §3
-  [5, 11] ; L4, question 1.2, retour du choix 2 (même phrase, non encore validée)]
+  [5, 11] ; L4, question 1.2, retour du choix 2 (même phrase ; validée ici, G1 du 2026-12-13)]
 
 **A-4** « Même avec quelques kilos de plus, arrêter de fumer… »
 - ✔ « … protège nettement le cœur. » → « Oui : le bénéfice de l'arrêt l'emporte, même avec une prise
@@ -320,7 +354,7 @@ plus probablement ? »
 - Aucun chiffre de kilos mois par mois, aucun « 37 % » ni « 34 % » (modélisés), aucun « plus de
   10 kilos » isolé, aucun kcal ni pourcentage de dépense d'énergie, aucun « −0,5 kg » des substituts,
   aucun « 2 kg de moins » de l'activité physique, aucun HR ni RR (Q1 messages ; Q1 §2, §4, §5, §6).
-  Les seuls chiffres proposés à l'écran sont ceux de l'arbitrage n° 3.
+  Les seuls chiffres à l'écran sont ceux retenus par la décision n° 3 a (A1, A2, A6).
 - « Arrêter fait forcément grossir », « Vous ne grossirez pas », « Vous allez prendre 5 kilos »
   (Q1 messages).
 - « Le tabac brûle les graisses », « la nicotine active la graisse brune » (rongeur), et le « stockage
@@ -336,10 +370,10 @@ plus probablement ? »
 
 ---
 
-## B. Dossier 6 — « La vapoteuse pour arrêter »   (titre proposé, arbitrage n° 1)
+## B. Dossier 6 — « La vapoteuse pour arrêter »   (titre tranché, n° 1 a)
 
-Vignette proposée : une vapoteuse d'où monte une volute claire, à côté d'une cigarette éteinte dont la
-fumée grise s'est arrêtée. Identifiants proposés : dossier `vapoteuse`, vignette `vap-vignette`,
+Vignette : une vapoteuse d'où monte une volute claire, à côté d'une cigarette éteinte dont la
+fumée grise s'est arrêtée. Identifiants : dossier `vapoteuse`, vignette `vap-vignette`,
 écrans `v1` à `v8`, illustrations `vap-v1` à `vap-v8`.
 
 Ce dossier s'écrit **avant** la refonte de la fiche vapoteuse de « Mes substituts »
@@ -383,7 +417,7 @@ pas contredites ici.
   usage d'une durée limitée, une fois l'abstinence acquise (E26) ; Tabac Info Service : envisager
   ensuite l'arrêt de la vapoteuse (S2-a).
 
-**Divergence qui touche un écran** — l'efficacité (écran B3, arbitrage n° 4) :
+**Divergence qui touche un écran** — l'efficacité (écran B3, tranchée : n° 4 a) :
 - les avis français en vigueur ne la recommandent pas comme aide au sevrage : HAS 2014, « il n'est
   pas actuellement possible de recommander les cigarettes électroniques dans le sevrage tabagique »,
   mais pour un fumeur qui refuse les substituts, leur usage « ne doit pas être déconseillé » et doit
@@ -393,8 +427,8 @@ pas contredites ici.
 - les études récentes, dont la revue Cochrane 2026 (postérieure à ces deux avis), concluent à un
   avantage sur les substituts avec une certitude élevée (Q2 §1 [1]) ; Tabac Info Service la présente
   comme une aide possible (S2-a).
-Le texte écrit en B3 dit les deux (option recommandée) ; l'option « avis français seuls » est écrite
-à l'arbitrage, prête à remplacer.
+B3 dit les deux, dans cet ordre : les études, leur accompagnement, puis la position française
+(décision n° 4 a).
 
 **Ce qui relève d'un avis individuel** (Q2 §9) : grossesse (Tabac Info Service préfère les
 substituts, S2-a ; le HCSP déconseille la vapoteuse, D5 reco n° 3 ; un seul essai, Q2 §9 [8][33-34]) ;
@@ -404,7 +438,7 @@ refuse « grossesse » et « enceinte ») : renvoi général en B8, qui nomme la
 sécurité, dont la section porte la grossesse, l'allaitement, le problème cardiaque récent et les signes
 d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira le reste.
 
-### Les écrans — à relire (G1)
+### Les écrans — texte validé (G1 du 2026-12-13)
 
 **B1 — Pour qui**
 - « La vapoteuse s'adresse aux personnes qui fument et veulent arrêter. » [S2-a ; Q2 §7 [1]]
@@ -428,7 +462,7 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
   droite, une volute claire, avec quelques points seulement — jamais aucun.
 - *Objectifs* : les trois.
 
-**B3 — Ce qu'elle apporte pour arrêter**   (formulation : arbitrage n° 4)
+**B3 — Ce qu'elle apporte pour arrêter**   (formulation tranchée : n° 4 a)
 - « Dans les études, passer complètement à la vapoteuse a aidé plus de personnes à arrêter de fumer que
   les substituts nicotiniques. » [Q2 §1 [1][10] (« formulation soutenue »)]
 - « Les personnes de ces études étaient aussi accompagnées. » [Q2 « Transpositions » [1][6-8]]
@@ -484,16 +518,18 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
 
 **B8 — Se faire aider**
 - « Pour choisir le matériel et le dosage, ou si vous avez une maladie ou un traitement en cours,
-  demandez conseil avant de commencer. » [Q2 §4, §9 ; D1 p. 39 (AE, « stratégie d'arrêt avec
-  accompagnement ») ; D5, reco n° 9] — à qui demander : arbitrage n° 5.
+  demandez conseil avant de commencer, à un professionnel ou dans une boutique spécialisée. » [Q2 §4
+  (la boutique spécialisée, proposée par le rapport), §9 ; D1 p. 39 (AE, « stratégie d'arrêt avec
+  accompagnement ») ; D5, reco n° 9] — à qui demander : tranché (n° 5 b), fin de phrase dans les mots
+  de Thibault.
 - « Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un
   médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89. »
   [`RENVOI_ARRET`, mot pour mot (L3-aj G1 n° 8) ; Q2 §9]
 - *Illustration* : la même que L4 A7 (un chemin en montée, deux rampes de part et d'autre).
-- *Lien* : **lien de sécurité** (cible `securite`, existante) — arbitrage n° 6, point (c).
+- *Lien* : **lien de sécurité** (cible `securite`, existante) — n° 6 (c), libellé actuel gardé.
 - *Objectifs* : les trois (même phrase que L3 et L4 A7, déjà validée pour tous).
 
-### Le quiz — à relire (G1)
+### Le quiz — texte validé (G1 du 2026-12-13)
 
 **B-1** « À qui s'adresse la vapoteuse ? »
 - ✔ « Aux personnes qui fument et veulent arrêter. » → « Oui : pour qui ne fume pas, elle n'apporte
@@ -535,7 +571,7 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
 
 - Aucun chiffre d'efficacité, même en fréquence absolue (« 8 à 10 sur 100 contre 6 », que le rapport
   dit affichable avec une réserve) ; aucun RR, IC, OR ; ni « 90 % » ni « 95 % moins nocive » ; ni
-  « 80 % vapotent encore à un an » (Q2 chiffres). Proposé : arbitrage n° 3.
+  « 80 % vapotent encore à un an » (Q2 chiffres). Décision n° 3 a : aucun chiffre d'efficacité.
 - Aucune concentration en mg/mL, aucun plafond légal, aucun dosage chiffré, aucune marque, aucun
   arôme recommandé (Q2 §4 ; S2-a ; `controleTextes.ts`).
 - « La meilleure méthode pour arrêter », « on arrête à coup sûr », « pas besoin d'aide, la vapoteuse
@@ -555,11 +591,11 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
 
 ---
 
-## C. Dossier 7 — « Hypnose, acupuncture et autres »   (titre proposé, arbitrage n° 1)
+## C. Dossier 7 — « Hypnose, acupuncture et autres »   (titre tranché, n° 1 a)
 
-Vignette proposée : trois petits objets en aplats — une aiguille fine, une goutte, une spirale —
-devant une loupe qui passe lentement de l'un à l'autre (ce que les études regardent). Identifiants
-proposés : dossier `methodes-alternatives`, vignette `alt-vignette`, écrans `m1` à `m7`,
+Vignette : trois petits objets en aplats — une aiguille fine, une goutte, une spirale —
+devant une loupe qui passe lentement de l'un à l'autre (ce que les études regardent). Identifiants :
+dossier `methodes-alternatives`, vignette `alt-vignette`, écrans `m1` à `m7`,
 illustrations `alt-m1` à `alt-m7`.
 
 Sept écrans, un de plus que le plan de S2 : l'écran sur les huiles essentielles et les plantes (C4)
@@ -603,7 +639,7 @@ cite donc la HAS**, Tabac Info Service suffit au message. Aucune position de la 
 Coût : Tabac Info Service dit les séances en général non remboursées (S3-a) ; les substituts sont
 pour la plupart remboursés sur prescription (D6).
 
-### Les écrans — à relire (G1)
+### Les écrans — texte validé (G1 du 2026-12-13)
 
 **C1 — De quoi on parle**
 - « Hypnose, acupuncture, auriculothérapie, huiles essentielles : on les appelle méthodes « alternatives »
@@ -659,7 +695,8 @@ pour la plupart remboursés sur prescription (D6).
   physique », « Pleine conscience »]
 - *Illustration* : un chemin en montée avec deux rampes (le dessin de L4 A7) ; sur le bas-côté, une
   silhouette qui marche et une vague qui retombe.
-- *Lien* : vers l'outil « Surfer sur l'envie » (`outil-surfer`) — **cible neuve**, arbitrage n° 6.
+- *Lien* : vers l'outil « Surfer sur l'envie » (`outil-surfer`) — **cible neuve**, retenue (n° 6 a) ;
+  **en attente** (point 2).
 - *Objectifs* : les trois ; pour « je diminue », la première phrase parle de l'arrêt et reste vraie
   (réduire pour arrêter donne des taux d'arrêt proches de l'arrêt d'emblée, Q3 §7 [29]).
 
@@ -684,7 +721,7 @@ pour la plupart remboursés sur prescription (D6).
   enveloppe.
 - *Objectifs* : les trois.
 
-### Le quiz — à relire (G1)
+### Le quiz — texte validé (G1 du 2026-12-13)
 
 **C-1** « Que veut dire « l'efficacité de l'hypnose n'a pas été prouvée » ? »
 - ✔ « Les études ne permettent pas encore de conclure. » → « Oui : elles sont trop peu nombreuses ou
@@ -726,8 +763,8 @@ Qu'en penser ? »
 - Aucun chiffre : ni les RR non significatifs (hypnose 1,21, acupuncture 1,10, activité physique 1,08,
   méditation 1,88), ni les odds ratios, ni « 3 participants », ni « 60 % », ni les taux d'effets
   indésirables pour 10 000 séances, ni aucune concentration d'huile essentielle ou dose de complément
-  (Q3 chiffres). Le « 16 sur 100 contre 10 sur 100 » des substituts, que le rapport dit affichable :
-  arbitrage n° 3.
+  (Q3 chiffres). Ni le « 16 sur 100 contre 10 sur 100 » des substituts, que le rapport dit
+  affichable (décision n° 3 a).
 - « L'hypnose ne marche pas » ; « arrêter en une séance » (promesse) ; « l'acupuncture supprime le
   manque » ; « une graine sur l'oreille pour ne plus fumer » ; « méthode laser efficace à X % » ;
   « le poivre noir coupe l'envie de fumer » ; « la méditation fait arrêter de fumer » ; « le sport aide
@@ -741,17 +778,24 @@ Qu'en penser ? »
 
 ---
 
-## D. Ce que le code devra savoir (pour S16 et S17, sans rien trancher)
+## D. Ce que le code devra savoir (pour S16 et S17)
 
 - **Le contrôle de contenu ne change pas** : tous les textes ci-dessus ont été écrits pour passer
-  `controleTextes.ts` et `controleDossiers.ts` tels qu'ils sont (contrôle fait à la main, §0). Si ta
-  relecture réécrit une phrase, elle repasse au même crible.
+  `controleTextes.ts` et `controleDossiers.ts` tels qu'ils sont (contrôle fait à la main, §0) ; A0
+  et la phrase 1 de B8 réécrite y sont repassées.
+- **L'écran A0** est restreint à « je diminue » par le champ existant `pourObjectifs` (comme L4 F0) :
+  aucune mécanique neuve.
+- **Ce qui est « En attente » ne se code pas** : les deux phrases « preuve à compléter » (A5, A6 :
+  ces écrans se codent sans leur phrase 3 jusqu'au relevé) et les trois liens vers un outil.
 - **Sept tuiles au lieu de quatre** dans Comprendre, deux par rangée : la dernière rangée n'a qu'une
   tuile. L'écran de fin d'un dossier (« Les autres dossiers ») en listera six au lieu de trois
   (`L4-apprendre.md`, « Forme arrêtée » §4 et §6) — conséquence mécanique, à juger à l'écran (S18).
 - **Le lien de sécurité** part de A8 et B8 : cible existante, aucun changement de type.
 - **Les liens vers un outil** (A3, A6, C5) n'existent pas dans le type (`CibleLien` =
-  `'securite' | 'frise'`) : seulement si l'arbitrage n° 6 les retient.
+  `'securite' | 'frise'`) : retenus (n° 6 a), ils demandent d'étendre le type, le lecteur et
+  l'ouverture des liens de `PatientApp.tsx` — hors du plan P12 (« En attente », point 2).
+- **Les suggestions** (« Pour vous », « À lire aujourd'hui ») : règles neuves retenues (n° 9 b), à
+  écrire et à relire en G1 avant tout code — hors du plan P12 (« En attente », point 3).
 - **« Lu »** : la clé `etp.patient.dossiers` accueille les nouveaux identifiants sans migration
   (identifiant inconnu ignoré, `L4-apprendre.md` « Forme arrêtée » §5).
 
@@ -766,109 +810,82 @@ Qu'en penser ? »
 3. **Document HAS « Éviter la prise de poids au moment de l'arrêt »** (outil de Tabac Info Service
    listé par la HAS, S1-c) : non ouvert.
 4. **Une position française postérieure à 2021 sur la vapoteuse** (HAS en cours d'actualisation, note
-   de cadrage de 2023 ; HCSP) : non cherchée. Elle trancherait d'elle-même l'arbitrage n° 4.
+   de cadrage de 2023 ; HCSP) : non cherchée. Elle rouvrirait l'écran B3 (revers de la décision
+   n° 4 a).
 5. **Le dépliant « Que contient cet aérosol ? »** de Tabac Info Service (S2-a) : non ouvert.
 
 ---
 
-## Arbitrages
+## Décisions tranchées (G1, 2026-12-13)
 
-Dix choix, chacun avec ses options, ma recommandation **et son revers**. Aucun n'est tranché dans le
-texte : un écran qui en dépend est écrit dans l'option recommandée, et l'autre option est donnée ici,
-prête à le remplacer.
+Réponse de Thibault, reçue à la reprise de P12/S16 (`plans/P12/S16.question.md`, option 2) : le doc
+validé tel qu'il est — écrans A1 à A8, B1 à B8, C1 à C7 et quiz A-1 à C-4 validés tels quels —, avec
+ces choix : **1a · 2a · 3a · 4a · 5b · 6a · 7a · 8b · 9b · 10a**. Chaque réponse ci-dessous dit ce
+qu'elle écarte, son revers et où elle est reportée.
 
-1. **Titres et vignettes des trois dossiers.** Dans le ton des quatre existants (« Pourquoi c'est si
-   dur », « Un écart, et après ? ») :
-   - poids : (a) **« Et le poids ? »** ; (b) « La prise de poids à l'arrêt » ;
-   - vapoteuse : (a) **« La vapoteuse pour arrêter »** ; (b) « Vapoter pour arrêter de fumer » ;
-   - méthodes : (a) **« Hypnose, acupuncture et autres »** ; (b) « Les méthodes dites alternatives ».
-   Vignettes : celles décrites en tête des sections A, B, C. **Recommandation : (a) pour les trois** —
-   des mots que la personne emploie elle-même, compris sans explication. *Revers* : « Et le poids ? »
-   ne dit pas qu'il s'agit de l'arrêt (le contexte de l'app le dit) ; « Hypnose, acupuncture et
-   autres » met deux méthodes en avant et range les huiles essentielles dans « autres ».
+1. **Titres et vignettes — (a) pour les trois** : « Et le poids ? », « La vapoteuse pour arrêter »,
+   « Hypnose, acupuncture et autres » ; vignettes décrites en tête des sections A, B, C. Écarte « La
+   prise de poids à l'arrêt », « Vapoter pour arrêter de fumer », « Les méthodes dites
+   alternatives ». *Revers* : « Et le poids ? » ne dit pas qu'il s'agit de l'arrêt (le contexte de
+   l'app le dit) ; « Hypnose, acupuncture et autres » range les huiles essentielles dans « autres ».
+   → en-têtes A, B, C ; bandeau.
 
-2. **L'ordre dans la liste de Comprendre.** (a) **Les trois après les quatre existants**, dans l'ordre
-   de ta décision : poids, vapoteuse, méthodes ; (b) la vapoteuse juste après « Nicotine et fumée »
-   (dont elle prolonge l'écran B1), les deux autres en fin de liste. **Recommandation : (a)** — rien ne
-   bouge pour qui connaît déjà les quatre dossiers, et le registre (`DOSSIERS`) n'est qu'allongé.
-   *Revers* : la vapoteuse arrive en sixième position, loin du dossier qu'elle prolonge, alors que
-   c'est le sujet le plus demandé à Tabac Info Service des trois.
+2. **Ordre dans la liste de Comprendre — (a)** : les trois après les quatre existants, poids,
+   vapoteuse, méthodes ; le registre `DOSSIERS` n'est qu'allongé. Écarte la vapoteuse juste après
+   « Nicotine et fumée ». *Revers* : la vapoteuse arrive en sixième position, loin du dossier qu'elle
+   prolonge. → bandeau.
 
-3. **Les chiffres affichés.** L4 n'en affiche que trois, ceux que les rapports disaient affichables.
-   Ici, les rapports en disent affichables : « environ une sur six perd du poids », « 4 à 5 kilos en
-   moyenne », « les trois premiers mois », le repère « 30 minutes par jour » (Q1) ; « 8 à 10 sur 100
-   contre 6 » (Q2, avec réserve) ; « 16 sur 100 contre 10 » (Q3).
-   (a) **Les seuls chiffres du poids** (A1, A2) et le repère des 30 minutes (A6) ; aucun chiffre
-   d'efficacité dans les dossiers B et C ; (b) aucun chiffre du tout : A1 devient « …, mais pas toutes :
-   certaines en perdent même. », A2 « En moyenne, on prend quelques kilos, surtout pendant les premiers
-   mois. », A6 perd sa troisième phrase ; (c) tous les chiffres dits affichables, efficacité comprise.
-   **Recommandation : (a)** — pour le poids, le chiffre est la réponse même à la crainte (« combien ? »),
-   Tabac Info Service l'affiche déjà, et il ne touche à aucun risque. *Revers* : une moyenne s'entend
-   comme une prévision (« je vais prendre 5 kilos ») malgré A1 ; « une sur six » peut être lu comme une
-   promesse ; et deux chiffres de plus entrent dans une app qui en affichait trois.
+3. **Chiffres affichés — (a)** : les seuls chiffres du poids (A1 « environ une sur six », A2 « 4 à
+   5 kilos », « les trois premiers mois ») et le repère des 30 minutes (A6) ; aucun chiffre
+   d'efficacité dans B et C. Écarte « aucun chiffre » et « tous les chiffres affichables ». *Revers* :
+   une moyenne s'entend comme une prévision malgré A1 ; deux chiffres de plus dans une app qui en
+   affichait trois. Le repère des 30 minutes reste soumis à « En attente », point 1. → A1, A2, A6 ;
+   « Ce qui ne s'affiche pas » de A, B, C ; §0.
 
-4. **La vapoteuse : ce que l'écran B3 dit de son efficacité** (les avis français et les études
-   récentes divergent ; voir §B, « Divergence »).
-   (a) **Les deux, dans cet ordre** (texte écrit en B3) : les études, l'accompagnement des études, puis
-   la position française ; (b) **les avis français seuls** — B3 devient : « La vapoteuse n'est pas un
-   médicament, et les autorités de santé françaises ne la recommandent pas comme traitement pour
-   arrêter. » [D1 p. 39 (AE) ; D5 reco n° 1 ; S2-a] / « Pour une personne qui l'a choisie, elles
-   conseillent de l'utiliser avec un accompagnement, dans le but d'arrêter complètement de fumer. »
-   [D1 p. 39 (AE) ; D5 reco n° 9] ; (c) les études seules (la phrase 1 et la phrase 2 de B3).
-   **Recommandation : (a)** — c'est ce que la personne trouvera ailleurs dans les deux sens ; taire la
-   revue Cochrane 2026 (certitude élevée) ou taire la HAS et le HCSP serait inexact. *Revers* : l'app
-   affiche une préférence française (« d'abord les substituts ») à côté d'un résultat qui la nuance, ce
-   que la convention « les sources françaises priment » évite ailleurs ; et si la HAS actualise sa
-   recommandation, l'écran est à reprendre (point E 4).
+4. **Vapoteuse, efficacité (B3) — (a)** : les deux, dans cet ordre — les études, leur
+   accompagnement, puis la position française. Écarte « avis français seuls » et « études seules ».
+   *Revers* : une préférence française affichée à côté d'un résultat qui la nuance ; si la HAS
+   actualise sa recommandation, B3 est à reprendre (§E, point 4). → B3 ; §B, « Divergence » ;
+   bandeau (convention de citation).
 
-5. **La vapoteuse : à qui demander conseil pour le matériel et le dosage** (B8).
-   (a) **Les professionnels de la liste habituelle et le 39 89**, sans boutique (texte écrit) ;
-   (b) ajouter « une boutique spécialisée », comme le propose le rapport (Q2 §4). **Recommandation :
-   (a)** — l'app ne renvoie qu'à des soignants et à un service public. *Revers* : en France, c'est
-   souvent en boutique que l'on choisit son matériel, et la phrase peut paraître ignorer ce conseil
-   pratique ; un pharmacien ne vend pas de vapoteuse.
+5. **Vapoteuse, à qui demander conseil (B8) — (b)** : la boutique spécialisée est ajoutée. Phrase 1 de
+   B8, dans les mots de Thibault : « Pour choisir le matériel et le dosage, ou si vous avez une
+   maladie ou un traitement en cours, demandez conseil avant de commencer, à un professionnel ou dans
+   une boutique spécialisée. » Écarte la liste des seuls professionnels. *Revers* : l'app, qui ne
+   renvoyait qu'à des soignants et à un service public, nomme un commerce. Repassée au crible des
+   contrôles (§0) : rien ne la refuse. → B8.
 
-6. **Les liens d'un écran vers un outil ou un écran voisin.**
-   (a) **Une cible neuve « outil »** (`CibleLien` étendu, avec l'identifiant de l'outil), pour trois
-   liens : A3 → « Occuper les mains et la bouche », A6 → « Bouger 10 minutes », C5 → « Surfer sur
-   l'envie » ; (b) aucun lien vers un outil : A3, A6 et C5 restent sans lien ; (c) dans les deux cas,
-   **le lien de sécurité existant** part de A8 et B8 (sa section porte l'insuline, la grossesse, le
-   problème cardiaque récent, les signes d'urgence), avec son libellé actuel « Quand demander conseil
-   avant d'ajuster seul. ». **Recommandation : (a) et (c)** — l'outil est le geste que l'écran conseille,
-   à un toucher. *Revers* : (a) change le type et le lecteur des dossiers (S16 : un cas de plus à coder
-   et à tester), et ouvre une liste qu'il faudra tenir fermée ; (c) le libellé du lien parle d'« ajuster »,
-   ce qui vise les substituts plus que le poids ou la vapoteuse — un libellé propre serait une phrase
-   nouvelle, à valider.
+6. **Liens vers un outil — (a)** : une cible neuve « outil », pour A3 → « Occuper les mains et la
+   bouche », A6 → « Bouger 10 minutes », C5 → « Surfer sur l'envie ». Écarte « aucun lien vers un
+   outil ». *Revers* : le type et le lecteur des dossiers changent, et l'ouverture des liens de
+   `PatientApp.tsx` aussi — mécanique que le plan P12 exclut : **en attente** (point 2), les écrans se
+   codent sans ces liens jusque-là. Point (c), commun aux deux options (« dans les deux cas ») et porté
+   par A8 et B8, validés tels quels : le **lien de sécurité** existant part de A8 et B8, libellé actuel
+   « Quand demander conseil avant d'ajuster seul. » (revers : « ajuster » vise les substituts plus que
+   le poids ou la vapoteuse). → A3, A6, C5, A8, B8 ; §D ; « En attente », point 2.
 
-7. **Le poids : repérer une restriction alimentaire, sans diagnostiquer** (A8, seconde phrase).
-   (a) **« … ou si vous sautez souvent des repas pour le contrôler … »** (texte écrit) ; (b) la formule
-   complète du rapport, « … si vous sautez souvent des repas, vous faites vomir, … » (Q1 messages,
-   « Orientation ») ; (c) rien de précis : « Si votre poids vous inquiète beaucoup, parlez-en … ».
-   **Recommandation : (a)** — un signe que chacun peut reconnaître chez soi, sans mot qui choque sur un
-   écran grand public. *Revers* : les vomissements, que le rapport lie le plus fortement à « fumer pour
-   contrôler son poids » (Q1 §8 [8]), ne sont pas nommés : la personne concernée peut ne pas s'y
-   reconnaître.
+7. **Poids, repérer une restriction (A8) — (a)** : « … ou si vous sautez souvent des repas pour le
+   contrôler … ». Écarte la formule complète du rapport (vomissements) et la version sans précision.
+   *Revers* : les vomissements ne sont pas nommés ; la personne concernée peut ne pas s'y reconnaître.
+   → A8.
 
-8. **« Je diminue » : un écran propre en tête du dossier poids ?** (sur le modèle de L4 F0).
-   (a) **Aucun écran propre** : les huit écrans parlent de l'arrêt, que la personne qui diminue lit comme
-   à venir ; (b) un écran A0, montré à « je diminue » seulement : « Ce dossier parle du poids à l'arrêt
-   complet du tabac. » / « Quand on diminue, les études ne disent pas ce qui se passe pour le poids. »
-   [Q1, dernier paragraphe]. **Recommandation : (a)**. *Revers* : la personne qui diminue et voit son
-   poids bouger ne trouve aucune phrase pour elle ; et (b) porterait le dossier à neuf écrans pour elle,
-   au-dessus de la limite de huit.
+8. **« Je diminue », écran propre — (b)** : un écran A0, montré à « je diminue » seulement, avant A1 :
+   « Ce dossier parle du poids à l'arrêt complet du tabac. » / « Quand on diminue, les études ne disent
+   pas ce qui se passe pour le poids. » ; titre repris de L4 F0, son modèle (« Si vous diminuez »).
+   Écarte « aucun écran propre ». *Revers* : neuf écrans pour « je diminue », au-dessus de la limite de
+   huit. → A0 ; §0 ; §D ; en-tête de A (identifiants `p0`, `pdp-p0`).
 
-9. **Les suggestions « Pour vous » et la carte « À lire aujourd'hui ».** (a) **Aucune règle pour les
-   trois dossiers neufs** : ils sont dans la grille, lisibles par tous, jamais mis en avant ; (b) des
-   règles neuves (par exemple une réponse de test liée à la crainte du poids), qui passeraient par leur
-   propre relecture, comme la table du §I de L4. **Recommandation : (a)** — aucune entrée existante des
-   règles (`moteur.ts`, `regles.ts`) ne dit rien du poids, de la vapoteuse ou des méthodes alternatives,
-   et en créer une dirait quelque chose de la personne. *Revers* : ces trois dossiers ne sont jamais
-   proposés, seulement trouvés en faisant défiler Comprendre.
+9. **Suggestions « Pour vous » et « À lire aujourd'hui » — (b)** : des règles neuves pour les trois
+   dossiers, qui passeront par leur propre relecture G1 (comme la table du §I de `L4-apprendre.md`).
+   Écarte « aucune règle ». *Revers* : une règle dit quelque chose de la personne (une réponse de test
+   liée à la crainte du poids, par exemple) ; aucune entrée existante de `moteur.ts` ou `regles.ts` ne
+   parle de ces sujets. Hors du plan P12 : **en attente** (point 3), à inscrire au backlog. → §D ;
+   « En attente », point 3.
 
-10. **Les méthodes nommées dans le dossier C.** (a) **Les quatre de Tabac Info Service, plus le laser
-    (C3) et les compléments à base de plantes (C4)**, sourcés par le rapport Q3 (texte écrit) ; (b) les
-    quatre de Tabac Info Service seulement : C3 perd « et le laser » (titre « Acupuncture et
-    auriculothérapie »), C4 devient « Aucune étude ne permet de dire que les huiles essentielles aident
-    à arrêter. » et perd sa troisième phrase. **Recommandation : (a)** — les plantes portent le seul
-    risque d'interaction du dossier, et le laser est vendu avec des promesses chiffrées (Q3 §6). *Revers* :
-    deux sujets que la source française de référence ne traite pas, appuyés sur un rapport seul.
+10. **Méthodes nommées dans le dossier C — (a)** : les quatre de Tabac Info Service, plus le laser
+    (C3) et les compléments à base de plantes (C4). Écarte les quatre de Tabac Info Service seules.
+    *Revers* : deux sujets que la source française de référence ne traite pas, appuyés sur un rapport
+    seul. → C3, C4 (inchangés).
+
+**Restent ouverts, sans tranchage par défaut** : les deux « preuve à compléter » (A5, A6 ; « En
+attente », point 1), que la réponse laisse en attente comme l'option 2 le disait.
