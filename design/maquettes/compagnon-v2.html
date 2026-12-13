@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compagnons redessinés</title>
-<meta name="claude:search" content="Maquette de douze compagnons illustrés pour une application d'accompagnement : quatre êtres vivants, quatre plantes et quatre formes abstraites, chacun en cinq stades de croissance. On coche ceux à garder, on répond à deux questions et on copie ses choix. Planches de dessins en aplats, comparaison avant et après des plantes, aperçu sur téléphone.">
+<meta name="claude:search" content="Maquette de vingt compagnons illustrés pour une application d'accompagnement : six êtres vivants, six plantes, six formes abstraites et deux lieux, chacun en cinq stades de croissance. On coche ceux à garder, on répond à deux questions et on copie ses choix. Planches de dessins en aplats, comparaison avant et après des plantes, aperçu sur téléphone.">
 <style>
 /* Mêmes jetons que les autres maquettes du dépôt (design/maquettes/compagnon.html). Page claire, un seul thème.
    Mise en page : une colonne de planches blanches ; chaque planche = un tableau compagnon × stade. */
@@ -63,7 +63,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .telephone { width: 360px; max-width: 100%; align-self: center; border: 1px solid var(--line); border-radius: 26px; padding: 18px 14px; background: oklch(97% 0.015 75); display: flex; flex-direction: column; gap: 14px; }
 .telephone h3 { font-size: 20px; font-weight: 600; }
 .telephone .fam { font-size: 14px; color: var(--soft); margin-bottom: 6px; }
-.rang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rang .choix { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
 .rang .choix.pris { border: 2px solid var(--nav); padding: 5px; }
 .rang svg { width: 100%; height: auto; aspect-ratio: 1; display: block; overflow: visible; }
@@ -90,7 +90,7 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
 <main>
   <header class="intro">
     <h1>Compagnons redessinés</h1>
-    <p class="lede">Douze compagnons au lieu de six : quatre par famille, chacun en cinq stades. Les six existants sont redessinés, six sont nouveaux.</p>
+    <p class="lede">Vingt compagnons au lieu de six : six par famille, chacun en cinq stades, et une quatrième famille proposée, les lieux. Les six existants sont redessinés, quatorze sont nouveaux.</p>
     <p class="note">Ce qui change dans le dessin : toujours des aplats sans contour ni dégradé, mais chaque teinte reçoit une ombre et un reflet, et chaque compagnon a sa propre palette (avant : trois teintes partagées par famille). Rien n'est encore changé dans l'app : cette page sert à choisir. Cochez les compagnons à garder, répondez aux deux questions, puis « Copier mes choix » en bas de page.</p>
   </header>
 
@@ -104,9 +104,9 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
   <div id="familles"></div>
 
   <section class="planche" aria-labelledby="t5">
-    <p class="num">Planche 5</p>
+    <p class="num" id="num-tel"></p>
     <h2 id="t5">L'écran de choix, sur téléphone</h2>
-    <p class="note">À 360 px de large, quatre compagnons par rangée tiennent. Cet aperçu suit vos cases : un compagnon décoché disparaît. Le cadre bleu montre un compagnon choisi.</p>
+    <p class="note">À 360 px de large, trois compagnons par rangée. Avec tout coché, l'écran de choix fait vingt cases et demande de défiler : c'est le revers d'un grand choix. Cet aperçu suit vos cases : un compagnon décoché disparaît. Le cadre bleu montre un compagnon choisi.</p>
     <div class="stades" role="group" aria-label="Stade montré dans l'aperçu">
       <span>Stade montré :</span>
       <span id="boutons-stade"></span>
@@ -115,23 +115,23 @@ svg[data-famille="abstrait"] { transform-origin: 50% 52%; animation: pulse 3.4s 
   </section>
 
   <section class="planche" aria-labelledby="t6">
-    <p class="num">Planche 6</p>
+    <p class="num" id="num-q"></p>
     <h2 id="t6">Deux questions</h2>
     <fieldset class="question">
       <legend>1. Les premiers stades peuvent-ils être plus petits que les derniers ?</legend>
-      <p class="note">La règle du 12 décembre disait : même taille à chaque stade, seule la forme change. C'est elle qui donnait la graine géante. Les nouveaux dessins de plantes, de cristal et de cairn s'en écartent.</p>
+      <p class="note">La règle du 12 décembre disait : même taille à chaque stade, seule la forme change. C'est elle qui donnait la graine géante. Les nouveaux dessins de plantes, de cristal, de cairn, d'arc-en-ciel et de lieux s'en écartent.</p>
       <label class="option"><input type="radio" name="q-taille" id="q-taille-a" value="A — les premiers stades peuvent être petits (comme dessiné)" checked>
         <span>Oui, comme dessiné <span class="reco">recommandé</span><small>Une pousse ressemble à une pousse. Revers : au premier stade, la case paraît plus vide, surtout pour les plantes.</small></span></label>
       <label class="option"><input type="radio" name="q-taille" id="q-taille-b" value="B — chaque stade doit remplir la case (règle actuelle)">
-        <span>Non, chaque stade remplit la case<small>Plantes, cristal et cairn sont à redessiner en gros plan aux stades 1 et 2. Revers : on retombe sur des formes moins naturelles.</small></span></label>
+        <span>Non, chaque stade remplit la case<small>Plantes, cristal, cairn, arc-en-ciel et lieux sont à redessiner en gros plan aux stades 1 et 2. Revers : on retombe sur des formes moins naturelles.</small></span></label>
     </fieldset>
     <fieldset class="question">
       <legend>2. Que deviennent les accessoires (écharpe, lunettes, ruban…) après le niveau 5 ?</legend>
-      <p class="note">Aujourd'hui, un accessoire est dessiné une fois par famille et posé au même endroit sur ses deux compagnons. Avec quatre silhouettes différentes par famille, ça ne tient plus : des lunettes ne tombent pas au même endroit sur un renard et sur un papillon. Les couleurs et les décors (herbes, étoiles, soleil) ne posent pas ce problème.</p>
+      <p class="note">Aujourd'hui, un accessoire est dessiné une fois par famille et posé au même endroit sur ses deux compagnons. Avec six silhouettes différentes par famille, ça ne tient plus : des lunettes ne tombent pas au même endroit sur un renard et sur un papillon. Les couleurs et les décors (herbes, étoiles, soleil) ne posent pas ce problème.</p>
       <label class="option"><input type="radio" name="q-accessoires" id="q-acc-a" value="A — accessoires posés à côté, communs à la famille" checked>
         <span>Des objets posés à côté du compagnon, communs à la famille <span class="reco">recommandé</span><small>Un seul dessin par objet, juste à tous les stades. Revers : moins personnel qu'une écharpe portée, et les accessoires actuels des êtres vivants sont à remplacer.</small></span></label>
       <label class="option"><input type="radio" name="q-accessoires" id="q-acc-b" value="B — accessoires portés, redessinés pour chaque compagnon">
-        <span>Des accessoires portés, redessinés pour chaque compagnon<small>Plus attachant. Revers : trois accessoires × douze compagnons à dessiner et à vérifier, et certains n'ont pas de sens partout (une écharpe sur un cristal).</small></span></label>
+        <span>Des accessoires portés, redessinés pour chaque compagnon<small>Plus attachant. Revers : trois accessoires × vingt compagnons à dessiner et à vérifier, et certains n'ont pas de sens partout (une écharpe sur un cristal).</small></span></label>
     </fieldset>
     <p class="note">Sans question : les six compagnons existants gardent leur identifiant. Une personne qui a déjà choisi « la pousse » ou « l'oiseau » retrouve le sien, redessiné, au même stade. Les « pétales » deviennent « la rosace ».</p>
   </section>
@@ -413,22 +413,174 @@ const DESSINS = (() => {
     return base + extra + p.slice(0, st).join('') + (st === 5 ? etoile(48, 9, 3, '#f6c453') + etoile(16, 17, 2, '#f6c453') : '');
   }
 
+  /* ───────── Ajouts du 2e tour ───────── */
+  const autour = (x, y, k, inner) => g(`translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`, inner);
+
+  function grenouille(st) {
+    const F1 = '#7cc36a', F2 = '#4f9a55', F3 = '#dff2c0', E1 = '#a9d3e0', E2 = '#c6e4ec';
+    const mare = e(32, 47, 28.5, 12.5, E1) + e(32, 46, 27.5, 11.3, E2) + s('M10 49q4 1.3 8 0M44 53q4 1.3 8 0', '#eaf6f9', 1);
+    const tetard = (k, pattes) => autour(28, 44, k,
+      f('M31 37.5C40 36.5 50 39.5 58.5 44C50 48.5 40 51.5 31 50.5Z', F2) + (pattes ? e(33, 51.5, 4.6, 2.2, F2, 24) + e(33, 36.5, 4.6, 2.2, F2, -24) : '') +
+      c(25, 44, 10, F1) + e(24, 47.5, 6, 4, F3) + joues(18.5, 31, 46, '#f29c8a') + yeux(21, 29, 42, 2.1) + sourire(25, 46, 2.2));
+    const pad = e(32, 56, 23, 4.6, V1) + e(32, 55.3, 23, 4.2, V2) + e(26, 54.6, 10, 1.6, V3, 0, 'opacity=".7"');
+    const corps = (rieur, queue) =>
+      (queue ? f('M43 48C50 46 55 48 58 52C52 52.5 47 53 43 52.5Z', F2) : '') +
+      e(17.5, 50.5, 6.6, 4.2, F2, -22) + e(46.5, 50.5, 6.6, 4.2, F2, 22) + e(32, 44.5, 14.5, 10.5, F1) + e(32, 47.5, 9, 6.2, F3) +
+      e(25.5, 54, 3.6, 1.9, F2) + e(38.5, 54, 3.6, 1.9, F2) + c(24.5, 29.5, 5.8, F1) + c(39.5, 29.5, 5.8, F1) + e(32, 35, 13.5, 8.6, F1) +
+      (rieur ? yeuxRieurs(24.5, 39.5, 30, 2.6) : c(24.5, 29.5, 3.7, '#fff') + c(39.5, 29.5, 3.7, '#fff') + c(25, 29.8, 2.1, ENCRE) + c(39, 29.8, 2.1, ENCRE) + c(25.8, 29, 0.7, '#fff') + c(39.8, 29, 0.7, '#fff')) +
+      joues(21.5, 42.5, 37.5, '#f29c8a') + (rieur ? f('M26 37Q32 43.5 38 37Z', ENCRE) : s('M25.5 37.5q6.5 4 13 0', ENCRE, 1.6));
+    if (st === 1) return mare + c(47, 40, 1.4, '#eaf6f9') + c(50.5, 44.5, 0.9, '#eaf6f9') + tetard(0.72, false);
+    if (st === 2) return mare + c(9, 43, 1.1, '#eaf6f9') + tetard(0.95, true);
+    if (st === 3) return ombre(22) + pad + autour(32, 55, 0.72, corps(false, true));
+    if (st === 4) return ombre(22) + pad + autour(32, 55, 0.9, corps(false, false));
+    let p = '';
+    for (let k = 0; k < 5; k++) p += g(`rotate(${k * 72} 52.5 49)`, e(52.5, 46.6, 1.8, 2.5, k % 2 ? '#f9b9cb' : '#f27ea0'));
+    return ombre(22) + pad + e(13, 36, 3.4, 7, F2, -40) + e(51, 36, 3.4, 7, F2, 40) + autour(32, 55, 1, corps(true, false)) + p + c(52.5, 49, 1.4, '#f6c453') + etoile(9, 18, 2.4, '#f6c453') + etoile(55, 14, 3, '#f6c453');
+  }
+
+  function escargot(st) {
+    const C1 = '#f3d9a4', C2 = '#dcb878', S1 = '#e58a6a', S2 = '#c96b4f', S3 = '#f6b89b';
+    const r = [7, 10, 13, 15.5, 17.5][st - 1], cx = 37, cy = 51.5 - r, h = [5, 7, 9, 10, 11][st - 1];
+    const coquille = c(cx + 0.8, cy + 1.2, r, S2) + c(cx, cy, r, S1) + (st > 1 ? c(cx + r * 0.1, cy + r * 0.1, r * 0.7, S2) : '') + (st > 2 ? c(cx + r * 0.17, cy + r * 0.17, r * 0.46, S1) : '') +
+      (st > 3 ? c(cx + r * 0.22, cy + r * 0.22, r * 0.24, S2) : '') + e(cx - r * 0.45, cy - r * 0.55, r * 0.26, r * 0.13, S3, -35) +
+      (st === 5 ? [20, 65, 110, 155, 200, 245, 290, 335].map((a) => g(`rotate(${a} ${cx} ${cy})`, c(cx, cy - r * 0.85, 0.9, '#fbe3a0'))).join('') : '');
+    const corps = f('M7 56.5C5 51.5 8 49.5 13 50.5L52 50.5C57 51 59.5 54 59 56.5C58.6 58.4 57 58.6 55 58.6H10C8.4 58.6 7.4 57.9 7 56.5Z', C1) + f('M7 56.5C7.4 57.9 8.4 58.6 10 58.6H55C57 58.6 58.6 58.4 59 56.5C56 57.4 10 57.4 7 56.5Z', C2);
+    const tete = s(`M12.5 ${44 - 0}L${11 - st * 0.3} ${44 - h}M18 43.6L${19.5 + st * 0.3} ${43.6 - h}`, C2, 1.6) + c(11 - st * 0.3, 44 - h, 1.9, ENCRE) + c(19.5 + st * 0.3, 43.6 - h, 1.9, ENCRE) +
+      c(11.6 - st * 0.3, 43.4 - h, 0.6, '#fff') + c(20.1 + st * 0.3, 43 - h, 0.6, '#fff') +
+      f('M8 54C6 47 9 41.5 15 41.5C21 41.5 23.5 46 23 51L24 56H9Z', C1) + joues(11.5, 19.5, 49.5) + (st === 5 ? f('M13 48.4Q15.5 51.6 18 48.4Z', ENCRE) : sourire(15.5, 48.6, 2.2));
+    return ombre(25) + (st >= 4 ? feuille(50, 58, 60, 11, 4, V2, V3) : '') + coquille + corps + tete + (st === 5 ? etoile(55, 22, 2.6, '#f6c453') + etoile(8, 24, 1.8, '#f6c453') : '');
+  }
+
+  function bambou(st) {
+    const B1 = '#9ccb6b', B2 = '#6fae57', N = '#4f8f4a';
+    const canne = (x, n, w = 5, hs = 6) => {
+      let p = '';
+      for (let i = 0; i < n; i++) {
+        const y = 47.5 - (i + 1) * hs;
+        p += `<rect x="${x - w / 2}" y="${y + 0.5}" width="${w}" height="${hs - 1}" rx="1.5" fill="${B1}"/>` + `<rect x="${x + w * 0.14}" y="${y + 0.5}" width="${w * 0.36}" height="${hs - 1}" rx="1.2" fill="${B2}"/>` + s(`M${x - w / 2} ${y + hs}H${x + w / 2}`, N, 1);
+      }
+      return p + feuille(x, 47.5 - n * hs + 0.6, 0, 5, w * 0.5, B2, B1);
+    };
+    const F = (x, y, a, l = 10) => feuille(x, y, a, l, 2.7, V2, V3);
+    const pousse = (x, k = 1) => autour(x, 48, k, feuille(x, 48, 0, 15, 6.5, '#b99a6a', '#d7bd8c') + feuille(x - 2.6, 48.5, -14, 10, 4.4, '#a5855a', '#c8aa78') + feuille(x + 2.6, 48.5, 14, 9, 4, '#c8aa78', '#e2cfa3') + feuille(x, 35, 0, 4.5, 1.8, V2, V3));
+    let t = '';
+    if (st === 1) t = pousse(32, 1.15);
+    if (st === 2) t = canne(32, 3, 5.4, 7) + F(34.6, 33.5, 62) + F(29.4, 40.5, -64, 9) + F(34.6, 27, 40, 8);
+    if (st === 3) t = canne(41.5, 2, 4.6) + F(43.6, 41.5, 60, 8) + canne(31, 5, 5.4, 6.4) + F(33.6, 28.5, 58, 11) + F(28.4, 35, -62, 10) + F(28.4, 22, -44, 9) + F(33.6, 16, 30, 8);
+    if (st === 4) t = canne(22, 2, 4.4) + F(20, 41.5, -60, 8) + canne(42, 4, 4.8) + F(44.3, 35.5, 58, 10) + F(44.3, 29.5, 34, 9) + canne(32, 6, 5.6, 6.3) + F(34.7, 22.5, 56, 11) + F(29.3, 28.8, -62, 11) + F(29.3, 16, -44, 10) + F(34.7, 10.5, 28, 8);
+    if (st === 5) t = pousse(51.5, 0.55) + canne(21.5, 4, 4.8) + F(19.2, 35.5, -62, 10) + F(19.2, 29.5, -36, 10) + F(23.8, 24.5, 24, 8) + canne(43, 6, 5, 6) + F(45.4, 29.5, 60, 11) + F(45.4, 23.5, 38, 10) + F(40.6, 17.5, -30, 9) + F(45.4, 12, 22, 8) +
+      canne(32, 7, 5.8, 6.2) + F(34.8, 28.7, 58, 10) + F(29.2, 22.5, -60, 11) + F(34.8, 16.3, 44, 10) + F(29.2, 10.1, -40, 9) + F(34.8, 4.6, 26, 7);
+    return terre(st) + herbe(10, 51, 0.9) + (st < 5 ? herbe(55, 50.5, 0.8) : '') + tige(t);
+  }
+
+  function fougere(st) {
+    const PO = '#7f9fc4', PD = '#5f80a8', PR = '#a3bddb';
+    const pot = `<rect x="18.5" y="42" width="27" height="5.2" rx="2" fill="${PR}"/>` + f('M21 47H43L40.6 57.5Q40.2 59.5 38.2 59.5H25.8Q23.8 59.5 23.4 57.5Z', PO) +
+      f('M37.5 47H43L40.6 57.5Q40.2 59.5 38.2 59.5H36Z', PD) + f('M21 47H43L42.7 48.6H21.3Z', PD, 'opacity=".55"');
+    const fronde = (ang, len) => {
+      let p = s(`M0 0V${-len}`, V1, 1.3);
+      for (let t = 0.16; t < 0.97; t += 0.115) { const l = len * 0.3 * (1.08 - t * 0.85), y = -len * t; p += feuille(0, y, -64, l, l * 0.3, V2, V3) + feuille(0, y, 64, l, l * 0.3, V2, V3); }
+      return g(`translate(32 44) rotate(${ang})`, p + feuille(0, -len + 1, 0, len * 0.09, len * 0.03, V2, V3));
+    };
+    const crosse = (x, hh, sens = 1) => g(`translate(${x} 44) scale(${sens} 1)`, s(`M0 0V${-hh}c0 -5.4 -7.6 -5.4 -7.6 -0.4c0 3.6 5 3.6 5 0.4c0 -1.8 -2.4 -1.8 -2.4 -0.2`, V2, 1.9));
+    let t = '';
+    if (st === 1) t = crosse(30, 6) + crosse(35.5, 3, -1);
+    if (st === 2) t = fronde(-22, 17) + crosse(35, 9, -1) + crosse(29, 4);
+    if (st === 3) t = fronde(-42, 21) + fronde(36, 20) + fronde(-4, 26) + crosse(37, 7, -1);
+    if (st === 4) t = fronde(-64, 22) + fronde(60, 22) + fronde(-34, 28) + fronde(30, 27) + fronde(-2, 33);
+    if (st === 5) t = fronde(-82, 22) + fronde(80, 22) + fronde(-58, 28) + fronde(56, 28) + fronde(-30, 33) + fronde(28, 33) + fronde(-1, 38) + crosse(27.5, 5) + crosse(36.5, 4, -1);
+    return ombre(17) + tige(t) + pot;
+  }
+
+  function arcEnCiel(st) {
+    const COUL = ['#5b8fd9', '#7cc3a8', '#f6c453', '#f6a85c', '#ee7f66'], Y = 49;
+    const R = (k) => 7 + k * 4.9;
+    let p = '';
+    for (let k = st - 1; k >= 0; k--) p += `<path d="M${32 - R(k)} ${Y}A${R(k)} ${R(k)} 0 0 1 ${32 + R(k)} ${Y}" fill="none" stroke="${COUL[k]}" stroke-width="5.2"/>`;
+    const nuage = (x, k = 1) => autour(x, Y + 3, k, c(x - 5, Y + 3, 4.6, '#c9dcec') + c(x + 5.4, Y + 3.4, 4, '#c9dcec') + c(x, Y, 6, '#dbe9f4') + c(x - 5.6, Y + 2.4, 4.2, '#dbe9f4') + c(x + 5, Y + 2.6, 3.8, '#dbe9f4') + `<rect x="${x - 6}" y="${Y + 2}" width="12" height="5" fill="#dbe9f4"/>`);
+    const d = R(st - 1);
+    const soleil = st === 5 ? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => g(`rotate(${a} 53 11)`, s('M53 3.2V1', '#f6c453', 1.6))).join('') + c(53, 11, 5.2, '#f6c453') + c(51.6, 9.6, 1.6, '#fbe19c') : '';
+    return ombre(8 + d) + soleil + p + nuage(32 - d, 0.62 + st * 0.07) + nuage(32 + d, 0.56 + st * 0.07) + (st >= 4 ? etoile(10, 16, 2.2, '#f6c453') : '') + (st === 5 ? etoile(20, 7, 1.6, '#f6c453') : '');
+  }
+
+  function mosaique(st) {
+    const PAL = ['#5b8fd9', '#f29c6b', '#7cc3a8', '#b592e0', '#ee88a9'], q3 = Math.sqrt(3);
+    const an1 = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], coins = an1.map(([q, r]) => [2 * q, 2 * r]), aretes = [[1, 1], [-1, 2], [-2, 1], [-1, -1], [1, -2], [2, -1]];
+    const cellules = [[[0, 0]], [[0, 0], [1, 0], [0, 1]], [[0, 0], ...an1], [[0, 0], ...an1, ...aretes], [[0, 0], ...an1, ...coins, ...aretes]][st - 1];
+    const R = [15, 10.5, 8.6, 7.2, 6.3][st - 1];
+    const pts = cellules.map(([q, r]) => [R * q3 * (q + r / 2), R * 1.5 * r, q, r]);
+    const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    const hex = (x, y, rr, col) => {
+      const v = [0, 1, 2, 3, 4, 5].map((k) => [x + rr * Math.cos((Math.PI / 180) * (60 * k - 90)), y + rr * Math.sin((Math.PI / 180) * (60 * k - 90))]);
+      const P = (a) => a.map(([px, py]) => `${px.toFixed(2)} ${py.toFixed(2)}`).join('L');
+      return f(`M${P(v)}Z`, col) + f(`M${P([v[5], v[0], v[1], [x, y]])}Z`, '#fff', 'opacity=".28"') + f(`M${P([v[2], v[3], v[4], [x, y]])}Z`, '#000', 'opacity=".08"');
+    };
+    return ombre(16) + pts.map(([x, y, q, r]) => hex(32 + x - mx, 31 + y - my, R - 0.7, q === 0 && r === 0 ? '#f6c453' : PAL[(((q * 2 + r * 3) % 5) + 5) % 5])).join('') +
+      (st === 5 ? etoile(57, 8, 2.6, '#f6c453') + etoile(6, 52, 2, '#f6c453') : '');
+  }
+
+  /* Lieux : une quatrième famille proposée. */
+  const pre = e(32, 57, 28, 4.6, '#8fc46a') + e(32, 56.2, 27, 3.8, '#a9d382');
+  function cabane(st) {
+    const M1 = '#ecd0a6', M2 = '#d4b185', BO = '#8a5f43', T1 = '#e2674f', T2 = '#c24f3b', PL = '#c99a6a';
+    const plancher = `<rect x="13" y="50.5" width="38" height="4" rx="1.2" fill="${PL}"/>` + f('M13 53H51V54Q51 54.5 50 54.5H14Q13 54.5 13 54Z', BO, 'opacity=".5"');
+    const murs = `<rect x="16" y="30" width="32" height="21" fill="${M1}"/><rect x="40" y="30" width="8" height="21" fill="${M2}"/>` + s('M16 37H48M16 44H48', M2, 0.9);
+    const toit = f('M10.5 31.5L32 12.5L53.5 31.5Z', T1) + f('M32 12.5L53.5 31.5H40Z', T2) + s('M19 27.5H45M24.5 22.5H39.5', T2, 0.9, 'opacity=".7"');
+    const porte = f('M27.5 51V40.5Q27.5 37 32 37Q36.5 37 36.5 40.5V51Z', BO) + c(34.6, 45, 0.8, '#f6c453');
+    const fenetre = (x, allumee) => `<rect x="${x}" y="35.5" width="6.4" height="6.4" rx="1" fill="${allumee ? '#f6c453' : '#bcd8e6'}"/>` + s(`M${x + 3.2} 35.5V41.9M${x} 38.7H${x + 6.4}`, '#fff6ea', 0.9);
+    const fleur = (x, y, col) => s(`M${x} ${y + 5}V${y}`, V1, 1.1) + c(x, y, 2, col) + c(x, y, 0.8, '#fbe19c');
+    if (st === 1) return pre + plancher + s('M17 50.5V37M47 50.5V41', BO, 2.2) + g('rotate(-8 34 46)', `<rect x="24" y="44.5" width="18" height="2.4" rx="0.8" fill="${M2}"/><rect x="26" y="41.8" width="18" height="2.4" rx="0.8" fill="${M1}"/>`);
+    if (st === 2) return pre + plancher + murs + `<rect x="27.5" y="38" width="9" height="13" fill="#fff6ea" opacity=".6"/>` + s('M16 30V26M48 30V26', BO, 2.2);
+    if (st === 3) return pre + plancher + murs + toit + porte;
+    if (st === 4) return pre + plancher + murs + toit + porte + fenetre(19, false) + fenetre(39, false) + herbe(8, 56.5, 0.9) + herbe(56.5, 56.5, 0.8);
+    return pre + c(8, 47, 5.2, V1) + c(11.5, 50, 4.4, '#5fae68') + c(7, 49.6, 3, '#8fcb7a') + plancher + murs + toit + porte + fenetre(19, true) + fenetre(39, true) +
+      s('M32 12.5V4.5', BO, 1.3) + f('M32.6 4.6L40 6.8L32.6 9.2Z', '#5b8fd9') + fleur(54, 50, '#ee88a9') + fleur(57.5, 52, '#f6c453') + fleur(50.5, 52.4, '#b592e0') + e(26, 57, 3, 1.1, '#dcd3c2') + e(33, 58.4, 3.4, 1.1, '#dcd3c2');
+  }
+
+  function phare(st) {
+    const E1 = '#a9d3e0', E2 = '#c6e4ec', RO = '#9d96ad', RD = '#857d97', BL = '#f6ead8', RG = '#e2674f', BO = '#5a4034';
+    const mer = e(32, 56.5, 28.5, 5, E1) + e(32, 55.8, 27.5, 4.2, E2) + s('M8 57q4 1.3 8 0M47 58q4 1.3 8 0', '#eaf6f9', 1);
+    const roc = f('M15 56Q17 47.5 26 46.5H38Q47 47.5 49 56Q32 58.5 15 56Z', RO) + f('M38 46.5Q47 47.5 49 56Q44 57 40 57.2Q43 51 38 46.5Z', RD);
+    const hw = (y) => 4.6 + (3.6 * (y - 18)) / 29;
+    const bande = (y1, y2, col) => f(`M${32 - hw(y2)} ${y2}L${32 - hw(y1)} ${y1}H${32 + hw(y1)}L${32 + hw(y2)} ${y2}Z`, col);
+    const tour = (haut) => { let p = ''; const ys = [47, 41.2, 35.4, 29.6, 23.8, 18]; for (let i = 0; i < 5 && ys[i + 1] >= haut; i++) p += bande(ys[i + 1], ys[i], i % 2 ? BL : RG); return p + f(`M${32 + hw(47) * 0.35} 47L${32 + hw(haut) * 0.35} ${haut}H${32 + hw(haut)}L${32 + hw(47)} 47Z`, '#000', 'opacity=".1"'); };
+    const porte = f('M30 47V43.6Q30 41.6 32 41.6Q34 41.6 34 43.6V47Z', BO);
+    const galerie = `<rect x="25" y="16.6" width="14" height="2.2" rx="0.8" fill="${BO}"/>`;
+    const lanterne = (allumee) => `<rect x="28" y="9.6" width="8" height="7.2" fill="${allumee ? '#f6c453' : '#cfe3ee'}"/>` + s('M32 9.6V16.8', allumee ? '#fbe19c' : '#eaf4f9', 0.9) + f('M26.4 10L32 4L37.6 10Z', RG) + c(32, 3.6, 1.1, BO);
+    const echafaud = (y) => s(`M${32 - hw(y) - 1.5} ${y}V${y - 5}M${32 + hw(y) + 1.5} ${y}V${y - 5}`, BO, 1.2);
+    if (st === 1) return mer + roc + tour(41.2) + porte + echafaud(41.2);
+    if (st === 2) return mer + roc + tour(29.6) + porte + echafaud(29.6);
+    if (st === 3) return mer + roc + tour(18) + porte + galerie + c(32, 30, 1.6, BO);
+    if (st === 4) return mer + roc + tour(18) + porte + galerie + c(32, 30, 1.6, BO) + lanterne(false);
+    return mer + roc + f('M28 13.2L1 4V20Z', '#f6c453', 'opacity=".4"') + f('M36 13.2L63 4V20Z', '#f6c453', 'opacity=".4"') + tour(18) + porte + galerie + c(32, 30, 1.6, '#f6c453') + lanterne(true) +
+      s('M9 30q2.4 -2.6 4.6 0q2.2 -2.6 4.6 0', BO, 1.2) + etoile(54, 30, 2.2, '#f6c453');
+  }
+
   const FAMILLES = [
     { id: 'vivant', nom: 'Êtres vivants', compagnons: [
       { id: 'vivant-1', nom: 'Le petit être', etat: 'redessiné', dessin: lutin },
       { id: 'vivant-2', nom: 'L’oiseau', etat: 'redessiné', dessin: oiseau },
       { id: 'vivant-3', nom: 'Le renard', etat: 'nouveau', dessin: renard },
-      { id: 'vivant-4', nom: 'Le papillon', etat: 'nouveau', dessin: papillon } ] },
+      { id: 'vivant-4', nom: 'Le papillon', etat: 'nouveau', dessin: papillon },
+      { id: 'vivant-5', nom: 'La grenouille', etat: 'nouveau', dessin: grenouille },
+      { id: 'vivant-6', nom: 'L’escargot', etat: 'nouveau', dessin: escargot } ] },
     { id: 'plante', nom: 'Plantes', compagnons: [
       { id: 'plante-1', nom: 'La pousse fleurie', etat: 'redessiné', dessin: fleur },
       { id: 'plante-2', nom: 'L’arbre', etat: 'redessiné', dessin: arbre },
       { id: 'plante-3', nom: 'Le cactus', etat: 'nouveau', dessin: cactus },
-      { id: 'plante-4', nom: 'Le lotus', etat: 'nouveau', dessin: lotus } ] },
+      { id: 'plante-4', nom: 'Le lotus', etat: 'nouveau', dessin: lotus },
+      { id: 'plante-5', nom: 'Le bambou', etat: 'nouveau', dessin: bambou },
+      { id: 'plante-6', nom: 'La fougère', etat: 'nouveau', dessin: fougere } ] },
     { id: 'abstrait', nom: 'Formes abstraites', compagnons: [
       { id: 'abstrait-1', nom: 'La rosace', etat: 'redessiné', dessin: rosace },
       { id: 'abstrait-2', nom: 'La constellation', etat: 'redessiné', dessin: constellation },
       { id: 'abstrait-3', nom: 'Le cristal', etat: 'nouveau', dessin: cristal },
-      { id: 'abstrait-4', nom: 'Le cairn', etat: 'nouveau', dessin: cairn } ] },
+      { id: 'abstrait-4', nom: 'Le cairn', etat: 'nouveau', dessin: cairn },
+      { id: 'abstrait-5', nom: 'L’arc-en-ciel', etat: 'nouveau', dessin: arcEnCiel },
+      { id: 'abstrait-6', nom: 'La mosaïque', etat: 'nouveau', dessin: mosaique } ] },
+    { id: 'lieu', nom: 'Lieux', compagnons: [
+      { id: 'lieu-1', nom: 'La cabane', etat: 'nouveau', dessin: cabane },
+      { id: 'lieu-2', nom: 'Le phare', etat: 'nouveau', dessin: phare } ] },
   ];
   return { FAMILLES };
 })();
@@ -459,8 +611,8 @@ const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 4
       `<div class="qui" data-ligne="${cp.id}"><strong>${cp.nom}</strong><span class="badge ${cp.etat === 'nouveau' ? 'nouveau' : ''}">${cp.etat}</span>` +
       `<label class="coche"><input type="checkbox" id="garder-${cp.id}" data-garder="${cp.id}" checked> Garder</label></div>` +
       [1, 2, 3, 4, 5].map((st) => `<div class="case" data-ligne="${cp.id}">${svg(fam.id, cp.dessin(st), `${cp.nom}, stade ${st}`)}</div>`).join('')).join('');
-    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 2}</p><h2 id="tf${k}">${fam.nom} : quatre compagnons</h2>` +
-      `<p class="note">Les quatre sont cochés d'avance : c'est ma recommandation, quatre par famille tiennent sur une rangée de téléphone. Décochez ceux que vous ne voulez pas.</p>` +
+    return `<section class="planche" aria-labelledby="tf${k}"><p class="num">Planche ${k + 2}</p><h2 id="tf${k}">${fam.nom} : ${fam.compagnons.length === 2 ? 'une nouvelle famille ?' : 'six compagnons'}</h2>` +
+      `<p class="note">${fam.id === 'lieu' ? 'Une quatrième famille, proposée : un lieu qui se construit, image de ce que la personne a bâti par ses gestes. Deux dessins pour juger l’idée ; si elle vous plaît, je la complète à six. Décochez les deux pour l’écarter. Aucune fumée de cheminée sur la cabane, exprès.' : 'Tous sont cochés d’avance. Décochez ceux qui vous plaisent moins : l’aperçu téléphone plus bas montre la longueur de l’écran de choix.'}</p>` +
       `<div class="defile"><div class="grille">${entetes}${lignes}</div></div></section>`;
   }).join('');
 
@@ -519,6 +671,7 @@ const ANCIENS = {"PLANTE_1_S1":"<g class=\"tige\"><path d=\"M32 22C40 22 44 32 4
       etat.textContent = 'La copie automatique est refusée ici : le texte ci-dessous est sélectionné, copiez-le à la main.';
     }
   });
+  document.getElementById('num-tel').textContent = `Planche ${FAMILLES.length + 2}`; document.getElementById('num-q').textContent = `Planche ${FAMILLES.length + 3}`;
   peindreStades(); maj();
 })();
 </script>

@@ -276,8 +276,9 @@ détails choisis. Choix de Thibault : faits le 2026-12-12
 (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`, avec les précisions pour
 le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13, choix
 en attente) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
-`design/maquettes/compagnon-v2.html` : douze compagnons (quatre par famille), cinq stades chacun,
-plantes avant et après, deux questions (taille des premiers stades, accessoires).
+`design/maquettes/compagnon-v2.html` : vingt compagnons (six par famille, et deux « lieux », une
+quatrième famille proposée), cinq stades chacun, plantes avant et après, deux questions (taille des
+premiers stades, accessoires).
 
 Maquette des écrans d'outils refaits (plan P11) : https://claude.ai/artifact/HznfyAqkVsjyS7VKbFSjL9 ·
 source `design/maquettes/outils-patient.html`. Huit planches, chacune répondant à des défauts nommés
