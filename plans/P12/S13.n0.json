@@ -3,23 +3,21 @@
   "session": "P12/S13",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "497a336b13f81cbfc42ad540f8c123a3fafec60d74f71a9b54d3a4d51697e771",
-  "nonSuivis": [
-    "docs/patient/L4-apprendre-suite.md"
-  ],
-  "date": "2026-12-13T14:03:43.164Z",
+  "empreinte": "708b6a153bd2bbc6097f025956c1c39f63f893da165af286ec357a895b8dcd43",
+  "nonSuivis": [],
+  "date": "2026-12-13T14:06:09.746Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 9433
+      "dureeMs": 10671
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 8206
+      "dureeMs": 8795
     }
   ]
 }

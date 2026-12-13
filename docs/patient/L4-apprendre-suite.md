@@ -243,7 +243,7 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
   « Activité physique » [4, 14] ; Q1 §5 [13]]
 - « Cela pourrait aussi limiter un peu la prise de poids sur le long terme. » [Q1 §5 [4] (certitude
   faible)]
-- « Le repère national : au moins 30 minutes d'activité par jour, comme marcher d'un bon pas. » [Q1 §7 ;
+- « Le repère national : au moins 30 minutes d'activité par jour. » [Q1 §7 ;
   Q1 messages (« repère national général », affichable)] — **preuve à compléter** (même raison qu'A5) ;
   chiffre : arbitrage n° 3.
 - *Illustration* : une silhouette marche d'un pas régulier sur un chemin qui défile ; de petites
@@ -357,8 +357,9 @@ pas contredites ici.
   à la cytisine : pas de différence nette (Q2 §1 [11]).
 - **Elle expose à beaucoup moins de substances toxiques** que le tabac fumé ; chez les fumeurs passés
   au vapotage, les marqueurs biologiques baissent ; pas de hausse nette des événements graves
-  jusqu'à deux ans (Q2 §2 [1-2][12]). Pas de combustion (S2-a) ; ni goudrons ni monoxyde de carbone
-  dans la vapeur (F17).
+  jusqu'à deux ans (Q2 §2 [1-2][12]). Pas de combustion (S2-a). Goudrons et monoxyde de carbone :
+  « absence » selon une Q/R non datée de Tabac Info Service (F17), évités « en partie » selon sa page
+  de février 2026 (S2-a) — l'écran B2 n'affirme donc pas leur absence.
 
 **Nuancé**
 - **Tous les essais comportaient un accompagnement** (soutien hebdomadaire, entretien infirmier,
@@ -414,9 +415,10 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
 - *Objectifs* : les trois.
 
 **B2 — Rien n'y brûle, mais pas zéro risque**
-- « La vapoteuse chauffe un liquide au lieu de brûler du tabac : sa vapeur ne contient ni le monoxyde
-  de carbone ni les goudrons de la fumée. » [S2-a (« ne fonctionne pas par combustion ») ; F17 ;
-  Q2 §2]
+- « La vapoteuse chauffe un liquide au lieu de brûler du tabac : il n'y a pas de combustion. »
+  [S2-a (« ne fonctionne pas par combustion ») ; Q2 §2] — la vapeur sans goudrons ni monoxyde de
+  carbone n'est pas affirmée : la Q/R F17 l'écrit, mais la page de février 2026 (S2-a) dit que la
+  vapoteuse les évite « en partie » ; la source française la plus récente prime.
 - « Elle expose ainsi à beaucoup moins de substances toxiques que la cigarette. » [Q2 §2 [1-2] ;
   Q2 chiffres (« beaucoup moins de substances toxiques ») ; D1 p. 39 (AE, « supposées être moins
   dangereuses »)]
@@ -692,7 +694,8 @@ pour la plupart remboursés sur prescription (D6).
 - « L'hypnose est interdite. » → « Pas tout à fait : on peut l'essayer si on le souhaite, en plus de ce
   qui a fait ses preuves. » [S3-a ; Q3 §8]
 
-**C-2** « Chloé veut essayer l'acupuncture pour arrêter. Qu'est-ce qui est le plus juste ? »
+**C-2** « Chloé utilise des substituts pour arrêter, et voudrait essayer aussi l'acupuncture.
+Qu'est-ce qui est le plus juste ? »
 - ✔ « Elle peut l'essayer en plus des substituts et d'un accompagnement. » → « Oui : en plus de ce qui
   a fait ses preuves, pas à la place. Mieux vaut s'adresser à un professionnel de santé formé. » [Q3 §8 ;
   S3-a]
