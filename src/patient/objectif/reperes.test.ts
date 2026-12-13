@@ -79,8 +79,11 @@ describe("Mon parcours, « j'ai arrêté » (T1)", () => {
     expect(compter(html, 'data-etat="atteint"')).toBe(5);
     expect(compter(html, 'data-etat="prochain"')).toBe(1);
     expect(compter(html, 'data-etat="avenir"')).toBe(4);
+    // Ordre de la racine allégée (P12/S9, planche 4-A) : le repère, puis l'entrée du carnet, puis le
+    // niveau — le carnet n'est plus en bas.
     expect(t.indexOf('13 jours')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
     expect(t.indexOf('Mes repères')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
+    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf('Niveau 1'));
   });
 
   it("anti-raccourci, trois dates : aujourd'hui (rien d'atteint), 13 jours, 2 ans", () => {
@@ -152,6 +155,7 @@ describe('Mon parcours, « je diminue » (T2)', () => {
     expect(t).toContain("6 cigarettes de moins par jour qu'au départ");
     expect(t).toContain("Au rythme de cette semaine, environ 110 € de moins par mois qu'au départ.");
     expect(t.indexOf('par jour au départ')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
+    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf('Niveau 1'));
   });
 
   it.each([15, 18])('anti-raccourci, chiffre égal ou plus haut (%i) : rien de plus que les deux chiffres', (semaine) => {

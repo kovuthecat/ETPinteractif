@@ -167,11 +167,14 @@ describe('Mon parcours : le lien vers « Mon objectif »', () => {
       ),
     );
 
-  it("sans objectif : « Choisir mon objectif », au-dessus du carnet", () => {
+  it("sans objectif : « Choisir mon objectif », au-dessus de l'entrée du carnet, elle-même au-dessus du niveau", () => {
     simulerStockage(null);
     const t = parcours();
     expect(t).toContain('Choisir mon objectif');
+    // Ordre de la racine allégée (P12/S9, planche 4-A) : le carnet n'est plus en bas, il est résumé
+    // par son entrée, juste sous le lien et le repère, avant le niveau.
     expect(t.indexOf('Choisir mon objectif')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
+    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf('Niveau 1'));
   });
 
   it("avec un objectif : « Changer d'objectif »", () => {

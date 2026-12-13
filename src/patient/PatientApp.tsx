@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trouverDossier } from '../content/tabac/dossiers';
-import { ID_TITRE_CARNET } from './carnet/PatientCarnet';
+import NoterCigarette, { AccuseNote } from './carnet/NoterCigarette';
+import PatientCarnet from './carnet/PatientCarnet';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
@@ -33,6 +34,7 @@ import {
   ouvrirFiche,
   ouvrirMesVictoires,
   ouvrirMonObjectif,
+  ouvrirNoter,
   ouvrirOutil,
   ouvrirSousEcran,
   retourFinEnvie,
@@ -71,12 +73,21 @@ function PatientApp() {
 
   useEffect(() => {
     document.title = titrePage(nav);
-    // Arrivée au carnet (D29) : son titre en haut de l'écran, focus dessus ; sinon, en haut.
-    const titreCarnet = nav.espace === 'parcours' && nav.carnet ? document.getElementById(ID_TITRE_CARNET) : null;
-    if (titreCarnet) {
-      titreCarnet.scrollIntoView({ block: 'start' });
-      titreCarnet.focus({ preventScroll: true });
-    } else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+  }, [nav]);
+
+  /**
+   * L'accusé d'une cigarette notée (P12/S9, planche 5-A) : posé à « Ajouter » (`arrivee: null`), il
+   * se fixe sur l'écran où l'on revient, et vit le temps de cet écran — le premier écran suivant
+   * l'oublie. En mémoire seulement, jamais dans l'historique.
+   */
+  const [accuse, setAccuse] = useState<{ ecart: boolean; arrivee: Nav | null } | null>(null);
+  useEffect(() => {
+    setAccuse((a) => {
+      if (a === null) return null;
+      if (a.arrivee === null) return nav.noter ? a : { ...a, arrivee: nav };
+      return a.arrivee === nav ? a : null;
+    });
   }, [nav]);
 
   /** Empile une entrée d'historique (sous-écran ou raccourci vers un autre espace). */
@@ -112,6 +123,21 @@ function PatientApp() {
   const dossierOuvert = lecture !== null && nav.dossier !== undefined ? trouverDossier(nav.dossier) : undefined;
   const sansBarre = dossierOuvert !== undefined && lecture !== null && pleinEcran(lecture);
 
+  // La zone de l'accusé est montée sur l'écran d'arrivée dès le retour, vide, puis remplie : son
+  // contenu est ainsi annoncé (`role="status"`). Hors d'une saisie, rien n'est monté.
+  const accuseIci =
+    accuse !== null && (accuse.arrivee === null || accuse.arrivee === nav) ? (
+      <AccuseNote
+        accuse={accuse.arrivee === nav ? { ecart: accuse.ecart } : null}
+        onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
+      />
+    ) : undefined;
+  /** « Ajouter » sur l'écran Noter : la cigarette est gardée, on revient d'où l'on vient avec l'accusé. */
+  const apresNote = (ecart: boolean) => {
+    setAccuse({ ecart, arrivee: null });
+    back(1);
+  };
+
   return (
     <div className={styles.app}>
       {etatDonnees.etat === 'donnees-plus-recentes' && (
@@ -124,7 +150,8 @@ function PatientApp() {
         {nav.espace === 'aujourdhui' && (
           <Aujourdhui
             onEnvie={() => empiler(ouvrirEnvie(nav))}
-            onNoter={() => empiler(ouvrirCarnet(nav))}
+            onNoter={() => empiler(ouvrirNoter(nav))}
+            accuse={accuseIci}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
@@ -220,8 +247,19 @@ function PatientApp() {
             />
           ) : nav.donnees ? (
             <MesDonnees onBack={() => back(1)} />
+          ) : nav.noter ? (
+            <NoterCigarette
+              onBack={() => back(1)}
+              onNotee={apresNote}
+              onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
+            />
+          ) : nav.carnet ? (
+            <PatientCarnet onBack={() => back(1)} onNoter={() => empiler(ouvrirNoter(nav))} accuse={accuseIci} />
           ) : (
             <MonParcours
+              onNoter={() => empiler(ouvrirNoter(nav))}
+              onOuvrirCarnet={() => empiler(ouvrirCarnet(nav))}
+              accuse={accuseIci}
               onOuvrirDonnees={() => ouvrir({ donnees: true })}
               onOuvrirProfil={() => ouvrir({ profil: true })}
               onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}

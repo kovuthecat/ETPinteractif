@@ -1,50 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
-import { ChevronRight, Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
-import { ECART_ACCUSE, ECART_SUITE, FICHE_ECART, phraseApresEcartDue, trouverFiche } from '../compagnon/regles';
-import { useObjectif } from '../objectif/useObjectif';
-import { readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
+import type { ReactNode, Ref } from 'react';
+import { ArrowLeft, Pencil, Plus, Trash2 } from 'lucide-react';
+import { surChangementDonnees } from '../lib/storage';
 import {
   syntheseCarnet,
   TRANCHE_ORDER,
   TRANCHE_LABELS,
   type CarnetEntry,
 } from '../lib/carnetSynthese';
-import { CLE_CARNET as STORAGE_KEY } from './lireCarnet';
+import { ecrireEntrees, lireEntrees, modifierCigarette } from './entreesCarnet';
+import FormulaireCigarette, { MentionConfidentialite, type SaisieCigarette } from './FormulaireCigarette';
 import styles from './PatientCarnet.module.css';
 
 interface PatientCarnetProps {
-  /** Emplacement en tête d'écran (ex. accès à « Mes données », fourni par l'espace Mon parcours). */
-  entete?: ReactNode;
-  /**
-   * Ouvre une fiche de Comprendre (P7/S12) : le lien de la phrase après un écart. Sans lui, la phrase
-   * s'affiche sans lien.
-   */
-  onOuvrirFiche?: (ficheId: string) => void;
-}
-
-interface FormState {
-  dateHeure: string;
-  contexte: string;
-  ressenti: string;
-}
-
-function genId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-}
-
-/** `datetime-local` attend `YYYY-MM-DDTHH:mm` en heure locale (jamais UTC). */
-function nowLocalDateTime(): string {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function emptyForm(): FormState {
-  return { dateHeure: nowLocalDateTime(), contexte: '', ressenti: '' };
+  /** « ← Retour » (« précédent ») : revient d'où l'on vient. */
+  onBack: () => void;
+  /** « + Noter une cigarette » : ouvre l'écran « Noter une cigarette » (empilé sur le carnet). */
+  onNoter: () => void;
+  /** L'accusé d'une cigarette notée depuis le carnet, au retour (`AccuseNote`) ; absent : rien. */
+  accuse?: ReactNode;
 }
 
 /** Une chaîne `datetime-local` sans décalage est interprétée en heure locale par `Date` (spec ES2015). */
@@ -55,51 +29,45 @@ function formatDateHeure(value: string): string {
 }
 
 /**
- * Écran patient « Mon carnet de suivi » (E7, revue-chrome-2026-07) : saisie rapide d'une
- * consommation (date/heure, contexte, ressenti), historique chronologique, édition/suppression
- * d'une entrée, effacement global. Persistance strictement locale (`storage.ts`, créé en S12) —
- * jamais de réseau. Si `localStorage` est indisponible (mode privé strict, quota), `readJSON`/
- * `writeJSON` retombent silencieusement : l'écran reste utilisable, l'état vit alors uniquement
- * en mémoire React le temps de la session (pas de crash, cf. S16 « Si bloqué »).
+ * Écran « Mon carnet de suivi » (E7, revue-chrome-2026-07 ; écran à part depuis P12/S9, R9,
+ * planche 6) : sous-écran de Mon parcours. La phrase du carnet, la mention de confidentialité, les
+ * tendances des 7 derniers jours, « + Noter une cigarette » (qui ouvre l'écran de saisie),
+ * l'historique chronologique, la modification d'une entrée **sur place** (le formulaire s'ouvre sous
+ * elle, une seule à la fois), la suppression d'une entrée et l'effacement global. Persistance
+ * strictement locale, jamais de réseau ; stockage indisponible : les entrées vivent en mémoire le
+ * temps de la session (`entreesCarnet.ts`).
  *
- * P7/S12 : pour qui a déclaré avoir arrêté, une cigarette notée à un jour postérieur à la date
- * d'arrêt fait apparaître, juste après la saisie, une phrase et le lien vers la fiche sur l'écart
- * (au plus une fois par jour). Pour « je diminue », « je prépare » ou sans objectif : le carnet note
- * sans rien dire. Rien ne baisse : durée, frise, points et compteurs ne dépendent pas de cette saisie.
+ * Modifier une entrée ne dit jamais la phrase après un écart (P7/S12) : elle ne suit qu'une
+ * cigarette neuve, notée sur l'écran « Noter une cigarette ».
  */
-/** Identifiant du titre du carnet : l'arrivée « au carnet » de Mon parcours (D29) s'y cale. */
-export const ID_TITRE_CARNET = 'mon-carnet';
-
-export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetProps) {
-  const { etat: objectif } = useObjectif();
-  const [entries, setEntries] = useState<CarnetEntry[]>(() => readJSON<CarnetEntry[]>(STORAGE_KEY, []));
-  // La phrase après un écart, montrée juste après la saisie qui la déclenche, jusqu'au geste suivant.
-  const [ecart, setEcart] = useState(false);
-  const [form, setForm] = useState<FormState>(() => emptyForm());
+export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnetProps) {
+  const [entries, setEntries] = useState<CarnetEntry[]>(lireEntrees);
+  const [form, setForm] = useState<SaisieCigarette | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
-  // Formulaire replié par défaut : l'écran s'ouvre sur la tendance, « Noter » est un bouton.
-  const [ouvert, setOuvert] = useState(false);
+  const titreRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const premierChampRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    titreRef.current?.focus({ preventScroll: true });
+  }, []);
 
   // Effacement complet ou restauration d'une sauvegarde : le miroir en mémoire repart du disque,
   // sinon la saisie suivante réécrirait les anciennes entrées (cf. `storage.ts`).
   useEffect(
     () =>
       surChangementDonnees(() => {
-        setEntries(readJSON<CarnetEntry[]>(STORAGE_KEY, []));
+        setEntries(lireEntrees());
         setEditingId(null);
+        setForm(null);
         setConfirmClear(false);
-        setOuvert(false);
-        setEcart(false);
-        setForm(emptyForm());
       }),
     [],
   );
 
-  // Le formulaire d'édition n'existe dans le DOM qu'une fois ouvert : on le ramène dans la vue et
-  // on y place le focus après le rendu qui le monte.
+  // Le formulaire d'édition n'existe dans le DOM qu'une fois ouvert, sous son entrée : on le ramène
+  // dans la vue et on y place le focus après le rendu qui le monte.
   useEffect(() => {
     if (!editingId) return;
     formRef.current?.scrollIntoView({ block: 'center' });
@@ -108,66 +76,34 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
 
   function persist(next: CarnetEntry[]) {
     setEntries(next);
-    writeJSON(STORAGE_KEY, next);
+    ecrireEntrees(next);
   }
 
-  function resetForm() {
-    setForm(emptyForm());
+  function fermerEdition() {
     setEditingId(null);
-    setOuvert(false);
-  }
-
-  function ouvrirSaisie() {
-    setConfirmClear(false);
-    setEcart(false);
-    setOuvert(true);
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!form.dateHeure) return;
-    const contexte = form.contexte.trim();
-    const ressenti = form.ressenti.trim();
-
-    if (editingId) {
-      persist(
-        entries.map((entry) =>
-          entry.id === editingId ? { ...entry, dateHeure: form.dateHeure, contexte, ressenti } : entry,
-        ),
-      );
-    } else {
-      const entry: CarnetEntry = { id: genId(), dateHeure: form.dateHeure, contexte, ressenti };
-      setEcart(
-        phraseApresEcartDue({
-          objectif: objectif.objectif,
-          dateArret: objectif.dateArret,
-          autres: entries,
-          saisie: entry,
-        }),
-      );
-      persist([entry, ...entries]);
-    }
-    resetForm();
+    setForm(null);
   }
 
   function startEdit(entry: CarnetEntry) {
     setConfirmClear(false);
-    setEcart(false);
     setEditingId(entry.id);
     setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti });
-    setOuvert(true);
+  }
+
+  function enregistrer(saisie: SaisieCigarette) {
+    if (editingId) persist(modifierCigarette(entries, editingId, saisie));
+    fermerEdition();
   }
 
   function removeEntry(id: string) {
     persist(entries.filter((entry) => entry.id !== id));
-    if (editingId === id) resetForm();
+    if (editingId === id) fermerEdition();
   }
 
   function clearAll() {
     persist([]);
     setConfirmClear(false);
-    setEcart(false);
-    resetForm();
+    fermerEdition();
   }
 
   // Liste chronologique, la plus récente en tête (v1 = liste ; courbe d'évolution = option ultérieure).
@@ -180,9 +116,11 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
 
   return (
     <div className={styles.screen}>
-      {entete}
-      {/* Point d'arrivée de « Noter une cigarette » et « Ouvrir mon carnet » (D29) : défilement et focus. */}
-      <h1 className={styles.titre} id={ID_TITRE_CARNET} tabIndex={-1}>
+      <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
+        <ArrowLeft size={16} aria-hidden="true" />
+        Retour
+      </button>
+      <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>
         Mon carnet de suivi
       </h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
@@ -190,12 +128,7 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
         Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme.
       </p>
 
-      <div className={styles.confidentiel}>
-        <ShieldCheck size={20} aria-hidden="true" />
-        <p className={styles.confidentielText}>
-          Ces données restent uniquement sur cet appareil : elles ne sont jamais envoyées ni partagées.
-        </p>
-      </div>
+      <MentionConfidentialite />
 
       {synthese ? (
         <div className={`${styles.synthese} card`} aria-live="polite">
@@ -227,81 +160,13 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
         )
       )}
 
-      {/* Après un écart (« j'ai arrêté » seulement, au plus une fois par jour) : une phrase et la fiche.
-          Le conteneur annonce, toujours monté ; la carte n'apparaît qu'après la saisie qui la déclenche. */}
-      <div role="status" aria-live="polite">
-        {ecart && !ouvert && (
-          <div className={`${styles.ecart} card`}>
-            <p className={styles.ecartPhrase}>
-              <strong>{ECART_ACCUSE}</strong> {ECART_SUITE}
-            </p>
-            {onOuvrirFiche !== undefined && trouverFiche(FICHE_ECART) !== undefined && (
-              <button
-                type="button"
-                className={`btn btn--tertiary ${styles.ecartLien}`}
-                onClick={() => onOuvrirFiche(FICHE_ECART)}
-              >
-                Lire « {trouverFiche(FICHE_ECART)?.titre} »
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+      {/* Au retour de l'écran « Noter » : « C'est noté », ou la phrase après un écart quand elle est due. */}
+      {accuse}
 
-      {!ouvert && (
-        <button type="button" className={`btn btn--primary ${styles.noter}`} onClick={ouvrirSaisie}>
-          <Plus size={16} aria-hidden="true" />
-          Noter une cigarette
-        </button>
-      )}
-
-      {ouvert && (
-      <form ref={formRef} className={`${styles.form} card`} onSubmit={handleSubmit}>
-        <p className={styles.formTitle}>{editingId ? "Modifier l'entrée" : 'Ajouter une consommation'}</p>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Date et heure</span>
-          <input
-            ref={premierChampRef}
-            type="datetime-local"
-            className={styles.input}
-            value={form.dateHeure}
-            onChange={(e) => setForm({ ...form, dateHeure: e.target.value })}
-            required
-          />
-        </label>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Contexte</span>
-          <input
-            type="text"
-            className={styles.input}
-            placeholder="Ex. pause café, stress au travail…"
-            value={form.contexte}
-            onChange={(e) => setForm({ ...form, contexte: e.target.value })}
-          />
-        </label>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Ressenti</span>
-          <input
-            type="text"
-            className={styles.input}
-            placeholder="Ex. envie forte, soulagement…"
-            value={form.ressenti}
-            onChange={(e) => setForm({ ...form, ressenti: e.target.value })}
-          />
-        </label>
-        <div className={styles.formActions}>
-          <button type="submit" className="btn btn--primary">
-            <Plus size={16} aria-hidden="true" />
-            {editingId ? 'Enregistrer' : 'Ajouter'}
-          </button>
-          <button type="button" className="btn btn--ghost" onClick={resetForm}>
-            <X size={16} aria-hidden="true" />
-            Annuler
-          </button>
-        </div>
-      </form>
-      )}
+      <button type="button" className={`btn btn--primary ${styles.noter}`} onClick={onNoter}>
+        <Plus size={16} aria-hidden="true" />
+        Noter une cigarette
+      </button>
 
       <div className={styles.listHead}>
         <span className={styles.listTitle}>Historique</span>
@@ -331,42 +196,96 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
       {triees.length === 0 ? null : (
         <ul className={styles.list}>
           {triees.map((entry) => (
-            <li key={entry.id} className={`${styles.entry} card`}>
-              <div className={styles.entryHead}>
-                <span className={styles.entryDate}>{formatDateHeure(entry.dateHeure)}</span>
-                <div className={styles.entryActions}>
-                  <button
-                    type="button"
-                    className={styles.iconBtn}
-                    onClick={() => startEdit(entry)}
-                    aria-label={`Modifier l'entrée du ${formatDateHeure(entry.dateHeure)}`}
-                  >
-                    <Pencil size={16} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.iconBtn}
-                    onClick={() => removeEntry(entry.id)}
-                    aria-label={`Supprimer l'entrée du ${formatDateHeure(entry.dateHeure)}`}
-                  >
-                    <Trash2 size={16} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-              {entry.contexte && (
-                <p className={styles.entryLine}>
-                  <span className={styles.entryLabel}>Contexte —</span> {entry.contexte}
-                </p>
-              )}
-              {entry.ressenti && (
-                <p className={styles.entryLine}>
-                  <span className={styles.entryLabel}>Ressenti —</span> {entry.ressenti}
-                </p>
-              )}
-            </li>
+            <EntreeCarnet
+              key={entry.id}
+              entree={entry}
+              edition={editingId === entry.id ? form : null}
+              onModifier={() => startEdit(entry)}
+              onSupprimer={() => removeEntry(entry.id)}
+              onChangeEdition={setForm}
+              onEnregistrer={enregistrer}
+              onAnnulerEdition={fermerEdition}
+              formRef={formRef}
+              premierChampRef={premierChampRef}
+            />
           ))}
         </ul>
       )}
     </div>
+  );
+}
+
+interface EntreeCarnetProps {
+  entree: CarnetEntry;
+  /** La saisie en cours si l'entrée est en modification (formulaire ouvert sous elle), sinon `null`. */
+  edition: SaisieCigarette | null;
+  onModifier: () => void;
+  onSupprimer: () => void;
+  onChangeEdition: (saisie: SaisieCigarette) => void;
+  onEnregistrer: (saisie: SaisieCigarette) => void;
+  onAnnulerEdition: () => void;
+  formRef?: Ref<HTMLFormElement>;
+  premierChampRef?: Ref<HTMLInputElement>;
+}
+
+/**
+ * Une entrée de l'historique, et, quand on la modifie, le formulaire **sous elle**, dans le même
+ * élément de liste : « Modifier » se fait sur place, sans quitter le carnet.
+ */
+export function EntreeCarnet({
+  entree,
+  edition,
+  onModifier,
+  onSupprimer,
+  onChangeEdition,
+  onEnregistrer,
+  onAnnulerEdition,
+  formRef,
+  premierChampRef,
+}: EntreeCarnetProps) {
+  const date = formatDateHeure(entree.dateHeure);
+  return (
+    <li className={styles.entryBloc}>
+      <div className={`${styles.entry} card`}>
+        <div className={styles.entryHead}>
+          <span className={styles.entryDate}>{date}</span>
+          <div className={styles.entryActions}>
+            <button
+              type="button"
+              className={styles.iconBtn}
+              onClick={onModifier}
+              aria-label={`Modifier l'entrée du ${date}`}
+              aria-expanded={edition !== null}
+            >
+              <Pencil size={16} aria-hidden="true" />
+            </button>
+            <button type="button" className={styles.iconBtn} onClick={onSupprimer} aria-label={`Supprimer l'entrée du ${date}`}>
+              <Trash2 size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        {entree.contexte && (
+          <p className={styles.entryLine}>
+            <span className={styles.entryLabel}>Contexte —</span> {entree.contexte}
+          </p>
+        )}
+        {entree.ressenti && (
+          <p className={styles.entryLine}>
+            <span className={styles.entryLabel}>Ressenti —</span> {entree.ressenti}
+          </p>
+        )}
+      </div>
+      {edition !== null && (
+        <FormulaireCigarette
+          mode="modification"
+          valeur={edition}
+          onChange={onChangeEdition}
+          onValider={onEnregistrer}
+          onAnnuler={onAnnulerEdition}
+          formRef={formRef}
+          premierChampRef={premierChampRef}
+        />
+      )}
+    </li>
   );
 }

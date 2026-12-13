@@ -3,21 +3,26 @@
   "session": "P12/S9",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "747eb20a9a22a0ff742c09bd400ae763b34d2b8ec44036b9fc58fda70eacba17",
-  "nonSuivis": [],
-  "date": "2026-12-13T13:57:12.205Z",
+  "empreinte": "41d1c8460593a88ab5d11d3374f6fbe66059400e2097574441795c298a2be808",
+  "nonSuivis": [
+    "src/patient/carnet/FormulaireCigarette.tsx",
+    "src/patient/carnet/NoterCigarette.tsx",
+    "src/patient/carnet/entreesCarnet.ts",
+    "src/patient/carnet/rendu.test.tsx"
+  ],
+  "date": "2026-12-13T14:05:17.075Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 13721
+      "dureeMs": 9752
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 8223
+      "dureeMs": 8252
     }
   ]
 }

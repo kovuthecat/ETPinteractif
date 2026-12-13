@@ -90,6 +90,11 @@
   border: 0;
 }
 
+/* L'accusé de « Noter une cigarette », au retour : vide hors de là (pas de marge fantôme). */
+.accuse:not(:empty) {
+  margin-top: 16px;
+}
+
 /* Repères de l'objectif choisi, puis annonce, puis carte « Où en êtes-vous ? » ou carte de suivi :
    chaque bloc est vide quand il n'a rien à montrer (pas de marge fantôme). */
 .reperes:not(:empty),

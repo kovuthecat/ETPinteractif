@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import Compagnon from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
@@ -21,8 +22,10 @@ import styles from './Aujourdhui.module.css';
 interface AujourdhuiProps {
   /** « J'ai une envie de fumer » : ouvre Mes outils, liste des situations. */
   onEnvie: () => void;
-  /** « Noter une cigarette » : ouvre Mon parcours, carnet. */
+  /** « Noter une cigarette » : ouvre directement l'écran de saisie « Noter une cigarette » (P12/S9). */
   onNoter: () => void;
+  /** L'accusé d'une cigarette notée depuis l'accueil, au retour (`AccuseNote`), sous les deux gestes. */
+  accuse?: ReactNode;
   /** Une fiche proposée par le compagnon : ouvre son écran dans Comprendre. */
   onOuvrirFiche: (ficheId: string) => void;
   /** Un outil proposé par le compagnon : ouvre l'outil directement dans Mes outils. */
@@ -59,6 +62,7 @@ export default function Aujourdhui({
   onOuvrirParcours,
   onOuvrirMonObjectif,
   onOuvrirVictoires,
+  accuse,
 }: AujourdhuiProps) {
   const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
@@ -92,6 +96,8 @@ export default function Aujourdhui({
           <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
         </button>
       </div>
+      {/* Au retour de « Noter une cigarette » : « C'est noté », ou la phrase après un écart (planche 5-A). */}
+      <div className={styles.accuse}>{accuse}</div>
       {/* Le compagnon choisi, en tête sous les deux gestes, avant les repères (P10/S3, planche 6) ;
           rien à cette place tant qu'aucun n'est choisi. */}
       {memoire.choisi !== null && (

@@ -20,6 +20,11 @@
   font-size: 28px;
 }
 
+/* Le focus s'y pose à l'arrivée de l'écran (lecteur d'écran) : pas de contour pour un titre. */
+.titre:focus {
+  outline: none;
+}
+
 .intro {
   margin: 0;
   max-width: 60ch;
@@ -123,7 +128,27 @@
   text-align: left;
 }
 
-/* Bouton « Noter une cigarette » : ouvre le formulaire, sous la tendance. */
+/* Zone annoncée de l'accusé (« C'est noté », phrase après un écart). Montée seulement autour d'une
+   saisie (PatientApp) : hors de là, aucune marge fantôme sur l'écran d'arrivée. */
+.accuseZone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* « C'est noté : la cigarette est dans votre carnet. » — une ligne, le temps de l'écran d'arrivée. */
+.accuse {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-confort-soft);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Bouton « Noter une cigarette » : ouvre l'écran de saisie, sous la tendance. */
 .noter {
   align-self: stretch;
   justify-content: center;
@@ -239,6 +264,13 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Une entrée et, en modification, son formulaire juste dessous. */
+.entryBloc {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
