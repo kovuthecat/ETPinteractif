@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P12/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "6065286ec710dc77c4c6e6c0c954df9a640b5451f2ff6c53f34c076d2eda77e7",
+  "nonSuivis": [
+    "docs/patient/premier-lancement.md"
+  ],
+  "date": "2026-12-13T12:04:48.245Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 9337
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 6967
+    }
+  ]
+}
