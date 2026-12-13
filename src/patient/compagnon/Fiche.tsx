@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
 import type { SectionId } from '../../content/tabac/modulation';
+import { IllustrationPatient } from '../illustrations';
 import { titreEcranSection } from '../substituts/titresSections';
 import { trouverFiche, type Renvoi } from './fiches';
 import styles from './Compagnon.module.css';
@@ -23,8 +24,9 @@ function libelle(renvoi: Renvoi): string | null {
 }
 
 /**
- * Écran d'une fiche du compagnon : titre, corps, puis ses renvois en boutons. Le texte vient de
- * `fiches.ts`, aucun contenu médical n'est écrit ici. Fiche inconnue : rien n'est rendu.
+ * Écran d'une fiche du compagnon : titre, dessin (s'il y en a un, décoratif), corps, puis ses
+ * renvois en boutons. Le texte vient de `fiches.ts`, aucun contenu médical n'est écrit ici. Fiche
+ * inconnue : rien n'est rendu.
  */
 export default function Fiche({ ficheId, onBack, onOuvrirOutil, onOuvrirSection }: FicheProps) {
   const fiche = trouverFiche(ficheId);
@@ -37,6 +39,7 @@ export default function Fiche({ ficheId, onBack, onOuvrirOutil, onOuvrirSection 
         Retour
       </button>
       <h1 className={styles.ficheTitre}>{fiche.titre}</h1>
+      <IllustrationPatient id={fiche.illustration} />
       <p className={styles.corps}>{fiche.corps}</p>
       <ul className={styles.renvois}>
         {fiche.renvois.map((renvoi) => {

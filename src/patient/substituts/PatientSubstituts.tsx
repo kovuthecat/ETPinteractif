@@ -9,6 +9,7 @@ import { dossiersProposes } from '../compagnon/regles';
 import { Illustration } from '../dossiers/illustrations';
 import ListeDossiers from '../dossiers/ListeDossiers';
 import { useDossiersLus } from '../dossiers/useDossiersLus';
+import { IllustrationPatient } from '../illustrations';
 import { lireMotivations } from '../motivations/motivations';
 import type { ListeComprendre } from '../navigation';
 import { useObjectif } from '../objectif/useObjectif';
@@ -287,8 +288,11 @@ export default function PatientSubstituts({
           {toutesLesFiches().map((fiche) => (
             <li key={fiche.id}>
               <button type="button" className={styles.sectionCard} onClick={() => onOpenFiche(fiche.id)}>
-                <span className={styles.sectionTexte}>
-                  <span className={styles.sectionTitre}>{fiche.titre}</span>
+                <span className={styles.ficheGauche}>
+                  <IllustrationPatient id={fiche.illustration} vignette />
+                  <span className={styles.sectionTexte}>
+                    <span className={styles.sectionTitre}>{fiche.titre}</span>
+                  </span>
                 </span>
                 <ChevronRight size={20} aria-hidden="true" />
               </button>

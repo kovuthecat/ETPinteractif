@@ -1,0 +1,98 @@
+/*
+ * Les illustrations des fiches et des sections (plan P12, S11-S12) : palette, cadre, vignette,
+ * mouvements. Style A de `design/maquettes/animations-illustrations.html`, planche 4 : aplats doux,
+ * sans contour ni dégradé — celui des dossiers (`../dossiers/illustrations/illustrations.module.css`),
+ * dont la palette est reprise telle quelle : aucune teinte neuve.
+ *
+ * Règles du fichier, gardées par `rendu.test.tsx` :
+ *  - la base de chaque élément est son ÉTAT FINAL, celui que montre l'image fixe ; les images clés
+ *    ne jouent que pendant l'animation ;
+ *  - toute animation se pose sous `.anime` (le cadre d'un écran) : les vignettes, hors de `.anime`,
+ *    ne bougent jamais ;
+ *  - « réduire les animations » (prefers-reduced-motion) coupe TOUT, d'une seule règle, en bas.
+ */
+
+.illustration {
+  --ill-fond: var(--color-surface);
+  --ill-ciel: var(--color-nav-soft);
+  --ill-sol: oklch(91% 0.015 75);
+  --ill-encre: oklch(45% 0.02 240);
+  --ill-gris: oklch(76% 0.01 250);
+  --ill-cig: oklch(82% 0.07 45);
+  --ill-flamme: oklch(68% 0.17 50);
+  --ill-flamme-int: oklch(87% 0.13 88);
+  --ill-eau: oklch(80% 0.09 230);
+  --ill-rose: oklch(87% 0.05 10);
+  --ill-vert: oklch(84% 0.07 145);
+  --ill-vert-fonce: oklch(60% 0.09 145);
+  --ill-bleu: oklch(70% 0.09 235);
+  --ill-bleu-fonce: oklch(55% 0.09 235);
+  --ill-or: oklch(80% 0.12 85);
+  --ill-tirets: var(--color-text-soft);
+}
+
+.illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Cadre d'un écran : la largeur de l'écran, hauteur bornée pour laisser la place au texte. */
+.cadre {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--ill-fond);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+/* Vignette d'une ligne de liste : petite, fixe, décorative (maquette, planche 4 : 44 px). */
+.vignette {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ill-fond);
+}
+
+.vignette svg {
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Formes (aplats « c… », traits « t… »)
+ * ---------------------------------------------------------------------------------------------- */
+
+.cFond { fill: var(--ill-fond); }
+.cCiel { fill: var(--ill-ciel); }
+.cSol { fill: var(--ill-sol); }
+.cEncre { fill: var(--ill-encre); }
+.cGris { fill: var(--ill-gris); }
+.cCig { fill: var(--ill-cig); }
+.cFlamme { fill: var(--ill-flamme); }
+.cFlammeInt { fill: var(--ill-flamme-int); }
+.cEau { fill: var(--ill-eau); }
+.cRose { fill: var(--ill-rose); }
+.cVert { fill: var(--ill-vert); }
+.cVertFonce { fill: var(--ill-vert-fonce); }
+.cBleu { fill: var(--ill-bleu); }
+.cBleuFonce { fill: var(--ill-bleu-fonce); }
+.cOr { fill: var(--ill-or); }
+
+/* ------------------------------------------------------------------------------------------------
+ * Mouvements : posés par chaque dessin, sous `.anime`. Cycle commun : 9 s, en boucle (celui des
+ * dossiers) ; chaque mouvement finit sur l'état de base (l'image fixe), et y reste jusqu'au tour
+ * suivant.
+ * ---------------------------------------------------------------------------------------------- */
+
+/* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
+@media (prefers-reduced-motion: reduce) {
+  .anime,
+  .anime * {
+    animation: none !important;
+  }
+}

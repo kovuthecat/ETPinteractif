@@ -10,6 +10,8 @@
  * `// à revalider (Thibault)` et se relit à l'écran en fin de vague 3 du plan P4.
  */
 
+import type { IdIllustrationPatient } from '../illustrations';
+
 /** Les six sections du protocole de modulation, identifiants figés par P4/S1
  *  (`src/content/tabac/modulation.ts`, qui n'existe pas encore quand ce fichier est écrit). */
 export const SECTIONS_PROTOCOLE = [
@@ -35,6 +37,9 @@ export interface Fiche {
   corps: string;
   /** Au plus deux. */
   renvois: Renvoi[];
+  /** Dessin de la fiche (`src/patient/illustrations/`), sur son écran et en vignette dans la liste ;
+   *  décoratif, le texte suffit. Absent : la fiche se rend sans dessin. */
+  illustration?: IdIllustrationPatient;
 }
 
 export const FICHES: readonly Fiche[] = [
@@ -45,6 +50,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Les envies de fumer au réveil sont fréquentes. Un patch met du temps à agir : il ne répond pas à une envie qui arrive dès le lever. Des formes à action rapide existent, et c'est une question à poser à votre pharmacien ou à votre médecin. Un patch porté la nuit sert aussi à cela : ne pas se réveiller en manque.",
     renvois: [{ type: 'section', id: 'associer' }],
+    illustration: 'essai',
   },
   {
     id: 'fiche-envies-soir',

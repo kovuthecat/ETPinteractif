@@ -218,6 +218,14 @@
   gap: 2px;
 }
 
+/* Ligne d'une fiche : la vignette (44 px, décorative) puis le titre (maquette P12, planche 4). */
+.ficheGauche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 .sectionTitre {
   font-size: 15.5px;
   font-weight: 700;
