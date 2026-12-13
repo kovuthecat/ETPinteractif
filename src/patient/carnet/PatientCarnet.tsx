@@ -67,6 +67,9 @@ function formatDateHeure(value: string): string {
  * (au plus une fois par jour). Pour « je diminue », « je prépare » ou sans objectif : le carnet note
  * sans rien dire. Rien ne baisse : durée, frise, points et compteurs ne dépendent pas de cette saisie.
  */
+/** Identifiant du titre du carnet : l'arrivée « au carnet » de Mon parcours (D29) s'y cale. */
+export const ID_TITRE_CARNET = 'mon-carnet';
+
 export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetProps) {
   const { etat: objectif } = useObjectif();
   const [entries, setEntries] = useState<CarnetEntry[]>(() => readJSON<CarnetEntry[]>(STORAGE_KEY, []));
@@ -178,7 +181,10 @@ export default function PatientCarnet({ entete, onOuvrirFiche }: PatientCarnetPr
   return (
     <div className={styles.screen}>
       {entete}
-      <h1 className={styles.titre}>Mon carnet de suivi</h1>
+      {/* Point d'arrivée de « Noter une cigarette » et « Ouvrir mon carnet » (D29) : défilement et focus. */}
+      <h1 className={styles.titre} id={ID_TITRE_CARNET} tabIndex={-1}>
+        Mon carnet de suivi
+      </h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>
         Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme.

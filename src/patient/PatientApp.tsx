@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trouverDossier } from '../content/tabac/dossiers';
+import { ID_TITRE_CARNET } from './carnet/PatientCarnet';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
@@ -24,6 +25,7 @@ import {
   etatOuAccueil,
   lectureDe,
   lireEtat,
+  ouvrirCarnet,
   ouvrirComprendre,
   ouvrirDossier,
   ouvrirEnvie,
@@ -69,7 +71,12 @@ function PatientApp() {
 
   useEffect(() => {
     document.title = titrePage(nav);
-    window.scrollTo(0, 0);
+    // Arrivée au carnet (D29) : son titre en haut de l'écran, focus dessus ; sinon, en haut.
+    const titreCarnet = nav.espace === 'parcours' && nav.carnet ? document.getElementById(ID_TITRE_CARNET) : null;
+    if (titreCarnet) {
+      titreCarnet.scrollIntoView({ block: 'start' });
+      titreCarnet.focus({ preventScroll: true });
+    } else window.scrollTo(0, 0);
   }, [nav]);
 
   /** Empile une entrée d'historique (sous-écran ou raccourci vers un autre espace). */
@@ -117,7 +124,7 @@ function PatientApp() {
         {nav.espace === 'aujourdhui' && (
           <Aujourdhui
             onEnvie={() => empiler(ouvrirEnvie(nav))}
-            onNoter={() => aller('parcours')}
+            onNoter={() => empiler(ouvrirCarnet(nav))}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
             onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
@@ -179,7 +186,8 @@ function PatientApp() {
               else choisirEspace('aujourdhui');
             }}
             onBack={() => choisirEspace('aujourdhui')}
-            onNavigate={() => aller('parcours')}
+            onNavigate={() => empiler(ouvrirCarnet(nav))}
+            onOuvrirGuideSubstituts={() => empiler(ouvrirComprendre(nav, { liste: 'substituts' }))}
             situation={nav.situation ?? null}
             outil={nav.outil ?? null}
             onOpenSituation={(situation) => ouvrir({ situation })}

@@ -168,11 +168,16 @@ export default function MesDonnees({ onBack }: MesDonneesProps) {
 
       <section className={`${styles.bloc} card`} aria-labelledby="md-effacer">
         <h2 id="md-effacer" className={styles.blocTitre}>Tout effacer</h2>
-        <p className={styles.blocTexte}>Supprime de cet appareil le carnet, les outils et la récompense.</p>
+        {/* à revalider (Thibault) : l'effacement vide toutes les clés de l'app (`storage.ts`,
+            préfixe `etp.`), pas seulement carnet, outils et récompense comme le disait l'ancien texte. */}
+        <p className={styles.blocTexte}>
+          Supprime de cet appareil tout ce que l'application y a gardé : objectif, carnet, outils, motivations,
+          réponses aux questions, parcours, compagnon et dossiers lus.
+        </p>
         {confirmeEffacement ? (
           <div className={styles.confirmRow} role="group" aria-label="Confirmer l'effacement">
             <span className={styles.confirmText}>
-              Effacer tout le contenu enregistré sur cet appareil (carnet, outils, récompense) ? Cela ne peut pas être annulé.
+              Effacer tout ce que l'application a gardé sur cet appareil ? Cela ne peut pas être annulé.
             </span>
             <button type="button" className="btn btn--ghost" onClick={() => setConfirmeEffacement(false)}>
               Annuler

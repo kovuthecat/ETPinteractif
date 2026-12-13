@@ -4,7 +4,6 @@ Déplacé depuis `TASKS.md` le 2026-12-11 (plafond de lignes). Ces tâches reste
 n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite se supprime ici.
 
 ## Revue du plan P3 (clos 2026-12-09) — 0 bloquant, backlog versé
-- [ ] Texte de la consigne du Horn (« Entourez le chiffre… », reprise du papier) à adapter à l'interface · modèle: Sonnet, effort: low
 - [ ] Message d'aide des tests : liste des prescripteurs et remboursement à sourcer · modèle: Sonnet, effort: low
 - [ ] `reponses.ts` : remonter l'échec d'écriture (l'accusé « c'est noté » s'affiche même sans stockage) ; « Pour vous » non rafraîchi avant la visite suivante · modèle: Sonnet, effort: medium
 - [ ] Mineurs : `Question.tsx` `Nombre` vidé non propagé ; `SOUVENT_OU_TOUJOURS` non relié à `banque.ts` ; liste `cds/horn/qmat` dupliquée (`MonProfil`, `navigation`) ; `MesMotivations` clé `key={i}` et raison libre égale à une graine ; `QuestionRepartie.valider` ignore `ok: false` · modèle: Sonnet, effort: low

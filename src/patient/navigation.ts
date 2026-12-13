@@ -72,6 +72,11 @@ export interface Nav {
   victoires?: boolean;
   /** Mon parcours : écran « Choisir mon compagnon » / « Changer de compagnon » ouvert (P10/S3). */
   compagnon?: boolean;
+  /**
+   * Mon parcours, racine : arrivée au carnet de suivi plutôt qu'en haut de l'écran (D29). Un repère
+   * d'arrivée, pas un sous-écran : la racine reste la racine (`estRacine`).
+   */
+  carnet?: boolean;
   idx: number;
 }
 
@@ -180,7 +185,8 @@ function normaliser(nav: Nav): Nav {
       if (nav.victoires) return { espace, idx, victoires: true };
       if (nav.compagnon) return { espace, idx, compagnon: true };
       if (nav.profil) return { espace, idx, profil: true };
-      return nav.donnees ? { espace, idx, donnees: true } : { espace, idx };
+      if (nav.donnees) return { espace, idx, donnees: true };
+      return nav.carnet ? { espace, idx, carnet: true } : { espace, idx };
     default:
       return { espace, idx };
   }
@@ -224,6 +230,7 @@ export function lireEtat(state: unknown): Nav | null {
     vers: estObjectif(s.vers) ? s.vers : undefined,
     victoires: s.victoires === true ? true : undefined,
     compagnon: s.compagnon === true ? true : undefined,
+    carnet: s.carnet === true ? true : undefined,
   });
 }
 
@@ -330,6 +337,14 @@ export function ouvrirMonObjectif(nav: Nav, vers?: Objectif): Nav {
  */
 export function ouvrirMesVictoires(nav: Nav): Nav {
   return normaliser({ espace: 'parcours', victoires: true, idx: nav.idx + 1 });
+}
+
+/**
+ * Ouvre Mon parcours à hauteur du carnet de suivi (« Noter une cigarette » d'Aujourd'hui, « Ouvrir
+ * mon carnet » du journal, D29) : EMPILE, pour que « précédent » ramène d'où l'on vient.
+ */
+export function ouvrirCarnet(nav: Nav): Nav {
+  return { espace: 'parcours', carnet: true, idx: nav.idx + 1 };
 }
 
 /**

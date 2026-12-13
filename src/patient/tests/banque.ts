@@ -125,10 +125,12 @@ const CDS: Item[] = [
 // Test de Horn (18 items, annexe HAS 2014)
 // ---------------------------------------------------------------------------------------
 
-// à revalider (Thibault) : la consigne d'origine est écrite pour un papier (« Entourez le chiffre »).
-// Elle est conservée mot pour mot ; les réponses sont affichées en boutons libellés Toujours…Jamais.
-const CONSIGNE_HORN =
-  'Entourez le chiffre correspondant : 5 = toujours · 4 = souvent · 3 = moyennement · 2 = parfois · 1 = jamais';
+// à revalider (Thibault) : consigne dite pour l'écran (D42). L'original, écrit pour le papier
+// (« Entourez le chiffre correspondant : 5 = toujours · 4 = souvent · 3 = moyennement · 2 = parfois
+// · 1 = jamais », `docs/patient/L1-banque-items.md`), montrait des chiffres que l'écran n'affiche
+// pas : les réponses sont des boutons Toujours…Jamais, les points (5 à 1) restent internes,
+// inchangés (`POINTS_FREQUENCES`).
+const CONSIGNE_HORN = 'Touchez la réponse qui vous correspond le mieux, de « Toujours » à « Jamais ».';
 
 const FREQUENCES = ['Toujours', 'Souvent', 'Moyennement', 'Parfois', 'Jamais'] as const;
 const POINTS_FREQUENCES = [5, 4, 3, 2, 1] as const;

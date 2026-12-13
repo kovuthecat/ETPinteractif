@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Play, Square, X } from 'lucide-react';
+import { Check, Play, Square, X } from 'lucide-react';
 import { useModalFocus } from './useModalFocus';
 import styles from './RespirationGuidee.module.css';
 
@@ -70,6 +70,15 @@ export interface RespirationGuideeProps {
   onClose: () => void;
   /** Durée totale de la séance, en secondes (défaut 2 min). */
   dureeSeconde?: number;
+  /**
+   * Sortie « en comptant » (D24, `docs/patient/revue-outils-2026-12.md`) : la feuille recouvre le
+   * cadre de l'hôte, donc son bouton de fin doit vivre ici. Posée, la fin de l'exercice porte ce
+   * bouton (plein, sous « Recommencer », qui passe en contour) et le focus y va. Absente
+   * (consultation) : le rendu d'avant, à l'octet près.
+   */
+  onTerminer?: () => void;
+  /** Libellé du bouton de fin (défaut « J'ai terminé »). */
+  libelleTerminer?: string;
 }
 
 /**
@@ -77,13 +86,25 @@ export interface RespirationGuideeProps {
  * minuteur décompte la durée totale de la séance ; à zéro, la séance se termine d'elle-même
  * (état `done`), comme `VagueCraving` (idle/active/done).
  */
-export default function RespirationGuidee({ onClose, dureeSeconde = DUREE_DEFAUT }: RespirationGuideeProps) {
+export default function RespirationGuidee({
+  onClose,
+  dureeSeconde = DUREE_DEFAUT,
+  onTerminer,
+  libelleTerminer = "J'ai terminé",
+}: RespirationGuideeProps) {
   const [rythmeId, setRythmeId] = useState<RythmeId>('coherence');
   const [etat, setEtat] = useState<Etat>('idle');
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [totalTimeLeft, setTotalTimeLeft] = useState(dureeSeconde);
   const fermerRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const terminerRef = useRef<HTMLButtonElement>(null);
+
+  // Fin de l'exercice avec sortie « en comptant » : le bouton « Pause » qui avait le focus disparaît,
+  // le focus va au bouton de fin (le clavier et le lecteur d'écran ne retombent pas sur la page).
+  useEffect(() => {
+    if (etat === 'done') terminerRef.current?.focus();
+  }, [etat]);
 
   const phases = RYTHMES[rythmeId].phases;
   const phase = phases[phaseIndex] ?? phases[0];
@@ -246,10 +267,16 @@ export default function RespirationGuidee({ onClose, dureeSeconde = DUREE_DEFAUT
               Vous pouvez recommencer autant de fois que nécessaire, tant que l'envie ou le stress
               sont là.
             </p>
-            <button type="button" className="btn btn--primary" onClick={start}>
+            <button type="button" className={onTerminer ? 'btn btn--ghost' : 'btn btn--primary'} onClick={start}>
               <Play size={18} aria-hidden="true" />
               Recommencer
             </button>
+            {onTerminer && (
+              <button type="button" className="btn btn--primary" ref={terminerRef} onClick={onTerminer}>
+                <Check size={18} aria-hidden="true" />
+                {libelleTerminer}
+              </button>
+            )}
           </div>
         )}
       </div>

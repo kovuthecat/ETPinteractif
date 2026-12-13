@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CurseurEnvie } from './EnteteEnvie';
 import { avancer, enregistrerGestes, fleche, questionVisible, type ActionFin, type EtatFin } from './parcours';
 import {
@@ -44,6 +45,21 @@ export default function FinEnvie({ depart, onFini }: FinEnvieProps) {
   const [texte, setTexte] = useState('');
   const idQuestion = useId();
   const idRemarque = useId();
+  const champRef = useRef<HTMLTextAreaElement>(null);
+
+  /**
+   * Une amorce touchée (D44) : placée dans le champ, focus dedans et curseur au bout, pour que le
+   * clavier du téléphone s'ouvre. Le focus se donne pendant le geste (sinon iOS n'ouvre pas le
+   * clavier) : `flushSync` écrit la valeur avant, pour poser le curseur après elle.
+   */
+  function placerAmorce(debut: string) {
+    const valeur = amorce(debut);
+    flushSync(() => setTexte(valeur));
+    const champ = champRef.current;
+    if (!champ) return;
+    champ.focus();
+    champ.setSelectionRange(valeur.length, valeur.length);
+  }
 
   function agir(action: ActionFin) {
     const pas = avancer(etat, action);
@@ -65,12 +81,13 @@ export default function FinEnvie({ depart, onFini }: FinEnvieProps) {
           <p className={styles.consigne}>{REMARQUE_SOUS_TITRE}</p>
           <div className={styles.puces}>
             {DEBUTS_DE_PHRASE.map((debut) => (
-              <button key={debut} type="button" className={styles.puce} onClick={() => setTexte(amorce(debut))}>
+              <button key={debut} type="button" className={styles.puce} onClick={() => placerAmorce(debut)}>
                 {debut}
               </button>
             ))}
           </div>
           <textarea
+            ref={champRef}
             className={`${styles.champ} texte-saisi`}
             rows={3}
             maxLength={300}

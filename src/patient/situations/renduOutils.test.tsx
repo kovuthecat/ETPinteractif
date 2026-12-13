@@ -291,12 +291,14 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
     expect(t).toContain('Idée · Se lever de table aussitôt (dents, vaisselle, 5 min dehors)');
     expect(html.match(/Reprendre cette idée<\/button>/g)?.length).toBeGreaterThanOrEqual(2);
     // Aucune suggestion n'est écrite dans un champ : tous vides, avec leur amorce.
-    const champs = (html.match(/<input type="text"[^>]*data-liste="champ"[^>]*>/g) ?? []).filter((c) =>
+    // Zones de deux lignes (D28) : vides, avec leur amorce.
+    const champs = (html.match(/<textarea[^>]*data-liste="champ"[^>]*>[^<]*<\/textarea>/g) ?? []).filter((c) =>
       c.includes('Ma substitution pour'),
     );
     expect(champs.length).toBeGreaterThanOrEqual(2);
     for (const champ of champs) {
-      expect(champ).toContain('value=""');
+      expect(champ).toMatch(/><\/textarea>$/);
+      expect(champ).toContain('rows="2"');
       expect(champ).toContain('placeholder="Ce que je change…"');
     }
     expect(html).not.toMatch(/<input type="checkbox"/);
@@ -304,7 +306,7 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
 
   it('Routine : un rituel déjà écrit garde sa ligne, et n\'offre plus de la reprendre', () => {
     const html = rendre(OutilChecklist, routine, true, { [routine.id]: ['Café → Un thé, dans une autre pièce'] });
-    expect(html).toContain('value="Un thé, dans une autre pièce"');
+    expect(html).toContain('>Un thé, dans une autre pièce</textarea>');
     const cafe = html.slice(html.indexOf('Café'), html.indexOf('Fin de repas'));
     expect(cafe).not.toContain('Reprendre cette idée</button>');
   });
@@ -312,7 +314,7 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
   it('Routine : le champ du rituel (dans une colonne) ne grandit pas à 200 px de haut ; la saisie libre des plans et du refus tient à 16 px (S16)', () => {
     const html = rendre(OutilChecklist, routine, true);
     // Le champ « Ce que je change… » est bien un enfant d'un rituel (colonne), pas de la ligne d'ajout.
-    expect(html).toMatch(/data-liste="rituel"[\s\S]*?<input type="text"[^>]*data-liste="champ"/);
+    expect(html).toMatch(/data-liste="rituel"[\s\S]*?<textarea[^>]*data-liste="champ"/);
     const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
     // `flex: 1 1 200px` est la base de la ligne d'ajout : dans la colonne, elle ferait 200 px de haut.
     expect(css).toMatch(/\.portee \[data-liste='rituel'\] \[data-liste='champ'\] \{\s*flex: 0 0 auto;/);

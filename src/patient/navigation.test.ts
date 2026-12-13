@@ -7,6 +7,7 @@ import {
   etatOuAccueil,
   lectureDe,
   lireEtat,
+  ouvrirCarnet,
   ouvrirComprendre,
   ouvrirDossier,
   ouvrirEnvie,
@@ -400,6 +401,32 @@ describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
   it('les états existants gardent leur forme (aucun champ ajouté)', () => {
     expect(ouvrirSousEcran(racine('parcours'), { profil: true })).toEqual({ espace: 'parcours', profil: true, idx: 1 });
     expect(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+  });
+});
+
+describe('Arrivée au carnet de Mon parcours (D29)', () => {
+  it('« Noter une cigarette » ou « Ouvrir mon carnet » : EMPILE la racine de Mon parcours, avec le repère du carnet', () => {
+    const depuisOutil = ouvrirCarnet({ espace: 'outils', situation: 's1', outil: 'outil-journal', idx: 2 });
+    expect(depuisOutil).toEqual({ espace: 'parcours', carnet: true, idx: 3 });
+    expect(ouvrirCarnet(ACCUEIL)).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
+  });
+
+  it('un repère, pas un sous-écran : la racine reste la racine, titre « Mon parcours », survit au rechargement', () => {
+    const ouvert = ouvrirCarnet(ACCUEIL);
+    expect(estRacine(ouvert)).toBe(true);
+    expect(titrePage(ouvert)).toBe(`Mon parcours — ${NOM_APP}`);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+  });
+
+  it('un sous-écran prime sur le repère ; hors de Mon parcours, il est écarté ; une valeur non vraie aussi', () => {
+    expect(lireEtat({ espace: 'parcours', donnees: true, carnet: true, idx: 1 })).toEqual({ espace: 'parcours', donnees: true, idx: 1 });
+    expect(lireEtat({ espace: 'outils', carnet: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', carnet: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('l\'onglet Mon parcours, lui, arrive en haut (pas de repère)', () => {
+    expect(changerEspace(ouvrirCarnet(ACCUEIL), 'parcours').cible).toEqual(racine('parcours'));
+    expect(ouvrirEspace(ACCUEIL, 'parcours')).toEqual({ espace: 'parcours', idx: 1 });
   });
 });
 

@@ -31,10 +31,20 @@ export default function QuestionRepartie({ test }: Props) {
   const [ouverte, setOuverte] = useState(false);
   const corps = useRef<HTMLDivElement>(null);
 
+  const accuseRef = useRef<HTMLParagraphElement>(null);
+
   // À l'ouverture, le focus passe sur la question.
   useEffect(() => {
     if (ouverte) corps.current?.focus();
   }, [ouverte]);
+
+  // Après « Valider » ou « Passer » (D43) : la question se replie en une ligne, la page raccourcit et
+  // le bouton touché disparaît. L'accusé est ramené dans l'écran et reçoit le focus, pour être vu.
+  useEffect(() => {
+    if (issue === null) return;
+    accuseRef.current?.scrollIntoView({ block: 'nearest' });
+    accuseRef.current?.focus({ preventScroll: true });
+  }, [issue]);
 
   if (item === null) return null;
 
@@ -84,7 +94,7 @@ export default function QuestionRepartie({ test }: Props) {
         </div>
       ) : (
         // à revalider (Thibault) : accusés de réception
-        <p id="question-repartie-corps" className={styles.accuse} role="status">
+        <p id="question-repartie-corps" ref={accuseRef} tabIndex={-1} className={styles.accuse} role="status">
           {issue === 'repondue' ? "Merci, c'est noté." : "D'accord, on y reviendra peut-être une autre fois."}
         </p>
       )}

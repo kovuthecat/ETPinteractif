@@ -237,13 +237,16 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
                     Reprendre cette idée
                   </button>
                 )}
-                <input
-                  type="text"
+                {/* Zone de deux lignes, pas un champ d'une ligne (D28) : une idée reprise, plus longue
+                    que la colonne, se lit en entier. Le retour à la ligne devient une espace : la
+                    substitution reste une ligne dans ce qui est enregistré. */}
+                <textarea
+                  rows={2}
                   className={styles.paireInput}
                   {...app('champ')}
                   value={substitution}
                   placeholder="Ce que je change…"
-                  onChange={(e) => editSubstitution(index, e.target.value)}
+                  onChange={(e) => editSubstitution(index, e.target.value.replace(/\r?\n/g, ' '))}
                   aria-label={`Ma substitution pour : ${paire.rituel}`}
                 />
               </div>

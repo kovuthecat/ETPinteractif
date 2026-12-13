@@ -4,6 +4,14 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## Défauts de la revue des outils soldés (2026-12-13, hors plan)
+
+À l'écran : Respirer jusqu'au bout, « Noter une cigarette » d'Aujourd'hui, « Ouvrir mon carnet » du journal, la carte « Traiter le manque — les substituts », Mes données. N1 joué à 360 px (Respirer compté après « J'ai terminé », arrivée au titre du carnet, renvoi vers « Mes substituts »).
+
+- [ ] Respirer : à la fin, « Recommencer » en contour puis « ✓ J'ai terminé » plein, dessous. Le bon ordre et le bon poids ? « J'ai terminé » n'existe qu'à la fin des 2 minutes : fermer avant ne compte pas. Acceptable ?
+- [ ] Textes neufs, marqués « à revalider » : consigne du test de Horn « Touchez la réponse qui vous correspond le mieux, de « Toujours » à « Jamais ». » (remplace « Entourez le chiffre… ») ; bouton « Voir le guide des substituts » ; Mes données → « Tout effacer » liste ce qui est effacé (objectif, carnet, outils, motivations, réponses, parcours, compagnon, dossiers lus).
+- [ ] « Casser la routine » : le champ de chaque rituel est une zone de deux lignes (une idée reprise se lit en entier). Trop haute à l'œil ?
+
 ## P11 — L4 « Apprendre » : les outils refaits (2026-12-12)
 
 À l'écran : Mes outils (racine, une situation, chacun des quatorze outils), la fin d'un outil, le « 4D » et sa carte. N1 joué à 360 et 412 px à la passe d'ensemble (bilan de `plans/P11/S16.md`) : aucune erreur de console, aucun débordement horizontal, focus visible au clavier. Les textes viennent de `docs/patient/L4-apprendre.md` §C (« 4D ») ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. Rien ci-dessous n'est un verdict : ce sont les jugements à rendre.

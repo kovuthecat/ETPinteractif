@@ -6,6 +6,7 @@ import {
   type SituationDef,
 } from '../../content/tabac/situations';
 import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
+import RespirationGuidee from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
@@ -35,6 +36,11 @@ interface PatientSituationsProps {
    * d'observation », sans dupliquer sa logique de persistance. Injectée par `PatientApp`.
    */
   onNavigate: (vue: 'carnet') => void;
+  /**
+   * Ouvre le guide des substituts de Comprendre (D39) : la suite de la carte « Traiter le manque —
+   * les substituts », fiche de lecture sans outil à démarrer. Absent : la carte reste sans bouton.
+   */
+  onOuvrirGuideSubstituts?: () => void;
   /** Sous-état de navigation porté par PatientApp (historique du navigateur). */
   situation: string | null;
   outil: string | null;
@@ -61,6 +67,8 @@ const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'
  */
 export const RETOUR_OUTIL = 'Retour';
 export const PIED_OUTIL = "L'outil compte dans Mon parcours.";
+// à revalider (Thibault) : libellé du renvoi de la carte « Traiter le manque — les substituts » (D39).
+export const VOIR_GUIDE_SUBSTITUTS = 'Voir le guide des substituts';
 export function accuseOutil(titre: string): string {
   return `C'est noté : « ${titre} » compte dans Mon parcours.`;
 }
@@ -158,6 +166,7 @@ function commentFaire(outil: Outil): string {
 export default function PatientSituations({
   onBack,
   onNavigate,
+  onOuvrirGuideSubstituts,
   situation: selectedSituation,
   outil: activeOutilId,
   onOpenSituation,
@@ -396,6 +405,15 @@ export default function PatientSituations({
 
     // Le « 4D » (P11/S9, planche 2-A) : câblage direct, dans sa forme de l'app — l'exercice démarre
     // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
+    // Respirer (D24) : la feuille plein écran recouvre le pied du cadre ; son « J'ai terminé » est
+    // donc dans la feuille, à la fin de l'exercice. La croix reste la sortie qui ne compte pas.
+    if (activeOutil && activeOutil.interactif === 'respiration') {
+      return cadreOutil(
+        activeOutil,
+        <RespirationGuidee onClose={fermer} onTerminer={() => sortir(true)} libelleTerminer={J_AI_TERMINE} />,
+      );
+    }
+
     if (activeOutil && activeOutil.interactif === 'vague4d') {
       return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp />);
     }
@@ -483,6 +501,17 @@ export default function PatientSituations({
               >
                 <Play size={16} aria-hidden="true" />
                 Démarrer
+              </button>
+            )}
+            {/* Fiche de lecture sans outil (D39) : sa suite est le guide des substituts de Comprendre. */}
+            {!displayedOutil.interactif && displayedOutil.renvoi?.id === 'substituts' && onOuvrirGuideSubstituts && (
+              <button
+                type="button"
+                className={`btn btn--primary ${styles.demarrer}`}
+                onClick={onOuvrirGuideSubstituts}
+              >
+                {VOIR_GUIDE_SUBSTITUTS}
+                <ChevronRight size={16} aria-hidden="true" />
               </button>
             )}
             <p className={styles.principe}>{displayedOutil.principe}</p>

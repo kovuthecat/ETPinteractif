@@ -711,6 +711,9 @@
    ci-dessus, pensée pour la ligne d'ajout) en ferait une boîte de 200 px de haut. Hauteur de ligne. */
 .portee [data-liste='rituel'] [data-liste='champ'] {
   flex: 0 0 auto;
+  /* Zone de deux lignes (D28) : la phrase reprise passe à la ligne au lieu d'être coupée. */
+  resize: vertical;
+  line-height: 1.4;
 }
 
 .portee [data-liste='mienne'] {
