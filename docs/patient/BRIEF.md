@@ -274,13 +274,13 @@ par famille, les détails, le choix (avec « Plus tard »), sa place sur Aujourd
 (niveau, détail, cigarette notée), Mon parcours (changer de compagnon, chiffres masqués), tous les
 détails choisis. Choix de Thibault : faits le 2026-12-12
 (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`, avec les précisions pour
-le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13, choix
-en attente) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
+le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13,
+retenue) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
 `design/maquettes/compagnon-v2.html` : vingt-quatre compagnons (six par famille, dont une
 quatrième famille proposée, les « lieux »), cinq stades chacun, un mouvement passif et huit détails
-par compagnon (trois accessoires propres à lui, deux couleurs, trois décors communs à sa famille). Tranché par Thibault le 2026-12-13 sur cette maquette : les vingt-quatre sont
-gardés, les premiers stades peuvent être petits, les accessoires sont portés et redessinés pour
-chaque compagnon ; reste le jugement des accessoires et des mouvements.
+par compagnon (trois accessoires propres à lui, deux couleurs, trois décors communs à sa famille). Retenue en entier par Thibault le 2026-12-13
+(`docs/decisions/2026-12-13-app-patient-compagnons-redessines.md`) ; reste à câbler dans l'app, et à
+juger les mouvements à l'écran.
 
 Maquette des écrans d'outils refaits (plan P11) : https://claude.ai/artifact/HznfyAqkVsjyS7VKbFSjL9 ·
 source `design/maquettes/outils-patient.html`. Huit planches, chacune répondant à des défauts nommés
