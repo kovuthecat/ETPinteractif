@@ -53,7 +53,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1 | Le défi « Choisir ma date d'arrêt » suit la date choisie | Sonnet | medium | — | — | `src/patient/defis/` `src/patient/espaces/MonParcours.tsx` | [ ] |
+| [S1](S1.md) | T1 | Le défi « Choisir ma date d'arrêt » suit la date choisie | Sonnet | medium | — | — | `src/patient/defis/` `src/patient/espaces/MonParcours.tsx` | [x] 2026-12-13 |
 | [S2](S2.md) | T1 | Inventaire des dossiers de Tabac Info Service face à Comprendre | Sonnet | high | — | — | `docs/patient/comprendre-enrichi.md` | [ ] |
 | [S3](S3.md) | T1-T2 | Preuve des textes d'ouverture et de premiers pas | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-13-prompt-openevidence-app-patient-premiers-pas.md` `docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-premiers-pas.md` `docs/evidence-tabac/2026-12-13-sources-documentaires-premiers-pas.md` | [ ] |
 | [S4](S4.md) | T1 | Maquette : ouverture, premiers pas, Mon parcours allégé, favoris | Opus | high | — | — | `design/maquettes/premier-lancement.html` `docs/patient/BRIEF.md` | [ ] |
