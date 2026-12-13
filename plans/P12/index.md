@@ -60,7 +60,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
 | [S5](S5.md) | T1 | Maquette : animations à reprendre, style des illustrations | Opus | high | — | — | `design/maquettes/animations-illustrations.html` | [x] 2026-12-13 |
 | [S6](S6.md) | T1 | Doc d'autorité des textes d'ouverture et de premiers pas | Opus | high | — | S2, S3, S4, S5 | `docs/patient/premier-lancement.md` | [x] 2026-12-13 |
 | [S7](S7.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4, S5, S6 | `docs/patient/premier-lancement.md` `docs/patient/BRIEF.md` `docs/patient/comprendre-enrichi.md` | [x] 2026-12-13 |
-| [S8](S8.md) | T1-T2 | Preuve des dossiers neufs de Comprendre | Sonnet | medium | — | S2, S6 | `docs/evidence-tabac/` | [ ] |
+| [S8](S8.md) | T1-T2 | Preuve des dossiers neufs de Comprendre | Sonnet | medium | — | S2, S6 | `docs/evidence-tabac/` | [x] 2026-12-13 |
 | [S9](S9.md) | T1-T2 | Noter une cigarette et Mon carnet, deux écrans à part | Opus | high | — | S1, S7 | `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/espaces/` `src/patient/carnet/` `src/patient/objectif/MonObjectif.test.ts` `src/patient/objectif/reperes.test.ts` | [ ] |
 | [S10](S10.md) | T1 | Outils en favoris | Sonnet | high | — | S7 | `src/patient/situations/` `src/patient/favoris/` | [ ] |
 | [S11](S11.md) | T1-T2 | Les sept fiches illustrées | Opus | high | — | S7 | `src/patient/compagnon/` `src/patient/illustrations/` `src/patient/substituts/PatientSubstituts.tsx` `src/patient/substituts/PatientSubstituts.module.css` `public/illustrations/tabac/` | [ ] |
