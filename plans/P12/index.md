@@ -68,7 +68,7 @@ Hors de ce plan : L5, la recette sur téléphone, l'outil de consultation.
 | [S13](S13.md) | T1 | Doc d'autorité des dossiers neufs | Opus | high | — | S7, S8 | `docs/patient/L4-apprendre-suite.md` | [x] 2026-12-13 |
 | [S14](S14.md) | T1-T2 | Présentation à la première ouverture, puis « comment débuter » | Opus | high | — | S7, S9 | `src/patient/ouverture/` `src/patient/PatientApp.tsx` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/espaces/` `src/patient/objectif/` | [x] 2026-12-13 |
 | [S15](S15.md) | T1 | Animations reprises | Opus | high | — | S7, S10 | `src/patient/dossiers/illustrations/` `src/patient/monCompagnon/dessins/` `src/patient/situations/` `src/features/tabac/boite-a-outils/` `src/components/RespirationGuidee.tsx` | [x] 2026-12-13 |
-| [S16](S16.md) | T1-T2 | Réponses de relecture, et le premier dossier neuf | Opus | high | — | S13, S15 | `docs/patient/L4-apprendre-suite.md` `src/content/tabac/dossiers/` `src/patient/dossiers/` | [ ] |
+| [S16](S16.md) | T1-T2 | Réponses de relecture, et le premier dossier neuf | Opus | high | — | S13, S15 | `docs/patient/L4-apprendre-suite.md` `src/content/tabac/dossiers/` `src/patient/dossiers/` | [x] 2026-12-13 |
 | [S17](S17.md) | T1 | Les autres dossiers neufs | Sonnet | high | — | S16 | `src/content/tabac/dossiers/` `src/patient/dossiers/` | [ ] |
 | [S18](S18.md) | T1-T2 | Passe d'ensemble à l'écran, brief et jugements consignés | Sonnet | high | — | S12, S14, S17 | `docs/patient/BRIEF.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/` | [ ] |
 

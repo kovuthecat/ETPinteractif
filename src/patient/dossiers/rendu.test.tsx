@@ -453,13 +453,17 @@ describe('les dossiers du registre (P11/S12, T2)', () => {
 
 /**
  * Chaque texte d'un dossier se trouve tel quel dans le doc d'autorité : titre d'écran sous la forme
- * `**<ID> — <titre>**` (l'identifiant de l'écran est celui du doc), chaque phrase entre guillemets,
- * chaque énoncé, chaque choix suivi de son retour.
+ * `**<ID> — <titre>**` (l'identifiant de l'écran est celui du doc, ou s'en déduit par `repere`),
+ * chaque phrase entre guillemets, chaque énoncé, chaque choix suivi de son retour.
  */
-function verifierRecopie(dossier: Dossier) {
-  const doc = lireFichier('../../../docs/patient/L4-apprendre.md').replace(/\s+/g, ' ');
+function verifierRecopie(
+  dossier: Dossier,
+  cheminDoc = '../../../docs/patient/L4-apprendre.md',
+  repere: (idEcran: string) => string = (id) => id.toUpperCase(),
+) {
+  const doc = lireFichier(cheminDoc).replace(/\s+/g, ' ');
   for (const ecran of dossier.ecrans) {
-    expect(doc, `titre ${ecran.id}`).toContain(`**${ecran.id.toUpperCase()} — ${ecran.titre}**`);
+    expect(doc, `titre ${ecran.id}`).toContain(`**${repere(ecran.id)} — ${ecran.titre}**`);
     for (const phrase of ecran.texte) expect(doc, `${ecran.id}`).toContain(`« ${phrase} »`);
   }
   for (const question of dossier.quiz) {
@@ -609,10 +613,12 @@ describe('le dossier 3, « Ce que l’arrêt répare » (P11/S13, T2)', () => {
 });
 
 describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
-  it('le registre compte quatre dossiers, dans l’ordre, aux identifiants uniques et aux illustrations connues', () => {
+  // Ceinture refixée par P12/S16 : le registre ne compte plus quatre dossiers, mais les quatre premiers
+  // restent les mêmes, dans le même ordre (la suite du registre est gardée par le bloc du dossier 5).
+  it('les quatre premiers dossiers du registre, dans l’ordre, aux identifiants uniques et aux illustrations connues', () => {
     const reels = DOSSIERS_REELS();
-    expect(reels.map((d) => d.id)).toEqual(['pourquoi-si-dur', 'nicotine-et-fumee', 'ce-que-l-arret-repare', 'faux-pas-et-rechute']);
-    expect(new Set(reels.map((d) => d.id)).size).toBe(4);
+    expect(reels.map((d) => d.id).slice(0, 4)).toEqual(['pourquoi-si-dur', 'nicotine-et-fumee', 'ce-que-l-arret-repare', 'faux-pas-et-rechute']);
+    expect(new Set(reels.map((d) => d.id)).size).toBe(reels.length);
     expect(reels[3].titre).toBe('Un écart, et après ?');
     for (const dossier of reels) {
       expect(illustrationConnue(dossier.vignette), `${dossier.id} : vignette`).toBe(true);
@@ -716,6 +722,134 @@ describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
     expect(q).toContain('Question 1 sur 4');
     expect(q).toContain('Karim a arrêté il y a trois semaines.');
     expect(q).not.toContain('Oui :');
+  });
+});
+
+describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
+  const DOC_SUITE = '../../../docs/patient/L4-apprendre-suite.md';
+  /** Écran `p<n>` du code → repère `A<n>` du doc (identifiants du doc, §A). */
+  const repereA = (id: string) => id.replace(/^p/, 'A');
+  const poids = () => trouverReel('prise-de-poids');
+
+  it('vient après les quatre premiers, à la cinquième place du registre (décision n° 2 a)', () => {
+    expect(DOSSIERS_REELS().map((d) => d.id)).toEqual([
+      'pourquoi-si-dur',
+      'nicotine-et-fumee',
+      'ce-que-l-arret-repare',
+      'faux-pas-et-rechute',
+      'prise-de-poids',
+    ]);
+    expect(poids().titre).toBe('Et le poids ?');
+  });
+
+  it('chaque texte est recopié mot pour mot du doc validé (titres, phrases, quiz)', () => {
+    const dossier = poids();
+    expect(dossier.ecrans.map((e) => e.id)).toEqual(['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8']);
+    expect(dossier.quiz.map((q) => q.id)).toEqual(['q1', 'q2', 'q3', 'q4']);
+    verifierRecopie(dossier, DOC_SUITE, repereA);
+  });
+
+  it('ce qui est « En attente » au doc n’est pas codé : les deux « preuve à compléter », les liens vers un outil', () => {
+    const dossier = poids();
+    const ecran = (id: string) => dossier.ecrans.find((e) => e.id === id)!;
+    // A5 et A6 sans leur phrase 3 (repères de `mangerbouger.fr`, non relevés au navigateur).
+    expect(ecran('p5').texte).toHaveLength(2);
+    expect(ecran('p6').texte).toHaveLength(2);
+    const tout = JSON.stringify(dossier);
+    expect(tout).not.toMatch(/repères habituels|légumes secs|30 minutes|repère national/i);
+    // Le seul lien du dossier est le lien de sécurité de A8 (aucune cible « outil » n'existe encore).
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined).map((e) => [e.id, e.lien])).toEqual([['p8', { cible: 'securite' }]]);
+    simulerStockage();
+    const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
+    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).toContain(texte(accroche));
+  });
+
+  it('A0 n’est montré qu’à « je diminue », avant A1 ; ni pour les autres objectifs, ni sans objectif déclaré', () => {
+    simulerStockage();
+    const dossier = poids();
+    expect(dossier.ecrans.filter((e) => e.pourObjectifs !== undefined).map((e) => [e.id, e.pourObjectifs])).toEqual([['p0', ['diminue']]]);
+    const diminue = lecteur({ phase: 'ecran', ecran: 0 }, 'diminue', dossier);
+    expect(texte(diminue)).toContain('1 sur 9');
+    expect(diminue).toMatch(/<h1[^>]*>Si vous diminuez<\/h1>/);
+    expect(texte(diminue)).toContain('Quand on diminue, les études ne disent pas ce qui se passe pour le poids.');
+    for (const objectif of ['prepare', 'arrete', null] as const) {
+      const premier = lecteur({ phase: 'ecran', ecran: 0 }, objectif, dossier);
+      expect(texte(premier), String(objectif)).toContain('1 sur 8');
+      expect(premier, String(objectif)).toMatch(/<h1[^>]*>Fréquente, pas obligatoire<\/h1>/);
+      expect(texte(premier), String(objectif)).not.toContain('Si vous diminuez');
+    }
+  });
+
+  it('chaque écran a son dessin, propre au dossier, et chaque dessin est dans la table (aucun écran rendu sans dessin)', () => {
+    const dossier = poids();
+    expect(dossier.vignette).toBe('pdp-vignette');
+    expect(illustrationConnue(dossier.vignette)).toBe(true);
+    const autres = new Set(
+      DOSSIERS_REELS()
+        .filter((d) => d.id !== dossier.id)
+        .flatMap((d) => [d.vignette, ...d.ecrans.map((e) => e.illustration)]),
+    );
+    for (const ecran of dossier.ecrans) {
+      expect(ecran.illustration, ecran.id).toBe(`pdp-${ecran.id}`);
+      expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
+      expect(autres.has(ecran.illustration), ecran.id).toBe(false);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+    }
+  });
+
+  it('les seuls chiffres : « 4 à 5 kilos » au texte (n° 3 a) et le 39 89, seul chiffre des dessins (A8)', () => {
+    simulerStockage();
+    const d = poids();
+    const affiches = [
+      d.titre,
+      ...d.ecrans.flatMap((e) => [e.titre, ...e.texte]),
+      ...d.quiz.flatMap((q) => [q.enonce, ...q.choix.flatMap((c) => [c.texte, c.retour])]),
+    ].join(' | ');
+    expect(affiches.replaceAll('39 89', '').replace('4 à 5 kilos', '')).not.toMatch(/\d/);
+    for (const ecran of d.ecrans) {
+      const t = texte(dessin(ecran.illustration));
+      if (ecran.id === 'p8') expect(t).toContain('39 89');
+      else expect(t, ecran.id).not.toMatch(/\d/);
+    }
+  });
+
+  it('aucun dessin ne montre une balance, un mètre ruban, des kilos, ni ne valorise la cigarette', () => {
+    const source = lireFichier('./illustrations/priseDePoids.tsx').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(source).not.toMatch(/styles\.cRouge\b/);
+    for (const ecran of poids().ecrans) {
+      const html = dessin(ecran.illustration);
+      expect(html, ecran.id).not.toMatch(/balance|mètre|kilo|kg\b|maigr|obès|gros\b/i);
+      // La seule cigarette des dessins (A5) est grise et barrée.
+      if (/cigarette/i.test(html)) expect(html, ecran.id).toMatch(/aria-label="[^"]*cigarette grise, barrée/);
+    }
+  });
+
+  it('le dossier se lit de bout en bout : premier écran, proposition et première question du quiz, fin', () => {
+    simulerStockage();
+    const dossier = poids();
+    const t = texte(lecteur({ phase: 'ecran', ecran: 0 }, null, dossier));
+    expect(t).toContain('1 sur 8');
+    expect(t).toContain("La plupart des personnes prennent un peu de poids après l'arrêt, mais pas toutes : environ une sur six en perd.");
+    const dernier = texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier));
+    expect(dernier).toContain('8 sur 8');
+    expect(dernier).toContain('Terminer');
+    expect(texte(lecteur({ phase: 'proposition', ecran: 0 }, null, dossier))).toContain('Quatre questions sur ce que dit le dossier.');
+    const q = texte(
+      renderToStaticMarkup(createElement(QuizDossier, { titre: dossier.titre, quiz: dossier.quiz, onRetour: rien, onTermine: rien })),
+    );
+    expect(q).toContain('Question 1 sur 4');
+    expect(q).toContain("Inès va arrêter de fumer et craint de grossir. Qu'est-ce qui est le plus juste ?");
+    expect(q).not.toContain('Oui :');
+    expect(q).not.toContain('Pas tout à fait :');
+    const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
+    expect(fin).toContain('Fin du dossier');
+    expect(fin).toContain(RETOUR_AUX_DOSSIERS);
+    expect(fin).toContain(REFAIRE_LE_QUIZ);
+  });
+
+  it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
+    const source = lireFichier('../../content/tabac/dossiers/prise-de-poids.ts');
+    expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
   });
 });
 

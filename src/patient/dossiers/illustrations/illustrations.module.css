@@ -656,6 +656,164 @@
 
 .anime .fprF7Main { animation: fprF7Main 9s ease-out infinite; }
 
+/* --- Dossier 5, « Et le poids ? » (P12/S16) --- Formes, points d'appui et images fixes, puis mouvements. */
+
+.pdpVignetteFond { fill: oklch(80% 0.09 230 / 0.35); }
+/* A8 : la lumière douce de la pièce, derrière la porte. */
+.pdpLumiere { fill: oklch(94% 0.05 88); }
+
+.pdpFleche,
+.pdpFlecheBas,
+.pdpCourbe,
+.pdpAnse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pdpFleche { stroke: var(--ill-bleu); stroke-width: 5; }
+.pdpFlecheBas { stroke: var(--ill-vert-fonce); stroke-width: 5; }
+.pdpCourbe { stroke: var(--ill-bleu-fonce); stroke-width: 5; }
+.pdpAnse { stroke: var(--ill-encre); stroke-width: 4.5; }
+
+/* A1 : une flèche qui monte grandit depuis son pied ; celle qui descend, depuis le haut. */
+.pdpP1Monte {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.pdpP1Descend {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+/* A3, A4, A7 : le verre paraît depuis sa base ; la bulle se resserre vers le bras ; le cœur bat en son centre. */
+.pdpP3Verre {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.pdpP4Bulle {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+.pdpP7Coeur {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A5 : le plateau pivote sur le haut de son pied. */
+.pdpP5Plateau {
+  transform-box: view-box;
+  transform-origin: 130px 116px;
+}
+
+/* A8 : le battant pivote sur ses gonds (côté gauche) ; sur l'image fixe, il est entrouvert. */
+.pdpP8Porte {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.3);
+}
+
+/* Images fixes : le bol de A3, le carnet de A5 et les flammes allumées de A6 sont partis. */
+.pdpP3Bol,
+.pdpP5Carnet,
+.pdpP6E1,
+.pdpP6E2,
+.pdpP6E3,
+.pdpP6E4 {
+  opacity: 0;
+}
+
+/* A0 : la silhouette avance sur le chemin, puis s'arrête à mi-route. */
+@keyframes pdpP0Marcheur {
+  0%, 6% { transform: translate(-91px, 42px); }
+  30%, 36% { transform: translate(-46px, 25px); }
+  62%, 100% { transform: translate(0, 0); }
+}
+
+.anime .pdpP0Marcheur { animation: pdpP0Marcheur 9s ease-in-out infinite; }
+
+/* A1 : les flèches poussent l'une après l'autre, chacune à sa longueur, et restent. */
+@keyframes pdpP1F1 { 0%, 6% { transform: scaleY(0.15); } 18%, 100% { transform: scaleY(1); } }
+@keyframes pdpP1F2 { 0%, 14% { transform: scaleY(0.15); } 26%, 100% { transform: scaleY(1); } }
+@keyframes pdpP1F3 { 0%, 22% { transform: scaleY(0.15); } 34%, 100% { transform: scaleY(1); } }
+@keyframes pdpP1F4 { 0%, 30% { transform: scaleY(0.15); } 42%, 100% { transform: scaleY(1); } }
+@keyframes pdpP1F5 { 0%, 38% { transform: scaleY(0.15); } 54%, 100% { transform: scaleY(1); } }
+@keyframes pdpP1F6 { 0%, 46% { transform: scaleY(0.15); } 58%, 100% { transform: scaleY(1); } }
+
+.anime .pdpP1F1 { animation: pdpP1F1 9s ease-out infinite; }
+.anime .pdpP1F2 { animation: pdpP1F2 9s ease-out infinite; }
+.anime .pdpP1F3 { animation: pdpP1F3 9s ease-out infinite; }
+.anime .pdpP1F4 { animation: pdpP1F4 9s ease-out infinite; }
+.anime .pdpP1F5 { animation: pdpP1F5 9s ease-out infinite; }
+.anime .pdpP1F6 { animation: pdpP1F6 9s ease-out infinite; }
+
+/* A2 : la courbe se dessine de gauche à droite (le rideau commun, `voile`, plus haut). */
+
+/* A3 : la main se tend ; le bol s'efface ; le verre d'eau paraît à sa place. */
+@keyframes pdpP3Main { 0%, 6% { transform: translateX(-40px); } 30%, 100% { transform: translateX(0); } }
+@keyframes pdpP3Bol { 0%, 34% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes pdpP3Verre { 0%, 46% { opacity: 0; transform: scale(0.6); } 62%, 100% { opacity: 1; transform: scale(1); } }
+
+.anime .pdpP3Main { animation: pdpP3Main 9s ease-out infinite; }
+.anime .pdpP3Bol { animation: pdpP3Bol 9s ease-in-out infinite; }
+.anime .pdpP3Verre { animation: pdpP3Verre 9s ease-out infinite; }
+
+/* A4 : le patch se pose ; ensuite la bulle de la faim rapetisse, sans disparaître. */
+@keyframes pdpP4Patch { 0%, 8% { opacity: 0; transform: translateY(-28px); } 26%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes pdpP4Bulle { 0%, 34% { transform: scale(1.4); } 62%, 100% { transform: scale(1); } }
+
+.anime .pdpP4Patch { animation: pdpP4Patch 9s ease-out infinite; }
+.anime .pdpP4Bulle { animation: pdpP4Bulle 9s ease-in-out infinite; }
+
+/* A5 : le plateau penche sous le carnet ; le carnet s'en va, le plateau se redresse ; l'assiette paraît. */
+@keyframes pdpP5Plateau {
+  0%, 8% { transform: rotate(0deg); }
+  22%, 40% { transform: rotate(8deg); }
+  56%, 100% { transform: rotate(0deg); }
+}
+@keyframes pdpP5Carnet {
+  0%, 40% { opacity: 1; transform: translateY(0); }
+  54%, 100% { opacity: 0; transform: translateY(-40px); }
+}
+@keyframes pdpP5Assiette { 0%, 58% { opacity: 0; } 72%, 100% { opacity: 1; } }
+
+.anime .pdpP5Plateau { animation: pdpP5Plateau 9s ease-in-out infinite; }
+.anime .pdpP5Carnet { animation: pdpP5Carnet 9s ease-in-out infinite; }
+.anime .pdpP5Assiette { animation: pdpP5Assiette 9s ease-out infinite; }
+
+/* A6 : la silhouette marche d'un pas régulier ; chaque flamme s'éteint quand elle passe. */
+@keyframes pdpP6Marcheur { 0% { transform: translateX(-266px); } 80%, 100% { transform: translateX(0); } }
+@keyframes pdpP6E1 { 0%, 20% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes pdpP6E2 { 0%, 38% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes pdpP6E3 { 0%, 56% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes pdpP6E4 { 0%, 74% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+.anime .pdpP6Marcheur { animation: pdpP6Marcheur 9s linear infinite; }
+.anime .pdpP6E1 { animation: pdpP6E1 9s linear infinite; }
+.anime .pdpP6E2 { animation: pdpP6E2 9s linear infinite; }
+.anime .pdpP6E3 { animation: pdpP6E3 9s linear infinite; }
+.anime .pdpP6E4 { animation: pdpP6E4 9s linear infinite; }
+
+/* A7 : le cœur bat au même rythme tout le cycle, avant comme après l'arrivée du poids. */
+@keyframes pdpP7Coeur {
+  0%, 14%, 25%, 39%, 50%, 64%, 75%, 89%, 100% { transform: scale(1); }
+  7%, 32%, 57%, 82% { transform: scale(1.06); }
+}
+@keyframes pdpP7Poids {
+  0%, 28% { opacity: 0; transform: translateY(-60px); }
+  34% { opacity: 1; transform: translateY(-60px); }
+  46%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+.anime .pdpP7Coeur { animation: pdpP7Coeur 9s ease-in-out infinite; }
+.anime .pdpP7Poids { animation: pdpP7Poids 9s ease-in infinite; }
+
+/* A8 : la porte, fermée, s'entrouvre ; puis le téléphone s'éclaire un moment. */
+@keyframes pdpP8Porte { 0%, 10% { transform: scaleX(1); } 40%, 100% { transform: scaleX(0.3); } }
+@keyframes pdpP8Halo { 0%, 46% { opacity: 0; } 58%, 72% { opacity: 0.35; } 86%, 100% { opacity: 0; } }
+
+.anime .pdpP8Porte { animation: pdpP8Porte 9s ease-in-out infinite; }
+.anime .pdpP8Halo { animation: pdpP8Halo 9s ease-in-out infinite; }
+
 /* Moins de mouvement demandé dans les réglages du système : plus rien ne bouge, l'image finale reste. */
 @media (prefers-reduced-motion: reduce) {
   .anime,

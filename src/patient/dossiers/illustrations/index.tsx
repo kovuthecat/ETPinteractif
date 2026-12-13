@@ -4,6 +4,7 @@ import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './fauxPasEtRechute';
 import styles from './illustrations.module.css';
 import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
 import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './pourquoiSiDur';
+import { ILLUSTRATIONS_PRISE_DE_POIDS } from './priseDePoids';
 import { ILLUSTRATIONS_RISQUES_ET_BENEFICES } from './risquesEtBenefices';
 
 /**
@@ -21,12 +22,13 @@ import { ILLUSTRATIONS_RISQUES_ET_BENEFICES } from './risquesEtBenefices';
  */
 export type DessinDossier = () => ReactElement;
 
-/** Identifiant → dessin. Chaque dossier y verse sa table (S12 à S14). */
+/** Identifiant → dessin. Chaque dossier y verse sa table (P11/S12 à S14, puis P12/S16 et S17). */
 export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_POURQUOI_SI_DUR,
   ...ILLUSTRATIONS_NICOTINE_ET_FUMEE,
   ...ILLUSTRATIONS_RISQUES_ET_BENEFICES,
   ...ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE,
+  ...ILLUSTRATIONS_PRISE_DE_POIDS,
 };
 
 /** Le dessin existe dans la table. */

@@ -3,21 +3,24 @@
   "session": "P12/S16",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "7913ddaabf853799d3c5beb94733d9558f4aeebcf8d230430dcc7b73e0dff389",
-  "nonSuivis": [],
-  "date": "2026-12-13T18:06:57.061Z",
+  "empreinte": "a0360f5e366bab875a25018d952403de8f8eb17578df8cfdfef4aac8760e2732",
+  "nonSuivis": [
+    "src/content/tabac/dossiers/prise-de-poids.ts",
+    "src/patient/dossiers/illustrations/priseDePoids.tsx"
+  ],
+  "date": "2026-12-13T18:16:23.748Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 8660
+      "dureeMs": 10752
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 7650
+      "dureeMs": 9965
     }
   ]
 }
