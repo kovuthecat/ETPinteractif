@@ -45,6 +45,11 @@
    (OE synthèse [5] ; OE §4 [3][5]). D'où le choix de fond de ce doc : **chaque objectif oriente vers
    les aides qui ont fait leurs preuves** (substituts, accompagnement), et la présentation dit la
    limite de l'app.
+   **Effet nocebo** (remarque de Thibault, 2026-12-13) : dire à la personne qu'une app seule ne
+   marche pas démontrément peut la décourager et faire échouer une tentative qui aurait réussi. Les
+   textes ne doivent donc poser ni l'absence d'effet ni une promesse sur l'arrêt : la limite se dit
+   par l'orientation vers les aides qui ont fait leurs preuves, pas par un constat sur l'app (voir
+   arbitrage n° 1).
 2. **Aucune étude ne fixe** le nombre de premiers pas à proposer, leur ordre, ni la longueur, le
    caractère obligatoire ou le contenu d'un parcours d'accueil dans une app de sevrage (OE §1, §4).
    « Trois pas au plus » et « une idée par écran » sont des choix de conception, cohérents avec les
@@ -129,7 +134,7 @@ Une phrase n'a qu'un texte, quelle que soit la longueur ; seule sa répartition 
 | --- | --- | --- |
 | P1 | « Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme. » | `A_PROPOS`, phrase 1 (fond) ; OE §4 À dire (« à votre rythme ») |
 | P2 | « Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé. » | OE §4 (ce qu'elle n'est pas) ; `A_PROPOS`, phrase 1 — arbitrage n° 1 |
-| P3 | « Elle n'a pas été évaluée dans un essai. Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — arbitrage n° 1 |
+| P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — arbitrage n° 1 |
 | E1 | **Aujourd'hui** — « Deux gestes toujours à portée : une envie à traverser, une cigarette à noter. Et ce qui vous est proposé pour la journée. » | sans source (description de l'app) |
 | E2 | **Comprendre** — « Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe. » | sans source (description de l'app) |
 | E3 | **Mes outils** — « Que faire face à une envie, selon le moment où elle arrive. » | sans source (description de l'app) |
@@ -388,15 +393,17 @@ Chaque point : les options, ma recommandation, **et son revers**. Aucun ne se tr
 « Si bloqué ») ; tant qu'un point n'est pas tranché, S14 attend.
 
 1. **Ce que l'app n'est pas** (P2, P3).
-   - (a) Deux phrases : P2 (ni dose ni avis médical, ne remplace pas un professionnel) et P3 (pas
-     évaluée en essai ; ce qui a fait ses preuves).
+   - (a) Deux phrases : P2 (ni dose ni avis médical, ne remplace pas un professionnel) et P3 (ce qui
+     a fait ses preuves).
    - (b) P2 seule ; la limite d'efficacité reste dans « À propos ».
    - (c) Les trois phrases d'« À propos », mot pour mot.
    **Recommandation : (a).** P3 change la limite en orientation : c'est le point le plus solide du
    rapport (orienter vers les aides efficaces, OE synthèse), et l'essai Stop-Tabac montre qu'une app
    peut au moins y conduire. **Revers** : l'écran 1 de la version courte porte trois phrases ; une
-   personne qui ouvre l'app pour la première fois lit d'emblée « pas évaluée dans un essai », ce qui
-   peut la décourager. (b) est plus léger mais ne dit la limite qu'à qui ouvre « À propos » ; (c)
+   personne qui ouvre l'app pour la première fois lit d'abord ce qui a fait ses preuves.
+   **Remarque nocebo (Thibault, 2026-12-13)** : la phrase « Elle n'a pas été évaluée dans un essai »
+   est retirée de P3, parce qu'elle peut produire l'effet nocebo ; P3 ne garde que la phrase sur les
+   substituts et l'accompagnement. (b) est plus léger mais ne dit la limite qu'à qui ouvre « À propos » ; (c)
    recopie un texte encore « à revalider », plus long (sa phrase 2 fait deux lignes de plus).
 2. **Place de P3 dans la version courte.**
    - (a) Écran 1, avec P1 et P2.
