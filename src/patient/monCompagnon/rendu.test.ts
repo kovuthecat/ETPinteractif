@@ -14,6 +14,8 @@ import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
+import { IDS_COMPAGNONS } from './catalogue';
+import mouvements from './dessins/mouvements.module.css';
 import EcranCompagnon from './EcranCompagnon';
 import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from './etat';
 
@@ -105,6 +107,11 @@ const IMAGE = 'aria-label="Votre compagnon';
 /** Un chiffre de niveau ou de stade, texte ou attribut, quelle que soit la casse. */
 const CHIFFRE_NIVEAU = /niveau\s*\d|stade\s*\d/i;
 
+/** Les classes de chaque dessin de compagnon du rendu (un `<svg>` qui porte `data-id`), dans l'ordre. */
+function classesDesDessins(html: string): string[][] {
+  return [...html.matchAll(/<svg\b[^>]*\sclass="([^"]*)"[^>]*\sdata-id="/g)].map((m) => m[1].split(/\s+/));
+}
+
 afterEach(() => {
   vi.useRealTimers();
   delete (globalThis as { localStorage?: unknown }).localStorage;
@@ -159,19 +166,21 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
     expect(html).toContain('Plus tard');
   });
 
-  it('six options, une colonne par famille, au stade atteint, immobiles, sans libellé chiffré', () => {
+  it('vingt-quatre options, dans l\'ordre du catalogue, au stade atteint, immobiles, sans libellé chiffré', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, null);
     const carte = accueil().match(CARTE)![0];
-    expect(carte.match(/aria-pressed="false"/g)).toHaveLength(6);
-    expect(carte.match(/data-stade="3"/g)).toHaveLength(6);
-    expect(carte).toContain('aria-hidden="true"><span>Être vivant</span><span>Plante</span><span>Forme</span>');
-    // Ordre : les trois premiers compagnons, puis les trois seconds.
-    const ordre = [...carte.matchAll(/data-famille="(\w+)" data-variante="(\d)"/g)].map((m) => `${m[1]}-${m[2]}`);
-    expect(ordre).toEqual(['vivant-1', 'plante-1', 'abstrait-1', 'vivant-2', 'plante-2', 'abstrait-2']);
-    expect(carte).not.toMatch(/anime/i);
+    expect(carte.match(/aria-pressed="false"/g)).toHaveLength(24);
+    expect(carte.match(/data-stade="3"/g)).toHaveLength(24);
+    // Ordre : celui du catalogue, par famille puis par rang (le regroupement titré vient avec P14/S3).
+    const ordre = [...carte.matchAll(/data-id="([\w-]+)"/g)].map((m) => m[1]);
+    expect(ordre).toEqual([...IDS_COMPAGNONS]);
+    const classes = classesDesDessins(carte);
+    expect(classes).toHaveLength(24);
+    for (const c of classes) expect(c).not.toContain(mouvements.anime);
     expect(carte).not.toMatch(CHIFFRE_NIVEAU);
     expect(carte).toContain('aria-label="un oiseau"');
+    expect(carte).toContain('aria-label="un voilier"');
   });
 });
 
@@ -187,7 +196,9 @@ describe('Aujourd\'hui — le compagnon en tête', () => {
     expect(image).toBeLessThan(html.indexOf('13 jours'));
     expect(image).toBeLessThan(html.indexOf('Choisir mes repères'));
     expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
-    expect(html).toMatch(/class="[^"]*animePlante[^"]*"/);
+    expect(html).toContain('data-id="plante-1" data-famille="plante"');
+    expect(classesDesDessins(html)).toHaveLength(1);
+    expect(classesDesDessins(html)[0]).toContain(mouvements.anime);
     expect(html).not.toContain('data-carte-compagnon');
   });
 
@@ -195,7 +206,7 @@ describe('Aujourd\'hui — le compagnon en tête', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'vivant-1', details: { 'vivant-1': [1, 2], 'plante-1': [4] } }));
     const html = accueil();
-    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe"');
+    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe rayée"');
   });
 });
 
@@ -229,7 +240,7 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
     simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'vivant-2' }));
     const ecrans = { accueil: accueil(), parcours: parcours(), sousEcran: sousEcran() };
     for (const [nom, html] of Object.entries(ecrans)) {
-      expect(html, nom).toContain('data-famille="vivant" data-variante="2"');
+      expect(html, nom).toContain('data-id="vivant-2" data-famille="vivant"');
       expect(html, nom).not.toMatch(CHIFFRE_NIVEAU);
     }
     expect(ecrans.accueil).toContain(IMAGE);
@@ -240,13 +251,13 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
 });
 
 describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', () => {
-  it('sans compagnon : « Choisir mon compagnon », six options, aucune marque « le vôtre »', () => {
+  it('sans compagnon : « Choisir mon compagnon », vingt-quatre options, aucune marque « le vôtre »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ plusTard: true }));
     const html = sousEcran();
     expect(html).toContain('<h1');
     expect(html).toContain('Choisir mon compagnon');
-    expect(html.match(/aria-pressed="false"/g)).toHaveLength(6);
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(24);
     expect(html).not.toContain('le vôtre');
   });
 
@@ -257,10 +268,10 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
     expect(html).toContain('Changer de compagnon');
     expect(html).toContain('Celui que vous choisissez arrive au même stade que celui-ci.');
     expect(html.match(/le vôtre/g)).toHaveLength(1);
-    const option = html.slice(html.indexOf('data-famille="abstrait" data-variante="1"'));
+    const option = html.slice(html.indexOf('data-id="abstrait-1"'));
     expect(option.indexOf('le vôtre')).toBeLessThan(option.indexOf('<button'));
     // Une option n'est pas (encore) « votre compagnon » : son libellé dit le compagnon et ses détails.
-    expect(html).toContain('aria-label="une pousse, un ruban noué"');
+    expect(html).toContain('aria-label="une pousse fleurie, un ruban noué"');
     expect(html).not.toContain(IMAGE);
     expect(html).not.toMatch(CHIFFRE_NIVEAU);
   });
