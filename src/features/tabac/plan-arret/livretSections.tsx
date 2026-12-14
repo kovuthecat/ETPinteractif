@@ -5,7 +5,7 @@ import IllustrationSlot from '../components/IllustrationSlot';
 import QRBlock from '../../../components/QRBlock';
 import { PatchQuarts } from '../../../components/TitrationPatch';
 import { FORMES_DATA, type FormeId } from '../../../content/tabac/substituts';
-import { OUTILS, type Outil } from '../../../content/tabac/outils';
+import { OUTILS, outilsDeConsultation, type Outil } from '../../../content/tabac/outils';
 import { SITUATIONS, type PilierId } from '../../../content/tabac/situations';
 import { ZONES, beneficesDeZone } from '../benefices-arret/data';
 import { iconForRaison } from '../motivation/data';
@@ -17,7 +17,9 @@ import styles from '../../../components/PrintableLivret.module.css';
 // les sections vides retombent sur un défaut doux (« à compléter »), jamais masquées.
 
 const SITUATION_BY_ID = new Map(SITUATIONS.map((s) => [s.id, s]));
-const OUTIL_BY_ID = new Map<string, Outil>(OUTILS.map((o) => [o.id, o]));
+// Le livret remis au patient en consultation ne reprend jamais un outil réservé à l'app.
+const OUTILS_CONSULTATION = outilsDeConsultation(OUTILS);
+const OUTIL_BY_ID = new Map<string, Outil>(OUTILS_CONSULTATION.map((o) => [o.id, o]));
 const FORME_IDS = new Set<string>(Object.keys(FORMES_DATA));
 
 // Libellés des 3 composantes de l'addiction — repris du module Addiction

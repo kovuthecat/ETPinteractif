@@ -21,6 +21,10 @@ export interface Outil {
   accroche: string; // 1 ligne, carte
   situations: string[]; // ids de situations.ts
   transverse?: boolean; // affiché quel que soit le filtre
+  // Réservé à l'app patient (docs/decisions/2026-12-13-app-patient-mini-jeux-envie.md) : la
+  // consultation (boîte à outils, livret remis au patient) l'écarte via `outilsDeConsultation` ;
+  // l'app patient, elle, voit tous les outils. Absent = partagé entre les deux.
+  reserveApp?: boolean;
   // Pertinence par pilier (E4, plans/revue-chrome-2026-07/S7.md) : sert au TRI, pas au
   // filtre — un outil transverse ou déjà rattaché à la situation reste affiché même sans
   // `piliers` ; ce champ ne fait que le faire remonter en tête quand il matche le pilier
@@ -252,6 +256,16 @@ export const OUTILS: Outil[] = [
     renvoi: { id: 'substituts', label: 'Voir les substituts et la titration' },
   },
 ];
+
+/**
+ * Les outils que la consultation peut montrer : `OUTILS` sans ceux marqués `reserveApp`. Pure,
+ * ordre conservé. Chaque lecteur de la consultation (boîte à outils, livret) lit `OUTILS` par cet
+ * appel, jamais directement — et PAS dans `selectionnerOutilsPertinents`, que l'app patient appelle
+ * aussi (y filtrer ferait disparaître l'outil réservé de l'app).
+ */
+export function outilsDeConsultation(outils: Outil[]): Outil[] {
+  return outils.filter((o) => !o.reserveApp);
+}
 
 /**
  * Sélection + tri partagés (E4, plans/revue-chrome-2026-07/S7.md) : consultation

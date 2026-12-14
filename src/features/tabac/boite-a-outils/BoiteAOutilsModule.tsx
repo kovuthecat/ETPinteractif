@@ -5,7 +5,7 @@ import IllustrationSlot from '../components/IllustrationSlot';
 import FicheOverlay from '../../../components/FicheOverlay';
 import { OUTILS_INTERACTIFS } from './outils-interactifs/registry';
 import { useConsultationStore } from './outils-interactifs/useConsultationStore';
-import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents } from '../../../content/tabac/outils';
+import { OUTILS, PREUVE_LABELS, outilsDeConsultation, selectionnerOutilsPertinents } from '../../../content/tabac/outils';
 import { SITUATIONS, parseSelectionSituations, type PilierId, type SituationDef } from '../../../content/tabac/situations';
 import { useSelection } from '../../../state/SelectionContext';
 import styles from './BoiteAOutilsModule.module.css';
@@ -25,6 +25,9 @@ const PILIER_CLASS: Record<PilierId, string> = {
 };
 
 const SITUATIONS_PAR_ID = new Map<string, SituationDef>(SITUATIONS.map((s) => [s.id, s]));
+
+// Seule lecture de `OUTILS` ici : les outils réservés à l'app patient n'existent pas en consultation.
+const OUTILS_CONSULTATION = outilsDeConsultation(OUTILS);
 
 /**
  * Module « Stratégies & outils » (plans/boite-a-outils/S2.md, BO2). Remplace
@@ -75,7 +78,7 @@ export default function BoiteAOutilsModule({ onNavigate, context }: ModuleProps)
   // conserver (minuteurs, exercices) ne sont pas concernés — `state.outilsData` reste vide pour
   // eux, la condition `perso.length > 0` ne se déclenche jamais.
   useEffect(() => {
-    for (const outil of OUTILS) {
+    for (const outil of OUTILS_CONSULTATION) {
       const perso = state.outilsData[outil.id];
       if (perso && perso.length > 0 && !ficheItems.includes(outil.id) && !retiresManuellement.includes(outil.id)) {
         add('outilsFiche', outil.id);
@@ -87,8 +90,8 @@ export default function BoiteAOutilsModule({ onNavigate, context }: ModuleProps)
   // Pertinence par pilier (E4) : même fonction de sélection/tri que l'app patient
   // (PatientSituations) — filtre inchangé (transverse ∪ situations actives), tri par
   // pilier ajouté par-dessus.
-  const visibleOutils = selectionnerOutilsPertinents(OUTILS, activeSituationDefs);
-  const ficheOutils = OUTILS.filter((o) => ficheItems.includes(o.id));
+  const visibleOutils = selectionnerOutilsPertinents(OUTILS_CONSULTATION, activeSituationDefs);
+  const ficheOutils = OUTILS_CONSULTATION.filter((o) => ficheItems.includes(o.id));
 
   // Débordement (S2, plans/recette-outils-2026-08 — remplace l'ancien repli « titres retirés
   // au-delà du 9e », qui laissait des consignes orphelines sans qu'on sache à quel outil elles
@@ -96,7 +99,7 @@ export default function BoiteAOutilsModule({ onNavigate, context }: ModuleProps)
   // passe en typographie compacte (`.ficheGridCompact`) pour tenir sur l'A4.
   const ficheDebordement = ficheOutils.length > 10;
 
-  const activeOutil = activeOutilId ? (OUTILS.find((o) => o.id === activeOutilId) ?? null) : null;
+  const activeOutil = activeOutilId ? (OUTILS_CONSULTATION.find((o) => o.id === activeOutilId) ?? null) : null;
   const ActiveOutilComponent = activeOutil?.interactif ? OUTILS_INTERACTIFS[activeOutil.interactif] : undefined;
 
   if (activeOutil && ActiveOutilComponent) {
@@ -113,7 +116,7 @@ export default function BoiteAOutilsModule({ onNavigate, context }: ModuleProps)
     );
   }
 
-  const outilDetail = selectedId ? (OUTILS.find((o) => o.id === selectedId) ?? null) : null;
+  const outilDetail = selectedId ? (OUTILS_CONSULTATION.find((o) => o.id === selectedId) ?? null) : null;
 
   if (outilDetail) {
     const situationsLiees = outilDetail.situations

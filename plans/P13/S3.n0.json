@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P13/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "94ff3546fa6a6f003d5a7938649ed43e1791ab8e998b4e3d196e637dfb7ea236",
+  "nonSuivis": [
+    "src/content/tabac/outilsReserves.test.ts",
+    "src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx"
+  ],
+  "date": "2026-12-14T12:34:21.056Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 14870
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8623
+    }
+  ]
+}
