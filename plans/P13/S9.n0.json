@@ -3,24 +3,26 @@
   "session": "P13/S9",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "1b7594c1a87a5c9f53ad8f7a380a0a0f2a7b594bb003f66baec5ed859937750f",
+  "empreinte": "23c8fea434ba672073d44138fa8514d26d0fdf982bb18056a915e19eeb63f73f",
   "nonSuivis": [
-    "src/patient/jouer/emboiter/regles.test.ts",
-    "src/patient/jouer/emboiter/regles.ts"
+    "src/patient/jouer/emboiter/Emboiter.tsx",
+    "src/patient/jouer/emboiter/emboiter.module.css",
+    "src/patient/jouer/emboiter/partie.ts",
+    "src/patient/jouer/emboiter/rendu.test.tsx"
   ],
-  "date": "2026-12-14T15:20:08.584Z",
+  "date": "2026-12-14T15:26:00.641Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 25837
+      "dureeMs": 13842
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 17265
+      "dureeMs": 11048
     }
   ]
 }

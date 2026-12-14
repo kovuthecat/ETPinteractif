@@ -1,0 +1,152 @@
+/* « Emboîter » (P13/S9 ; Forme arrêtée, planche 5-B ; maquette design/maquettes/jouer.html).
+   Une surface de 328 × 362 (repère du SVG, échelle 1 à 360 px de large) : la grille 6 × 6 de cases de
+   44 px (264 px), puis le bac de trois emplacements de 96 × 84 — sous les 371 px de la hauteur jouable.
+   Aucune fin : pas de place réservée à « Une autre grille ». Sur un écran plus étroit, tout se réduit
+   d'un même rapport. Le dessin est un SVG ; les boutons, transparents, sont posés dessus. */
+
+.jeu {
+  position: relative;
+  width: 100%;
+  max-width: 328px;
+  aspect-ratio: 328 / 362;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dessin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* La pièce soulevée peut dépasser le haut de la surface pendant le geste. */
+  overflow: visible;
+}
+
+.fond {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.vide {
+  fill: oklch(95% 0.012 75);
+}
+
+/* Les trois teintes des pièces (couleurs claires de la maquette) : ocre, vert, bleu. */
+.t1 {
+  fill: oklch(82% 0.1 80);
+}
+
+.t2 {
+  fill: oklch(76% 0.08 145);
+}
+
+.t3 {
+  fill: oklch(72% 0.07 230);
+}
+
+/* L'endroit où la pièce soulevée tomberait : surligné, contour pointillé. */
+.visee rect {
+  fill: oklch(48% 0.08 230 / 0.14);
+  stroke: var(--color-nav);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+/* Le bac : trois emplacements. */
+.emplacement {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+/* La pièce touchée (toucher la pièce, puis la case) : un anneau, jamais la couleur seule. */
+.choisie {
+  stroke: var(--color-nav);
+  stroke-width: 3.5;
+}
+
+/* La pièce soulevée a quitté son emplacement : il reste son contour, pointillé. */
+.soulevee {
+  stroke-dasharray: 5 5;
+}
+
+/* La pièce soulevée : bord blanc, ombre portée ; le doigt passe au travers. */
+.flottante {
+  pointer-events: none;
+}
+
+.flottante rect:not(.ombre) {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.ombre {
+  fill: rgba(20, 30, 50, 0.18);
+}
+
+/* Une ligne ou une colonne pleine s'efface doucement. Sous « réduire les animations », ce calque n'est
+   pas dessiné : les cases sont vides d'un coup. */
+.effacement {
+  pointer-events: none;
+}
+
+.effacement rect {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: effacer 0.4s ease-out both;
+}
+
+@keyframes effacer {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Les boutons posés sur le dessin : une grille de 6 × 6 sur la grille, trois sur le bac. */
+.boutons,
+.boutonsBac {
+  position: absolute;
+  display: grid;
+}
+
+.boutons {
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+}
+
+.boutonsBac {
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1.35%;
+}
+
+.bouton {
+  appearance: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bouton:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effacement rect {
+    animation: none;
+    opacity: 0;
+  }
+}

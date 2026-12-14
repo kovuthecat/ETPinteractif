@@ -1,20 +1,21 @@
 import { TEXTES } from '../textes';
 import type { DefJeu } from '../types';
+import Emboiter, { VignetteEmboiter } from './Emboiter';
 
 /**
- * « Emboîter » — souche posée par P13/S6, à remplir par P13/S9 **dans ce dossier seul** (Forme
- * arrêtée, planche 5 : 6 × 6, cases de 44 px, un bac de trois pièces dessous ; glisser la pièce du
- * bac à la grille ; le jeu propose toujours au moins une pièce qui rentre). Mots :
- * `TEXTES['nom-surface-emboiter']`, `TEXTES['nom-bac']`. Le jeu n'a pas de fin : il n'appelle
- * jamais `surFin()`. Tant que `disponible` est faux, l'écran de choix ne le propose pas.
+ * « Emboîter » (P13/S9 ; Forme arrêtée, planche 5-B : 6 × 6, cases de 44 px, un bac de trois pièces
+ * dessous ; glisser la pièce du bac à la grille, ou la toucher puis toucher la case ; le jeu propose
+ * toujours au moins une pièce qui rentre — `regles.ts`). Mots : `TEXTES['nom-surface-emboiter']`,
+ * `TEXTES['nom-bac']`. Le jeu n'a pas de fin : il n'appelle jamais `surFin()`. Retirer le jeu de
+ * l'écran de choix : remettre `disponible` à faux.
  */
 const emboiter: DefJeu = {
   id: 'emboiter',
   nom: TEXTES['nom-emboiter'],
   ligne: TEXTES['ligne-emboiter'],
-  disponible: false,
-  Vignette: () => null,
-  Partie: () => null,
+  disponible: true,
+  Vignette: VignetteEmboiter,
+  Partie: Emboiter,
 };
 
 export default emboiter;
