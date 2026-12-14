@@ -65,7 +65,7 @@ plan. Hors de ce plan : L5, la recette sur un vrai téléphone, tout autre chang
   - **S1** — Deux rapports OpenEvidence bruts (deux requêtes sur ton compte) et un relevé de ce que la HAS et Tabac Info Service disent de la distraction face à l'envie. Aucun texte d'outil encore : seulement la matière sur laquelle il s'appuiera.
   - **S2** — Une maquette publiée, avec cases à cocher : la carte « Jouer », l'écran de choix, l'allure de chacun des quatre jeux à la taille d'un téléphone, ce que montre la fin d'une partie sans score, la place du repère « trois minutes ». Les textes y sont provisoires et marqués comme tels.
   - **S3** — La consultation sait ignorer un outil marqué « réservé à l'app » : boîte à outils et livret ne le montrent pas. Rien ne change à l'écran, aucun outil n'étant encore marqué ; on le constate aux tests.
-- **Vague 2 — validation-humaine** : S4 (après S1, S2).
+- **Vague 2 — validation-humaine · validée** : S4 (après S1, S2).
   *Pourquoi maintenant* : c'est le seul arrêt du plan ; ta relecture du texte et tes choix sur la maquette de la vague 1 s'y rendent ensemble, avant qu'une ligne de jeu soit écrite.
   - **S4** — Un document que tu relis en clinicien : tous les mots de l'outil (carte, principe, proposition, niveau de preuve affiché, écran de choix, fin de partie, repère des trois minutes), chacun avec sa source, et les formulations écartées. Il se termine par ses arbitrages numérotés et par la liste de ce que tu rends à cet arrêt.
 - **Vague 3** : S5 (après S2, S4).
