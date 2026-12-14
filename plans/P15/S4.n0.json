@@ -3,23 +3,21 @@
   "session": "P15/S4",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "8e9106916317d6775ceb02fbc558756533971051c764ad823a8689ec11e62eeb",
-  "nonSuivis": [
-    "vite/poidsSons.test.ts"
-  ],
-  "date": "2026-12-14T09:29:01.606Z",
+  "empreinte": "0d24ef5f2ae3fdfd6282c462c81a58ef865c359404a19c60dc9d649b07ac1bbd",
+  "nonSuivis": [],
+  "date": "2026-12-14T10:01:13.662Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 19338
+      "dureeMs": 12725
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 10917
+      "dureeMs": 9063
     }
   ]
 }
