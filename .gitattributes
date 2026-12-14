@@ -1,0 +1,5 @@
+# Fins de ligne LF imposées aux fichiers générés du compagnon : le test
+# generes.test.tsx compare leurs octets à une sortie LF ; sous core.autocrlf=true
+# (Windows), l'extraction en CRLF faisait échouer ce test.
+src/patient/monCompagnon/dessins/generes/** text eol=lf
+scripts/generer-compagnons.mjs text eol=lf
