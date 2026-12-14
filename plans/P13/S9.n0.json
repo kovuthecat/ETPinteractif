@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P13/S9",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "1b7594c1a87a5c9f53ad8f7a380a0a0f2a7b594bb003f66baec5ed859937750f",
+  "nonSuivis": [
+    "src/patient/jouer/emboiter/regles.test.ts",
+    "src/patient/jouer/emboiter/regles.ts"
+  ],
+  "date": "2026-12-14T15:20:08.584Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 25837
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17265
+    }
+  ]
+}
