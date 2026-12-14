@@ -71,7 +71,7 @@ la diffusion), le lot L5, l'icône de la consultation.
 | [S9](S9.md) | T1 | L'animation « le ciel qui se dégage » | Opus | high | — | S8 | `src/patient/regarder/ciel/` | [x] 2026-12-14 |
 | [S10](S10.md) | T1 | L'animation « le lever du jour » | Opus | high | — | S8 | `src/patient/regarder/jour/` | [x] 2026-12-14 |
 | [S11](S11.md) | T1 | L'animation « les ronds dans l'eau » | Sonnet | high | — | S8 | `src/patient/regarder/ronds/` | [x] 2026-12-14 |
-| [S12](S12.md) | T1 | L'animation « les pierres » | Opus | high | — | S8 | `src/patient/regarder/pierres/` | [ ] |
+| [S12](S12.md) | T1 | L'animation « les pierres » | Opus | high | — | S8 | `src/patient/regarder/pierres/` | [x] 2026-12-14 |
 | [S13](S13.md) | T1-T2 | Passe d'ensemble, brief et jugements consignés | Sonnet | high | — | S9, S10, S11, S12 | `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/regarder/` | [ ] |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
