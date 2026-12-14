@@ -26,6 +26,14 @@ import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
 import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
 import { aUnDepart } from './depart';
+import FinEnvie from '../envie/FinEnvie';
+import { enregistrerGestes, sortirOutil } from '../envie/parcours';
+import { QUESTION_APRES } from '../envie/textes';
+import { destinationRetour } from '../jouer/etat';
+import { JEUX } from '../jouer/jeux';
+import Jouer from '../jouer/Jouer';
+import { TEXTES } from '../jouer/textes';
+import { CLE_PROGRESSION } from '../progression/gestes';
 
 const rien = () => {};
 
@@ -954,5 +962,63 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
     const html = ecran({ outil: JOUER.id });
     expect(html).toMatch(classe('cadreOutil'));
     expect(html).toContain('data-jouer="choix"');
+  });
+});
+
+describe('sortir de « Jouer » : rien de neuf n\'est gardé, « Retour » ne compte pas (P13/S6, T2)', () => {
+  const JOUER = OUTILS.find((o) => o.id === 'outil-jouer')!;
+
+  function cles(): string[] {
+    const liste: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) liste.push(localStorage.key(i)!);
+    return liste.sort();
+  }
+
+  it('l\'écran de choix est dans le corps du cadre : titre, durée ; ni « J\'ai terminé » ni « Retour » en double', () => {
+    const html = ecran({ situation: SITUATION.id, outil: JOUER.id });
+    const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));
+    expect(texte(corps)).toContain(TEXTES['choix-titre']);
+    expect(texte(corps)).toContain(TEXTES['choix-duree']);
+    expect(texte(html).match(new RegExp(J_AI_TERMINE, 'g'))).toHaveLength(1);
+    expect(html.match(/_retourOutil_/g)).toHaveLength(1);
+  });
+
+  it('« Retour » : depuis un jeu, l\'écran de choix ; depuis l\'écran de choix, la sortie — et aucun geste enregistré', () => {
+    expect(destinationRetour('miroir')).toBe('choix'); // aucun appel de sortie : rien ne s'écrit
+    expect(destinationRetour(null)).toBe('sortir');
+    for (const envie of [false, true]) {
+      expect(sortirOutil({ outilId: JOUER.id, termine: false, envie, avant: 6 }).gestes, `envie=${envie}`).toEqual([]);
+    }
+    const avant = cles();
+    enregistrerGestes(sortirOutil({ outilId: JOUER.id, termine: false, envie: false, avant: null }).gestes);
+    expect(cles()).toEqual(avant);
+  });
+
+  it('« J\'ai terminé » compte l\'usage, même sans avoir touché à un jeu (comme les quatorze autres outils)', () => {
+    expect(sortirOutil({ outilId: JOUER.id, termine: true, envie: false, avant: null }).gestes).toEqual([
+      { type: 'outil', outilId: JOUER.id, horsEnvie: true },
+    ]);
+  });
+
+  it('« J\'ai terminé » en mode envie mène au second curseur, « Et maintenant ? »', () => {
+    const pas = sortirOutil({ outilId: JOUER.id, termine: true, envie: true, avant: 7 });
+    expect(pas.etat.etape).toBe('mesure');
+    expect(pas.etat.avant).toBe(7);
+    expect(pas.gestes).toEqual([{ type: 'outil', outilId: JOUER.id, horsEnvie: false }]);
+    const html = renderToStaticMarkup(createElement(FinEnvie, { depart: pas.etat, onFini: rien }));
+    expect(texte(html)).toContain(QUESTION_APRES);
+  });
+
+  it('jouer n\'ajoute aucune clé au stockage ; « J\'ai terminé » n\'écrit que la progression existante', () => {
+    const avant = cles();
+    // Une partie : l'outil ouvert (écran de choix), puis chaque jeu proposé, rendu.
+    ecran({ situation: SITUATION.id, outil: JOUER.id });
+    ecran({ outil: JOUER.id, envie: true });
+    for (const jeu of JEUX.filter((j) => j.disponible)) {
+      renderToStaticMarkup(createElement(Jouer, { jeu: jeu.id, onJeu: rien }));
+    }
+    expect(cles()).toEqual(avant);
+    enregistrerGestes(sortirOutil({ outilId: JOUER.id, termine: true, envie: false, avant: null }).gestes);
+    expect(cles().filter((k) => !avant.includes(k))).toEqual([CLE_PROGRESSION]);
   });
 });

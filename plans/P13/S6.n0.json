@@ -3,24 +3,38 @@
   "session": "P13/S6",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "706b0705f02b8c6bb64af9ba989d97d32b6ce52971024bf6272d1aa3e3d3916f",
+  "empreinte": "2f0490be6602dc337a055598de1de704d264665a7e4e8a245aeb7740cfcaae97",
   "nonSuivis": [
-    "src/patient/jouer/Jouer.tsx",
-    "src/patient/situations/depart.ts"
+    "src/patient/jouer/CadrePartie.tsx",
+    "src/patient/jouer/ChoixJeu.tsx",
+    "src/patient/jouer/emboiter/index.ts",
+    "src/patient/jouer/etat.ts",
+    "src/patient/jouer/geste.test.ts",
+    "src/patient/jouer/geste.ts",
+    "src/patient/jouer/jeux.ts",
+    "src/patient/jouer/jouer.module.css",
+    "src/patient/jouer/miroir/index.ts",
+    "src/patient/jouer/relier/index.ts",
+    "src/patient/jouer/rendu.test.tsx",
+    "src/patient/jouer/textes.test.ts",
+    "src/patient/jouer/textes.ts",
+    "src/patient/jouer/tuiles/index.ts",
+    "src/patient/jouer/types.ts",
+    "src/patient/jouer/useMouvementReduit.ts"
   ],
-  "date": "2026-12-14T13:35:54.005Z",
+  "date": "2026-12-14T13:42:30.811Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 10696
+      "dureeMs": 10559
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 8559
+      "dureeMs": 8805
     }
   ]
 }

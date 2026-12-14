@@ -28,6 +28,7 @@ import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
 import Jouer from '../jouer/Jouer';
+import { destinationRetour } from '../jouer/etat';
 import { aUnDepart } from './depart';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
@@ -433,7 +434,7 @@ export default function PatientSituations({
      * l'écran de choix, sans rien compter non plus (Forme arrêtée, planche 1).
      */
     const retour = () => {
-      if (activeOutil?.id === 'outil-jouer' && jeuJouer !== null) setJeuJouer(null);
+      if (activeOutil?.id === 'outil-jouer' && destinationRetour(jeuJouer) === 'choix') setJeuJouer(null);
       else sortir(false);
     };
 
