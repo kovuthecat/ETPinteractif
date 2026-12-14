@@ -140,6 +140,16 @@ Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier 
 dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de constat sur la personne
 (`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure).
 
+### Mini-jeux (`src/patient/jouer/`)
+Rôle : l'outil « Jouer » (15e outil, réservé à l'app) : écran de choix, cadre de partie, quatre jeux.
+Fichiers clés : `jeux.ts` (liste, drapeau `disponible`) · `Jouer.tsx` · `ChoixJeu.tsx` · `CadrePartie.tsx`
+(cadre commun) · `types.ts` (contrat d'une partie, `DefJeu`) · `etat.ts` (état pur, repère des trois
+minutes) · `geste.ts` (pointeur) · `textes.ts` (seuls mots) · un dossier par jeu : `miroir/` `relier/`
+`tuiles/` `emboiter/` (`index.ts`, règles pures, composant, CSS). Autorité : `docs/patient/L3-jouer.md`.
+Vigilance : hors registre partagé (pas d'`interactif`), câblé dans `PatientSituations.tsx` ; `disponible:
+false` retire un jeu ; fin de partie par prédicat sur l'état, hasard injecté, rien n'est stocké ;
+`reserveApp: true` + `outilsDeConsultation` (boîte, livret) l'écartent de la consultation.
+
 ### Thème diabète
 Rôle : 2e thème, 10 modules opérationnels. Contenu clinique dans `docs/diabete/` (fichier par
 module + `00-global.md`).

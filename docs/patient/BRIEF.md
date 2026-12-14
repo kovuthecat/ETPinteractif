@@ -11,7 +11,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   ce qui a été vu ensemble ;
 - **être remise à un patient jamais vu** par un autre soignant : elle doit se comprendre seule.
 
-## Ce qu'elle fait aujourd'hui (fin du plan P12)
+## Ce qu'elle fait aujourd'hui (fin du plan P13)
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
@@ -128,6 +128,30 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   parcours »), saisie au pouce et champs lisibles sans zoom. En consultation, les mêmes outils s'affichent
   comme avant. Une réserve : le temps de **Respirer** ne compte pas encore comme un outil terminé (voir
   « Points ouverts » en fin de document).
+- **« Jouer », le quinzième outil** (P13, réservé à l'app : ni la boîte à outils de la consultation ni
+  le livret ne le montrent). Une carte comme les autres outils, proposée sous toutes les situations et
+  dans le raccourci « envie », sans ligne de niveau de preuve (aucune étude ne porte sur ces jeux) et
+  sans dessin propre : à défaut d'image, la carte porte le titre. Son texte dit « une aide pour passer un
+  moment difficile, pas un traitement », jamais une promesse sur l'envie ni sur l'arrêt. « Démarrer »
+  ouvre un écran de choix (quatre lignes, un aperçu, le nom et le geste en une phrase), dans le même
+  cadre que les autres outils. **Quatre jeux, tous disponibles**, sans son et d'une main : **Dessin en
+  miroir** (on trace au doigt, le trait se répète huit fois en symétrie ; trois teintes, « Effacer » ;
+  rien à réussir) · **Relier d'un trait** (un seul trait de case en case sur 6 × 6, quelques cases
+  fermées ; repasser sur son trait revient en arrière) · **Tuiles à pivoter** (5 × 5, un toucher tourne
+  une tuile d'un quart de tour jusqu'à ce que le motif se referme) · **Emboîter** (poser des pièces sur
+  6 × 6 en les glissant du bac, ou au toucher puis à la case ; une ligne ou une colonne pleine
+  s'efface ; il reste toujours au moins une pièce qui rentre). Relier et Tuiles se terminent : le motif
+  achevé passe au vert, seul, avec « Une autre grille » (une grille neuve, toujours faisable) ; les deux
+  autres n'ont pas de fin. **Règles tenues** : aucune défaite, aucun score, aucun chiffre, aucun mot de
+  félicitation ; rien n'est gardé sur le téléphone (un dessin ou une grille disparaît à la sortie) ;
+  trois minutes sont proposées (« Comptez environ 3 minutes ») et jamais imposées : à trois minutes une
+  phrase discrète, « Trois minutes. Vous pouvez continuer, ou terminer. », paraît une seule fois dans un
+  jeu et part au premier toucher ou après quelques secondes. « ‹ Retour » ramène au choix puis sort de
+  l'outil, sans rien compter ; « ✓ J'ai terminé » le compte comme les autres outils. En pleine envie, le
+  curseur d'avant, la phrase d'après et la question de l'envie traversée sont ceux du parcours « envie »
+  (l'envie traversée et ses points sont comptés comme avant). Sous « réduire les animations », tout
+  change d'un coup, sans fondu. Texte et mots : `docs/patient/L3-jouer.md` (validés en G1 le
+  2026-12-14) ; jugement « agréable au téléphone » : `docs/patient/VALIDATION.md`.
 - **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
   aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
 - **Animations reprises** (P12) : douze dessins animés redessinés d'après les remarques de Thibault, avec

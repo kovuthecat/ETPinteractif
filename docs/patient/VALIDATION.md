@@ -4,6 +4,19 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## Outil « Jouer » (P13, 2026-12-14)
+
+À essayer **au téléphone, d'une main, à 360 px de large** : Mes outils → une situation → la carte « Jouer » → « Démarrer », et de même en pleine envie (« J'ai une envie de fumer »). Les quatre jeux sont disponibles ; **un jeu jugé raté se retire seul**, sans toucher aux trois autres : `disponible: false` dans son `index.ts` (`src/patient/jouer/<jeu>/`). Texte et mots validés en G1 : `docs/patient/L3-jouer.md`. Aucun geste n'a été joué sur un vrai appareil : la passe d'écran a émulé le toucher.
+
+- [ ] **Dessin en miroir** — agréable d'une main à 360 px ? Le trait suit-il le doigt sans décrocher, et la page reste-t-elle immobile ? Rien ne ressemble-t-il à une défaite (surface sans but, « Effacer » seul) ? Envie de recommencer ? Signal des sources à garder en tête : le tracé en miroir est une tâche de laboratoire qui frustre ; ici rien à réussir, est-ce que cela se sent ?
+- [ ] **Relier d'un trait** — agréable d'une main ? Le trait répond-il au doigt, repasser sur son trait pour revenir en arrière se découvre-t-il seul (aucun bouton, aucune ligne ne l'explique) ? Une grille, trop facile ou trop longue ? Une case coincée sans mot ressemble-t-elle à une défaite ? Envie de recommencer ?
+- [ ] **Tuiles à pivoter** — agréable d'une main ? Une tuile bien placée ne montre rien avant la fin : trop discret, ou juste ? Le motif qui se referme (un réseau de bandes relié, pas des boucles) se comprend-il comme un but ? Rien ne ressemble-t-il à une défaite ? Envie de recommencer ?
+- [ ] **Emboîter** — agréable d'une main ? Glisser une pièce du bac : la pièce flotte-t-elle au bon endroit au-dessus du doigt, sans le cacher ? Le toucher puis la case, comme repli ? La grille qui se remplit mais où une pièce (parfois d'une seule case) rentre toujours : rien ne ressemble-t-il à une défaite ? Envie de recommencer ?
+- [ ] **L'écran de choix** — la liste de quatre lignes (aperçu, nom, ligne du geste), « À quoi voulez-vous jouer ? » et « Comptez environ 3 minutes. Vous pouvez arrêter quand vous voulez. » : se lisent-ils d'un coup d'œil, sans pousser à rester ?
+- [ ] **La fin d'une partie** (Relier, Tuiles) — le motif achevé passe au vert, seul, avec « Une autre grille » ; aucun mot de réussite. Suffit-il, ou manque-t-il un signe que c'est fini ?
+- [ ] **Le repère des trois minutes** — « Trois minutes. Vous pouvez continuer, ou terminer. », une fois, discrète, sous le jeu : se remarque-t-elle sans gêner ? Dite deux fois avec la ligne de l'écran de choix (revers accepté) : redondant ?
+- [ ] **La carte « Jouer »** lue sur le téléphone — le texte (principe, « Comment faire ») ; l'absence d'étiquette de niveau de preuve ; la carte sans dessin (elle porte le titre à la place d'une image) : tient-elle à côté des autres outils ?
+
 ## Compagnons redessinés (P14, 2026-12-13)
 
 À l'écran : Aujourd'hui (carte « Choisir un compagnon », compagnon en tête), Mon parcours (carte du niveau, « Changer de compagnon »), les vingt-quatre options. Ni les mouvements ni les dessins n'ont été vus dans un navigateur (aucune session n'en dispose). Dessins : `src/patient/monCompagnon/dessins/generes/` (générés, jamais retouchés à la main) ; mouvements : `dessins/mouvements.module.css` ; noms et descriptions : `catalogue.ts`.
