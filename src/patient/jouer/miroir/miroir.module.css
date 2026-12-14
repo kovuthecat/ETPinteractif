@@ -1,0 +1,120 @@
+/* « Dessin en miroir » (P13/S6, T3 ; Forme arrêtée, planche 2-B ; maquette design/maquettes/jouer.html).
+   Une surface blanche carrée dans la largeur du jeu (328 px au plus), puis une rangée : trois pastilles
+   de teinte et « Effacer ». */
+
+.miroir {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Carrée, dans la largeur ; la hauteur jouable (371 px à 360 × 640) laisse sa place à la rangée. */
+.surface {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fond {
+  fill: #fff;
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+/* Les axes : un repère très pâle, jamais un trait du dessin. */
+.axes line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+/* Un seul trait, moyen (6 dans un repère de 300), bouts arrondis. */
+.traits path {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sur l'aperçu de 56 px, le trait du jeu serait un fil : on l'épaissit. */
+.traitsApercu path {
+  stroke-width: 14;
+}
+
+.bleu {
+  stroke: var(--color-nav);
+}
+
+.vert {
+  stroke: var(--color-confort);
+}
+
+.ocre {
+  stroke: var(--color-vigilance);
+}
+
+.rangee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pastilles {
+  display: flex;
+  gap: 8px;
+}
+
+/* 44 px de cible ; la pastille choisie porte un anneau : la couleur n'est jamais le seul signe. */
+.pastille {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pastille[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--color-text);
+}
+
+.pastille:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.pastilleCouleur {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.fond-bleu {
+  background: var(--color-nav);
+}
+
+.fond-vert {
+  background: var(--color-confort);
+}
+
+.fond-ocre {
+  background: var(--color-vigilance);
+}
+
+.effacer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+}

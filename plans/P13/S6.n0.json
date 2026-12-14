@@ -3,38 +3,28 @@
   "session": "P13/S6",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "2f0490be6602dc337a055598de1de704d264665a7e4e8a245aeb7740cfcaae97",
+  "empreinte": "b20065e874fa666dd4cd0ee00597ba240d95297b0cbfe5a311e51dc969285f8b",
   "nonSuivis": [
-    "src/patient/jouer/CadrePartie.tsx",
-    "src/patient/jouer/ChoixJeu.tsx",
-    "src/patient/jouer/emboiter/index.ts",
-    "src/patient/jouer/etat.ts",
-    "src/patient/jouer/geste.test.ts",
-    "src/patient/jouer/geste.ts",
-    "src/patient/jouer/jeux.ts",
-    "src/patient/jouer/jouer.module.css",
-    "src/patient/jouer/miroir/index.ts",
-    "src/patient/jouer/relier/index.ts",
-    "src/patient/jouer/rendu.test.tsx",
-    "src/patient/jouer/textes.test.ts",
-    "src/patient/jouer/textes.ts",
-    "src/patient/jouer/tuiles/index.ts",
-    "src/patient/jouer/types.ts",
-    "src/patient/jouer/useMouvementReduit.ts"
+    "src/patient/jouer/miroir/Miroir.tsx",
+    "src/patient/jouer/miroir/dessin.ts",
+    "src/patient/jouer/miroir/miroir.module.css",
+    "src/patient/jouer/miroir/rendu.test.tsx",
+    "src/patient/jouer/miroir/symetrie.test.ts",
+    "src/patient/jouer/miroir/symetrie.ts"
   ],
-  "date": "2026-12-14T13:42:30.811Z",
+  "date": "2026-12-14T13:46:40.838Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 10559
+      "dureeMs": 10652
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 8805
+      "dureeMs": 8313
     }
   ]
 }
