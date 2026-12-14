@@ -3,24 +3,21 @@
   "session": "P15/S2",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "a636b3e2e5df811dd01c5dd241bf129d7e63c3fcf8c52d4a49a8bce2679b11ea",
-  "nonSuivis": [
-    "docs/evidence-tabac/2026-12-14-rapport-openevidence-app-patient-regarder-q1.md",
-    "docs/evidence-tabac/2026-12-14-rapport-openevidence-app-patient-regarder-q2.md"
-  ],
-  "date": "2026-12-14T09:44:16.064Z",
+  "empreinte": "0d24ef5f2ae3fdfd6282c462c81a58ef865c359404a19c60dc9d649b07ac1bbd",
+  "nonSuivis": [],
+  "date": "2026-12-14T09:59:55.672Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 16792
+      "dureeMs": 12046
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 12719
+      "dureeMs": 9192
     }
   ]
 }
