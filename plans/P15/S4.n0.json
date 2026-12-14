@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P15/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "8e9106916317d6775ceb02fbc558756533971051c764ad823a8689ec11e62eeb",
+  "nonSuivis": [
+    "vite/poidsSons.test.ts"
+  ],
+  "date": "2026-12-14T09:29:01.606Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 19338
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 10917
+    }
+  ]
+}
