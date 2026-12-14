@@ -107,6 +107,20 @@ describe('l\'écran de choix (planche 1)', () => {
     for (const a of ANIMATIONS) expect(html.includes(`data-animation="${a.id}"`), a.id).toBe(a.disponible);
   });
 
+  it('« La vague » est proposée parce que son drapeau est vrai (T3), avec sa vignette', () => {
+    expect(ANIMATIONS.find((a) => a.id === 'vague')?.disponible).toBe(true);
+    const html = rendre();
+    expect(html).toContain('data-animation="vague"');
+    expect(html).toContain('data-vignette="vague"');
+    expect(html).toContain(TEXTES['nom-vague']);
+  });
+
+  it('« La vague » ouverte : sa scène, la phrase de sa première étape', () => {
+    const html = rendre({ animation: 'vague' });
+    expect(html).toContain('data-scene="vague"');
+    expect(html).toContain('La mer se lève. Suivez le bateau des yeux.');
+  });
+
   it('les marqueurs du câblage (T1) restent : `data-regarder="choix"`, `data-regarder-envie`', () => {
     expect(rendre({ enEnvie: true })).toContain('data-regarder-envie="true"');
     expect(rendre()).toContain('data-regarder="choix"');
