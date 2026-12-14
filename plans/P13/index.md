@@ -53,7 +53,7 @@ plan. Hors de ce plan : L5, la recette sur un vrai téléphone, tout autre chang
 | [S5](S5.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4 | `docs/patient/L3-jouer.md` `docs/patient/BRIEF.md` | [x] 2026-12-14 |
 | [S6](S6.md) | T1-T3 | L'outil « Jouer », son cadre commun et « Dessin en miroir » | Opus | high | — | S3, S5 | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx` `src/patient/situations/` `src/patient/jouer/` `src/patient/tests/moteur.test.ts` | [x] 2026-12-14 |
 | [S7](S7.md) | T1-T2 | Le jeu « Relier d'un trait » | Opus | high | — | S6 | `src/patient/jouer/relier/` | [x] 2026-12-14 |
-| [S8](S8.md) | T1-T2 | Le jeu « Tuiles à pivoter » | Sonnet | high | — | S6 | `src/patient/jouer/tuiles/` | [ ] |
+| [S8](S8.md) | T1-T2 | Le jeu « Tuiles à pivoter » | Sonnet | high | — | S6 | `src/patient/jouer/tuiles/` | [x] 2026-12-14 |
 | [S9](S9.md) | T1-T2 | Le jeu « Emboîter » | Opus | high | — | S6 | `src/patient/jouer/emboiter/` | [ ] |
 | [S10](S10.md) | T1-T2 | Passe d'ensemble à l'écran, brief et jugements consignés | Sonnet | high | — | S7, S8, S9 | `docs/patient/BRIEF.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/` | [ ] |
 
