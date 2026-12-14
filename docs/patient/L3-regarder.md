@@ -163,7 +163,9 @@ ton œil)
     risque s'ils sont contrastés ; les **pierres** : jamais de chute (elle se lirait comme une
     rechute). Aucune métaphore n'est à écarter sur preuve ; le ciel et le lever du jour sont à tester
     auprès de fumeurs avant diffusion.
-19. **Sécurité visuelle** (Q2 §3 tableau [25-29]) : au plus trois éclairs par seconde ; pas de
+19. **Sécurité visuelle** (Q2 §3 tableau : ligne « Épilepsie photosensible » [25-26] pour les
+    éclairs, les reflets, les cercles et le rouge ; ligne « Mouvement, vertiges » [27-29] pour la
+    suite) : au plus trois éclairs par seconde ; pas de
     scintillement du soleil sur l'eau ; ronds et vagues à faible contraste ; pas de saut brusque de
     lumière ni de rouge saturé au lever du jour ; respecter « réduire les animations » ; pas de zoom,
     de parallaxe ni d'horizon qui tangue ; le rapport demande un bouton de pause toujours visible
