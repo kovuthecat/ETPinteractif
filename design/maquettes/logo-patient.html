@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logo et nom de l'app patient</title>
-<meta name="claude:search" content="Planche de propositions de logo et de nom pour une app d'aide à l'arrêt du tabac. Cinq pistes d'icône en aplats doux autour des pierres et de la plante : un cairn, une pousse, une pousse sur un cairn, un chemin de pierres, une pousse entre deux pierres. Neuf noms autour du chemin, de l'apprentissage et de l'accompagnement. Chaque icône est montrée en grand, en petit, en rond, avec le nom choisi, puis sur un écran d'accueil de téléphone. On coche ses préférences et on copie ses choix sous forme de texte.">
+<meta name="claude:search" content="Planche de propositions de logo et de nom pour une app d'aide à l'arrêt du tabac. Cinq pistes d'icône en aplats doux autour des pierres et de la plante : un cairn, une pousse, une pousse sur un cairn, un chemin de pierres, une pousse entre deux pierres. Quatre noms finalistes : En chemin, OnMyWay, Petits cailloux, Cailloux. Chaque icône est montrée en grand, en petit, en rond, avec le nom choisi, puis sur un écran d'accueil de téléphone. On coche ses préférences et on copie ses choix sous forme de texte.">
 <style>
 /* Mise en page : une colonne de planches. La première aligne cinq cartes, une par piste de logo,
    chacune montrant l'icône en grand, aux petites tailles, en rond et avec le nom. La deuxième pose
-   les cinq pistes sur un écran d'accueil de téléphone ; la troisième propose neuf noms. Les icônes sont des symboles SVG définis une
+   les cinq pistes sur un écran d'accueil de téléphone ; la troisième compare les noms finalistes. Les icônes sont des symboles SVG définis une
    fois et réutilisés partout. Jetons repris de src/styles/tokens.css. Police : pile système. */
 :root {
   color-scheme: light;
@@ -137,13 +137,13 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
 <main>
   <header class="intro">
     <h1>Logo et nom de l'app patient</h1>
-    <p class="lede">Deuxième tour, après vos retours : cinq icônes autour des pierres et de la plante, et neuf noms autour du chemin, de l'apprentissage et de l'accompagnement.</p>
+    <p class="lede">Deuxième tour, après vos retours : cinq icônes autour des pierres et de la plante, et vos quatre noms finalistes.</p>
     <div class="cadre">
       <ul>
         <li><b>Aucune cigarette, aucune fumée</b> dans aucune piste : l'icône reste sur l'écran d'accueil toute la journée, elle ne doit pas rappeler l'envie.</li>
         <li>Même dessin que les compagnons de l'app : des aplats doux, deux ou trois teintes, sans contour ni dégradé.</li>
         <li>Choisissez un nom à la question 2 : il s'écrit aussitôt à côté de chaque icône et sous les icônes de l'écran d'accueil.</li>
-        <li><b>Aucun nom n'est vérifié</b> : ni dans les magasins d'applications, ni comme marque déposée, ni comme adresse web. À faire sur deux ou trois finalistes avant de trancher.</li>
+        <li><b>Vérification des noms : un premier coup d'œil seulement</b>, par recherche web. Ni le registre des marques (INPI), ni les magasins d'applications n'ont été interrogés directement : à faire avant de trancher.</li>
         <li>Ce sont des esquisses pour choisir une direction, pas des dessins finis.</li>
       </ul>
     </div>
@@ -175,7 +175,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
     <div class="planche-tete">
       <span class="num">Question 2 · un préféré, d'autres à garder · modifie toute la page</span>
       <h2>Quel nom ?</h2>
-      <p class="avis">Je recommande <b>« En chemin »</b>, coché d'avance : il dit le parcours sans promettre l'arrivée, ce qui convient aux trois objectifs de l'app (diminuer, préparer un arrêt, avoir arrêté), et il tient en entier sous l'icône. Revers : c'est une expression courante, donc difficile à retrouver dans un magasin d'applications et sans doute déjà utilisée ailleurs.</p>
+      <p class="avis">Vos trois finalistes, plus une variante que j'ajoute (« Cailloux »). Je recommande toujours <b>« En chemin »</b>, coché d'avance : il est en français comme toute l'app, il ne promet pas l'arrivée, et la première recherche ne trouve aucune app de ce nom. Revers : peu distinctif.</p>
       <p class="contrainte">Sous une icône, un téléphone affiche environ 11 caractères : au-delà, le nom est coupé. Un nom long reste possible avec une forme courte sous l'icône.</p>
     </div>
     <div class="variantes" id="noms"></div>
@@ -231,15 +231,10 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
     { id: 'entre', nom: 'La pousse entre les pierres', texte: 'Une plante qui se fraie un passage entre deux pierres : ça pousse même là où c\'est dur.', revers: 'Les pierres pèsent visuellement plus que la plante.' }
   ];
   var NOMS = [
-    { nom: 'En chemin', reco: true, sens: 'On est en route, sans que l\'arrivée soit exigée.', revers: 'Expression courante, peu distinctive.' },
-    { nom: 'Chemin faisant', court: 'Chemin', sens: 'On apprend en avançant : le parcours et l\'apprentissage dans la même expression.', revers: 'Trop long sous l\'icône ; la forme courte perd le charme.' },
-    { nom: 'Pas à pas', sens: 'Un pas, puis un autre. Le plus immédiatement compris.', revers: 'Le plus banal : beaucoup de produits portent ce nom.' },
-    { nom: 'Pierre à pierre', sens: 'Le « pas à pas » de votre icône : on construit pierre après pierre.', revers: 'Coupé sous l\'icône ; n\'a de sens qu\'avec les pierres.' },
-    { nom: 'Cairn', sens: 'Le tas de pierres qui balise un sentier de montagne. Court, concret, lié à l\'icône.', revers: 'Mot que tout le monde ne connaît pas ; c\'est aussi le nom d\'un grand portail de revues en ligne.' },
-    { nom: 'Cordée', sens: 'Des marcheurs reliés par une corde : on avance ensemble, personne n\'est lâché.', revers: 'Sonne « exploit sportif » ; l\'expression « premiers de cordée » a pris un sens politique.' },
-    { nom: 'Jalons', sens: 'Les repères plantés le long d\'un tracé : des étapes visibles.', revers: 'Un peu technique, un peu froid.' },
-    { nom: 'Côte à côte', sens: 'L\'accompagnement, à hauteur d\'égal : ni devant, ni au-dessus.', revers: 'Ne dit rien du chemin ; juste à la limite de longueur.' },
-    { nom: 'Jeune pousse', court: 'Pousse', sens: 'Ce qui commence et grandit. Va avec l\'icône de la plante.', revers: 'Désigne aussi une start-up ; peut sembler infantilisant.' }
+    { nom: 'En chemin', reco: true, sens: 'On est en route, sans que l\'arrivée soit exigée. En français, comme toute l\'app.', revers: 'Expression courante, peu distinctive. Aucune app de ce nom trouvée à la première recherche.' },
+    { nom: 'OnMyWay', sens: 'Le même sens, en anglais : plus vif, plus « marque ».', revers: 'Au moins deux apps portent déjà ce nom (sécurité au volant, partage de trajet). En anglais, alors que l\'app vouvoie en français et vise aussi des personnes peu à l\'aise avec l\'anglais. Dans un message, « on my way » veut surtout dire « j\'arrive ».' },
+    { nom: 'Petits cailloux', sens: 'Les cailloux du Petit Poucet : de petits repères pour retrouver son chemin. Va avec les pierres de l\'icône.', revers: 'L\'écho à Petit BamBou est un risque : marque déposée, même domaine (apps de bien-être), même construction. 15 caractères, coupé sous l\'icône.' },
+    { nom: 'Cailloux', sens: 'La même image sans le « Petit » : garde le Petit Poucet, lâche l\'écho à une marque existante. Tient sous l\'icône.', revers: 'Moins tendre ; « Caillou », au singulier, est un personnage de dessin animé pour enfants.' }
   ];
   function ico(id, taille, rond) {
     return '<span class="ico' + (rond ? ' rond' : '') + '" style="--t:' + taille + 'px"><svg viewBox="0 0 512 512" role="img" aria-label="Icône"><use href="#logo-' + id + '"/></svg></span>';

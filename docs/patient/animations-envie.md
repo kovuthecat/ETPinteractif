@@ -25,7 +25,11 @@ richesse visuelle est une exigence (éléments qui transitent, variété, mouvem
 - Premier tour (six pistes) : Thibault retient **les pierres et la plante**, et veut retravailler le nom
   autour du parcours, du chemin, de l'apprentissage, de l'accompagnement.
 - Deuxième tour : cinq icônes pierres et plante, neuf noms. Choix **attendus** (icône, nom, écriture du nom).
-- Aucun nom n'est vérifié (magasins d'applications, marque, adresse web) : à faire sur les finalistes.
+- Finalistes de Thibault (2026-12-14) : « En chemin », « OnMyWay », « Petits cailloux » (écho voulu à
+  Petit BamBou) ; variante ajoutée : « Cailloux ». Planche en version 3.
+- Premier coup d'œil par recherche web, **pas une vérification** : aucune app « En chemin » trouvée ;
+  au moins deux apps « OnMyWay » existent ; aucune app « Petit caillou » trouvée, mais Petit BamBou est
+  une marque déposée du même domaine. Restent à interroger : INPI, magasins d'applications, adresse web.
 - État actuel : les icônes de `public/patient/icons/` sont le logo par défaut de Vite (éclair violet),
   tirées de `public/favicon.svg`.
 
