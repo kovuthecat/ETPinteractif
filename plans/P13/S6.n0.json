@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P13/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "706b0705f02b8c6bb64af9ba989d97d32b6ce52971024bf6272d1aa3e3d3916f",
+  "nonSuivis": [
+    "src/patient/jouer/Jouer.tsx",
+    "src/patient/situations/depart.ts"
+  ],
+  "date": "2026-12-14T13:35:54.005Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 10696
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8559
+    }
+  ]
+}

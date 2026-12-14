@@ -24,7 +24,8 @@ import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
-import PatientSituations, { PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
+import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
+import { aUnDepart } from './depart';
 
 const rien = () => {};
 
@@ -830,5 +831,128 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
     const apres: string[] = [];
     for (let i = 0; i < localStorage.length; i++) apres.push(localStorage.key(i)!);
     expect(apres.filter((k) => !avant.has(k))).toEqual([CLE_FAVORIS]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P13/S6 — l'outil « Jouer » dans Mes outils (docs/patient/L3-jouer.md, planche 1)
+// ---------------------------------------------------------------------------------------
+
+/** Un élément React (arbre rendu par un composant sans état, sans le monter). */
+interface ElementReact {
+  type: unknown;
+  props: { children?: unknown; onClick?: () => void; [cle: string]: unknown };
+}
+
+function estElement(x: unknown): x is ElementReact {
+  return typeof x === 'object' && x !== null && 'props' in x && 'type' in x;
+}
+
+/** Texte des enfants d'un élément (chaînes seules, en profondeur). */
+function texteElement(x: unknown): string {
+  if (typeof x === 'string' || typeof x === 'number') return String(x);
+  if (Array.isArray(x)) return x.map(texteElement).join('');
+  if (estElement(x)) return texteElement(x.props.children);
+  return '';
+}
+
+/** Tous les éléments d'un arbre, en profondeur. */
+function elements(x: unknown): ElementReact[] {
+  if (Array.isArray(x)) return x.flatMap(elements);
+  if (!estElement(x)) return [];
+  return [x, ...elements(x.props.children)];
+}
+
+describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
+  const JOUER = OUTILS.find((o) => o.id === 'outil-jouer')!;
+
+  it('l\'outil est dans OUTILS et l\'app le voit sous toutes les situations (transverse)', () => {
+    expect(JOUER).toBeDefined();
+    for (const s of SITUATIONS) {
+      expect(selectionnerOutilsPertinents(OUTILS, [s]).map((o) => o.id), s.id).toContain(JOUER.id);
+    }
+  });
+
+  it('une situation choisie : « Jouer » est proposé sur l\'écran, hors envie comme en envie', () => {
+    for (const envie of [false, true]) {
+      const html = ecran({ situation: SITUATION.id, envie });
+      const liste = html.slice(html.search(classe('autresListe')));
+      expect(texte(liste), `envie=${envie}`).toContain(JOUER.titre);
+    }
+  });
+
+  it('« Jouer » a un départ : câblé par l\'app, sans entrée au registre partagé', () => {
+    expect(JOUER.interactif).toBeUndefined();
+    expect(aUnDepart(JOUER)).toBe(true);
+    // Les autres outils gardent la règle d'avant : un départ s'ils ont un composant au registre.
+    for (const o of OUTILS.filter((x) => x.id !== JOUER.id)) expect(aUnDepart(o), o.id).toBe(Boolean(o.interactif));
+  });
+
+  it('la carte « Jouer » : titre, aucune ligne de niveau de preuve, « Démarrer » sous le titre, puis le principe', () => {
+    const html = renderToStaticMarkup(
+      createElement(CarteOutil, {
+        outil: JOUER,
+        favori: false,
+        onBasculerFavori: rien,
+        onDemarrer: rien,
+        commentOuvert: false,
+        onBasculerComment: rien,
+      }),
+    );
+    expect(html).toContain(`>${JOUER.titre}</h2>`);
+    expect(html).not.toMatch(classe('preuve'));
+    expect(texte(html)).not.toMatch(/Efficacité démontrée|Recommandé par les experts/);
+    expect(html.indexOf('</h2>')).toBeLessThan(html.indexOf('Démarrer'));
+    expect(html.indexOf('Démarrer')).toBeLessThan(html.search(classe('principe')));
+    expect(texte(html)).toContain(JOUER.principe);
+  });
+
+  it('une carte d\'un outil partagé garde sa ligne de niveau de preuve', () => {
+    const html = renderToStaticMarkup(
+      createElement(CarteOutil, {
+        outil: PLACE_NETTE,
+        favori: false,
+        onBasculerFavori: rien,
+        onDemarrer: rien,
+        commentOuvert: false,
+        onBasculerComment: rien,
+      }),
+    );
+    expect(html).toMatch(classe('preuve'));
+    expect(texte(html)).toContain('Recommandé par les experts en tabacologie');
+  });
+
+  it('« Démarrer » de la carte ouvre « Jouer » (par son identifiant)', () => {
+    const ouverts: string[] = [];
+    const arbre = CarteOutil({
+      outil: JOUER,
+      favori: false,
+      onBasculerFavori: rien,
+      onDemarrer: () => ouverts.push(JOUER.id),
+      commentOuvert: false,
+      onBasculerComment: rien,
+    });
+    const demarrer = elements(arbre).filter((e) => e.type === 'button' && texteElement(e).includes('Démarrer'));
+    expect(demarrer).toHaveLength(1);
+    demarrer[0].props.onClick?.();
+    expect(ouverts).toEqual([JOUER.id]);
+  });
+
+  it('ouvert, « Jouer » est dans le cadre commun, sur l\'écran de choix — depuis une situation, hors envie comme en envie', () => {
+    for (const envie of [false, true]) {
+      const html = ecran({ situation: SITUATION.id, outil: JOUER.id, envie });
+      expect(html, `envie=${envie}`).toMatch(classe('cadreOutil'));
+      expect(html, `envie=${envie}`).toContain(`>${JOUER.titre}</h1>`);
+      expect(texte(html), `envie=${envie}`).toContain(J_AI_TERMINE);
+      expect(texte(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
+      const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));
+      expect(corps, `envie=${envie}`).toContain('data-jouer="choix"');
+    }
+  });
+
+  it('ouvert directement (favori, « Pour vous ») : le même cadre, le même écran de choix', () => {
+    const html = ecran({ outil: JOUER.id });
+    expect(html).toMatch(classe('cadreOutil'));
+    expect(html).toContain('data-jouer="choix"');
   });
 });

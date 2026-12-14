@@ -4,12 +4,12 @@
  * Aucun outil de `OUTILS` n'est réservé avant S6 : le test ajoute donc un outil factice
  * (`reserveApp`, transverse) à `OUTILS` par un remplacement PARTIEL du module — `outilsDeConsultation`
  * reste l'original. Il prouve que la boîte à outils et le livret appellent le filtre, pas seulement
- * que la fonction marche. S6 le prouve ensuite sur l'outil réel.
+ * que la fonction marche. S6 le prouve ensuite sur l'outil réel (« Jouer », plus bas).
  */
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import type { Outil } from '../../../../content/tabac/outils';
+import { OUTILS, outilsDeConsultation, type Outil } from '../../../../content/tabac/outils';
 import { SelectionProvider, SelectionScope, useSelection } from '../../../../state/SelectionContext';
 import BoiteAOutilsModule from '../BoiteAOutilsModule';
 import { buildLivretSections } from '../../plan-arret/livretSections';
@@ -77,6 +77,57 @@ describe('la consultation écarte un outil réservé à l’app', () => {
     expect(html).toContain('Laisser passer la vague'); // l'outil partagé de la même fiche est repris
     expect(html).not.toContain(TITRE_RESERVE);
     expect(html).not.toContain('Consigne factice réservée');
+  });
+});
+
+/**
+ * Sur l'outil réel (P13/S6) : « Jouer » est dans `OUTILS` (le module remplacé ci-dessus en garde
+ * l'original), et la consultation ne le montre nulle part. Titre, accroche et consigne sont lus
+ * dans `OUTILS`, jamais écrits ici.
+ */
+describe('la consultation ne montre pas « Jouer », l’outil réel réservé à l’app', () => {
+  const JOUER = OUTILS.find((o) => o.id === 'outil-jouer')!;
+  /** Le titre comme texte d'un élément (« Jouer » seul, pas un mot dans une phrase). */
+  const titreEnElement = () => new RegExp(`>\\s*${JOUER.titre}\\s*<`);
+
+  it('l’outil réel existe, réservé à l’app', () => {
+    expect(JOUER).toBeDefined();
+    expect(JOUER.reserveApp).toBe(true);
+  });
+
+  it.each([
+    ['sans situation', undefined],
+    ['avec une situation cochée', { situations: ['craving'] }],
+    ['avec plusieurs situations cochées', { situations: ['stress', 'ennui'] }],
+  ])('boîte à outils %s : ni son titre, ni son accroche, ni son id', (_cas, context) => {
+    const html = boite(context);
+    expect(html).toContain('Laisser passer la vague'); // un transverse partagé, lui, est là
+    expect(html).not.toMatch(titreEnElement());
+    expect(html).not.toContain(JOUER.accroche.replace(/'/g, '&#x27;'));
+    expect(html).not.toContain(JOUER.accroche);
+    expect(html).not.toContain(JOUER.id);
+  });
+
+  it('livret : « Jouer » gardé dans les outils de la fiche n’affiche rien', () => {
+    function LivretAvecJouer() {
+      const { state } = useSelection();
+      const sections = buildLivretSections({ ...state, outilsFiche: [JOUER.id, ID_PARTAGE] });
+      return createElement('div', null, ...sections.map((s) => createElement('section', { key: s.id }, s.body)));
+    }
+    const html = sousProvider(<LivretAvecJouer />);
+    expect(html).toContain('Laisser passer la vague');
+    expect(html).not.toMatch(titreEnElement());
+    expect(html).not.toContain(JOUER.consigneFiche.replace(/'/g, '&#x27;'));
+    expect(html).not.toContain(JOUER.consigneFiche);
+  });
+
+  it('la liste que lit la consultation (boîte, fiche imprimée, livret) ne contient pas « Jouer »', () => {
+    expect(outilsDeConsultation(OUTILS).map((o) => o.id)).not.toContain(JOUER.id);
+  });
+
+  it('le contrôle du titre tient : il trouve bien « Jouer » quand l’outil est rendu', () => {
+    // Contre-épreuve : la même recherche attrape le titre dans un rendu qui le contient.
+    expect(`<h2 class="x">${JOUER.titre}</h2>`).toMatch(titreEnElement());
   });
 });
 

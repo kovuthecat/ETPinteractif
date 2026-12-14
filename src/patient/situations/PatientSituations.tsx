@@ -27,6 +27,8 @@ import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
+import Jouer from '../jouer/Jouer';
+import { aUnDepart } from './depart';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
@@ -153,6 +155,72 @@ function commentFaire(outil: Outil): string {
   return outil.proposition;
 }
 
+interface CarteOutilProps {
+  outil: Outil;
+  favori: boolean;
+  onBasculerFavori: () => void;
+  /** « Démarrer » : ouvre l'outil. N'est rendu que si l'outil a un départ (`aUnDepart`). */
+  onDemarrer: () => void;
+  /** Suite de la fiche « Traiter le manque — les substituts » (D39) ; absent : pas de bouton. */
+  onOuvrirGuideSubstituts?: () => void;
+  commentOuvert: boolean;
+  onBasculerComment: () => void;
+}
+
+/**
+ * La carte de l'outil en tête de l'écran d'une situation (planche 7-A) : titre, niveau de preuve s'il
+ * en a un (un outil réservé à l'app peut n'en porter aucun : « Jouer », P13/S6), « Démarrer » sous
+ * le titre, le principe, puis « Comment faire ⌄ » replié. Sans état : tout vient de l'écran.
+ */
+export function CarteOutil({
+  outil,
+  favori,
+  onBasculerFavori,
+  onDemarrer,
+  onOuvrirGuideSubstituts,
+  commentOuvert,
+  onBasculerComment,
+}: CarteOutilProps) {
+  return (
+    <article className={`${styles.card} card`}>
+      <div className={styles.cardHead}>
+        <span className={styles.cardIllustration}>
+          <OutilIllustration id={outil.id} label={outil.titre} />
+        </span>
+        <div className={styles.cardHeadText}>
+          <h2 className={styles.cardTitre}>{outil.titre}</h2>
+          {outil.preuve && <p className={styles.preuve}>{PREUVE_LABELS[outil.preuve]}</p>}
+        </div>
+        <EtoileFavori titre={outil.titre} favori={favori} onBasculer={onBasculerFavori} />
+      </div>
+      {aUnDepart(outil) && (
+        <button type="button" className={`btn btn--primary ${styles.demarrer}`} onClick={onDemarrer}>
+          <Play size={16} aria-hidden="true" />
+          Démarrer
+        </button>
+      )}
+      {/* Fiche de lecture sans outil (D39) : sa suite est le guide des substituts de Comprendre. */}
+      {!outil.interactif && outil.renvoi?.id === 'substituts' && onOuvrirGuideSubstituts && (
+        <button type="button" className={`btn btn--primary ${styles.demarrer}`} onClick={onOuvrirGuideSubstituts}>
+          {VOIR_GUIDE_SUBSTITUTS}
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      )}
+      <p className={styles.principe}>{outil.principe}</p>
+      <button
+        type="button"
+        className={styles.commentFaireBtn}
+        aria-expanded={commentOuvert}
+        onClick={onBasculerComment}
+      >
+        Comment faire
+        <ChevronDown size={18} aria-hidden="true" />
+      </button>
+      {commentOuvert && <p className={styles.commentFaire}>{commentFaire(outil)}</p>}
+    </article>
+  );
+}
+
 /**
  * Écran patient « Agir face à une situation » (plans/aide-patient/S4.md, T4) : choix
  * d'une situation à risque (parmi les 20 de `situations.ts`, groupées par pilier) puis
@@ -234,9 +302,16 @@ export default function PatientSituations({
   // avant « Surfer sur l'envie » : en mémoire le temps de l'écran, jamais enregistrés.
   const [fin, setFin] = useState<EtatFin | null>(null);
   const [nomme, setNomme] = useState<{ outil: string; mot: string | null } | null>(null);
-  // Outil quitté par le geste « précédent » du navigateur : le mot nommé part avec lui.
+  // « Jouer » (P13/S6) : le jeu ouvert, ou `null` pour l'écran de choix. Tenu ici parce que la barre
+  // du cadre porte « Retour », qui ramène d'un jeu à l'écran de choix (Forme arrêtée, planche 1).
+  // En mémoire le temps de l'outil, jamais enregistré.
+  const [jeuJouer, setJeuJouer] = useState<string | null>(null);
+  // Outil quitté par le geste « précédent » du navigateur : le mot nommé et le jeu ouvert partent avec lui.
   useEffect(() => {
-    if (activeOutilId === null) setNomme(null);
+    if (activeOutilId === null) {
+      setNomme(null);
+      setJeuJouer(null);
+    }
   }, [activeOutilId]);
 
   // « Pour vous » : outils liés à une observation tirée des réponses. L'ordre vient de `moteur.ts`
@@ -345,6 +420,7 @@ export default function PatientSituations({
       const pas = sortirOutil({ outilId: activeOutil.id, termine, envie, avant: avantPasse ? null : avant });
       enregistrerGestes(pas.gestes);
       setNomme(null);
+      setJeuJouer(null);
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: selectedSituation } : null);
         setSorties((n) => n + 1);
@@ -352,6 +428,14 @@ export default function PatientSituations({
       } else setFin(pas.etat);
     };
     const fermer = () => sortir(false);
+    /**
+     * « ‹ Retour » de la barre : sort sans compter ; dans « Jouer », un jeu ouvert ramène d'abord à
+     * l'écran de choix, sans rien compter non plus (Forme arrêtée, planche 1).
+     */
+    const retour = () => {
+      if (activeOutil?.id === 'outil-jouer' && jeuJouer !== null) setJeuJouer(null);
+      else sortir(false);
+    };
 
     /**
      * Cadre commun d'un outil dans l'app (P11/S9, planche 1-A) : en haut, une barre fixe — « ‹ Retour »
@@ -363,7 +447,7 @@ export default function PatientSituations({
     const cadreOutil = (outil: Outil, contenu: ReactNode) => (
       <div className={`${styles.screen} ${styles.portee} ${styles.cadreOutil}`}>
         <div className={styles.barreOutil}>
-          <button type="button" className={styles.retourOutil} onClick={() => sortir(false)}>
+          <button type="button" className={styles.retourOutil} onClick={retour}>
             <ChevronLeft size={20} aria-hidden="true" />
             {RETOUR_OUTIL}
           </button>
@@ -456,6 +540,12 @@ export default function PatientSituations({
       return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp />);
     }
 
+    // « Jouer » (P13/S6) : réservé à l'app, absent du registre partagé — câblé ici. Le jeu ouvert est
+    // tenu par cet écran (`jeuJouer`) : « Retour » ramène d'un jeu à l'écran de choix.
+    if (activeOutil && activeOutil.id === 'outil-jouer') {
+      return cadreOutil(activeOutil, <Jouer jeu={jeuJouer} onJeu={setJeuJouer} />);
+    }
+
     // « Surfer sur l'envie » (planche 6-A) : nommer d'abord, puis le minuteur partagé, inchangé,
     // avec le mot rappelé au-dessus de lui. Le mot vit le temps de l'outil, jamais enregistré.
     if (activeOutil && activeOutil.interactif === 'surfer' && ActiveOutilComponent) {
@@ -522,56 +612,17 @@ export default function PatientSituations({
         {/* Planche 7-A : « Démarrer » sous le titre, dans le premier écran ; le principe, puis « Comment
             faire ⌄ » replié. L'ordre des outils ne change pas (D7 reste au backlog). */}
         {displayedOutil && (
-          <article className={`${styles.card} card`}>
-            <div className={styles.cardHead}>
-              <span className={styles.cardIllustration}>
-                <OutilIllustration id={displayedOutil.id} label={displayedOutil.titre} />
-              </span>
-              <div className={styles.cardHeadText}>
-                <h2 className={styles.cardTitre}>{displayedOutil.titre}</h2>
-                <p className={styles.preuve}>{PREUVE_LABELS[displayedOutil.preuve]}</p>
-              </div>
-              <EtoileFavori
-                titre={displayedOutil.titre}
-                favori={estFavori(displayedOutil.id)}
-                onBasculer={() => basculerFavori(displayedOutil)}
-              />
-            </div>
-            {displayedOutil.interactif && OUTILS_INTERACTIFS[displayedOutil.interactif] && (
-              <button
-                type="button"
-                className={`btn btn--primary ${styles.demarrer}`}
-                onClick={() => ouvrirOutil(displayedOutil.id)}
-              >
-                <Play size={16} aria-hidden="true" />
-                Démarrer
-              </button>
-            )}
-            {/* Fiche de lecture sans outil (D39) : sa suite est le guide des substituts de Comprendre. */}
-            {!displayedOutil.interactif && displayedOutil.renvoi?.id === 'substituts' && onOuvrirGuideSubstituts && (
-              <button
-                type="button"
-                className={`btn btn--primary ${styles.demarrer}`}
-                onClick={onOuvrirGuideSubstituts}
-              >
-                {VOIR_GUIDE_SUBSTITUTS}
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            )}
-            <p className={styles.principe}>{displayedOutil.principe}</p>
-            <button
-              type="button"
-              className={styles.commentFaireBtn}
-              aria-expanded={commentOuvertPour === displayedOutil.id}
-              onClick={() => setCommentOuvertPour(commentOuvertPour === displayedOutil.id ? null : displayedOutil.id)}
-            >
-              Comment faire
-              <ChevronDown size={18} aria-hidden="true" />
-            </button>
-            {commentOuvertPour === displayedOutil.id && (
-              <p className={styles.commentFaire}>{commentFaire(displayedOutil)}</p>
-            )}
-          </article>
+          <CarteOutil
+            outil={displayedOutil}
+            favori={estFavori(displayedOutil.id)}
+            onBasculerFavori={() => basculerFavori(displayedOutil)}
+            onDemarrer={() => ouvrirOutil(displayedOutil.id)}
+            onOuvrirGuideSubstituts={onOuvrirGuideSubstituts}
+            commentOuvert={commentOuvertPour === displayedOutil.id}
+            onBasculerComment={() =>
+              setCommentOuvertPour(commentOuvertPour === displayedOutil.id ? null : displayedOutil.id)
+            }
+          />
         )}
 
         {/* Les autres idées : une liste de titres entiers, à 14 px au moins (D10) ; en choisir une la

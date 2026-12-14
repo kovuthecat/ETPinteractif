@@ -14,17 +14,19 @@ export const PREUVE_LABELS: Record<Preuve, string> = {
   experts: 'Recommandé par les experts en tabacologie',
 };
 
-export interface Outil {
+/**
+ * Champs communs à tous les outils. Un outil est soit **partagé** (consultation et app patient :
+ * `OutilPartage`, niveau de preuve obligatoire), soit **réservé à l'app** (`OutilReserveApp`,
+ * niveau de preuve facultatif) — P13/S6, `docs/patient/L3-jouer.md`, « Ce que le code devra
+ * savoir » (arbitrage n° 1, réponse d : « Jouer » n'affiche aucune étiquette de preuve).
+ */
+interface OutilBase {
   /** = id d'illustration (public/illustrations/tabac/<id>.png). */
   id: string;
   titre: string;
   accroche: string; // 1 ligne, carte
   situations: string[]; // ids de situations.ts
   transverse?: boolean; // affiché quel que soit le filtre
-  // Réservé à l'app patient (docs/decisions/2026-12-13-app-patient-mini-jeux-envie.md) : la
-  // consultation (boîte à outils, livret remis au patient) l'écarte via `outilsDeConsultation` ;
-  // l'app patient, elle, voit tous les outils. Absent = partagé entre les deux.
-  reserveApp?: boolean;
   // Pertinence par pilier (E4, plans/revue-chrome-2026-07/S7.md) : sert au TRI, pas au
   // filtre — un outil transverse ou déjà rattaché à la situation reste affiché même sans
   // `piliers` ; ce champ ne fait que le faire remonter en tête quand il matche le pilier
@@ -34,7 +36,6 @@ export interface Outil {
   piliers?: PilierId[];
   principe: string; // 1-2 phrases, panneau détail
   proposition: string; // « Comment le proposer » — formulation patient
-  preuve: Preuve;
   consigneFiche: string; // 1 ligne, fiche imprimée
   renvoi?: { id: ModuleId; label: string };
   // Ouvre l'outil interactif (registre `OUTILS_INTERACTIFS`, S1/OI1) au lieu d'un simple
@@ -56,6 +57,25 @@ export interface Outil {
     | 'refus'
     | 'journal';
 }
+
+/** Outil partagé entre la consultation et l'app patient : son niveau de preuve s'affiche partout. */
+export interface OutilPartage extends OutilBase {
+  reserveApp?: false;
+  preuve: Preuve;
+}
+
+/**
+ * Outil réservé à l'app patient (docs/decisions/2026-12-13-app-patient-mini-jeux-envie.md) : la
+ * consultation (boîte à outils, livret remis au patient) l'écarte via `outilsDeConsultation` ;
+ * l'app patient, elle, voit tous les outils. Sans `preuve`, sa carte n'affiche aucune ligne de
+ * niveau de preuve.
+ */
+export interface OutilReserveApp extends OutilBase {
+  reserveApp: true;
+  preuve?: Preuve;
+}
+
+export type Outil = OutilPartage | OutilReserveApp;
 
 export const OUTILS: Outil[] = [
   {
@@ -255,16 +275,34 @@ export const OUTILS: Outil[] = [
     consigneFiche: "Patch pour le fond + forme orale pour les pics d'envie.",
     renvoi: { id: 'substituts', label: 'Voir les substituts et la titration' },
   },
+  // G1 du 2026-12-14 — texte validé, recopié mot pour mot de docs/patient/L3-jouer.md (« Le texte
+  // de l'outil »). Réservé à l'app (la consultation ne le montre pas), sans niveau de preuve
+  // (arbitrage n° 1, d), sans `interactif` : il n'entre pas dans le registre partagé avec la
+  // consultation ; l'app le câble elle-même (src/patient/jouer/).
+  {
+    id: 'outil-jouer',
+    titre: 'Jouer',
+    accroche: "Faire autre chose pendant que l'envie est là : un petit jeu, pour les yeux et les mains.",
+    situations: [],
+    transverse: true,
+    reserveApp: true,
+    principe:
+      "Quand l'envie est là, un jeu qui demande de l'attention peut rendre ce moment plus facile à traverser, et parfois rendre l'envie un peu moins forte. C'est une aide pour passer un moment difficile, pas un traitement.",
+    proposition:
+      "Choisissez un jeu et laissez-le occuper vos yeux et vos mains. Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous jouez. Comptez environ 3 minutes ; vous pouvez arrêter quand vous voulez. Jouez quand cela vous aide, à côté d'autres façons de faire. Si l'envie reste très forte, essayez un autre outil, ou pensez aux substituts nicotiniques, qui peuvent aider.",
+    consigneFiche: "Je fais un petit jeu pendant que l'envie est là, sans lutter.",
+  },
 ];
 
 /**
  * Les outils que la consultation peut montrer : `OUTILS` sans ceux marqués `reserveApp`. Pure,
  * ordre conservé. Chaque lecteur de la consultation (boîte à outils, livret) lit `OUTILS` par cet
  * appel, jamais directement — et PAS dans `selectionnerOutilsPertinents`, que l'app patient appelle
- * aussi (y filtrer ferait disparaître l'outil réservé de l'app).
+ * aussi (y filtrer ferait disparaître l'outil réservé de l'app). Rend des `OutilPartage` : leur
+ * niveau de preuve est toujours là pour la consultation.
  */
-export function outilsDeConsultation(outils: Outil[]): Outil[] {
-  return outils.filter((o) => !o.reserveApp);
+export function outilsDeConsultation(outils: readonly Outil[]): OutilPartage[] {
+  return outils.filter((o): o is OutilPartage => !o.reserveApp);
 }
 
 /**
@@ -280,10 +318,10 @@ export function outilsDeConsultation(outils: Outil[]): Outil[] {
  *   situation psychologique). Les autres (transverses génériques inclus, ex. 4D) suivent,
  *   dans leur ordre d'origine — tri stable, aucune situation active → ordre inchangé.
  */
-export function selectionnerOutilsPertinents(
-  outils: Outil[],
+export function selectionnerOutilsPertinents<T extends Outil>(
+  outils: T[],
   situationsActives: SituationDef[],
-): Outil[] {
+): T[] {
   const ids = new Set(situationsActives.map((s) => s.id));
   const piliers = new Set(situationsActives.map((s) => s.pilier));
 
