@@ -33,6 +33,19 @@ richesse visuelle est une exigence (éléments qui transitent, variété, mouvem
 - État actuel : les icônes de `public/patient/icons/` sont le logo par défaut de Vite (éclair violet),
   tirées de `public/favicon.svg`.
 
+### Choix de Thibault — 2026-12-14 (planche en version 3)
+
+| Question | Choix |
+|---|---|
+| Icône | la pousse sur les pierres (symbole `logo-cairnpousse` de la maquette) |
+| Nom | **En chemin** · « Cailloux » gardé en réserve |
+| Écriture du nom | italique à empattements |
+
+À faire dans le plan : redessiner l'icône proprement (esquisse aujourd'hui), vérifier sa lecture à
+20 px (la pousse y devient un point), produire les fichiers de `public/patient/icons/` et
+`public/favicon.svg`, changer `NOM_APP` et `NOM_COURT` dans `src/patient/identite.ts`, et vérifier
+« En chemin » à l'INPI et dans les magasins d'applications avant la diffusion.
+
 ## Encore ouvert
 
 - **Source du son** : fabriqué par le code ou enregistré — choix attendus sur le banc d'écoute.
