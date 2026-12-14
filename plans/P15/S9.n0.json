@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P15/S9",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "62f2fe121be7cac974801b4d8ba4945450350e74ca5812f71c0238fab96b8acb",
+  "nonSuivis": [
+    "src/patient/regarder/ciel/Ciel.tsx",
+    "src/patient/regarder/ciel/Vignette.tsx",
+    "src/patient/regarder/ciel/modele.test.ts",
+    "src/patient/regarder/ciel/modele.ts"
+  ],
+  "date": "2026-12-14T14:28:18.638Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 18552
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 12397
+    }
+  ]
+}
