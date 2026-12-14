@@ -110,7 +110,7 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
 
 ## Revue du plan P15 (clos 2026-12-14) — 0 bloquant, backlog versé · jugements à rendre au téléphone : `docs/patient/VALIDATION.md`, bloc P15
 
-- [ ] **Image de la carte « Regarder » absente** : `public/illustrations/tabac/outil-regarder.png` n'existe pas ; la carte affiche le repli neutre et le navigateur journalise un 404 à chaque affichage. « Jouer » (P13) est dans le même cas · modèle: Sonnet, effort: low
+- [x] Image de la carte « Regarder » absente (et celle de « Jouer ») : dessinées le 2026-12-14, à juger à l’œil — `design/illustrations/outil-regarder.svg` et `outil-jouer.svg`, PNG 512 × 512 dans `public/illustrations/tabac/`
 - [ ] **Mon parcours** : la mention des auteurs des sons s'affiche avant les numéros d'aide (`MonParcours.tsx`) · modèle: Sonnet, effort: low
 - [ ] **N1 non joué** (navigateur in-app, 360 px) : raccourci « envie » vers « Regarder », fin de séquence en envie, mouvement réduit, comportement hors ligne · env: Desktop · modèle: Sonnet, effort: low
 - [ ] **À trancher** : le message « Le son est allumé : vous l'aviez choisi. » n'est pas affiché par défaut (point ouvert de l'arbitrage S5) · modèle: —, effort: —

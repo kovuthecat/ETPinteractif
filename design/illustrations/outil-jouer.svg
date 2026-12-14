@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="#5c4b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(0 24)">
+    <!-- Plateau de quatre tuiles : trois posées, une place vide -->
+    <rect x="100" y="150" width="108" height="108" rx="20" fill="#bfbe97"/>
+    <rect x="216" y="150" width="108" height="108" rx="20" fill="#c9d5da"/>
+    <rect x="100" y="266" width="108" height="108" rx="20" fill="#f6efe4"/>
+    <rect x="216" y="266" width="108" height="108" rx="20" stroke-dasharray="3 9" stroke="#8c7a62"/>
+    <!-- Un chemin qui passe d'une tuile à l'autre -->
+    <path d="M154 258 C154 226 176 204 208 204" stroke="#f6efe4" stroke-width="9"/>
+    <path d="M216 204 C248 204 270 226 270 258" stroke="#8fa3ad" stroke-width="9"/>
+    <path d="M154 266 C154 298 132 320 100 320" stroke="#bfbe97" stroke-width="9"/>
+    <!-- La pièce qui va se poser sur la place vide -->
+    <path d="M396 250 C406 286 372 306 334 310" stroke="#8c7a62" stroke-dasharray="3 9"/>
+    <g transform="rotate(12 406 182)">
+      <rect x="352" y="128" width="108" height="108" rx="20" fill="#e3d2a8"/>
+      <path d="M372 216 C372 180 398 156 434 156" stroke="#f6efe4" stroke-width="9"/>
+    </g>
+  </g>
+</svg>
