@@ -69,7 +69,7 @@ la diffusion), le lot L5, l'icône de la consultation.
 | [S7](S7.md) | T1-T2 | L'app devient « En chemin » : icône, favicon propre, nom | Sonnet | high | — | S6 | `public/patient/icons/` `patient/index.html` `vite/pwaPatient.ts` `vite/pwaPatient.test.ts` `src/patient/identite.ts` `src/patient/ouverture/` `src/patient/navigation.test.ts` `docs/patient/premier-lancement.md` | [x] 2026-12-14 |
 | [S8](S8.md) | T1-T3 | L'outil « Regarder », son cadre commun avec le son, et « la vague » | Opus | high | — | S4, S6, S7 | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx` `src/patient/situations/` `src/patient/regarder/` `src/patient/compagnon/aPropos.ts` `src/patient/tests/moteur.test.ts` `vite/pwaPatient.ts` `vite/pwaPatient.test.ts` | [x] 2026-12-14 |
 | [S9](S9.md) | T1 | L'animation « le ciel qui se dégage » | Opus | high | — | S8 | `src/patient/regarder/ciel/` | [x] 2026-12-14 |
-| [S10](S10.md) | T1 | L'animation « le lever du jour » | Opus | high | — | S8 | `src/patient/regarder/jour/` | [ ] |
+| [S10](S10.md) | T1 | L'animation « le lever du jour » | Opus | high | — | S8 | `src/patient/regarder/jour/` | [x] 2026-12-14 |
 | [S11](S11.md) | T1 | L'animation « les ronds dans l'eau » | Sonnet | high | — | S8 | `src/patient/regarder/ronds/` | [ ] |
 | [S12](S12.md) | T1 | L'animation « les pierres » | Opus | high | — | S8 | `src/patient/regarder/pierres/` | [ ] |
 | [S13](S13.md) | T1-T2 | Passe d'ensemble, brief et jugements consignés | Sonnet | high | — | S9, S10, S11, S12 | `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` `src/patient/regarder/` | [ ] |
