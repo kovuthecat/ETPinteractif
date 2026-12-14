@@ -3,23 +3,47 @@
   "session": "P15/S8",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "b620ec2e9abf19e8c88a4caff8b76eeca2a7b29df76ad7970e592bdef3db8389",
+  "empreinte": "118ca867b82a630956e36bdefc4f59ec7ee669a83f6d01d37deb1ff2ea4f5bff",
   "nonSuivis": [
-    "src/patient/regarder/Regarder.tsx"
+    "src/patient/regarder/BoutonSon.tsx",
+    "src/patient/regarder/CadreSequence.tsx",
+    "src/patient/regarder/ChoixAnimation.tsx",
+    "src/patient/regarder/animations.ts",
+    "src/patient/regarder/ciel/index.ts",
+    "src/patient/regarder/horloge.test.ts",
+    "src/patient/regarder/horloge.ts",
+    "src/patient/regarder/jour/index.ts",
+    "src/patient/regarder/lecteurSon.test.ts",
+    "src/patient/regarder/lecteurSon.ts",
+    "src/patient/regarder/pierres/index.ts",
+    "src/patient/regarder/preferenceSon.test.ts",
+    "src/patient/regarder/preferenceSon.ts",
+    "src/patient/regarder/regarder.module.css",
+    "src/patient/regarder/rendu.test.tsx",
+    "src/patient/regarder/ronds/index.ts",
+    "src/patient/regarder/sequence.test.ts",
+    "src/patient/regarder/sequence.ts",
+    "src/patient/regarder/textes.test.ts",
+    "src/patient/regarder/textes.ts",
+    "src/patient/regarder/toile.test.ts",
+    "src/patient/regarder/toile.ts",
+    "src/patient/regarder/types.ts",
+    "src/patient/regarder/useMouvementReduit.ts",
+    "src/patient/regarder/vague/index.ts"
   ],
-  "date": "2026-12-14T13:57:41.907Z",
+  "date": "2026-12-14T14:13:02.380Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 12109
+      "dureeMs": 12859
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 10247
+      "dureeMs": 10144
     }
   ]
 }

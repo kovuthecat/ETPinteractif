@@ -14,11 +14,30 @@ import { lignesAide, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 export const TITRE_A_PROPOS = 'À propos';
 
 // à revalider (Thibault)
-export const A_PROPOS: readonly string[] = [
+const PRESENTATION: readonly string[] = [
   "Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.",
   "Elle n'a pas fait l'objet d'un essai : les applications utilisées seules n'ont pas d'efficacité démontrée sur l'arrêt du tabac, alors que les substituts nicotiniques et l'accompagnement par un professionnel en ont une.",
   "Rien ne quitte votre téléphone : ce que vous notez et ce que vous répondez restent sur l'appareil, sans envoi.",
 ];
+
+/**
+ * Les auteurs des sons de « Regarder » (P15/S8) : texte validé à la G1 du 2026-12-14, recopié mot
+ * pour mot de `docs/patient/L3-regarder.md` (« Les auteurs des sons », `sons-titre` à `sons-pied`,
+ * dans cet ordre ; CC0 compris, arbitrage n° 4 a). Les adresses s'écrivent en texte, sans lien : la
+ * licence CC BY 4.0 l'admet, et l'app n'a besoin d'aucun réseau.
+ */
+export const SONS_REGARDER: readonly string[] = [
+  'Les sons de « Regarder »',
+  'Vagues : Luftrum, « oceanwavescrushing.wav », licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), freesound.org/people/Luftrum/sounds/48412 — extrait, adapté et recompressé.',
+  'Pluie : alex36917, « rain ambience », licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), freesound.org/people/alex36917/sounds/524605 — extrait, adapté et recompressé.',
+  'Vent : felix.blume, « Wind blowing in a field in Texas, USA », CC0, freesound.org/people/felix.blume/sounds/217506 — extrait, adapté et recompressé.',
+  'Ruisseau : gluckose, « stream2.wav », CC0, freesound.org/people/gluckose/sounds/333987 — extrait, adapté et recompressé.',
+  'Oiseaux : kvgarlic, « WoodThrushinMorningShawneeForestMay272012.wav », CC0, freesound.org/people/kvgarlic/sounds/156826 — extrait, adapté et recompressé.',
+  'Boucles préparées par le projet libre Blanket. Les auteurs ne sont pas associés à cette application.',
+];
+
+/** Les phrases du bloc, dans l'ordre : la présentation de l'app, puis les auteurs des sons. */
+export const A_PROPOS: readonly string[] = [...PRESENTATION, ...SONS_REGARDER];
 
 /**
  * Les numéros d'aide, en permanence dans « À propos » (`L3-tenir-ajouts.md` §O point 3, réponse G1
