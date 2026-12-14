@@ -147,21 +147,25 @@
 }
 
 /* La phrase des trois minutes (planche 7-B) : hors du flux, au-dessus du pied du cadre, sans couvrir
-   le pied ni décaler le jeu. Vide, elle ne prend aucune place. */
+   le pied ni décaler le jeu. Vide, elle ne prend aucune place.
+   Mesuré à 360 × 640 (passe d'écran, P13/S10) : le pied commence à 154 px du bas, le jeu le plus haut
+   (Emboîter) finit à 205 px du bas. La phrase tient sur deux lignes ; ses 49 px (2 × 19,5 + 2 × 5)
+   se logent entre les deux, à 2 px au-dessus du pied. À 166 px du bas et 62 px de haut, elle couvrait
+   le bas du bac d'Emboîter et la rangée de boutons de Dessin en miroir. */
 .repere {
   position: fixed;
   left: 16px;
   right: 16px;
-  bottom: calc(166px + env(safe-area-inset-bottom));
+  bottom: calc(156px + env(safe-area-inset-bottom));
   z-index: 8;
   max-width: 528px;
   margin: 0 auto;
-  padding: 10px 14px;
+  padding: 5px 14px;
   border-radius: 12px;
   background: var(--color-surface);
   box-shadow: 0 1px 6px rgba(20, 30, 50, 0.16);
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.3;
   color: var(--color-text);
   animation: paraitre 0.4s ease both;
   pointer-events: none;

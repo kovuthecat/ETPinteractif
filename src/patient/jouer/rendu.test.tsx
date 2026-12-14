@@ -321,6 +321,24 @@ describe('le repère des trois minutes (planche 7-B)', () => {
     const sans = renderToStaticMarkup(createElement(CadrePartie, cadre()));
     expect(sans).toMatch(/<p class="_repere_[0-9a-f]+" role="status" data-jouer="repere"><\/p>/);
   });
+
+  it('sa place à 360 × 640 : entre le bas du jeu le plus haut (205 px du bas) et le pied (154 px du bas)', () => {
+    // Mesuré au navigateur (P13/S10) : à 166 px du bas et 62 px de haut, la phrase couvrait le bas du
+    // bac d'Emboîter et la rangée de boutons de Dessin en miroir. Un rendu sans DOM ne voit pas un
+    // recouvrement : on garde le contrat — 2 lignes de 15 px à 1,3 plus 2 × 5 px, soit 49 px, posés à 156 px.
+    const fs = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process?.getBuiltinModule?.(
+      'node:fs',
+    ) as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
+    const css = fs.readFileSync(new URL('./jouer.module.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+    const regle = css.split('\n.repere {')[1].split('}')[0];
+    const bas = Number(/bottom:\s*calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)/.exec(regle)?.[1]);
+    const rembourrage = Number(/padding:\s*(\d+)px \d+px;/.exec(regle)?.[1]);
+    const interligne = Number(/line-height:\s*([\d.]+);/.exec(regle)?.[1]);
+    const police = Number(/font-size:\s*(\d+)px;/.exec(regle)?.[1]);
+    const haut = 2 * police * interligne + 2 * rembourrage;
+    expect(bas).toBeGreaterThanOrEqual(154);
+    expect(bas + haut).toBeLessThanOrEqual(205);
+  });
 });
 
 describe('« Retour » dans « Jouer » (planche 1)', () => {
