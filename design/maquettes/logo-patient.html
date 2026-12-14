@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo de l'app patient</title>
+<meta name="claude:search" content="Planche de propositions de logo pour une app d'aide à l'arrêt du tabac nommée provisoirement Sans filtre. Six pistes d'icône en aplats doux : une vague, un soleil sur l'horizon, une bulle de parole avec une pousse, des pierres empilées, deux feuilles, un monogramme. Chaque piste est montrée en grand, en petit, en rond, avec le nom, puis sur un écran d'accueil de téléphone clair et sombre. On coche sa piste préférée et le style du nom, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de planches. La première aligne six cartes, une par piste de logo,
+   chacune montrant l'icône en grand, aux petites tailles, en rond et avec le nom. La deuxième pose
+   les six pistes sur un écran d'accueil de téléphone. Les icônes sont des symboles SVG définis une
+   fois et réutilisés partout. Jetons repris de src/styles/tokens.css. Police : pile système. */
+:root {
+  color-scheme: light;
+  --page: oklch(93% 0.012 230);
+  --surface: #ffffff;
+  --ink: oklch(22% 0.03 240);
+  --soft: oklch(38% 0.03 240);
+  --line: oklch(88% 0.012 230);
+  --nav: oklch(48% 0.08 230);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 18px; font-weight: 600; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: var(--soft); }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+.cadre li { margin-top: 4px; }
+.planche { background: var(--surface); border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: var(--soft); }
+.variantes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.variante { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--line); border-radius: 14px; }
+.variante:has(input[type=radio]:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; cursor: pointer; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.choix.leger { font-weight: 400; font-size: 15px; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 14.5px; color: var(--soft); }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 74ch; }
+
+/* L'icône : un carré aux coins arrondis, comme sur un téléphone ; .rond pour les lanceurs Android. */
+.ico { display: block; flex: none; width: var(--t, 56px); height: var(--t, 56px); border-radius: 22.5%; overflow: hidden; box-shadow: 0 1px 3px rgba(20, 30, 50, 0.18); }
+.ico svg { display: block; width: 100%; height: 100%; }
+.ico.rond { border-radius: 50%; }
+.vitrine { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.tailles { display: flex; align-items: flex-end; gap: 10px; }
+.legende { font-size: 12px; font-weight: 700; color: var(--soft); }
+.colonne { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.marque { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: oklch(97% 0.015 75); }
+.nom { font-size: 24px; line-height: 1.1; }
+.marque .nom.serif, body[data-nom=serif] .nom { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.marque .nom.bas, body[data-nom=bas] .nom { font-family: var(--font-body); font-style: normal; font-weight: 700; text-transform: lowercase; letter-spacing: -0.01em; }
+.marque .nom.caps, body[data-nom=caps] .nom { font-family: var(--font-body); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 18px; }
+
+/* Écran d'accueil de téléphone. */
+.accueils { display: flex; flex-wrap: wrap; gap: 24px; }
+.tel { flex: 0 1 320px; min-width: 0; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; padding: 26px 14px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 6px; }
+.tel.clair { background: linear-gradient(160deg, #cfe0ea, #f3e6d2); color: #1f2a36; }
+.tel.sombre { background: linear-gradient(160deg, #1d2836, #3a2f3f); color: #fff; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.app span { font-size: 11px; line-height: 1.15; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app .faux { width: 54px; height: 54px; border-radius: 22.5%; background: rgba(255, 255, 255, 0.5); }
+.tel.sombre .app .faux { background: rgba(255, 255, 255, 0.16); }
+.app .ico { --t: 54px; }
+
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--confort-strong); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+#sortie { min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+@media (max-width: 480px) { h1 { font-size: 26px; } .planche { padding: 20px 14px; } .variantes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-nom="serif">
+
+<!-- Les six pistes, dessinées une fois. Aplats sans contour ni dégradé, comme les compagnons de l'app.
+     Bleu #3b6c8c, bleu clair #8fb8cf, crème #fbf4ea, ambre #dba73f, vert #5f9a68, vert foncé #2f5e3a. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-vague" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#3b6c8c"/>
+    <circle cx="362" cy="166" r="52" fill="#dba73f"/>
+    <path d="M-10 300 C 80 236 170 236 256 292 S 430 350 522 280 V522 H-10 Z" fill="#8fb8cf"/>
+    <path d="M-10 384 C 60 316 140 292 206 318 C 258 340 262 392 222 406 C 310 424 410 384 522 336 V522 H-10 Z" fill="#fbf4ea"/>
+  </symbol>
+  <symbol id="logo-horizon" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#fbf4ea"/>
+    <circle cx="256" cy="292" r="116" fill="#dba73f"/>
+    <rect y="292" width="512" height="220" fill="#3b6c8c"/>
+    <rect x="186" y="326" width="140" height="16" rx="8" fill="#8fb8cf"/>
+    <rect x="156" y="364" width="200" height="16" rx="8" fill="#8fb8cf"/>
+    <rect x="216" y="402" width="80" height="16" rx="8" fill="#8fb8cf"/>
+  </symbol>
+  <symbol id="logo-bulle" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#5f9a68"/>
+    <path d="M166 104 H346 A72 72 0 0 1 418 176 V268 A72 72 0 0 1 346 340 H262 L168 420 L186 340 H166 A72 72 0 0 1 94 268 V176 A72 72 0 0 1 166 104 Z" fill="#fbf4ea"/>
+    <rect x="249" y="212" width="14" height="88" rx="7" fill="#2f5e3a"/>
+    <ellipse cx="214" cy="196" rx="48" ry="24" transform="rotate(25 214 196)" fill="#2f5e3a"/>
+    <ellipse cx="298" cy="196" rx="48" ry="24" transform="rotate(-25 298 196)" fill="#5f9a68"/>
+  </symbol>
+  <symbol id="logo-cairn" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#fbf4ea"/>
+    <ellipse cx="256" cy="414" rx="170" ry="14" fill="#1f2a36" opacity="0.1"/>
+    <ellipse cx="254" cy="362" rx="150" ry="48" fill="#3b6c8c"/>
+    <ellipse cx="266" cy="274" rx="110" ry="42" transform="rotate(-4 266 274)" fill="#5f9a68"/>
+    <ellipse cx="246" cy="198" rx="78" ry="35" transform="rotate(5 246 198)" fill="#dba73f"/>
+    <ellipse cx="260" cy="136" rx="44" ry="27" transform="rotate(-6 260 136)" fill="#8fb8cf"/>
+  </symbol>
+  <symbol id="logo-feuilles" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#3b6c8c"/>
+    <path d="M244 160 C 140 176 96 284 138 392 C 214 380 244 310 244 160 Z" fill="#fbf4ea"/>
+    <path d="M268 160 C 372 176 416 284 374 392 C 298 380 268 310 268 160 Z" fill="#8fb8cf"/>
+    <rect x="248" y="118" width="16" height="84" rx="8" fill="#dba73f"/>
+  </symbol>
+  <symbol id="logo-mono" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#3b6c8c"/>
+    <text x="250" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="290" fill="#fbf4ea">sf</text>
+    <path d="M132 404 C 176 372 220 436 264 404 S 352 372 384 400" fill="none" stroke="#dba73f" stroke-width="22" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main>
+  <header class="intro">
+    <h1>Logo de l'app patient</h1>
+    <p class="lede">Six pistes d'icône pour « Sans filtre ». L'icône actuelle est le logo par défaut de l'outil de développement, un éclair violet : tout reste à faire.</p>
+    <div class="cadre">
+      <ul>
+        <li><b>Aucune cigarette, aucune fumée</b> dans aucune piste : l'icône reste sur l'écran d'accueil toute la journée, elle ne doit pas rappeler l'envie.</li>
+        <li>Même dessin que les compagnons de l'app : des aplats doux, deux ou trois teintes, sans contour ni dégradé.</li>
+        <li>Le nom est provisoire. Les pistes 1, 2, 4 et 5 survivent à un changement de nom ; la 3 et la 6 en dépendent.</li>
+        <li>Ce sont des esquisses pour choisir une direction, pas des dessins finis.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">Question 1 · une préférée, d'autres pistes possibles</span>
+      <h2>Quelle piste pour l'icône ?</h2>
+      <p class="avis">Je recommande <b>la vague</b>, cochée d'avance : c'est l'image du surf de l'envie, déjà dans les outils et dans les animations retenues, et elle reste lisible en tout petit. Revers : la vague est un motif courant des apps de bien-être, donc peu distinctif.</p>
+      <p class="contrainte">Chaque carte montre l'icône en grand, puis à 48, 32 et 20 px (la taille d'un onglet de navigateur), puis en rond comme sur certains téléphones Android.</p>
+    </div>
+    <div class="variantes" id="pistes"></div>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">En situation</span>
+      <h2>Sur l'écran d'accueil</h2>
+      <p class="contrainte">Les six pistes parmi d'autres apps, sur fond clair et sur fond sombre. C'est ici que l'icône se juge vraiment : à 54 px, entourée d'autres couleurs.</p>
+    </div>
+    <div class="accueils">
+      <div class="tel clair" id="accueil-clair"></div>
+      <div class="tel sombre" id="accueil-sombre"></div>
+    </div>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <span class="num">Question 2 · modifie les cartes ci-dessus</span>
+      <h2>Comment écrire le nom à côté de l'icône ?</h2>
+      <p class="contrainte">Pour l'écran d'ouverture, « À propos » et la page d'installation.</p>
+    </div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="reco">Recommandé</span>
+        <label class="choix"><input type="radio" name="nom" id="nom-serif" value="serif" data-libelle="italique à empattements" checked> Italique à empattements</label>
+        <div class="marque"><span class="nom serif">Sans filtre</span></div>
+        <p class="note">La voix des phrases d'accroche de l'app : une parole, pas une marque. Revers : moins net en très petit.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="nom" id="nom-bas" value="bas" data-libelle="minuscules grasses"> Minuscules grasses</label>
+        <div class="marque"><span class="nom bas">Sans filtre</span></div>
+        <p class="note">Direct et moderne, très lisible. Revers : l'allure de beaucoup d'apps.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="nom" id="nom-caps" value="caps" data-libelle="capitales espacées"> Capitales espacées</label>
+        <div class="marque"><span class="nom caps">Sans filtre</span></div>
+        <p class="note">Posé, presque institutionnel. Revers : plus froid, et plus large à caser.</p>
+      </div>
+    </div>
+    <label class="remarque" for="remarques">Remarques libres (une couleur à changer, deux pistes à croiser, une autre idée d'image…)
+      <textarea id="remarques"></textarea>
+    </label>
+  </section>
+
+  <section class="planche">
+    <div class="planche-tete">
+      <h2>Mes choix</h2>
+      <p class="contrainte">Le texte se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    </div>
+    <button type="button" class="copier" id="copier">Copier mes choix</button>
+    <textarea id="sortie" readonly aria-label="Mes choix, en texte"></textarea>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PISTES = [
+    { id: 'vague', nom: 'La vague', reco: true, texte: 'L\'envie monte et retombe ; on reste à flot. <b>Lien direct</b> avec le surf de l\'envie et l\'animation retenue.', revers: 'Motif courant des apps de bien-être.' },
+    { id: 'horizon', nom: 'L\'horizon', texte: 'Un soleil qui se lève sur une ligne nette : y voir clair, un jour nouveau. Proche de l\'animation du lever du jour.', revers: 'Peut se lire comme une app de météo ou de réveil.' },
+    { id: 'bulle', nom: 'La parole', texte: 'Une bulle où pousse quelque chose : parler vrai, sans filtre, et grandir. La seule piste qui illustre le nom.', revers: 'Ressemble à une messagerie ; tombe si le nom change.' },
+    { id: 'cairn', nom: 'Les pierres', texte: 'Quatre pierres en équilibre, une par teinte de l\'app : avancer pierre après pierre. Reprend l\'animation des pierres.', revers: 'Évoque aussi la méditation ou la randonnée ; les teintes se brouillent à 20 px.' },
+    { id: 'feuilles', nom: 'Les deux feuilles', texte: 'Deux feuilles qui dessinent des poumons : le souffle retrouvé, le vivant.', revers: 'La plus « santé » des six, donc la plus sérieuse ; le rapprochement avec les poumons peut gêner.' },
+    { id: 'mono', nom: 'Le monogramme', texte: 'Les initiales en italique, soulignées d\'une vague. Sobre, sans image à interpréter.', revers: 'Tombe si le nom change ; « sf » ne dit rien à qui ne connaît pas l\'app.' }
+  ];
+  function ico(id, taille, rond) {
+    return '<span class="ico' + (rond ? ' rond' : '') + '" style="--t:' + taille + 'px"><svg viewBox="0 0 512 512" role="img" aria-label="Icône"><use href="#logo-' + id + '"/></svg></span>';
+  }
+  document.getElementById('pistes').innerHTML = PISTES.map(function (p, i) {
+    return '<div class="variante">' +
+      (p.reco ? '<span class="reco">Recommandé</span>' : '') +
+      '<h3>' + (i + 1) + '. ' + p.nom + '</h3>' +
+      '<div class="vitrine">' + ico(p.id, 132) +
+        '<div class="tailles">' +
+          '<div class="colonne">' + ico(p.id, 48) + '<span class="legende">48</span></div>' +
+          '<div class="colonne">' + ico(p.id, 32) + '<span class="legende">32</span></div>' +
+          '<div class="colonne">' + ico(p.id, 20) + '<span class="legende">20</span></div>' +
+          '<div class="colonne">' + ico(p.id, 48, true) + '<span class="legende">rond</span></div>' +
+        '</div></div>' +
+      '<div class="marque">' + ico(p.id, 44) + '<span class="nom">Sans filtre</span></div>' +
+      '<p class="note">' + p.texte + '</p><p class="note"><b>Revers :</b> ' + p.revers + '</p>' +
+      '<label class="choix"><input type="radio" name="prefere" id="prefere-' + p.id + '" value="' + (i + 1) + '. ' + p.nom + '"' + (p.reco ? ' checked' : '') + '> Ma préférée</label>' +
+      '<label class="choix leger"><input type="checkbox" id="piste-' + p.id + '" value="' + (i + 1) + '. ' + p.nom + '"> Piste à garder aussi</label>' +
+      '</div>';
+  }).join('');
+  var FAUX = ['Photos', 'Météo', 'Notes', 'Agenda', 'Musique', 'Plans'];
+  ['accueil-clair', 'accueil-sombre'].forEach(function (cible) {
+    var html = FAUX.slice(0, 4).map(function (n) { return '<div class="app"><div class="faux"></div><span>' + n + '</span></div>'; }).join('');
+    html += PISTES.map(function (p, i) {
+      return '<div class="app">' + ico(p.id, 54) + '<span>Sans filtre</span></div>' + (i === 2 ? '<div class="app"><div class="faux"></div><span>' + FAUX[4] + '</span></div>' : '');
+    }).join('');
+    html += '<div class="app"><div class="faux"></div><span>' + FAUX[5] + '</span></div>';
+    document.getElementById(cible).innerHTML = html;
+  });
+
+  var sortie = document.getElementById('sortie');
+  function resume() {
+    var nom = document.querySelector('input[name="nom"]:checked'), pref = document.querySelector('input[name="prefere"]:checked');
+    document.body.dataset.nom = nom.value;
+    var autres = PISTES.map(function (p) { return document.getElementById('piste-' + p.id); })
+      .filter(function (e) { return e.checked && e.value !== pref.value; }).map(function (e) { return e.value; });
+    var r = document.getElementById('remarques').value.trim();
+    sortie.value = [
+      'Logo de l\'app patient : mes choix',
+      '',
+      'Piste préférée : ' + pref.value,
+      'Pistes à garder aussi : ' + (autres.length ? autres.join(' ; ') : 'aucune'),
+      'Écriture du nom : ' + nom.dataset.libelle,
+      'Remarques : ' + (r || 'aucune')
+    ].join('\n');
+  }
+  document.addEventListener('input', resume);
+  resume();
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    resume();
+    function fait() { copier.textContent = 'Copié'; setTimeout(function () { copier.textContent = 'Copier mes choix'; }, 2000); }
+    function secours() { sortie.focus(); sortie.select(); copier.textContent = 'Texte sélectionné : copiez-le'; }
+    try { navigator.clipboard.writeText(sortie.value).then(fait, secours); } catch (e) { secours(); }
+  });
+})();
+</script>
+</body>
+</html>

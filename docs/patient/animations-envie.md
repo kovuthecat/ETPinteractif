@@ -19,6 +19,13 @@ faits sur maquette pour le cadrage à venir.
 Retours en cours de maquette : le souffle est écarté (doublon avec l'outil de respiration) ; la
 richesse visuelle est une exigence (éléments qui transitent, variété, mouvement, jeux d'équilibre).
 
+## Logo de l'app — même plan (demande de Thibault, 2026-12-14)
+
+- Planche de six pistes : https://claude.ai/artifact/NghSSpL5gSFaLowzu8AE9Q · source `design/maquettes/logo-patient.html`
+- Choix de Thibault : **attendus** (piste préférée, écriture du nom).
+- État actuel : les icônes de `public/patient/icons/` sont le logo par défaut de Vite (éclair violet),
+  tirées de `public/favicon.svg`.
+
 ## Encore ouvert
 
 - **Source du son** : fabriqué par le code ou enregistré — choix attendus sur le banc d'écoute.
