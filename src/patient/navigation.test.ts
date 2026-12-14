@@ -26,6 +26,7 @@ import {
 } from './navigation';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
+import { TITRE_BIENVENUE } from './ouverture/textes';
 
 /**
  * Un dossier d'essai ajouté au registre pour ces tests : la navigation se prouve sans dépendre du
@@ -1007,7 +1008,7 @@ describe('La présentation de l\'app (P12/S14, R1) : un écran par entrée d\'hi
   });
 
   it('titre de page : le titre de l\'écran ; au-delà des cinq, la question de l\'objectif', () => {
-    expect(titrePage({ espace: 'aujourdhui', presentation: 0, idx: 0 })).toBe(`Bienvenue dans Sans filtre — ${NOM_APP}`);
+    expect(titrePage({ espace: 'aujourdhui', presentation: 0, idx: 0 })).toBe(`${TITRE_BIENVENUE} — ${NOM_APP}`);
     expect(titrePage({ espace: 'aujourdhui', presentation: 5, idx: 5 })).toBe(`Où en êtes-vous ? — ${NOM_APP}`);
   });
 });

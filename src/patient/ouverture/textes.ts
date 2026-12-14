@@ -9,8 +9,10 @@
  */
 import { lignesAide, NUMEROS_AIDE, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 
-/** En tête de chaque écran (§G.1). */
-export const NOM_EN_TETE = 'Sans filtre';
+// Le nom en tête de chaque écran (§G.1) est `NOM_APP` (`../identite`), écrit à ce seul endroit.
+
+/** Titre du premier écran (choix de Thibault, 2026-12-14 : « Bienvenue », sans le nom de l'app). */
+export const TITRE_BIENVENUE = 'Bienvenue';
 
 // Mots d'interface (§A, « Les mots d'interface ») : ceux des dossiers de Comprendre, et « Fermer »
 // pour la présentation rouverte depuis « À propos » (En attente n° 2, réponse (2-i) du 2026-12-13).
@@ -78,7 +80,7 @@ export type EcranPresentation =
   | { id: 'aide'; titre: string; illustration: IllustrationPresentation; texte: readonly string[]; apres: string };
 
 export const ECRANS_PRESENTATION: readonly EcranPresentation[] = [
-  { id: 'bienvenue', titre: 'Bienvenue dans Sans filtre', illustration: 'p-app', texte: [P1, P2] },
+  { id: 'bienvenue', titre: TITRE_BIENVENUE, illustration: 'p-app', texte: [P1, P2] },
   { id: 'gestes', titre: "Quand l'envie arrive", texte: [ECRAN2_ENVIE, ECRAN2_NOTER] },
   {
     id: 'espaces',

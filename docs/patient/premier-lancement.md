@@ -194,7 +194,10 @@ H0 (« Besoin d'aide ? ») l'est aussi : l'écran 5 a son titre.
 
 ### Les cinq écrans (planche 1, variante B), puis l'écran 6
 
-**Écran 1 sur 6 — « Bienvenue dans Sans filtre »**
+**Écran 1 sur 6 — « Bienvenue »**
+- *Titre changé le 2026-12-14* (choix de Thibault, planche « logo et nom » en version 4) : « Bienvenue »
+  remplace « Bienvenue dans Sans filtre » ; l'app s'appelle désormais « En chemin »
+  (`docs/decisions/2026-12-14-app-patient-regarder-logo-nom.md`).
 - P1, P2.
 - *Illustration* : celle de la maquette (`p-app`), dans le style des illustrations retenu sur la
   maquette de S5 (aplats doux).
@@ -532,7 +535,7 @@ favoris) sont écrites pour le code dans `docs/patient/BRIEF.md`, « Feuille de 
   masquée, aucune sortie avant le dernier écran ; stockage indisponible : elle revient une fois par
   ouverture.
 - **Six écrans** : les cinq du §A, puis l'écran « Où en êtes-vous ? » (6 sur 6). En tête de chaque
-  écran, « Sans filtre » et le compteur « n sur 6 » ; puis, comme sur la maquette, l'illustration
+  écran, le nom de l'app (« En chemin » depuis le 2026-12-14, en italique à empattements) et le compteur « n sur 6 » ; puis, comme sur la maquette, l'illustration
   (écran 1 `p-app`, écran 3 `p-espaces`, écran 4 `p-tel`, écran 5 `p-aide` ; l'écran 2 montre les
   deux gestes dessinés ; l'écran 6, la carte de l'objectif), le titre, le texte.
 - **Le geste pour avancer** : « Précédent » et « Suivant » en bas de l'écran (variante retenue, la

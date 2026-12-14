@@ -12,6 +12,7 @@ import Aujourdhui from '../espaces/Aujourdhui';
 import MonParcours from '../espaces/MonParcours';
 import { CLE_OBJECTIF, lireObjectif } from '../objectif/objectif';
 import { PHRASE_PLUS_TARD, PLUS_TARD, REPONSES, renvoiPour, SOUS_TITRE_CARTE, TITRE_CARTE } from '../objectif/textes';
+import { NOM_APP } from '../identite';
 import PatientApp from '../PatientApp';
 import sourceApp from '../PatientApp.tsx?raw';
 import { NUMEROS_AIDE } from '../pointDuJour/etatPointDuJour';
@@ -36,6 +37,7 @@ import {
   P2,
   P3,
   REVOIR_LA_PRESENTATION,
+  TITRE_BIENVENUE,
 } from './textes';
 import * as textes from './textes';
 
@@ -130,6 +132,33 @@ describe('Les textes de la présentation (§A), mot pour mot', () => {
   });
 });
 
+describe('Le nom et le titre du premier écran (P15/S7)', () => {
+  it("le titre de l'écran « bienvenue » est exactement « Bienvenue », celui que consigne le doc d'autorité", () => {
+    expect(TITRE_BIENVENUE).toBe('Bienvenue');
+    expect(ECRANS_PRESENTATION[0]).toMatchObject({ id: 'bienvenue', titre: 'Bienvenue' });
+    expect(DOC).toContain('**Écran 1 sur 6 — « Bienvenue »**');
+    expect(texte(ecranPremiere(0))).toContain(`${NOM_APP} 1 sur 6 Bienvenue`);
+  });
+
+  it("le nom de l'app n'est écrit qu'une fois : l'en-tête le lit dans `identite.ts`, aucune copie en dur", () => {
+    expect(NOM_APP).toBe('En chemin');
+    expect(sourcePresentation).toMatch(/<span className=\{styles\.nom\}>\{NOM_APP\}<\/span>/);
+    expect(sourcePresentation).not.toContain(NOM_APP);
+    expect(textes).not.toHaveProperty('NOM_EN_TETE');
+    for (const valeur of Object.values(textes as Record<string, unknown>)) {
+      if (typeof valeur === 'string') expect(valeur).not.toContain(NOM_APP);
+    }
+  });
+
+  it('le nom s\'écrit en vraie italique à empattements : classe, déclaration de police et fichier présents', () => {
+    const css = lireFichier('./ouverture.module.css');
+    expect(css).toMatch(/\.nom \{[^}]*font-family: 'Source Serif 4 Italique'[^}]*font-style: italic/);
+    expect(css).toMatch(/@font-face \{[^}]*font-family: 'Source Serif 4 Italique'[^}]*url\('\/fonts\/SourceSerif4-latin-italic\.woff2'\)/);
+    // Le fichier existe et est bien une police woff2 (signature « wOF2 »).
+    expect(lireFichier('../../../public/fonts/SourceSerif4-latin-italic.woff2', 'latin1').slice(0, 4)).toBe('wOF2');
+  });
+});
+
 describe('Première ouverture : six écrans, aucune sortie avant la fin', () => {
   it('sur aucun des six écrans, ni « Passer » ni « Fermer » ; « Précédent » absent du premier seul', () => {
     for (let i = 0; i < NOMBRE_ECRANS_PREMIERE; i++) {
@@ -138,7 +167,7 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
       const t = texte(html);
       expect(t, `écran ${i + 1}`).not.toMatch(/Passer|Fermer|Ignorer/);
       expect(b.includes('Précédent'), `écran ${i + 1}`).toBe(i > 0);
-      expect(t).toContain(`Sans filtre ${i + 1} sur 6`);
+      expect(t).toContain(`${NOM_APP} ${i + 1} sur 6`);
       // Le titre de l'écran prend le focus.
       expect(html).toMatch(/<h1[^>]*tabindex="-1"/);
     }
@@ -161,7 +190,7 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
     expect(boutons(html)).toEqual(['Précédent', 'Suivant']);
     expect(texte(html)).toContain("J'ai une envie de fumer Noter une cigarette");
     expect(ECRANS_PRESENTATION.map((e) => e.titre)).toEqual([
-      'Bienvenue dans Sans filtre',
+      TITRE_BIENVENUE,
       "Quand l'envie arrive",
       'Comprendre, et suivre son chemin',
       'Rien ne quitte votre téléphone',
@@ -245,18 +274,18 @@ describe('La porte, en mémoire (PatientApp)', () => {
   it('appareil neuf : la présentation, plein écran (sans la barre des espaces) ; marque présente : Aujourd’hui', () => {
     simulerStockage();
     const neuf = monterApp();
-    expect(neuf).toContain('Bienvenue dans Sans filtre');
+    expect(neuf).toContain(TITRE_BIENVENUE);
     expect(neuf).not.toContain('Mes outils Mon parcours');
     simulerStockage({ [CLE_PRESENTATION]: '1' });
     const vu = monterApp();
-    expect(vu).not.toContain('Bienvenue dans Sans filtre');
+    expect(vu).not.toContain(TITRE_BIENVENUE);
     expect(vu).toContain("J'ai une envie de fumer");
   });
 
   it('état d’historique d’un autre écran, porte ouverte : la présentation quand même (jamais l’app avant la fin)', () => {
     simulerStockage();
     (globalThis as { window?: unknown }).window = { history: { state: { espace: 'parcours', donnees: true, idx: 2 } } };
-    expect(texte(renderToStaticMarkup(<PatientApp />))).toContain('Bienvenue dans Sans filtre');
+    expect(texte(renderToStaticMarkup(<PatientApp />))).toContain(TITRE_BIENVENUE);
   });
 
   it('« Tout effacer » en cours de séance ne la fait pas surgir : la porte est lue une fois, jamais abonnée', () => {
@@ -517,12 +546,12 @@ describe('Un pas ouvre sa cible', () => {
   });
 });
 
-/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS). */
-function lireFichier(cheminRelatif: string): string {
+/** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS ; `latin1` pour une police). */
+function lireFichier(cheminRelatif: string, encodage: 'utf8' | 'latin1' = 'utf8'): string {
   const fs = (
     globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
-  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: 'utf8') => string };
-  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  ).process?.getBuiltinModule?.('node:fs') as { readFileSync: (chemin: URL, encodage: string) => string };
+  return fs.readFileSync(new URL(cheminRelatif, import.meta.url), encodage).replace(/\r\n/g, '\n');
 }
 
 describe('Passe d\'ensemble (P12/S18) : la présentation tient sans défiler à 360 × 640', () => {

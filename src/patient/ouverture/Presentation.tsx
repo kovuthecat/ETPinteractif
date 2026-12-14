@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
+import { NOM_APP } from '../identite';
 import ChoixObjectif from '../objectif/ChoixObjectif';
 import type { Objectif, SaisieObjectif } from '../objectif/objectif';
 import { PLUS_TARD, SOUS_TITRE_CARTE, TITRE_CARTE } from '../objectif/textes';
@@ -13,7 +14,6 @@ import {
   GESTE_ENVIE,
   GESTE_NOTER,
   lignesAidePresentation,
-  NOM_EN_TETE,
   NOMBRE_ECRANS_PREMIERE,
   NOMBRE_ECRANS_REVUE,
   PRECEDENT,
@@ -200,7 +200,7 @@ interface PresentationProps {
 /**
  * La présentation de l'app (R1 ; `docs/patient/premier-lancement.md` §A, forme §G.1) : plein écran
  * (la barre des espaces est retirée par `PatientApp`), un écran par entrée d'historique, « Précédent »
- * et « Suivant » en bas, comme les dossiers. En tête : « Sans filtre » et le compteur « n sur N ».
+ * et « Suivant » en bas, comme les dossiers. En tête : le nom de l'app (`NOM_APP`) et le compteur « n sur N ».
  * Focus sur le titre à chaque écran ; aucune animation.
  *
  * Première ouverture : l'écran 6 est la question de l'objectif (ses textes actuels) ; un choix ouvre
@@ -252,7 +252,7 @@ export default function Presentation({ mode, ecran, onAller, onPrecedent, onTerm
   return (
     <div className={styles.ecran}>
       <div className={styles.tete}>
-        <span className="eyebrow">{NOM_EN_TETE}</span>
+        <span className={styles.nom}>{NOM_APP}</span>
         <span className={styles.teteDroite}>
           <span className={styles.compte}>{compteurPresentation(index + 1, sur)}</span>
           {mode === 'revue' && (

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P15/S7",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "4d2d5705729238e5ae2a511ec433eb792f5356b7b69d5f4ab5274d1226b18793",
+  "nonSuivis": [
+    "public/fonts/SourceSerif4-OFL.txt",
+    "public/fonts/SourceSerif4-latin-italic.woff2"
+  ],
+  "date": "2026-12-14T11:34:51.717Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 11237
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8300
+    }
+  ]
+}
