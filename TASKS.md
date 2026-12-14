@@ -24,17 +24,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Backlog — courbes (plan B, après P1)
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
 
-## Plan P13 — outil « Jouer », quatre mini-jeux (avancement : `plans/P13/index.md`)
-- P13/S1/T1-T2 — Prompt et deux requêtes OpenEvidence de l'outil « Jouer » ; Sources publiques françaises de l'outil « Jouer » · → plans/P13/S1.md
-- P13/S2/T1 — Maquette de l'outil « Jouer » et de ses quatre jeux · → plans/P13/S2.md
-- P13/S3/T1 — Un outil peut être réservé à l'app : la consultation l'écarte · → plans/P13/S3.md
-- P13/S4/T1 — Doc d'autorité de l'outil « Jouer » (relecture G1) · → plans/P13/S4.md
-- P13/S5/T1 — Réponses de l'arrêt intégrées au doc et au brief · → plans/P13/S5.md
-- P13/S6/T1-T3 — L'outil « Jouer » entre dans l'app, hors consultation ; Cadre commun des jeux ; Jeu « Dessin en miroir » · → plans/P13/S6.md
-- P13/S7/T1-T2 — Relier d'un trait : générateur et règle de fin ; Relier d'un trait : le jeu à l'écran · → plans/P13/S7.md
-- P13/S8/T1-T2 — Tuiles à pivoter : générateur et règle de fin ; Tuiles à pivoter : le jeu à l'écran · → plans/P13/S8.md
-- P13/S9/T1-T2 — Emboîter : règles, jamais bloqué ; Emboîter : le jeu à l'écran · → plans/P13/S9.md
-- P13/S10/T1-T2 — Passe d'écran de l'outil « Jouer », petits correctifs ; Brief, jugements à rendre, carte du projet · → plans/P13/S10.md
+## Plan P13 — outil « Jouer », quatre mini-jeux (clos 2026-12-14 · `plans/P13/index.md`)
+- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P13) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc « Jouer »
 
 ## Plan P14 — vingt-quatre compagnons redessinés (clos 2026-12-13 · `plans/P14/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P14)

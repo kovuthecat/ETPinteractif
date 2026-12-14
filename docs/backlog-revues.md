@@ -127,3 +127,22 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
   - `regarder/ronds/modele.ts` : cumul flottant de `PAS_S`, sans effet visible (S11)
   - `regarder/contrat.test.ts:~143` : `sansCommentaires` masquerait la suite d'une ligne si une chaîne contient `//` (S13)
 - [ ] **Non relus** (données, ou hors périmètre code) : `docs/evidence-tabac/*regarder*` (S2) ; `design/maquettes/regarder.html` ligne à ligne (S3) ; `public/patient/sons/*.mp3` et `docs/patient/sons-regarder.md` durées et débits (S4, S8) ; `public/patient/icons/*`, `SourceSerif4-latin-italic.woff2` (S7)
+
+## Revue du plan P13 (clos 2026-12-14) — 0 bloquant, backlog versé · jugements à rendre au téléphone : `docs/patient/VALIDATION.md`, bloc « Jouer »
+
+- [ ] **À toi : relecture G1 réelle** — les textes de « Jouer » (`docs/patient/L3-jouer.md`) ont été validés par « les recommandations du doc », sans relecture ligne à ligne de ta part ; à relire avant diffusion. Même chose pour les cinq arbitrages (1d, 2a, 3a, 4a, 5a) et pour les choix de maquette : consignés dans `plans/P13/reponses-arret-vague2.md`
+- [ ] **À revérifier au navigateur** : Tabac Info Service cite des jeux (mini-jeu de son appli, sudoku, puzzles), ce qui réfute l'attendu « aucune source française ne parle de jeu » ; pages lues par un outil qui résume (C7) ; le PDF HAS 2014 n'a pas été relu pour ce mot-clé (`docs/evidence-tabac/2026-12-13-sources-documentaires-jouer.md`)
+- [ ] **Écart doc / fiche (S8)** : `L3-jouer.md` (« Forme arrêtée ») parle de « boucles fermées », alors que « Tuiles à pivoter » génère un arbre couvrant, sans boucle ; le brief et `VALIDATION.md` disent « réseau de bandes relié ». À aligner dans le doc · modèle: Sonnet, effort: low
+- [ ] **Au téléphone** : aucun geste joué sur un vrai appareil (toucher émulé) ; non démontré : page immobile sous un vrai doigt, fluidité du tracé à 360 px, filtre de clic au clavier d'Emboîter (`detail === 0`) · env: Desktop ou téléphone
+- [ ] **Écran de choix** : défile de 13 px pour rien (la place du pied est comptée deux fois dans le cadre commun, même cause qu'en P12) (S10) · modèle: Sonnet, effort: low
+- [ ] **« Pour vous »** non joué après l'ajout de « Jouer » (demande des réponses de profil) (S10)
+- [ ] **Doc** : `L3-jouer.md:392-394` affirme « dix-huit questions » et « chaque réponse est la variante que la maquette recommandait », non vérifié contre la maquette ; `L3-jouer.md:655-668` garde la liste d'origine à côté de « Forme arrêtée » (doublon de lecture) (S5)
+- [ ] **Code, mineurs de S2 à S10** :
+  - `design/maquettes/jouer.html:998`, `:1318` : script de montage monolithique ; `texte()` de copie lit les cases par `name`, une question sans radio serait absente sans signal (S2, maquette jetable)
+  - `jouer/miroir/Miroir.tsx` : `VignetteMiroir` et `APERCU` dans le composant du jeu (S6)
+  - `jouer/geste.ts` : `proprietesGeste` / `gestionnairesGeste` recouvrent `useGeste` (S6)
+  - `jouer/relier/Relier.tsx:124` : vignette en dur, copie de la maquette, à garder synchronisée (S7)
+  - `jouer/tuiles/Tuiles.tsx` : `VignetteTuiles` régénère le motif à chaque rendu ; `tuiles.module.css` : règle reduced-motion redondante (S8)
+  - `jouer/emboiter/regles.ts:150` : `aUnePlace` duplique la boucle de `placesDe` (S9)
+  - `jouer/rendu.test.tsx:324` : test du repère lit la feuille de style par regex et dépend de `process.getBuiltinModule` ; fragile si le CSS est réécrit (S10)
+- [ ] **Non relus** (données) : `docs/evidence-tabac/*jouer*` (S1, rapports OpenEvidence bruts) ; `docs/patient/L3-jouer.md` (S4, la relecture clinique est le N2 humain)
