@@ -499,6 +499,32 @@ maquette des animations et des illustrations (https://claude.ai/artifact/FcVnqv3
 la maquette montrait « provisoires » sont ceux de l'app, marqués `à revalider (Thibault)` dans le code :
 ils se jugent à l'écran (`docs/patient/VALIDATION.md`).
 
+**Regarder — maquette** (plan P15, S3 ; **choix attendus à l'arrêt de la vague 2**) :
+https://claude.ai/artifact/59rRwsGLWiCjekkuzKgp2L · source `design/maquettes/regarder.html` (sons :
+`design/maquettes/sons-envie/`). Ce qui entoure les cinq animations de l'outil « Regarder »
+(`docs/decisions/2026-12-14-app-patient-regarder-logo-nom.md`), en cadres de 360 × 640 avec la barre
+« ‹ Retour » et le pied « ✓ J'ai terminé » ; toutes les phrases y sont provisoires. Questions, une
+réponse recommandée cochée d'avance pour chacune :
+1. *La carte et l'écran de choix* — l'image de la carte (la vague fixe · les cinq en petit) ; l'écran
+   de choix (liste · grille) ; les vignettes (fixes · animées lentement) ; l'ordre (toujours le même ·
+   la dernière regardée en tête) ; « ‹ Retour » pendant une animation (ramène au choix · sort de
+   l'outil, à aligner sur « Jouer »).
+2. *Le son* — la place du bouton (sur l'image en bas à droite · dans la barre du haut · une ligne sous
+   l'image) ; ce qu'il dit (icône et mot · icône seule) ; quand « allumé » a été retenu (le son monte
+   en 2 s · pareil plus une ligne de 3 s) ; un réglage de volume (non · un curseur). Le son se tait
+   quand l'iPhone est en silencieux (voulu).
+3. *Quelle boucle pour quelle animation* — la vague, le ciel, le lever du jour, les ronds (et si le
+   carillon sonne aussi pour les ronds qui naissent seuls), les pierres (une note par pierre posée ;
+   le fond : vent, ruisseau ou rien).
+4. *Pendant la séquence* — la barre (en haut · en bas de l'image) ; la place des phrases (sur l'image
+   · sous l'image) ; leur rythme (une par étape · 8 s puis l'image seule) ; un toucher (ne change rien
+   · rappelle barre, bouton et phrase effacés).
+5. *La fin de la séquence* — pendant une envie (curseur « après » tout de suite · une phrase et un
+   bouton qui y mène) ; hors envie (une phrase, l'animation continue, « J'ai terminé » sort · un écran
+   « Encore » · l'animation recommence).
+6. *Mouvement réduit* — des images fixes et les phrases · très lent, sans éléments qui passent.
+7. *L'œil* — le ciel nuageux évoque-t-il la fumée ?
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si

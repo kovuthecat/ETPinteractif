@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P15/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "e959e1b17499fad5871bcfe4ba300e3b1d099e7e79ad9a52df8d1cb794732faf",
+  "nonSuivis": [
+    "design/maquettes/regarder.html"
+  ],
+  "date": "2026-12-14T09:47:47.666Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 15462
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 12166
+    }
+  ]
+}
