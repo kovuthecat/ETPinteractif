@@ -46,9 +46,24 @@ richesse visuelle est une exigence (éléments qui transitent, variété, mouvem
 `public/favicon.svg`, changer `NOM_APP` et `NOM_COURT` dans `src/patient/identite.ts`, et vérifier
 « En chemin » à l'INPI et dans les magasins d'applications avant la diffusion.
 
+## Son — choix de Thibault, 2026-12-14 (écoute sur ordinateur seulement)
+
+| Question | Choix |
+|---|---|
+| Vagues, pluie, vent | l'enregistrement (B) à chaque fois |
+| Sons fabriqués à garder | nappe douce, carillon (le souffle guidé n'est pas retenu) |
+| Sons enregistrés à garder | ruisseau, oiseaux (le feu n'est pas retenu) |
+| Source pour l'app | mixte : fabriqué par le code pour ce qui suit l'animation, enregistré en fond |
+
+Conséquences à traiter au cadrage :
+- Cinq boucles enregistrées retenues (vagues, pluie, vent, ruisseau, oiseaux), soit environ 1,3 Mo
+  aux réglages de la maquette, alors que l'option « mixte » en annonçait une ou deux.
+- Vagues et pluie sont sous licence CC BY : leurs auteurs doivent être cités dans l'app (« À propos »).
+- Les enregistrements de la maquette durent 30 s (15 s pour le vent) : boucles plus longues à prévoir.
+- Reste à écouter sur le haut-parleur d'un téléphone, l'usage réel.
+
 ## Encore ouvert
 
-- **Source du son** : fabriqué par le code ou enregistré — choix attendus sur le banc d'écoute.
 - **Phrases** : toutes provisoires dans la maquette, à valider médicalement avant tout code
   (skill `recherche-preuve-etp`, gate G1).
 - **Technique de dessin** : la maquette peint en `<canvas>` ; la décision du 2026-12-09 prévoit du
