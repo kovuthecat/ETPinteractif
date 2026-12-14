@@ -49,6 +49,27 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P14 — vingt-quatre compagnons redessinés (clos 2026-12-13 · `plans/P14/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P14)
 
+## Plan P15 — outil « Regarder », logo et nom « En chemin » (avancement : `plans/P15/index.md`)
+- P15/S1/T1 — Planche du logo redessiné et du nom « En chemin » · → plans/P15/S1.md
+- P15/S2/T1 — Prompt et deux requêtes OpenEvidence de l'outil « Regarder » · → plans/P15/S2.md
+- P15/S2/T2 — Sources publiques françaises de l'outil « Regarder » · → plans/P15/S2.md
+- P15/S3/T1 — Maquette de l'outil « Regarder » · → plans/P15/S3.md
+- P15/S4/T1 — Cinq boucles sonores, provenance et licences · → plans/P15/S4.md
+- P15/S4/T2 — Test qui plafonne le poids des sons · → plans/P15/S4.md
+- P15/S5/T1 — Doc d'autorité de « Regarder » et phrases des cinq animations · → plans/P15/S5.md
+- P15/S6/T1 — Réponses de l'arrêt reportées dans les docs · → plans/P15/S6.md
+- P15/S7/T1 — Icône « En chemin » : sources SVG, PNG, favicon de l'app · → plans/P15/S7.md
+- P15/S7/T2 — Le nom « En chemin », écrit une seule fois · → plans/P15/S7.md
+- P15/S8/T1 — L'outil « Regarder » entre dans l'app, hors consultation · → plans/P15/S8.md
+- P15/S8/T2 — Cadre commun : séquence, phrases, son · → plans/P15/S8.md
+- P15/S8/T3 — Animation « la vague » · → plans/P15/S8.md
+- P15/S9/T1 — Animation « le ciel qui se dégage » · → plans/P15/S9.md
+- P15/S10/T1 — Animation « le lever du jour » · → plans/P15/S10.md
+- P15/S11/T1 — Animation « les ronds dans l'eau » · → plans/P15/S11.md
+- P15/S12/T1 — Animation « les pierres » · → plans/P15/S12.md
+- P15/S13/T1 — Passe d'ensemble des cinq animations · → plans/P15/S13.md
+- P15/S13/T2 — Brief, carte du projet, jugements à rendre au téléphone · → plans/P15/S13.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
