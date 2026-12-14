@@ -1,18 +1,18 @@
 import type { DefAnimation } from '../types';
+import { FIXE_PIERRES } from './modele';
+import Pierres from './Pierres';
+import Vignette from './Vignette';
 
 /**
- * « Les pierres » — souche posée par P15/S8 (T2) : la phrase unique (arbitrage n° 5 b) et sa
- * variante fixe, et le fond, sont recopiés du doc (`docs/patient/L3-regarder.md`) ; la scène et la
- * vignette sont l'affaire de S12, qui passe le drapeau à vrai. Les notes des pierres posées passent
- * par `son.note`, appelée par la scène. Rien ne s'affiche tant que le drapeau est faux.
+ * « Les pierres » (P15/S12 ; `docs/patient/L3-regarder.md`) : des pierres se posent l'une sur
+ * l'autre, seules, au fil de la séquence ; la pile penche sous le vent et se balance après chaque
+ * pose ou chaque toucher, sans jamais tomber. Les notes des pierres posées passent par `son.note`,
+ * appelée par la scène. La phrase unique (arbitrage n° 5 b) et sa variante fixe sont recopiées du
+ * doc, telles que S8 les a posées.
  */
-function Vide() {
-  return null;
-}
-
 const pierres: DefAnimation = {
   id: 'pierres',
-  disponible: false,
+  disponible: true,
   // Planche 3 : fond de vent, constant.
   fonds: [{ boucle: 'vent', niveau: () => 0.7 }],
   // Phrase unique validée (G1 du 2026-12-14) ; `pierres-unique-fixe` en mouvement réduit.
@@ -25,12 +25,9 @@ const pierres: DefAnimation = {
     },
   ],
   // Planche 6 : une pierre de plus à chaque septième de la séquence, déjà posée (sept images).
-  fixe: {
-    bornes: [1, 2, 3, 4, 5, 6].map((i) => i / 7),
-    images: [...[1, 2, 3, 4, 5, 6].map((i) => i / 7 - 0.0001), 1],
-  },
-  Vignette: Vide,
-  Scene: Vide,
+  fixe: FIXE_PIERRES,
+  Vignette,
+  Scene: Pierres,
 };
 
 export default pierres;
