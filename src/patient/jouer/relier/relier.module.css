@@ -1,0 +1,80 @@
+/* « Relier d'un trait » (P13/S7 ; Forme arrêtée, planche 3-B ; maquette design/maquettes/jouer.html).
+   Une grille carrée de 300 px au plus (6 cases de 50 px), dans la largeur du jeu (328 px à 360) et
+   la hauteur jouable (371 px) : 300 + « Une autre grille » (44 + 12) à la fin. */
+
+.grille {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fond {
+  fill: var(--color-surface);
+}
+
+.case {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+/* Une case fermée : grise, sans bord, à contourner. */
+.fermee {
+  fill: oklch(85% 0.02 75);
+}
+
+/* Le trait : épais (30 % d'une case), bouts et coudes arrondis, de la couleur de l'app. */
+.trait {
+  fill: none;
+  stroke: var(--color-nav);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La grille reliée : le trait passe au vert, posé par-dessus. */
+.traitFini {
+  stroke: var(--color-confort);
+}
+
+/* … d'un bout à l'autre, depuis le départ, en une seconde. Sans cette classe (réduire les
+   animations), il est vert d'un coup. */
+.anime {
+  stroke-dasharray: 1 1;
+  animation: verdir 1s ease-in-out both;
+}
+
+@keyframes verdir {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Le départ : un rond plein, de la couleur du trait ; vert avec lui à la fin. */
+.depart {
+  fill: var(--color-nav);
+}
+
+.departFini {
+  fill: var(--color-confort);
+}
+
+/* Le bout du trait, là où le doigt reprend. */
+.bout {
+  fill: var(--color-nav);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

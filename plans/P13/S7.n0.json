@@ -3,24 +3,26 @@
   "session": "P13/S7",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "c6dca1fea595006dc107078a75ccb413b5c12d736d55d3fe9d37eec0ef2241d9",
+  "empreinte": "56e3c2a7c4fc772c7738c96adf3b141e361822cba7963aecaa3f55b681dc39cd",
   "nonSuivis": [
-    "src/patient/jouer/relier/grille.test.ts",
-    "src/patient/jouer/relier/grille.ts"
+    "src/patient/jouer/relier/Relier.tsx",
+    "src/patient/jouer/relier/partie.ts",
+    "src/patient/jouer/relier/relier.module.css",
+    "src/patient/jouer/relier/rendu.test.tsx"
   ],
-  "date": "2026-12-14T14:56:45.757Z",
+  "date": "2026-12-14T15:00:17.811Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 14838
+      "dureeMs": 12482
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 10011
+      "dureeMs": 10006
     }
   ]
 }
