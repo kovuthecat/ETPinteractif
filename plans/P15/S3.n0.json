@@ -3,23 +3,21 @@
   "session": "P15/S3",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "e959e1b17499fad5871bcfe4ba300e3b1d099e7e79ad9a52df8d1cb794732faf",
-  "nonSuivis": [
-    "design/maquettes/regarder.html"
-  ],
-  "date": "2026-12-14T09:47:47.666Z",
+  "empreinte": "0d24ef5f2ae3fdfd6282c462c81a58ef865c359404a19c60dc9d649b07ac1bbd",
+  "nonSuivis": [],
+  "date": "2026-12-14T09:57:11.875Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 15462
+      "dureeMs": 10683
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 12166
+      "dureeMs": 9580
     }
   ]
 }
