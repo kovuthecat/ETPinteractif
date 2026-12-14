@@ -3,6 +3,7 @@
 Workflow : v0.70.0
 Preuve N0 : requise
 Remédiation Opus : 1
+Clos : 2026-12-14
 Parallèle : oui
 
 ## Objectif d'ensemble
