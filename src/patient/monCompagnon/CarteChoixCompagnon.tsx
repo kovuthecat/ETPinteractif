@@ -11,7 +11,7 @@ export const PLUS_TARD_COMPAGNON = 'Plus tard';
 
 interface CarteChoixCompagnonProps {
   etat: EtatCompagnon;
-  /** Stade atteint : les six options se montrent à ce stade. */
+  /** Stade atteint : les vingt-quatre options se montrent à ce stade. */
   stade: number;
   /** « Choisir », une option touchée : l'appelant écrit le choix (`choisirCompagnon`). */
   onChoisir: (id: IdCompagnon) => void;

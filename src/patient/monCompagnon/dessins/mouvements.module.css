@@ -1,0 +1,110 @@
+/*
+ * Les mouvements des vingt-quatre compagnons, portés de design/maquettes/compagnon-v2.html (bloc
+ * <style>, l. 79-121). Les classes gardent les noms de la source (m-ondule, m-aile, …, tige) : les
+ * fichiers générés (generes/, par scripts/generer-compagnons.mjs) les posent avec leur pivot en ligne
+ * (transform-origin) et leur décalage (animation-delay).
+ *
+ * Uniquement transform et opacity dans les keyframes : rien qui force une mise en page à chaque image
+ * (garde-fou du 2026-12-12). Rien ne bouge hors d'un <svg> qui porte la classe .anime : tous les
+ * sélecteurs d'animation commencent par .anime (les grilles de choix restent immobiles). Les réglages
+ * par compagnon gardent les sélecteurs de la maquette : [data-famille="…"] et [data-id="…"] sur le <svg>.
+ * Le mouvement se règle ici, sans rien regénérer.
+ */
+
+/* Les pivots en ligne sont des pixels de la boîte 64 × 64 : view-box les rapporte à la boîte du dessin,
+   pas à celle du groupe. La maquette écrivait [class^="m-"], qui ne correspond à rien dans un module
+   CSS (les noms y sont réécrits) : la liste est explicite. */
+.m-ondule,
+.m-palme,
+.m-aile,
+.m-remue,
+.m-bat,
+.m-fremit,
+.m-pulse,
+.m-flotte,
+.m-derive,
+.m-tourne,
+.m-scintille,
+.m-vague,
+.m-faisceau,
+.m-tangue,
+.m-fanion,
+.tige {
+  transform-box: view-box;
+}
+
+@keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes ondule { 0%, 100% { transform: rotate(calc(-1 * var(--amp, 2.4deg))); } 50% { transform: rotate(var(--amp, 2.4deg)); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes pulseFort { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes flotte { 0%, 100% { transform: translateY(0.8px); } 50% { transform: translateY(-0.8px); } }
+@keyframes derive { 0%, 100% { transform: translateX(-1.3px); } 50% { transform: translateX(1.3px); } }
+@keyframes aile { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+@keyframes remue { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes bat { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.76); } }
+@keyframes fremit { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(-0.5px); } 86% { transform: translateY(0.3px); } 93% { transform: translateY(-0.4px); } }
+@keyframes tourne { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes scintille { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.86); } }
+@keyframes vague { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.93); } }
+@keyframes faisceau { 0%, 100% { opacity: 1; } 50% { opacity: 0.12; } }
+@keyframes tangue { 0%, 100% { transform: rotate(-2.4deg) translateY(0.3px); } 50% { transform: rotate(2.4deg) translateY(-0.3px); } }
+@keyframes fanion { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* Portés par le <svg> lui-même : les êtres vivants respirent (sauf le papillon), le cristal et le
+   cairn pulsent ; la tige des plantes ondule depuis son pied. */
+.anime[data-famille="vivant"] { transform-origin: 50% 92%; animation: respire 4s ease-in-out infinite; }
+.anime[data-id="vivant-4"] { animation: none; }
+.anime[data-famille="plante"] .tige { transform-origin: 32px 47px; animation: ondule 7s ease-in-out infinite; }
+.anime[data-id="plante-2"] { --amp: 1deg; }
+.anime[data-id="plante-2"] .tige { animation-duration: 9s; }
+.anime[data-id="plante-5"] { --amp: 1.5deg; }
+.anime[data-id="plante-3"] .tige,
+.anime[data-id="plante-6"] .tige { animation: none; }
+.anime[data-id="plante-4"] .tige { animation: flotte 5s ease-in-out infinite; }
+.anime[data-id="abstrait-3"],
+.anime[data-id="abstrait-4"] { transform-origin: 50% 92%; animation: pulse 4.5s ease-in-out infinite; }
+
+/* Portés par un groupe du dessin : le mouvement propre de chaque compagnon, de ses accessoires et
+   des décors. */
+.anime .m-ondule { animation: ondule 5.5s ease-in-out infinite; }
+.anime .m-palme { --amp: 1.6deg; animation: ondule 6s ease-in-out infinite; }
+.anime .m-aile { animation: aile 2.6s ease-in-out infinite; }
+.anime .m-remue { animation: remue 1.8s ease-in-out infinite; }
+.anime .m-bat { animation: bat 1.5s ease-in-out infinite; }
+.anime .m-fremit { animation: fremit 3.4s ease-in-out infinite; }
+.anime .m-pulse { animation: pulseFort 4s ease-in-out infinite; }
+.anime .m-flotte { animation: flotte 3.2s ease-in-out infinite; }
+.anime .m-derive { animation: derive 8s ease-in-out infinite; }
+.anime .m-tourne { animation: tourne var(--tour, 40s) linear infinite; }
+.anime[data-id="abstrait-1"] { --tour: 140s; }
+.anime[data-id="lieu-2"] { --tour: 16s; }
+.anime .m-scintille { animation: scintille 2.8s ease-in-out infinite; }
+.anime .m-vague { animation: vague 3.2s ease-in-out infinite; }
+.anime .m-faisceau { animation: faisceau 5s ease-in-out infinite; }
+.anime .m-tangue { animation: tangue 5s ease-in-out infinite; }
+.anime .m-fanion { animation: fanion 1.6s ease-in-out infinite; }
+
+/* Moins de mouvement demandé dans les réglages du système : le compagnon se tient immobile. Chaque
+   sélecteur animé est repris à l'identique (même spécificité, placé après : il l'emporte). */
+@media (prefers-reduced-motion: reduce) {
+  .anime[data-famille="vivant"],
+  .anime[data-famille="plante"] .tige,
+  .anime[data-id="plante-4"] .tige,
+  .anime[data-id="abstrait-3"],
+  .anime[data-id="abstrait-4"],
+  .anime .m-ondule,
+  .anime .m-palme,
+  .anime .m-aile,
+  .anime .m-remue,
+  .anime .m-bat,
+  .anime .m-fremit,
+  .anime .m-pulse,
+  .anime .m-flotte,
+  .anime .m-derive,
+  .anime .m-tourne,
+  .anime .m-scintille,
+  .anime .m-vague,
+  .anime .m-faisceau,
+  .anime .m-tangue,
+  .anime .m-fanion { animation: none; }
+}

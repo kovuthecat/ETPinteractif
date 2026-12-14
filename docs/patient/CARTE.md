@@ -1,0 +1,52 @@
+# Carte de l'app patient
+
+Détail de localisation de `src/patient/**`, déplacé de `PROJECT_MAP.md` (bloc « App d'aide patient
+autonome ») le 2026-12-13 pour tenir son plafond. Sert à **trouver** un fichier ; le bloc de
+`PROJECT_MAP.md` garde le rôle, les fichiers clés et les vigilances.
+
+Lot L1 « Se comprendre » (CDS-12, test de Horn, Q-MAT) : `src/patient/tests/` (banque d'items, moteur
+pur, magasin `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon profil »),
+`src/patient/questions/` (`QuestionRepartie` : une question à la fois, en contexte), `src/patient/motivations/`.
+Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
+Lot L2 « Agir » : protocole des substituts (`src/content/tabac/modulation.ts`, `src/patient/substituts/
+Protocole.tsx`, « Ajuster mon patch » = `TitrationPatch` en variante patient) ; compagnon (`src/patient/
+compagnon/` : `fiches.ts` les sept fiches, `regles.ts` les cinq règles et `proposer`, `Compagnon.tsx`,
+`Fiche.tsx`, `aPropos.ts`) ; lecture sûre du carnet : `carnet/lireCarnet.ts`. Autorité : `docs/patient/L2-agir.md`.
+Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
+- `src/patient/compagnon/` : la carte « À lire aujourd'hui » (fiches et outils proposés, scriptée, sans dessin).
+- `src/patient/monCompagnon/` : le compagnon choisi qui grandit avec les niveaux (P10) — `catalogue.ts`,
+  `etat.ts` (clé `etp.patient.compagnon`), `regles.ts` (stade, détails dus et proposés, annonce),
+  `dessins/` (`DessinCompagnon.tsx` ; `generes/` : les vingt-quatre compagnons et les décors des
+  quatre familles, **générés, à ne pas éditer**, fabriqués par `scripts/generer-compagnons.mjs`
+  (`npm run generer:compagnons`) depuis `design/maquettes/compagnon-v2-dessins.cjs` ;
+  `mouvements.module.css` : les mouvements ; `formes.tsx` et `details.tsx` n'existent plus), écrans de choix, `ChoixDetail.tsx` (détails après le niveau 5,
+  partagé avec `progression/Annonce.tsx` et `progression/CarteNiveau.tsx`), `textes.ts`.
+Lot L4 « Apprendre » (P11, P12) : sept dossiers illustrés, lus un écran à la fois, avec un quiz facultatif.
+- `src/content/tabac/dossiers/` : le texte des dossiers (`pourquoi-si-dur.ts`, `nicotine-et-fumee.ts`,
+  `risques-et-benefices.ts`, `faux-pas-et-rechute.ts`, `prise-de-poids.ts`, `vapoteuse.ts`,
+  `methodes-alternatives.ts`, `index.ts` = registre `DOSSIERS`, `types.ts`) et leur
+  contrôle de vocabulaire (`controleDossiers.ts` + test : dose, durée d'envie, pronostic, étiquette sur la
+  personne…). Contenu partagé, jamais de rendu ; l'identifiant d'un dossier garde son titre de travail.
+- `src/patient/dossiers/` : `ListeDossiers.tsx` (les tuiles de Comprendre), `LecteurDossier.tsx` (un écran à
+  la fois, une entrée d'historique par écran), `QuizDossier.tsx` + `quiz.ts`, `FinDossier.tsx`,
+  `lecture.ts` (position dans le dossier : écrans montrés selon l'objectif, proposition du quiz, fin), `etat.ts` / `useDossiersLus.ts` (clé
+  `etp.patient.dossiers` : seuls les dossiers lus jusqu'au dernier écran, avec la date de première lecture ;
+  aucune réponse de quiz), `illustrations/` (un fichier de dessins par dossier + `illustrations.module.css`,
+  animations coupées par « réduire les animations »), `textes.ts`, `dossiers.module.css`.
+- Suggestions de dossiers : `src/patient/tests/moteur.ts` (table règles → dossiers) et
+  `src/patient/compagnon/regles.ts` (carte « À lire aujourd'hui », bloc « Pour vous » de Comprendre).
+- Outils refaits pour l'app (cadre commun barre haute + pied « J'ai terminé », `.portee` / `.cadreOutil` dans
+  `src/patient/situations/PatientSituations.module.css`) : variantes pilotées par l'attribut `formeApp`
+  (`data-liste`, `data-outil`) ; sans cet attribut, rendu inchangé pour la consultation.
+- Garde-fou de la consultation : `src/features/tabac/boite-a-outils/outils-interactifs/renduConsultation.test.tsx`
+  (+ `__snapshots__/`) fige le HTML des 13 entrées de `OUTILS_INTERACTIFS` tel que la consultation le monte ;
+  un instantané ne se régénère (`-u`) que pour un texte validé ou un attribut `data-…` posé pour l'app.
+Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
+- `src/patient/ouverture/` : `Presentation.tsx` (première ouverture, six écrans ; rouverte en cinq depuis
+  « À propos »), `etat.ts` (clés `etp.patient.presentation`, `.premiersPas`), `CartePremiersPas.tsx` +
+  `premiersPas.ts` (« Pour bien commencer », « Mes premiers pas »). Textes : `docs/patient/premier-lancement.md` §G.
+- `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (dessins
+  animés des sept fiches et des six sections du protocole) · `src/patient/carnet/` : écrans « Noter une
+  cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
+Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
+jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.

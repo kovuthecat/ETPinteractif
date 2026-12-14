@@ -70,3 +70,40 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
 - [ ] `ouverture/etat.ts` duplique le modèle de `useObjectif` (mémoire + abonnés + lecture tolérante), un petit magasin générique suffirait ; `useProgression.ts:86` : la relecture à l'abonnement force un rendu de plus, le test garde l'ordre dans la source (`?raw`), pas le comportement · modèle: Sonnet, effort: low
 - [ ] `ouverture.module.css:15` : rembourrage de 32 px parce que `<main>` en réserve déjà 64, couplage entre deux feuilles (si la présentation sort de `<main>`, l'écran 5 perd sa réserve) ; `VagueCraving.tsx` : `MotDeLaPhase` alterne par `setInterval` indépendant de l'animation CSS, dérive possible sur longue durée · modèle: Sonnet, effort: low
 - [ ] Documents : `design/maquettes/animations-illustrations.html` (2710 lignes) relue par sondage, le comptage des animations contre l'inventaire n'a pas été refait · modèle: Sonnet, effort: low
+
+
+<!-- Déplacé de TASKS.md le 2026-12-13 (/purge-contexte) : blocs intégraux, toujours à faire -->
+
+## Revue du plan P11 (clos 2026-12-13) — 0 bloquant de revue, backlog versé
+- Défauts de la revue des outils soldés le 2026-12-13 (D24, D29, D39, D42, D43, D44, reste de D28, texte de « Tout effacer ») ; textes neufs à relire : `docs/patient/VALIDATION.md`
+- [ ] Défauts restants de la revue des outils (`docs/patient/revue-outils-2026-12.md`) : D13, images d'outils allégées (nouveaux fichiers sous `public/illustrations/tabac/`, 512 px pour 36–64 px affichés) ; boutons de rythme de Respirer affichés « 4-7-8 » avant « Cohérence cardiaque » (clé `'478'` triée en tête par `Object.keys`, à revoir avec D25) · modèle: Sonnet, effort: low
+- [ ] **À trancher par Thibault, contenus hors de l'app en attendant** : écran « Sur 100 personnes » du dossier 3 (forme du chiffre) ; écran sur la diminution et question 3.3 du même dossier, refusés par la règle `cigarettes par jour` de `controleTextes.ts` — (a) resserrer la règle, (b) réécrire les phrases, (c) s'en passer ; rythme par défaut de Respirer, 4-7-8 ou 5 s / 5 s (D25) ; ordre des outils d'une situation, l'outil qui agit tout de suite en tête (D7) · modèle: Opus, effort: medium
+- [ ] **À relire par Thibault** : les 16 questions de quiz (jamais relues en G1), B3 2e phrase, le mot « Dossier », `IDEES_FAUSSES` n° 5 à l'écran ; à l'écran aussi, trois correctifs de S16 prouvés par test seulement (champ de Routine, saisie à 16 px, « Question suivante ») et six écrans de dossier qui débordent à 360 × 640 · env: Desktop · détail : `docs/patient/VALIDATION.md` et `docs/patient/L4-apprendre.md` « En attente »
+- [ ] Surfaces voisines qui donnent encore une durée à l'envie (décision G1 n° 10, sans session porteuse) : `src/features/tabac/idees-recues/data.ts:190`, `src/patient/compagnon/fiches.ts:54`, `docs/BRIEF_TABAC.md` l. 87/128/199, `Badge.tsx:9` · modèle: Sonnet, effort: low
+- [ ] Contrôles de source restants : « nicotinémie relativement constante » sur le PDF de la HAS ; citations françaises à revérifier au navigateur (Tabac Info Service F14, F26, F29, F44/F48 — lues via un outil qui résume) ; refrain du thème (G1 n° 9), à traiter à part · modèle: Sonnet, effort: medium
+- Mineurs de code et de documents de P11 (S1 à S16) → `docs/backlog-revues.md`
+
+## Revue du plan P12 (clos 2026-12-13) — 0 bloquant de revue, backlog versé · essai d'origine : `docs/patient/essai-premier-lancement-2026-12-13.md`
+- [ ] **À rejouer à l'écran après la fusion dans `main`** (trois correctifs de S18 prouvés par test seulement) : présentation, écran 5 à 360 × 640 sans défilement ; Mon parcours après le défi de la date (« 5 points » tout de suite) ; puis le doublon de réserve du lecteur de dossier (`.ecranLecture` 96 px + 64 px de `<main>`, 3 à 4 px de défilement inutile, piste : 32 px) · env: Desktop · modèle: Sonnet, effort: low
+- [ ] Dossiers neufs : cible de lien « outil » (A3 et A6 de « Et le poids ? », C5 de « Hypnose… » vers « Surfer sur l'envie » : type, lecteur, `PatientApp.tsx`) ; règles « Pour vous » / « À lire aujourd'hui » des trois dossiers, à écrire et relire en G1 ; relevé de `mangerbouger.fr` (§E 1 de `L4-apprendre-suite.md`, accord de Thibault) qui lèverait les deux « preuve à compléter » · modèle: Opus, effort: medium
+- [ ] Sources non relevées au navigateur : citations TIS/Santé.fr de `docs/evidence-tabac/2026-12-13-sources-documentaires-premiers-pas.md` et `…-comprendre-suite.md` (textes HAS en PDF et Santé publique France non relevés), à revérifier avant reprise mot pour mot · modèle: Sonnet, effort: medium
+- [ ] Documents à aligner : `docs/patient/premier-lancement.md` (« En attente » n° 1 et 2, sans la réponse reçue) ; `docs/patient/L4-apprendre.md` (ligne de B4, « salves rapides ») · modèle: Sonnet, effort: low
+- [ ] Défauts listés à l'écran, non corrigés : liens d'appel de l'écran 5 de la présentation et d'« À propos » à 24 px (seuil 44) ; « Mon parcours » sur deux lignes dans la barre d'onglets à 360 px ; case « Afficher mes points et niveaux » à 22 px · modèle: Sonnet, effort: low
+- [ ] `/purge-contexte` dû : `PROJECT_MAP.md` à 220 lignes pour 200
+- Mineurs de code et de documents de P12 (S9 à S18) → `docs/backlog-revues.md`
+
+## Revue du plan P5 (clos 2026-12-11) — 0 bloquant, backlog versé
+- [ ] Maquette L3 : CSS et script de copie dupliqués depuis `L3-tenir.html` (`design/maquettes/L3-tenir-etats.html`) ; police Google Fonts (réseau), à ne pas reprendre dans l'app · modèle: Sonnet, effort: low
+- [ ] N1 non fait : rendu de l'Artifact de la maquette à 360 px et contrôle console (navigateur in-app bloqué sur la connexion claude.ai) · env: Desktop · modèle: Sonnet, effort: low
+
+## Revue du plan P4 (clos 2026-12-10) — 0 bloquant, backlog versé
+- [ ] Décider du numéro d'aide « idées suicidaires » (3114) et du centre antipoison, absents des sources (la phrase d'`IDEES_FAUSSES` n° 5 est remplacée par le texte validé de L4, plan P11) · modèle: Sonnet, effort: low
+- [ ] Textes de présentation à trancher (bilan `plans/P4/S4.md`) : mot « traitement » (fiche « faire le point »), exergue d'Aujourd'hui et intro de Comprendre qui supposent un soignant présent · modèle: Sonnet, effort: low
+- [ ] Mineurs : `TitrationPatch.tsx` boutons jour/nuit dupliqués (`pasDemi`) ; `labels.revenir` non surchargé côté patient ; gabarit bouton + chevron répété (`Compagnon.tsx`, `PatientSubstituts.tsx`) ; `Fiche.tsx` liste vide si renvois inconnus ; `lireCarnet.ts` `dateHeure` non parsable non testé ; types nommés pour `SITUATIONS_RENVOI` / `SIGNES_URGENCE` · modèle: Sonnet, effort: low
+
+## Revue du plan P14 (clos 2026-12-13) — 0 bloquant, backlog versé
+- [ ] `monCompagnon.module.css` : classes `.noms` / `.noms span` sans usage depuis que la grille est rangée par famille (S3) · modèle: Sonnet, effort: low
+- [ ] `dessins/generes.test.tsx` : l'en-tête de commentaire parle d'une lecture « sans node:fs », alors que la feuille CSS passe par `process.getBuiltinModule` (amendement de S1) · modèle: Sonnet, effort: low
+- [ ] `ChoixCompagnon.tsx` : le titre de chaque famille est un `<span>` ; un titre sémantique serait plus propre (le groupe reste annoncé par `role="group"`) · modèle: Sonnet, effort: low
+- [ ] Famille « Lieux » : libellé et contenu à revalider par Thibault (marqué `// à revalider` dans le code) · modèle: —, effort: —
+- [ ] N1 non fait : contrôle à la main de `/patient/` à 360 px puis 768 px (carte de choix à quatre groupes, en-tête d'Aujourd'hui, « Changer de compagnon », consoles) ; checklist dans `plans/P14/S3.md` · env: Desktop

@@ -274,7 +274,13 @@ par famille, les détails, le choix (avec « Plus tard »), sa place sur Aujourd
 (niveau, détail, cigarette notée), Mon parcours (changer de compagnon, chiffres masqués), tous les
 détails choisis. Choix de Thibault : faits le 2026-12-12
 (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`, avec les précisions pour
-le code tranchées au découpage du plan P10).
+le code tranchées au découpage du plan P10). Maquette des compagnons redessinés (2026-12-13,
+retenue) : https://claude.ai/artifact/MMjjXHVqGhsYEZWLb5Mj8Y · source
+`design/maquettes/compagnon-v2.html` : vingt-quatre compagnons (six par famille, dont une
+quatrième famille proposée, les « lieux »), cinq stades chacun, un mouvement passif et huit détails
+par compagnon (trois accessoires propres à lui, deux couleurs, trois décors communs à sa famille). Retenue en entier par Thibault le 2026-12-13
+(`docs/decisions/2026-12-13-app-patient-compagnons-redessines.md`) ; câblée dans l'app par le plan
+P14 (voir « Le compagnon est codé » plus bas) ; les mouvements restent à juger à l'écran.
 
 Maquette des écrans d'outils refaits (plan P11) : https://claude.ai/artifact/HznfyAqkVsjyS7VKbFSjL9 ·
 source `design/maquettes/outils-patient.html`. Huit planches, chacune répondant à des défauts nommés
@@ -441,14 +447,20 @@ par défaut dans l'app, comme dessiné ; (ii) garder 5 s / 5 s et reprendre les 
 - **Constat annexe** de la revue : « Mes données » dit effacer « le carnet, les outils et la
   récompense » alors qu'il efface aussi progression, motivations et réponses (hors écrans d'outils).
 
-**Le compagnon est codé (plan P10, 2026-12-12).** Sur Aujourd'hui, une carte propose de le choisir
-parmi six (jamais imposé : « Plus tard » range le choix dans Mon parcours) ; choisi, il se tient en
+**Le compagnon est codé (plan P10, 2026-12-12 ; redessiné par le plan P14, 2026-12-13).** Sur Aujourd'hui, une carte propose de le choisir
+parmi vingt-quatre, rangés en quatre familles (êtres vivants, plantes, formes, lieux) — jamais imposé :
+« Plus tard » range le choix dans Mon parcours ; choisi, il se tient en
 tête sous les deux gestes et dans la carte du niveau de Mon parcours, d'où l'on en change sans rien
-perdre. Il change de forme aux niveaux 1 à 5 ; après, chaque niveau donne un détail (couleur,
-accessoire, décor) à choisir dans l'annonce de niveau ou dans Mon parcours, points masqués compris ;
-quand les huit sont choisis, l'écran le dit une fois. Tout reste sur le téléphone (clé
-`etp.patient.compagnon`, sauvegardée et effacée avec le reste). Code : `src/patient/monCompagnon/` —
-à ne pas confondre avec `src/patient/compagnon/`, la carte « À lire aujourd'hui ».
+perdre. Il change de forme aux niveaux 1 à 5 (les premiers stades peuvent être petits) et a un
+mouvement propre, immobile si le téléphone demande moins de mouvement ; après, chaque niveau donne un
+détail à choisir dans l'annonce de niveau ou dans Mon parcours, points masqués compris : huit par
+compagnon (trois accessoires et deux couleurs à lui, trois décors communs à sa famille, peints derrière
+lui) ; quand les huit sont choisis, l'écran le dit une fois. Un compagnon et des détails déjà choisis
+se retrouvent : même compagnon redessiné, mêmes numéros (la rosace n'a plus son anneau au n° 3 : des
+perles). Les dessins sont générés (`npm run generer:compagnons`), jamais retouchés à la main. Tout
+reste sur le téléphone (clé `etp.patient.compagnon`, sauvegardée et effacée avec le reste). Code :
+`src/patient/monCompagnon/` — à ne pas confondre avec `src/patient/compagnon/`, la carte « À lire
+aujourd'hui ».
 
 **État du code de L3 « Tenir » (fin du plan P7, 2026-12-11).** Codés, dans l'app : les choix de la
 maquette de L3 (variante A : durée depuis la date d'arrêt, frise des jalons, un seul défi à la fois,

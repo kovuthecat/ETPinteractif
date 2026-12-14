@@ -189,7 +189,7 @@ describe('Annonce — issue « choixDetail »', () => {
     expect(sortes).toEqual(['Couleur', 'Accessoire', 'Décor']);
     // L'ordre vient de `detailsProposes` : 1 (couleur), 2 (accessoire), 4 (décor).
     const libelles = [...carte.matchAll(/aria-label="(une pousse[^"]*)"/g)].map((m) => m[1]);
-    expect(libelles).toEqual(['une pousse, une autre couleur', 'une pousse, un ruban noué', 'une pousse, cailloux et herbe']);
+    expect(libelles).toEqual(['une pousse fleurie, une autre couleur', 'une pousse fleurie, un ruban noué', 'une pousse fleurie, des cailloux']);
     expect(carte).toContain('>Plus tard<');
     expect(carte).not.toContain('>OK<');
     expect(carte).toContain('Mes victoires');
@@ -220,7 +220,7 @@ describe('Annonce — issue « choixDetail »', () => {
 
     const html = accueil();
     expect(annonce(html)).toBeNull();
-    expect(html).toContain('aria-label="Votre compagnon, une pousse, un ruban noué"');
+    expect(html).toContain('aria-label="Votre compagnon, une pousse fleurie, un ruban noué"');
   });
 
   it('les trois sortes ont leur ligne « Détail choisi »', () => {
@@ -254,11 +254,11 @@ describe('Annonce — issue « choixDetail »', () => {
     const carte = carteNiveau(parcours());
     expect(carte).toContain(CHOIX);
     // Couleur 1 prise : la seconde couleur (5) est proposée à sa place, puis accessoire 2, décor 4.
-    const libelles = [...carte.matchAll(/aria-label="(des pétales[^"]*)"/g)].map((m) => m[1]);
+    const libelles = [...carte.matchAll(/aria-label="(une rosace[^"]*)"/g)].map((m) => m[1]);
     expect(libelles).toEqual([
-      'des pétales, une seconde couleur',
-      'des pétales, une autre couleur, une petite lune',
-      'des pétales, une autre couleur, une ligne de collines',
+      'une rosace, une seconde couleur',
+      'une rosace, une autre couleur, un anneau',
+      'une rosace, une autre couleur, des collines',
     ]);
   });
 

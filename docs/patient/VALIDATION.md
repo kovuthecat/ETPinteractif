@@ -4,6 +4,23 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## Compagnons redessinés (P14, 2026-12-13)
+
+À l'écran : Aujourd'hui (carte « Choisir un compagnon », compagnon en tête), Mon parcours (carte du niveau, « Changer de compagnon »), les vingt-quatre options. Ni les mouvements ni les dessins n'ont été vus dans un navigateur (aucune session n'en dispose). Dessins : `src/patient/monCompagnon/dessins/generes/` (générés, jamais retouchés à la main) ; mouvements : `dessins/mouvements.module.css` ; noms et descriptions : `catalogue.ts`.
+
+- [ ] Les mouvements : visibles, à la bonne vitesse et à la bonne ampleur, compagnon par compagnon (signalés une fois comme invisibles sur la maquette) ? S'arrêtent-ils tous quand le téléphone demande moins de mouvement ?
+- [ ] Couleurs calculées inégales : la grenouille tire sur le brun, le hérisson se différencie peu entre ses couleurs. À garder, ou à reprendre ?
+- [ ] Décors communs à une famille, mal assortis à certains dessins : la barrière avec le lotus, les nuages avec l'arc-en-ciel. À garder, ou à reprendre ?
+- [ ] Les accessoires du papillon sont très petits : lisibles en tête d'Aujourd'hui (96 px) ?
+- [ ] Les huit détails cumulés (trois accessoires, deux couleurs, trois décors) : rendu chargé, ou encore lisible, en tête (96 px) et dans Mon parcours (64 px) ?
+- [ ] Le pont (famille des lieux) : un peu plat, ou convenable ?
+- [ ] Les premiers stades, petits : lisibles dans une case de la grille de choix et en tête d'Aujourd'hui ?
+- [ ] La carte « Choisir un compagnon » sur Aujourd'hui, longue de huit rangées ; les quatre titres de famille, dont le mot « Lieux » : trouve-t-elle sa place, et les titres parlent-ils ?
+- [ ] Noms et descriptions (`catalogue.ts`) lus par un lecteur d'écran : se comprennent-ils sans voir le dessin ?
+- [ ] La rosace : qui avait l'anneau (n° 3) voit maintenant des perles, conformément à ton choix du 2026-12-13 : à confirmer à l'écran.
+- [ ] Le poids de l'app patient mesuré en S2 : 865,83 Ko brut / 149,00 Ko gzip (avant : 395,59 / 106,65 ; seuil d'arrêt du plan : 1 000 Ko). Acceptable, ou à alléger (nombres non arrondis de la source, `1.7600000000000002`, en cause pour une part) ?
+- [ ] Contrôle d'écran N1 non joué en S2 (pas de navigateur intégré) : `/patient/` à 360 px, compagnon en tête, carte du niveau, écran « Changer de compagnon » (24 options) ; aucune erreur console, dessins présents (stade 1 compris), mouvement visible en tête et immobile dans la grille, aucun débordement horizontal.
+
 ## P12 — Ouverture, Mon parcours, favoris, illustrations, dossiers neufs (2026-12-13)
 
 À l'écran : la présentation de première ouverture (appareil neuf), Aujourd'hui (carte « Pour bien commencer »), Mon parcours (racine, « Mes premiers pas »), « Noter une cigarette », « Mon carnet de suivi », Mes outils (étoile, « Mes favoris », mode envie), Comprendre → « Les fiches », le protocole, les sept dossiers. N1 joué à 375 × 812 et 360 × 640 (bilan de `plans/P12/S18.md`). Les textes neufs sont marqués `à revalider (Thibault)` dans le code.
@@ -76,7 +93,6 @@
 
 À l'écran : Aujourd'hui (carte « Nouveau niveau » au niveau 6 et suivants : « Choisissez un détail », puis « Détail choisi : … » ; au niveau 14, la phrase d'épuisement) ; Mon parcours (carte du niveau, choix des détails dus, chiffres affichés ou masqués). N1 joué à 360 et 320 px (bilan de `plans/P10/S4.md`). Textes : `src/patient/monCompagnon/textes.ts`.
 
-- [ ] Un compagnon à huit détails, en tête d'Aujourd'hui (96 px) et dans Mon parcours (64 px) : chargé, ou encore lisible ? (Recouvrements consignés au bloc P10/S3 ci-dessous.)
 - [ ] Le trio dans la carte d'annonce (trois options d'environ 64 px, sous-titrées « Couleur », « Accessoire », « Décor », sur fond vert) : trop discret, ou à sa place ?
 - [ ] « Choisissez un détail » dans Mon parcours, sous le compagnon, points masqués : la carte reste-t-elle sobre (réglage, « Changer de compagnon », puis le trio) ?
 - [ ] Le ton du message d'épuisement « Il n'y a plus de détail à choisir pour ce compagnon : il reste tel qu'il est. », dit en gras dans l'annonce du niveau 14, ou dans Mon parcours sous « Détail choisi » quand le huitième y est choisi.
@@ -89,24 +105,17 @@
 - [ ] Aujourd'hui avec le compagnon en tête (environ 96 px, sous les deux gestes) : sobre, ou en concurrence avec les gestes ? À 320 px, les deux gestes restent dans le premier écran (bas des gestes à 241 px sur 700).
 - [ ] La carte « Choisir un compagnon » sur un accueil déjà chargé (sous les repères, une annonce et la carte de suivi, au-dessus du point du jour) : trouve-t-elle sa place ?
 - [ ] La phrase de l'écran « Changer de compagnon », écrite sans chiffre pour rester vraie points masqués : « Celui que vous choisissez arrive au même stade que celui-ci. Rien ne se perd : si vous revenez à celui-ci, il revient tel quel, avec ses détails. » (la maquette disait « au niveau 3, comme celui-ci »).
-- [ ] Les recouvrements constatés, les six compagnons au stade 5 avec leurs huit détails (en tête à 96 px et dans les options à 64 px ; rien ne sort de la boîte de l'option) — retouche de dessin ou tel quel ?
-  - être vivant (les deux) : la bandoulière de la sacoche (3) passe sur l'écharpe (2) ;
-  - plante (les deux) : la coccinelle (6) est posée sur la barrière de gauche (8) et les cailloux (4) ; le jeune arbre : le papillon (3) et le soleil (7) touchent le feuillage ; le dessin dépasse de 0,5 unité sur 64 à droite (barrière), invisible ;
-  - forme (les deux) : la petite lune (2) chevauche le cadre rond (7) ; les vagues (8) recouvrent la ligne de collines (4) et le bas du cadre ; l'anneau (3) traverse la forme et le cadre ; la constellation : le grand éclat (6) couvre un de ses points.
 
 ## P9 — Choix de maquette du compagnon (2026-12-12)
 
 Les neuf choix sont tranchés par Thibault (`docs/decisions/2026-12-12-app-patient-compagnon-choix-de-la-maquette.md`) ; ce bloc porte le jugement à rendre sur la maquette republiée, pas les choix. La vague 2 de P8 n'est pas validée par ce bloc.
 
-- [ ] Style des dessins (aplats doux à deux ou trois teintes) : les trois familles se lisent-elles à un mètre, et deux compagnons par famille se distinguent-ils vraiment ?
 - [ ] Croissance (même taille, forme qui change) : d'un stade au suivant, la progression se voit-elle sans que le compagnon paraisse grandir ou rétrécir ?
-- [ ] Catalogue de huit détails par famille : chaque détail est-il assez différent pour un vrai choix, sans rien de précieux ni d'enfantin ?
 - [ ] Carte « Plus tard » sur Aujourd'hui : la carte est-elle facile à écarter, et « Plus tard » range-t-il bien le choix dans Mon parcours ?
 - [ ] Place en tête, sous les deux gestes : le compagnon ne fait-il pas concurrence aux gestes ?
 - [ ] Annonce de niveau dans la carte existante : sobre, ou trop discrète pour être remarquée ?
 - [ ] Mon parcours, chiffres masqués : le compagnon sans chiffre se lit-il comme un progrès, ou comme un vide ?
 - [ ] Niveau qui monte sans rien débloquer, et l'écran le dit : le message est-il clair et sans reproche ?
-- [ ] Animations passives, une par famille (l'être vivant respire et se balance à peine, la plante ondule depuis le pied de sa tige, la forme pulse) : rassurantes, ou distrayantes ? Le sol et les racines de la plante restent-ils bien fixes ? Tout s'arrête-t-il avec la préférence système « réduire les animations » ? (Le contrôle visuel de l'Artifact publié n'a pas pu être fait par la session : il reste à ton œil.)
 
 ## P2 — Socle de l'app patient (2026-12-09)
 

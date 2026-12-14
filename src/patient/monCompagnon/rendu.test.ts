@@ -14,7 +14,12 @@ import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
+import { COMPAGNONS, FAMILLES, IDS_COMPAGNONS, type Famille, type IdCompagnon } from './catalogue';
+import { TITRES_FAMILLES } from './ChoixCompagnon';
+import mouvements from './dessins/mouvements.module.css';
+import ChoixDetail from './ChoixDetail';
 import EcranCompagnon from './EcranCompagnon';
+import { detailsProposes, STADE_MAX } from './regles';
 import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from './etat';
 
 const JOUR = new Date(2026, 11, 11, 10, 0);
@@ -105,6 +110,39 @@ const IMAGE = 'aria-label="Votre compagnon';
 /** Un chiffre de niveau ou de stade, texte ou attribut, quelle que soit la casse. */
 const CHIFFRE_NIVEAU = /niveau\s*\d|stade\s*\d/i;
 
+/** Les classes de chaque dessin de compagnon du rendu (un `<svg>` qui porte `data-id`), dans l'ordre. */
+function classesDesDessins(html: string): string[][] {
+  return [...html.matchAll(/<svg\b[^>]*\sclass="([^"]*)"[^>]*\sdata-id="/g)].map((m) => m[1].split(/\s+/));
+}
+
+/** Un groupe de la grille de choix : son titre (celui qui le nomme) et les dessins qu'il contient, dans l'ordre. */
+interface GroupeRendu {
+  titre: string;
+  ids: string[];
+  pressed: number;
+}
+
+/**
+ * Les groupes nommés d'un rendu (`role="group"` + `aria-labelledby` vers le titre). L'appartenance
+ * d'une option à son groupe se lit dans la tranche du rendu qui suit son titre, jusqu'au groupe suivant.
+ */
+function groupes(html: string): GroupeRendu[] {
+  const debuts = [...html.matchAll(/role="group" aria-labelledby="([^"]+)"[^>]*><span id="\1"[^>]*>([^<]*)<\/span>/g)];
+  return debuts.map((m, i) => {
+    const tranche = html.slice(m.index, debuts[i + 1]?.index ?? html.length);
+    return {
+      titre: m[2],
+      ids: [...tranche.matchAll(/data-id="([\w-]+)"/g)].map((x) => x[1]),
+      pressed: (tranche.match(/aria-pressed="/g) ?? []).length,
+    };
+  });
+}
+
+/** Les ids du catalogue d'une famille, dans l'ordre. */
+function idsDeLaFamille(famille: Famille): IdCompagnon[] {
+  return COMPAGNONS.filter((c) => c.famille === famille).map((c) => c.id);
+}
+
 afterEach(() => {
   vi.useRealTimers();
   delete (globalThis as { localStorage?: unknown }).localStorage;
@@ -159,19 +197,30 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
     expect(html).toContain('Plus tard');
   });
 
-  it('six options, une colonne par famille, au stade atteint, immobiles, sans libellé chiffré', () => {
+  it('vingt-quatre options, rangées en quatre groupes nommés de six, au stade atteint, immobiles, sans libellé chiffré', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, null);
     const carte = accueil().match(CARTE)![0];
-    expect(carte.match(/aria-pressed="false"/g)).toHaveLength(6);
-    expect(carte.match(/data-stade="3"/g)).toHaveLength(6);
-    expect(carte).toContain('aria-hidden="true"><span>Être vivant</span><span>Plante</span><span>Forme</span>');
-    // Ordre : les trois premiers compagnons, puis les trois seconds.
-    const ordre = [...carte.matchAll(/data-famille="(\w+)" data-variante="(\d)"/g)].map((m) => `${m[1]}-${m[2]}`);
-    expect(ordre).toEqual(['vivant-1', 'plante-1', 'abstrait-1', 'vivant-2', 'plante-2', 'abstrait-2']);
-    expect(carte).not.toMatch(/anime/i);
+    expect(carte.match(/aria-pressed="false"/g)).toHaveLength(24);
+    expect(carte.match(/data-stade="3"/g)).toHaveLength(24);
+    // Ordre global : celui du catalogue, par famille puis par rang.
+    const ordre = [...carte.matchAll(/data-id="([\w-]+)"/g)].map((m) => m[1]);
+    expect(ordre).toEqual([...IDS_COMPAGNONS]);
+    // Rangement : chaque option est dans le groupe de SA famille, pas seulement comptée au total.
+    const g = groupes(carte);
+    expect(g.map((x) => x.titre)).toEqual(FAMILLES.map((f) => TITRES_FAMILLES[f]));
+    expect(g.map((x) => x.titre)).toEqual(['Êtres vivants', 'Plantes', 'Formes', 'Lieux']);
+    FAMILLES.forEach((famille, i) => {
+      expect(g[i].ids, TITRES_FAMILLES[famille]).toEqual(idsDeLaFamille(famille));
+      expect(g[i].ids).toHaveLength(6);
+      expect(g[i].pressed).toBe(6);
+    });
+    const classes = classesDesDessins(carte);
+    expect(classes).toHaveLength(24);
+    for (const c of classes) expect(c).not.toContain(mouvements.anime);
     expect(carte).not.toMatch(CHIFFRE_NIVEAU);
     expect(carte).toContain('aria-label="un oiseau"');
+    expect(carte).toContain('aria-label="un voilier"');
   });
 });
 
@@ -187,7 +236,9 @@ describe('Aujourd\'hui — le compagnon en tête', () => {
     expect(image).toBeLessThan(html.indexOf('13 jours'));
     expect(image).toBeLessThan(html.indexOf('Choisir mes repères'));
     expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
-    expect(html).toMatch(/class="[^"]*animePlante[^"]*"/);
+    expect(html).toContain('data-id="plante-1" data-famille="plante"');
+    expect(classesDesDessins(html)).toHaveLength(1);
+    expect(classesDesDessins(html)[0]).toContain(mouvements.anime);
     expect(html).not.toContain('data-carte-compagnon');
   });
 
@@ -195,7 +246,7 @@ describe('Aujourd\'hui — le compagnon en tête', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'vivant-1', details: { 'vivant-1': [1, 2], 'plante-1': [4] } }));
     const html = accueil();
-    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe"');
+    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe rayée"');
   });
 });
 
@@ -229,7 +280,7 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
     simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'vivant-2' }));
     const ecrans = { accueil: accueil(), parcours: parcours(), sousEcran: sousEcran() };
     for (const [nom, html] of Object.entries(ecrans)) {
-      expect(html, nom).toContain('data-famille="vivant" data-variante="2"');
+      expect(html, nom).toContain('data-id="vivant-2" data-famille="vivant"');
       expect(html, nom).not.toMatch(CHIFFRE_NIVEAU);
     }
     expect(ecrans.accueil).toContain(IMAGE);
@@ -240,14 +291,15 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
 });
 
 describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', () => {
-  it('sans compagnon : « Choisir mon compagnon », six options, aucune marque « le vôtre »', () => {
+  it('sans compagnon : « Choisir mon compagnon », vingt-quatre options, aucune marque « le vôtre »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ plusTard: true }));
     const html = sousEcran();
     expect(html).toContain('<h1');
     expect(html).toContain('Choisir mon compagnon');
-    expect(html.match(/aria-pressed="false"/g)).toHaveLength(6);
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(24);
     expect(html).not.toContain('le vôtre');
+    expect(groupes(html).map((x) => x.titre)).toEqual(['Êtres vivants', 'Plantes', 'Formes', 'Lieux']);
   });
 
   it('avec un compagnon : « Changer de compagnon », la phrase sans chiffre, « le vôtre » sous lui seul, chacun avec ses détails', () => {
@@ -257,11 +309,61 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
     expect(html).toContain('Changer de compagnon');
     expect(html).toContain('Celui que vous choisissez arrive au même stade que celui-ci.');
     expect(html.match(/le vôtre/g)).toHaveLength(1);
-    const option = html.slice(html.indexOf('data-famille="abstrait" data-variante="1"'));
+    const option = html.slice(html.indexOf('data-id="abstrait-1"'));
     expect(option.indexOf('le vôtre')).toBeLessThan(option.indexOf('<button'));
+    // « le vôtre » est dans le groupe de la famille du compagnon actuel, et seulement là.
+    const familleActuelle = FAMILLES.indexOf('abstrait');
+    const g = groupes(html);
+    expect(g).toHaveLength(4);
+    const marques = html.split('role="group"').slice(1).map((tranche) => (tranche.match(/le vôtre/g) ?? []).length);
+    expect(marques).toEqual(FAMILLES.map((_, i) => (i === familleActuelle ? 1 : 0)));
+    // Chaque groupe reste rangé par famille avec cet état-là aussi, tous les boutons à l'état non pressé.
+    FAMILLES.forEach((famille, i) => expect(g[i].ids).toEqual(idsDeLaFamille(famille)));
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(24);
+    expect(html).not.toContain('aria-pressed="true"');
     // Une option n'est pas (encore) « votre compagnon » : son libellé dit le compagnon et ses détails.
-    expect(html).toContain('aria-label="une pousse, un ruban noué"');
+    expect(html).toContain('aria-label="une pousse fleurie, un ruban noué"');
     expect(html).not.toContain(IMAGE);
+    expect(html).not.toMatch(CHIFFRE_NIVEAU);
+  });
+});
+
+describe('Un lieu — en tête d\'Aujourd\'hui, dans Mon parcours, et le choix d\'un détail', () => {
+  it('en tête d\'Aujourd\'hui : le lieu choisi, animé, au stade 3, un seul dessin, sans chiffre de niveau', () => {
+    aujourdhui();
+    simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'lieu-1' }));
+    const html = accueil();
+    expect(html).toContain('data-id="lieu-1" data-famille="lieu"');
+    expect(html).toContain('aria-label="Votre compagnon, un phare"');
+    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
+    const classes = classesDesDessins(html);
+    expect(classes).toHaveLength(1);
+    expect(classes[0]).toContain(mouvements.anime);
+    expect(html).not.toContain('data-carte-compagnon');
+  });
+
+  it('dans Mon parcours : le lieu dans la carte du niveau, points masqués compris, sans chiffre de niveau', () => {
+    aujourdhui();
+    simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'lieu-6' }));
+    const html = parcours();
+    expect(html).toContain('data-id="lieu-6" data-famille="lieu"');
+    expect(html).toContain('aria-label="Votre compagnon, un voilier"');
+    expect(html).toContain('Changer de compagnon');
+    expect(html).not.toMatch(CHIFFRE_NIVEAU);
+  });
+
+  it('le choix d\'un détail pour un lieu : trois options sous-titrées de leur sorte, le lieu au stade 5, immobile', () => {
+    const proposes = detailsProposes(6, []);
+    const html = renderToStaticMarkup(createElement(ChoixDetail, { id: 'lieu-3', choisis: [], proposes, onChoisir: rien }));
+    expect(proposes).toHaveLength(3);
+    expect(html.match(/<button\b/g)).toHaveLength(3);
+    // Trois sous-titres, un par sorte, dans l'ordre proposé.
+    const sousTitres = [...html.matchAll(/<span class="[^"]*sorte[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]);
+    expect(sousTitres).toEqual(['Couleur', 'Accessoire', 'Décor']);
+    expect(html.match(new RegExp(`data-id="lieu-3" data-famille="lieu" data-stade="${STADE_MAX}"`, 'g'))).toHaveLength(3);
+    for (const c of classesDesDessins(html)) expect(c).not.toContain(mouvements.anime);
+    // Un détail est posé dans chaque option : le libellé de l'option dit « un pont » et son détail.
+    expect(html.match(/aria-label="un pont, /g)).toHaveLength(3);
     expect(html).not.toMatch(CHIFFRE_NIVEAU);
   });
 });

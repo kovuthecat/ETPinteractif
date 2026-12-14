@@ -21,7 +21,9 @@ interface ChoixDetailProps {
  * Le choix d'un détail (planche 7), seul composant de choix, partagé par la carte d'annonce de
  * niveau et la carte du niveau de Mon parcours : « Choisissez un détail », puis une option par
  * détail proposé — le compagnon au stade 5, avec ses détails déjà choisis et celui-ci posé,
- * immobile, sous-titré de sa sorte (« Couleur », « Accessoire », « Décor »). Toucher une option
+ * immobile, sous-titré de sa sorte (« Couleur », « Accessoire », « Décor ») ; pour une couleur,
+ * c'est le compagnon recoloré qui se montre, pas une pastille. Le dessin déborde parfois de sa case
+ * (décors derrière la forme) : aucune case ne rogne (`overflow` visible). Toucher une option
  * choisit, sans étape de validation. Aucun chiffre de niveau, texte ou attribut.
  */
 export default function ChoixDetail({ id, choisis, proposes, onChoisir }: ChoixDetailProps) {

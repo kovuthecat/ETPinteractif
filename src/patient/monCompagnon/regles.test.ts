@@ -1,12 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   COMPAGNONS,
-  DESCRIPTIONS_DETAILS,
+  FAMILLES,
+  IDS_COMPAGNONS,
   NOMBRE_DETAILS,
   SORTE_DETAIL,
+  descriptionCompagnon,
+  descriptionDetail,
   descriptionImage,
+  rangDansSorte,
+  sorteDuDetail,
   type IdCompagnon,
 } from './catalogue';
+import { DESSINS } from './dessins/pariteMaquette';
 import { choisirCompagnon, choisirDetail, etatCompagnonVide, marquerEpuisementDit, reporterChoix, type EtatCompagnon } from './etat';
 import {
   annonceCompagnon,
@@ -29,25 +35,91 @@ function choisirTous(etat: EtatCompagnon, id: IdCompagnon, numeros: number[], ni
 }
 
 describe('catalogue', () => {
-  it('six compagnons, deux par famille ; huit détails par famille : couleur 1 et 5, accessoire 2, 3, 6, décor 4, 7, 8', () => {
-    expect(COMPAGNONS.map((c) => c.id)).toEqual(['vivant-1', 'plante-1', 'abstrait-1', 'vivant-2', 'plante-2', 'abstrait-2']);
+  it('vingt-quatre compagnons, uniques, six par famille, rangés par famille puis par rang', () => {
+    expect(FAMILLES).toEqual(['vivant', 'plante', 'abstrait', 'lieu']);
+    expect(IDS_COMPAGNONS).toHaveLength(24);
+    expect(new Set(IDS_COMPAGNONS).size).toBe(24);
+    expect(IDS_COMPAGNONS).toEqual(FAMILLES.flatMap((f) => [1, 2, 3, 4, 5, 6].map((v) => `${f}-${v}`)));
+    for (const f of FAMILLES) expect(COMPAGNONS.filter((c) => c.famille === f).map((c) => c.variante), f).toEqual([1, 2, 3, 4, 5, 6]);
+    for (const c of COMPAGNONS) expect(c.id).toBe(`${c.famille}-${c.variante}`);
+  });
+
+  it('les six ids d\'avant le 2026-12-13 sont toujours là (aucune migration)', () => {
+    for (const id of ['vivant-1', 'vivant-2', 'plante-1', 'plante-2', 'abstrait-1', 'abstrait-2']) expect(IDS_COMPAGNONS).toContain(id);
+  });
+
+  it('huit détails par compagnon, découpage inchangé : couleur 1 et 5, accessoire 2, 3, 6, décor 4, 7, 8', () => {
     expect(SORTE_DETAIL).toHaveLength(NOMBRE_DETAILS);
-    const numerosDeLaSorte = (s: string) => SORTE_DETAIL.flatMap((x, i) => (x === s ? [i + 1] : []));
-    expect(numerosDeLaSorte('couleur')).toEqual([1, 5]);
-    expect(numerosDeLaSorte('accessoire')).toEqual([2, 3, 6]);
-    expect(numerosDeLaSorte('decor')).toEqual([4, 7, 8]);
-    for (const descriptions of Object.values(DESCRIPTIONS_DETAILS)) expect(descriptions).toHaveLength(NOMBRE_DETAILS);
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map(sorteDuDetail)).toEqual([
+      'couleur',
+      'accessoire',
+      'accessoire',
+      'decor',
+      'couleur',
+      'accessoire',
+      'decor',
+      'decor',
+    ]);
+    expect([0, 9, 1.5, Number.NaN].map(sorteDuDetail)).toEqual([null, null, null, null]);
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map(rangDansSorte)).toEqual([0, 0, 1, 0, 1, 2, 1, 2]);
+  });
+
+  it('chaque compagnon a huit descriptions non vides, sans chiffre', () => {
+    for (const c of COMPAGNONS) {
+      for (let numero = 1; numero <= NOMBRE_DETAILS; numero++) {
+        const d = descriptionDetail(c.id, numero);
+        expect(d, `${c.id} n° ${numero}`).toBeTruthy();
+        expect(d, `${c.id} n° ${numero}`).not.toMatch(/\d/);
+      }
+      expect(descriptionDetail(c.id, 9)).toBeNull();
+      expect(descriptionDetail(c.id, 0)).toBeNull();
+    }
+  });
+
+  it('les descriptions suivent la maquette, dans son ordre : accessoires de SERIES[id], décors de DECORS[famille]', () => {
+    for (const c of COMPAGNONS) {
+      DESSINS.SERIES[c.id].forEach(([nom], rang) => {
+        const numero = [2, 3, 6][rang];
+        expect(descriptionDetail(c.id, numero), `${c.id} n° ${numero}`).toContain(nom.toLowerCase());
+      });
+      DESSINS.DECORS[c.famille].forEach(([nom], rang) => {
+        const numero = [4, 7, 8][rang];
+        expect(descriptionDetail(c.id, numero), `${c.id} n° ${numero}`).toContain(nom.toLowerCase());
+      });
+    }
+    // Ordre de la maquette sans exception (tranché le 2026-12-13) : la rosace a l'anneau au n° 2, les perles au n° 3.
+    expect(descriptionDetail('abstrait-1', 2)).toBe('un anneau');
+    expect(descriptionDetail('abstrait-1', 3)).toBe('des perles');
+  });
+
+  it('les couleurs gardent leurs descriptions ; les décors sont ceux de la famille', () => {
+    for (const c of COMPAGNONS) {
+      expect(descriptionDetail(c.id, 1)).toBe('une autre couleur');
+      expect(descriptionDetail(c.id, 5)).toBe('une seconde couleur');
+    }
+    expect(descriptionDetail('lieu-3', 7)).toBe(descriptionDetail('lieu-6', 7));
+    expect(descriptionDetail('lieu-3', 7)).not.toBe(descriptionDetail('plante-3', 7));
+  });
+
+  it('aucun nom ni aucune description n\'évoque l\'arrêt, la santé ou un statut', () => {
+    const textes = COMPAGNONS.flatMap((c) => [c.nom, descriptionCompagnon(c.id, [1, 2, 3, 4, 5, 6, 7, 8])]);
+    for (const texte of textes) {
+      for (const interdit of ['arrêt', 'arret', 'santé', 'sante', 'sevr', 'malade', 'fum']) {
+        expect(texte.toLowerCase(), texte).not.toContain(interdit);
+      }
+    }
   });
 
   it("la description lue ne contient aucun chiffre et suit l'ordre des détails", () => {
     expect(descriptionImage('vivant-1', [])).toBe('Votre compagnon, un petit être');
-    expect(descriptionImage('vivant-2', [1, 2])).toBe('Votre compagnon, un oiseau, une autre couleur, avec une écharpe');
+    expect(descriptionImage('vivant-2', [1, 2])).toBe('Votre compagnon, un oiseau, une autre couleur, avec un nœud papillon');
+    expect(descriptionImage('lieu-4', [4, 6, 5])).toBe('Votre compagnon, une île, des nuages, un parasol, une seconde couleur');
     for (const c of COMPAGNONS) {
       const toutes = descriptionImage(c.id, [1, 2, 3, 4, 5, 6, 7, 8]);
       expect(toutes).not.toMatch(/\d/);
     }
     // Numéro inconnu : ignoré, jamais d'exception.
-    expect(descriptionImage('plante-1', [0, 9, 3])).toBe('Votre compagnon, une pousse, un papillon');
+    expect(descriptionImage('plante-1', [0, 9, 3])).toBe('Votre compagnon, une pousse fleurie, une abeille');
   });
 });
 
@@ -238,7 +310,7 @@ describe('vue', () => {
     expect(vue.variante).toBe(2);
     expect(vue.stade).toBe(5);
     expect(vue.annonce).toBe('choixDetail');
-    expect(vue.description).toBe('Votre compagnon, un jeune arbre');
+    expect(vue.description).toBe('Votre compagnon, un arbre');
   });
 
   it("aucune règle ne lit l'heure ni le hasard : mêmes entrées, mêmes sorties", () => {
