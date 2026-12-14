@@ -9,7 +9,17 @@ import {
   NOM_COURT,
 } from '../src/patient/identite.ts'
 
-/** Icônes d'installation (générées une fois depuis public/favicon.svg, commitées dans public/patient/icons/). */
+/**
+ * Icônes d'installation : PNG tirés des sources SVG commitées à côté (public/patient/icons/),
+ * générés une fois et commités. Commandes, à la racine du dépôt (les tailles se placent avant -i :
+ * c'est le décodeur qui dessine à la bonne taille, pas un agrandissement) :
+ *   ffmpeg -width 192 -height 192 -i public/patient/icons/icone.svg -frames:v 1 public/patient/icons/icone-192.png
+ *   ffmpeg -width 512 -height 512 -i public/patient/icons/icone.svg -frames:v 1 public/patient/icons/icone-512.png
+ *   ffmpeg -width 512 -height 512 -i public/patient/icons/icone-masquable.svg -frames:v 1 public/patient/icons/icone-maskable-512.png
+ *   ffmpeg -width 180 -height 180 -i public/patient/icons/icone.svg -frames:v 1 public/patient/icons/apple-touch-icon.png
+ * (P15/S7 : ffmpeg de la machine sans librsvg, rendu par Edge sans interface à la taille exacte,
+ * dessin vectoriel jamais agrandi ; mêmes sources, mêmes tailles.)
+ */
 export const ICONES = [
   { src: `${CHEMIN_APP}icons/icone-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
   { src: `${CHEMIN_APP}icons/icone-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -17,7 +27,9 @@ export const ICONES = [
 ] as const
 
 export const URL_APPLE_TOUCH_ICON = `${CHEMIN_APP}icons/apple-touch-icon.png`
-export const URL_MANIFEST = `${CHEMIN_APP}manifest.webmanifest`
+/** Icône d'onglet propre à l'app patient (la consultation garde /favicon.svg, partagé à la racine). */
+export const URL_FAVICON = `${CHEMIN_APP}icons/favicon.svg`
+export const URL_MANIFEST =`${CHEMIN_APP}manifest.webmanifest`
 export const URL_ENTREE_HTML = `${CHEMIN_APP}index.html`
 export const URL_SW = `${CHEMIN_APP}sw.js`
 
@@ -99,7 +111,7 @@ export function listePrecache(
     URL_MANIFEST,
     ...ICONES.map((icone) => icone.src),
     URL_APPLE_TOUCH_ICON,
-    '/favicon.svg',
+    URL_FAVICON,
     ...publics,
   ]
   return [...new Set(urls)].sort()

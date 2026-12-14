@@ -1,6 +1,11 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { CHEMIN_APP, NOM_APP } from '../src/patient/identite.ts'
 import {
+  ICONES,
+  URL_APPLE_TOUCH_ICON,
+  URL_FAVICON,
   controlerPrecache,
   genererManifest,
   genererSW,
@@ -88,7 +93,13 @@ describe('listePrecache', () => {
     expect(liste).toContain('/patient/icons/icone-512.png')
     expect(liste).toContain('/patient/icons/icone-maskable-512.png')
     expect(liste).toContain('/patient/icons/apple-touch-icon.png')
-    expect(liste).toContain('/favicon.svg')
+    expect(liste).toContain('/patient/icons/favicon.svg')
+  })
+
+  it("précache le favicon de l'app patient, pas celui de la racine (partagé avec la consultation)", () => {
+    expect(URL_FAVICON).toBe('/patient/icons/favicon.svg')
+    expect(liste).toContain(URL_FAVICON)
+    expect(liste).not.toContain('/favicon.svg')
   })
 
   it('contient une police et une illustration tabac', () => {
@@ -106,8 +117,29 @@ describe('listePrecache', () => {
   it('ne contient aucun doublon', () => {
     expect(new Set(liste).size).toBe(liste.length)
     // même avec un public qui répète un fichier déjà listé
-    const avecDoublon = listePrecache(bundleFactice(), [...PUBLICS, '/favicon.svg'])
+    const avecDoublon = listePrecache(bundleFactice(), [...PUBLICS, URL_FAVICON])
     expect(new Set(avecDoublon).size).toBe(avecDoublon.length)
+  })
+})
+
+/** Largeur et hauteur lues dans l'en-tête d'un PNG (signature de 8 octets, puis IHDR : largeur, hauteur). */
+function tailleDuPng(url: string): { largeur: number; hauteur: number } {
+  const octets = readFileSync(fileURLToPath(new URL(`../public${url}`, import.meta.url)))
+  expect(octets.subarray(1, 4).toString('latin1')).toBe('PNG')
+  expect(octets.subarray(12, 16).toString('latin1')).toBe('IHDR')
+  return { largeur: octets.readUInt32BE(16), hauteur: octets.readUInt32BE(20) }
+}
+
+describe('icônes PNG', () => {
+  it('chaque icône du manifest a, dans son en-tête, la taille annoncée', () => {
+    for (const icone of ICONES) {
+      const [largeur, hauteur] = icone.sizes.split('x').map(Number)
+      expect(tailleDuPng(icone.src), icone.src).toEqual({ largeur, hauteur })
+    }
+  })
+
+  it("l'icône d'écran d'accueil iOS fait 180 x 180", () => {
+    expect(tailleDuPng(URL_APPLE_TOUCH_ICON)).toEqual({ largeur: 180, hauteur: 180 })
   })
 })
 
@@ -169,14 +201,14 @@ describe('injecterTitre', () => {
 
 describe('controlerPrecache', () => {
   const html = `<head>
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/patient/icons/favicon.svg" />
     <script type="module" crossorigin src="/assets/patient-AAA.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/ModuleCard-BBB.js">
     <link rel="stylesheet" crossorigin href="/assets/patient-AAA.css">
     <link rel="preconnect" href="https://exemple.org/x.js">
   </head>`
   const liste = [
-    '/favicon.svg',
+    '/patient/icons/favicon.svg',
     '/assets/patient-AAA.js',
     '/assets/ModuleCard-BBB.js',
     '/assets/patient-AAA.css',
