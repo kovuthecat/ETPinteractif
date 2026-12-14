@@ -47,7 +47,7 @@ plan. Hors de ce plan : L5, la recette sur un vrai téléphone, tout autre chang
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [S1](S1.md) | T1-T2 | Preuve du texte de « Jouer » : deux requêtes OpenEvidence, sources françaises | Sonnet | medium | — | — | `docs/evidence-tabac/2026-12-13-prompt-openevidence-app-patient-jouer.md` `docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-jouer-q1.md` `docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-jouer-q2.md` `docs/evidence-tabac/2026-12-13-sources-documentaires-jouer.md` | [x] 2026-12-14 |
-| [S2](S2.md) | T1 | Maquette de l'outil « Jouer » et de ses quatre jeux | Opus | high | — | — | `design/maquettes/jouer.html` `docs/patient/BRIEF.md` | [ ] |
+| [S2](S2.md) | T1 | Maquette de l'outil « Jouer » et de ses quatre jeux | Opus | high | — | — | `design/maquettes/jouer.html` `docs/patient/BRIEF.md` | [x] 2026-12-14 |
 | [S3](S3.md) | T1 | Un outil peut être réservé à l'app : la consultation l'écarte | Sonnet | high | — | — | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/features/tabac/boite-a-outils/BoiteAOutilsModule.tsx` `src/features/tabac/plan-arret/livretSections.tsx` `src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx` | [ ] |
 | [S4](S4.md) | T1 | Doc d'autorité de l'outil « Jouer » | Opus | high | — | S1, S2 | `docs/patient/L3-jouer.md` | [ ] |
 | [S5](S5.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4 | `docs/patient/L3-jouer.md` `docs/patient/BRIEF.md` | [ ] |

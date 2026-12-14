@@ -528,6 +528,9 @@ réponses sont dans « Forme arrêtée », pas ici) :
 6. *Mouvement réduit* — des images fixes et les phrases · très lent, sans éléments qui passent.
 7. *L'œil* — le ciel nuageux évoque-t-il la fumée ?
 
+Maquette du plan P13 (outil « Jouer ») : https://claude.ai/artifact/8nzPaUYsNa9mFyzacPcQH3 · source
+`design/maquettes/jouer.html` · choix de Thibault : pas encore faits.
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si

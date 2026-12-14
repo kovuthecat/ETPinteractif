@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P13/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "94890cc1cc8001cceb7508611ffd713d94c3c04d900eed366ca044a24c2e512c",
+  "nonSuivis": [
+    "design/maquettes/jouer.html"
+  ],
+  "date": "2026-12-14T12:30:38.645Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13044
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 10478
+    }
+  ]
+}

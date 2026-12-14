@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'outil « Jouer » et ses quatre jeux : maquette</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient autour du tabac, nommée Sans filtre : l'outil « Jouer », qui ouvre quatre petits jeux sans mots ni score (Dessin en miroir, Relier d'un trait, Tuiles à pivoter, Emboîter). Sept planches : la carte et l'écran de choix, chacun des quatre jeux, la fin d'une partie, le repère des trois minutes. Chaque jeu est dessiné dans le cadre réel d'un outil de l'app, à 360 × 640, avec la hauteur jouable mesurée sous le téléphone. On coche une variante par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de planches ; dans chaque planche, les variantes côte à côte dans des
+   cadres de téléphone qui reprennent les jetons réels de l'app (src/styles/tokens.css).
+   Squelette repris de design/maquettes/premier-lancement.html (cadre d'en-tête, planches,
+   « Pourquoi », sous-questions, remarques, « Mes choix »). Le cadre d'un outil reprend les mesures
+   de l'app, relevées le 2026-12-14 dans le navigateur à 360 × 640 et 375 × 812
+   (src/patient/situations/PatientSituations.module.css, .barreOutil, .piedOutil, .cadreOutil ;
+   src/patient/espaces/BarreOnglets.module.css) : barre du haut 57 px, 16 px d'écart, pied fixe de
+   154 px depuis le bas de l'écran, barre des onglets par-dessus (68 px à 360 de large, 57 px à 375).
+   Police : pile système, rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort: oklch(58% 0.09 145);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1280px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 74ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre li { margin-top: 4px; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+.planche { background: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; }
+.variante { flex: 1 1 380px; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid oklch(88% 0.012 230); border-radius: 14px; cursor: pointer; }
+.variante.texte { flex-basis: 300px; }
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.reco.vide { visibility: hidden; }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 76ch; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.paire { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.ecrans { display: flex; flex-wrap: wrap; gap: 20px; }
+.ecrans .paire { flex: 0 1 372px; max-width: 100%; }
+.ecrans .paire.grande { flex-basis: 387px; }
+.commun { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px dashed oklch(85% 0.012 230); border-radius: 14px; }
+.commun > p { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 76ch; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: oklch(98% 0.01 80); border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.ecrit { display: flex; flex-direction: column; gap: 6px; background: var(--vigilance-soft); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.ecrit b { color: var(--vigilance-strong); }
+.table-rm { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.table-rm th, .table-rm td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid oklch(88% 0.012 230); }
+.table-rm th { font-weight: 700; width: 30%; }
+
+/* La mention des textes neufs : toujours visible, jamais seule couleur. */
+mark.prov, .pv::after, .pvt::after { background: var(--vigilance-soft); color: var(--vigilance-strong); font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 5px; white-space: nowrap; font-style: normal; letter-spacing: 0; text-transform: none; font-family: var(--font-body); }
+.pv::after { content: 'texte provisoire'; margin-left: 5px; display: inline-block; line-height: 1.5; vertical-align: 1px; }
+/* Sur un bouton serré, la mention se pose sur son coin au lieu de l'élargir. */
+.pvt { position: relative; }
+.pvt::after { content: 'texte provisoire'; position: absolute; top: -9px; right: -2px; line-height: 1.45; background: oklch(95% 0.05 85); box-shadow: 0 0 0 1px oklch(65% 0.13 80 / 0.35); }
+.exemple { font-size: 11px; font-weight: 700; color: var(--soft); border: 1px dashed var(--soft); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+
+/* --- cadre de téléphone : 360 × 640 (ou 375 × 812), l'app elle-même --- */
+.tel { position: relative; width: 100%; max-width: 372px; height: 652px; margin: 0 auto; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.5; cursor: auto; }
+.tel.grand { max-width: 387px; height: 824px; }
+.tel.extrait { height: auto; border-radius: 18px; }
+.barre-outil { flex: none; height: 57px; display: flex; align-items: center; gap: 8px; padding: 6px 4px 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.barre-outil .retour { flex: none; min-height: 44px; display: flex; align-items: center; gap: 2px; font-weight: 600; color: var(--nav); white-space: nowrap; padding-right: 8px; }
+.barre-outil h4 { flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etoile { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--vigilance-strong); }
+.etoile svg { width: 24px; height: 24px; }
+.zone { position: relative; flex: 1 1 auto; min-height: 0; padding: 16px 16px 0; overflow: hidden; }
+.zone-contenu { display: flex; flex-direction: column; gap: 12px; }
+.limite { position: absolute; left: 6px; right: 6px; height: 0; border-top: 1.5px dashed var(--vigilance); z-index: 2; pointer-events: none; }
+.limite span { position: absolute; right: 0; top: -17px; font-size: 10.5px; font-weight: 700; color: var(--vigilance-strong); background: var(--bg); padding: 0 4px; border-radius: 4px; white-space: nowrap; }
+.pied-outil { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 154px; display: flex; flex-direction: column; gap: 4px; padding: 10px 16px 0; background: var(--surface); border-top: 1px solid var(--line); }
+.pied-outil .btn { align-self: stretch; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px; }
+.pied-outil p { font-size: 14px; line-height: 21px; text-align: center; color: var(--soft); }
+.onglets { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 68px; display: flex; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(60, 40, 20, 0.06); }
+.tel.grand .onglets { height: 57px; }
+.onglets span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; font-size: 13px; line-height: 1.2; text-align: center; color: var(--soft); }
+.onglets span::before { content: ''; width: 20px; height: 20px; border-radius: 6px; background: currentColor; opacity: 0.22; flex: none; }
+.onglets span.actif { color: var(--nav); font-weight: 700; }
+.onglets span.actif::before { opacity: 0.85; }
+.mesure { font-size: 13px; color: oklch(34% 0.03 240); background: oklch(95% 0.012 230); border-radius: 10px; padding: 6px 10px; }
+.mesure b { color: var(--ink); }
+.mesure.trop { background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.tel .ecran { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; height: 572px; overflow: hidden; }
+.tel.extrait .ecran { height: auto; padding-bottom: 14px; }
+
+/* --- éléments de l'app dans les cadres --- */
+.btn { align-self: flex-start; font-size: 15px; font-weight: 700; padding: 11px 18px; border-radius: 999px; background: var(--nav); color: #fff; text-align: center; line-height: 1.4; }
+.btn.contour { background: var(--surface); color: var(--nav); box-shadow: inset 0 0 0 1.5px var(--nav); }
+.btn.large { align-self: stretch; }
+.lien { font-size: 15px; font-weight: 600; color: var(--nav); }
+.t-retour { font-size: 15px; color: var(--nav); font-weight: 600; }
+.retours { display: flex; gap: 8px; }
+.retours span { font-size: 15px; font-weight: 600; color: var(--nav); padding: 8px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.t-situ { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.serif { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--soft); }
+.petit { font-size: 14px; color: var(--soft); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.carte-outil { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.carte-outil .tete { display: flex; gap: 8px; align-items: flex-start; }
+.carte-outil .tete .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.carte-outil .titre-carte { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.3; }
+.carte-outil .preuve { font-size: 13px; font-weight: 600; color: var(--soft); }
+.carte-outil .principe { font-size: 15.5px; line-height: 1.55; }
+.vignette-carte { width: 64px; height: 64px; flex: none; border-radius: 10px; overflow: hidden; background: var(--nav-soft); }
+.vignette-carte svg { display: block; width: 100%; height: 100%; }
+.autre { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 600; font-size: 16px; }
+.chev { color: var(--soft); font-weight: 700; }
+.carte-pv { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.carte-pv h4 { font-size: 18px; }
+.outil-ligne { background: var(--nav-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; }
+.outil-ligne b { font-size: 16px; }
+.outil-ligne span { font-size: 15px; color: var(--soft); }
+
+/* --- l'écran de choix --- */
+.choix-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.choix-tete h5 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.liste-jeux { display: flex; flex-direction: column; gap: 6px; }
+.ligne-jeu { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 10px 6px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.ligne-jeu .apercu { width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: var(--bg); }
+.ligne-jeu .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ligne-jeu b { font-size: 16px; line-height: 1.3; }
+.ligne-jeu .txt span { font-size: 14px; line-height: 1.3; color: var(--soft); }
+.grille-jeux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vignette-jeu { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.vignette-jeu .apercu { width: 100px; height: 100px; border-radius: 10px; overflow: hidden; background: var(--bg); }
+.vignette-jeu b { font-size: 15.5px; line-height: 1.3; text-align: center; }
+.apercu svg { display: block; width: 100%; height: 100%; }
+
+/* --- les jeux --- */
+.plateau { display: block; width: 100%; height: auto; margin: 0 auto; touch-action: none; }
+.plateau.dessin { max-width: 280px; }
+.plateau.relier, .plateau.tuiles { max-width: 300px; }
+.plateau.emboiter { max-width: 328px; }
+.rangee { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.pastilles { display: flex; gap: 8px; }
+.pastille { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.pastille i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.pastille.choisie { box-shadow: inset 0 0 0 3px var(--ink); }
+.btn.outil { align-self: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; }
+.btn.outil svg { width: 18px; height: 18px; }
+.pas-garde { font-size: 14px; line-height: 21px; color: var(--soft); text-align: center; }
+.fin-rangee { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.fin-mot { font-size: 17px; font-weight: 600; }
+.repere { height: 5px; border-radius: 3px; background: oklch(90% 0.02 75); overflow: hidden; flex: none; }
+.repere i { display: block; height: 100%; background: var(--nav); border-radius: 3px; }
+.trois-min { position: absolute; left: 16px; right: 16px; bottom: 166px; z-index: 2; padding: 10px 14px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 6px rgba(20, 30, 50, 0.16); font-size: 15px; line-height: 1.4; }
+.pouce { position: absolute; width: 840px; height: 840px; right: -420px; bottom: -420px; border-radius: 50%; background: oklch(58% 0.09 145 / 0.10); border: 2px dashed oklch(58% 0.09 145 / 0.65); pointer-events: none; z-index: 5; }
+.pouce-mot { position: absolute; right: 10px; top: 236px; z-index: 6; font-size: 11px; font-weight: 700; color: var(--confort-strong); background: rgba(255, 255, 255, 0.9); padding: 1px 6px; border-radius: 5px; pointer-events: none; }
+.vivant .tuile-rot { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.22s ease; }
+.vivant .bande { transition: stroke 0.6s ease; }
+.vivant.reduit .tuile-rot, .vivant.reduit .bande { transition: none; }
+.vivant .tuile { cursor: pointer; }
+.demo-bascule { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.demo-bascule input { width: 22px; height: 22px; accent-color: var(--nav); }
+
+/* --- bilan --- */
+.bilan { background: var(--ink); color: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.bilan p { color: oklch(88% 0.02 240); max-width: 70ch; }
+.bilan textarea { background: oklch(30% 0.03 240); color: #fff; border-color: oklch(42% 0.03 240); min-height: 320px; font-size: 14px; }
+.bilan button { align-self: flex-start; font: inherit; font-weight: 700; font-size: 17px; padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+#etat { font-size: 14.5px; min-height: 1.5em; }
+@media (max-width: 480px) {
+  main { padding: 24px 12px 48px; }
+  .planche, .bilan { padding: 20px 12px; }
+  .variante, .commun, .sous-question { padding: 10px; }
+  h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Pictogrammes, écrits une fois, recopiés par le script là où un élément porte data-ill="<nom>". -->
+<template id="t-etoile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></template>
+<template id="t-gomme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5 13.5 6l5 5L11 18.5H6.5z M9 10.5l5 5 M6.5 18.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></template>
+<template id="t-vignette-carte"><svg viewBox="0 0 64 64" role="img" aria-label="Esquisse fixe de l'illustration de la carte : quatre petits motifs, un par jeu."><rect width="64" height="64" fill="oklch(48% 0.08 230 / 0.12)"/><g fill="none" stroke="oklch(48% 0.08 230)" stroke-width="3" stroke-linecap="round"><path d="M10 22 q6 -10 12 0 M10 12 q6 10 12 0"/><path d="M38 12 h14 v6 h-14 v6 h14"/><path d="M10 52 a8 8 0 0 1 8 -8 M22 44 v8"/></g><g fill="oklch(58% 0.09 145)"><rect x="38" y="38" width="7" height="7" rx="2"/><rect x="46" y="38" width="7" height="7" rx="2"/><rect x="46" y="46" width="7" height="7" rx="2"/></g></svg></template>
+
+<main>
+  <header class="intro">
+    <span class="num">App patient « Sans filtre » · plan P13, l'outil « Jouer »</span>
+    <h1>L'outil « Jouer » et ses quatre jeux : sept choix de forme</h1>
+    <p class="lede">Une carte « Jouer » dans Mes outils ouvre le choix entre quatre petits jeux sans mots : Dessin en miroir, Relier d'un trait, Tuiles à pivoter, Emboîter. Ces planches montrent l'allure de chacun dans l'app, à la taille d'un téléphone, et ce qui se passe quand une grille est finie. Les mots de l'outil s'écrivent en même temps, à part.</p>
+    <p>Cochez une variante par question. Ma recommandation est déjà cochée, avec sa raison et son revers. Ajoutez vos remarques, puis copiez vos choix en bas de page pour les coller dans la conversation. Les jeux sont des dessins fixes : la page décide de leur allure, pas de leur mécanique — un seul cadre bouge, celui de la planche 7, pour juger « réduire les animations ».</p>
+    <div class="cadre">
+      Ce qui est tenu pour acquis dans toutes les variantes (vos choix du 13 décembre, la décision <code>docs/decisions/2026-12-13-app-patient-mini-jeux-envie.md</code>) :
+      <ul>
+        <li><b>un seul outil « Jouer », une seule carte</b>, proposée sous toutes les situations et en pleine envie, comme le « 4D » ; aucune trace dans la consultation ;</li>
+        <li><b>quatre jeux</b> : Dessin en miroir, Relier d'un trait, Tuiles à pivoter, Emboîter ;</li>
+        <li><b>aucune défaite, aucun score, aucun record, aucun « perdu »</b> ; ni chrono ni chute : aucune variante n'en dessine ;</li>
+        <li><b>une main, sans son, sans lecture pendant le jeu</b> ; trois minutes proposées, jamais imposées ;</li>
+        <li><b>rien de neuf n'est gardé sur le téléphone</b> : chaque partie repart d'une grille neuve, rien ne reprend là où l'on s'était arrêté ;</li>
+        <li><b>le cadre est celui de tout outil</b> : le curseur d'envie avant et après (en pleine envie), « ‹ Retour » en haut, qui sort sans compter, « ✓ J'ai terminé » dans le pied fixe, qui compte. Aucun jeu n'a son propre « J'ai terminé » ;</li>
+        <li><b>des jeux originaux</b> : aucun jeu existant n'est reproduit, ni par son nom, ni par son dessin, ni par ses niveaux, ni par sa palette. Les couleurs sont celles de l'app ;</li>
+        <li><b>les textes</b> des écrans existants sont recopiés du code. <b>Tout texte neuf porte la marque <mark class="prov">texte provisoire</mark></b> : les vrais mots de l'outil passent par la preuve puis par votre relecture. Aucun ne promet l'arrêt ni une moindre consommation, aucun ne parle de « chasser l'envie » ;</li>
+        <li><b>téléphone de 360 × 640 px</b>, texte à la taille de l'app (16 px). Sous chaque écran de jeu, une ligne dit la <b>hauteur jouable</b> et la place que le jeu y prend, <b>mesurées par votre navigateur</b> : une zone de jeu ne défile pas sous le doigt, donc ce qui ne tient pas n'est pas jouable.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ LE CADRE ============ -->
+  <section class="planche" id="le-cadre">
+    <div class="planche-tete">
+      <span class="num">Avant les planches · le cadre de chaque jeu</span>
+      <h2>Combien de place reste-t-il pour jouer ?</h2>
+      <p class="contrainte">Le cadre de l'app, mesuré dans l'app elle-même : en haut la barre « ‹ Retour », le titre et l'étoile (57 px) ; 16 px d'écart ; en bas le pied « ✓ J'ai terminé » (154 px depuis le bas de l'écran, la barre des onglets posée par-dessus). Chaque planche de jeu réutilise ce cadre.</p>
+    </div>
+    <div class="ecrans">
+      <div class="paire">
+        <span class="legende">360 × 640 (le téléphone des planches)</span>
+        <div class="tel" data-outil="Jouer" data-vide="1"></div>
+        <span class="mesure"></span>
+      </div>
+      <div class="paire grande">
+        <span class="legende">375 × 812 (un iPhone récent, sans la zone sûre)</span>
+        <div class="tel grand" data-outil="Jouer" data-vide="1"></div>
+        <span class="mesure"></span>
+      </div>
+    </div>
+    <div class="ecrit">
+      <b>Ce que la mesure a trouvé, et que le code devra régler (S6) :</b>
+      <span>Entre la barre et le pied, on voit 413 px à 360 × 640. Mais le cadre réserve en bas 196 px (132 px sous l'outil, plus 64 px sous l'écran), alors que le pied n'en occupe que 154 : <b>dès qu'un jeu dépasse 371 px de haut, la page défile de quelques pixels sous le doigt</b>. Cette maquette dessine donc chaque jeu sous la ligne pointillée « sans défilement ». En code, S6 peut garder cette limite, ou réduire la réserve pour les jeux et gagner 42 px ; ce n'est pas un choix de forme, il n'est pas posé ici. Sur un iPhone à encoche ouvert en application installée, la zone sûre retire encore 34 px.</span>
+    </div>
+  </section>
+
+  <!-- ============ PLANCHE 1 ============ -->
+  <section class="planche" data-planche="1. La carte « Jouer » et l'écran de choix">
+    <div class="planche-tete">
+      <span class="num">Planche 1 · la carte et l'écran de choix</span>
+      <h2>Comment choisit-on son jeu, une fois l'outil ouvert ?</h2>
+      <p class="contrainte">La carte est une carte d'outil comme les autres ; « ▶ Démarrer » ouvre l'écran de choix, dans le cadre de l'outil ; toucher un jeu l'ouvre, dans le même cadre. L'écran de choix est le seul endroit où un mot peut dire le geste : le jeu, lui, n'en a aucun.</p>
+    </div>
+
+    <div class="commun">
+      <p><b>La carte, dans Mes outils</b> (commune aux deux variantes). Ici la situation « Envie irrépressible », la carte « Jouer » ouverte ; elle est la même sous toutes les situations et en pleine envie. Son niveau de preuve n'est pas encore écrit : « Regarder », l'outil voisin, n'en affiche aucun (votre choix du 14 décembre) ; le doc d'autorité de « Jouer » le tranchera.</p>
+      <div class="ecrans">
+        <div class="paire">
+          <span class="legende">Mes outils, une situation, la carte « Jouer »</span>
+          <div class="tel"><div class="ecran">
+            <div class="retours"><span>‹ Accueil</span><span>‹ Autre situation</span></div>
+            <h3 class="t-situ">Envie irrépressible</h3>
+            <p class="serif">Voici ce qui peut vous aider dans cette situation.</p>
+            <div class="carte-outil">
+              <div class="tete"><span class="vignette-carte" data-ill="vignette-carte"></span><div class="txt"><b class="titre-carte">Jouer</b><span class="preuve pv">Niveau de preuve : à écrire</span></div><span class="etoile" data-ill="etoile"></span></div>
+              <span class="btn large">▶ Démarrer</span>
+              <p class="principe pv">Quatre petits jeux à toucher et à regarder, sans mots ni son, pour faire autre chose pendant que l'envie est là. Vous arrêtez quand vous voulez.</p>
+              <span class="lien">Comment faire ⌄</span>
+            </div>
+            <span class="eyebrow">Autres idées pour cette situation</span>
+            <div class="autre"><span>Laisser passer la vague — les 4D</span><span class="chev">›</span></div>
+            <div class="autre"><span>Bouger 10 minutes</span><span class="chev">›</span></div>
+            <div class="autre"><span>Surfer sur l'envie</span><span class="chev">›</span></div>
+          </div><div class="onglets"><span>Aujourd'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span></div></div>
+        </div>
+        <div class="paire">
+          <span class="legende">L'accroche, là où l'app la montre : « Pour vous » (extrait)</span>
+          <div class="tel extrait"><div class="ecran">
+            <div class="carte-pv"><h4>Pour vous</h4>
+              <div class="outil-ligne"><b>Jouer</b><span class="pv">Faire autre chose pendant que l'envie est là : un petit jeu, d'une main.</span></div>
+              <div class="outil-ligne"><b>Bouger 10 minutes</b><span>L'effet anti-envie le plus rapide : le corps en mouvement.</span></div>
+            </div>
+          </div></div>
+          <p class="note">« Faire autre chose pendant que l'envie est là » est la formulation déjà validée (<code>L3-tenir-ajouts.md</code>) ; la suite de l'accroche, le principe et « Comment faire » sont provisoires.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="variantes" data-question="L'écran de choix">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="A. Quatre vignettes en grille 2 × 2">A. Quatre vignettes en grille 2 × 2</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Écran de choix, grille</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div class="choix-tete"><h5 class="pv">Choisissez un jeu</h5></div>
+            <div class="grille-jeux">
+              <div class="vignette-jeu"><span class="apercu" data-jeu="dessin" data-sym="B" data-teinte="trois" data-mini="1"></span><b>Dessin en miroir</b></div>
+              <div class="vignette-jeu"><span class="apercu" data-jeu="relier" data-n="6" data-etat="partiel" data-mini="1"></span><b>Relier d'un trait</b></div>
+              <div class="vignette-jeu"><span class="apercu" data-jeu="tuiles" data-n="4" data-etat="melange" data-mini="1"></span><b>Tuiles à pivoter</b></div>
+              <div class="vignette-jeu"><span class="apercu" data-jeu="emboiter" data-n="6" data-mini="1"></span><b>Emboîter</b></div>
+            </div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> des aperçus de 100 px, qui montrent chaque jeu en entier ; les quatre sous le pouce, sans défiler.</span>
+        <span class="note"><b>Revers :</b> le nom seul : rien ne dit le geste (tracer, tourner, poser), alors que le jeu n'a pas un mot ; une forme différente de l'écran de choix de « Regarder », qui est une liste.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="B. Une liste de quatre lignes, aperçu, nom et une ligne qui dit le geste" checked>B. Une liste de quatre lignes : aperçu, nom et une ligne qui dit le geste</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Écran de choix, liste</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div class="choix-tete"><h5 class="pv">Choisissez un jeu</h5></div>
+            <div class="liste-jeux">
+              <div class="ligne-jeu"><span class="apercu" data-jeu="dessin" data-sym="B" data-teinte="trois" data-mini="1"></span><span class="txt"><b>Dessin en miroir</b><span class="pv">Tracez : le trait se répète.</span></span><span class="chev">›</span></div>
+              <div class="ligne-jeu"><span class="apercu" data-jeu="relier" data-n="6" data-etat="partiel" data-mini="1"></span><span class="txt"><b>Relier d'un trait</b><span class="pv">Un seul trait, par toutes les cases.</span></span><span class="chev">›</span></div>
+              <div class="ligne-jeu"><span class="apercu" data-jeu="tuiles" data-n="4" data-etat="melange" data-mini="1"></span><span class="txt"><b>Tuiles à pivoter</b><span class="pv">Touchez une tuile pour la tourner.</span></span><span class="chev">›</span></div>
+              <div class="ligne-jeu"><span class="apercu" data-jeu="emboiter" data-n="6" data-mini="1"></span><span class="txt"><b>Emboîter</b><span class="pv">Posez les pièces ; une ligne pleine s'efface.</span></span><span class="chev">›</span></div>
+            </div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une ligne par jeu dit son geste une fois, avant de jouer, et nulle part ailleurs ; c'est la forme de l'écran de choix de « Regarder » : deux outils voisins, un même écran.</span>
+        <span class="note"><b>Revers :</b> des aperçus plus petits (56 px), où une grille se devine plus qu'elle ne se voit ; quatre phrases de plus à relire.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> le jeu n'a aucun mot, par choix ; l'écran de choix est donc le seul endroit où dire « tracez » ou « touchez pour tourner », et quelqu'un qui découvre l'outil en pleine envie n'a pas à deviner. La liste aligne aussi « Jouer » sur « Regarder ». Si vous trouvez que l'image suffit à dire le jeu, la grille montre des aperçus deux fois plus grands, au prix de ce mot en moins.</p>
+
+    <div class="sous-question" data-question="« Au hasard »">
+      <h3>Proposer aussi « au hasard » ?</h3>
+      <p class="contrainte">Un bouton de plus, sur la ligne du titre de l'écran de choix : il ouvre l'un des quatre jeux, tiré au sort. Dessiné sur la liste (variante B).</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p1h" value="Oui : un bouton « Au hasard » sur la ligne du titre">Oui : un bouton « Au hasard » sur la ligne du titre</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Écran de choix, liste, avec « Au hasard »</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div class="choix-tete"><h5 class="pv">Choisissez un jeu</h5><span class="btn contour outil pvt">Au hasard</span></div>
+              <div class="liste-jeux">
+                <div class="ligne-jeu"><span class="apercu" data-jeu="dessin" data-sym="B" data-teinte="trois" data-mini="1"></span><span class="txt"><b>Dessin en miroir</b><span class="pv">Tracez : le trait se répète.</span></span><span class="chev">›</span></div>
+                <div class="ligne-jeu"><span class="apercu" data-jeu="relier" data-n="6" data-etat="partiel" data-mini="1"></span><span class="txt"><b>Relier d'un trait</b><span class="pv">Un seul trait, par toutes les cases.</span></span><span class="chev">›</span></div>
+                <div class="ligne-jeu"><span class="apercu" data-jeu="tuiles" data-n="4" data-etat="melange" data-mini="1"></span><span class="txt"><b>Tuiles à pivoter</b><span class="pv">Touchez une tuile pour la tourner.</span></span><span class="chev">›</span></div>
+                <div class="ligne-jeu"><span class="apercu" data-jeu="emboiter" data-n="6" data-mini="1"></span><span class="txt"><b>Emboîter</b><span class="pv">Posez les pièces ; une ligne pleine s'efface.</span></span><span class="chev">›</span></div>
+              </div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> en pleine envie, aucun choix à faire : un appui, et l'on joue.</span>
+          <span class="note"><b>Revers :</b> un bouton et un mot de plus ; le tirage peut retomber sur un jeu qu'on n'aime pas, et l'on revient au choix.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1h" value="Non : les quatre jeux, rien d'autre" checked>Non : les quatre jeux, rien d'autre</span>
+          <span class="reco">Recommandée</span>
+          <span class="note"><b>Ce que ça donne :</b> l'écran de choix ne montre que les quatre jeux, chacun à un appui.</span>
+          <span class="note"><b>Revers :</b> qui ne veut pas choisir doit quand même toucher l'un des quatre.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi non :</b> quatre jeux se choisissent d'un regard ; « au hasard » ne fait gagner qu'un choix, au prix d'un bouton et d'un mot. Si vous pensez qu'en pleine envie même ce choix pèse, « oui » l'enlève.</p>
+    </div>
+
+    <div class="sous-question" data-question="« Retour » pendant un jeu">
+      <h3>Pendant un jeu, où mène « ‹ Retour » ?</h3>
+      <p class="contrainte">Question ajoutée par cette maquette : sans elle, la session de code choisirait seule. Dans les deux cas, « Retour » ne compte rien, et « ✓ J'ai terminé » reste à un appui partout. Depuis l'écran de choix, « Retour » sort de l'outil.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1r" value="Ramène à l'écran de choix, comme dans « Regarder »" checked>Ramène à l'écran de choix, comme dans « Regarder »</span>
+          <span class="reco">Recommandée</span>
+          <span class="note"><b>Ce que ça donne :</b> on change de jeu sans ressortir de l'outil ; le même geste que « Regarder », où vous l'avez choisi le 14 décembre.</span>
+          <span class="note"><b>Revers :</b> deux appuis pour sortir sans compter.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p1r" value="Sort de l'outil, comme ailleurs">Sort de l'outil, comme ailleurs</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <span class="note"><b>Ce que ça donne :</b> « Retour » a le même sens que dans les treize autres outils.</span>
+          <span class="note"><b>Revers :</b> pour changer de jeu, il faut rouvrir l'outil ; « Jouer » et « Regarder » ne se quittent pas pareil.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi l'écran de choix :</b> « Jouer » et « Regarder » ont la même forme, un outil qui en contient plusieurs ; un même « Retour » dans les deux évite d'apprendre deux gestes. Si vous tenez au sens unique de « Retour » dans toute l'app, la seconde réponse le garde.</p>
+    </div>
+    <label class="remarque" for="r1">Remarques sur la planche 1
+      <textarea id="r1" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 2 ============ -->
+  <section class="planche" data-planche="2. Dessin en miroir">
+    <div class="planche-tete">
+      <span class="num">Planche 2 · Dessin en miroir</span>
+      <h2>Combien de fois le trait se répète-t-il ?</h2>
+      <p class="contrainte">On trace au doigt sur la surface blanche ; chaque trait se répète aussitôt de l'autre côté de chaque axe (les axes, très pâles, ne sont qu'un repère). Il n'y a pas de fin : on dessine tant qu'on veut. « Effacer » vide la surface d'un appui. Dessiné : quelques traits, le doigt (rond gris) au bout du dernier, la palette de trois teintes de la sous-question.</p>
+    </div>
+    <div class="variantes" data-question="La symétrie">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. Deux axes : le trait se répète 4 fois">A. Deux axes : le trait se répète 4 fois</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Dessin en miroir, deux axes</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="dessin" data-sym="A" data-teinte="trois"></div>
+            <div class="rangee" data-rangee="trois"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on comprend dès le premier trait ce qui se passe ; chaque trait reste lisible.</span>
+        <span class="note"><b>Revers :</b> le dessin ressemble vite à un papillon, toujours le même ; moins de surprise.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. Quatre axes : le trait se répète 8 fois" checked>B. Quatre axes : le trait se répète 8 fois</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Dessin en miroir, quatre axes</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="dessin" data-sym="B" data-teinte="trois"></div>
+            <div class="rangee" data-rangee="trois"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> un geste quelconque fait déjà une figure ; la surface carrée se remplit de façon égale.</span>
+        <span class="note"><b>Revers :</b> près du centre, un trait se mêle à ses copies ; un geste plus maladroit se voit huit fois.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="C. Rosace à six : le trait se répète 12 fois">C. Rosace à six : le trait se répète 12 fois</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Dessin en miroir, rosace à six</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="dessin" data-sym="C" data-teinte="trois"></div>
+            <div class="rangee" data-rangee="trois"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une rosace ronde, la plus riche des trois, à chaque trait.</span>
+        <span class="note"><b>Revers :</b> douze copies : le dessin devient vite dense, et la rosace ronde laisse vides les coins du carré ; le lien entre son doigt et la figure se lit moins bien.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> c'est le juste milieu : assez de copies pour que n'importe quel geste donne une figure, ce qui retient le regard, pas assez pour qu'on perde son propre trait. Si vous préférez qu'on voie exactement ce que fait son doigt, A est le plus lisible ; si vous cherchez l'effet le plus beau, C, au prix de la densité.</p>
+
+    <div class="sous-question" data-question="Le trait">
+      <h3>Une seule teinte, ou trois au choix ?</h3>
+      <p class="contrainte">L'épaisseur reste la même dans les deux cas (un trait moyen). Dessiné avec quatre axes. « Effacer » est présent dans les deux.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p2t" value="Une seule teinte">Une seule teinte</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Une teinte, « Effacer » seul</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="dessin" data-sym="B" data-teinte="une"></div>
+              <div class="rangee" data-rangee="une"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> rien à choisir : on trace, c'est tout ; « Effacer » seul sous le dessin.</span>
+          <span class="note"><b>Revers :</b> toujours la même couleur, partie après partie.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p2t" value="Trois pastilles de teinte" checked>Trois pastilles de teinte</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Trois teintes, puis « Effacer »</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="dessin" data-sym="B" data-teinte="trois"></div>
+              <div class="rangee" data-rangee="trois"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> trois pastilles de 44 px (le bleu, le vert et l'ocre de l'app) ; changer de teinte relance le dessin sans un mot. La pastille choisie porte un anneau : la couleur n'est jamais le seul signe.</span>
+          <span class="note"><b>Revers :</b> une rangée de boutons de plus sous le dessin ; un choix de plus, même petit.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi trois teintes :</b> c'est la seule façon de varier un dessin sans texte ni réglage ; la rangée existe de toute façon pour « Effacer ». Si vous voulez le jeu le plus dépouillé, une seule teinte suffit.</p>
+    </div>
+
+    <div class="sous-question" data-question="À la sortie">
+      <h3>Que devient le dessin quand on sort ?</h3>
+      <p class="contrainte">Rien n'est gardé, c'est acquis. La question est seulement de le dire ou non.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p2s" value="Il disparaît, sans un mot" checked>Il disparaît, sans un mot</span>
+          <span class="reco">Recommandée</span>
+          <span class="note"><b>Ce que ça donne :</b> on sort, le dessin s'en va ; à la prochaine ouverture, la surface est blanche. Aucune lecture.</span>
+          <span class="note"><b>Revers :</b> qui tenait à son dessin le découvre perdu en revenant.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p2s" value="Une ligne sous le dessin dit qu'il n'est pas gardé">Une ligne sous le dessin dit qu'il n'est pas gardé</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Avec la ligne, toujours visible</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="dessin" data-sym="B" data-teinte="trois"></div>
+              <div class="rangee" data-rangee="trois"></div>
+              <p class="pas-garde pv">Le dessin n'est pas gardé.</p>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> personne n'est surpris ; la ligne est là dès l'ouverture, aucune fenêtre ne s'ouvre à la sortie.</span>
+          <span class="note"><b>Revers :</b> un mot à lire dans un jeu qui n'en a pas ; elle prend la dernière place sous le dessin.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi sans un mot :</b> le dessin est un moment, pas une œuvre à garder ; et la règle du jeu sans lecture vaut aussi pour une ligne. Si vous craignez la déception d'un dessin perdu, la ligne la prévient sans rien demander.</p>
+    </div>
+    <label class="remarque" for="r2">Remarques sur la planche 2
+      <textarea id="r2" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 3 ============ -->
+  <section class="planche" data-planche="3. Relier d'un trait">
+    <div class="planche-tete">
+      <span class="num">Planche 3 · Relier d'un trait</span>
+      <h2>Quelle taille de grille ?</h2>
+      <p class="contrainte">Un seul trait, tracé au doigt de case en case, sans lever le doigt ni repasser, jusqu'à ce que toutes les cases ouvertes soient reliées. Quelques cases sont fermées (grises) : on les contourne. Chaque partie donne une grille neuve, toujours faisable (S7 écrit le générateur). Dessiné : une grille d'exemple, à moitié reliée, le doigt (rond gris) au bout du trait.</p>
+    </div>
+    <div class="variantes" data-question="La taille">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="A. 5 × 5, cases de 60 px">A. 5 × 5, cases de 60 px</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Relier, 5 × 5</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="relier" data-n="5" data-etat="partiel" data-depart="rond"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> de grandes cases, faciles à viser même d'une main qui tremble ; une grille se finit en une demi-minute environ.</span>
+        <span class="note"><b>Revers :</b> vite fini : sur trois minutes, cinq ou six grilles, donc autant de fins de partie.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="B. 6 × 6, cases de 50 px" checked>B. 6 × 6, cases de 50 px</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Relier, 6 × 6</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="relier" data-n="6" data-etat="partiel" data-depart="rond"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> une grille demande un vrai chemin, une minute environ ; les cases restent au-dessus des 44 px d'une cible.</span>
+        <span class="note"><b>Revers :</b> le doigt couvre presque une case : on voit moins bien la case qu'on va toucher.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi 6 × 6 :</b> il faut chercher son chemin, et c'est cette recherche qui occupe le regard ; à 50 px, chaque case reste une cible confortable. Si vous pensez qu'en pleine envie il faut finir vite et souvent, 5 × 5 le fait.</p>
+
+    <div class="sous-question" data-question="Le départ">
+      <h3>Qu'est-ce qui marque la case de départ ?</h3>
+      <p class="contrainte">Dessiné sur une grille neuve de 6 × 6, avant le premier geste.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3d" value="Un rond plein, de la couleur du trait" checked>Un rond plein, de la couleur du trait</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Grille neuve, départ en rond plein</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="relier" data-n="6" data-etat="neuf" data-depart="rond"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le rond est le bout du trait à venir : on pose le doigt dessus, et le trait en sort.</span>
+          <span class="note"><b>Revers :</b> un rond plein peut se lire comme « un pion », à déplacer.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3d" value="La case teintée, avec un anneau">La case teintée, avec un anneau</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Grille neuve, départ en case teintée</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="relier" data-n="6" data-etat="neuf" data-depart="case"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> c'est la case entière qui dit « ici », plus visible de loin.</span>
+          <span class="note"><b>Revers :</b> la teinte de la case ressemble à celle des cases reliées de la sous-question « grille reliée », seconde réponse.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi le rond :</b> il est déjà le début du trait ; sans un mot, il dit où poser le doigt et ce qui va en sortir. Si vous le trouvez trop petit, la case teintée se voit davantage.</p>
+    </div>
+
+    <div class="sous-question" data-question="Revenir en arrière">
+      <h3>Comment revenir en arrière ?</h3>
+      <p class="contrainte">On s'est engagé dans une impasse : aucune case ne reste où aller. Rien n'est « perdu » dans aucune réponse.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p3a" value="Repasser sur son trait l'efface jusqu'au point touché" checked>Repasser sur son trait l'efface jusqu'au point touché</span>
+          <span class="reco">Recommandée</span>
+          <span class="note"><b>Ce que ça donne :</b> on remonte son trait du doigt, il se défait derrière soi ; on peut aussi reprendre d'une case déjà reliée, le trait s'y raccourcit. Aucun bouton.</span>
+          <span class="note"><b>Revers :</b> un geste à découvrir seul, puisque le jeu n'a pas de mot (la ligne de l'écran de choix peut le dire).</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p3a" value="Un bouton « Recommencer » sous la grille, et rien d'autre">Un bouton « Recommencer » sous la grille, et rien d'autre</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <span class="note"><b>Ce que ça donne :</b> un bouton visible <mark class="prov">texte provisoire</mark> qui efface tout le trait ; on repart du rond.</span>
+          <span class="note"><b>Revers :</b> une erreur à la dernière case oblige à tout refaire ; un mot et un bouton de plus dans le jeu.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi repasser :</b> on corrige où l'on s'est trompé, sans recommencer, sans bouton ni mot ; c'est le geste le plus naturel au doigt. Si vous craignez qu'on ne le découvre pas, le bouton se voit, au prix de tout refaire.</p>
+    </div>
+
+    <div class="sous-question" data-question="Grille reliée">
+      <h3>Que voit-on quand toutes les cases sont reliées ?</h3>
+      <p class="contrainte">Le dessin de la grille finie ; ce qui suit (une autre grille, « J'ai terminé ») est la planche 6. Sous « réduire les animations », le changement se fait d'un coup.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3f" value="Le trait passe au vert, d'un bout à l'autre" checked>Le trait passe au vert, d'un bout à l'autre</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Grille reliée, trait vert</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="relier" data-n="6" data-etat="complet" data-depart="rond" data-fin="vert"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> le trait entier change de couleur, en une seconde, depuis le départ ; le chemin trouvé se voit d'un coup d'œil.</span>
+          <span class="note"><b>Revers :</b> le vert est la couleur des réussites dans l'app : un petit air de « bravo », sans le mot.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p3f" value="Les cases se teintent, le trait reste bleu">Les cases se teintent, le trait reste bleu</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Grille reliée, cases teintées</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="relier" data-n="6" data-etat="complet" data-depart="rond" data-fin="teinte"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> la grille se remplit d'une teinte douce, comme une surface achevée.</span>
+          <span class="note"><b>Revers :</b> le changement est plus discret : on peut ne pas voir que c'est fini.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi le vert :</b> la fin doit se voir sans un mot ; le trait entier qui change de couleur le dit nettement, et c'est son propre chemin que la personne voit. Si ce vert vous semble trop proche d'un « bravo », les cases teintées le disent plus doucement.</p>
+    </div>
+    <label class="remarque" for="r3">Remarques sur la planche 3
+      <textarea id="r3" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 4 ============ -->
+  <section class="planche" data-planche="4. Tuiles à pivoter">
+    <div class="planche-tete">
+      <span class="num">Planche 4 · Tuiles à pivoter</span>
+      <h2>Quelle taille, et quel motif ?</h2>
+      <p class="contrainte">On touche une tuile, elle tourne d'un quart de tour ; on continue jusqu'à ce que le motif se referme. Un nouveau motif à chaque partie, toujours faisable (S8). Dessiné : un motif à moitié remis en place.</p>
+    </div>
+    <div class="variantes" data-question="La taille">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. 4 × 4, tuiles de 76 px">A. 4 × 4, tuiles de 76 px</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Tuiles, 4 × 4</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="tuiles" data-n="4" data-etat="melange"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> seize grandes tuiles ; le motif se lit tout de suite ; fini en moins d'une minute.</span>
+        <span class="note"><b>Revers :</b> peu de tuiles à tourner : vite fini, souvent recommencé.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. 5 × 5, tuiles de 60 px" checked>B. 5 × 5, tuiles de 60 px</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Tuiles, 5 × 5</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="tuiles" data-n="5" data-etat="melange"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> vingt-cinq tuiles, deux boucles l'une dans l'autre ; une partie dure une à deux minutes ; chaque tuile reste une cible de 60 px.</span>
+        <span class="note"><b>Revers :</b> plus long à lire au premier coup d'œil.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi 5 × 5 :</b> une partie occupe une bonne part des trois minutes sans être longue, et 60 px restent faciles à toucher d'une main. Si vous voulez des parties très courtes, 4 × 4.</p>
+
+    <div class="sous-question" data-question="Le motif">
+      <h3>Des lignes qui se rejoignent, ou une image découpée ?</h3>
+      <p class="contrainte">Dessiné en 4 × 4 pour comparer les deux à la même taille.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4m" value="Des lignes qui se rejoignent en boucles fermées" checked>Des lignes qui se rejoignent en boucles fermées</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Motif de lignes</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="tuiles" data-n="4" data-etat="melange" data-motif="lignes"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> chaque tuile porte un bout de bande ; la bande doit se raccorder à ses voisines, ce qui dit tout seul où l'on en est. Un générateur peut en produire sans fin.</span>
+          <span class="note"><b>Revers :</b> abstrait ; le motif est beau fini, moins en route.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4m" value="Une image découpée en tuiles">Une image découpée en tuiles</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Image découpée (paysage dessiné pour la maquette)</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="tuiles" data-n="4" data-etat="melange" data-motif="image"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> on reconstitue une image, ce que tout le monde comprend.</span>
+          <span class="note"><b>Revers :</b> il faut dessiner des images, une par partie ou presque : « une grille neuve à chaque partie » devient une réserve d'images, qu'on finit par connaître ; les tuiles de ciel uni se tournent au hasard.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi les lignes :</b> elles donnent une grille neuve à chaque partie sans réserve d'images à dessiner, et chaque tuile se juge à ses voisines, sans indice. Si vous voulez quelque chose de plus concret à reconstituer, l'image, au prix d'un stock fini.</p>
+    </div>
+
+    <div class="sous-question" data-question="Une tuile bien placée">
+      <h3>Qu'est-ce qui signale une tuile bien placée ?</h3>
+      <p class="contrainte">Dessiné en 5 × 5, lignes. Dans les deux cas, la fin se voit (planche 6).</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4s" value="Rien avant la fin : la bande raccordée suffit" checked>Rien avant la fin : la bande raccordée suffit</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">Sans signe</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="tuiles" data-n="5" data-etat="melange" data-signal="rien"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> on regarde les raccords pour savoir ; c'est ce regard qui fait le jeu.</span>
+          <span class="note"><b>Revers :</b> sur la dernière tuile mal tournée, aucun indice pour la trouver.</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p4s" value="Une teinte discrète sous chaque tuile bien placée">Une teinte discrète sous chaque tuile bien placée</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">Teinte discrète</span>
+            <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+              <div data-jeu="tuiles" data-n="5" data-etat="melange" data-signal="teinte"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> on voit ce qui reste à faire ; personne ne reste bloqué.</span>
+          <span class="note"><b>Revers :</b> on peut tourner au hasard jusqu'à la teinte, sans regarder le motif ; la teinte seule ne se voit pas de tous les yeux.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi rien :</b> la bande qui se raccorde à ses voisines est déjà le signe ; une teinte en plus ferait du jeu une suite d'essais au hasard, et le regard ne chercherait plus rien. Si vous craignez qu'on reste bloqué, la teinte l'évite.</p>
+    </div>
+    <label class="remarque" for="r4">Remarques sur la planche 4
+      <textarea id="r4" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 5 ============ -->
+  <section class="planche" data-planche="5. Emboîter">
+    <div class="planche-tete">
+      <span class="num">Planche 5 · Emboîter</span>
+      <h2>Quelle grille, et quel geste pour poser une pièce ?</h2>
+      <p class="contrainte">Une grille, et en dessous un bac de trois pièces. On pose une pièce sur la grille ; une ligne ou une colonne pleine s'efface doucement, et le bac se remplit à nouveau. Ni chute, ni chrono, ni fin : on pose tant qu'on veut. Grille et bac tiennent dans la hauteur mesurée. La zone verte pointillée est ce que le pouce droit atteint sans effort, téléphone tenu d'une main.</p>
+    </div>
+    <div class="variantes" data-question="La grille">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="A. 8 × 8, cases de 33 px">A. 8 × 8, cases de 33 px</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Emboîter, 8 × 8, en glissant</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="emboiter" data-n="8" data-geste="glisser"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> beaucoup de place : la grille se remplit lentement, on peut prévoir plusieurs coups.</span>
+        <span class="note"><b>Revers :</b> des cases de 33 px, sous les 44 px d'une cible : il faut glisser (la pièce s'aimante à la grille), toucher une case serait trop fin ; c'est aussi la taille de jeux de blocs très connus.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="B. 6 × 6, cases de 44 px" checked>B. 6 × 6, cases de 44 px</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Emboîter, 6 × 6, en glissant</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="emboiter" data-n="6" data-geste="glisser"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> chaque case est une cible de 44 px, quel que soit le geste ; on voit tout d'un regard.</span>
+        <span class="note"><b>Revers :</b> la grille se remplit plus vite ; des pièces plus petites (jamais plus de trois cases de long).</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi 6 × 6 :</b> les deux grilles prennent la même place ; seule la 6 × 6 garde des cases à la taille d'une cible, et elle s'éloigne des grilles des jeux connus. Si vous voulez un jeu plus long à remplir, 8 × 8, au prix de cases fines.</p>
+
+    <div class="sous-question" data-question="Le geste">
+      <h3>Glisser la pièce, ou toucher la pièce puis la case ?</h3>
+      <p class="contrainte">Dessiné en 6 × 6. Le cercle gris est le doigt ; le contour pointillé, l'endroit où la pièce va se poser.</p>
+      <div class="variantes">
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p5g" value="Glisser la pièce du bac à la grille" checked>Glisser la pièce du bac à la grille</span>
+          <span class="reco">Recommandée</span>
+          <div class="paire">
+            <span class="legende">On glisse : la pièce flotte au-dessus du doigt</span>
+            <div class="tel" data-outil="Jouer" data-pouce="1"><div class="zone-contenu">
+              <div data-jeu="emboiter" data-n="6" data-geste="glisser"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> un seul geste, du bac (en bas, sous le pouce) vers la grille. La pièce flotte 60 px au-dessus du doigt, qui ne la cache pas ; <b>au pouce</b> : le doigt n'a pas à monter jusqu'à la rangée visée, il s'arrête 60 px plus bas, si bien que les rangées du haut s'atteignent sans lâcher la prise.</span>
+          <span class="note"><b>Revers :</b> il faut garder le doigt posé tout le geste ; une main agitée lâche parfois en route (la pièce revient alors au bac, sans rien perdre).</span>
+        </label>
+        <label class="variante">
+          <span class="choix"><input type="radio" name="p5g" value="Toucher la pièce, puis toucher la case">Toucher la pièce, puis toucher la case</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <div class="paire">
+            <span class="legende">On touche la pièce (entourée), puis la case</span>
+            <div class="tel" data-outil="Jouer" data-pouce="1"><div class="zone-contenu">
+              <div data-jeu="emboiter" data-n="6" data-geste="toucher"></div>
+            </div></div>
+            <span class="mesure"></span>
+          </div>
+          <span class="note"><b>Ce que ça donne :</b> deux appuis précis, sans tenir ; rien ne bouge sous le doigt. <b>Au pouce</b> : le bac se touche sans effort, mais pour une case des deux rangées du haut, il faut allonger le pouce jusqu'à elle, ou prendre l'autre main.</span>
+          <span class="note"><b>Revers :</b> moins naturel pour poser des pièces ; deux appuis par pièce ; on peut toucher une case par erreur.</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi glisser :</b> c'est le geste qu'on attend avec des pièces, et la pièce qui flotte au-dessus du doigt rend tout le haut de la grille accessible au pouce. Si vous pensez à des mains qui tremblent, les deux appuis ne demandent pas de tenir.</p>
+    </div>
+
+    <div class="sous-question" data-question="Quand la grille se remplit">
+      <h3>Quand la grille se remplit, que se passe-t-il ?</h3>
+      <p class="contrainte">Jamais de « perdu », dans aucune réponse.</p>
+      <div class="variantes">
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p5p" value="Le jeu propose toujours au moins une pièce qui rentre" checked>Le jeu propose toujours au moins une pièce qui rentre</span>
+          <span class="reco">Recommandée</span>
+          <span class="note"><b>Ce que ça donne :</b> à chaque tirage, au moins une des trois pièces a sa place ; au besoin, une pièce d'une seule case. On ne reste jamais sans coup.</span>
+          <span class="note"><b>Revers :</b> une grille presque pleine peut durer, à coups d'une case ; le jeu devient moins exigeant quand il se resserre.</span>
+        </label>
+        <label class="variante texte">
+          <span class="choix"><input type="radio" name="p5p" value="La grille se vide doucement et repart">La grille se vide doucement et repart</span>
+          <span class="reco vide" aria-hidden="true">.</span>
+          <span class="note"><b>Ce que ça donne :</b> quand plus rien ne rentre, les cases s'effacent une à une (d'un coup sous « réduire les animations ») et une grille vide revient, sans un mot.</span>
+          <span class="note"><b>Revers :</b> tout s'efface sans qu'on l'ait choisi : même sans le mot, cela peut se vivre comme « c'est raté ».</span>
+        </label>
+      </div>
+      <p class="avis"><b>Pourquoi toujours une pièce :</b> le jeu ne s'arrête jamais de lui-même, donc rien ne ressemble à une défaite ; c'est la personne qui décide quand elle a fini. Si vous préférez que la grille ne s'éternise pas, elle peut se vider et repartir, au prix de ce moment qui peut sembler un échec.</p>
+    </div>
+    <label class="remarque" for="r5">Remarques sur la planche 5
+      <textarea id="r5" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 6 ============ -->
+  <section class="planche" data-planche="6. La fin d'une partie, sans score">
+    <div class="planche-tete">
+      <span class="num">Planche 6 · la fin d'une partie</span>
+      <h2>Que montre l'écran quand une grille est finie ?</h2>
+      <p class="contrainte">Seuls « Relier » et « Tuiles » ont une fin ; « Dessin en miroir » et « Emboîter » se jouent sans fin. Ni score, ni temps, ni étoiles. « J'ai terminé » est celui du pied, jamais un second : il compte l'outil dans Mon parcours. Dessiné sur « Relier », 6 × 6, trait vert ; la même règle vaut pour « Tuiles ».</p>
+    </div>
+    <div class="variantes" data-question="La fin">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="A. Le motif achevé, seul, avec « Encore une »" checked>A. Le motif achevé, seul, avec « Encore une »</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">Grille finie, « Encore une »</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="relier" data-n="6" data-etat="complet" data-depart="rond" data-fin="vert"></div>
+            <span class="btn contour large pvt">Encore une</span>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> on regarde ce qu'on a fait, aussi longtemps qu'on veut ; puis « Encore une » ouvre une grille neuve, ou « J'ai terminé » sort. Un seul mot nouveau, sur un bouton.</span>
+        <span class="note"><b>Revers :</b> un appui pour rejouer, à chaque grille.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="B. Un mot bref, puis « Encore une »">B. Un mot bref, puis « Encore une »</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Grille finie, un mot et « Encore une »</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="relier" data-n="6" data-etat="complet" data-depart="rond" data-fin="vert"></div>
+            <div class="fin-rangee"><span class="fin-mot pv">Grille complète.</span><span class="btn contour outil">Encore une</span></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> la fin est dite, pour qui ne la verrait pas au dessin ; même suite que A.</span>
+        <span class="note"><b>Revers :</b> un mot à lire ; tout mot de fin glisse vite vers le compliment (« bravo ») que la règle écarte.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="C. Enchaîner sans rien dire sur une grille neuve">C. Enchaîner sans rien dire sur une grille neuve</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Une seconde après la dernière case : une grille neuve</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="relier" data-n="6" data-etat="neuf" data-depart="rond" data-miroir="1"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> aucun bouton, aucun mot ; le jeu continue tant qu'on veut, et « J'ai terminé » sort.</span>
+        <span class="note"><b>Revers :</b> aucun moment pour s'arrêter de soi-même : le jeu tire vers « encore », ce qu'on ne veut pas d'un outil qui dure trois minutes ; la grille finie ne se regarde qu'une seconde.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi A :</b> la fin d'une grille est un point d'arrêt naturel : la personne y choisit de continuer ou de sortir, sans qu'un mot la juge. Si vous craignez que la fin passe inaperçue, B la dit, au prix d'un mot ; si vous voulez le moins d'interruptions possible, C enchaîne, au prix de ce point d'arrêt.</p>
+    <label class="remarque" for="r6">Remarques sur la planche 6
+      <textarea id="r6" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ PLANCHE 7 ============ -->
+  <section class="planche" data-planche="7. Le repère « trois minutes »">
+    <div class="planche-tete">
+      <span class="num">Planche 7 · le repère « trois minutes »</span>
+      <h2>Faut-il montrer que trois minutes sont passées, et comment ?</h2>
+      <p class="contrainte">Trois minutes sont proposées, jamais imposées : rien ne s'arrête au bout, rien ne compte sans « J'ai terminé ». Le temps compte depuis l'ouverture de l'outil, tous jeux confondus. Dessiné sur « Tuiles », 5 × 5, à une minute et demie (A) et à trois minutes (B).</p>
+    </div>
+    <div class="variantes" data-question="Le repère">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="A. Un trait fin qui se remplit en haut de la zone de jeu">A. Un trait fin qui se remplit en haut de la zone de jeu</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <div class="paire">
+          <span class="legende">Trait fin, à mi-chemin</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div class="repere" aria-hidden="true"><i style="width:50%"></i></div>
+            <div data-jeu="tuiles" data-n="5" data-etat="melange"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> sans un mot, on sait où l'on en est ; c'est le trait de « Regarder ». Plein, il reste plein ; le jeu continue.</span>
+        <span class="note"><b>Revers :</b> dans un jeu, un trait qui se remplit ressemble à un chrono, ce que la règle écarte ; il pousse à finir avant qu'il soit plein.</span>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="B. Rien pendant le jeu ; un mot discret à trois minutes" checked>B. Rien pendant le jeu ; un mot discret à trois minutes</span>
+        <span class="reco">Recommandée</span>
+        <div class="paire">
+          <span class="legende">À trois minutes : le mot, sous le jeu</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="tuiles" data-n="5" data-etat="melange"></div>
+          </div><p class="trois-min pv" data-hors-flux="1">Trois minutes. Vous pouvez continuer ou arrêter.</p></div>
+          <span class="mesure"></span>
+        </div>
+        <span class="note"><b>Ce que ça donne :</b> rien ne presse pendant le jeu ; à trois minutes, une phrase paraît sous la grille, dans la place libre, sans couvrir le jeu ni le décaler, puis s'efface d'elle-même après quelques secondes ou au premier toucher. Une seule fois.</span>
+        <span class="note"><b>Revers :</b> une phrase à lire, une fois ; avant elle, aucune idée du temps passé ; une forme différente de « Regarder ».</span>
+      </label>
+      <label class="variante texte">
+        <span class="choix"><input type="radio" name="p7" value="C. Aucun repère">C. Aucun repère</span>
+        <span class="reco vide" aria-hidden="true">.</span>
+        <span class="note"><b>Ce que ça donne :</b> le jeu tel qu'aux planches 2 à 5 ; trois minutes ne sont dites que par la carte (son principe ou « Comment faire »).</span>
+        <span class="note"><b>Revers :</b> la proposition des trois minutes disparaît du jeu ; on peut jouer bien plus longtemps sans s'en apercevoir.</span>
+      </label>
+    </div>
+    <p class="avis"><b>Pourquoi B :</b> la règle écarte le chrono, et un trait qui se remplit en est un, même doux ; une phrase qui paraît une fois propose sans presser, et laisse le choix. Si vous préférez la même forme que « Regarder », A, au prix de cet air de compte à rebours ; si vous ne voulez rien à l'écran, C.</p>
+
+    <div class="commun">
+      <p><b>Sous « réduire les animations »</b> (réglage du téléphone) : rien ne bouge en douceur, tout change d'un coup ; aucun jeu ne perd quoi que ce soit. Essayez dans le téléphone ci-dessous : touchez une tuile pour la tourner, avec et sans la case. Quand le motif se referme, la bande passe au vert. La case est cochée d'avance si votre appareil demande déjà moins de mouvement.</p>
+      <div class="rangee" style="justify-content:flex-start;flex-wrap:wrap;gap:12px 24px">
+        <label class="demo-bascule"><input type="checkbox" id="reduit">Comme avec « réduire les animations »</label>
+        <button type="button" id="remelanger" class="btn contour" style="border:0;font:inherit;font-weight:700;cursor:pointer">Mélanger à nouveau</button>
+      </div>
+      <div class="ecrans">
+        <div class="paire">
+          <span class="legende">Tuiles, 4 × 4 : à essayer</span>
+          <div class="tel" data-outil="Jouer"><div class="zone-contenu">
+            <div data-jeu="tuiles" data-n="4" data-etat="melange" data-vivant="1"></div>
+          </div></div>
+          <span class="mesure"></span>
+        </div>
+        <table class="table-rm" style="flex: 1 1 320px; max-width: 560px; align-self: flex-start;">
+          <tr><th>Tuiles</th><td>le quart de tour se fait d'un coup ; la bande passe au vert d'un coup.</td></tr>
+          <tr><th>Relier</th><td>le trait suit le doigt (ce n'est pas une animation) ; à la fin, le trait passe au vert d'un coup.</td></tr>
+          <tr><th>Emboîter</th><td>la pièce suit le doigt ; une ligne pleine disparaît d'un coup, sans s'effacer doucement.</td></tr>
+          <tr><th>Dessin en miroir</th><td>rien ne change : le trait suit le doigt.</td></tr>
+          <tr><th>Le repère</th><td>A : le trait avance par petits sauts, un toutes les 30 secondes ; B : la phrase paraît et part sans fondu.</td></tr>
+        </table>
+      </div>
+    </div>
+    <label class="remarque" for="r7">Remarques sur la planche 7
+      <textarea id="r7" class="rem"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="bilan">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation. Il dit aussi la hauteur jouable et les écrans qui dépasseraient, mesurés par votre navigateur.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)
+      <textarea id="rg" style="min-height:64px"></textarea>
+    </label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller
+      <textarea id="sortie" readonly></textarea>
+    </label>
+  </section>
+</main>
+<script>
+{
+  // ------------------------------------------------------------------------------------------
+  // 0. Couleurs (jetons de l'app) et petit outillage SVG.
+  // ------------------------------------------------------------------------------------------
+  var C = {
+    nav: 'oklch(48% 0.08 230)', navPale: 'oklch(48% 0.08 230 / 0.14)', vert: 'oklch(52% 0.1 145)',
+    ocre: 'oklch(62% 0.13 70)', ligne: 'rgba(60, 40, 20, 0.16)', ferme: 'oklch(85% 0.02 75)',
+    vide: 'oklch(95% 0.012 75)', doigt: 'rgba(40, 30, 20, 0.13)', bandePale: 'oklch(74% 0.05 230)',
+    pb: 'oklch(72% 0.07 230)', pv: 'oklch(76% 0.08 145)', po: 'oklch(82% 0.1 80)'
+  };
+  var uid = 0;
+  function svg(vb, cls, label, corps) {
+    return '<svg class="plateau ' + cls + '" viewBox="' + vb + '" role="img" aria-label="' + label + '">' + corps + '</svg>';
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 1. Dessin en miroir : quelques traits dans un secteur, répétés par les symétries.
+  // ------------------------------------------------------------------------------------------
+  var MIROIR = {
+    A: { copies: 4, axes: [0, 90], traits: ['M 14 -20 C 40 -70 80 -30 110 -96 S 128 -40 70 -14', 'M 30 -122 C 60 -110 96 -132 124 -112', 'M 96 -60 C 104 -66 112 -58 106 -50'], doigt: [70, -14] },
+    B: { copies: 8, axes: [0, 45, 90, 135], traits: ['M 20 -4 C 50 -6 70 -26 110 -20 S 128 -44 96 -56', 'M 40 -30 C 56 -40 64 -52 78 -68', 'M 120 -8 C 132 -14 136 -30 124 -40'], doigt: [96, -56] },
+    C: { copies: 12, axes: [0, 30, 60, 90, 120, 150], traits: ['M 22 -3 C 50 -4 70 -18 104 -12 S 130 -30 110 -50', 'M 50 -20 C 62 -24 70 -32 78 -42', 'M 118 -10 C 128 -14 132 -22 128 -30'], doigt: [110, -50] }
+  };
+  function transformsMiroir(sym) {
+    if (sym === 'A') return ['', 'scale(-1 1)', 'scale(1 -1)', 'scale(-1 -1)'];
+    var pas = sym === 'B' ? 90 : 60, n = sym === 'B' ? 4 : 6, t = [];
+    for (var k = 0; k < n; k++) { t.push('rotate(' + k * pas + ')'); t.push('rotate(' + k * pas + ') scale(1 -1)'); }
+    return t;
+  }
+  function dessin(d) {
+    var m = MIROIR[d.sym], trois = d.teinte === 'trois', mini = d.mini === '1';
+    var teintes = trois ? [C.nav, C.vert, C.ocre] : [C.nav, C.nav, C.nav];
+    var axes = '';
+    if (!mini) m.axes.forEach(function (a) {
+      var r = a * Math.PI / 180, x = Math.cos(r) * 220, y = Math.sin(r) * 220;
+      axes += '<line x1="' + (-x).toFixed(1) + '" y1="' + (-y).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(60,40,20,0.13)" stroke-width="1.5" stroke-dasharray="4 7"/>';
+    });
+    var motif = m.traits.map(function (p, i) { return '<path d="' + p + '" stroke="' + teintes[i] + '"/>'; }).join('');
+    var copies = transformsMiroir(d.sym).map(function (t) { return '<g transform="' + t + '">' + motif + '</g>'; }).join('');
+    var doigt = mini ? '' : '<circle cx="' + (152 + m.doigt[0]) + '" cy="' + (152 + m.doigt[1]) + '" r="20" fill="' + C.doigt + '"/>';
+    return svg('0 0 304 304', 'dessin', 'Dessin en miroir, ' + m.copies + ' copies de chaque trait (dessin fixe).',
+      '<rect x="1" y="1" width="302" height="302" rx="16" fill="#fff" stroke="' + C.ligne + '" stroke-width="2"/>' +
+      '<g transform="translate(152 152)">' + axes + '<g fill="none" stroke-width="' + (mini ? 9 : 6) + '" stroke-linecap="round" stroke-linejoin="round">' + copies + '</g></g>' + doigt);
+  }
+  function rangee(type) {
+    var gomme = document.getElementById('t-gomme').innerHTML;
+    var past = type === 'trois'
+      ? '<span class="pastilles"><span class="pastille choisie"><i style="background:' + C.nav + '"></i></span><span class="pastille"><i style="background:' + C.vert + '"></i></span><span class="pastille"><i style="background:' + C.ocre + '"></i></span></span>'
+      : '<span></span>';
+    return past + '<span class="btn contour outil pvt">' + gomme + 'Effacer</span>';
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 2. Relier d'un trait : deux grilles d'exemple, chacune avec un chemin qui passe partout.
+  // ------------------------------------------------------------------------------------------
+  var RELIER = {
+    6: { ferme: [[3, 1], [1, 4]], partiel: 15, chemin: [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[4,1],[4,2],[5,2],[5,3],[5,4],[5,5],[4,5],[4,4],[4,3],[3,3],[3,2],[2,2],[2,1],[1,1],[0,1],[0,2],[1,2],[1,3],[0,3],[0,4],[0,5],[1,5],[2,5],[3,5],[3,4],[2,4],[2,3]] },
+    5: { ferme: [[2, 2]], partiel: 13, chemin: [[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[3,1],[2,1],[1,1],[0,1],[0,2],[1,2],[1,3],[0,3],[0,4],[1,4],[2,4],[2,3],[3,3],[3,2],[4,2],[4,3],[4,4],[3,4]] }
+  };
+  function relier(d) {
+    var n = +d.n, g = RELIER[n], c = 300 / n, mini = d.mini === '1', miroir = d.miroir === '1';
+    var col = function (x) { return miroir ? n - 1 - x : x; };
+    var ferme = {}; g.ferme.forEach(function (f) { ferme[col(f[0]) + ',' + f[1]] = true; });
+    var complet = d.etat === 'complet', neuf = d.etat === 'neuf';
+    var couleur = complet && d.fin === 'vert' ? C.vert : C.nav;
+    var k = complet ? g.chemin.length : neuf ? 1 : g.partiel;
+    var pts = g.chemin.slice(0, k).map(function (p) { return [col(p[0]) * c + c / 2, p[1] * c + c / 2]; });
+    var s = '<rect x="0" y="0" width="300" height="300" rx="14" fill="#fff"/>';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var f = ferme[x + ',' + y];
+      var teinte = !f && complet && d.fin === 'teinte';
+      var depart = !f && d.depart === 'case' && x === col(g.chemin[0][0]) && y === g.chemin[0][1];
+      s += '<rect x="' + (x * c + 3) + '" y="' + (y * c + 3) + '" width="' + (c - 6) + '" height="' + (c - 6) + '" rx="' + c * 0.2 + '" fill="' + (f ? C.ferme : teinte || depart ? C.navPale : '#fff') + '"' + (f ? '' : ' stroke="' + C.ligne + '" stroke-width="1.5"') + '/>';
+    }
+    if (pts.length > 1) s += '<polyline points="' + pts.map(function (p) { return p.join(' '); }).join(' ') + '" fill="none" stroke="' + couleur + '" stroke-width="' + c * 0.3 + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    var p0 = pts[0];
+    if (d.depart === 'case') s += '<circle cx="' + p0[0] + '" cy="' + p0[1] + '" r="' + c * 0.3 + '" fill="none" stroke="' + couleur + '" stroke-width="3.5"/>';
+    else s += '<circle cx="' + p0[0] + '" cy="' + p0[1] + '" r="' + c * 0.24 + '" fill="' + couleur + '"/>';
+    if (!complet && !neuf && !mini) {
+      var t = pts[pts.length - 1];
+      s += '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + c * 0.17 + '" fill="' + couleur + '"/><circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + c * 0.5 + '" fill="' + C.doigt + '"/>';
+    }
+    var etat = complet ? 'toutes les cases reliées' : neuf ? 'grille neuve, le départ seul' : 'à moitié reliée';
+    return svg('0 0 300 300', 'relier', 'Relier d\'un trait, ' + n + ' × ' + n + ', ' + etat + ' (dessin fixe).', s);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 3. Tuiles à pivoter : la solution (coins, droites, un point au centre en 5 × 5) et un mélange.
+  // ------------------------------------------------------------------------------------------
+  var TUILES = {
+    4: { sol: [['c',1],['d',1],['d',1],['c',2], ['d',0],['c',1],['c',2],['d',0], ['d',0],['c',0],['c',3],['d',0], ['c',0],['d',1],['d',1],['c',3]],
+         mel: [0,1,0,1, 1,2,0,0, 0,0,1,0, 3,0,1,2] },
+    5: { sol: [['c',1],['d',1],['d',1],['d',1],['c',2], ['d',0],['c',1],['d',1],['c',2],['d',0], ['d',0],['d',0],['p',0],['d',0],['d',0], ['d',0],['c',0],['d',1],['c',3],['d',0], ['c',0],['d',1],['d',1],['d',1],['c',3]],
+         mel: [0,1,0,0,1, 1,0,0,2,0, 0,1,0,0,1, 0,0,1,0,0, 3,0,0,1,0] }
+  };
+  function juste(type, delta) { return type === 'p' || (type === 'd' ? delta % 2 === 0 : delta % 4 === 0); }
+  function bande(type, t, couleur) {
+    var h = t / 2;
+    if (type === 'p') return '<circle class="bande" cx="' + h + '" cy="' + h + '" r="' + t * 0.12 + '" fill="' + couleur + '" stroke="none"/>';
+    var dpath = type === 'c' ? 'M ' + h + ' 0 A ' + h + ' ' + h + ' 0 0 0 ' + t + ' ' + h : 'M ' + h + ' 0 L ' + h + ' ' + t;
+    return '<path class="bande" d="' + dpath + '" fill="none" stroke="' + couleur + '" stroke-width="' + t * 0.2 + '" stroke-linecap="butt"/>';
+  }
+  function paysage(id) {
+    return '<g id="' + id + '">' +
+      '<rect width="300" height="300" fill="oklch(92% 0.04 230)"/>' +
+      '<circle cx="215" cy="78" r="34" fill="oklch(80% 0.12 80)"/>' +
+      '<path d="M 112 64 q 8 -8 16 0 q 8 -8 16 0" fill="none" stroke="oklch(30% 0.03 240)" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M 0 170 Q 80 110 160 150 T 300 140 V 300 H 0 Z" fill="oklch(78% 0.08 145)"/>' +
+      '<path d="M 0 222 Q 110 172 200 214 T 300 204 V 300 H 0 Z" fill="oklch(62% 0.1 145)"/>' +
+      '<path d="M 140 300 Q 160 252 236 248 Q 300 246 300 262 V 300 Z" fill="oklch(70% 0.08 220)"/>' +
+      '<rect x="60" y="166" width="9" height="34" fill="oklch(45% 0.05 60)"/><circle cx="64" cy="156" r="22" fill="oklch(45% 0.09 145)"/>' +
+      '</g>';
+  }
+  function tuiles(d) {
+    var n = +d.n, T = TUILES[n], S = n === 4 ? 304 : 300, t = S / n, mini = d.mini === '1', vivant = d.vivant === '1';
+    var complet = d.etat === 'complet', image = d.motif === 'image';
+    var s = '<rect width="' + S + '" height="' + S + '" rx="14" fill="#fff"/>';
+    var idp = 'pay' + (++uid);
+    if (image) s += '<defs>' + paysage(idp) + '</defs>';
+    for (var i = 0; i < n * n; i++) {
+      var x = (i % n) * t, y = Math.floor(i / n) * t, type = T.sol[i][0], delta = complet ? 0 : T.mel[i];
+      var rot = (T.sol[i][1] + delta) * 90, bon = juste(type, delta);
+      var fond = d.signal === 'teinte' && bon ? C.navPale : '#fff';
+      if (image) {
+        var deg = delta * 90;
+        s += '<svg x="' + x + '" y="' + y + '" width="' + t + '" height="' + t + '" viewBox="' + (x * 300 / S) + ' ' + (y * 300 / S) + ' ' + (t * 300 / S) + ' ' + (t * 300 / S) + '"><use href="#' + idp + '" transform="rotate(' + deg + ' ' + ((x + t / 2) * 300 / S) + ' ' + ((y + t / 2) * 300 / S) + ')"/></svg>';
+      } else {
+        var couleur = complet ? C.vert : C.nav;
+        s += '<g class="tuile" data-i="' + i + '" transform="translate(' + x + ' ' + y + ')"><rect x="2" y="2" width="' + (t - 4) + '" height="' + (t - 4) + '" rx="8" fill="' + fond + '" stroke="' + C.ligne + '" stroke-width="1.5"/>' +
+          '<g class="tuile-rot"' + (vivant ? ' style="transform: rotate(' + rot + 'deg)"' : ' transform="rotate(' + rot + ' ' + t / 2 + ' ' + t / 2 + ')"') + '><rect width="' + t + '" height="' + t + '" fill="none"/>' + bande(type, t, couleur) + '</g></g>';
+      }
+    }
+    if (image) for (var j = 1; j < n; j++) s += '<line x1="' + j * t + '" y1="0" x2="' + j * t + '" y2="' + S + '" stroke="#fff" stroke-width="4"/><line x1="0" y1="' + j * t + '" x2="' + S + '" y2="' + j * t + '" stroke="#fff" stroke-width="4"/>';
+    var lab = 'Tuiles à pivoter, ' + n + ' × ' + n + ', ' + (image ? 'image découpée' : 'lignes') + ', ' + (complet ? 'motif refermé' : 'à moitié remis en place') + (vivant ? ' : touchez une tuile pour la tourner.' : ' (dessin fixe).');
+    return svg('0 0 ' + S + ' ' + S, 'tuiles' + (vivant ? ' vivant' : ''), lab, s);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 4. Emboîter : une grille à moitié pleine, un bac de trois pièces, le geste en cours.
+  // ------------------------------------------------------------------------------------------
+  var EMB = {
+    6: ['......', '......', '..o...', '.oo..b', 'vv.bbb', 'vvvvb.'],
+    8: ['........', '........', '........', '...o....', '..oo....', 'b..ooo..', 'bb.vvvv.', 'bbbvvvv.']
+  };
+  var PIECES = [{ cases: [[0, 0]], f: 'po' }, { cases: [[0, 0], [0, 1], [1, 1]], f: 'pv' }, { cases: [[0, 0], [1, 0], [2, 0]], f: 'pb' }];
+  function emboiter(d) {
+    var n = +d.n, rows = EMB[n], c = 264 / n, mini = d.mini === '1', bx = mini ? 0 : 32;
+    var s = '<rect x="' + bx + '" y="0" width="264" height="264" rx="12" fill="#fff" stroke="' + C.ligne + '" stroke-width="1.5"/>';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var ch = rows[y][x], f = ch === '.' ? C.vide : C['p' + ch];
+      s += '<rect x="' + (bx + x * c + 2) + '" y="' + (y * c + 2) + '" width="' + (c - 4) + '" height="' + (c - 4) + '" rx="' + Math.min(6, c * 0.18) + '" fill="' + f + '"/>';
+    }
+    if (mini) return svg('0 0 264 264', 'emboiter', 'Emboîter, ' + n + ' × ' + n + ' (aperçu).', s);
+    var gx = bx + (n - 1) * c, gy = (n - 1) * c, glisser = d.geste === 'glisser';
+    // L'endroit où la pièce d'une case va se poser : elle complète la dernière rangée.
+    s += '<rect x="' + (gx + 2) + '" y="' + (gy + 2) + '" width="' + (c - 4) + '" height="' + (c - 4) + '" rx="6" fill="' + C.navPale + '" stroke="' + C.nav + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+    // Le bac : trois emplacements.
+    PIECES.forEach(function (p, i) {
+      var sx = 14 + i * 100, enl = glisser && i === 0, choisi = !glisser && i === 0;
+      s += '<rect x="' + (sx + 2) + '" y="278" width="96" height="84" rx="12" fill="#fff" stroke="' + (choisi ? C.nav : C.ligne) + '" stroke-width="' + (choisi ? 3.5 : 1.5) + '"' + (enl ? ' stroke-dasharray="5 5"' : '') + '/>';
+      if (enl) return;
+      var w = 0, h = 0; p.cases.forEach(function (q) { w = Math.max(w, q[0] + 1); h = Math.max(h, q[1] + 1); });
+      var u = 20, ox = sx + 2 + (96 - w * u) / 2, oy = 278 + (84 - h * u) / 2;
+      p.cases.forEach(function (q) { s += '<rect x="' + (ox + q[0] * u + 1) + '" y="' + (oy + q[1] * u + 1) + '" width="' + (u - 2) + '" height="' + (u - 2) + '" rx="4" fill="' + C[p.f] + '"/>'; });
+    });
+    if (glisser) {
+      var fx = gx - 4, fy = gy - 18;
+      s += '<rect x="' + (fx + 4) + '" y="' + (fy + 6) + '" width="' + (c - 4) + '" height="' + (c - 4) + '" rx="6" fill="rgba(20,30,50,0.18)"/>' +
+        '<rect x="' + fx + '" y="' + fy + '" width="' + (c - 4) + '" height="' + (c - 4) + '" rx="6" fill="' + C.po + '" stroke="#fff" stroke-width="2"/>' +
+        '<circle cx="' + (fx + c / 2) + '" cy="' + (fy + c + 56) + '" r="22" fill="' + C.doigt + '"/>';
+    } else {
+      s += '<circle cx="' + (gx + c / 2) + '" cy="' + (gy + c / 2) + '" r="22" fill="' + C.doigt + '"/>';
+    }
+    return svg('0 0 328 362', 'emboiter', 'Emboîter, ' + n + ' × ' + n + ', ' + (glisser ? 'une pièce glissée, qui flotte au-dessus du doigt' : 'une pièce choisie dans le bac, puis la case touchée') + ' (dessin fixe).', s);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 5. Montage : pictogrammes, jeux, cadres d'outil (barre, zone, pied, onglets).
+  // ------------------------------------------------------------------------------------------
+  document.querySelectorAll('[data-ill]').forEach(function (el) {
+    var modele = document.getElementById('t-' + el.dataset.ill);
+    if (modele) el.appendChild(modele.content.cloneNode(true));
+  });
+  var JEUX = { dessin: dessin, relier: relier, tuiles: tuiles, emboiter: emboiter };
+  document.querySelectorAll('[data-jeu]').forEach(function (el) { el.innerHTML = JEUX[el.dataset.jeu](el.dataset); });
+  document.querySelectorAll('[data-rangee]').forEach(function (el) { el.innerHTML = rangee(el.dataset.rangee); });
+
+  var etoile = document.getElementById('t-etoile').innerHTML;
+  document.querySelectorAll('.tel[data-outil]').forEach(function (tel) {
+    var contenu = tel.querySelector('.zone-contenu');
+    var horsFlux = tel.querySelectorAll('[data-hors-flux]');
+    if (!contenu) { contenu = document.createElement('div'); contenu.className = 'zone-contenu'; }
+    var zone = document.createElement('div');
+    zone.className = 'zone';
+    zone.appendChild(contenu);
+    horsFlux.forEach(function (el) { zone.appendChild(el); });
+    var limite = document.createElement('div');
+    limite.className = 'limite';
+    limite.innerHTML = '<span></span>';
+    zone.appendChild(limite);
+    tel.innerHTML = '';
+    var barre = document.createElement('div');
+    barre.className = 'barre-outil';
+    barre.innerHTML = '<span class="retour">‹ Retour</span><h4>' + tel.dataset.outil + '</h4><span class="etoile">' + etoile + '</span>';
+    var pied = document.createElement('div');
+    pied.className = 'pied-outil';
+    pied.innerHTML = '<span class="btn">✓ J\'ai terminé</span><p>L\'outil compte dans Mon parcours.</p>';
+    var onglets = document.createElement('div');
+    onglets.className = 'onglets';
+    onglets.innerHTML = '<span>Aujourd\'hui</span><span>Comprendre</span><span class="actif">Mes outils</span><span>Mon parcours</span>';
+    tel.appendChild(barre); tel.appendChild(zone); tel.appendChild(pied); tel.appendChild(onglets);
+    if (tel.dataset.pouce) {
+      var pouce = document.createElement('div'); pouce.className = 'pouce'; tel.appendChild(pouce);
+      var mot = document.createElement('span'); mot.className = 'pouce-mot'; mot.textContent = 'pouce droit, sans effort'; tel.appendChild(mot);
+    }
+    if (tel.dataset.vide) {
+      contenu.innerHTML = '<div class="vide-mesure" style="border:2px dashed oklch(80% 0.02 230);border-radius:12px;padding:14px;text-align:center;font-size:15px;color:oklch(34% 0.03 240)"></div>';
+    }
+  });
+
+  // ------------------------------------------------------------------------------------------
+  // 6. Mesures, faites par le navigateur. Réserve du cadre réel au bas de la page : 132 px
+  //    (.cadreOutil, padding-bottom) + 64 px (.contenu de PatientApp) = 196 px. Au-delà de
+  //    « hauteur de l'écran − haut de la zone − 196 », la page défile sous le doigt.
+  // ------------------------------------------------------------------------------------------
+  var RESERVE = 196;
+  var mesures = [];
+  var cadres = {};
+  var etroit = false;
+  function ouEst(paire) {
+    var planche = paire.closest('.planche');
+    var leg = paire.querySelector('.legende');
+    var nom = planche && planche.dataset.planche ? 'planche ' + planche.dataset.planche.split('.')[0] : 'le cadre';
+    var sq = paire.closest('.sous-question');
+    return nom + ', ' + (sq ? 'question « ' + sq.dataset.question + ' », ' : '') + (leg ? leg.textContent.trim() : 'écran');
+  }
+  function mesurer() {
+    mesures = []; cadres = {}; etroit = false;
+    document.querySelectorAll('.tel[data-outil]').forEach(function (tel) {
+      var paire = tel.closest('.paire');
+      var zone = tel.querySelector('.zone'), pied = tel.querySelector('.pied-outil'), contenu = tel.querySelector('.zone-contenu');
+      var rt = tel.getBoundingClientRect();
+      var haut = zone.getBoundingClientRect().top + parseFloat(getComputedStyle(zone).paddingTop) - (rt.top + tel.clientTop);
+      var visible = Math.round(pied.getBoundingClientRect().top - (rt.top + tel.clientTop) - haut);
+      var sansDefil = Math.round(tel.clientHeight - haut - RESERVE);
+      var largeur = Math.round(zone.clientWidth - 32);
+      var pris = Math.round(contenu.getBoundingClientRect().height);
+      var reel = tel.clientWidth >= (tel.classList.contains('grand') ? 370 : 355);
+      if (!reel) etroit = true;
+      var limite = tel.querySelector('.limite');
+      limite.style.top = (parseFloat(getComputedStyle(zone).paddingTop) + sansDefil) + 'px';
+      limite.querySelector('span').textContent = 'sans défilement : ' + sansDefil + ' px';
+      var ligne = paire ? paire.querySelector('.mesure') : null;
+      var vide = tel.querySelector('.vide-mesure');
+      var texte;
+      if (!reel) {
+        texte = 'Mesure non faite : page affichée trop étroite pour un téléphone de ' + (tel.classList.contains('grand') ? 375 : 360) + ' px.';
+      } else if (vide) {
+        var dim = tel.classList.contains('grand') ? '375 × 812' : '360 × 640';
+        cadres[dim] = { sansDefil: sansDefil, visible: visible, largeur: largeur };
+        vide.innerHTML = '<b style="font-size:26px;color:oklch(22% 0.03 240)">' + sansDefil + ' px</b><br>de haut, sans que la page défile<br><br><b>' + visible + ' px</b> visibles entre la barre et le pied<br><b>' + largeur + ' px</b> de large';
+        texte = 'Hauteur jouable à ' + dim + ' : ' + sansDefil + ' px sans que la page défile (' + visible + ' px visibles entre la barre et le pied), sur ' + largeur + ' px de large.';
+      } else {
+        var tient = pris <= sansDefil;
+        texte = 'Hauteur jouable : ' + sansDefil + ' px sans que la page défile (' + visible + ' px visibles), ' + largeur + ' px de large. Cet écran en prend ' + pris + ' px : ' + (tient ? 'il tient.' : 'il dépasse de ' + (pris - sansDefil) + ' px, la page défilerait sous le doigt.');
+        mesures.push({ ou: ouEst(paire), pris: pris, sansDefil: sansDefil, tient: tient });
+      }
+      if (ligne) {
+        ligne.innerHTML = '<b>Mesuré par votre navigateur.</b> ' + texte.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        ligne.classList.toggle('trop', reel && !vide && pris > sansDefil);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 7. Le cadre à essayer (planche 7) : une tuile touchée tourne d'un quart de tour.
+  // ------------------------------------------------------------------------------------------
+  var reduit = document.getElementById('reduit');
+  var hote = document.querySelector('[data-vivant]');
+  var vivant = null, deltas = [], rots = [], T4 = TUILES[4];
+  try { reduit.checked = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function appliquerReduit() { if (vivant) vivant.classList.toggle('reduit', reduit.checked); }
+  function remelanger() {
+    hote.innerHTML = tuiles(hote.dataset);
+    vivant = hote.querySelector('.plateau.vivant');
+    deltas = T4.mel.slice();
+    rots = T4.sol.map(function (s, i) { return (s[1] + T4.mel[i]) * 90; });
+    appliquerReduit();
+  }
+  reduit.addEventListener('change', appliquerReduit);
+  document.getElementById('remelanger').addEventListener('click', remelanger);
+  if (hote) {
+    remelanger();
+    hote.addEventListener('click', function (e) {
+      var tuile = e.target.closest('.tuile');
+      if (!tuile || vivant.classList.contains('fini')) return;
+      var i = +tuile.dataset.i;
+      deltas[i] = (deltas[i] + 1) % 4;
+      rots[i] += 90;
+      tuile.querySelector('.tuile-rot').style.transform = 'rotate(' + rots[i] + 'deg)';
+      var tout = T4.sol.every(function (s, k) { return juste(s[0], deltas[k]); });
+      if (tout) {
+        vivant.classList.add('fini');
+        vivant.querySelectorAll('.bande').forEach(function (b) { b.setAttribute('stroke', C.vert); });
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 8. Copie des choix : chaque planche, chacune de ses questions (cases), ses remarques.
+  // ------------------------------------------------------------------------------------------
+  var sortie = document.getElementById('sortie');
+  var etat = document.getElementById('etat');
+  function texte() {
+    var lignes = ['Maquette P13, l\'outil « Jouer » et ses quatre jeux (sept planches) : mes choix', ''];
+    document.querySelectorAll('.planche[data-planche]').forEach(function (p) {
+      lignes.push('Planche ' + p.dataset.planche);
+      var noms = [];
+      p.querySelectorAll('input[type=radio]').forEach(function (r) { if (noms.indexOf(r.name) < 0) noms.push(r.name); });
+      noms.forEach(function (nom) {
+        var coche = p.querySelector('input[name="' + nom + '"]:checked');
+        var q = p.querySelector('input[name="' + nom + '"]').closest('[data-question]');
+        lignes.push('  ' + (q ? q.dataset.question : 'Choix') + ' : ' + (coche ? coche.value : 'aucun'));
+      });
+      var rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    if (etroit && !cadres['360 × 640']) {
+      lignes.push('Hauteur jouable : non mesurée (page affichée trop étroite).');
+    } else {
+      Object.keys(cadres).forEach(function (dim) {
+        var m = cadres[dim];
+        lignes.push('Hauteur jouable à ' + dim + ' (mesure de ce navigateur) : ' + m.sansDefil + ' px sans que la page défile, ' + m.visible + ' px visibles entre la barre et le pied, ' + m.largeur + ' px de large.');
+      });
+      var trop = mesures.filter(function (m) { return !m.tient; });
+      lignes.push('Écrans dont le contenu dépasse la hauteur jouable : ' + (trop.length ? trop.map(function (m) { return m.ou + ' (' + m.pris + ' px pour ' + m.sansDefil + ')'; }).join(' ; ') : 'aucun') + '.');
+    }
+    var rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', function (e) { if (e.target !== reduit) maj(); });
+  document.getElementById('copier').addEventListener('click', function () {
+    mesurer();
+    maj();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  var attente = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(attente);
+    attente = setTimeout(function () { mesurer(); maj(); }, 150);
+  });
+  mesurer();
+  maj();
+}
+</script>
+</body>
+</html>
