@@ -69,7 +69,21 @@ Questions posées (recommandation pré-cochée entre parenthèses) :
    « Bienvenue sur En chemin » · « Bienvenue dans l'application En chemin » · « En chemin :
    bienvenue ». (« Bienvenue »)
 
-Choix **attendus** (rendus à l'arrêt de la vague 2 du plan P15, consignés par S6).
+### Choix de Thibault — 2026-12-14 (planche en version 4)
+
+Rendus à l'arrêt de la vague 2 du plan P15, consignés par P15/S6. Thibault n'a pas suivi la
+recommandation de la question 1 (B) : il retient A.
+
+| Question | Choix |
+|---|---|
+| Dessin de l'icône | **A. L'esquisse au propre** — dessin `ICONES.A` du script de la maquette (galets ombrés, pousse fine) |
+| Icône à 20 px, dans l'onglet | **version simplifiée pour l'onglet** : deux pierres et une pousse grossie, cadrage resserré — dessin `ICONES.simpleClair` (la version simplifiée de A dans la maquette) ; le dessin entier `ICONES.A` partout ailleurs |
+| Écriture du nom | **vraie italique** : **fichier de police italique ajouté** (Source Serif 4 italique, jeu latin, paquet `@fontsource-variable/source-serif-4`, 130 188 octets, environ 127 Ko) — **licence à vérifier avant intégration** (aucun fichier de licence des polices n'est dans le dépôt) |
+| Titre du premier écran | **« Bienvenue »** (mot pour mot ; remplace « Bienvenue dans Sans filtre ») |
+
+Pour P15/S7 : les trois SVG à extraire sont `ICONES.A` (icône, et base de l'icône masquable) et
+`ICONES.simpleClair` (favicon de l'app) ; le fichier d'italique entre sous `public/fonts/` et dans la
+déclaration `@font-face` existante, après vérification de sa licence.
 
 ## Son — choix de Thibault, 2026-12-14 (écoute sur ordinateur seulement)
 
@@ -90,9 +104,11 @@ Conséquences à traiter au cadrage :
 ## Encore ouvert
 
 - **Phrases** : toutes provisoires dans la maquette, à valider médicalement avant tout code
-  (skill `recherche-preuve-etp`, gate G1).
+  (skill `recherche-preuve-etp`, gate G1). *Fait pour l'outil « Regarder » le 2026-12-14 :
+  `docs/patient/L3-regarder.md` (texte validé, G1 du 2026-12-14) fait foi, pas la maquette.*
 - **Technique de dessin** : la maquette peint en `<canvas>` ; la décision du 2026-12-09 prévoit du
   SVG/CSS pour les dossiers animés. À trancher au cadrage.
 - **Place dans l'app**, lien avec les outils existants (surf de l'envie) et avec les mini-jeux.
 - **Toucher** : les ronds dans l'eau et les pierres réagissent au doigt dans la maquette.
-- **Ciel** : vérifier que les nuages gris n'évoquent pas la fumée.
+- **Ciel** : vérifier que les nuages gris n'évoquent pas la fumée. *Tranché le 2026-12-14 :
+  nuages d'averse, pas de fumée (`docs/patient/L3-regarder.md`, « Forme arrêtée », planche 7).*

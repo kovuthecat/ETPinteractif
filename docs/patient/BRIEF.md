@@ -499,12 +499,15 @@ maquette des animations et des illustrations (https://claude.ai/artifact/FcVnqv3
 la maquette montrait « provisoires » sont ceux de l'app, marqués `à revalider (Thibault)` dans le code :
 ils se jugent à l'écran (`docs/patient/VALIDATION.md`).
 
-**Regarder — maquette** (plan P15, S3 ; **choix attendus à l'arrêt de la vague 2**) :
+**Regarder — maquette** (plan P15, S3 ; **choix faits le 2026-12-14**, reportés dans
+`docs/patient/L3-regarder.md` § « Forme arrêtée », qui fait foi ; texte et phrases validés en G1 le
+même jour, dans le même doc ; choix du logo dans `docs/patient/animations-envie.md`) :
 https://claude.ai/artifact/59rRwsGLWiCjekkuzKgp2L · source `design/maquettes/regarder.html` (sons :
 `design/maquettes/sons-envie/`). Ce qui entoure les cinq animations de l'outil « Regarder »
 (`docs/decisions/2026-12-14-app-patient-regarder-logo-nom.md`), en cadres de 360 × 640 avec la barre
-« ‹ Retour » et le pied « ✓ J'ai terminé » ; toutes les phrases y sont provisoires. Questions, une
-réponse recommandée cochée d'avance pour chacune :
+« ‹ Retour » et le pied « ✓ J'ai terminé » ; les phrases de la maquette restent provisoires, celles
+du doc font foi. Questions posées (une réponse recommandée cochée d'avance pour chacune ; les
+réponses sont dans « Forme arrêtée », pas ici) :
 1. *La carte et l'écran de choix* — l'image de la carte (la vague fixe · les cinq en petit) ; l'écran
    de choix (liste · grille) ; les vignettes (fixes · animées lentement) ; l'ordre (toujours le même ·
    la dernière regardée en tête) ; « ‹ Retour » pendant une animation (ramène au choix · sort de
