@@ -45,30 +45,37 @@ describe('outilsDeConsultation', () => {
 });
 
 describe('état des données réelles', () => {
-  it('OUTILS contient exactement un outil réservé à l\'app : « Jouer » (P13/S6)', () => {
-    expect(OUTILS.filter((o) => o.reserveApp).map((o) => o.id)).toEqual(['outil-jouer']);
+  it('OUTILS contient exactement deux outils réservés à l\'app : « Jouer » (P13/S6) et « Regarder » (P15/S8)', () => {
+    const reserves = ['outil-jouer', 'outil-regarder'];
+    expect(OUTILS.filter((o) => o.reserveApp).map((o) => o.id)).toEqual(reserves);
     // La consultation lit tous les autres, dans leur ordre ; la fiche imprimée part de cette liste.
     expect(outilsDeConsultation(OUTILS).map((o) => o.id)).toEqual(
-      OUTILS.map((o) => o.id).filter((id) => id !== 'outil-jouer'),
+      OUTILS.map((o) => o.id).filter((id) => !reserves.includes(id)),
     );
   });
 
-  it('tout outil partagé porte un niveau de preuve ; « Jouer » n\'en porte aucun (L3-jouer, arbitrage n° 1, d)', () => {
-    for (const outil of OUTILS.filter((o) => !o.reserveApp)) {
-      expect(['demontree', 'experts'], outil.id).toContain(outil.preuve);
-    }
-    const jouer = OUTILS.find((o) => o.id === 'outil-jouer')!;
-    expect(jouer.preuve).toBeUndefined();
-    expect('preuve' in jouer).toBe(false);
-  });
+  it.each(['outil-jouer', 'outil-regarder'])(
+    'tout outil partagé porte un niveau de preuve ; %s n\'en porte aucun (arbitrage n° 1, d)',
+    (id) => {
+      for (const outil of OUTILS.filter((o) => !o.reserveApp)) {
+        expect(['demontree', 'experts'], outil.id).toContain(outil.preuve);
+      }
+      const reserve = OUTILS.find((o) => o.id === id)!;
+      expect(reserve.preuve).toBeUndefined();
+      expect('preuve' in reserve).toBe(false);
+    },
+  );
 
-  it('« Jouer » : transverse, sans situation ni pilier, sans entrée au registre partagé', () => {
-    const jouer = OUTILS.find((o) => o.id === 'outil-jouer')!;
-    expect(jouer.situations).toEqual([]);
-    expect(jouer.transverse).toBe(true);
-    expect(jouer.piliers).toBeUndefined();
-    expect(jouer.interactif).toBeUndefined();
-  });
+  it.each(['outil-jouer', 'outil-regarder'])(
+    '%s : transverse, sans situation ni pilier, sans entrée au registre partagé',
+    (id) => {
+      const reserve = OUTILS.find((o) => o.id === id)!;
+      expect(reserve.situations).toEqual([]);
+      expect(reserve.transverse).toBe(true);
+      expect(reserve.piliers).toBeUndefined();
+      expect(reserve.interactif).toBeUndefined();
+    },
+  );
 });
 
 describe('selectionnerOutilsPertinents ne filtre pas les outils réservés', () => {

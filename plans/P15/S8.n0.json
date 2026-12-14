@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P15/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "b620ec2e9abf19e8c88a4caff8b76eeca2a7b29df76ad7970e592bdef3db8389",
+  "nonSuivis": [
+    "src/patient/regarder/Regarder.tsx"
+  ],
+  "date": "2026-12-14T13:57:41.907Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 12109
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 10247
+    }
+  ]
+}
