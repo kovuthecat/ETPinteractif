@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P13/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "dfebd2b07e0cbfef58f17915ba4d11b3218cea51510e6aac770cd87b21b7d2fe",
+  "nonSuivis": [
+    "src/patient/jouer/tuiles/Tuiles.tsx",
+    "src/patient/jouer/tuiles/partie.ts",
+    "src/patient/jouer/tuiles/rendu.test.tsx",
+    "src/patient/jouer/tuiles/tuiles.module.css"
+  ],
+  "date": "2026-12-14T15:10:43.269Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 14465
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 12440
+    }
+  ]
+}

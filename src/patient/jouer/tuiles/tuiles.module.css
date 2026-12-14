@@ -1,0 +1,106 @@
+/* « Tuiles à pivoter » (P13/S8 ; Forme arrêtée, planche 4-B ; maquette design/maquettes/jouer.html).
+   Une grille carrée de 300 px au plus (5 tuiles de 60 px), dans la largeur du jeu (328 px à 360) et la
+   hauteur jouable (371 px) : 300 + « Une autre grille » (44 + 12) à la fin. Le dessin est un SVG ;
+   chaque tuile est un vrai bouton, transparent, posé sur sa case. */
+
+.grille {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dessin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fond {
+  fill: var(--color-surface);
+}
+
+.carreau {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+/* La tuile tourne autour de son centre. */
+.tourne {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* La bande : épaisse (20 % d'une tuile), de la couleur de l'app ; un rond au centre arrondit les coudes. */
+.bande {
+  fill: none;
+  stroke: var(--color-nav);
+  stroke-width: 12;
+  stroke-linecap: butt;
+}
+
+.rond {
+  fill: var(--color-nav);
+}
+
+/* Le motif refermé : la bande passe au vert. */
+.fini .bande {
+  stroke: var(--color-confort);
+}
+
+.fini .rond {
+  fill: var(--color-confort);
+}
+
+/* Un quart de tour court ; la bande verdit en douceur. Sans cette classe (réduire les animations),
+   tout change d'un coup. */
+.anime .tourne {
+  transition: transform 0.22s ease;
+}
+
+.anime .bande {
+  transition: stroke 0.6s ease;
+}
+
+.anime .rond {
+  transition: fill 0.6s ease;
+}
+
+.boutons {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cote), 1fr);
+  grid-template-rows: repeat(var(--cote), 1fr);
+}
+
+.tuile {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tuile:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime .tourne,
+  .anime .bande,
+  .anime .rond {
+    transition: none;
+  }
+}
