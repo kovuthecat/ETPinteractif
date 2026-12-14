@@ -50,7 +50,7 @@ plan. Hors de ce plan : L5, la recette sur un vrai téléphone, tout autre chang
 | [S2](S2.md) | T1 | Maquette de l'outil « Jouer » et de ses quatre jeux | Opus | high | — | — | `design/maquettes/jouer.html` `docs/patient/BRIEF.md` | [x] 2026-12-14 |
 | [S3](S3.md) | T1 | Un outil peut être réservé à l'app : la consultation l'écarte | Sonnet | high | — | — | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/features/tabac/boite-a-outils/BoiteAOutilsModule.tsx` `src/features/tabac/plan-arret/livretSections.tsx` `src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx` | [x] 2026-12-14 |
 | [S4](S4.md) | T1 | Doc d'autorité de l'outil « Jouer » | Opus | high | — | S1, S2 | `docs/patient/L3-jouer.md` | [x] 2026-12-14 |
-| [S5](S5.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4 | `docs/patient/L3-jouer.md` `docs/patient/BRIEF.md` | [ ] |
+| [S5](S5.md) | T1 | Réponses de l'arrêt intégrées au doc et au brief | Opus | high | — | S2, S4 | `docs/patient/L3-jouer.md` `docs/patient/BRIEF.md` | [x] 2026-12-14 |
 | [S6](S6.md) | T1-T3 | L'outil « Jouer », son cadre commun et « Dessin en miroir » | Opus | high | — | S3, S5 | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/features/tabac/boite-a-outils/outils-interactifs/exclusionConsultation.test.tsx` `src/patient/situations/` `src/patient/jouer/` `src/patient/tests/moteur.test.ts` | [ ] |
 | [S7](S7.md) | T1-T2 | Le jeu « Relier d'un trait » | Opus | high | — | S6 | `src/patient/jouer/relier/` | [ ] |
 | [S8](S8.md) | T1-T2 | Le jeu « Tuiles à pivoter » | Sonnet | high | — | S6 | `src/patient/jouer/tuiles/` | [ ] |

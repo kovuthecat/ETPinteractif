@@ -1,8 +1,14 @@
 # L'outil « Jouer » — doc d'autorité du texte de l'outil et des mots de ses quatre jeux
 
-> **Statut : [proposition] — à relire (G1).** Aucun texte de ce doc n'est validé : chaque ligne
-> attend ta relecture (validée, corrigée ou refusée) à l'arrêt de la vague 2 du plan P13. S5 reporte
-> tes réponses ici ; S6 à S9 recopient ensuite, mot pour mot, ce que tu auras validé, et rien d'autre.
+> **Statut : validé (G1 du 2026-12-14).** À l'arrêt de la vague 2 du plan P13, Thibault a retenu,
+> pour chaque ligne du texte de l'outil et chaque mot des écrans, **la variante recommandée par ce
+> doc** (« Recommandations G1 », 2026-12-14) ; chaque texte retenu est marqué « validée
+> (recommandation de l'utilisateur) ». Il a répondu aux cinq arbitrages et fait ses choix sur la
+> maquette (section « Forme arrêtée »). Réponses reportées par P13/S5 le 2026-12-14, source :
+> `plans/P13/reponses-arret-vague2.md`. S6 à S9 recopient, mot pour mot, les textes marqués
+> « validée » dont la variante est retenue, et rien d'autre.
+>
+> **En attente — ne se code pas** : rien. Toutes les questions de l'arrêt ont reçu une réponse.
 >
 > Rédigé le 2026-12-14 (plan P13, session S4). Étape 4 du circuit `recherche-preuve-etp` : la source
 > brute est déposée (P13/S1), ce doc la cite sans la retoucher.
@@ -37,17 +43,19 @@
 
 - **Ce que ça change pour toi** : ici sont tous les mots de « Jouer » — la carte (accroche, principe,
   « Comment faire »), l'écran de choix, ce que disent les jeux (un bouton, un nom lu par le lecteur
-  d'écran), la fin d'une partie et le repère des trois minutes —, chacun avec sa source. Tu relis,
-  tu tranches cinq arbitrages, tu rends tes choix sur la maquette ; S5 reporte le tout.
+  d'écran), la fin d'une partie et le repère des trois minutes —, chacun avec sa source. Tu as
+  relu (G1 du 2026-12-14 : les recommandations du doc, retenues), tranché les cinq arbitrages et
+  fait tes choix sur la maquette ; S5 les a reportés ici (« Forme arrêtée »).
 - **Ce que disent les études, sans détour** : une tâche qui occupe l'attention fait baisser **un
   peu** l'envie, **sur le moment** ; c'est reproduit en laboratoire, une seule étude de terrain le
   confirme (31 étudiants). **Aucune étude ne porte sur l'un de nos quatre jeux pendant une envie de
   fumer**, et aucun jeu n'a montré d'effet sur l'arrêt ni sur la consommation. Le texte ne promet donc
   rien de plus qu'une aide pour passer le moment.
-- **Ce que je recommande en premier** : sur la carte, **aucune étiquette de niveau de preuve**, comme
-  pour « Regarder » (arbitrage n° 1) — aucune des deux étiquettes du code ne dit vrai pour cet outil,
-  et tes deux outils voisins se liront ainsi de la même façon. Revers : la carte ne dit pas ce que
-  vaut la preuve, et il faut un changement de contrat dans le code (« Ce que le code devra savoir »).
+- **Ce que tu as tranché en premier** (arbitrage n° 1, réponse d) : sur la carte, **aucune
+  étiquette de niveau de preuve**, comme pour « Regarder » — aucune des deux étiquettes du code ne
+  dit vrai pour cet outil, et tes deux outils voisins se liront ainsi de la même façon. Revers : la
+  carte ne dit pas ce que vaut la preuve, et il faut un changement de contrat dans le code, fait par
+  S6 (tête de « Ce que le code devra savoir »).
 
 ## Ce qui manque, dit d'emblée
 
@@ -191,7 +199,11 @@ de l'effet (C2) ; trois minutes comme durée utile (C8) ; toute durée d'une env
 l'arrêt ou la consommation (C5) ; les risques, dans un sens comme dans l'autre (C12) ; l'effet d'un
 score ou de son absence (C13).
 
-## Le texte de l'outil   **[proposition]**
+## Le texte de l'outil — texte validé (G1 du 2026-12-14)
+
+Chaque ligne : **validée (recommandation de l'utilisateur)** — Thibault a retenu, pour le texte
+de l'outil, la variante recommandée par ce doc, sans correction (`plans/P13/reponses-arret-vague2.md`,
+« Relecture G1 des textes ») ; l'arbitrage n° 2 garde la seconde moitié du principe (a).
 
 Aux champs de `Outil` (`src/content/tabac/outils.ts`). Où chaque champ s'affiche dans l'app :
 l'**accroche** dans « Pour vous » et les listes d'outils ; le **principe** sur la carte, sous
@@ -208,13 +220,13 @@ record ou de performance. Le même crible a été rejoué le 2026-12-14 par un p
 dépôt (copie des motifs de `controleTextes.ts`, du détecteur de durée de `outils.test.ts` et de la
 liste de mots du contrôle prévu plus bas), sur les 33 textes proposés de ce doc : aucune infraction.
 
-| Champ | Texte proposé | Motif sourcé |
+| Champ | Texte validé — validée (recommandation de l'utilisateur) | Motif sourcé |
 | --- | --- | --- |
 | `titre` | « Jouer » | Nom tranché par la décision du 2026-12-13. |
 | `accroche` | « Faire autre chose pendant que l'envie est là : un petit jeu, pour les yeux et les mains. » | Formule validée de L3-aj §P, mot pour mot (C11) ; même construction que l'accroche validée de « Regarder ». « Pour les yeux et les mains » : Q2 §4 tableau, ligne « Carte de l'outil » (« occuper les yeux et les mains »). La formulation de Q2 met « quelques minutes » dans la même phrase que l'envie : retirée (C9). Remplace l'accroche provisoire de la maquette (« … : un petit jeu, d'une main. »), qui dit le geste plutôt que ce que le jeu occupe. |
-| `principe` | « Quand l'envie est là, un jeu qui demande de l'attention peut rendre ce moment plus facile à traverser, et parfois rendre l'envie un peu moins forte. C'est une aide pour passer un moment difficile, pas un traitement. » | Phrase 1 : Q2 §4 tableau, ligne « Ce qu'il fait », formulation soutenue, reprise presque mot pour mot (C1, C3) ; « parfois » et « un peu » disent un effet petit et inconstant (C1) — **la seconde moitié est l'arbitrage n° 2**. Phrase 2 : Q1 §4, « On peut dire : Ce jeu est une aide pour passer un moment difficile » (C5) ; « pas un traitement » : principe validé de « Regarder », et Q2 synthèse (« s'ajoute aux traitements validés sans les remplacer », C12, C19). |
+| `principe` | « Quand l'envie est là, un jeu qui demande de l'attention peut rendre ce moment plus facile à traverser, et parfois rendre l'envie un peu moins forte. C'est une aide pour passer un moment difficile, pas un traitement. » | Phrase 1 : Q2 §4 tableau, ligne « Ce qu'il fait », formulation soutenue, reprise presque mot pour mot (C1, C3) ; « parfois » et « un peu » disent un effet petit et inconstant (C1) — la seconde moitié est **gardée** (arbitrage n° 2, réponse a). Phrase 2 : Q1 §4, « On peut dire : Ce jeu est une aide pour passer un moment difficile » (C5) ; « pas un traitement » : principe validé de « Regarder », et Q2 synthèse (« s'ajoute aux traitements validés sans les remplacer », C12, C19). |
 | `proposition` (« Comment faire ») | « Choisissez un jeu et laissez-le occuper vos yeux et vos mains. Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous jouez. Comptez environ 3 minutes ; vous pouvez arrêter quand vous voulez. Jouez quand cela vous aide, à côté d'autres façons de faire. Si l'envie reste très forte, essayez un autre outil, ou pensez aux substituts nicotiniques, qui peuvent aider. » | Phrase 1 : Q2 §1 (« le jeu occupe les yeux et les mains », C11). Phrase 2 : Q2 §4 tableau, ligne « Avec l'acceptation », et la phrase 2 validée de « Regarder » (« Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous regardez ») ; la fin proposée par Q2 (« et elle finit par redescendre ») est retirée : sans « même si elle peut revenir », c'est une promesse (C9). Phrase 3 : durée du jeu, affichable comme information pratique (C8, C17) ; la phrase ne contient pas « envie » (C9) ; « trois minutes proposées, jamais imposées » (décision). Phrase 4 : Q2 §4 tableau, ligne « Fréquence » (« Utilisez-le quand il vous aide, à côté d'autres façons de faire », C12, C19). Phrase 5 : phrase 5 validée de « Regarder » (arbitrage n° 8 a de son doc), **sans « recommencez »** : dans un jeu, ce serait « rejouez », que Q2 §5 écarte ; renvoi aux traitements (C19). |
-| `preuve` | **à trancher : arbitrage n° 1** (recommandation : aucune étiquette) | Aucune des deux valeurs du type ne décrit l'outil (C16). |
+| `preuve` | **aucune étiquette** (arbitrage n° 1, réponse d) : la carte n'affiche aucune ligne de niveau de preuve | Aucune des deux valeurs du type ne décrit l'outil (C16). Changement de contrat : tête de « Ce que le code devra savoir ». |
 | `consigneFiche` | « Je fais un petit jeu pendant que l'envie est là, sans lutter. » | Champ obligatoire du type, **jamais imprimé** : l'outil n'entre ni dans la consultation ni dans son livret (`reserveApp`). Ligne courte, mêmes appuis que l'accroche et la phrase 2 de la proposition ; même forme que la consigne validée de « Regarder ». |
 
 **Déjà tranché par toi le 2026-12-13, écrit comme acquis** (sans arbitrage) : « Jouer » est
@@ -223,13 +235,15 @@ situations et en pleine envie ; **rien de neuf n'est gardé sur l'appareil**, ch
 d'une grille neuve ; l'outil est **réservé à l'app** (décision : « l'outil n'apparaît pas dans la
 consultation »).
 
-## Les mots des écrans   **[proposition]**
+## Les mots des écrans — texte validé (G1 du 2026-12-14)
 
 Chaque texte porte une **clé**, pour que S6 à S9 le rangent sans le réécrire
 (`src/patient/jouer/textes.ts`). La colonne « Affiché si » dit de quelle case de la maquette dépend
-un texte : un texte dont la variante n'est pas retenue ne s'affiche pas, et S5 le barrera. **Rappel
-de la décision : aucune lecture pendant le jeu** — les seuls mots visibles dans un jeu sont ceux
-d'un bouton, et le mot unique de la fin ou des trois minutes si tu les retiens.
+un texte ; la colonne « Statut » dit ce qu'il en est après l'arrêt : **validée (recommandation de
+l'utilisateur)** pour un texte retenu (G1 : la variante recommandée par ce doc), ~~barré~~ **non
+retenu** pour un texte dont la variante n'a pas été choisie — il ne se code pas. **Rappel de la
+décision : aucune lecture pendant le jeu** — les seuls mots visibles dans un jeu sont ceux d'un
+bouton (« Effacer », « Une autre grille ») et la phrase unique des trois minutes (planche 7, B).
 
 ### Le cadre (existant, inchangé)
 
@@ -242,41 +256,43 @@ les curseurs avant et après, la phrase d'après et la question de l'envie trave
 
 ### Écran de choix (planche 1)
 
-| Clé | Texte proposé | Affiché si | Source |
-| --- | --- | --- | --- |
-| `choix-titre` | « À quoi voulez-vous jouer ? » | toujours | consigne d'usage, sans source ; même tournure que le titre validé de « Regarder » (« Que voulez-vous regarder ? »). Remplace le provisoire « Choisissez un jeu », que tu peux préférer à la relecture : il ne pose aucun problème de fond. |
-| `choix-duree` | « Comptez environ 3 minutes. Vous pouvez arrêter quand vous voulez. » | **arbitrage n° 3** | C8, C17 (durée du jeu affichable) ; décision (« proposées, jamais imposées ») ; même rôle que la ligne validée de « Regarder ». Ne contient pas « envie » (C9). Absent de la maquette : sa place serait sous le titre, comme dans « Regarder ». |
-| `au-hasard` | « Au hasard » | planche 1, « Au hasard » : oui | consigne d'usage, sans source (bouton de la maquette). |
+| Clé | Texte | Affiché si | Statut | Source |
+| --- | --- | --- | --- | --- |
+| `choix-titre` | « À quoi voulez-vous jouer ? » | toujours | validée (recommandation de l'utilisateur) | consigne d'usage, sans source ; même tournure que le titre validé de « Regarder » (« Que voulez-vous regarder ? »). Remplace le provisoire « Choisissez un jeu », écarté à la relecture. |
+| `choix-duree` | « Comptez environ 3 minutes. Vous pouvez arrêter quand vous voulez. » | arbitrage n° 3 : **(a), retenu** — sous le titre | validée (recommandation de l'utilisateur) | C8, C17 (durée du jeu affichable) ; décision (« proposées, jamais imposées ») ; même rôle que la ligne validée de « Regarder ». Ne contient pas « envie » (C9). Absent de la maquette : sa place est sous le titre, comme dans « Regarder ». |
+| ~~`au-hasard`~~ | ~~« Au hasard »~~ | planche 1, « Au hasard » : oui | **non retenu** (planche 1 : « Au hasard » non) — ne se code pas | consigne d'usage, sans source (bouton de la maquette). |
 
 **Le nom de chaque jeu, et sa ligne.** Les noms sont ceux de la décision, dans son ordre. La ligne
-ne s'affiche qu'avec la **liste** (planche 1, B) ; la grille (A) ne montre que le nom.
+s'affiche : la **liste** est retenue (planche 1, B). Noms et lignes : **validée (recommandation de
+l'utilisateur)**, sauf `ligne-relier-retour`, non retenue (arbitrage n° 5, réponse a).
 
-| Clé du nom | Nom | Clé de la ligne | Ligne (liste seulement) | Source |
+| Clé du nom | Nom | Clé de la ligne | Ligne | Source |
 | --- | --- | --- | --- | --- |
 | `nom-miroir` | « Dessin en miroir » | `ligne-miroir` | « Tracez : le trait se répète. » | consigne d'usage, sans source ; ligne de la maquette, reprise |
-| `nom-relier` | « Relier d'un trait » | `ligne-relier` | « Un seul trait, par toutes les cases. » — variante `ligne-relier-retour` : **arbitrage n° 5** | consigne d'usage, sans source ; ligne de la maquette, reprise |
+| `nom-relier` | « Relier d'un trait » | `ligne-relier` | « Un seul trait, par toutes les cases. » — ~~`ligne-relier-retour`~~ (« … Repassez dessus pour revenir. ») **non retenue** : arbitrage n° 5, réponse (a) | consigne d'usage, sans source ; ligne de la maquette, reprise |
 | `nom-tuiles` | « Tuiles à pivoter » | `ligne-tuiles` | « Touchez une tuile pour la tourner. » | consigne d'usage, sans source ; ligne de la maquette, reprise |
-| `nom-emboiter` | « Emboîter » | `ligne-emboiter` | « Posez les pièces ; une ligne pleine s'efface. » | consigne d'usage, sans source ; ligne de la maquette, reprise ; « posez » vaut pour les deux gestes de la planche 5 |
+| `nom-emboiter` | « Emboîter » | `ligne-emboiter` | « Posez les pièces ; une ligne pleine s'efface. » | consigne d'usage, sans source ; ligne de la maquette, reprise ; « posez » vaut pour le geste retenu (glisser, planche 5) |
 
 Aucune ligne ne parle de l'envie, d'un but à atteindre ni d'une durée : elles disent le geste, une
 fois, avant de jouer (maquette, planche 1, « Pourquoi B »).
 
 ### Dans les jeux (planches 2 à 5)
 
-| Clé | Texte proposé | Où | Affiché si | Source |
-| --- | --- | --- | --- | --- |
-| `effacer` | « Effacer » | bouton sous le dessin, Dessin en miroir | toujours | consigne d'usage, sans source (maquette, planche 2) |
-| `pas-garde` | « Le dessin n'est pas gardé. » | ligne sous le dessin, Dessin en miroir | planche 2, « À la sortie » : la ligne | consigne d'usage, sans source (maquette) ; dit vrai : rien n'est gardé (acquis) |
-| `recommencer` | « Recommencer » | bouton sous la grille, Relier | planche 3, « Revenir en arrière » : le bouton | consigne d'usage, sans source (maquette). Recommence **la grille**, pas le jeu après une envie : ne tombe pas sous « rejouez » (C15). |
+| Clé | Texte | Où | Affiché si | Statut | Source |
+| --- | --- | --- | --- | --- | --- |
+| `effacer` | « Effacer » | bouton sous le dessin, Dessin en miroir | toujours | validée (recommandation de l'utilisateur) | consigne d'usage, sans source (maquette, planche 2) |
+| ~~`pas-garde`~~ | ~~« Le dessin n'est pas gardé. »~~ | ligne sous le dessin, Dessin en miroir | planche 2, « À la sortie » : la ligne | **non retenu** (planche 2 : il disparaît, sans un mot) — ne se code pas | consigne d'usage, sans source (maquette) |
+| ~~`recommencer`~~ | ~~« Recommencer »~~ | bouton sous la grille, Relier | planche 3, « Revenir en arrière » : le bouton | **non retenu** (planche 3 : repasser sur son trait) — ne se code pas | consigne d'usage, sans source (maquette) |
 
 **Les noms lus par un lecteur d'écran** (invisibles à l'écran). La maquette n'en écrit pas ; sans
 eux, une session de code les inventerait. Ils nomment la chose ou le geste, rien d'autre ; l'état
-(teinte choisie) est porté par l'attribut `aria-pressed`, pas par un mot.
+(teinte choisie) est porté par l'attribut `aria-pressed`, pas par un mot. Tous : **validée
+(recommandation de l'utilisateur)** ; les trois teintes s'affichent (planche 2 : trois pastilles).
 
-| Clé | Texte proposé | Ce qu'il nomme | Source |
+| Clé | Texte validé | Ce qu'il nomme | Source |
 | --- | --- | --- | --- |
 | `nom-surface-miroir` | « Surface de dessin » | la surface où l'on trace | consigne d'usage, sans source |
-| `nom-teinte-bleu` · `nom-teinte-vert` · `nom-teinte-ocre` | « Teinte bleue » · « Teinte verte » · « Teinte ocre » | les trois pastilles (si planche 2, « Le trait » : trois pastilles) | consigne d'usage, sans source ; couleurs de la maquette |
+| `nom-teinte-bleu` · `nom-teinte-vert` · `nom-teinte-ocre` | « Teinte bleue » · « Teinte verte » · « Teinte ocre » | les trois pastilles (planche 2, « Le trait » : trois pastilles, retenu) | consigne d'usage, sans source ; couleurs de la maquette |
 | `nom-surface-relier` | « Grille à relier d'un trait » | la grille de Relier | consigne d'usage, sans source |
 | `nom-surface-tuiles` | « Grille de tuiles » | la grille de Tuiles | consigne d'usage, sans source |
 | `nom-tuile` | « Tourner la tuile » | chaque tuile (un bouton) | consigne d'usage, sans source ; dit l'effet du toucher (maquette, planche 4) |
@@ -291,18 +307,18 @@ pourra pas jouer. C'est une limite de l'outil, pas un texte à écrire ; elle se
 Seuls Relier et Tuiles ont une fin (maquette). Aucun mot de réussite : ni « bravo », ni « bien
 joué », ni « gagné » (règles de fond ; maquette, revers de B).
 
-| Clé | Texte proposé | Affiché si | Source |
-| --- | --- | --- | --- |
-| `autre-grille` | « Une autre grille » (bouton) | planche 6 : A ou B | **arbitrage n° 4** (le provisoire de la maquette est « Encore une ») ; consigne d'usage, sans source |
-| `fin-mot` | « Grille complète. » | planche 6 : B | consigne d'usage, sans source ; mot de la maquette, repris : il constate, il ne félicite pas. Vaut pour Tuiles, dont le motif refermé est aussi une grille. |
+| Clé | Texte | Affiché si | Statut | Source |
+| --- | --- | --- | --- | --- |
+| `autre-grille` | « Une autre grille » (bouton) | planche 6 : A ou B — **A retenue** | validée (recommandation de l'utilisateur) ; arbitrage n° 4, réponse (a), confirmée sur la planche 6 | arbitrage n° 4 (le provisoire de la maquette, « Encore une », est écarté) ; consigne d'usage, sans source |
+| ~~`fin-mot`~~ | ~~« Grille complète. »~~ | planche 6 : B | **non retenu** (planche 6 : A, le motif achevé seul) — ne se code pas | consigne d'usage, sans source ; mot de la maquette |
 
 ### Le repère des trois minutes (planche 7)
 
-| Clé | Texte proposé | Affiché si | Source |
-| --- | --- | --- | --- |
-| `trois-minutes` | « Trois minutes. Vous pouvez continuer, ou terminer. » | planche 7 : B | C8 (durée du jeu) ; décision (« proposées, jamais imposées ») ; ne contient pas « envie » (C9). Remplace « … continuer ou arrêter » de la maquette : « terminer » renvoie au bouton « J'ai terminé », comme la phrase de fin validée de « Regarder » (« Vous pouvez rester encore, ou terminer. »). Pas « sont passées » : trop proche de « l'envie est passée », que « Regarder » écarte. |
+| Clé | Texte | Affiché si | Statut | Source |
+| --- | --- | --- | --- | --- |
+| `trois-minutes` | « Trois minutes. Vous pouvez continuer, ou terminer. » | planche 7 : B — **retenue** | validée (recommandation de l'utilisateur) | C8 (durée du jeu) ; décision (« proposées, jamais imposées ») ; ne contient pas « envie » (C9). Remplace « … continuer ou arrêter » de la maquette : « terminer » renvoie au bouton « J'ai terminé », comme la phrase de fin validée de « Regarder » (« Vous pouvez rester encore, ou terminer. »). Pas « sont passées » : trop proche de « l'envie est passée », que « Regarder » écarte. |
 
-Variante A (trait qui se remplit) et C (aucun repère) : **aucun mot**. Sous « réduire les
+Variante A (trait qui se remplit) et C (aucun repère), non retenues : **aucun mot**. Sous « réduire les
 animations », **aucun mot propre** : les textes sont les mêmes, seuls les mouvements changent
 (maquette, planche 7, tableau).
 
@@ -315,9 +331,19 @@ animations », **aucun mot propre** : les textes sont les mêmes, seuls les mouv
 | « Niveau de preuve : à écrire » | carte, planche 1 | emplacement provisoire : arbitrage n° 1 |
 | « Quatre petits jeux à toucher et à regarder, sans mots ni son, pour faire autre chose pendant que l'envie est là. Vous arrêtez quand vous voulez. » | principe de la carte, planche 1 | dit la forme, pas ce que l'outil peut faire ni ce qu'il n'est pas ; remplacé par le `principe` sourcé ; « vous arrêtez quand vous voulez » passe dans la proposition et `choix-duree` |
 | « Faire autre chose pendant que l'envie est là : un petit jeu, d'une main. » | accroche, planche 1 | remplacée par l'`accroche` (ce que le jeu occupe, Q2 §4) |
-| « Choisissez un jeu » | titre de l'écran de choix | remplacé par `choix-titre` (même tournure que « Regarder ») — sans faute de fond, à toi de préférer l'un ou l'autre |
-| « Encore une » | bouton de fin, planche 6 | arbitrage n° 4 |
+| « Choisissez un jeu » | titre de l'écran de choix | remplacé par `choix-titre` (même tournure que « Regarder ») ; G1 du 2026-12-14 : `choix-titre` retenu |
+| « Encore une » | bouton de fin, planche 6 | arbitrage n° 4, réponse (a) : « Une autre grille ». Le nom « Encore une » qu'emploient la maquette et la fiche S6 désigne ce bouton ; son libellé est `autre-grille` |
 | « Trois minutes. Vous pouvez continuer ou arrêter. » | planche 7, B | remplacé par `trois-minutes` (« terminer », le mot du bouton) |
+
+**Les textes des variantes non retenues** (arrêt du 2026-12-14) — aucun ne se code :
+
+| Texte | Clé | Pourquoi |
+| --- | --- | --- |
+| « Au hasard » | `au-hasard` | planche 1 : « Au hasard » non |
+| « Le dessin n'est pas gardé. » | `pas-garde` | planche 2 : le dessin disparaît, sans un mot |
+| « Recommencer » | `recommencer` | planche 3 : on revient en arrière en repassant sur son trait, sans bouton |
+| « Un seul trait, par toutes les cases. Repassez dessus pour revenir. » | `ligne-relier-retour` | arbitrage n° 5, réponse (a) : la ligne n'en dit rien |
+| « Grille complète. » | `fin-mot` | planche 6 : A, le motif achevé seul, sans mot |
 
 **Les formulations des sources, écartées** :
 
@@ -360,45 +386,176 @@ animations », **aucun mot propre** : les textes sont les mêmes, seuls les mouv
   repère sur les substituts mal ajustés et le 39 89 de Q2 §5 : ils relèvent du parcours envie, **hors
   de ce plan**, qui dit déjà l'essentiel (C15).
 
+## Forme arrêtée (choix de Thibault sur la maquette, 2026-12-14)
+
+Source : `plans/P13/reponses-arret-vague2.md`, « Choix sur la maquette » (texte rendu par « Copier
+mes choix ») ; maquette `design/maquettes/jouer.html`
+(https://claude.ai/artifact/8nzPaUYsNa9mFyzacPcQH3). **Thibault a répondu aux sept planches et à
+leurs dix-huit questions** ; chaque réponse est la variante que la maquette recommandait. **Aucun
+jeu n'est refusé** : les quatre se codent (S6 Dessin en miroir, S7 Relier, S8 Tuiles, S9 Emboîter).
+Remarques libres : aucune dans les réponses transmises, sauf celle de la planche 6 (bouton),
+recopiée. Les détails décrits ci-dessous sans être une question (« la maquette dessine… ») sont ceux
+de la variante retenue, recopiés de la planche : ils ne sont pas des choix nouveaux.
+
+**Ce que les sessions de jeu attendent, en bref** :
+
+| Point | Choix arrêté |
+| --- | --- |
+| « Au hasard » à l'écran de choix | **non** |
+| Taille de Relier | **6 × 6, cases de 50 px** |
+| Taille de Tuiles | **5 × 5, tuiles de 60 px** |
+| Taille d'Emboîter | **6 × 6, cases de 44 px**, bac de trois pièces dessous |
+| Geste d'Emboîter | **glisser** la pièce du bac à la grille |
+| Grille d'Emboîter qui se remplit | **le jeu propose toujours au moins une pièce qui rentre** |
+| Fin d'une partie (Relier, Tuiles) | **le motif achevé, seul**, avec le bouton « Une autre grille » |
+| Repère des trois minutes | **rien pendant le jeu ; une phrase discrète à trois minutes** (`trois-minutes`) |
+
+**Le cadre de chaque jeu** (mesuré par S2, rappel, pas une question) : à 360 × 640, 413 px visibles
+entre la barre et le pied, mais **371 px sans défilement** ; à 375 × 812, 585 px visibles, **543 px
+sans défilement** ; largeur 328 px à 360. Tous les écrans de la maquette tiennent sous 371 px ; aucun
+ne dépasse. La maquette laisse à S6 de garder cette limite ou de réduire la réserve du cadre pour les
+jeux (42 px), « ce n'est pas un choix de forme ».
+
+### Planche 1 — la carte « Jouer » et l'écran de choix
+
+- **La carte** : une carte d'outil comme les autres, la même sous toutes les situations et en pleine
+  envie ; titre « Jouer », **aucune ligne de niveau de preuve** (arbitrage n° 1, d), « ▶ Démarrer »,
+  le `principe`, « Comment faire ⌄ ». « ▶ Démarrer » ouvre l'écran de choix, dans le cadre de
+  l'outil ; toucher un jeu l'ouvre, dans le même cadre.
+- **L'écran de choix : B, une liste de quatre lignes** — chaque ligne : un aperçu (56 px dans la
+  maquette), le nom (`nom-…`), la ligne qui dit le geste (`ligne-…`), un chevron « › ». Ordre :
+  Dessin en miroir, Relier d'un trait, Tuiles à pivoter, Emboîter. En tête : `choix-titre`, puis
+  `choix-duree` dessous (arbitrage n° 3, a).
+- **« Au hasard » : non** — l'écran de choix ne montre que les quatre jeux ; `au-hasard` ne se code pas.
+- **« ‹ Retour » pendant un jeu : ramène à l'écran de choix**, comme dans « Regarder », sans rien
+  compter. Depuis l'écran de choix, « ‹ Retour » sort de l'outil (sans compter). « ✓ J'ai terminé »
+  reste à un appui partout (pied du cadre).
+- Remarque de Thibault : aucune transmise.
+
+### Planche 2 — Dessin en miroir
+
+- **Symétrie : B, quatre axes** — le trait se répète 8 fois. On trace au doigt sur une surface
+  blanche carrée ; les axes, très pâles, ne sont qu'un repère. Pas de fin, pas de but : on dessine
+  tant qu'on veut ; le jeu n'appelle jamais la fin de partie.
+- **Le trait : trois pastilles de teinte** (le bleu, le vert et l'ocre de l'app), de 44 px, sur une
+  rangée sous le dessin, suivies de « Effacer » ; une épaisseur unique (un trait moyen). La pastille
+  choisie porte un anneau (la couleur n'est jamais le seul signe ; `aria-pressed`). La maquette
+  dessine des traits de teintes différentes côte à côte : la teinte choisie vaut pour les traits
+  suivants. « Effacer » vide la surface d'un appui.
+- **À la sortie : il disparaît, sans un mot** — à la prochaine ouverture, la surface est blanche ;
+  `pas-garde` ne se code pas.
+- Remarque de Thibault : aucune transmise.
+
+### Planche 3 — Relier d'un trait
+
+- **Taille : B, 6 × 6, cases de 50 px.** Un seul trait, tracé au doigt de case en case, jusqu'à ce
+  que toutes les cases ouvertes soient reliées ; quelques cases fermées (grises) se contournent. Une
+  grille neuve à chaque partie, toujours faisable (générateur de S7).
+- **Départ : un rond plein, de la couleur du trait**, dans la case de départ ; on pose le doigt
+  dessus et le trait en sort.
+- **Revenir en arrière : repasser sur son trait l'efface jusqu'au point touché** ; on peut aussi
+  reprendre d'une case déjà reliée, le trait s'y raccourcit. Aucun bouton ; `recommencer` ne se code
+  pas ; la ligne de l'écran de choix n'en parle pas (arbitrage n° 5, a).
+- **Grille reliée : le trait passe au vert, d'un bout à l'autre** (en une seconde, depuis le départ ;
+  d'un coup sous « réduire les animations »). Ce qui suit : planche 6.
+- Remarque de Thibault : aucune transmise.
+
+### Planche 4 — Tuiles à pivoter
+
+- **Taille : B, 5 × 5, tuiles de 60 px.** On touche une tuile, elle tourne d'un quart de tour ; on
+  continue jusqu'à ce que le motif se referme. Un nouveau motif à chaque partie, toujours faisable
+  (générateur de S8).
+- **Motif : des lignes qui se rejoignent en boucles fermées** — chaque tuile porte un bout de bande,
+  qui doit se raccorder à ses voisines (pas d'image découpée).
+- **Une tuile bien placée : rien avant la fin** — la bande raccordée suffit ; aucune teinte d'indice.
+- **Fin** : quand le motif se referme, la bande passe au vert (cadre à essayer de la planche 7 ; d'un
+  coup sous « réduire les animations ») ; ce qui suit : planche 6, même règle que Relier.
+- Remarque de Thibault : aucune transmise.
+
+### Planche 5 — Emboîter
+
+- **Grille : B, 6 × 6, cases de 44 px**, et en dessous **un bac de trois pièces** ; des pièces
+  jamais plus longues que trois cases. Une ligne ou une colonne pleine s'efface doucement (d'un coup
+  sous « réduire les animations ») ; le bac se remplit à nouveau. Ni chute, ni chrono, ni fin : on
+  pose tant qu'on veut ; le jeu n'appelle jamais la fin de partie.
+- **Geste : glisser la pièce du bac à la grille.** La pièce flotte 60 px au-dessus du doigt, qui ne
+  la cache pas ; lâchée hors d'une place libre, elle revient au bac, sans rien perdre.
+- **Quand la grille se remplit : le jeu propose toujours au moins une pièce qui rentre** — à chaque
+  tirage, au moins une des trois pièces a sa place ; au besoin, une pièce d'une seule case. Jamais de
+  « perdu ».
+- Remarque de Thibault : aucune transmise.
+
+### Planche 6 — la fin d'une partie
+
+- **Fin : A, le motif achevé, seul**, avec un bouton contour **« Une autre grille »** (`autre-grille`,
+  arbitrage n° 4, a) sous le motif ; aucun mot (`fin-mot` ne se code pas), ni score, ni temps, ni
+  étoiles. La personne regarde aussi longtemps qu'elle veut ; « Une autre grille » ouvre une grille
+  neuve ; « ✓ J'ai terminé » est celui du pied, jamais un second.
+- Vaut pour Relier et Tuiles, seuls jeux à avoir une fin ; Dessin en miroir et Emboîter n'en ont pas.
+- Remarque de Thibault : « Bouton : « Une autre grille » » (voir arbitrage n° 4).
+
+### Planche 7 — le repère des trois minutes
+
+- **Repère : B, rien pendant le jeu ; un mot discret à trois minutes** : la phrase `trois-minutes`
+  paraît sous la grille, dans la place libre, sans couvrir le jeu ni le décaler, puis s'efface d'elle-même
+  après quelques secondes ou au premier toucher. **Une seule fois.** Le temps compte depuis
+  l'ouverture de l'outil, tous jeux confondus ; rien ne s'arrête au bout, rien ne compte sans
+  « J'ai terminé ».
+- **Sous « réduire les animations »** : rien ne bouge en douceur, tout change d'un coup ; la phrase
+  paraît et part sans fondu ; aucun jeu ne perd quoi que ce soit (tableau de la planche 7).
+- Avec `choix-duree` (arbitrage n° 3, a), trois minutes sont dites deux fois : revers accepté.
+- Remarque de Thibault : aucune transmise.
+
 ## Ce que le code devra savoir (pour S6)
 
-- **Le niveau de preuve est l'arbitrage n° 1 : rien ne se code avant ta réponse.** Ce que le dépôt
-  impose aujourd'hui (mesuré le 2026-12-14) : `preuve: Preuve` est **obligatoire** dans `Outil`
-  (`src/content/tabac/outils.ts:37`) ; l'étiquette s'affiche sans condition sur la carte de l'app
-  (`src/patient/situations/PatientSituations.tsx:532`) et dans la consultation
+- **Changement de contrat à faire par S6 (T1) — aucune valeur de preuve pour cet outil**
+  (arbitrage n° 1, d). Ce n'est **pas** une troisième valeur : `Preuve` reste
+  `'demontree' | 'experts'`, `PREUVE_LABELS` ne change pas, les autres outils gardent la leur.
+  `outil-jouer` ne porte **aucune** preuve et sa carte de l'app n'affiche **aucune** ligne de preuve.
+  Ce que le dépôt impose aujourd'hui (mesuré le 2026-12-14) : `preuve: Preuve` est **obligatoire**
+  dans `Outil` (`src/content/tabac/outils.ts:37`) ; l'étiquette s'affiche sans condition sur la carte
+  de l'app (`src/patient/situations/PatientSituations.tsx:532`) et dans la consultation
   (`src/features/tabac/boite-a-outils/BoiteAOutilsModule.tsx:148`, qui indexe `PREUVE_LABELS` par ce
-  champ). Selon la réponse :
-  - (a) ou (b) : une valeur existante, rien d'autre ne change ;
-  - (c) : une **troisième valeur** du type `Preuve` et son libellé exact dans `PREUVE_LABELS` — ce que
-    la fiche S6 prévoit déjà (T1, « Décision clé ») ; aucun rendu de consultation ne change (l'outil y
-    est écarté) ;
-  - (d) : **aucune étiquette**. La fiche S6 ne le prévoit pas. Rendre `preuve` facultatif est le plus
-    direct, mais casse le typage de `BoiteAOutilsModule.tsx:148`, hors de la zone de S6 (`src/features/`
-    hors le test d'exclusion). « Regarder » a reçu la même réponse le 2026-12-14 et attend le même
-    changement (`docs/patient/L3-regarder.md`, tête de « Ce que le code devra savoir » ; plan P15,
-    session S8, en attente de la vague 4 de ce plan) : **un seul changement de contrat doit servir
-    les deux outils**. S5 écrit la forme retenue et la session qui la fait.
-- **L'entrée dans `OUTILS`** : `id: 'outil-jouer'` ; `titre`, `accroche`, `principe`, `proposition`,
-  `consigneFiche` du tableau « Le texte de l'outil », recopiés mot pour mot **une fois validés** ;
-  `situations: []`, `transverse: true`, pas de `piliers`, `reserveApp: true`, **aucune** valeur
-  `interactif` (l'outil n'entre pas dans le registre partagé avec la consultation) ; `preuve` selon
-  l'arbitrage n° 1. Commentaire au-dessus : date de la G1 et chemin de ce doc.
-- **Les mots des écrans** : un texte par clé dans `src/patient/jouer/textes.ts`, **seulement** ceux
-  que la relecture valide et dont la variante est retenue (colonne « Affiché si »). Clés possibles :
-  `choix-titre`, `choix-duree`, `au-hasard` ; `nom-miroir`, `nom-relier`, `nom-tuiles`,
-  `nom-emboiter` ; `ligne-miroir`, `ligne-relier` (ou `ligne-relier-retour`), `ligne-tuiles`,
-  `ligne-emboiter` ; `effacer`, `pas-garde`, `recommencer` ; `nom-surface-miroir`,
-  `nom-teinte-bleu`, `nom-teinte-vert`, `nom-teinte-ocre`, `nom-surface-relier`,
-  `nom-surface-tuiles`, `nom-tuile`, `nom-surface-emboiter`, `nom-bac` ; `autre-grille` (ou
-  « Encore une », arbitrage n° 4), `fin-mot` ; `trois-minutes`. Aucun autre mot dans un jeu.
+  champ, sur un outil tiré de `outilsDeConsultation(OUTILS)`). **Forme retenue** : le changement tient
+  dans la zone de S6 et **laisse `BoiteAOutilsModule.tsx` intact** —
+  - dans `outils.ts`, la preuve n'est facultative **que pour un outil réservé à l'app**
+    (`reserveApp: true`) ; un outil partagé avec la consultation la garde obligatoire (par exemple un
+    type union sur `reserveApp`) ;
+  - `outilsDeConsultation` rend le type des outils partagés, dont la preuve est obligatoire : le
+    `PREUVE_LABELS[outilDetail.preuve]` de la consultation reste bien typé, sans retouche ;
+  - la carte de l'app (`PatientSituations.tsx`) n'affiche la ligne que si l'outil a une preuve ;
+  - un test le fige : tout outil sans `reserveApp` a une preuve, `outil-jouer` n'en a pas.
+  Forme lue dans le typage, non compilée par S5 : si elle ne passe pas sans toucher
+  `BoiteAOutilsModule.tsx`, S6 s'arrête sur ce point avec les deux issues (toucher ce fichier
+  de consultation ; ou donner une preuve existante à l'outil, contre la réponse d). **Un seul
+  changement sert les deux outils** : « Regarder » a reçu la même réponse et attend le même changement
+  (`docs/patient/L3-regarder.md`, tête de « Ce que le code devra savoir » ; plan P15, session S8) ;
+  P15/S8 le trouvera fait et n'aura qu'à omettre `preuve` sur `outil-regarder`.
+- **Le texte est validé** (G1 du 2026-12-14) : S6 recopie. « En attente » : rien ; cela n'arrête
+  pas S6. Aucun jeu refusé : T3 (Dessin en miroir) se code.
+- **L'entrée dans `OUTILS`** : `id: 'outil-jouer'` ; `titre`, `accroche`, `principe` (avec sa
+  seconde moitié, arbitrage n° 2, a), `proposition`, `consigneFiche` du tableau « Le texte de
+  l'outil », recopiés mot pour mot ; `situations: []`, `transverse: true`, pas de `piliers`,
+  `reserveApp: true`, **aucune** valeur `interactif` (l'outil n'entre pas dans le registre partagé
+  avec la consultation) ; **pas de `preuve`** (ci-dessus). Commentaire au-dessus : « G1 du
+  2026-12-14 » et le chemin de ce doc.
+- **Les mots des écrans** : un texte par clé dans `src/patient/jouer/textes.ts`, **uniquement** :
+  `choix-titre`, `choix-duree` ; `nom-miroir`, `nom-relier`, `nom-tuiles`, `nom-emboiter` ;
+  `ligne-miroir`, `ligne-relier`, `ligne-tuiles`, `ligne-emboiter` ; `effacer` ;
+  `nom-surface-miroir`, `nom-teinte-bleu`, `nom-teinte-vert`, `nom-teinte-ocre`,
+  `nom-surface-relier`, `nom-surface-tuiles`, `nom-tuile`, `nom-surface-emboiter`, `nom-bac` ;
+  `autre-grille` ; `trois-minutes`. **Ni** `au-hasard`, `ligne-relier-retour`, `pas-garde`,
+  `recommencer`, `fin-mot` (variantes non retenues). Le bouton que la fiche S6 appelle « Encore une »
+  s'intitule « Une autre grille » (`autre-grille`). Aucun autre mot dans un jeu.
 - **Le contrôle (`textes.test.ts`, et l'entrée de `OUTILS`)** : chaque texte passe
   `controlerTexte` (`controleTextes.ts`) ; **les seules durées** sont dans `choix-duree`,
   `trois-minutes` et la phrase 3 de la proposition, et **aucune de ces phrases ne contient
   « envie »** (C9 — le détecteur de `outils.test.ts` peut être réemployé) ; aucun texte retenu ne
   contient « chasser », « disparaître », « à tout prix », « passée », « passera », « bravo »,
   « gagné », « perdu », « record », « score », « niveau », « cigarette », « fumée », ni le nom de
-  marque du jeu de blocs des études ; aucun texte écarté (« Ce qui ne s'affiche pas », tableau des
-  provisoires) ne figure dans le code.
+  marque du jeu de blocs des études ; aucun texte écarté (« Ce qui ne s'affiche pas » : provisoires
+  remplacés et variantes non retenues) ne figure dans `src/patient/jouer/` (« Recommencer » et
+  « Effacer » existent ailleurs dans l'app : le contrôle porte sur ce dossier).
 - **Rien de neuf n'est gardé** (acquis) : aucune clé de stockage, aucun champ ajouté ; chaque partie
   repart d'une grille neuve ; le dessin n'est pas gardé.
 - **Rien du parcours envie ne change** : curseurs, envie traversée, phrase d'après, points ; « Retour »
@@ -412,7 +569,9 @@ animations », **aucun mot propre** : les textes sont les mêmes, seuls les mouv
 
 ## Arbitrages
 
-Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la lettre.
+Chacun avec ma recommandation et son revers. **Tes réponses (2026-12-14)** : 1 (d) · 2 (a) · 3 (a)
+· 4 (a) · 5 (a) — chaque fois la recommandation (`plans/P13/reponses-arret-vague2.md`). Les options
+écartées restent écrites ci-dessous pour mémoire ; elles ne se codent pas.
 
 1. **Le niveau de preuve affiché sur la carte** (`preuve`) — aucune des deux valeurs du type ne
    décrit l'outil (C16).
@@ -442,6 +601,8 @@ Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la le
      propose un honnête (c) ; deux outils sans étiquette parmi des outils qui en ont tous une, que la
      personne peut lire comme « non évalués » ou ne pas remarquer ; et un changement de contrat à
      placer dans une session.
+   - **Réponse (2026-12-14) : (d), aucune étiquette** (recommandation). Changement de contrat fait
+     par S6 : tête de « Ce que le code devra savoir ».
 
 2. **Le principe : garder « et parfois rendre l'envie un peu moins forte » ?** (C1, C11, C15)
    - (a) **La garder** : « Quand l'envie est là, un jeu qui demande de l'attention peut rendre ce
@@ -455,6 +616,7 @@ Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la le
      disparaisse » (C15) ; qui ne sent aucune baisse peut lire le jeu comme raté. (b) garde le seul
      cadre de l'acceptation, comme « Regarder », au prix de ne plus dire pourquoi un jeu plutôt
      qu'autre chose.
+   - **Réponse (2026-12-14) : (a), la garder** (recommandation) — le `principe` validé est celui de (a).
 
 3. **Dire la durée sur l'écran de choix ?** (`choix-duree`, C8)
    - (a) **Oui**, sous le titre : « Comptez environ 3 minutes. Vous pouvez arrêter quand vous
@@ -465,6 +627,7 @@ Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la le
      « Regarder ». *Revers* : une ligne de plus sur l'écran de choix ; avec la variante B de la
      planche 7, trois minutes sont dites deux fois ; une durée affichée peut être lue, malgré les
      mots, comme celle de l'envie — la phrase ne nomme pas l'envie pour l'éviter.
+   - **Réponse (2026-12-14) : (a), oui, sous le titre** (recommandation) — `choix-duree` s'affiche.
 
 4. **Le bouton de fin de partie : « Une autre grille » ou « Encore une » ?** (planche 6, A ou B)
    - (a) **« Une autre grille »**.
@@ -474,6 +637,8 @@ Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la le
      grille » dit seulement ce que fait le bouton. *Revers* : un libellé plus long (il tient sur
      328 px) ; il s'écarte du nom que la maquette et la fiche S6 emploient — S6 reprendra le mot que tu
      retiens.
+   - **Réponse (2026-12-14) : (a), « Une autre grille »** (recommandation, confirmée à la question
+     sur la planche 6).
 
 5. **Relier : dire sur l'écran de choix comment revenir en arrière ?** (seulement si tu retiens
    « repasser sur son trait » à la planche 3 ; la maquette le suggère dans son revers)
@@ -484,8 +649,15 @@ Chacun avec ma recommandation et son revers. Tu réponds par le numéro et la le
      et les quatre lignes restent d'une phrase chacune. *Revers* : qui ne le devine pas reste dans une
      impasse sans indice, dans un jeu qui n'a pas de mot ; (b) l'évite, au prix d'une phrase de plus,
      la seule ligne qui en ait deux.
+   - **Réponse (2026-12-14) : (a), non** (recommandation) — « repasser sur son trait » est retenu
+     (planche 3) ; `ligne-relier` s'affiche, `ligne-relier-retour` ne se code pas.
 
-## Ce que tu rends à cet arrêt
+## Ce que tu rends à cet arrêt — rendu le 2026-12-14
+
+**Les trois points ont été rendus** (`plans/P13/reponses-arret-vague2.md`) et reportés par S5 :
+(1) relecture G1 — les recommandations du doc, retenues pour chaque ligne et chaque mot (« Le
+texte de l'outil », « Les mots des écrans ») ; (2) les cinq arbitrages — 1 (d), 2 (a), 3 (a), 4 (a),
+5 (a) ; (3) les choix sur la maquette — « Forme arrêtée ». La liste d'origine suit, pour mémoire.
 
 Liste fermée. S5 reporte tes réponses dans ce doc ; rien ne passe au code sans elles.
 
