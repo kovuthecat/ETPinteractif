@@ -50,3 +50,18 @@ Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
   cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
 Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
 jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
+Plan P15 (« En chemin », outil « Regarder ») :
+- `src/patient/identite.ts` : le nom « En chemin » (`NOM_APP`, `NOM_COURT`), écrit une seule fois.
+- `public/patient/icons/` : l'icône de l'app patient (pousse sur trois pierres). Sources SVG : `icone.svg`,
+  `icone-masquable.svg`, `favicon.svg` (onglet) ; PNG (192, 512, masquable 512, apple-touch 180) rendus d'après
+  ces SVG, commandes de conversion en commentaire dans `vite/pwaPatient.ts`. La consultation garde `public/favicon.svg`.
+- `public/patient/sons/` : les cinq boucles mp3 (vagues, pluie, vent, ruisseau, oiseaux) ; sources, auteurs,
+  licences et poids : `docs/patient/sons-regarder.md` ; plafond de poids : `vite/poidsSons.test.ts` ; mises en cache
+  hors ligne par `vite/pwaPatient.ts` (`DOSSIERS_PUBLICS_PRECACHE`) ; auteurs cités dans `compagnon/aPropos.ts`.
+- `src/patient/regarder/` : l'outil. Cadre commun : `Regarder.tsx` (choix, son, lecteur), `ChoixAnimation.tsx`,
+  `CadreSequence.tsx` (barre, phrases, fin, page cachée), `BoutonSon.tsx`, `lecteurSon.ts` (Web Audio : boucles en
+  fondu croisé, nappe, notes), `preferenceSon.ts` (clé `etp.patient.son`), `sequence.ts` et `horloge.ts` (temps à pause,
+  fonctions pures), `toile.ts` (`<canvas>`), `textes.ts` (mots des écrans), `types.ts` (le contrat d'une animation),
+  `animations.ts` (la liste, dans l'ordre fixe). Une animation = un dossier : `vague/`, `ciel/`, `jour/`, `ronds/`,
+  `pierres/` (`modele.ts` pur et testé, scène `.tsx`, `Vignette.tsx`, `index.ts` avec son drapeau `disponible`).
+  `contrat.test.ts` tient les cinq au même contrat. Autorité : `docs/patient/L3-regarder.md`.

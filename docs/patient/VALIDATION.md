@@ -4,6 +4,29 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P15 — « En chemin » et l'outil « Regarder » (2026-12-14)
+
+À regarder et à écouter **sur un vrai téléphone** : l'écran d'accueil, Mes outils → une situation → « Regarder » → « Démarrer » (ou le raccourci « J'ai une envie de fumer »). Aucune session n'a vu ni entendu cet outil sur un téléphone ; rien ci-dessous n'est un verdict. Une animation jugée ratée se retire par son drapeau `disponible` (dans son `index.ts`, sous `src/patient/regarder/`), sans toucher aux autres. Textes : `docs/patient/L3-regarder.md` ; sons : `docs/patient/sons-regarder.md`.
+
+- [ ] Icône : la pousse sur trois pierres, **sur l'écran d'accueil du téléphone** (après « Ajouter à l'écran d'accueil ») : se reconnaît-elle, le dessin tient-il dans le cercle sur Android ?
+- [ ] Icône, **dans l'onglet à 20 px** (la pousse devient un point) : lisible, ou à simplifier encore ?
+- [ ] Le nom « En chemin » en italique à empattements, dans l'en-tête de la présentation (22 px, graisse 600) : lisible et juste ?
+- [ ] « La vague », à 360 px : agréable ? assez riche ? fluide (le bateau, la houle, l'écume) ? Les reflets du soleil sont volontairement plus calmes que sur la maquette.
+- [ ] « Le ciel qui se dégage », à 360 px : agréable ? assez riche ? fluide (dix-sept nuages) ? **N'évoque-t-il pas la fumée ?** Le moulinet tourne-t-il trop vite pendant l'averse (environ deux tours par seconde) ?
+- [ ] « Le lever du jour », à 360 px : agréable ? assez riche ? fluide (étoiles, lucioles, brume) ? Le ciel passe-t-il sans à-coup de la nuit au jour ?
+- [ ] « Les ronds dans l'eau », à 360 px : agréable ? assez riche ? fluide ? Les anneaux se voient-ils sans trop contraster ? Le battement d'ailes de la libellule est-il gênant ?
+- [ ] « Les pierres », à 360 px : agréable ? assez riche ? fluide ? Le balancement après une pose ou un toucher est-il doux ? Toucher la pile n'importe où (pas seulement sur les pierres) la balance : à garder ?
+- [ ] Son « vagues » (boucle de « La vague »), **au haut-parleur d'un téléphone** : agréable ? la reprise de la boucle (environ toutes les 50 s) s'entend-elle ?
+- [ ] Son « pluie » puis « oiseaux » (« Le ciel ») : agréable ? le passage de l'une aux autres se fait-il sans trou ni à-coup ? La reprise des boucles s'entend-elle ?
+- [ ] Son « oiseaux » et la nappe douce (« Le lever du jour ») : agréables ? la nappe monte-t-elle avec la lumière sans gêner ? La reprise s'entend-elle ?
+- [ ] Son « ruisseau » et le carillon (« Les ronds ») : agréables ? une note à chaque rond, y compris ceux qui naissent seuls : trop, ou juste ? La reprise s'entend-elle ?
+- [ ] Son « vent » et la note de chaque pierre posée (« Les pierres ») : agréables ? les sept notes qui montent plaisent-elles ? La reprise s'entend-elle ?
+- [ ] La nappe et le carillon se jugent à part des enregistrements : fabriqués par le code, ils n'ont pas de reprise, mais leur timbre se juge à l'oreille.
+- [ ] **Sur iPhone** : avec « son allumé » retenu, le son démarre-t-il dès qu'on touche une animation (sans autre geste) ? **Téléphone en mode silencieux**, l'app se tait : est-ce bien ce que tu veux (voulu pour éviter un son inattendu en public) ?
+- [ ] Les ronds et les pierres, **le toucher d'une main** (pouce) : la réponse est-elle agréable, le rond naît-il sous le doigt, la pile se balance-t-elle sans jamais tomber ?
+- [ ] **Mouvement réduit** (réglage « réduire les animations » du téléphone) : chaque animation montre-t-elle des images fixes lisibles, avec leur phrase, et le fondu entre deux images (0,35 s) est-il doux ? Le toucher ne répond plus sur les ronds et les pierres : voulu ?
+- [ ] L'écran de choix : les cinq tuiles (vignette, nom, ligne) tiennent-elles sans défiler à 360 × 640 ? « Chaque séquence dure 3 minutes. Vous pouvez arrêter quand vous voulez. » : bien placé ?
+
 ## Compagnons redessinés (P14, 2026-12-13)
 
 À l'écran : Aujourd'hui (carte « Choisir un compagnon », compagnon en tête), Mon parcours (carte du niveau, « Changer de compagnon »), les vingt-quatre options. Ni les mouvements ni les dessins n'ont été vus dans un navigateur (aucune session n'en dispose). Dessins : `src/patient/monCompagnon/dessins/generes/` (générés, jamais retouchés à la main) ; mouvements : `dessins/mouvements.module.css` ; noms et descriptions : `catalogue.ts`.
