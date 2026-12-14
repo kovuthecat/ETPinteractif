@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P13/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "a37ce3bc6bea97ec7e574fefdb6bb8b7d319b1fa5bc2e57741b2a1df721095b8",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-jouer-q1.md",
+    "docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-jouer-q2.md",
+    "docs/evidence-tabac/2026-12-13-sources-documentaires-jouer.md"
+  ],
+  "date": "2026-12-14T12:11:14.122Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 10978
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8005
+    }
+  ]
+}
