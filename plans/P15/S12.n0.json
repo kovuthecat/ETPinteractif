@@ -3,26 +3,21 @@
   "session": "P15/S12",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "1559b68b8bdd92378ee049f87040bdbb7d468747f4c0852be87613fdf0d54296",
-  "nonSuivis": [
-    "src/patient/regarder/pierres/Pierres.tsx",
-    "src/patient/regarder/pierres/Vignette.tsx",
-    "src/patient/regarder/pierres/modele.test.ts",
-    "src/patient/regarder/pierres/modele.ts"
-  ],
-  "date": "2026-12-14T14:27:24.125Z",
+  "empreinte": "972304604f2351b507abee6e2e45f95450072b57acd8e3e51c2723b2fc15caeb",
+  "nonSuivis": [],
+  "date": "2026-12-14T14:29:15.026Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 33940
+      "dureeMs": 17991
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 12202
+      "dureeMs": 10940
     }
   ]
 }
