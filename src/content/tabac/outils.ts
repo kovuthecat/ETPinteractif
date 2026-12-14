@@ -292,6 +292,22 @@ export const OUTILS: Outil[] = [
       "Choisissez un jeu et laissez-le occuper vos yeux et vos mains. Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous jouez. Comptez environ 3 minutes ; vous pouvez arrêter quand vous voulez. Jouez quand cela vous aide, à côté d'autres façons de faire. Si l'envie reste très forte, essayez un autre outil, ou pensez aux substituts nicotiniques, qui peuvent aider.",
     consigneFiche: "Je fais un petit jeu pendant que l'envie est là, sans lutter.",
   },
+  // G1 du 2026-12-14 — texte validé (le `principe` dans sa forme corrigée), recopié mot pour mot de
+  // docs/patient/L3-regarder.md (« Le texte de l'outil »). Réservé à l'app, sans niveau de preuve
+  // (arbitrage n° 1, d), sans `interactif` : l'app le câble elle-même (src/patient/regarder/).
+  {
+    id: 'outil-regarder',
+    titre: 'Regarder',
+    accroche: "Faire autre chose pendant que l'envie est là : regarder une scène calme.",
+    situations: [],
+    transverse: true,
+    reserveApp: true,
+    principe:
+      "Les paysages de nature aident beaucoup de personnes à se détendre. C'est une aide pour traverser un moment, pas un traitement.",
+    proposition:
+      "Choisissez une scène et laissez vos yeux la suivre. Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous regardez. Quand on est trop fatigué ou trop tendu pour faire quelque chose, regarder peut suffire à se poser. Le son est coupé au départ : vous pouvez l'allumer, avec des écouteurs si vous êtes entouré. Si l'envie reste très forte, recommencez, choisissez un autre outil, ou pensez aux substituts nicotiniques, qui peuvent aider.",
+    consigneFiche: "Je regarde une scène calme pendant que l'envie est là, sans lutter.",
+  },
 ];
 
 /**

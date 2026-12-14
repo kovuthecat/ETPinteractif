@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="#5c4b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="fenetre"><circle cx="256" cy="256" r="196"/></clipPath>
+  </defs>
+  <!-- Une fenêtre ronde sur un paysage calme -->
+  <g clip-path="url(#fenetre)">
+    <rect x="40" y="40" width="432" height="432" fill="#f1f3ee" stroke="none"/>
+    <!-- Soleil bas, à demi caché par les collines -->
+    <circle cx="256" cy="216" r="58" fill="#f1e2c0"/>
+    <path d="M256 136 L256 122 M312 160 L322 150 M200 160 L190 150 M332 216 L346 216 M180 216 L166 216" stroke="#c9b27f"/>
+    <!-- Trois plans de collines -->
+    <path d="M40 300 C110 248 180 242 236 276 C300 242 390 240 472 300 L472 472 L40 472 Z" fill="#dcdcc0"/>
+    <path d="M40 346 C140 300 260 308 350 346 L472 352 L472 472 L40 472 Z" fill="#cbcaa6"/>
+    <path d="M40 388 C150 372 340 372 472 388 L472 472 L40 472 Z" fill="#bfbe97"/>
+    <!-- Le lac, avec deux ronds dans l'eau -->
+    <path d="M134 406 C186 380 274 380 326 406 C274 438 186 438 134 406 Z" fill="#c9d5da"/>
+    <ellipse cx="230" cy="406" rx="48" ry="8" stroke="#8fa3ad"/>
+    <ellipse cx="230" cy="406" rx="26" ry="4.5" stroke="#8fa3ad"/>
+    <!-- Trois pierres en équilibre sur la rive -->
+    <ellipse cx="368" cy="388" rx="28" ry="14" fill="#c9d5da"/>
+    <ellipse cx="368" cy="370" rx="20" ry="10" fill="#f6efe4"/>
+    <ellipse cx="370" cy="356" rx="12" ry="7" fill="#dcdcc0"/>
+  </g>
+  <circle cx="256" cy="256" r="196"/>
+</svg>

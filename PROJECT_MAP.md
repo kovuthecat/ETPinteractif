@@ -131,8 +131,11 @@ quiz ne retient rien.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
-(manifest + service worker), `src/patient/identite.ts` (nom provisoire), `src/content/patientAppUrl.ts`
-+ `scripts/generer-qr-patient.mjs` (`npm run qr:patient` régénère `public/qr/patient.png`).
+(manifest + service worker), `src/patient/identite.ts` (nom « En chemin »), `src/content/patientAppUrl.ts`
++ `scripts/generer-qr-patient.mjs` (`npm run qr:patient` régénère `public/qr/patient.png`),
+`src/patient/regarder/` (outil « Regarder » : cadre commun + une animation par dossier),
+`public/patient/sons/` (cinq boucles mp3, `docs/patient/sons-regarder.md`), `public/patient/icons/`
+(icône : sources SVG, PNG rendus d'après elles ; commandes dans `vite/pwaPatient.ts`).
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.

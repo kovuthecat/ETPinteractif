@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P15/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "5b059f0da49e336d31f7001a6e71ef4ec4364dda8bac25338d6ebcc3b0d0461d",
+  "nonSuivis": [
+    "src/patient/regarder/vague/Vague.tsx",
+    "src/patient/regarder/vague/Vignette.tsx",
+    "src/patient/regarder/vague/modele.test.ts",
+    "src/patient/regarder/vague/modele.ts"
+  ],
+  "date": "2026-12-14T14:18:33.279Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13505
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 12748
+    }
+  ]
+}

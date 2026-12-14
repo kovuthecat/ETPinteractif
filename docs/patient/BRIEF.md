@@ -11,7 +11,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   ce qui a été vu ensemble ;
 - **être remise à un patient jamais vu** par un autre soignant : elle doit se comprendre seule.
 
-## Ce qu'elle fait aujourd'hui (fin du plan P13)
+## Ce qu'elle fait aujourd'hui (fin des plans P13 et P15)
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
@@ -154,6 +154,28 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   2026-12-14) ; jugement « agréable au téléphone » : `docs/patient/VALIDATION.md`.
 - **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
   aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
+- **Seize outils, dont « Regarder »** (plan P15, 2026-12-14) : les quatorze d'origine, plus « Jouer »
+  (plan P13, `docs/patient/L3-jouer.md`) et « Regarder », tous deux réservés à l'app (absents de la
+  consultation et du livret). « Regarder » est proposé sous toutes les situations et en pleine envie ;
+  il n'affiche aucune ligne de niveau de preuve. Texte, phrases et mots des écrans :
+  `docs/patient/L3-regarder.md` (qui fait foi). Code : `src/patient/regarder/`.
+  - **Ce qu'il fait, en trois lignes** : « Démarrer » ouvre un choix de cinq animations de trois minutes
+    (la vague, le ciel qui se dégage, le lever du jour, les ronds dans l'eau, les pierres) ; chacune
+    montre une scène calme, une barre fine de progression et des phrases courtes, et se quitte à tout
+    moment (« ‹ Retour » ramène au choix, sans rien compter). Les ronds et les pierres répondent au
+    doigt, jamais nécessairement. Pendant une envie, la séquence vue en entier mène au curseur « après »
+    du parcours envie, sans un mot ; hors envie, une phrase de fin, l'animation continue, « J'ai
+    terminé » sort. Aucune phrase ne dit combien dure une envie. Sous « réduire les animations »,
+    chaque animation est une suite d'images fixes avec les mêmes phrases.
+  - **Le son** : coupé à l'ouverture ; un bouton « Son coupé / Son allumé » (en bas à droite de l'image)
+    l'allume. Le choix « son allumé » est la seule chose retenue sur le téléphone, clé
+    `etp.patient.son`, sauvegardée et effacée avec le reste. Cinq boucles enregistrées (vagues, pluie,
+    vent, ruisseau, oiseaux ; mp3 mono, environ 50 s, 1,43 Mo en tout, plafond de poids gardé par
+    `vite/poidsSons.test.ts`), enchaînées en fondu croisé, avec une nappe douce et des notes fabriquées
+    par le code ; sources, auteurs et licences : `docs/patient/sons-regarder.md`, auteurs cités dans
+    « À propos ». Sur iPhone, le bouton silencieux coupe tout (voulu). Fichiers servis par le site
+    lui-même et mis en cache hors ligne.
+  - **Retirer une animation** : son drapeau `disponible` (dans son `index.ts`), sans toucher aux autres.
 - **Animations reprises** (P12) : douze dessins animés redessinés d'après les remarques de Thibault, avec
   l'ordre de ce qui bouge revu (« Pourquoi c'est si dur » : la jauge du manque ; « Nicotine et fumée » :
   le cerveau et la fumée, la boîte, les serrures qui s'ajoutent ; « Ce que l'arrêt répare » : la
@@ -230,8 +252,12 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 
 - **Adresse de test** : `https://etp-interactif.vercel.app/patient/` (sous-chemin du déploiement de la
   consultation). L'adresse remise à de vrais patients se décidera à la diffusion.
-- **Nom provisoire** « Sans filtre » (Thibault, 2026-12-10 ; à rediscuter à la diffusion) : un seul
-  fichier, `src/patient/identite.ts`.
+- **Nom** : « En chemin », écrit en italique à empattements (Thibault, 2026-12-14 ; remplace
+  « Sans filtre » ; « Cailloux » est gardé en réserve) : un seul fichier, `src/patient/identite.ts`.
+  **À vérifier par Thibault avant la diffusion, hors dépôt : que « En chemin » est libre (INPI et
+  magasins d'applications).** Icône : la pousse sur trois pierres (`public/patient/icons/`, sources SVG
+  `icone.svg`, `icone-masquable.svg`, `favicon.svg` ; PNG fabriqués d'après elles, commandes de
+  conversion en commentaire dans `vite/pwaPatient.ts`) ; la consultation garde son icône.
 - **QR** : image statique `public/qr/patient.png`, encodant `PATIENT_APP_URL`
   (`src/content/patientAppUrl.ts`). Si l'adresse change : `npm run qr:patient`, puis commiter l'image.
 
@@ -565,7 +591,8 @@ validés en G1 le même jour, dans le même doc).
 - Relecture des textes de présentation de l'app (nom, exergue d'Aujourd'hui, introductions, manifeste
   d'installation) : jamais « traitement », jamais « supprime l'envie de fumer », jamais une promesse
   de résultat (`L2-agir.md` §I) ; relevé fait en fin de L2, c'est Thibault qui tranche.
-- Nom et adresse définitifs : avant diffusion.
+- Adresse définitive : avant diffusion. Le nom « En chemin » est retenu ; reste la vérification INPI et
+  magasins d'applications, à faire par Thibault (voir « Où elle vit »).
 - **Fin du lot L4 — ce qui n'est pas dans l'app** (détail : `docs/patient/L4-apprendre.md`, « En attente »,
   et le bilan de `plans/P11/S16.md`) :
   - dans le dossier « Ce que l'arrêt répare », l'écran « Sur 100 personnes » (forme du chiffre à choisir)

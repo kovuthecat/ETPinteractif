@@ -3,10 +3,11 @@ import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-i
 
 /**
  * Outils que l'app câble elle-même, sans entrée au registre partagé avec la consultation
- * (`OUTILS_INTERACTIFS`) : « Jouer » (P13/S6) vit sous `src/patient/jouer/` et n'entre pas dans le
- * registre — il est réservé à l'app, et le registre est partagé.
+ * (`OUTILS_INTERACTIFS`) : « Jouer » (P13/S6) vit sous `src/patient/jouer/`, « Regarder » (P15/S8)
+ * sous `src/patient/regarder/` ; aucun n'entre dans le registre — ils sont réservés à l'app, et le
+ * registre est partagé.
  */
-export const OUTILS_CABLES_APP: ReadonlySet<string> = new Set(['outil-jouer']);
+export const OUTILS_CABLES_APP: ReadonlySet<string> = new Set(['outil-jouer', 'outil-regarder']);
 
 /**
  * Un outil « se lance » dans l'app (sa carte porte « Démarrer ») : il a un composant au registre

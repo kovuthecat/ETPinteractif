@@ -107,3 +107,23 @@ n'est tranché ni abandonné. Même convention que `TASKS.md` ; une ligne faite 
 - [ ] `ChoixCompagnon.tsx` : le titre de chaque famille est un `<span>` ; un titre sémantique serait plus propre (le groupe reste annoncé par `role="group"`) · modèle: Sonnet, effort: low
 - [ ] Famille « Lieux » : libellé et contenu à revalider par Thibault (marqué `// à revalider` dans le code) · modèle: —, effort: —
 - [ ] N1 non fait : contrôle à la main de `/patient/` à 360 px puis 768 px (carte de choix à quatre groupes, en-tête d'Aujourd'hui, « Changer de compagnon », consoles) ; checklist dans `plans/P14/S3.md` · env: Desktop
+
+## Revue du plan P15 (clos 2026-12-14) — 0 bloquant, backlog versé · jugements à rendre au téléphone : `docs/patient/VALIDATION.md`, bloc P15
+
+- [x] Image de la carte « Regarder » absente (et celle de « Jouer ») : dessinées le 2026-12-14, à juger à l’œil — `design/illustrations/outil-regarder.svg` et `outil-jouer.svg`, PNG 512 × 512 dans `public/illustrations/tabac/`
+- [ ] **Mon parcours** : la mention des auteurs des sons s'affiche avant les numéros d'aide (`MonParcours.tsx`) · modèle: Sonnet, effort: low
+- [ ] **N1 non joué** (navigateur in-app, 360 px) : raccourci « envie » vers « Regarder », fin de séquence en envie, mouvement réduit, comportement hors ligne · env: Desktop · modèle: Sonnet, effort: low
+- [ ] **À trancher** : le message « Le son est allumé : vous l'aviez choisi. » n'est pas affiché par défaut (point ouvert de l'arbitrage S5) · modèle: —, effort: —
+- [ ] **Relecture G1 à soumettre à ton œil** : « Rien à faire. » (jour-1, `docs/patient/L3-regarder.md:297`) peut se lire « sans espoir » ; renvoi « Q2 §3 tableau [25-29] » à resserrer (`L3-regarder.md:166`) ; « Forme arrêtée » (une seule boucle) à confirmer au téléphone · modèle: —, effort: —
+- [ ] **À toi avant diffusion** : « En chemin » libre à l'INPI et dans les magasins d'applications (hors plan P15) · modèle: —, effort: —
+- [ ] **Code, mineurs de S7 à S13** :
+  - `vite/pwaPatient.ts:31` : espace manquant après `=` (S7)
+  - `vite/poidsSons.test.ts` : ne vérifie pas les cinq noms attendus, un fichier manquant passerait (S4)
+  - `regarder/lecteurSon.ts:~175` : `v.sources` ne se vide pas pendant une voix ; à purger si la séquence s'allonge (S8)
+  - `regarder/Regarder.tsx:~75` : deux chemins de naissance du lecteur, dont un sans geste utilisateur ; acceptable, commenté (S8)
+  - `regarder/ciel/Ciel.tsx:~150` : branche morte en mouvement réduit (`entree()` évalué pour rien) (S9)
+  - `regarder/jour/Jour.tsx:194` : `son.nappe` appelé à chaque rendu, couplé au cadre de 250 ms (S10)
+  - `regarder/ronds/Ronds.tsx:~175` : pas de limite de cadence au toucher, une note par appui ; à surveiller au téléphone, plafonnement éventuel côté `lecteurSon` (S11)
+  - `regarder/ronds/modele.ts` : cumul flottant de `PAS_S`, sans effet visible (S11)
+  - `regarder/contrat.test.ts:~143` : `sansCommentaires` masquerait la suite d'une ligne si une chaîne contient `//` (S13)
+- [ ] **Non relus** (données, ou hors périmètre code) : `docs/evidence-tabac/*regarder*` (S2) ; `design/maquettes/regarder.html` ligne à ligne (S3) ; `public/patient/sons/*.mp3` et `docs/patient/sons-regarder.md` durées et débits (S4, S8) ; `public/patient/icons/*`, `SourceSerif4-latin-italic.woff2` (S7)

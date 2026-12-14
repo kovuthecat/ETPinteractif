@@ -29,6 +29,7 @@ import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
 import Jouer from '../jouer/Jouer';
 import { destinationRetour } from '../jouer/etat';
+import Regarder from '../regarder/Regarder';
 import { aUnDepart } from './depart';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
@@ -307,11 +308,15 @@ export default function PatientSituations({
   // du cadre porte « Retour », qui ramène d'un jeu à l'écran de choix (Forme arrêtée, planche 1).
   // En mémoire le temps de l'outil, jamais enregistré.
   const [jeuJouer, setJeuJouer] = useState<string | null>(null);
-  // Outil quitté par le geste « précédent » du navigateur : le mot nommé et le jeu ouvert partent avec lui.
+  // « Regarder » (P15/S8) : l'animation ouverte, ou `null` pour l'écran de choix — même raison, même
+  // durée de vie que `jeuJouer` (L3-regarder, Forme arrêtée, planche 1).
+  const [animRegarder, setAnimRegarder] = useState<string | null>(null);
+  // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu et l'animation ouverts partent avec lui.
   useEffect(() => {
     if (activeOutilId === null) {
       setNomme(null);
       setJeuJouer(null);
+      setAnimRegarder(null);
     }
   }, [activeOutilId]);
 
@@ -422,6 +427,7 @@ export default function PatientSituations({
       enregistrerGestes(pas.gestes);
       setNomme(null);
       setJeuJouer(null);
+      setAnimRegarder(null);
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: selectedSituation } : null);
         setSorties((n) => n + 1);
@@ -431,10 +437,12 @@ export default function PatientSituations({
     const fermer = () => sortir(false);
     /**
      * « ‹ Retour » de la barre : sort sans compter ; dans « Jouer », un jeu ouvert ramène d'abord à
-     * l'écran de choix, sans rien compter non plus (Forme arrêtée, planche 1).
+     * l'écran de choix, sans rien compter non plus (Forme arrêtée, planche 1) — de même, dans
+     * « Regarder », une animation ouverte (L3-regarder, Forme arrêtée, planche 1).
      */
     const retour = () => {
       if (activeOutil?.id === 'outil-jouer' && destinationRetour(jeuJouer) === 'choix') setJeuJouer(null);
+      else if (activeOutil?.id === 'outil-regarder' && animRegarder !== null) setAnimRegarder(null);
       else sortir(false);
     };
 
@@ -545,6 +553,16 @@ export default function PatientSituations({
     // tenu par cet écran (`jeuJouer`) : « Retour » ramène d'un jeu à l'écran de choix.
     if (activeOutil && activeOutil.id === 'outil-jouer') {
       return cadreOutil(activeOutil, <Jouer jeu={jeuJouer} onJeu={setJeuJouer} />);
+    }
+
+    // « Regarder » (P15/S8) : réservé à l'app, absent du registre partagé — câblé ici, à côté de
+    // « Jouer ». `enEnvie` est l'état que `sortir` lit déjà : c'est le seul lien avec le parcours envie.
+    // Pendant une envie, la fin de la séquence vaut « J'ai terminé » (Forme arrêtée, planche 5).
+    if (activeOutil && activeOutil.id === 'outil-regarder') {
+      return cadreOutil(
+        activeOutil,
+        <Regarder animation={animRegarder} onAnimation={setAnimRegarder} enEnvie={envie} surTermine={() => sortir(true)} />,
+      );
     }
 
     // « Surfer sur l'envie » (planche 6-A) : nommer d'abord, puis le minuteur partagé, inchangé,

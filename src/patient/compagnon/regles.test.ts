@@ -7,7 +7,7 @@ import { itemsDuTest, type Valeurs } from '../tests/banque';
 import { observations } from '../tests/moteur';
 import { CLE_CARNET, lireCarnet } from '../carnet/lireCarnet';
 import type { CarnetEntry } from '../lib/carnetSynthese';
-import { A_PROPOS, TITRE_A_PROPOS } from './aPropos';
+import { A_PROPOS, SONS_REGARDER, TITRE_A_PROPOS } from './aPropos';
 import { FICHES, SECTIONS_PROTOCOLE } from './fiches';
 import {
   CONFIANCE_BASSE_MAX,
@@ -779,8 +779,10 @@ describe('fiches', () => {
 });
 
 describe('« À propos »', () => {
-  it('compte trois phrases, non vides', () => {
-    expect(A_PROPOS).toHaveLength(3);
+  it('compte trois phrases de présentation, puis les sept lignes des auteurs des sons (P15/S8), non vides', () => {
+    expect(A_PROPOS).toHaveLength(3 + SONS_REGARDER.length);
+    expect(SONS_REGARDER).toHaveLength(7);
+    expect(A_PROPOS.slice(3)).toEqual(SONS_REGARDER);
     for (const phrase of A_PROPOS) expect(phrase.trim()).not.toBe('');
   });
 

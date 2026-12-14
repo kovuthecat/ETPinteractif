@@ -892,8 +892,11 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
   it('« Jouer » a un départ : câblé par l\'app, sans entrée au registre partagé', () => {
     expect(JOUER.interactif).toBeUndefined();
     expect(aUnDepart(JOUER)).toBe(true);
-    // Les autres outils gardent la règle d'avant : un départ s'ils ont un composant au registre.
-    for (const o of OUTILS.filter((x) => x.id !== JOUER.id)) expect(aUnDepart(o), o.id).toBe(Boolean(o.interactif));
+    // Les autres outils gardent la règle d'avant : un départ s'ils ont un composant au registre
+    // (« Regarder », P15/S8, est lui aussi câblé par l'app : vérifié plus bas).
+    for (const o of OUTILS.filter((x) => x.id !== JOUER.id && x.id !== 'outil-regarder')) {
+      expect(aUnDepart(o), o.id).toBe(Boolean(o.interactif));
+    }
   });
 
   it('la carte « Jouer » : titre, aucune ligne de niveau de preuve, « Démarrer » sous le titre, puis le principe', () => {
@@ -1009,8 +1012,7 @@ describe('sortir de « Jouer » : rien de neuf n\'est gardé, « Retour » ne co
     expect(texte(html)).toContain(QUESTION_APRES);
   });
 
-  it('jouer n\'ajoute aucune clé au stockage ; « J\'ai terminé » n\'écrit que la progression existante', () => {
-    const avant = cles();
+  it('jouer n\'ajoute aucune clé au stockage ; « J\'ai terminé » n\'écrit que la progression existante', () => {    const avant = cles();
     // Une partie : l'outil ouvert (écran de choix), puis chaque jeu proposé, rendu.
     ecran({ situation: SITUATION.id, outil: JOUER.id });
     ecran({ outil: JOUER.id, envie: true });
@@ -1020,5 +1022,98 @@ describe('sortir de « Jouer » : rien de neuf n\'est gardé, « Retour » ne co
     expect(cles()).toEqual(avant);
     enregistrerGestes(sortirOutil({ outilId: JOUER.id, termine: true, envie: false, avant: null }).gestes);
     expect(cles().filter((k) => !avant.includes(k))).toEqual([CLE_PROGRESSION]);
+  });
+});
+
+describe('« Regarder » entre dans Mes outils (P15/S8, T1)', () => {
+  const REGARDER = OUTILS.find((o) => o.id === 'outil-regarder')!;
+
+  it('l\'outil est dans OUTILS et l\'app le voit sous toutes les situations (transverse)', () => {
+    expect(REGARDER).toBeDefined();
+    for (const s of SITUATIONS) {
+      expect(selectionnerOutilsPertinents(OUTILS, [s]).map((o) => o.id), s.id).toContain(REGARDER.id);
+    }
+  });
+
+  it('une situation choisie : « Regarder » est proposé sur l\'écran, hors envie comme en envie', () => {
+    for (const envie of [false, true]) {
+      const html = ecran({ situation: SITUATION.id, envie });
+      const liste = html.slice(html.search(classe('autresListe')));
+      expect(texte(liste), `envie=${envie}`).toContain(REGARDER.titre);
+    }
+  });
+
+  it('« Regarder » a un départ : câblé par l\'app, sans entrée au registre partagé', () => {
+    expect(REGARDER.interactif).toBeUndefined();
+    expect(aUnDepart(REGARDER)).toBe(true);
+  });
+
+  it('la carte « Regarder » : titre, aucune ligne de niveau de preuve, « Démarrer » sous le titre, puis le principe', () => {
+    const html = renderToStaticMarkup(
+      createElement(CarteOutil, {
+        outil: REGARDER,
+        favori: false,
+        onBasculerFavori: rien,
+        onDemarrer: rien,
+        commentOuvert: false,
+        onBasculerComment: rien,
+      }),
+    );
+    expect(html).toContain(`>${REGARDER.titre}</h2>`);
+    expect(html).not.toMatch(classe('preuve'));
+    expect(texte(html)).not.toMatch(/Efficacité démontrée|Recommandé par les experts|Niveau de preuve/);
+    expect(html.indexOf('</h2>')).toBeLessThan(html.indexOf('Démarrer'));
+    expect(html.indexOf('Démarrer')).toBeLessThan(html.search(classe('principe')));
+    expect(texte(html)).toContain(REGARDER.principe);
+  });
+
+  it('« Démarrer » de la carte ouvre « Regarder » (par son identifiant)', () => {
+    const ouverts: string[] = [];
+    const arbre = CarteOutil({
+      outil: REGARDER,
+      favori: false,
+      onBasculerFavori: rien,
+      onDemarrer: () => ouverts.push(REGARDER.id),
+      commentOuvert: false,
+      onBasculerComment: rien,
+    });
+    const demarrer = elements(arbre).filter((e) => e.type === 'button' && texteElement(e).includes('Démarrer'));
+    expect(demarrer).toHaveLength(1);
+    demarrer[0].props.onClick?.();
+    expect(ouverts).toEqual([REGARDER.id]);
+  });
+
+  it('ouvert, « Regarder » est dans le cadre commun, sur l\'écran de choix — depuis une situation, hors envie comme en envie', () => {
+    for (const envie of [false, true]) {
+      const html = ecran({ situation: SITUATION.id, outil: REGARDER.id, envie });
+      expect(html, `envie=${envie}`).toMatch(classe('cadreOutil'));
+      expect(html, `envie=${envie}`).toContain(`>${REGARDER.titre}</h1>`);
+      expect(texte(html), `envie=${envie}`).toContain(J_AI_TERMINE);
+      expect(texte(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
+      expect(texte(html).match(new RegExp(J_AI_TERMINE, 'g')), `envie=${envie}`).toHaveLength(1);
+      expect(html.match(/_retourOutil_/g), `envie=${envie}`).toHaveLength(1);
+      const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));
+      expect(corps, `envie=${envie}`).toContain('data-regarder="choix"');
+      // Le seul lien avec le parcours : l'état « envie » que `sortir` lit déjà.
+      expect(corps, `envie=${envie}`).toContain(`data-regarder-envie="${envie}"`);
+    }
+  });
+
+  it('ouvert directement (favori, « Pour vous ») : le même cadre, le même écran de choix', () => {
+    const html = ecran({ outil: REGARDER.id });
+    expect(html).toMatch(classe('cadreOutil'));
+    expect(html).toContain('data-regarder="choix"');
+  });
+
+  it('« J\'ai terminé » compte l\'usage ; en mode envie il mène au second curseur ; « Retour » ne compte pas', () => {
+    expect(sortirOutil({ outilId: REGARDER.id, termine: true, envie: false, avant: null }).gestes).toEqual([
+      { type: 'outil', outilId: REGARDER.id, horsEnvie: true },
+    ]);
+    const pas = sortirOutil({ outilId: REGARDER.id, termine: true, envie: true, avant: 7 });
+    expect(pas.etat.etape).toBe('mesure');
+    expect(pas.gestes).toEqual([{ type: 'outil', outilId: REGARDER.id, horsEnvie: false }]);
+    for (const envie of [false, true]) {
+      expect(sortirOutil({ outilId: REGARDER.id, termine: false, envie, avant: 6 }).gestes, `envie=${envie}`).toEqual([]);
+    }
   });
 });

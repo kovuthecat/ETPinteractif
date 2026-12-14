@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { CHEMIN_APP, NOM_APP } from '../src/patient/identite.ts'
 import {
+  DOSSIERS_PUBLICS_PRECACHE,
   ICONES,
   URL_APPLE_TOUCH_ICON,
   URL_FAVICON,
@@ -11,6 +12,7 @@ import {
   genererSW,
   injecterTitre,
   listePrecache,
+  listerFichiers,
   versionPrecache,
   type PieceBundle,
 } from './pwaPatient.ts'
@@ -228,5 +230,21 @@ describe('controlerPrecache', () => {
     const ecarts = controlerPrecache(liste.filter((u) => u !== '/assets/patient-AAA.css'), html, () => true)
     expect(ecarts).toHaveLength(1)
     expect(ecarts[0]).toContain('/assets/patient-AAA.css')
+  })
+})
+
+describe('les sons de « Regarder » sont gardés hors ligne (P15/S8)', () => {
+  const SONS = ['vagues', 'pluie', 'vent', 'ruisseau', 'oiseaux'].map((nom) => `/patient/sons/${nom}.mp3`)
+  const dossierPublic = fileURLToPath(new URL('../public', import.meta.url))
+
+  it('le dossier des sons est précaché', () => {
+    expect(DOSSIERS_PUBLICS_PRECACHE).toContain('patient/sons')
+  })
+
+  it('les cinq boucles sont listées depuis public/, et entrent dans la liste du service worker', () => {
+    const publics = DOSSIERS_PUBLICS_PRECACHE.flatMap((dossier) => listerFichiers(dossierPublic, dossier))
+    for (const son of SONS) expect(publics, son).toContain(son)
+    const liste = listePrecache(bundleFactice(), publics)
+    for (const son of SONS) expect(liste, son).toContain(son)
   })
 })

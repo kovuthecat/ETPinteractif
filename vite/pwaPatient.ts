@@ -33,8 +33,12 @@ export const URL_MANIFEST =`${CHEMIN_APP}manifest.webmanifest`
 export const URL_ENTREE_HTML = `${CHEMIN_APP}index.html`
 export const URL_SW = `${CHEMIN_APP}sw.js`
 
-/** Dossiers de public/ copiés tels quels dans le précache (ni cardio ni diabète : hors app patient). */
-export const DOSSIERS_PUBLICS_PRECACHE = ['fonts', 'illustrations/tabac'] as const
+/**
+ * Dossiers de public/ copiés tels quels dans le précache (ni cardio ni diabète : hors app patient).
+ * `patient/sons` : les cinq boucles de « Regarder » (P15/S8), jouées hors ligne ; leur poids est gardé
+ * par `poidsSons.test.ts`.
+ */
+export const DOSSIERS_PUBLICS_PRECACHE = ['fonts', 'illustrations/tabac', 'patient/sons'] as const
 
 /** Nom de l'entrée Rollup de l'app patient (clé de `build.rollupOptions.input`). */
 export const ENTREE_PATIENT = 'patient'
@@ -169,7 +173,8 @@ export function controlerPrecache(
   return ecarts
 }
 
-function listerFichiers(dossierPublic: string, sousDossier: string): string[] {
+/** Les fichiers d'un sous-dossier de public/, en adresses du site (`/<sousDossier>/<fichier>`). */
+export function listerFichiers(dossierPublic: string, sousDossier: string): string[] {
   const dossier = join(dossierPublic, sousDossier)
   if (!existsSync(dossier)) return []
   return readdirSync(dossier, { recursive: true, withFileTypes: true })

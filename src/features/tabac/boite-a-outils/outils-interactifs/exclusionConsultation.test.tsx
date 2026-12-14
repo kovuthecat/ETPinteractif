@@ -131,6 +131,55 @@ describe('la consultation ne montre pas « Jouer », l’outil réel réservé �
   });
 });
 
+/**
+ * Sur le second outil réel (P15/S8) : « Regarder », réservé à l'app comme « Jouer ». Même preuve,
+ * titre, accroche et consigne lus dans `OUTILS`, jamais écrits ici.
+ */
+describe('la consultation ne montre pas « Regarder », le second outil réel réservé à l’app', () => {
+  const REGARDER = OUTILS.find((o) => o.id === 'outil-regarder')!;
+  /** Le titre comme texte d'un élément (« Regarder » seul, pas un mot dans une phrase). */
+  const titreEnElement = () => new RegExp(`>\\s*${REGARDER.titre}\\s*<`);
+
+  it('l’outil réel existe, réservé à l’app', () => {
+    expect(REGARDER).toBeDefined();
+    expect(REGARDER.reserveApp).toBe(true);
+  });
+
+  it.each([
+    ['sans situation', undefined],
+    ['avec une situation cochée', { situations: ['craving'] }],
+    ['avec plusieurs situations cochées', { situations: ['stress', 'ennui'] }],
+  ])('boîte à outils %s : ni son titre, ni son accroche, ni son id', (_cas, context) => {
+    const html = boite(context);
+    expect(html).toContain('Laisser passer la vague'); // un transverse partagé, lui, est là
+    expect(html).not.toMatch(titreEnElement());
+    expect(html).not.toContain(REGARDER.accroche.replace(/'/g, '&#x27;'));
+    expect(html).not.toContain(REGARDER.accroche);
+    expect(html).not.toContain(REGARDER.id);
+  });
+
+  it('livret : « Regarder » gardé dans les outils de la fiche n’affiche rien', () => {
+    function LivretAvecRegarder() {
+      const { state } = useSelection();
+      const sections = buildLivretSections({ ...state, outilsFiche: [REGARDER.id, ID_PARTAGE] });
+      return createElement('div', null, ...sections.map((s) => createElement('section', { key: s.id }, s.body)));
+    }
+    const html = sousProvider(<LivretAvecRegarder />);
+    expect(html).toContain('Laisser passer la vague');
+    expect(html).not.toMatch(titreEnElement());
+    expect(html).not.toContain(REGARDER.consigneFiche.replace(/'/g, '&#x27;'));
+    expect(html).not.toContain(REGARDER.consigneFiche);
+  });
+
+  it('la liste que lit la consultation (boîte, fiche imprimée, livret) ne contient pas « Regarder »', () => {
+    expect(outilsDeConsultation(OUTILS).map((o) => o.id)).not.toContain(REGARDER.id);
+  });
+
+  it('le contrôle du titre tient : il trouve bien « Regarder » quand l’outil est rendu', () => {
+    expect(`<h2 class="x">${REGARDER.titre}</h2>`).toMatch(titreEnElement());
+  });
+});
+
 describe('garde-fou de source : aucun lecteur de consultation n’utilise OUTILS sans le filtre', () => {
   /** Sans commentaires, sans lignes d'import, sans l'appel au filtre : il ne doit rester aucun `OUTILS`. */
   function usagesNus(source: string): string[] {
