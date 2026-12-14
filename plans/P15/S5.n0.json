@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P15/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "f0f3caeef1e9f7c4b8568616bada16c8ed0aadf70169eb92814699a8bfea617f",
+  "nonSuivis": [
+    "docs/patient/L3-regarder.md"
+  ],
+  "date": "2026-12-14T10:14:59.381Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13777
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 8924
+    }
+  ]
+}
