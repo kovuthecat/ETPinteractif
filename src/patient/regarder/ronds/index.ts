@@ -1,18 +1,17 @@
 import type { DefAnimation } from '../types';
+import { FIXE_RONDS } from './modele';
+import Ronds from './Ronds';
+import Vignette from './Vignette';
 
 /**
- * « Les ronds dans l'eau » — souche posée par P15/S8 (T2) : la phrase (et sa variante fixe) et le
- * fond sont recopiés du doc (`docs/patient/L3-regarder.md`) ; la scène et la vignette sont l'affaire
- * de S11, qui passe le drapeau à vrai. Les notes de carillon passent par `son.note`, appelée par la
- * scène. Rien ne s'affiche tant que le drapeau est faux.
+ * « Les ronds dans l'eau » (P15/S11 ; `docs/patient/L3-regarder.md`) : des ronds naissent seuls à la
+ * surface, des poissons passent et s'écartent, une libellule, des nénuphars, une feuille qui dérive ;
+ * un rond naît aussi là où l'on pose le doigt (jamais nécessaire). Chaque rond sonne une note de
+ * carillon, par la poignée `son.note` de la scène. Pour la retirer seule, remettre le drapeau à faux.
  */
-function Vide() {
-  return null;
-}
-
 const ronds: DefAnimation = {
   id: 'ronds',
-  disponible: false,
+  disponible: true,
   // Planche 3 : le ruisseau, constant.
   fonds: [{ boucle: 'ruisseau', niveau: () => 0.8 }],
   // Phrase validée (G1 du 2026-12-14), recopiée du tableau « ronds » ; `ronds-1-fixe` en mouvement réduit.
@@ -24,9 +23,9 @@ const ronds: DefAnimation = {
       fixe: { cle: 'ronds-1-fixe', texte: "Des ronds sur l'eau, des poissons dessous." },
     },
   ],
-  fixe: { bornes: [], images: [0.3] },
-  Vignette: Vide,
-  Scene: Vide,
+  fixe: FIXE_RONDS,
+  Vignette,
+  Scene: Ronds,
 };
 
 export default ronds;
