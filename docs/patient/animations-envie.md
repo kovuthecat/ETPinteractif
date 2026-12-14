@@ -21,8 +21,11 @@ richesse visuelle est une exigence (éléments qui transitent, variété, mouvem
 
 ## Logo de l'app — même plan (demande de Thibault, 2026-12-14)
 
-- Planche de six pistes : https://claude.ai/artifact/NghSSpL5gSFaLowzu8AE9Q · source `design/maquettes/logo-patient.html`
-- Choix de Thibault : **attendus** (piste préférée, écriture du nom).
+- Planche : https://claude.ai/artifact/NghSSpL5gSFaLowzu8AE9Q · source `design/maquettes/logo-patient.html` (version 2)
+- Premier tour (six pistes) : Thibault retient **les pierres et la plante**, et veut retravailler le nom
+  autour du parcours, du chemin, de l'apprentissage, de l'accompagnement.
+- Deuxième tour : cinq icônes pierres et plante, neuf noms. Choix **attendus** (icône, nom, écriture du nom).
+- Aucun nom n'est vérifié (magasins d'applications, marque, adresse web) : à faire sur les finalistes.
 - État actuel : les icônes de `public/patient/icons/` sont le logo par défaut de Vite (éclair violet),
   tirées de `public/favicon.svg`.
 
