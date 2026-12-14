@@ -4,209 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logo et nom de l'app patient</title>
-<meta name="claude:search" content="Planche de propositions de logo et de nom pour une app d'aide à l'arrêt du tabac. Cinq pistes d'icône en aplats doux autour des pierres et de la plante : un cairn, une pousse, une pousse sur un cairn, un chemin de pierres, une pousse entre deux pierres. Quatre noms finalistes : En chemin, OnMyWay, Petits cailloux, Cailloux. Chaque icône est montrée en grand, en petit, en rond, avec le nom choisi, puis sur un écran d'accueil de téléphone. On coche ses préférences et on copie ses choix sous forme de texte.">
+<meta name="claude:search" content="Planche de mise au propre d'une icône d'app : une pousse sur trois pierres empilées, en aplats doux, avec le nom En chemin en italique à empattements. Trois dessins candidats montrés de 512 à 20 pixels, en carré arrondi, en rond et dans un onglet de navigateur, avec une version simplifiée pour les petites tailles ; l'écriture du nom et quatre phrases d'accueil pour le premier écran. On coche ses préférences et on copie ses choix sous forme de texte.">
 <style>
-/* Mise en page : une colonne de planches. La première aligne cinq cartes, une par piste de logo,
-   chacune montrant l'icône en grand, aux petites tailles, en rond et avec le nom. La deuxième pose
-   les cinq pistes sur un écran d'accueil de téléphone ; la troisième compare les noms finalistes. Les icônes sont des symboles SVG définis une
-   fois et réutilisés partout. Jetons repris de src/styles/tokens.css. Police : pile système. */
+/* Version 4 (P15/S1). Une colonne de quatre planches :
+   A le dessin de l'icône au propre (trois candidats), B les tailles (512 à 20 px, rond, onglet,
+   écran d'accueil), C l'écriture du nom (italique penchée ou vraie italique), D la phrase d'accueil.
+   Les icônes sont des SVG AUTONOMES (tableau ICONES du script, en bas) : aucune police, aucun filtre,
+   aucun dégradé, aucune référence externe — c'est ce texte que la session S7 convertit en PNG.
+   Polices : celles de l'app (public/fonts/, chemin relatif pour une ouverture locale) avec, en secours,
+   les mêmes fichiers servis par jsDelivr (paquets @fontsource-variable, mêmes octets que ceux du dépôt).
+   L'italique réelle de Source Serif 4 n'est PAS dans le dépôt : elle ne vient que de jsDelivr, pour
+   la comparer à l'italique penchée par le navigateur. Jetons repris de src/styles/tokens.css. */
+@font-face {
+  font-family: 'SS4 Romain';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../../public/fonts/SourceSerif4-latin.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.3.1/files/source-serif-4-latin-opsz-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'SS4 Italique';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.3.1/files/source-serif-4-latin-opsz-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../../public/fonts/WorkSans-latin.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/npm/@fontsource-variable/work-sans@5.2.8/files/work-sans-latin-wght-normal.woff2') format('woff2');
+}
 :root {
   color-scheme: light;
   --page: oklch(93% 0.012 230);
   --surface: #ffffff;
-  --ink: oklch(22% 0.03 240);
-  --soft: oklch(38% 0.03 240);
-  --line: oklch(88% 0.012 230);
+  --ink: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --app-bg: oklch(97% 0.015 75);
   --nav: oklch(48% 0.08 230);
   --confort: oklch(58% 0.09 145);
   --confort-strong: oklch(38% 0.09 145);
   --confort-soft: oklch(58% 0.09 145 / 0.16);
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --font-body: 'Work Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --serif-droit: 'SS4 Romain', Georgia, serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--font-body); overflow-x: clip; }
 main { max-width: 1180px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 32px; }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
-h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+h1 { font-family: var(--serif-droit); font-size: 34px; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h2 { font-family: var(--serif-droit); font-size: 26px; font-weight: 600; line-height: 1.15; text-wrap: balance; }
 h3 { font-size: 18px; font-weight: 600; }
-.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
-.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 74ch; }
+.lede { font-size: 18px; }
 .cadre { font-size: 15px; color: var(--soft); }
 .cadre ul { margin: 6px 0 0; padding-left: 20px; }
 .cadre li { margin-top: 4px; }
+.cadre b { color: var(--ink); }
 .planche { background: var(--surface); border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
-.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
-.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; }
+.num { font-size: 13px; font-weight: 700; color: var(--nav); }
 .contrainte { font-size: 15px; color: var(--soft); }
+.contrainte b { color: var(--ink); }
+.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 76ch; }
+.fait { border-left: 4px solid oklch(65% 0.13 80); background: var(--vigilance-soft); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15px; max-width: 76ch; }
 .variantes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-.variante { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--line); border-radius: 14px; }
+.variante { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--line); border-radius: 14px; }
 .variante:has(input[type=radio]:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
-.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; cursor: pointer; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; cursor: pointer; min-height: 44px; padding-top: 10px; }
 .choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
 .choix.leger { font-weight: 400; font-size: 15px; }
-.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
-.note { font-size: 14.5px; color: var(--soft); }
+.reco { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 15px; color: var(--soft); }
 .note b { color: var(--ink); }
-.avis { border-left: 4px solid var(--confort); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 74ch; }
 
-/* L'icône : un carré aux coins arrondis, comme sur un téléphone ; .rond pour les lanceurs Android. */
-.ico { display: block; flex: none; width: var(--t, 56px); height: var(--t, 56px); border-radius: 22.5%; overflow: hidden; box-shadow: 0 1px 3px rgba(20, 30, 50, 0.18); }
-.ico svg { display: block; width: 100%; height: 100%; }
-.ico.rond { border-radius: 50%; }
-.vitrine { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
-.tailles { display: flex; align-items: flex-end; gap: 10px; }
-.legende { font-size: 12px; font-weight: 700; color: var(--soft); }
-.colonne { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.marque { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: oklch(97% 0.015 75); }
-.nom { font-size: 24px; line-height: 1.1; }
-.marque .nom.serif, body[data-nom=serif] .nom { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
-.marque .nom.bas, body[data-nom=bas] .nom { font-family: var(--font-body); font-style: normal; font-weight: 700; text-transform: lowercase; letter-spacing: -0.01em; }
-.marque .nom.caps, body[data-nom=caps] .nom { font-family: var(--font-body); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 18px; }
+/* Icône : une image (le SVG autonome en data:), comme le PNG qu'en tirera S7.
+   .carre = coins d'iPhone ; .masque = le découpage le plus serré d'Android (cercle central de 80 %). */
+.ico { display: block; flex: none; width: var(--t, 56px); height: var(--t, 56px); overflow: hidden; position: relative; }
+.ico img { display: block; width: 100%; height: 100%; }
+.ico.carre { border-radius: 22.5%; box-shadow: 0 1px 3px rgba(20, 30, 50, 0.18); }
+.ico.masque { border-radius: 50%; box-shadow: 0 1px 3px rgba(20, 30, 50, 0.18); }
+.ico.masque img { width: 125%; height: 125%; margin: -12.5%; max-width: none; }
+.ico.nu { box-shadow: none; }
+.grand { position: relative; width: min(100%, 260px); aspect-ratio: 1; }
+.grand .ico { --t: 100%; width: 100%; height: 100%; }
+.grand svg.zone { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+body.zone .grand svg.zone { display: block; }
+.bascule { display: flex; align-items: center; gap: 10px; font-size: 15px; min-height: 44px; cursor: pointer; }
+.bascule input { width: 22px; height: 22px; accent-color: var(--nav); }
+
+.rangee { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+.rangee h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.defile { overflow-x: auto; padding-bottom: 6px; }
+.tailles { display: flex; align-items: flex-end; gap: 18px; padding: 14px; background: #fbf4ea; border-radius: 12px; width: max-content; }
+.colonne { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.legende { font-size: 13px; font-weight: 700; color: var(--soft); }
+.sous { font-size: 14px; font-weight: 700; color: var(--soft); }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.cas { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #fbf4ea; }
+.cas .tailles { padding: 0; background: none; }
+
+/* Onglet de navigateur : la favicon à 20 px, en vrai contexte. */
+.barre { display: flex; flex-direction: column; gap: 6px; }
+.onglet { display: flex; align-items: center; gap: 8px; width: 220px; max-width: 100%; height: 36px; padding: 0 12px; border-radius: 10px 10px 0 0; font: 13px system-ui, 'Segoe UI', Roboto, sans-serif; white-space: nowrap; }
+.onglet .ico { --t: 20px; }
+.onglet .x { margin-left: auto; opacity: 0.6; }
+.onglet.clair { background: #ffffff; color: #1f2329; box-shadow: inset 0 -1px 0 #d6d9dd; }
+.onglet.sombre { background: #35363a; color: #e8eaed; }
+.fond-onglet { padding: 6px 8px 0; border-radius: 10px; }
+.fond-onglet.clair { background: #dee1e6; }
+.fond-onglet.sombre { background: #202124; }
 
 /* Écran d'accueil de téléphone. */
 .accueils { display: flex; flex-wrap: wrap; gap: 24px; }
-.tel { flex: 0 1 320px; min-width: 0; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; padding: 26px 14px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 6px; }
+.tel { flex: 0 1 320px; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; padding: 26px 14px 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 6px; }
 .tel.clair { background: linear-gradient(160deg, #cfe0ea, #f3e6d2); color: #1f2a36; }
 .tel.sombre { background: linear-gradient(160deg, #1d2836, #3a2f3f); color: #fff; }
-.app { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .app span { font-size: 11px; line-height: 1.15; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .app .faux { width: 54px; height: 54px; border-radius: 22.5%; background: rgba(255, 255, 255, 0.5); }
 .tel.sombre .app .faux { background: rgba(255, 255, 255, 0.16); }
 .app .ico { --t: 54px; }
 
-label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
-textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+/* Le nom : italique penchée (romain de l'app, penché par le navigateur) ou vraie italique. */
+.nom { font-family: 'SS4 Romain', Georgia, serif; font-style: italic; font-weight: 500; line-height: 1.1; }
+.nom.vraie, body[data-italique=vraie] .nom.suit { font-family: 'SS4 Italique', Georgia, serif; }
+.marque { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: var(--app-bg); }
+.marque .nom { font-size: 40px; }
+
+/* Écran du téléphone, à 360 px : l'en-tête de la présentation (44 px de haut) et le premier écran. */
+.ecran { width: 100%; max-width: 360px; background: var(--app-bg); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.tete .gauche { display: inline-flex; align-items: center; gap: 8px; }
+.tete .ico { --t: 28px; }
+.tete .nom { font-size: 20px; }
+.compte { font-size: 14px; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--nav); }
+.illus { height: 120px; border-radius: 14px; background: repeating-linear-gradient(135deg, oklch(93% 0.02 75), oklch(93% 0.02 75) 10px, oklch(95% 0.015 75) 10px, oklch(95% 0.015 75) 20px); display: grid; place-items: center; font-size: 13px; color: var(--soft); }
+.titre-app { font-family: var(--serif-droit); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.texte-app { font-size: 16px; line-height: 1.5; }
+.ecrans { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
+textarea { font: inherit; font-size: 16px; font-weight: 400; color: inherit; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
 button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
-.copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--confort-strong); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
-#sortie { min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
-@media (max-width: 480px) { h1 { font-size: 26px; } .planche { padding: 20px 14px; } .variantes { grid-template-columns: 1fr; } }
+.copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--confort-strong); border: 0; border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+#sortie { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+@media (max-width: 480px) { h1 { font-size: 28px; } .planche { padding: 20px 14px; } .variantes, .ecrans { grid-template-columns: minmax(0, 1fr); } .marque .nom { font-size: 32px; } }
 </style>
 </head>
-<body data-nom="serif">
-
-<!-- Les cinq pistes, dessinées une fois. Aplats sans contour ni dégradé, comme les compagnons de l'app.
-     Bleu #3b6c8c, bleu clair #8fb8cf, crème #fbf4ea, ambre #dba73f, vert #5f9a68, vert foncé #2f5e3a. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo-cairn" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#fbf4ea"/>
-    <ellipse cx="256" cy="414" rx="170" ry="14" fill="#1f2a36" opacity="0.1"/>
-    <ellipse cx="254" cy="362" rx="150" ry="48" fill="#3b6c8c"/>
-    <ellipse cx="266" cy="274" rx="110" ry="42" transform="rotate(-4 266 274)" fill="#5f9a68"/>
-    <ellipse cx="246" cy="198" rx="78" ry="35" transform="rotate(5 246 198)" fill="#dba73f"/>
-    <ellipse cx="260" cy="136" rx="44" ry="27" transform="rotate(-6 260 136)" fill="#8fb8cf"/>
-  </symbol>
-  <symbol id="logo-pousse" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#fbf4ea"/>
-    <circle cx="384" cy="122" r="36" fill="#dba73f"/>
-    <ellipse cx="256" cy="452" rx="210" ry="84" fill="#3b6c8c"/>
-    <rect x="248" y="234" width="16" height="150" rx="8" fill="#2f5e3a"/>
-    <ellipse cx="188" cy="208" rx="78" ry="39" transform="rotate(25 188 208)" fill="#2f5e3a"/>
-    <ellipse cx="324" cy="208" rx="78" ry="39" transform="rotate(-25 324 208)" fill="#5f9a68"/>
-  </symbol>
-  <symbol id="logo-cairnpousse" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#fbf4ea"/>
-    <ellipse cx="256" cy="446" rx="170" ry="14" fill="#1f2a36" opacity="0.1"/>
-    <ellipse cx="254" cy="398" rx="150" ry="46" fill="#3b6c8c"/>
-    <ellipse cx="266" cy="316" rx="108" ry="40" transform="rotate(-4 266 316)" fill="#dba73f"/>
-    <ellipse cx="248" cy="246" rx="74" ry="32" transform="rotate(5 248 246)" fill="#8fb8cf"/>
-    <rect x="243" y="138" width="14" height="84" rx="7" fill="#2f5e3a"/>
-    <ellipse cx="206" cy="120" rx="48" ry="24" transform="rotate(25 206 120)" fill="#2f5e3a"/>
-    <ellipse cx="294" cy="120" rx="48" ry="24" transform="rotate(-25 294 120)" fill="#5f9a68"/>
-  </symbol>
-  <symbol id="logo-chemin" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#5f9a68"/>
-    <circle cx="262" cy="92" r="34" fill="#dba73f"/>
-    <ellipse cx="196" cy="424" rx="124" ry="46" fill="#fbf4ea"/>
-    <ellipse cx="308" cy="330" rx="94" ry="35" fill="#e9dfca"/>
-    <ellipse cx="216" cy="254" rx="70" ry="26" fill="#fbf4ea"/>
-    <ellipse cx="298" cy="194" rx="50" ry="19" fill="#e9dfca"/>
-    <ellipse cx="246" cy="150" rx="34" ry="13" fill="#fbf4ea"/>
-  </symbol>
-  <symbol id="logo-entre" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#3b6c8c"/>
-    <rect x="249" y="212" width="14" height="190" rx="7" fill="#fbf4ea"/>
-    <ellipse cx="200" cy="190" rx="62" ry="31" transform="rotate(25 200 190)" fill="#fbf4ea"/>
-    <ellipse cx="312" cy="190" rx="62" ry="31" transform="rotate(-25 312 190)" fill="#a9d3ae"/>
-    <ellipse cx="160" cy="392" rx="128" ry="72" transform="rotate(-8 160 392)" fill="#8fb8cf"/>
-    <ellipse cx="366" cy="404" rx="116" ry="64" transform="rotate(7 366 404)" fill="#dba73f"/>
-  </symbol>
-</svg>
+<body data-italique="vraie">
 
 <main>
   <header class="intro">
-    <h1>Logo et nom de l'app patient</h1>
-    <p class="lede">Deuxième tour, après vos retours : cinq icônes autour des pierres et de la plante, et vos quatre noms finalistes.</p>
+    <h1>Logo et nom de l'app patient — version 4</h1>
+    <p class="lede">Vos choix du 14 décembre sont faits : <b>la pousse sur les pierres</b>, <b><i>En chemin</i></b>, écrit en italique à empattements. Cette planche met l'icône au propre et pose les quatre dernières questions avant de produire les fichiers.</p>
     <div class="cadre">
       <ul>
-        <li><b>Aucune cigarette, aucune fumée</b> dans aucune piste : l'icône reste sur l'écran d'accueil toute la journée, elle ne doit pas rappeler l'envie.</li>
-        <li>Même dessin que les compagnons de l'app : des aplats doux, deux ou trois teintes, sans contour ni dégradé.</li>
-        <li>Choisissez un nom à la question 2 : il s'écrit aussitôt à côté de chaque icône et sous les icônes de l'écran d'accueil.</li>
-        <li><b>Vérification des noms : un premier coup d'œil seulement</b>, par recherche web. Ni le registre des marques (INPI), ni les magasins d'applications n'ont été interrogés directement : à faire avant de trancher.</li>
-        <li>Ce sont des esquisses pour choisir une direction, pas des dessins finis.</li>
+        <li>Ce que vous verrez ensuite : l'icône sur l'écran d'accueil du téléphone et dans l'onglet du navigateur, et « En chemin » partout où « Sans filtre » est écrit. La consultation garde son icône actuelle.</li>
+        <li><b>Aucune cigarette, aucune fumée</b> : trois pierres posées, une pousse, rien d'autre.</li>
+        <li>Les dessins sont désormais <b>finis</b> : chacun est un fichier d'image autonome (sans police ni effet), qui sera converti tel quel en icônes PNG.</li>
+        <li>Pas d'autre nom ni d'autre piste d'icône : le choix est fait, il s'agit de le mettre au propre.</li>
       </ul>
     </div>
   </header>
 
+  <!-- Planche A -->
   <section class="planche">
     <div class="planche-tete">
-      <span class="num">Question 1 · une préférée, d'autres pistes possibles</span>
-      <h2>Quelle icône ?</h2>
-      <p class="avis">Je recommande <b>la pousse sur les pierres</b>, cochée d'avance : elle réunit les deux images que vous aimez, et dit à la fois le chemin parcouru (les pierres posées) et ce qui grandit (la pousse). Revers : c'est la plus chargée des cinq, donc la moins nette à 20 px.</p>
-      <p class="contrainte">Chaque carte montre l'icône en grand, puis à 48, 32 et 20 px (la taille d'un onglet de navigateur), puis en rond comme sur certains téléphones Android.</p>
+      <span class="num">Question 1 · planche A · un dessin</span>
+      <h2>Quel dessin, au propre ?</h2>
+      <p class="avis">Je recommande <b>B, la pousse plus grande</b>, cochée d'avance : c'est la seule des trois dont la pousse se lit encore à 32 px, et elle garde vos trois pierres. Revers : sans les bandes d'ombre de A, elle a un peu moins de relief que les compagnons de l'app.</p>
+      <p class="contrainte">Les trois partent de votre esquisse : trois pierres (bleu, ambre, bleu clair), une pousse à deux feuilles, en aplats. Les pierres sont désormais des galets (dessous plus plat que le dessus), légèrement décalés pour tenir en équilibre.</p>
+      <label class="bascule"><input type="checkbox" id="voir-zone"> Montrer le cercle où le dessin doit tenir (80 % de l'icône : ce que garde le découpage le plus serré d'Android)</label>
     </div>
-    <div class="variantes" id="pistes"></div>
+    <div class="variantes" id="dessins"></div>
+    <label class="remarque" for="rem-a">Remarques sur le dessin (une couleur, la forme des feuilles, l'équilibre des pierres…)
+      <textarea id="rem-a"></textarea>
+    </label>
   </section>
 
+  <!-- Planche B -->
   <section class="planche">
     <div class="planche-tete">
-      <span class="num">En situation</span>
-      <h2>Sur l'écran d'accueil</h2>
-      <p class="contrainte">Les cinq icônes parmi d'autres apps, avec le nom choisi, sur fond clair et sur fond sombre. C'est ici que l'icône se juge vraiment : à 54 px, entourée d'autres couleurs.</p>
+      <span class="num">Question 2 · planche B · un choix</span>
+      <h2>À 20 px, dans l'onglet : le dessin entier, ou simplifié ?</h2>
+      <p class="avis">Je recommande <b>la version simplifiée pour l'onglet</b>, cochée d'avance : deux pierres et une pousse grossie, cadrées plus serré (l'onglet ne découpe pas l'icône, le dessin peut y prendre toute la place). À 20 px, le dessin entier ne montre plus qu'un point vert sur trois traits. Revers : deux dessins à tenir, et l'onglet ne montre pas exactement l'icône de l'écran d'accueil.</p>
+      <p class="contrainte">Chaque dessin à <b>512, 192, 48, 32 et 20 px</b> en carré arrondi (l'iPhone), puis en rond avec le découpage le plus serré d'Android (seul le cercle central de 80 % reste visible), puis dans un onglet de navigateur. 512 et 192 sont les tailles d'installation ; 48 à 20, celles des listes et de l'onglet.</p>
+    </div>
+    <div id="tailles" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="variantes">
+      <div class="variante">
+        <span class="reco">Recommandé</span>
+        <label class="choix"><input type="radio" name="onglet" id="onglet-simple" value="version simplifiée pour l'onglet (deux pierres, pousse grossie)" checked> Version simplifiée pour l'onglet</label>
+        <p class="note">Deux pierres, pousse grossie. L'icône d'installation reste le dessin entier.</p>
+      </div>
+      <div class="variante">
+        <label class="choix"><input type="radio" name="onglet" id="onglet-entier" value="dessin entier partout"> Le dessin entier partout</label>
+        <p class="note">Un seul dessin. À 20 px, la pousse n'est plus qu'un point.</p>
+      </div>
+    </div>
+    <div class="planche-tete">
+      <h3>En situation, sur l'écran d'accueil</h3>
+      <p class="contrainte">Les trois dessins à 54 px parmi d'autres apps, sur fond clair et sur fond sombre, avec le nom tel qu'il s'affichera sous l'icône (9 caractères : il tient).</p>
     </div>
     <div class="accueils">
       <div class="tel clair" id="accueil-clair"></div>
       <div class="tel sombre" id="accueil-sombre"></div>
     </div>
+    <label class="remarque" for="rem-b">Remarques sur les petites tailles
+      <textarea id="rem-b"></textarea>
+    </label>
   </section>
 
+  <!-- Planche C -->
   <section class="planche">
     <div class="planche-tete">
-      <span class="num">Question 2 · un préféré, d'autres à garder · modifie toute la page</span>
-      <h2>Quel nom ?</h2>
-      <p class="avis">Vos trois finalistes, plus une variante que j'ajoute (« Cailloux »). Je recommande toujours <b>« En chemin »</b>, coché d'avance : il est en français comme toute l'app, il ne promet pas l'arrivée, et la première recherche ne trouve aucune app de ce nom. Revers : peu distinctif.</p>
-      <p class="contrainte">Sous une icône, un téléphone affiche environ 11 caractères : au-delà, le nom est coupé. Un nom long reste possible avec une forme courte sous l'icône.</p>
+      <span class="num">Question 3 · planche C · un choix · modifie les écrans de la planche D</span>
+      <h2>« En chemin » : l'italique penchée, ou la vraie italique ?</h2>
+      <p class="fait"><b>Vérifié dans le fichier</b> : la police à empattements de l'app (Source Serif 4, <code>public/fonts/SourceSerif4-latin.woff2</code>) n'a <b>pas d'italique</b>. Elle ne contient que les lettres droites (réglables en graisse et en taille ; angle d'italique nul). Pour écrire en italique, le navigateur penche donc lui-même les lettres droites — c'est déjà le cas aujourd'hui pour le « fil rouge » des modules Comprendre.</p>
+      <p class="avis">Je recommande <b>d'ajouter la vraie italique</b>, cochée d'avance : les lettres y ont leur propre dessin, plus proche de l'écriture à la main, au lieu d'être des lettres droites inclinées — c'est cette allure que vous avez choisie au tour précédent (la planche l'écrivait alors avec l'italique de Georgia). Revers : un fichier de police en plus, <b>environ 127 Ko</b> (le fichier droit actuel en pèse 120 : même famille, même jeu de lettres latines), à télécharger une fois et à garder hors-ligne ; à la toute première ouverture, le nom peut s'afficher un instant penché avant que le fichier arrive.</p>
+      <p class="contrainte">Ci-dessous, à gauche et à droite, le même nom à la taille de l'en-tête de la présentation (20 px à côté d'une icône de 28 px, dans la ligne de 44 px où « SANS FILTRE » est écrit aujourd'hui), puis en grand, pour « À propos » et la page d'installation.</p>
     </div>
-    <div class="variantes" id="noms"></div>
+    <p class="fait" id="avert-polices" hidden><b>Attention : les polices n'ont pas pu être chargées</b> (pas de connexion ?). Les deux colonnes s'affichent alors dans une police de secours et ne montrent pas la différence. Rouvrez la page connecté.</p>
+    <div class="variantes" id="italiques"></div>
+    <div class="rangee">
+      <span class="sous">Aujourd'hui, pour comparer</span>
+      <div class="ecran" style="padding-block:8px">
+        <div class="tete"><span class="eyebrow">Sans filtre</span><span class="compte">1 sur 6</span></div>
+      </div>
+    </div>
+    <label class="remarque" for="rem-c">Remarques sur l'écriture du nom (graisse, taille, place de l'icône…)
+      <textarea id="rem-c"></textarea>
+    </label>
   </section>
 
+  <!-- Planche D -->
   <section class="planche">
     <div class="planche-tete">
-      <span class="num">Question 3 · modifie les cartes ci-dessus</span>
-      <h2>Comment écrire le nom à côté de l'icône ?</h2>
-      <p class="contrainte">Pour l'écran d'ouverture, « À propos » et la page d'installation.</p>
+      <span class="num">Question 4 · planche D · une phrase</span>
+      <h2>Le titre du premier écran</h2>
+      <p class="avis">Je recommande <b>« Bienvenue »</b>, seul, coché d'avance : le nom est déjà juste au-dessus, avec l'icône, dans l'en-tête de chaque écran, et la phrase qui suit commence par « Cette application… ». Revers : le nom n'est écrit qu'en petit sur ce premier écran.</p>
+      <p class="contrainte">Aujourd'hui : « Bienvenue dans Sans filtre ». « Bienvenue dans En chemin » se lit mal (« dans en »). <b>Rien d'autre ne change dans cet écran</b> : les deux phrases et l'illustration restent celles validées le 13 décembre.</p>
     </div>
-    <div class="variantes">
-      <div class="variante">
-        <span class="reco">Recommandé</span>
-        <label class="choix"><input type="radio" name="nom" id="nom-serif" value="serif" data-libelle="italique à empattements" checked> Italique à empattements</label>
-        <div class="marque"><span class="nom serif" data-nom-long>En chemin</span></div>
-        <p class="note">La voix des phrases d'accroche de l'app : une parole, pas une marque. Revers : moins net en très petit.</p>
-      </div>
-      <div class="variante">
-        <label class="choix"><input type="radio" name="nom" id="nom-bas" value="bas" data-libelle="minuscules grasses"> Minuscules grasses</label>
-        <div class="marque"><span class="nom bas" data-nom-long>En chemin</span></div>
-        <p class="note">Direct et moderne, très lisible. Revers : l'allure de beaucoup d'apps.</p>
-      </div>
-      <div class="variante">
-        <label class="choix"><input type="radio" name="nom" id="nom-caps" value="caps" data-libelle="capitales espacées"> Capitales espacées</label>
-        <div class="marque"><span class="nom caps" data-nom-long>En chemin</span></div>
-        <p class="note">Posé, presque institutionnel. Revers : plus froid, et plus large à caser.</p>
-      </div>
-    </div>
-    <label class="remarque" for="remarques">Remarques libres (une couleur à changer, deux icônes à croiser, un autre nom, un mot à éviter…)
-      <textarea id="remarques"></textarea>
+    <div class="ecrans" id="accueils-titre"></div>
+    <label class="remarque" for="rem-d">Remarques sur le titre (une autre formulation, un mot à éviter…)
+      <textarea id="rem-d"></textarea>
     </label>
   </section>
 
@@ -221,95 +270,145 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
 </main>
 
 <script>
-(function () {
-  'use strict';
-  var PISTES = [
-    { id: 'cairnpousse', nom: 'La pousse sur les pierres', reco: true, texte: 'Trois pierres posées, et une pousse au sommet : le chemin fait et ce qui grandit. <b>Réunit vos deux images.</b>', revers: 'La plus chargée : la pousse devient un point à 20 px.' },
-    { id: 'cairn', nom: 'Le cairn', texte: 'Quatre pierres en équilibre. Un cairn balise un sentier : ceux qui sont passés avant l\'ont laissé pour ceux qui suivent.', revers: 'Évoque aussi la méditation ou la randonnée.' },
-    { id: 'pousse', nom: 'La pousse', texte: 'Une jeune plante sous le soleil : apprendre, grandir, prendre soin. La plus simple, la plus lisible en petit.', revers: 'Image très répandue (jardinage, écologie, épargne).' },
-    { id: 'chemin', nom: 'Le chemin de pierres', texte: 'Des pierres de gué qui mènent vers un soleil : on avance d\'une pierre à la suivante. L\'image la plus directe du parcours.', revers: 'Demande un instant pour être comprise ; moins nette en rond.' },
-    { id: 'entre', nom: 'La pousse entre les pierres', texte: 'Une plante qui se fraie un passage entre deux pierres : ça pousse même là où c\'est dur.', revers: 'Les pierres pèsent visuellement plus que la plante.' }
+{
+  // Les dessins, en SVG autonomes (viewBox 512, aplats, aucune police ni filtre ni dégradé).
+  // Entier : le dessin tient dans le cercle central de 80 % (rayon 204,8 autour de 256, 256), pour
+  // l'icône « masquable » d'Android. Simplifié : pour l'onglet seul, cadré plus serré (viewBox 40 40 432 432).
+  // Couleurs : bleu #3b6c8c, bleu clair #8fb8cf, ambre #dba73f, crème #fbf4ea, vert #5f9a68, vert foncé
+  // #2f5e3a, vert tendre #a9d3ae ; ombres : #2f5872, #76a0b8, #bf8f2c, #e6dccf.
+  const ICONES = {
+    A: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="0" y="0" width="512" height="512" fill="#fbf4ea"/><ellipse cx="256" cy="404" rx="128" ry="11" fill="#e6dccf"/><path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 385 327.6 402 253.6 402C186.2 402 128 385 128 364Z" fill="#2f5872"/><path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 371.3 327.6 377.3 253.6 377.3C186.2 377.3 128 371.3 128 364Z" fill="#3b6c8c"/><path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 305.5 315 318 266.4 318C211.2 318 170 305.5 170 290Z" fill="#bf8f2c" transform="rotate(-4 264 290)"/><path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 295.4 315 299.8 266.4 299.8C211.2 299.8 170 295.4 170 290Z" fill="#dba73f" transform="rotate(-4 264 290)"/><path d="M252 204C249 176 259 158.5 256 134" fill="none" stroke="#2f5e3a" stroke-width="14" stroke-linecap="round"/><path d="M254 146Q218 86 168 100Q196 154 254 146Z" fill="#2f5e3a"/><path d="M258 138Q296 74 348 90Q318 146 258 138Z" fill="#5f9a68"/><path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 240.2 286 250 248.4 250C215.3 250 186 240.2 186 228Z" fill="#76a0b8" transform="rotate(5 250 228)"/><path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 232.3 286 235.7 248.4 235.7C215.3 235.7 186 232.3 186 228Z" fill="#8fb8cf" transform="rotate(5 250 228)"/></svg>',
+    B: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="0" y="0" width="512" height="512" fill="#fbf4ea"/><ellipse cx="256" cy="414" rx="112" ry="10" fill="#e6dccf"/><path d="M134 380C134 354.6 186.4 334 251 334C321.1 334 378 354.6 378 380C378 397.7 324.1 412 254 412C189.4 412 134 397.7 134 380Z" fill="#3b6c8c"/><path d="M174 312C174 292.1 215.6 276 267 276C312.8 276 350 292.1 350 312C350 326.4 309.8 338 264 338C212.6 338 174 326.4 174 312Z" fill="#dba73f" transform="rotate(-3 262 312)"/><path d="M254 232C251 200 259 180 256 152" fill="none" stroke="#2f5e3a" stroke-width="18" stroke-linecap="round"/><path d="M254 170Q204 92 142 116Q182 182 254 170Z" fill="#2f5e3a"/><path d="M258 162Q312 80 378 106Q334 176 258 162Z" fill="#5f9a68"/><path d="M192 256C192 240.5 217.5 228 249 228C283.8 228 312 240.5 312 256C312 267 285.6 276 250.8 276C219.3 276 192 267 192 256Z" fill="#8fb8cf" transform="rotate(4 252 256)"/></svg>',
+    C: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="0" y="0" width="512" height="512" fill="#3b6c8c"/><ellipse cx="256" cy="404" rx="128" ry="11" fill="#33607d"/><path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 385 327.6 402 253.6 402C186.2 402 128 385 128 364Z" fill="#e6dccf"/><path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 371.3 327.6 377.3 253.6 377.3C186.2 377.3 128 371.3 128 364Z" fill="#fbf4ea"/><path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 305.5 315 318 266.4 318C211.2 318 170 305.5 170 290Z" fill="#bf8f2c" transform="rotate(-4 264 290)"/><path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 295.4 315 299.8 266.4 299.8C211.2 299.8 170 295.4 170 290Z" fill="#dba73f" transform="rotate(-4 264 290)"/><path d="M252 204C249 176 259 158.5 256 134" fill="none" stroke="#a9d3ae" stroke-width="14" stroke-linecap="round"/><path d="M254 146Q218 86 168 100Q196 154 254 146Z" fill="#a9d3ae"/><path d="M258 138Q296 74 348 90Q318 146 258 138Z" fill="#d9eed6"/><path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 240.2 286 250 248.4 250C215.3 250 186 240.2 186 228Z" fill="#76a0b8" transform="rotate(5 250 228)"/><path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 232.3 286 235.7 248.4 235.7C215.3 235.7 186 232.3 186 228Z" fill="#8fb8cf" transform="rotate(5 250 228)"/></svg>',
+    simpleClair: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 432 432"><rect x="0" y="0" width="512" height="512" fill="#fbf4ea"/><path d="M106 372C106 338.9 170.5 312 250 312C336.2 312 406 338.9 406 372C406 396.3 339.8 416 253.6 416C174.1 416 106 396.3 106 372Z" fill="#3b6c8c"/><path d="M256 244C253 214.4 259 195.9 256 170" fill="none" stroke="#2f5e3a" stroke-width="26" stroke-linecap="round"/><path d="M256 198Q198 106 118 130Q168 212 256 198Z" fill="#2f5e3a"/><path d="M256 190Q318 94 398 122Q346 206 256 190Z" fill="#5f9a68"/><path d="M158 284C158 258.6 205.5 238 264 238C315.9 238 358 258.6 358 284C358 301.7 312.3 316 260.4 316C201.9 316 158 301.7 158 284Z" fill="#dba73f" transform="rotate(-3 258 284)"/></svg>',
+    simpleBleu: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 432 432"><rect x="0" y="0" width="512" height="512" fill="#3b6c8c"/><path d="M106 372C106 338.9 170.5 312 250 312C336.2 312 406 338.9 406 372C406 396.3 339.8 416 253.6 416C174.1 416 106 396.3 106 372Z" fill="#fbf4ea"/><path d="M256 244C253 214.4 259 195.9 256 170" fill="none" stroke="#a9d3ae" stroke-width="26" stroke-linecap="round"/><path d="M256 198Q198 106 118 130Q168 212 256 198Z" fill="#a9d3ae"/><path d="M256 190Q318 94 398 122Q346 206 256 190Z" fill="#d9eed6"/><path d="M158 284C158 258.6 205.5 238 264 238C315.9 238 358 258.6 358 284C358 301.7 312.3 316 260.4 316C201.9 316 158 301.7 158 284Z" fill="#dba73f" transform="rotate(-3 258 284)"/></svg>'
+  };
+  const DESSINS = [
+    { id: 'A', simple: 'simpleClair', nom: 'A. L\'esquisse au propre', texte: 'Au plus près de votre esquisse : trois galets avec une bande d\'ombre en dessous, comme les compagnons de l\'app, et une pousse fine.', revers: 'La pousse est petite : dès 48 px, elle se réduit à une touche verte.' },
+    { id: 'B', simple: 'simpleClair', reco: true, nom: 'B. La pousse plus grande', texte: 'Les mêmes trois pierres, plus ramassées, en aplats sans ombre ; la pousse est plus grande d\'un tiers. Plus net en petit.', revers: 'Un peu moins de relief que les compagnons ; la pousse prend plus de place que les pierres.' },
+    { id: 'C', simple: 'simpleBleu', nom: 'C. Sur fond bleu', texte: 'Le dessin de A sur le bleu de l\'app : pierre crème, ambre, bleu clair, pousse vert tendre. Se détache sur un fond d\'écran clair.', revers: 'Plus sombre et plus « marque » ; sur un fond d\'écran sombre, il se fond davantage.' }
   ];
-  var NOMS = [
-    { nom: 'En chemin', reco: true, sens: 'On est en route, sans que l\'arrivée soit exigée. En français, comme toute l\'app.', revers: 'Expression courante, peu distinctive. Aucune app de ce nom trouvée à la première recherche.' },
-    { nom: 'OnMyWay', sens: 'Le même sens, en anglais : plus vif, plus « marque ».', revers: 'Au moins deux apps portent déjà ce nom (sécurité au volant, partage de trajet). En anglais, alors que l\'app vouvoie en français et vise aussi des personnes peu à l\'aise avec l\'anglais. Dans un message, « on my way » veut surtout dire « j\'arrive ».' },
-    { nom: 'Petits cailloux', sens: 'Les cailloux du Petit Poucet : de petits repères pour retrouver son chemin. Va avec les pierres de l\'icône.', revers: 'L\'écho à Petit BamBou est un risque : marque déposée, même domaine (apps de bien-être), même construction. 15 caractères, coupé sous l\'icône.' },
-    { nom: 'Cailloux', sens: 'La même image sans le « Petit » : garde le Petit Poucet, lâche l\'écho à une marque existante. Tient sous l\'icône.', revers: 'Moins tendre ; « Caillou », au singulier, est un personnage de dessin animé pour enfants.' }
-  ];
-  function ico(id, taille, rond) {
-    return '<span class="ico' + (rond ? ' rond' : '') + '" style="--t:' + taille + 'px"><svg viewBox="0 0 512 512" role="img" aria-label="Icône"><use href="#logo-' + id + '"/></svg></span>';
-  }
-  document.getElementById('pistes').innerHTML = PISTES.map(function (p, i) {
-    return '<div class="variante">' +
-      (p.reco ? '<span class="reco">Recommandé</span>' : '') +
-      '<h3>' + (i + 1) + '. ' + p.nom + '</h3>' +
-      '<div class="vitrine">' + ico(p.id, 132) +
-        '<div class="tailles">' +
-          '<div class="colonne">' + ico(p.id, 48) + '<span class="legende">48</span></div>' +
-          '<div class="colonne">' + ico(p.id, 32) + '<span class="legende">32</span></div>' +
-          '<div class="colonne">' + ico(p.id, 20) + '<span class="legende">20</span></div>' +
-          '<div class="colonne">' + ico(p.id, 48, true) + '<span class="legende">rond</span></div>' +
-        '</div></div>' +
-      '<div class="marque">' + ico(p.id, 44) + '<span class="nom" data-nom-long>En chemin</span></div>' +
-      '<p class="note">' + p.texte + '</p><p class="note"><b>Revers :</b> ' + p.revers + '</p>' +
-      '<label class="choix"><input type="radio" name="prefere" id="prefere-' + p.id + '" value="' + (i + 1) + '. ' + p.nom + '"' + (p.reco ? ' checked' : '') + '> Mon icône préférée</label>' +
-      '<label class="choix leger"><input type="checkbox" id="piste-' + p.id + '" value="' + (i + 1) + '. ' + p.nom + '"> Piste à garder aussi</label>' +
-      '</div>';
-  }).join('');
-  var FAUX = ['Photos', 'Météo', 'Notes', 'Agenda', 'Musique', 'Plans'];
-  ['accueil-clair', 'accueil-sombre'].forEach(function (cible) {
-    var html = FAUX.slice(0, 4).map(function (n) { return '<div class="app"><div class="faux"></div><span>' + n + '</span></div>'; }).join('');
-    html += PISTES.map(function (p, i) {
-      return '<div class="app">' + ico(p.id, 54) + '<span data-nom-court>En chemin</span></div>' + (i === 2 ? '<div class="app"><div class="faux"></div><span>' + FAUX[4] + '</span></div>' : '');
-    }).join('');
+  const src = (k) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICONES[k]);
+  const ico = (k, t, forme, alt) => '<span class="ico ' + (forme || 'carre') + '" style="--t:' + t + 'px"><img src="' + src(k) + '" alt="' + (alt || '') + '"></span>';
+  const ZONE = '<svg class="zone" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="204.8" fill="none" stroke="#c2412d" stroke-width="3" stroke-dasharray="10 8"/></svg>';
+  const choisi = (n) => document.querySelector('input[name="' + n + '"]:checked');
+  const dessinChoisi = () => DESSINS.find((d) => d.id === choisi('dessin').dataset.id);
+
+  // Planche A
+  document.getElementById('dessins').innerHTML = DESSINS.map((d) =>
+    '<div class="variante">' + (d.reco ? '<span class="reco">Recommandé</span>' : '') +
+    '<h3>' + d.nom + '</h3>' +
+    '<div class="grand"><span class="ico carre"><img src="' + src(d.id) + '" alt="Icône ' + d.nom + '"></span>' + ZONE + '</div>' +
+    '<p class="note">' + d.texte + '</p><p class="note"><b>Revers :</b> ' + d.revers + '</p>' +
+    '<label class="choix"><input type="radio" name="dessin" id="dessin-' + d.id + '" data-id="' + d.id + '" value="' + d.nom + '"' + (d.reco ? ' checked' : '') + '> Mon dessin</label>' +
+    '</div>').join('');
+  document.getElementById('voir-zone').addEventListener('change', (e) => document.body.classList.toggle('zone', e.target.checked));
+
+  // Planche B
+  const onglet = (k, theme) => '<div class="fond-onglet ' + theme + '"><div class="onglet ' + theme + '">' + ico(k, 20, 'nu') + '<span>En chemin</span><span class="x" aria-hidden="true">×</span></div></div>';
+  document.getElementById('tailles').innerHTML = DESSINS.map((d) =>
+    '<div class="rangee"><h3>' + d.nom + '</h3>' +
+    '<span class="sous">Carré arrondi</span>' +
+    '<div class="defile"><div class="tailles">' + [512, 192, 48, 32, 20].map((t) => '<div class="colonne">' + ico(d.id, t) + '<span class="legende">' + t + '</span></div>').join('') + '</div></div>' +
+    '<span class="sous">Rond, découpage le plus serré (cercle central de 80 %)</span>' +
+    '<div class="defile"><div class="tailles">' + [192, 48, 32].map((t) => '<div class="colonne">' + ico(d.id, t, 'masque') + '<span class="legende">' + t + '</span></div>').join('') + '</div></div>' +
+    '<span class="sous">À 32 et 20 px, puis dans un onglet</span>' +
+    '<div class="duo">' +
+      '<div class="cas"><b>Dessin entier</b><div class="tailles">' + ico(d.id, 32, 'nu') + ico(d.id, 20, 'nu') + '</div><div class="barre">' + onglet(d.id, 'clair') + onglet(d.id, 'sombre') + '</div></div>' +
+      '<div class="cas"><b>Version simplifiée</b><div class="tailles">' + ico(d.simple, 32, 'nu') + ico(d.simple, 20, 'nu') + '</div><div class="barre">' + onglet(d.simple, 'clair') + onglet(d.simple, 'sombre') + '</div></div>' +
+    '</div></div>').join('');
+  const FAUX = ['Photos', 'Météo', 'Notes', 'Agenda', 'Musique', 'Plans'];
+  ['accueil-clair', 'accueil-sombre'].forEach((cible) => {
+    let html = FAUX.slice(0, 4).map((n) => '<div class="app"><div class="faux"></div><span>' + n + '</span></div>').join('');
+    html += DESSINS.map((d, i) => '<div class="app">' + ico(d.id, 54, 'carre', 'Icône ' + d.nom) + '<span>En chemin</span></div>' + (i === 1 ? '<div class="app"><div class="faux"></div><span>' + FAUX[4] + '</span></div>' : '')).join('');
     html += '<div class="app"><div class="faux"></div><span>' + FAUX[5] + '</span></div>';
     document.getElementById(cible).innerHTML = html;
   });
 
-  document.getElementById('noms').innerHTML = NOMS.map(function (n, i) {
-    var court = n.court || n.nom;
-    return '<div class="variante">' + (n.reco ? '<span class="reco">Recommandé</span>' : '') +
-      '<div class="marque"><span class="nom">' + n.nom + '</span></div>' +
-      '<p class="note">' + n.sens + '</p><p class="note"><b>Revers :</b> ' + n.revers + '</p>' +
-      '<p class="note">' + n.nom.length + ' caractères' + (court !== n.nom ? ' · sous l\'icône : « ' + court + ' »' : (n.nom.length > 11 ? ' · coupé sous l\'icône' : ' · tient sous l\'icône')) + '</p>' +
-      '<label class="choix"><input type="radio" name="nomapp" id="nomapp-' + i + '" value="' + n.nom + '" data-court="' + court + '"' + (n.reco ? ' checked' : '') + '> Mon nom préféré</label>' +
-      '<label class="choix leger"><input type="checkbox" id="nomaussi-' + i + '" value="' + n.nom + '"> À garder aussi</label>' +
-      '</div>';
-  }).join('');
+  // Planche C (dessin suivi : celui coché à la question 1)
+  const ITALIQUES = [
+    { id: 'vraie', reco: true, nom: 'La vraie italique', classe: 'vraie', valeur: 'vraie italique (ajouter le fichier, environ 127 Ko)', texte: 'Le fichier d\'italique de la même famille, à ajouter à <code>public/fonts/</code>.' },
+    { id: 'penchee', nom: 'L\'italique penchée par le navigateur', classe: '', valeur: 'italique penchée par le navigateur (aucun fichier ajouté)', texte: 'Le fichier actuel, penché par le navigateur. Aucun fichier en plus. Les lettres gardent leur dessin droit, simplement inclinées.' }
+  ];
+  function dessinerNoms() {
+    const d = dessinChoisi();
+    document.getElementById('italiques').innerHTML = ITALIQUES.map((v) =>
+      '<div class="variante">' + (v.reco ? '<span class="reco">Recommandé</span>' : '') +
+      '<h3>' + v.nom + '</h3>' +
+      '<div class="ecran" style="padding-block:8px"><div class="tete"><span class="gauche">' + ico(d.id, 28) + '<span class="nom ' + v.classe + '">En chemin</span></span><span class="compte">1 sur 6</span></div></div>' +
+      '<div class="marque">' + ico(d.id, 72) + '<span class="nom ' + v.classe + '">En chemin</span></div>' +
+      '<p class="note">' + v.texte + '</p>' +
+      '<label class="choix"><input type="radio" name="italique" id="italique-' + v.id + '" value="' + v.valeur + '" data-id="' + v.id + '"' + ((document.body.dataset.italique === v.id) ? ' checked' : '') + '> Mon écriture du nom</label>' +
+      '</div>').join('');
+  }
 
-  var sortie = document.getElementById('sortie');
+  // Planche D
+  const P1 = 'Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme.';
+  const P2 = 'Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé.';
+  const TITRES = [
+    { titre: 'Bienvenue', reco: true, note: 'Court et chaleureux ; le nom est dans l\'en-tête, juste au-dessus.', revers: 'Le nom n\'est écrit qu\'en petit sur ce premier écran.' },
+    { titre: 'Bienvenue sur En chemin', note: '« Sur », comme pour un site ou une app.', revers: '« sur En » se heurte un peu à l\'oral ; le nom est écrit deux fois à l\'écran.' },
+    { titre: 'Bienvenue dans l\'application En chemin', note: 'La tournure la plus correcte : « dans l\'application », puis son nom.', revers: 'Longue (sur deux lignes) ; « application » revient dans la phrase suivante.' },
+    { titre: 'En chemin : bienvenue', note: 'Le nom d\'abord, comme une enseigne.', revers: 'Plus froid, tournure d\'affiche ; le nom est écrit deux fois à l\'écran.' }
+  ];
+  let titreCoche = 0;
+  function dessinerTitres() {
+    const d = dessinChoisi();
+    const coche = document.querySelector('input[name="titre"]:checked');
+    if (coche) titreCoche = Number(coche.dataset.i);
+    document.getElementById('accueils-titre').innerHTML = TITRES.map((t, i) =>
+      '<div class="variante">' + (t.reco ? '<span class="reco">Recommandé</span>' : '') +
+      '<div class="ecran">' +
+        '<div class="tete"><span class="gauche">' + ico(d.id, 28) + '<span class="nom suit">En chemin</span></span><span class="compte">1 sur 6</span></div>' +
+        '<div class="illus">illustration actuelle, inchangée</div>' +
+        '<p class="titre-app">' + t.titre + '</p>' +
+        '<p class="texte-app">' + P1 + '</p><p class="texte-app">' + P2 + '</p>' +
+      '</div>' +
+      '<p class="note">' + t.note + '</p><p class="note"><b>Revers :</b> ' + t.revers + '</p>' +
+      '<label class="choix"><input type="radio" name="titre" id="titre-' + i + '" data-i="' + i + '" value="' + t.titre + '"' + (i === titreCoche ? ' checked' : '') + '> Mon titre</label>' +
+      '</div>').join('');
+  }
+
+  const sortie = document.getElementById('sortie');
   function resume() {
-    var nom = document.querySelector('input[name="nom"]:checked'), pref = document.querySelector('input[name="prefere"]:checked');
-    var na = document.querySelector('input[name="nomapp"]:checked');
-    document.querySelectorAll('[data-nom-long]').forEach(function (e) { e.textContent = na.value; });
-    document.querySelectorAll('[data-nom-court]').forEach(function (e) { e.textContent = na.dataset.court; });
-    var nomsAussi = NOMS.map(function (n, i) { return document.getElementById('nomaussi-' + i); })
-      .filter(function (e) { return e.checked && e.value !== na.value; }).map(function (e) { return e.value; });
-    document.body.dataset.nom = nom.value;
-    var autres = PISTES.map(function (p) { return document.getElementById('piste-' + p.id); })
-      .filter(function (e) { return e.checked && e.value !== pref.value; }).map(function (e) { return e.value; });
-    var r = document.getElementById('remarques').value.trim();
+    const rem = (id) => document.getElementById(id).value.trim() || 'aucune';
     sortie.value = [
-      'Logo et nom de l\'app patient : mes choix',
+      'Logo et nom de l\'app patient (planche version 4) : mes choix',
       '',
-      'Icône préférée : ' + pref.value,
-      'Icônes à garder aussi : ' + (autres.length ? autres.join(' ; ') : 'aucune'),
-      'Nom préféré : ' + na.value,
-      'Noms à garder aussi : ' + (nomsAussi.length ? nomsAussi.join(' ; ') : 'aucun'),
-      'Écriture du nom : ' + nom.dataset.libelle,
-      'Remarques : ' + (r || 'aucune')
+      'Dessin de l\'icône : ' + choisi('dessin').value,
+      'À 20 px, dans l\'onglet : ' + choisi('onglet').value,
+      'Écriture du nom : ' + choisi('italique').value,
+      'Titre du premier écran : « ' + choisi('titre').value + ' »',
+      '',
+      'Remarques sur le dessin : ' + rem('rem-a'),
+      'Remarques sur les petites tailles : ' + rem('rem-b'),
+      'Remarques sur l\'écriture du nom : ' + rem('rem-c'),
+      'Remarques sur le titre : ' + rem('rem-d')
     ].join('\n');
   }
+  function toutRedessiner() { dessinerNoms(); dessinerTitres(); resume(); }
+  document.addEventListener('change', (e) => {
+    if (e.target.name === 'italique') document.body.dataset.italique = e.target.dataset.id;
+    if (e.target.name === 'dessin' || e.target.name === 'italique') toutRedessiner(); else resume();
+  });
   document.addEventListener('input', resume);
-  resume();
-  var copier = document.getElementById('copier');
-  copier.addEventListener('click', function () {
+  toutRedessiner();
+
+  // Sans les deux polices, la planche C ne compare plus rien : le dire plutôt que montrer une police de secours.
+  const avert = document.getElementById('avert-polices');
+  Promise.all([
+    document.fonts.load('italic 500 20px "SS4 Italique"', 'En chemin'),
+    document.fonts.load('500 20px "SS4 Romain"', 'En chemin')
+  ]).then((r) => { if (r.some((l) => !l.length)) avert.hidden = false; }, () => { avert.hidden = false; });
+
+  const copier = document.getElementById('copier');
+  copier.addEventListener('click', () => {
     resume();
-    function fait() { copier.textContent = 'Copié'; setTimeout(function () { copier.textContent = 'Copier mes choix'; }, 2000); }
-    function secours() { sortie.focus(); sortie.select(); copier.textContent = 'Texte sélectionné : copiez-le'; }
+    const fait = () => { copier.textContent = 'Copié'; setTimeout(() => { copier.textContent = 'Copier mes choix'; }, 2000); };
+    const secours = () => { sortie.focus(); sortie.select(); copier.textContent = 'Texte sélectionné : copiez-le'; };
     try { navigator.clipboard.writeText(sortie.value).then(fait, secours); } catch (e) { secours(); }
   });
-})();
+}
 </script>
 </body>
 </html>

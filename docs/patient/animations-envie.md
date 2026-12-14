@@ -46,6 +46,31 @@ richesse visuelle est une exigence (éléments qui transitent, variété, mouvem
 `public/favicon.svg`, changer `NOM_APP` et `NOM_COURT` dans `src/patient/identite.ts`, et vérifier
 « En chemin » à l'INPI et dans les magasins d'applications avant la diffusion.
 
+### Planche en version 4 — icône au propre (P15/S1, 2026-12-14)
+
+- Planche : https://claude.ai/artifact/NghSSpL5gSFaLowzu8AE9Q (même lien, mis à jour) · source
+  `design/maquettes/logo-patient.html` (version 4). Les dessins y sont des SVG autonomes (tableau
+  `ICONES` du script : aucune police, aucun filtre, aucun dégradé), que S7 convertit en PNG.
+- Police vérifiée dans le fichier : `public/fonts/SourceSerif4-latin.woff2` **n'a pas d'italique**
+  (axes graisse 200–900 et taille optique 8–60, angle d'italique 0, 122 360 octets) ; l'italique
+  actuelle est penchée par le navigateur. Le fichier d'italique de la même famille (paquet
+  `@fontsource-variable/source-serif-4`, jeu latin, dont le fichier droit est identique octet pour
+  octet à celui du dépôt) pèse 130 188 octets (environ 127 Ko).
+
+Questions posées (recommandation pré-cochée entre parenthèses) :
+
+1. **Dessin de l'icône** : A l'esquisse au propre (galets ombrés, pousse fine) · B la pousse plus
+   grande (aplats sans ombre) · C le dessin de A sur fond bleu. (B)
+2. **À 20 px, dans l'onglet** : version simplifiée pour l'onglet (deux pierres, pousse grossie, cadrage
+   resserré) · dessin entier partout. (version simplifiée)
+3. **Écriture du nom** : vraie italique (fichier à ajouter, environ 127 Ko) · italique penchée par le
+   navigateur (aucun fichier). (vraie italique)
+4. **Titre du premier écran** (aujourd'hui « Bienvenue dans Sans filtre ») : « Bienvenue » ·
+   « Bienvenue sur En chemin » · « Bienvenue dans l'application En chemin » · « En chemin :
+   bienvenue ». (« Bienvenue »)
+
+Choix **attendus** (rendus à l'arrêt de la vague 2 du plan P15, consignés par S6).
+
 ## Son — choix de Thibault, 2026-12-14 (écoute sur ordinateur seulement)
 
 | Question | Choix |
