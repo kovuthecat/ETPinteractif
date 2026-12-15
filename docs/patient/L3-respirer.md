@@ -1,6 +1,7 @@
 # L'outil « Respirer » — doc d'autorité des deux bulles d'info (cohérence cardiaque, 4-7-8)
 
-> **Texte proposé — en attente de la relecture de Thibault (G1).**
+> **Texte validé par Thibault (G1) le 2026-12-15** — voir « Textes retenus » en fin de document, seuls à
+> recopier mot pour mot en S6. Les « bulles proposées » plus haut sont l'historique de la proposition.
 >
 > Rédigé le 2026-12-15 (plan P16, session S3). Ne se code pas avant ta réponse : S6 recopie ce
 > qui est validé ici, mot pour mot. Rien n'est écrit dans `src/` par cette session.
@@ -202,7 +203,7 @@ S6 ne part pas sans (1) et (2).
 ## Arbitrages rendus (2026-12-15)
 
 Rendus par Thibault ; l'arbitrage 2 a été relayé par la session d'orchestration, ses mots rapportés
-entre guillemets. **Relecture G1 des phrases finales : pas encore faite.**
+entre guillemets. **Relecture G1 des phrases finales : faite le 2026-12-15 (option A, ci-dessous).**
 
 1. **Intérêt de chaque rythme : requête OpenEvidence posée.** Rapport :
    `docs/evidence-tabac/2026-12-15-rapport-openevidence-app-patient-respirer.md`. Il n'établit aucun
@@ -216,10 +217,21 @@ entre guillemets. **Relecture G1 des phrases finales : pas encore faite.**
    l'autre rythme ne demande pas de retenue. »
 4. **Voix : impératif** (« Inspirez… »).
 
-**Reste à trancher avant S6** : le texte exact qui porte « choisissez le rythme qui vous convient »
-(à écrire, à relire en G1) et son emplacement — dans la bulle du 4-7-8 avec la phrase du revers, ou
-commun aux deux rythmes. La consigne du rapport (« raccourcissez ou supprimez la pause si elle est
-inconfortable ») est une piste de formulation, non retenue : elle contredit l'exercice à 7 s fixes.
+La consigne du rapport (« raccourcissez ou supprimez la pause si elle est inconfortable ») est une
+piste de formulation, non retenue : elle contredit l'exercice à 7 s fixes.
+
+## Textes retenus (G1 faite, 2026-12-15) — ce que S6 recopie
+
+Emplacement : la phrase « Choisissez le rythme qui vous convient. » termine **chacune des deux bulles**
+(choix de Thibault, option A) ; il reste donc deux textes de bulle seulement.
+
+- **`coherence` (5 s / 5 s)** : « Inspirez 5 secondes, expirez 5 secondes, sans pause entre les deux.
+  Choisissez le rythme qui vous convient. »
+- **`478`** : « Inspirez 4 secondes, retenez 7 secondes, soufflez lentement 8 secondes. Si retenir son
+  souffle est inconfortable, l'autre rythme ne demande pas de retenue. Choisissez le rythme qui vous
+  convient. »
+
+Aucune de ces phrases n'affirme d'intérêt, ni propre à un rythme ni commun aux deux.
 
 ## Ce que le code devra savoir (pour S6)
 
