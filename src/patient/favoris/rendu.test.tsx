@@ -66,12 +66,9 @@ function rendre(envie: boolean) {
   return rappels;
 }
 
-describe.each([
-  ['hors envie', false],
-  ['en mode envie', true],
-])('ouvrir un favori %s', (_nom, envie) => {
+describe('ouvrir un favori hors envie', () => {
   it('appelle le rappel d\'ouverture d\'un outil — celui de « Pour vous » — avec l\'identifiant, et rien d\'autre', () => {
-    const rappels = rendre(envie);
+    const rappels = rendre(false);
     expect(vus).toHaveLength(1);
     expect(vus[0].outils.map((o) => o.id)).toEqual([PLACE_NETTE.id, VAGUE.id]);
     vus[0].onOuvrir(VAGUE.id);
@@ -80,6 +77,13 @@ describe.each([
     for (const autre of ['onBack', 'onNavigate', 'onOpenSituation', 'onCloseOutil', 'onOtherSituation', 'onFinEnvie'] as const) {
       expect(rappels[autre], autre).not.toHaveBeenCalled();
     }
+  });
+});
+
+describe('en mode envie (P16/S7)', () => {
+  it('la racine (les sept phrases) ne montre pas le bloc : les favoris sont les pastilles de « Autre chose ? », sur l\'exercice', () => {
+    rendre(true);
+    expect(vus).toHaveLength(0);
   });
 });
 
