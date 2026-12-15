@@ -55,8 +55,10 @@
   disparaîtra ») : LISTE l. 103, REP l. 37.
 - **Ni « échec » ni « rechute »** pour la personne : « tentatives précédentes », « reprise » (LISTE
   l. 101 ; mêmes interdits que `controleDossiers.ts`, « étiquette sur la personne »).
-- **Aucun chiffre** : ni pourcentage, ni rapport de cotes, ni nombre de tentatives, ni durée chiffrée
-  du manque (LISTE l. 116-121 ; REP l. 130-141). Le seul chiffre affiché est un numéro d'aide.
+- **Aucun chiffre neuf** : ni pourcentage, ni rapport de cotes, ni nombre de tentatives, ni durée
+  chiffrée du manque (LISTE l. 116-121 ; REP l. 130-141). Restent seulement les numéros d'aide, une
+  proportion déjà validée (« environ une sur six en perd », PDP p1, fiche 5) et le titre existant de
+  l'outil « Bouger 10 minutes » (bouton du renvoi de la fiche 1).
 - **Aucun constat sur la personne** : pas de « votre manque », « vos envies »… (motifs `INTERDITS` de
   `src/content/tabac/controleTextes.ts`, relus à la main sur chaque phrase).
 - **Pas de menace sans moyen d'agir** : chaque crainte se referme sur une action (REP l. 8 et l. 126 :
@@ -293,8 +295,8 @@ Appuis :
 - **Ce qu'on sait**
   1. « Être entouré de personnes qui fument rend l'arrêt plus difficile : ce n'est pas une question
      de volonté. »
-  2. « Les encouragements et l'aide concrète des proches aident davantage que les reproches ou la
-     surveillance. »
+  2. « Des proches qui encouragent et aident concrètement vont de pair avec la réussite ; les reproches
+     et la surveillance, non. »
 - **Ce qui aide** : « Faire des demandes précises : qu'on ne fume pas devant soi, ni à la maison ni en
   voiture, et qu'on ne propose pas de cigarette. » → `outil-refus` (second renvoi possible :
   `outil-si-alors`).
@@ -305,8 +307,10 @@ Appuis :
   moins d'amis fumeurs associés à l'arrêt) ; LISTE l. 55 (la présence d'autres fumeurs déclenche des
   reprises tardives). « Ce n'est pas une question de volonté » : reprise de PSD a1 et REP l. 36, pour
   que la phrase ne charge pas la personne.
-- Phrase 2 : REP l. 89 (reproche et surveillance associés à une reprise plus précoce, aide concrète
-  et encouragements à la réussite ; Cochrane [41]).
+- Phrase 2 : REP l. 89 (reproche et surveillance « s'associent » à une reprise plus précoce, aide
+  concrète et encouragements à la réussite ; Cochrane [41]). Lien d'association, pas de cause : d'où
+  « vont de pair ». Réserve de REP l. 88 : **renforcer** le soutien du conjoint n'a pas d'effet
+  démontré (RR 1,04, certitude faible) ; la phrase ne dit donc pas aux proches quoi faire.
 - Ce qui aide : REP l. 93 (demandes précises, mot pour mot dans le fond) ; REP l. 94 (plan « si…
   alors… » pour la pause ou la soirée). Le libellé de la crainte : LISTE l. 27 (pression, tentation).
 - Écartées :
@@ -321,15 +325,17 @@ Appuis :
 ### 8. « J'ai peur de ne plus me reconnaître sans cigarette » (`me-reconnaitre`)
 
 - **Ce qu'on sait**
-  1. « Se voir comme quelqu'un qui ne fume pas vient le plus souvent peu à peu, en ne fumant pas. »
+  1. « Se voir comme quelqu'un qui ne fume pas vient surtout en ne fumant pas. »
   2. « Chaque journée sans fumer rend ce choix un peu plus familier. »
 - **Ce qui aide** : « Choisir ses mots aide : « j'ai choisi de ne pas fumer » est plus ferme que
   « j'essaie d'arrêter ». » → `outil-refus`.
 - **Invite** : « Pour le dire à moi-même ou aux autres, je dirai… »
 
 Appuis :
-- Phrase 1 : REP l. 73 (« Le comportement change l'identité plus que l'inverse », cohorte néerlandaise ;
-  80 % des ex-fumeurs récents se disent déjà non-fumeurs, chiffre non affiché).
+- Phrase 1 : REP l. 73 (« Le comportement change l'identité plus que l'inverse », cohorte néerlandaise).
+  Pas de « peu à peu » : le même passage dit que 80 % des ex-fumeurs récents se disent déjà
+  non-fumeurs (chiffre non affiché), ce qui ne va pas dans le sens d'un changement lent. Le « peu à
+  peu » reste porté, comme message, par la phrase 2 (REP l. 79).
 - Phrase 2 : REP l. 79, message proposé, mot pour mot.
 - Ce qui aide : REP l. 72 (cohorte ITC : le groupe « fumeur qui essaie d'arrêter » reprend nettement
   plus que « fumeur qui a choisi de ne plus fumer », ex-fumeur ou non-fumeur ; « une règle ferme
