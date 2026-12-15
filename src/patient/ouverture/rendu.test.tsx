@@ -10,6 +10,7 @@ import doc from '../../../docs/patient/premier-lancement.md?raw';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import Aujourdhui from '../espaces/Aujourdhui';
 import MonParcours from '../espaces/MonParcours';
+import Reglages from '../espaces/Reglages';
 import { CLE_OBJECTIF, lireObjectif } from '../objectif/objectif';
 import { PHRASE_PLUS_TARD, PLUS_TARD, REPONSES, renvoiPour, SOUS_TITRE_CARTE, TITRE_CARTE } from '../objectif/textes';
 import { NOM_APP } from '../identite';
@@ -305,18 +306,11 @@ describe('La porte, en mémoire (PatientApp)', () => {
 });
 
 describe('Rouverte depuis « À propos » (En attente n° 2, réponse (2-i))', () => {
-  it('« Revoir la présentation » en bas d’« À propos », dans Mon parcours', () => {
+  it('« Revoir la présentation » en bas d’« À propos », derrière la roue de Mon parcours (P16/S4)', () => {
     simulerStockage();
     const t = texte(
       renderToStaticMarkup(
-        <MonParcours
-          onOuvrirDonnees={rien}
-          onOuvrirProfil={rien}
-          onOuvrirMonObjectif={rien}
-          onOuvrirOutil={rien}
-          onOuvrirComprendre={rien}
-          onRevoirPresentation={rien}
-        />,
+        <Reglages onBack={rien} onOuvrirProfil={rien} onOuvrirDonnees={rien} onRevoirPresentation={rien} />,
       ),
     );
     expect(t.indexOf(REVOIR_LA_PRESENTATION)).toBeGreaterThan(t.indexOf('À propos'));
@@ -361,7 +355,7 @@ function accueil(depuisPresentation?: Parameters<typeof Aujourdhui>[0]['depuisPr
 function parcours(): string {
   return texte(
     renderToStaticMarkup(
-      <MonParcours onOuvrirDonnees={rien} onOuvrirProfil={rien} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onOuvrirComprendre={rien} />,
+      <MonParcours onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onOuvrirComprendre={rien} />,
     ),
   );
 }

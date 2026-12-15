@@ -36,8 +36,6 @@ function simulerStockage(objectif: EtatObjectif | null, carnet: unknown[] = []) 
 function rendu(): string {
   return renderToStaticMarkup(
     createElement(MonParcours, {
-      onOuvrirDonnees: rien,
-      onOuvrirProfil: rien,
       onOuvrirMonObjectif: rien,
       onOuvrirOutil: rien,
       onOuvrirComprendre: rien,

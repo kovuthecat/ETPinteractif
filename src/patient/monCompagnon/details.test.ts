@@ -91,8 +91,6 @@ function accueil(): string {
 function parcours(): string {
   return renderToStaticMarkup(
     createElement(MonParcours, {
-      onOuvrirDonnees: rien,
-      onOuvrirProfil: rien,
       onOuvrirMonObjectif: rien,
       onOuvrirOutil: rien,
       onOuvrirComprendre: rien,

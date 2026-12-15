@@ -158,8 +158,6 @@ describe('Mon parcours : le lien vers « Mon objectif »', () => {
     texte(
       renderToStaticMarkup(
         createElement(MonParcours, {
-          onOuvrirDonnees: rien,
-          onOuvrirProfil: rien,
           onOuvrirMonObjectif: rien,
           onOuvrirOutil: rien,
           onOuvrirComprendre: rien,

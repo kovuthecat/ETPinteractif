@@ -64,6 +64,12 @@ export interface Nav {
   donnees?: boolean;
   /** Mon parcours : écran « Mon profil » ouvert. */
   profil?: boolean;
+  /**
+   * Mon parcours : écran « Réglages » ouvert (P16/S4), par la roue en tête de la racine. Il mène à
+   * « Mon profil », « Mes données » et « À propos » : « précédent » depuis l'un d'eux ramène aux
+   * Réglages, puis à Mon parcours. Un état d'une version précédente, sans ce champ, se relit tel quel.
+   */
+  reglages?: boolean;
   /** Mon parcours : test passé en entier (passation ou résultat) ouvert. */
   test?: TestId;
   /** Mon parcours : écran « Mon objectif » ouvert. */
@@ -106,6 +112,7 @@ export type SousEcran = Partial<
     | 'motivations'
     | 'donnees'
     | 'profil'
+    | 'reglages'
     | 'test'
     | 'monObjectif'
     | 'vers'
@@ -194,8 +201,9 @@ function normaliser(nav: Nav): Nav {
     case 'parcours':
       // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur « Mes
       // victoires », qui prime sur l'écran du compagnon, qui prime sur le profil, qui prime sur
-      // « Mes données », qui prime sur « Noter une cigarette », qui prime sur le carnet (« Noter »
-      // s'ouvre depuis le carnet : l'écran ouvert l'emporte sur celui d'où l'on vient).
+      // « Mes données », qui priment sur les Réglages (profil et données s'ouvrent depuis eux), qui
+      // priment sur « Noter une cigarette », qui prime sur le carnet (« Noter » s'ouvre depuis le
+      // carnet : l'écran ouvert l'emporte sur celui d'où l'on vient).
       if (estTest(nav.test)) return { espace, idx, test: nav.test };
       if (nav.monObjectif) {
         return estObjectif(nav.vers) ? { espace, idx, monObjectif: true, vers: nav.vers } : { espace, idx, monObjectif: true };
@@ -204,6 +212,7 @@ function normaliser(nav: Nav): Nav {
       if (nav.compagnon) return { espace, idx, compagnon: true };
       if (nav.profil) return { espace, idx, profil: true };
       if (nav.donnees) return { espace, idx, donnees: true };
+      if (nav.reglages) return { espace, idx, reglages: true };
       if (nav.noter) return { espace, idx, noter: true };
       return nav.carnet ? { espace, idx, carnet: true } : { espace, idx };
     default:
@@ -242,6 +251,7 @@ export function lireEtat(state: unknown): Nav | null {
     envie: s.envie === true ? true : undefined,
     donnees: s.donnees === true ? true : undefined,
     profil: s.profil === true ? true : undefined,
+    reglages: s.reglages === true ? true : undefined,
     // Identifiant de test inconnu : écarté, on retombe sur la racine de Mon parcours.
     test: estTest(s.test) ? s.test : undefined,
     monObjectif: s.monObjectif === true ? true : undefined,
@@ -275,6 +285,7 @@ export function estRacine(nav: Nav): boolean {
     !nav.motivations &&
     !nav.donnees &&
     !nav.profil &&
+    !nav.reglages &&
     nav.test === undefined &&
     !nav.monObjectif &&
     !nav.victoires &&
@@ -479,6 +490,10 @@ export function titreListe(liste: ListeComprendre): string {
   return TITRES_LISTE[liste];
 }
 
+/** Le nom de l'écran derrière la roue de Mon parcours (P16/S4), titre de page et titre à l'écran. */
+// à revalider (Thibault)
+export const TITRE_REGLAGES = 'Réglages';
+
 const TITRES_ESPACE: Record<Espace, string | null> = {
   aujourdhui: null,
   comprendre: 'Comprendre',
@@ -507,6 +522,7 @@ export function titrePage(nav: Nav): string {
   if (nav.compagnon) return `Mon compagnon — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
+  if (nav.reglages) return `${TITRE_REGLAGES} — ${NOM_APP}`;
   if (nav.noter) return `Noter une cigarette — ${NOM_APP}`;
   if (nav.carnet) return `Mon carnet de suivi — ${NOM_APP}`;
   const titre = TITRES_ESPACE[nav.espace];

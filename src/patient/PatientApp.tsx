@@ -9,6 +9,7 @@ import LecteurDossier from './dossiers/LecteurDossier';
 import MesDonnees from './espaces/MesDonnees';
 import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
+import Reglages from './espaces/Reglages';
 import MesMotivations from './motivations/MesMotivations';
 import MonObjectif from './objectif/MonObjectif';
 import MesVictoires from './progression/MesVictoires';
@@ -318,6 +319,15 @@ function PatientApp() {
             />
           ) : nav.donnees ? (
             <MesDonnees onBack={() => back(1)} />
+          ) : nav.reglages ? (
+            // Derrière la roue (P16/S4) : profil et données s'empilent sur les Réglages,
+            // « précédent » y ramène, puis à Mon parcours.
+            <Reglages
+              onBack={() => back(1)}
+              onOuvrirProfil={() => ouvrir({ profil: true })}
+              onOuvrirDonnees={() => ouvrir({ donnees: true })}
+              onRevoirPresentation={() => empiler(allerDansPresentation(nav, 0))}
+            />
           ) : nav.noter ? (
             <NoterCigarette
               onBack={() => back(1)}
@@ -331,14 +341,12 @@ function PatientApp() {
               onNoter={() => empiler(ouvrirNoter(nav))}
               onOuvrirCarnet={() => empiler(ouvrirCarnet(nav))}
               accuse={accuseIci}
-              onOuvrirDonnees={() => ouvrir({ donnees: true })}
-              onOuvrirProfil={() => ouvrir({ profil: true })}
+              onOuvrirReglages={() => ouvrir({ reglages: true })}
               onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
               onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
               onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
               onOuvrirVictoires={() => ouvrir({ victoires: true })}
               onOuvrirCompagnon={() => ouvrir({ compagnon: true })}
-              onRevoirPresentation={() => empiler(allerDansPresentation(nav, 0))}
               onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
             />
           ))}

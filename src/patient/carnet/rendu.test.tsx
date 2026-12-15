@@ -67,8 +67,6 @@ function texte(html: string): string {
 function parcours(): string {
   return renderToStaticMarkup(
     <MonParcours
-      onOuvrirDonnees={rien}
-      onOuvrirProfil={rien}
       onOuvrirMonObjectif={rien}
       onOuvrirOutil={rien}
       onOuvrirComprendre={rien}
@@ -123,22 +121,21 @@ describe('La racine de Mon parcours, allégée (planche 4-A)', () => {
     expect(vide).not.toMatch(/\b0 consommation/);
   });
 
-  it("l'ordre du brief : profil et données, objectif, repère, entrée du carnet, niveau, envies et victoires, À propos", () => {
+  it("l'ordre : objectif, repère, entrée du carnet, niveau, envies et victoires, numéros d'aide ; profil, données et À propos derrière la roue (P16/S4)", () => {
     aujourdhui();
     simulerStockage([entree('a', '2026-12-13T08:00')], ARRETE);
     const t = texte(parcours());
     const ordre = [
-      'Mon profil',
-      'Mes données',
       "Changer d'objectif",
       '12 jours depuis mon arrêt',
       'Mon carnet de suivi',
       'Niveau 1',
       'Mes victoires',
-      'À propos',
+      '3114',
     ].map((repere) => t.indexOf(repere));
     expect(ordre.every((i) => i >= 0)).toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    for (const derriereLaRoue of ['Mon profil', 'Mes données', 'À propos']) expect(t).not.toContain(derriereLaRoue);
   });
 });
 

@@ -343,6 +343,66 @@ describe('Mon profil et tests passés en entier — sous-écrans de Mon parcours
   });
 });
 
+describe('« Réglages » — sous-écran de Mon parcours, derrière la roue (P16/S4)', () => {
+  it('ouverture depuis la racine : EMPILE, survit à un aller-retour JSON, pas la racine, titre « Réglages »', () => {
+    const ouvert = ouvrirSousEcran(racine('parcours'), { reglages: true });
+    expect(ouvert).toEqual({ espace: 'parcours', reglages: true, idx: 1 });
+    expect(lireEtat(ouvert)).toEqual(ouvert);
+    expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+    expect(estRacine(ouvert)).toBe(false);
+    expect(titrePage(ouvert)).toBe(`Réglages — ${NOM_APP}`);
+    expect(Object.keys(ouvert).sort()).toEqual(['espace', 'idx', 'reglages']);
+  });
+
+  it('Réglages, puis Mon profil, puis « précédent » deux fois : les Réglages, puis la racine de Mon parcours', () => {
+    // La pile d'historique telle que PatientApp l'empile ; le popstate relit chaque entrée.
+    const pile = [racine('parcours')];
+    pile.push(ouvrirSousEcran(pile[0], { reglages: true }));
+    pile.push(ouvrirSousEcran(pile[1], { profil: true }));
+    expect(pile[2]).toEqual({ espace: 'parcours', profil: true, idx: 2 });
+    pile.forEach((entree, i) => expect(entree.idx).toBe(i));
+    // Premier « précédent » : les Réglages.
+    expect(etatOuAccueil(JSON.parse(JSON.stringify(pile[1])))).toEqual({ espace: 'parcours', reglages: true, idx: 1 });
+    // Second « précédent » : la racine de Mon parcours.
+    expect(etatOuAccueil(JSON.parse(JSON.stringify(pile[0])))).toEqual(racine('parcours'));
+    expect(estRacine(etatOuAccueil(pile[0]))).toBe(true);
+    // Même chemin pour « Mes données », et un test passé depuis Mon profil empile une entrée de plus.
+    expect(ouvrirSousEcran(pile[1], { donnees: true })).toEqual({ espace: 'parcours', donnees: true, idx: 2 });
+    expect(ouvrirSousEcran(pile[2], { test: 'cds' })).toEqual({ espace: 'parcours', test: 'cds', idx: 3 });
+    // Un onglet depuis Mon profil remonte jusqu'à l'entrée de base.
+    expect(changerEspace(pile[2], 'parcours')).toEqual({ retour: 2, cible: racine('parcours') });
+  });
+
+  it('« Revoir la présentation » depuis les Réglages : empilée sur eux, « Fermer » y ramène', () => {
+    const reglages = ouvrirSousEcran(racine('parcours'), { reglages: true });
+    const presentation = allerDansPresentation(reglages, 0);
+    expect(presentation).toEqual({ espace: 'parcours', presentation: 0, idx: 2 });
+    expect(retourFinPresentation(presentation)).toBe(1);
+  });
+
+  it('profil et données priment sur les Réglages ; les Réglages priment sur Noter et le carnet', () => {
+    expect(lireEtat({ espace: 'parcours', reglages: true, profil: true, idx: 2 })).toEqual({ espace: 'parcours', profil: true, idx: 2 });
+    expect(lireEtat({ espace: 'parcours', reglages: true, donnees: true, idx: 2 })).toEqual({ espace: 'parcours', donnees: true, idx: 2 });
+    expect(lireEtat({ espace: 'parcours', reglages: true, noter: true, carnet: true, idx: 1 })).toEqual({
+      espace: 'parcours',
+      reglages: true,
+      idx: 1,
+    });
+  });
+
+  it('n\'existe que dans Mon parcours, et seulement à `true`', () => {
+    expect(lireEtat({ espace: 'aujourdhui', reglages: true, idx: 0 })).toEqual(ACCUEIL);
+    expect(lireEtat({ espace: 'outils', reglages: true, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', reglages: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+  });
+
+  it('un état d\'une version précédente, sans le champ, se relit tel quel (aucun champ ajouté)', () => {
+    expect(lireEtat({ espace: 'parcours', idx: 0 })).toEqual({ espace: 'parcours', idx: 0 });
+    expect(lireEtat({ espace: 'parcours', profil: true, idx: 1 })).toEqual({ espace: 'parcours', profil: true, idx: 1 });
+    expect(Object.keys(lireEtat({ espace: 'parcours', donnees: true, idx: 1 })!).sort()).toEqual(['donnees', 'espace', 'idx']);
+  });
+});
+
 describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
   it('ouverture depuis Mon parcours : EMPILE, survit au rechargement, pas la racine, titre « Mon objectif »', () => {
     const ouvert = ouvrirMonObjectif(racine('parcours'));
@@ -897,6 +957,7 @@ describe('barreVisible — la barre du bas à cinq cases (P16/S1)', () => {
     for (const sous of [
       { profil: true },
       { donnees: true },
+      { reglages: true },
       { test: 'cds' as const },
       { monObjectif: true },
       { victoires: true },

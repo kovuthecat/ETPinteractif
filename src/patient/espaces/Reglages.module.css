@@ -1,0 +1,132 @@
+/* L'écran derrière la roue de Mon parcours (P16/S4) : le gabarit des sous-écrans (« Mes données »). */
+.screen {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.back {
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.titre {
+  margin: 0;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+/* « Mon profil » et « Mes données » : deux lignes d'une même carte, chacune toute cliquable. */
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.liste li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ligne:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.icone {
+  flex: none;
+  color: var(--color-nav);
+}
+
+.libelle {
+  flex: 1 1 auto;
+}
+
+/* « À propos », replié par défaut (repris de la racine de Mon parcours, P7/S14). */
+.aproposBloc {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.aproposTitre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--target-min);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.aproposTitre::-webkit-details-marker {
+  display: none;
+}
+
+.aproposTitre:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.aproposChevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.aproposBloc[open] .aproposChevron {
+  transform: rotate(180deg);
+}
+
+.aproposCorps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.aproposPhrase {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.lien {
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-nav);
+}
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 20px 16px 32px;
+  }
+}

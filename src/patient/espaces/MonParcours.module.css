@@ -10,19 +10,6 @@
   gap: var(--space-md);
 }
 
-/* Lisible par un lecteur d'écran, absent de l'affichage. */
-.masque {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* L'entrée du carnet (planche 4-A) : titre, chiffre des sept derniers jours, « Noter » et « Voir ». */
 .carnet {
   display: flex;
@@ -66,14 +53,6 @@
   margin-top: 4px;
 }
 
-.acces {
-  align-self: flex-end;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-sm);
-}
-
 /* « Changer d'objectif » : un lien discret, au-dessus du carnet. */
 .lienObjectif {
   align-self: flex-start;
@@ -89,70 +68,47 @@
   color: var(--color-text-soft);
 }
 
-/* En bas de la racine : « Ce que j'ai remarqué » (P7/S14), puis « À propos », replié par défaut. */
-.apropos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-/* Un numéro d'aide, lien d'appel (`tel:`), dans « À propos ». */
-.numero {
-  font-weight: 700;
-  color: var(--color-nav);
-  white-space: nowrap;
-}
-
-.aproposBloc {
+/* La roue des réglages (P16/S4), dans le bandeau : un rond de 44 px, sur le papier du bandeau. */
+.roue {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
   background: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
-}
-
-.aproposTitre {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  min-height: var(--target-min);
-  padding: var(--space-sm) var(--space-md);
-  font-size: 15.5px;
-  font-weight: 700;
+  color: var(--color-text);
   cursor: pointer;
-  list-style: none;
 }
 
-.aproposTitre::-webkit-details-marker {
-  display: none;
-}
-
-.aproposTitre:focus-visible {
+.roue:focus-visible {
   outline: 2px solid var(--color-nav);
   outline-offset: 2px;
-  border-radius: var(--radius);
 }
 
-.aproposChevron {
-  flex-shrink: 0;
-  transition: transform 0.15s ease;
-}
-
-.aproposBloc[open] .aproposChevron {
-  transform: rotate(180deg);
-}
-
-.aproposCorps {
+/* Les numéros d'aide, en bas de la page, dans un bloc à eux (réponse G1 n° 7, P16/S4). */
+.aide {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  padding: 0 var(--space-md) var(--space-md);
+  padding: var(--space-md);
 }
 
-.aproposPhrase {
+.aidePhrase {
   margin: 0;
   max-width: 62ch;
   font-size: 15.5px;
   line-height: 1.6;
+}
+
+/* Un numéro d'aide, lien d'appel (`tel:`). */
+.numero {
+  font-weight: 700;
+  color: var(--color-nav);
+  white-space: nowrap;
 }
 
 @media (max-width: 480px) {
