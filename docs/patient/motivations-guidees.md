@@ -228,7 +228,7 @@ moins une raison, sinon ferme le parcours sans rien dire.
 
 ### A2. Les domaines et leurs suggestions
 
-Cinq domaines, puis « Autre chose » (qui renvoie au champ libre). Pour chacun : le nom du domaine, la
+Six domaines, puis « Autre chose » (qui renvoie au champ libre). Pour chacun : le nom du domaine, la
 ou les raisons **déjà dans la liste actuelle** (inchangées, partagées avec la consultation), puis les
 **suggestions ajoutées** côté app — deux ou trois, à la première personne, concrètes, tournées vers
 ce que l'on gagne et vers un futur proche (M8), **qui se modifient avant d'être gardées** (décision ;
@@ -242,6 +242,7 @@ apporte ; celles qui y touchent (souffle, goût) reprennent le fond des raisons 
 | « Mon budget » | « Le budget » | « Avoir plus d'argent à la fin du mois » · « Mettre de côté pour un projet » | M1, M2 (coût, cité et associé à la réussite) ; aucun prix ni montant affiché |
 | « Ma liberté » | « Ma liberté » | « Ne plus organiser mes journées autour de la cigarette » · « Ne plus dépendre de la cigarette » | M2 (motivations intrinsèques, maîtrise de soi) ; M3 (non étudié comme tel) |
 | « Mon quotidien, l'image de moi » | « Le goût / l'odorat » | « Ne plus sentir le tabac, sur moi ou chez moi » · « Être fier(e) de moi » | M3 (odeur, image de soi : non étudiés, fréquence inconnue) ; M14 (fierté associée à moins de faux pas — corrélation) |
+| « L'écologie » | — | « Ne plus jeter mes mégots dans la nature » · « Ne plus polluer l'air de mon logement » | Ajouté à la demande de Thibault (G1, 2026-12-15) ; aucune étude sur ce domaine (M3, non étudié) : suggestions de conception, à modifier comme les autres |
 | « Autre chose » | — | — (ouvre le champ libre) | M6 |
 
 **Écartées des suggestions** :

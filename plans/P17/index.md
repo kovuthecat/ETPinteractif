@@ -64,7 +64,7 @@ elle perd sa mise en avant et ne la reprend pas d'elle-même.
   - **S1** — Trois questions posées à OpenEvidence, une à une : deux sur les craintes (lesquelles
     sont fréquentes, que répondre à chacune), une sur le travail guidé des motivations. Tu verras
     trois prompts et trois rapports bruts dans `docs/evidence-tabac/`. Rien ne change dans l'app.
-- **Vague 2 — validation-humaine** : S2 · S3 (après S1, fichiers disjoints).
+- **Vague 2 — validation-humaine** : S2 · S3 (après S1, fichiers disjoints) · validée.
   *Pourquoi maintenant* : aucun texte n'entre au code ni même en maquette sans ta relecture
   clinique ; la maquette doit montrer la vraie liste des craintes et les vraies questions.
   - **S2** — Un document à relire en clinicien : la liste des craintes retenues et, pour chacune,
