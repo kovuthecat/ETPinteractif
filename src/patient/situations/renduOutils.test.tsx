@@ -1,7 +1,8 @@
 /**
  * Rendu d'un outil dans son cadre de l'app patient (P11/S9, T3 ; `docs/patient/BRIEF.md`, planches
- * 1-A et 2-A des outils) : la barre (« Retour » et le titre), le pied (« J'ai terminé » et ce qu'il
- * fait), la classe de portée ; puis le « 4D » dans sa forme de l'app, l'exercice lancé.
+ * 1-A et 2-A des outils ; plein écran depuis P16/S2, planche 6) : la barre (le « ‹ » nommé « Retour »
+ * et le titre), le pied (« J'ai terminé », pastille puis bouton plein et ce qu'il fait), la classe de
+ * portée ; puis le « 4D » dans sa forme de l'app, l'exercice lancé.
  * Rendu en chaîne (`renderToStaticMarkup`), sans navigateur : la structure et les classes, pas
  * l'aspect — l'écran est vérifié par S16. La consultation, elle, est gardée par
  * `renduConsultation.test.tsx`.
@@ -25,6 +26,7 @@ import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
 import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
+import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import FinEnvie from '../envie/FinEnvie';
 import { enregistrerGestes, sortirOutil } from '../envie/parcours';
@@ -63,6 +65,14 @@ function texte(html: string): string {
     .replace(/\s+/g, ' ');
 }
 
+/**
+ * Texte tel que le lit un lecteur d'écran : un bouton nommé par `aria-label` (le « ‹ » rond du cadre,
+ * P16/S2) est lu par son nom, à sa place.
+ */
+function lu(html: string): string {
+  return texte(html.replace(/<button [^>]*aria-label="([^"]*)"[^>]*>/g, ' $1 <button>'));
+}
+
 /** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS). */
 function lireFichier(cheminRelatif: string): string {
   const fs = (
@@ -98,27 +108,60 @@ function classe(nom: string): RegExp {
   return new RegExp(`class="[^"]*\\b_${nom}_[0-9a-f]+\\b`);
 }
 
-describe('le cadre commun d\'un outil (planche 1-A)', () => {
+/** Le cadre seul (P16/S2), autour d'un contenu factice : `finAtteinte` donné. */
+function cadre(finAtteinte: boolean, outil = PLACE_NETTE): string {
+  return renderToStaticMarkup(
+    createElement(CadreOutil, {
+      outil,
+      favori: false,
+      onBasculerFavori: rien,
+      onRetour: rien,
+      onTerminer: rien,
+      finAtteinte,
+      zoneFavoris: null,
+      children: createElement('p', null, 'Contenu de l\'outil'),
+    }),
+  );
+}
+
+describe('le cadre commun d\'un outil (planche 6 de P16, plein écran)', () => {
   // Outil ouvert directement (sans situation) : le cadre est le même que depuis une situation.
   const html = ecran({ outil: PLACE_NETTE.id });
-  const t = texte(html);
+  const t = lu(html);
 
   it('l\'écran porte la classe de portée et celle du cadre', () => {
     expect(html).toMatch(/^<div class="[^"]*\b_screen_[0-9a-f]+ _portee_[0-9a-f]+ _cadreOutil_[0-9a-f]+"/);
   });
 
-  it('en haut, une barre : « Retour », puis le titre de l\'outil en titre d\'écran', () => {
+  it('en haut, une barre : le « ‹ » rond, nommé « Retour », puis le titre de l\'outil en titre d\'écran', () => {
     expect(html).toMatch(classe('barreOutil'));
     const barre = html.slice(html.search(classe('barreOutil')));
-    expect(barre).toMatch(new RegExp(`<button type="button" class="_retourOutil_[0-9a-f]+">.*?${RETOUR_OUTIL}</button>`));
+    // Le « ‹ » est dessiné (icône décorative) : son nom est son `aria-label`, aucun texte visible.
+    expect(barre).toMatch(
+      new RegExp(`<button type="button" class="_retourOutil_[0-9a-f]+" aria-label="${RETOUR_OUTIL}"><svg[^>]*aria-hidden="true"[\\s\\S]*?</svg></button>`),
+    );
     expect(barre).toMatch(new RegExp(`<h1 class="_titreOutil_[0-9a-f]+">${PLACE_NETTE.titre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
   });
 
-  it('en bas, un pied : « J\'ai terminé », et ce qu\'il fait écrit dessous', () => {
+  it('en bas, à l\'ouverture : « J\'ai terminé » en pastille discrète, sans la phrase du pied', () => {
     const pied = html.slice(html.search(classe('piedOutil')));
     expect(texte(pied)).toContain(J_AI_TERMINE);
-    expect(texte(pied)).toContain(PIED_OUTIL);
-    expect(pied).toMatch(/<button type="button" class="btn btn--primary _termine_[0-9a-f]+"/);
+    expect(pied).toMatch(/<button type="button" class="btn btn--ghost _pastille_[0-9a-f]+"/);
+    expect(pied).not.toContain('btn--primary');
+    expect(texte(html)).not.toContain(PIED_OUTIL);
+  });
+
+  it('à la fin de l\'exercice : le bouton plein, et ce qu\'il fait écrit dessous (même libellé, même icône)', () => {
+    const plein = cadre(true);
+    const pied = plein.slice(plein.search(classe('piedOutil')));
+    expect(pied).toMatch(/<button type="button" class="btn btn--primary _termine_[0-9a-f]+"><svg/);
+    expect(pied).not.toMatch(classe('pastille'));
+    expect(texte(pied)).toContain(J_AI_TERMINE);
+    expect(texte(pied).indexOf(J_AI_TERMINE)).toBeLessThan(texte(pied).indexOf(PIED_OUTIL));
+    // Avant la fin, la même icône dans la pastille.
+    expect(cadre(false)).toMatch(/<button type="button" class="btn btn--ghost _pastille_[0-9a-f]+"><svg/);
+    // Un seul « J'ai terminé » dans les deux états.
+    for (const h of [cadre(false), plein]) expect(texte(h).match(new RegExp(J_AI_TERMINE, 'g'))).toHaveLength(1);
   });
 
   it('deux sorties nommées, dans cet ordre : le retour en haut, « J\'ai terminé » en bas', () => {
@@ -129,8 +172,29 @@ describe('le cadre commun d\'un outil (planche 1-A)', () => {
     expect(t.indexOf(PLACE_NETTE.principe)).toBeLessThan(t.indexOf(J_AI_TERMINE));
   });
 
+  it('les emplacements « en tête » et « pied » restent vides : rien entre la barre et l\'outil, rien entre l\'outil et « J\'ai terminé »', () => {
+    const h = cadre(false);
+    const apresBarre = h.slice(h.indexOf('</h1>'));
+    // Barre, puis directement le corps (la zone des favoris est passée vide ici).
+    expect(apresBarre).toMatch(/^<\/h1><button[^>]*_etoile_[\s\S]*?<\/button><\/div><div class="_corpsOutil_[0-9a-f]+"><p>Contenu de l&#x27;outil<\/p><\/div><div class="_piedOutil_/);
+  });
+
+  it('plein écran : 100dvh, marges de sécurité en haut et en bas, réserve basse recalculée pour la pastille', () => {
+    const css = lireFichier('./CadreOutil.module.css').replace(/\r\n/g, '\n');
+    const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
+    expect(bloc('.cadreOutil')).toMatch(/min-height: 100dvh;/);
+    expect(bloc('.cadreOutil')).toMatch(/padding-bottom: calc\(80px \+ env\(safe-area-inset-bottom\)\);/);
+    expect(bloc('.cadreFin')).toMatch(/padding-bottom: calc\(108px \+ env\(safe-area-inset-bottom\)\);/);
+    expect(bloc('.barreOutil')).toMatch(/env\(safe-area-inset-top\)/);
+    expect(bloc('.piedOutil')).toMatch(/env\(safe-area-inset-bottom\)/);
+    // Le pied ne réserve plus la barre d'onglets (64 px) sous « J'ai terminé ».
+    expect(bloc('.piedOutil')).not.toMatch(/64px/);
+    // La pastille garde 44 px de haut au moins.
+    expect(bloc('.pastille')).toMatch(/min-height: 44px;/);
+  });
+
   it('la sortie propre à l\'outil partagé est marquée `data-sortie-outil`, dans le cadre', () => {
-    // La portée la masque (`.cadreOutil [data-sortie-outil]`, PatientSituations.module.css) : un mot
+    // La portée la masque (`.cadreOutil [data-sortie-outil]`, CadreOutil.module.css) : un mot
     // par effet. Le rendu en chaîne ne voit pas le CSS (vitest ne le lit pas) : l'écran, S16.
     const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));
     expect(corps).toMatch(/<button type="button" class="[^"]*" data-sortie-outil="">/);
@@ -141,7 +205,7 @@ describe('le cadre commun d\'un outil (planche 1-A)', () => {
       const outil = OUTILS.find((o) => o.interactif === cle)!;
       const h = ecran({ outil: outil.id });
       expect(h, cle).toMatch(classe('cadreOutil'));
-      expect(texte(h), cle).toContain(PIED_OUTIL);
+      expect(texte(h), cle).toContain(J_AI_TERMINE);
     }
   });
 
@@ -260,7 +324,7 @@ describe('les minuteurs guidés dans l\'app (planche 3-A)', () => {
   });
 
   it('dans l\'écran de l\'app, Bouger est dans le cadre commun, sa consigne dans le corps', () => {
-    const t = texte(ecran({ outil: bouger.id }));
+    const t = lu(ecran({ outil: bouger.id }));
     expect(t).toContain('Démarrer · 10:00');
     expect(t.indexOf(RETOUR_OUTIL)).toBeLessThan(t.indexOf('Démarrer · 10:00'));
     expect(t.indexOf('Démarrer · 10:00')).toBeLessThan(t.indexOf(J_AI_TERMINE));
@@ -351,7 +415,7 @@ describe('les listes à cocher dans l\'app (planche 4-A)', () => {
     for (const o of [mainsBouche, routine, antiEnnui, placeNette]) {
       const h = ecran({ outil: o.id });
       expect(h, o.id).toMatch(classe('cadreOutil'));
-      expect(texte(h), o.id).toContain(PIED_OUTIL);
+      expect(texte(h), o.id).toContain(J_AI_TERMINE);
     }
   });
 
@@ -411,7 +475,7 @@ describe('les plans « si… alors » dans l\'app (planche 5-A)', () => {
   it('dans le cadre commun de l\'app', () => {
     const h = ecran({ situation: SITUATION.id, outil: plans.id });
     expect(h).toMatch(classe('cadreOutil'));
-    expect(texte(h)).toContain(PIED_OUTIL);
+    expect(texte(h)).toContain(J_AI_TERMINE);
   });
 });
 
@@ -821,7 +885,7 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
     expect(etoile).toMatch(/flex: none;/);
     expect(etoile).toMatch(/min-width: 44px;/);
     expect(etoile).toMatch(/min-height: 44px;/);
-    const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
+    const css = lireFichier('./CadreOutil.module.css').replace(/\r\n/g, '\n');
     const titre = css.slice(css.indexOf('.titreOutil {'), css.indexOf('}', css.indexOf('.titreOutil {')));
     expect(titre).toMatch(/min-width: 0;/);
     expect(titre).toMatch(/overflow: hidden;/);
@@ -955,7 +1019,7 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
       expect(html, `envie=${envie}`).toMatch(classe('cadreOutil'));
       expect(html, `envie=${envie}`).toContain(`>${JOUER.titre}</h1>`);
       expect(texte(html), `envie=${envie}`).toContain(J_AI_TERMINE);
-      expect(texte(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
+      expect(lu(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
       const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));
       expect(corps, `envie=${envie}`).toContain('data-jouer="choix"');
     }
@@ -1089,7 +1153,7 @@ describe('« Regarder » entre dans Mes outils (P15/S8, T1)', () => {
       expect(html, `envie=${envie}`).toMatch(classe('cadreOutil'));
       expect(html, `envie=${envie}`).toContain(`>${REGARDER.titre}</h1>`);
       expect(texte(html), `envie=${envie}`).toContain(J_AI_TERMINE);
-      expect(texte(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
+      expect(lu(html), `envie=${envie}`).toContain(RETOUR_OUTIL);
       expect(texte(html).match(new RegExp(J_AI_TERMINE, 'g')), `envie=${envie}`).toHaveLength(1);
       expect(html.match(/_retourOutil_/g), `envie=${envie}`).toHaveLength(1);
       const corps = html.slice(html.search(classe('corpsOutil')), html.search(classe('piedOutil')));

@@ -360,119 +360,7 @@
 
 /* Titres d'arrivée : cible de focus programmatique (tabIndex -1), sans anneau (global.css). */
 
-/* --- Cadre commun d'un outil (planche 1-A) --- */
-
-.cadreOutil {
-  padding-top: 0;
-  /* Réserve le pied fixe (bouton + phrase) : le bas de l'outil ne passe pas dessous. */
-  padding-bottom: 132px;
-}
-
-/* Barre du haut : « ‹ Retour » et le titre ; elle ne défile pas (D3). */
-.barreOutil {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin: 0 -24px;
-  padding: 6px 24px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
-}
-
-/* Bouton de sortie : un lien, jamais plein, à l'opposé du bouton qui compte (D2). */
-.retourOutil {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 8px 0 0;
-  border: 0;
-  background: transparent;
-  font: 600 16px 'Work Sans', sans-serif;
-  color: var(--color-nav);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.retourOutil:focus-visible {
-  outline: 3px solid var(--color-nav);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
-
-.titreOutil {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.corpsOutil {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  min-width: 0;
-}
-
-/* Un mot par effet : la sortie propre à l'outil partagé (« Retour aux outils », le « Fermer » du
-   journal) est masquée dans l'app — la barre porte le retour (D1, D30). */
-.cadreOutil [data-sortie-outil] {
-  display: none;
-}
-
-/* Pied fixe, au-dessus de la barre d'onglets : « J'ai terminé » toujours visible (D3). Son fond
-   descend derrière la barre d'onglets (z-index 10 > 9) : aucun jour entre les deux, quelle que soit
-   la hauteur de la barre. */
-.piedOutil {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 10px 24px calc(64px + 10px + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-}
-
-.termine {
-  width: 100%;
-}
-
-.piedTexte {
-  margin: 0;
-  text-align: center;
-  font-size: 14px;
-  color: var(--color-text-soft);
-}
-
-@media (max-width: 480px) {
-  .barreOutil {
-    margin: 0 -16px;
-    padding: 6px 16px;
-  }
-
-  .piedOutil {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
+/* --- Cadre commun d'un outil : CadreOutil.module.css (P16/S2, plein écran) --- */
 
 /* --- Le « 4D » dans l'app (planche 2-A) : `VagueCraving` en `formeApp`, attributs `data-vague` --- */
 
@@ -738,7 +626,7 @@
 /* Le compteur « n / 10 choisis » reste en haut de l'écran, sous la barre de l'outil (D37). */
 .portee [data-liste='compteur'] {
   position: sticky;
-  top: 57px;
+  top: var(--haut-barre-outil, 57px);
   z-index: 4;
   margin: 0;
   padding: 8px 0;
@@ -826,7 +714,7 @@
   flex-direction: column;
   gap: var(--space-sm);
   /* Sous la barre de l'outil, quand on y ramène le regard après un ajout. */
-  scroll-margin-top: 72px;
+  scroll-margin-top: calc(var(--haut-barre-outil, 57px) + 15px);
 }
 
 .portee [data-outil='plans-titre'] {

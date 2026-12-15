@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, Play } from 'lucide-react';
 import {
   SITUATIONS,
   type PilierId,
@@ -30,6 +30,7 @@ import { useReponses } from '../tests/useReponses';
 import Jouer from '../jouer/Jouer';
 import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
+import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
@@ -68,12 +69,9 @@ interface PatientSituationsProps {
 
 const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
 
-/**
- * Mots du cadre commun d'un outil (P11/S9 ; `docs/patient/BRIEF.md`, planche 1-A des outils,
- * choisie sans remarque : mots d'habillage repris de la maquette).
- */
-export const RETOUR_OUTIL = 'Retour';
-export const PIED_OUTIL = "L'outil compte dans Mon parcours.";
+/** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
+export { PIED_OUTIL, RETOUR_OUTIL } from './CadreOutil';
+
 // à revalider (Thibault) : libellé du renvoi de la carte « Traiter le manque — les substituts » (D39).
 export const VOIR_GUIDE_SUBSTITUTS = 'Voir le guide des substituts';
 export function accuseOutil(titre: string): string {
@@ -447,33 +445,22 @@ export default function PatientSituations({
     };
 
     /**
-     * Cadre commun d'un outil dans l'app (P11/S9, planche 1-A) : en haut, une barre fixe — « ‹ Retour »
-     * (sort sans compter) et le titre de l'outil ; en bas, au-dessus de la barre d'onglets, un pied
-     * fixe — « ✓ J'ai terminé » (sort en comptant) et ce qu'il fait. Un seul mot par effet : les
-     * sorties propres aux outils partagés (`data-sortie-outil`) sont masquées par la classe de
-     * portée (les outils partagés n'ont reçu que cet attribut : la consultation n'en voit rien).
+     * Cadre commun d'un outil dans l'app (`CadreOutil`, P16/S2, planche 6) : plein écran, le « ‹ » rond
+     * (sort sans compter) en haut, « J'ai terminé » (sort en comptant) en bas — pastille discrète,
+     * puis bouton plein quand l'exercice a signalé sa fin.
      */
     const cadreOutil = (outil: Outil, contenu: ReactNode) => (
-      <div className={`${styles.screen} ${styles.portee} ${styles.cadreOutil}`}>
-        <div className={styles.barreOutil}>
-          <button type="button" className={styles.retourOutil} onClick={retour}>
-            <ChevronLeft size={20} aria-hidden="true" />
-            {RETOUR_OUTIL}
-          </button>
-          <h1 className={styles.titreOutil}>{outil.titre}</h1>
-          {/* Favori (P12/S10, planche 7-C) : à 360 px, un titre long se termine par « … », jamais l'étoile. */}
-          <EtoileFavori titre={outil.titre} favori={estFavori(outil.id)} onBasculer={() => basculerFavori(outil)} />
-        </div>
-        {zoneFavoris}
-        <div className={styles.corpsOutil}>{contenu}</div>
-        <div className={styles.piedOutil}>
-          <button type="button" className={`btn btn--primary ${styles.termine}`} onClick={() => sortir(true)}>
-            <Check size={18} aria-hidden="true" />
-            {J_AI_TERMINE}
-          </button>
-          <p className={styles.piedTexte}>{PIED_OUTIL}</p>
-        </div>
-      </div>
+      <CadreOutil
+        outil={outil}
+        favori={estFavori(outil.id)}
+        onBasculerFavori={() => basculerFavori(outil)}
+        onRetour={retour}
+        onTerminer={() => sortir(true)}
+        finAtteinte={false}
+        zoneFavoris={zoneFavoris}
+      >
+        {contenu}
+      </CadreOutil>
     );
 
     // Outil actif (S1/RP1, parité consultation) : l'outil REMPLACE la vue de la situation
