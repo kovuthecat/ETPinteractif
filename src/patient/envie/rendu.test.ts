@@ -7,6 +7,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import PatientSituations from '../situations/PatientSituations';
+import { TITRE_RACINE_OUTILS } from '../situations/phrases';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_PROGRESSION, lireProgression } from '../progression/gestes';
 import FinEnvie from './FinEnvie';
@@ -84,7 +85,7 @@ describe('T1 — Mes outils en mode envie', () => {
     expect(t).not.toContain('Monter');
     expect(t).toContain(UNE_AUTRE_RAISON);
     expect(t.indexOf(VOUS_AVEZ_NOTE)).toBeLessThan(t.indexOf(QUESTION_AVANT));
-    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Agir face à une situation'));
+    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
     expect(t).not.toContain(NOTER_MES_RAISONS);
   });
 
@@ -107,7 +108,7 @@ describe('T1 — Mes outils en mode envie', () => {
     expect(t).not.toContain(VOUS_AVEZ_NOTE);
     expect(t).toContain(QUESTION_AVANT);
     expect(t).toContain(NOTER_MES_RAISONS);
-    expect(t.indexOf(NOTER_MES_RAISONS)).toBeGreaterThan(t.indexOf('Agir face à une situation'));
+    expect(t.indexOf(NOTER_MES_RAISONS)).toBeGreaterThan(t.indexOf(TITRE_RACINE_OUTILS));
   });
 
   it("par l'onglet (hors envie) : ni raison, ni curseur, ni ligne ; l'écran d'avant", () => {
@@ -116,7 +117,7 @@ describe('T1 — Mes outils en mode envie', () => {
     const t = texte(html);
     for (const absent of [VOUS_AVEZ_NOTE, QUESTION_AVANT, NOTER_MES_RAISONS, 'Pour ma fille']) expect(t).not.toContain(absent);
     expect(html).not.toContain('type="range"');
-    expect(t).toContain('Agir face à une situation');
+    expect(t).toContain(TITRE_RACINE_OUTILS);
   });
 });
 

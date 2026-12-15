@@ -27,48 +27,141 @@
   font-size: 28px;
 }
 
-.intro {
+/* --- La racine : sept phrases à la première personne (P16/S5, planche 4) --- */
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
   margin: 0;
-  max-width: 60ch;
-  font-family: 'Source Serif 4', serif;
-  font-style: italic;
-  font-size: 17px;
-  color: var(--color-text-soft);
+  padding: 0;
+  list-style: none;
 }
 
-/* --- Étape 1 : choix de situation --- */
+.phrase {
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
 
-.groups {
+/* La ligne d'une phrase : l'icône, la phrase et, en petit, ses situations ; au moins 64 px de haut. */
+.phraseBtn {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.pilierGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.pilierLabel {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
-}
-
-.chipRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.situationChip {
-  border: none;
-  font-size: 15px;
-  padding: 10px 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
+}
+
+.phraseBtn:focus-visible,
+.situationLigne:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.phraseIcone {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* Trois tons, jamais seuls (l'icône et la phrase suffisent) : navigation, confort, et l'ambre des signes du manque. */
+.ton_nav {
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+}
+
+.ton_confort {
+  background: var(--color-confort-soft);
+  color: var(--color-confort-strong);
+}
+
+.ton_vigilance {
+  background: var(--color-vigilance-soft);
+  color: oklch(40% 0.11 70);
+}
+
+.phraseTexte {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.phraseTitre {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Les libellés des situations : 14 px au moins, sans transparence (D10, D11). */
+.phraseSous {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+}
+
+.phraseChevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.phraseBtn[aria-expanded='true'] .phraseChevron {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phraseChevron {
+    transition: none;
+  }
+}
+
+/* Les situations de la phrase ouverte, dépliées sur place sous sa ligne. */
+.phraseSituations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0 14px 14px;
+  list-style: none;
+}
+
+.situationLigne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.situationLigne span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* --- Étape 2 : outils adaptés --- */
@@ -313,7 +406,7 @@
   --chip-fg: oklch(40% 0.11 70);
 }
 
-.portee :global(.chip):not(.situationChip) {
+.portee :global(.chip) {
   font-size: 14px;
 }
 

@@ -25,7 +25,7 @@ import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
-import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil, signaleSaFin } from './PatientSituations';
+import PatientSituations, { CarteOutil, ListePhrases, PIED_OUTIL, RETOUR_OUTIL, accuseOutil, signaleSaFin } from './PatientSituations';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
@@ -38,6 +38,7 @@ import Jouer from '../jouer/Jouer';
 import { TEXTES } from '../jouer/textes';
 import { CLE_PROGRESSION } from '../progression/gestes';
 import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, tempsDe } from '../outils/tempsOutils';
+import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
 
 const rien = () => {};
@@ -802,6 +803,112 @@ describe('l\'écran d\'une situation en deux temps (P16/S5, T1)', () => {
   });
 });
 
+// ---------------------------------------------------------------------------------------
+// P16/S5 · T2 — les sept phrases à la racine de Mes outils (planche 4)
+// ---------------------------------------------------------------------------------------
+
+describe('les sept phrases à la racine (P16/S5, T2)', () => {
+  const html = ecran({});
+  const t = texte(html);
+  const lignes = [...html.matchAll(/<li class="_phrase_[0-9a-f]+">([\s\S]*?)<\/li>/g)].map((m) => m[0]);
+
+  function phrases(ouverte: string | null): string {
+    return renderToStaticMarkup(createElement(ListePhrases, { ouverte, onBasculer: rien, onOpenSituation: rien }));
+  }
+
+  it('sept lignes, dans l\'ordre, à la place des vingt pastilles rangées sous trois titres', () => {
+    expect(lignes).toHaveLength(7);
+    expect(lignes.map((l) => texte(l).trim().startsWith(PHRASES[lignes.indexOf(l)].phrase))).toEqual(Array(7).fill(true));
+    for (const absent of ['Agir face à une situation', 'Quelle situation vous donne', 'Signes physiques du manque', 'Émotions propices au tabac', 'Automatismes du quotidien']) {
+      expect(t, absent).not.toContain(absent);
+    }
+    expect(html).not.toContain('class="chip');
+    expect(t).toContain(TITRE_RACINE_OUTILS);
+    expect(html).toMatch(/<h1 class="_titre_[0-9a-f]+" tabindex="-1">Qu(?:'|&#x27;)est-ce qui se passe \?<\/h1>/);
+  });
+
+  it('chaque ligne : un bouton replié (`aria-expanded`), une icône décorative, la phrase, puis en petit les libellés de ses situations', () => {
+    for (const [i, p] of PHRASES.entries()) {
+      const ligne = lignes[i];
+      expect(ligne, p.phrase).toMatch(/<button type="button" class="_phraseBtn_[0-9a-f]+" aria-expanded="false" aria-controls="phrase-/);
+      expect(ligne, p.phrase).toMatch(/<span class="_phraseIcone_[0-9a-f]+ _ton_(?:nav|confort|vigilance)_[0-9a-f]+" aria-hidden="true"><svg/);
+      const libelles = p.situations.map((id) => SITUATIONS.find((s) => s.id === id)!.label).join(', ');
+      const petit = ligne.match(/<small class="_phraseSous_[0-9a-f]+">([^<]*)<\/small>/)![1];
+      expect(decoder(petit)).toBe(libelles);
+      // Fermée : aucune situation dépliée.
+      expect(ligne, p.phrase).not.toContain('situationLigne');
+    }
+  });
+
+  it('une phrase ouverte déplie ses situations sur place, les autres restent repliées', () => {
+    const ouverte = PHRASES[1]; // « Je stresse, je suis à cran » : Stress, Anxiété
+    const h = phrases(ouverte.id);
+    expect(h.match(/aria-expanded="true"/g)).toHaveLength(1);
+    expect(h.match(/aria-expanded="false"/g)).toHaveLength(6);
+    const liste = h.slice(h.indexOf(`<ul id="phrase-${ouverte.id}"`));
+    const rangees = [...liste.matchAll(/<button type="button" class="_situationLigne_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map((m) => m[1]);
+    expect(rangees).toEqual(['Stress', 'Anxiété']);
+    expect(h).toContain(`aria-controls="phrase-${ouverte.id}"`);
+    // Aucune autre liste dépliée.
+    expect(h.match(/<ul id="phrase-/g)).toHaveLength(1);
+  });
+
+  it('les vingt situations restent toutes atteignables, chacune dans une phrase et une seule', () => {
+    const vues: string[] = [];
+    for (const p of PHRASES) {
+      const h = phrases(p.id);
+      const liste = h.slice(h.indexOf(`<ul id="phrase-${p.id}"`));
+      vues.push(...[...liste.matchAll(/<button type="button" class="_situationLigne_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map((m) => decoder(m[1])));
+    }
+    expect([...vues].sort()).toEqual(SITUATIONS.map((s) => s.label).sort());
+  });
+
+  it('toucher une phrase la déplie, la toucher de nouveau la replie, une autre prend sa place', () => {
+    const basculees: Array<string | null> = [];
+    const bouton = (ouverte: string | null, phrase: string) => {
+      const arbre = ListePhrases({ ouverte, onBasculer: (id) => basculees.push(id), onOpenSituation: rien });
+      return elements(arbre).find((e) => e.type === 'button' && texteElement(e).includes(phrase))!;
+    };
+    bouton(null, PHRASES[0].phrase).props.onClick?.();
+    bouton(PHRASES[0].id, PHRASES[0].phrase).props.onClick?.();
+    bouton(PHRASES[0].id, PHRASES[2].phrase).props.onClick?.();
+    expect(basculees).toEqual([PHRASES[0].id, null, PHRASES[2].id]);
+  });
+
+  it('toucher une situation l\'ouvre, par son identifiant', () => {
+    const ouvertes: string[] = [];
+    const arbre = ListePhrases({ ouverte: 'ennui', onBasculer: rien, onOpenSituation: (id) => ouvertes.push(id) });
+    const ligne = elements(arbre).find((e) => e.type === 'button' && texteElement(e) === '« Anti-déprime »');
+    expect(ligne).toBeDefined();
+    ligne!.props.onClick?.();
+    expect(ouvertes).toEqual(['deprime']);
+  });
+
+  it('la racine rend la liste repliée ; « Mes motivations », « Mes favoris » et la question gardent leur place relative', () => {
+    expect(t.indexOf('Mes raisons de changer')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
+    expect(t.indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(t.indexOf(PHRASES[0].phrase));
+    expect(html).not.toContain('situationLigne');
+  });
+
+  it('en mode envie : les sept phrases, sous le même titre, après le curseur ; « Mes motivations » vient après', () => {
+    const e = texte(ecran({ envie: true }));
+    expect(e).toContain(TITRE_RACINE_OUTILS);
+    for (const p of PHRASES) expect(e, p.phrase).toContain(p.phrase);
+    expect(e.indexOf(QUESTION_AVANT)).toBeLessThan(e.indexOf(TITRE_RACINE_OUTILS));
+    expect(e.indexOf(PHRASES[6].phrase)).toBeLessThan(e.indexOf('Mes raisons de changer'));
+  });
+
+  it('classes : la ligne d\'une phrase fait 64 px de haut, son icône 44 px, une situation dépliée 48 px, le texte en petit 14 px', () => {
+    const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
+    const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
+    expect(bloc('.phraseBtn')).toMatch(/min-height: 64px;/);
+    expect(bloc('.phraseIcone')).toMatch(/width: 44px;\s*height: 44px;/);
+    expect(bloc('.situationLigne')).toMatch(/min-height: 48px;/);
+    expect(bloc('.phraseSous')).toMatch(/font-size: 14px;/);
+    expect(bloc('.phraseSous')).not.toMatch(/opacity/);
+  });
+});
+
 describe('la racine de Mes outils (planche 7-A)', () => {
   function avecReponseHorn(): void {
     // Une réponse « toujours » à une phrase du Horn sur la détente : un outil lié (Respirer).
@@ -815,7 +922,7 @@ describe('la racine de Mes outils (planche 7-A)', () => {
     expect(html).toMatch(/<button type="button" class="_pourVousLigne_[0-9a-f]+" aria-expanded="false" aria-controls="pour-vous-corps">/);
     expect(texte(html)).toMatch(/Pour vous · 1 outil\b/);
     expect(texte(html)).not.toContain('Ce n\'est pas une prédiction');
-    expect(texte(html).indexOf('Quelle situation')).toBeLessThan(texte(html).indexOf('Mes raisons de changer'));
+    expect(texte(html).indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(texte(html).indexOf('Mes raisons de changer'));
   });
 
   it('hors mode envie, la racine ne change pas : « Pour vous » ouvert, « Mes motivations » avant les situations', () => {
@@ -823,7 +930,7 @@ describe('la racine de Mes outils (planche 7-A)', () => {
     const html = ecran({});
     expect(texte(html)).toContain('Ce n\'est pas une prédiction');
     expect(html).not.toContain('pourVousLigne');
-    expect(texte(html).indexOf('Mes raisons de changer')).toBeLessThan(texte(html).indexOf('Quelle situation'));
+    expect(texte(html).indexOf('Mes raisons de changer')).toBeLessThan(texte(html).indexOf(TITRE_RACINE_OUTILS));
   });
 });
 
@@ -852,13 +959,13 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
       m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'"),
     );
 
-  it('hors envie : le bloc est entre « Agir face à une situation » et « Quelle situation… », dans l\'ordre où ils ont été marqués', () => {
+  it('hors envie : le bloc est entre le titre de la racine et les sept phrases, dans l\'ordre où ils ont été marqués', () => {
     marquer(VAGUE.id, PLACE_NETTE.id);
     const html = ecran({});
     const t = texte(html);
-    expect(t.indexOf('Agir face à une situation')).toBeGreaterThanOrEqual(0);
-    expect(t.indexOf('Agir face à une situation')).toBeLessThan(t.indexOf('Mes favoris'));
-    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Quelle situation'));
+    expect(t.indexOf(TITRE_RACINE_OUTILS)).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(t.indexOf('Mes favoris'));
+    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf(PHRASES[0].phrase));
     expect(titresDuBloc(html)).toEqual([VAGUE.titre, PLACE_NETTE.titre]);
   });
 
@@ -873,7 +980,7 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
     const html = ecran({});
     expect(texte(html)).not.toContain('Mes favoris');
     expect(html).not.toContain('mes-favoris-titre');
-    expect(texte(html)).toContain('Quelle situation vous donne le plus envie de fumer');
+    expect(texte(html)).toContain(TITRE_RACINE_OUTILS);
   });
 
   it('un identifiant qui n\'est plus un outil est ignoré, sans erreur : s\'il n\'y a que lui, rien ne s\'affiche', () => {
@@ -898,7 +1005,7 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
     expect(t.indexOf(QUESTION_AVANT)).toBeGreaterThanOrEqual(0);
     expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Mes favoris'));
     expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Pour vous ·'));
-    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Agir face à une situation'));
+    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
     // Dépliés : les deux titres sont lus, sans geste ; « Pour vous », lui, reste replié en une ligne.
     expect(titresDuBloc(html)).toEqual([PLACE_NETTE.titre, VAGUE.titre]);
     expect(html).toMatch(/aria-expanded="false" aria-controls="pour-vous-corps"/);
@@ -910,7 +1017,7 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
   it('en mode envie sans favori : rien ne s\'ajoute, la racine garde sa forme', () => {
     const t = texte(ecran({ envie: true }));
     expect(t).not.toContain('Mes favoris');
-    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Agir face à une situation'));
+    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
   });
 
   it('doublon : l\'outil proposé dans « Pour vous » ne s\'affiche pas dans « Mes favoris », hors envie comme en envie', () => {

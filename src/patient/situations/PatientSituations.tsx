@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
-import {
-  SITUATIONS,
-  type PilierId,
-  type SituationDef,
-} from '../../content/tabac/situations';
+import { SITUATIONS } from '../../content/tabac/situations';
 import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
 import RespirationGuidee from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
@@ -34,6 +30,7 @@ import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
+import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
@@ -73,8 +70,6 @@ interface PatientSituationsProps {
   onFinEnvie?: () => void;
 }
 
-const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'];
-
 /** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
 export { PIED_OUTIL, RETOUR_OUTIL } from './CadreOutil';
 
@@ -95,27 +90,6 @@ export const VOIR_GUIDE_SUBSTITUTS = 'Voir le guide des substituts';
 export function accuseOutil(titre: string): string {
   return `C'est noté : « ${titre} » compte dans Mon parcours.`;
 }
-
-// à revalider (Thibault) : libellés de pilier auto-portants (réutilisent le sens des
-// libellés soignant de BoiteAOutilsModule.tsx), redéfinis ici localement plutôt
-// qu'importés — l'ancienne contrainte dure « jamais `src/features/**` depuis le bundle
-// patient » (plans/aide-patient/index.md §Architecture cible) est assouplie côté outils
-// interactifs par le registre partagé (G1, plans/outils-interactifs-2026-07/index.md),
-// mais ce petit mapping de libellés reste local par simplicité, sans dépendance nouvelle.
-const PILIER_LABELS: Record<PilierId, string> = {
-  physique: 'Signes physiques du manque',
-  psychologique: 'Émotions propices au tabac', // à revalider (Thibault)
-  comportementale: 'Automatismes du quotidien',
-};
-
-// Même mapping couleur que la consultation (BoiteAOutilsModule) : physique → vigilance,
-// psychologique → nav (classe `chip` par défaut), comportementale → confort. Couleur
-// jamais seule : chaque chip porte aussi le libellé de la situation (cf. tokens.css).
-const PILIER_CHIP_CLASS: Record<PilierId, string> = {
-  physique: 'chip chip--vigilance',
-  psychologique: 'chip',
-  comportementale: 'chip chip--confort',
-};
 
 /**
  * Illustration locale, propre à l'app patient (même pattern que `FormeIllustration` dans
@@ -239,10 +213,73 @@ export function CarteOutil({
   );
 }
 
+interface ListePhrasesProps {
+  /** L'identifiant de la phrase dépliée, ou `null` : une seule à la fois. */
+  ouverte: string | null;
+  /** Toucher une phrase la déplie ; la toucher de nouveau (ou en toucher une autre) la replie. */
+  onBasculer: (id: string | null) => void;
+  /** Toucher une situation ouvre son écran. */
+  onOpenSituation: (id: string) => void;
+}
+
 /**
- * Écran patient « Agir face à une situation » (plans/aide-patient/S4.md, T4) : choix
- * d'une situation à risque (parmi les 20 de `situations.ts`, groupées par pilier) puis
- * outils adaptés (mapping `Outil.situations` ∪ `Outil.transverse`, même règle que la
+ * Les sept phrases de la racine de Mes outils (P16/S5, T2 ; planche 4) : une ligne chacune, avec son
+ * icône et, en petit, les libellés de ses situations. Toucher une phrase déplie ses situations sur
+ * place (`aria-expanded`) ; toucher une situation ouvre son écran. Sans état : tout vient de l'écran.
+ */
+export function ListePhrases({ ouverte, onBasculer, onOpenSituation }: ListePhrasesProps) {
+  return (
+    <ul className={styles.phrases}>
+      {PHRASES.map((p) => {
+        const estOuverte = ouverte === p.id;
+        const Icone = p.icone;
+        const situationsDeLaPhrase = p.situations.flatMap((id) => {
+          const def = SITUATIONS.find((s) => s.id === id);
+          return def ? [def] : [];
+        });
+        return (
+          <li key={p.id} className={styles.phrase}>
+            <button
+              type="button"
+              className={styles.phraseBtn}
+              aria-expanded={estOuverte}
+              aria-controls={`phrase-${p.id}`}
+              onClick={() => onBasculer(estOuverte ? null : p.id)}
+            >
+              <span className={`${styles.phraseIcone} ${styles[`ton_${p.ton}`]}`} aria-hidden="true">
+                <Icone size={22} />
+              </span>
+              <span className={styles.phraseTexte}>
+                <span className={styles.phraseTitre}>{p.phrase}</span>
+                <small className={styles.phraseSous}>{situationsDeLaPhrase.map((s) => s.label).join(', ')}</small>
+              </span>
+              <ChevronRight size={20} aria-hidden="true" className={styles.phraseChevron} />
+            </button>
+            {estOuverte && (
+              <ul id={`phrase-${p.id}`} className={styles.phraseSituations}>
+                {situationsDeLaPhrase.map((s) => (
+                  <li key={s.id}>
+                    <button type="button" className={styles.situationLigne} onClick={() => onOpenSituation(s.id)}>
+                      <span>{s.label}</span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Écran patient de Mes outils (plans/aide-patient/S4.md, T4 ; refait en P16/S5) : sept phrases à la
+ * première personne (`phrases.ts`) qui ouvrent chacune leurs situations (parmi les 20 de
+ * `situations.ts`), puis, pour une situation, ses outils rangés en deux temps — « Maintenant », puis
+ * « Pour la prochaine fois » (`../outils/tempsOutils.ts`). Les outils adaptés à une situation viennent
+ * du mapping `Outil.situations` ∪ `Outil.transverse` (même règle que la
  * consultation — cf. `BoiteAOutilsModule.tsx`, non importé). v1 patient était « lecture
  * seule » sauf l'outil `outil-respiration` (E6, plans/revue-chrome-2026-07/S15.md).
  *
@@ -280,6 +317,8 @@ export default function PatientSituations({
   // « Pour vous · n outils › » (planche 7-A) : replié en mode envie, pour que les situations montent
   // dans le premier écran ; hors mode envie, le bloc reste ouvert comme avant.
   const [pourVousOuvert, setPourVousOuvert] = useState(false);
+  // La phrase dépliée à la racine (P16/S5) : une seule à la fois ; état d'écran, jamais enregistré.
+  const [phraseOuverte, setPhraseOuverte] = useState<string | null>(null);
   const patientStore = usePatientStore();
   // Mon objectif, en lecture seule : les chiffres de départ de la tirelire (planche 6-A). Elle ne
   // l'écrit jamais.
@@ -842,32 +881,13 @@ export default function PatientSituations({
       {!envie && entreeMotivations}
 
       <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
-        Agir face à une situation
+        {TITRE_RACINE_OUTILS}
       </h1>
-      {/* Hors envie : sous le titre, au-dessus de la question des situations (planche 7). */}
+      {/* Hors envie : sous le titre, au-dessus des phrases (planche 7). */}
       {!envie && blocFavoris}
-      {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
-      <p className={styles.intro}>Quelle situation vous donne le plus envie de fumer ?</p>
 
-      <div className={styles.groups}>
-        {PILIER_ORDER.map((pilier) => (
-          <div key={pilier} className={styles.pilierGroup}>
-            <span className={styles.pilierLabel}>{PILIER_LABELS[pilier]}</span>
-            <div className={styles.chipRow}>
-              {SITUATIONS.filter((s: SituationDef) => s.pilier === pilier).map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`${PILIER_CHIP_CLASS[pilier]} ${styles.situationChip}`}
-                  onClick={() => ouvrirSituation(s.id)}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Les sept phrases (P16/S5, T2 ; planche 4). */}
+      <ListePhrases ouverte={phraseOuverte} onBasculer={setPhraseOuverte} onOpenSituation={ouvrirSituation} />
 
       {envie && entreeMotivations}
 
