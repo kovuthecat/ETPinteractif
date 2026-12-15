@@ -645,5 +645,11 @@ parcours (P12), le cadre commun des outils avec onglets (P11).
     (4-7-8) ; à trancher (D25) ;
   - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à
     l'écran.
+- **Deux modules décidés, pas encore faits** (2026-12-15,
+  `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`) : « Mes motivations »
+  devient un parcours guidé (explorer, préciser, garder l'essentiel) qui donne une carte « Mes
+  raisons » visible en entier à l'envie ; « Je dépasse mes craintes » fait nommer ses craintes et
+  répond à chacune. Tous deux premiers pas proposés d'office et passables, ouverts à tous depuis
+  Outils. À faire après P16 : preuve et G1, puis maquette, puis code.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.
