@@ -118,6 +118,12 @@ export interface RespirationGuideeProps {
    * phrases viennent de l'hôte : aucune n'est écrite ici.
    */
   bulles?: Record<RythmeId, string>;
+  /**
+   * Fin de la séance (P16/S7) : appelé une fois chaque fois que le minuteur arrive au bout — l'app y
+   * fait passer « J'ai terminé » (porté par son cadre) au plein, sans bouton de fin ici. Absent
+   * (consultation) : rien ne change.
+   */
+  onFin?: () => void;
 }
 
 /**
@@ -135,6 +141,7 @@ export default function RespirationGuidee({
   rythmeInitial = 'coherence',
   onRythme,
   bulles,
+  onFin,
 }: RespirationGuideeProps) {
   const [rythmeId, setRythmeId] = useState<RythmeId>(rythmeInitial);
   const [bulleOuverte, setBulleOuverte] = useState(false);
@@ -150,6 +157,13 @@ export default function RespirationGuidee({
   // le focus va au bouton de fin (le clavier et le lecteur d'écran ne retombent pas sur la page).
   useEffect(() => {
     if (etat === 'done') terminerRef.current?.focus();
+  }, [etat]);
+
+  // La fin de la séance, signalée à qui la demande (l'app) ; sans `onFin`, cet effet ne fait rien.
+  const onFinRef = useRef(onFin);
+  onFinRef.current = onFin;
+  useEffect(() => {
+    if (etat === 'done') onFinRef.current?.();
   }, [etat]);
 
   const phases = RYTHMES[rythmeId].phases;

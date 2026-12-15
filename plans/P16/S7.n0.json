@@ -3,24 +3,21 @@
   "session": "P16/S7",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "dc34850df7fe0a1ba7547529183aad4362258656463ac9a07c7b8923cf5c681d",
-  "nonSuivis": [
-    "src/patient/outils/exerciceEnvie.test.ts",
-    "src/patient/outils/exerciceEnvie.ts"
-  ],
-  "date": "2026-12-15T12:15:41.000Z",
+  "empreinte": "879b8684d0ea27adc7173b964e215e8f3a35faf08aa701363a593cfd7791c455",
+  "nonSuivis": [],
+  "date": "2026-12-15T12:17:06.036Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 12234
+      "dureeMs": 12292
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 12475
+      "dureeMs": 12287
     }
   ]
 }

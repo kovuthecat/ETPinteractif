@@ -24,6 +24,8 @@ interface Harnais {
   useState: (initial: unknown) => [unknown, (valeur: unknown) => void];
   useRef: (initial: unknown) => { current: unknown };
   useId: () => string;
+  /** Facultatif : garde les effets d'un rendu pour qu'un test les joue lui-même (sinon, ignorés). */
+  useEffect?: (effet: () => unknown) => void;
 }
 let harnais: Harnais | null = null;
 vi.mock('react', async (importOriginal) => {
@@ -33,7 +35,8 @@ vi.mock('react', async (importOriginal) => {
     useState: (initial: unknown) => (harnais ? harnais.useState(initial) : (reel.useState as (i: unknown) => unknown)(initial)),
     useRef: (initial: unknown) => (harnais ? harnais.useRef(initial) : (reel.useRef as (i: unknown) => unknown)(initial)),
     useId: () => (harnais ? harnais.useId() : reel.useId()),
-    useEffect: (...args: Parameters<typeof reel.useEffect>) => (harnais ? undefined : reel.useEffect(...args)),
+    useEffect: (...args: Parameters<typeof reel.useEffect>) =>
+      harnais ? harnais.useEffect?.(args[0]) : reel.useEffect(...args),
   };
 });
 
@@ -199,10 +202,11 @@ describe('RespirationGuidee — le bouton « i » (P16/S6)', () => {
 // Les clics : le banc d'essai rejoue le composant comme une fonction, état gardé d'un rendu à l'autre.
 // ---------------------------------------------------------------------------------------------
 
-function monter(props: Partial<RespirationGuideeProps>) {
+function monter(props: Partial<RespirationGuideeProps>, effets?: Array<() => unknown>) {
   const casiers = new Map<number, unknown>();
   let rang = 0;
   const banc: Harnais = {
+    useEffect: effets ? (effet) => void effets.push(effet) : undefined,
     useState: (initial) => {
       const k = rang++;
       if (!casiers.has(k)) casiers.set(k, typeof initial === 'function' ? (initial as () => unknown)() : initial);
@@ -357,5 +361,45 @@ describe('RespirationGuidee — la bulle d\'info (P16/S6)', () => {
     expect(id).toBeTruthy();
     const info = [...elements(arbre)].find((e) => (e.props as { 'aria-label'?: string })['aria-label'] === 'À propos de ce rythme');
     expect((info?.props as { 'aria-controls'?: string } | undefined)?.['aria-controls']).toBe(id);
+  });
+});
+
+describe('RespirationGuidee — la fin de la séance signalée (`onFin`, P16/S7)', () => {
+  it('sans `onFin`, le rendu est le même (feuille et forme intégrée) : la consultation ne voit rien', () => {
+    expect(rendre({ onFin: rien })).toBe(rendre({}));
+    expect(rendre({ integre: true, onFin: rien })).toBe(rendre({ integre: true }));
+  });
+
+  it('`onFin` est appelé quand le minuteur arrive au bout, pas avant ; aucun bouton de fin sans `onTerminer`', () => {
+    // Minuteurs du navigateur : neutres (le banc joue les effets lui-même, sans attendre).
+    const fenetreAvant = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = {
+      setTimeout: () => 1,
+      clearTimeout: () => {},
+      setInterval: () => 1,
+      clearInterval: () => {},
+    };
+    try {
+      const onFin = vi.fn();
+      const effets: Array<() => unknown> = [];
+      // Une séance de 0 s : à peine démarrée, elle est au bout.
+      const rendu = monter({ integre: true, dureeSeconde: 0, onFin }, effets);
+      const jouer = () => {
+        const arbre = rendu();
+        effets.splice(0).forEach((effet) => effet());
+        return arbre;
+      };
+      jouer();
+      expect(onFin).not.toHaveBeenCalled();
+      bouton(jouer(), 'Démarrer l\'exercice').cliquer();
+      jouer(); // en cours, minuteur à 0 : la séance passe à sa fin
+      expect(onFin).not.toHaveBeenCalled();
+      const fin = jouer();
+      expect(onFin).toHaveBeenCalled();
+      expect(paragraphes(fin)).toContain('Bien joué.');
+      expect(boutons(fin).map((b) => b.texte)).not.toContain('J\'ai terminé');
+    } finally {
+      (globalThis as { window?: unknown }).window = fenetreAvant;
+    }
   });
 });
