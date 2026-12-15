@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P16/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "b71908ca1f4b56a1587b6c8ae72de820dd13a8145e736324441b5deb7f26c326",
+  "nonSuivis": [
+    "docs/patient/L3-respirer.md"
+  ],
+  "date": "2026-12-15T11:00:03.168Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16175
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15475
+    }
+  ]
+}
