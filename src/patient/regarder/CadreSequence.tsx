@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BoutonSon from './BoutonSon';
 import { creerHorloge } from './horloge';
 import { DESCENTE_S, type LecteurSon } from './lecteurSon';
@@ -73,6 +73,8 @@ interface CadreSequenceProps {
   /** Ouvert pendant une envie : la fin de la séquence vaut « J'ai terminé ». */
   enEnvie: boolean;
   surTermine: () => void;
+  /** La séquence est allée au bout, envie ou non : appelé une fois (« J'ai terminé » passe au plein, P16/S2). */
+  surFin?: () => void;
   mouvementReduit: boolean;
   hasard: () => number;
   son: PoigneeSon;
@@ -102,6 +104,7 @@ export default function CadreSequence({
   def,
   enEnvie,
   surTermine,
+  surFin,
   mouvementReduit,
   hasard,
   son,
@@ -153,6 +156,13 @@ export default function CadreSequence({
     lecteur()?.couper(DESCENTE_S);
     surTermine();
   }, [fin, garde, lecteur, surTermine]);
+
+  // La séquence au bout (envie ou non) : signalée une fois, sans rien fermer ni couper.
+  const surFinRef = useRef(surFin);
+  surFinRef.current = surFin;
+  useEffect(() => {
+    if (etat.finie) surFinRef.current?.();
+  }, [etat.finie]);
 
   return (
     <VueSequence

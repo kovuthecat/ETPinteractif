@@ -32,6 +32,8 @@ interface RegarderProps {
   enEnvie: boolean;
   /** « J'ai terminé », appelé au plus une fois, et seulement pendant une envie. */
   surTermine: () => void;
+  /** Une séquence est allée au bout, envie ou non (P16/S2 : « J'ai terminé » passe au plein). Facultatif. */
+  surFin?: () => void;
   /** Les animations (par défaut, les cinq de `animations.ts`) ; un test y met une animation factice. */
   animations?: readonly DefAnimation[];
   /** Le tirage passé aux scènes (par défaut `Math.random`). */
@@ -47,6 +49,7 @@ export default function Regarder({
   onAnimation,
   enEnvie,
   surTermine,
+  surFin,
   animations = ANIMATIONS,
   hasard = Math.random,
   creerLecteur = creerLecteurNavigateur,
@@ -113,6 +116,7 @@ export default function Regarder({
           def={ouverte}
           enEnvie={enEnvie}
           surTermine={surTermine}
+          surFin={surFin}
           mouvementReduit={mouvementReduit}
           hasard={hasard}
           son={son}
