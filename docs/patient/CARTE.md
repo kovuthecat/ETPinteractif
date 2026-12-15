@@ -74,8 +74,9 @@ Plan P16 (refonte de l'enveloppe, 2026-12-15 ; décision `docs/decisions/2026-12
 - `src/patient/situations/` : `CadreOutil.tsx` (outil ouvert en plein écran, « J'ai terminé » discret puis plein),
   `phrases.ts` (les sept phrases des situations, mot pour mot ; `phrases.test.ts` les compare), `PatientSituations.tsx`
   (racine en sept phrases ; écran d'une situation en « Maintenant » puis « Pour la prochaine fois »).
-- `src/patient/outils/` : `tempsOutils.ts` (le rangement des seize outils : sept lancés d'office par « Envie », trois
-  « Maintenant » jamais lancés, six « Pour la prochaine fois » ; le test parcourt `OUTILS`), `exerciceEnvie.ts`
+- `src/patient/outils/` : `tempsOutils.ts` (le rangement des dix-sept outils — seize avant P17 : huit lancés d'office
+  par « Envie » (« Mes raisons » en 2e), trois « Maintenant » jamais lancés, six « Pour la prochaine fois » ; le test
+  parcourt `OUTILS`), `exerciceEnvie.ts`
   (le premier favori lancé d'office, sinon Respirer ; « Autre chose ? »).
 - `src/patient/respirer/` : `rythme.ts` (clé `etp.patient.respirer`, 5 s / 5 s par défaut), `textes.ts` (les deux
   bulles d'info, validées). Le composant partagé `src/components/RespirationGuidee.tsx` gagne des props facultatives
@@ -87,3 +88,24 @@ Plan P16 (refonte de l'enveloppe, 2026-12-15 ; décision `docs/decisions/2026-12
   `main.tsx` du bundle patient seulement ; `sombre.test.ts` calcule les contrastes et garde la consultation intacte.
 - Vigilance : le rangement des outils et les sept phrases sont du contenu validé (jamais retouchés « pour sonner
   mieux ») ; `monCompagnon/CompagnonEnTete.tsx` n'est plus monté (le compagnon vit dans Mon parcours).
+Plan P17 (« Mes motivations » guidé, « Je dépasse mes craintes », 2026-12-15 ; décision
+`docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`) :
+- `src/patient/motivations/` : `motivations.ts` (clé `etp.patient.motivations`, enrichie de `essentielles` et `precisions`
+  sans migration ; opérations pures `cocher` / `decocher` / `mettreEnAvant` / `preciser` / `renommer`, `raisonsDeLaCarte`),
+  `domaines.ts` (six domaines et leurs suggestions), `textes.ts` (textes validés en G1), `ParcoursMotivations.tsx` (entrée du
+  module : la carte pour qui a déjà des raisons, sinon les trois temps ; étapes pilotables par `etape` / `onEtape`),
+  `CarteMesRaisons.tsx` (la carte, réutilisée par l'outil « Mes raisons »), `MesMotivations.tsx` (l'écran d'avant P17, gardé
+  comme vue « Modifier » : raisons à cocher et deux échelles). Les lecteurs de `raisons` (`envie/EnteteEnvie.tsx`,
+  `progression/useSourcesIndicateurs.ts`, `situations/PatientSituations.tsx`, `compagnon/`) n'ont pas changé.
+  Autorité : `docs/patient/motivations-guidees.md`.
+- `src/patient/craintes/` : `craintes.ts` (clé `etp.patient.craintes` : `cochees`, `libres`, `lignes`), `contenu.ts` (les huit
+  craintes, « ce qu'on sait », « ce qui aide », renvoi typé outil ou dossier), `textes.ts`, `ecrans.tsx` (écrans sans état),
+  `JeDepasseMesCraintes.tsx` (enchaînement et écriture), `craintes.module.css`. Autorité : `docs/patient/craintes.md`.
+- Branchement (S7) : `navigation.ts` (`ouvrirModule`, sous-écrans `motivations` et `craintes` de l'espace Outils),
+  `ouverture/premiersPas.ts` (cibles `motivations` et `craintes` ; cinq pas, quatre pour « j'ai arrêté »),
+  `ouverture/CartePremiersPas.tsx`, `espaces/Aujourdhui.tsx` et `MonParcours.tsx` (`onOuvrirModule`), `PatientApp.tsx`
+  (monte les deux modules), `situations/PatientSituations.tsx` (les deux entrées en tête de la racine d'Outils ;
+  `OutilMesRaisons`), `content/tabac/outils.ts` (`outil-mes-raisons`, `reserveApp`), `outils/tempsOutils.ts`.
+- Passe d'ensemble : `src/patient/passeEnsembleP17.test.ts` (tableau des premiers pas lu dans la décision, R9 hors des
+  deux modules, chaque écran se passe). Vigilance : aucun texte ne met en regard ce que le tabac apporte (R9) ; une
+  précision ou une ligne n'est jamais perdue en décochant ; la consultation ne lit rien de ces deux dossiers.

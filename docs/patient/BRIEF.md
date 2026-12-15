@@ -16,13 +16,15 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 > Depuis le plan P16 (2026-12-15), la **disposition** des écrans d'entrée a changé (barre à cinq cases,
 > Aujourd'hui, Outils, Mon parcours, outil en plein écran) : voir « Codé par le plan P16 » plus bas. Les
 > puces ci-dessous décrivent le contenu ; là où elles parlent d'une disposition d'avant, P16 fait foi.
+> Depuis le plan P17 (2026-12-15), « Mes motivations » est un parcours guidé et « Je dépasse mes craintes »
+> s'ajoute : voir leurs deux puces et « Codé par le plan P17 » plus bas.
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
 - Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, la carte du compagnon, une
   question à la fois) · **Comprendre** (les substituts, le protocole « Bien utiliser mes substituts »,
   toutes les fiches du compagnon, les dossiers) · **Mes outils** (les situations et leurs outils,
-  « Mes favoris », « Mes motivations », un bloc « Pour vous ») · **Mon parcours** (l'objectif, les
+  « Mes favoris », « Mes motivations », « Je dépasse mes craintes », un bloc « Pour vous ») · **Mon parcours** (l'objectif, les
   premiers pas, le défi, le niveau, l'entrée vers le carnet, « Mon profil », « Mes données »,
   « À propos »).
 - **La première ouverture** : sur un appareil neuf, une présentation de six écrans, plein écran (ni
@@ -35,9 +37,14 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   d'« À propos », « Revoir la présentation » la rouvre en cinq écrans, avec « Fermer », sans l'écran de
   l'objectif et sans toucher à ce qui est gardé. Un appareil qui avait déjà des données ne la voit pas.
 - **Comment débuter** : après le premier choix d'objectif, Aujourd'hui porte une carte « Pour bien
-  commencer » avec trois premiers pas propres à l'objectif (« je prépare », « je diminue », « j'ai
-  arrêté »), chacun ouvrant l'écran qu'il nomme (Mon objectif, un outil, un dossier, une section du
-  protocole). « Ranger dans Mon parcours » retire la carte d'Aujourd'hui (« C'est rangé : vos premiers
+  commencer » avec des premiers pas propres à l'objectif (« je prépare », « je diminue », « j'ai
+  arrêté ») : trois choisis le 2026-12-13, puis deux modules ajoutés par P17, **« Écrire mes raisons »**
+  (4e pas, les trois objectifs) et **« Répondre à ce qui m'inquiète »** (5e pas, « je prépare » et « je
+  diminue » seulement : pas de craintes proposées d'office à « j'ai arrêté »), soit cinq pas, quatre pour
+  « j'ai arrêté ». La phrase d'entrée ne dit aucun nombre (« Quelques premiers pas… »). Chacun ouvre
+  l'écran qu'il nomme (Mon objectif, un outil, un dossier, une section du protocole, l'un des deux
+  modules). Proposés d'office, jamais imposés : rien ne bloque la suite, et les deux modules restent
+  ouverts à tous depuis Outils. « Ranger dans Mon parcours » retire la carte d'Aujourd'hui (« C'est rangé : vos premiers
   pas restent dans Mon parcours. ») ; les pas restent dans Mon parcours, à la ligne « Mes premiers
   pas », qui les déplie sur place, juste au-dessus du défi. Changer d'objectif propose ceux du nouvel
   objectif ; qui avait déjà un objectif avant ce plan n'a pas de carte. Pour « je prépare », choisir
@@ -158,8 +165,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   2026-12-14) ; jugement « agréable au téléphone » : `docs/patient/VALIDATION.md`.
 - **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
   aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
-- **Seize outils, dont « Regarder »** (plan P15, 2026-12-14) : les quatorze d'origine, plus « Jouer »
-  (plan P13, `docs/patient/L3-jouer.md`) et « Regarder », tous deux réservés à l'app (absents de la
+- **Dix-sept outils, dont « Regarder » et « Mes raisons »** (plan P15, 2026-12-14 ; « Mes raisons » :
+  plan P17, voir la puce « Mes motivations ») : les quatorze d'origine, plus « Jouer »
+  (plan P13, `docs/patient/L3-jouer.md`), « Regarder » et « Mes raisons », tous trois réservés à l'app (absents de la
   consultation et du livret). « Regarder » est proposé sous toutes les situations et en pleine envie ;
   il n'affiche aucune ligne de niveau de preuve. Texte, phrases et mots des écrans :
   `docs/patient/L3-regarder.md` (qui fait foi). Code : `src/patient/regarder/`.
@@ -202,8 +210,34 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   neutre ; Horn : six lignes chiffrées ; Q-MAT : les réponses une à une, jamais de total).
 - **Pour vous** : en tête de Mes outils, les outils liés aux réponses de la personne. Ils sont remontés,
   jamais retirés : toutes les situations et tous leurs outils restent accessibles.
-- **Mes motivations** : ses raisons d'arrêter, et deux échelles de 0 à 10 (importance, confiance) avec
-  leurs questions de relance.
+- **Mes motivations** (parcours guidé, plan P17) : trois temps, chacun passable — **explorer** (« Ce qui
+  compte pour vous » : un champ libre d'abord, puis six domaines comme pistes à ouvrir, des suggestions
+  retouchables), **préciser** (« Avec vos mots » : un écran par raison retenue, ce que ça changerait
+  concrètement), **garder l'essentiel** (« Le plus important » : une à trois raisons mises en avant, rien
+  n'est classé ni noté). Il donne la carte **« Mes raisons »** : les raisons mises en avant en tête, les
+  autres dessous, chacune dans les mots de la personne (sa précision si elle en a écrit une, sinon la raison
+  telle quelle), **en entier**, sans troncature ; pour qui a déjà des raisons, c'est l'entrée du module, avec
+  « Modifier » (l'écran d'avant P17, gardé : raisons à cocher, deux échelles de 0 à 10 — importance,
+  confiance — et leurs questions de relance, inchangées) et « Repasser par les trois temps ». Rien ne se
+  perd : chaque saisie est écrite sur l'appareil ; décocher une raison la retire de l'essentiel mais garde
+  ce qui en a été écrit (recochée, la précision revient, la raison ne redevient pas essentielle d'elle-même).
+  **À l'envie**, « Mes raisons » est un outil à part rangé dans « Maintenant », lancé d'office s'il est en
+  favori (« Envie » l'ouvre alors) : toutes ses raisons, sans « Modifier » ; sans raison notée, la ligne
+  « Noter mes raisons » renvoie à Mes motivations. Les textes sont une aide à la réflexion : les études ne
+  montrent pas qu'un travail de motivation fait seul aide à arrêter (`docs/patient/L1-se-comprendre.md` §E),
+  et l'app ne le promet pas. Jamais de balance décisionnelle (R9). Textes : `docs/patient/motivations-guidees.md`.
+- **Je dépasse mes craintes** (plan P17) : une introduction, puis le choix — on coche une ou plusieurs
+  craintes parmi huit (« Laquelle compte le plus pour vous aujourd'hui ? », « Vous pourrez en choisir
+  d'autres. »), ou on écrit la sienne ; « Mes craintes » les liste. Chacune ouvre trois temps : **ce qu'on
+  sait**, **ce qui aide** (avec un renvoi vers un outil ou un dossier de l'app, jamais réécrit ici) et une
+  ligne à soi, facultative, **« ce que je ferai »** ; trois d'entre elles (le stress, les moments à soi,
+  ne pas y arriver) portent en plus « quand en parler », celle du stress avec les numéros d'aide (3114, 15,
+  112). Une crainte écrite reçoit la réponse générique du doc d'autorité et se retire ; décocher une crainte
+  garde sa ligne.
+  Les craintes sans source sérieuse ne s'affichent pas (la liste des écartées est dans le doc). Gardé sur
+  l'appareil (clé `etp.patient.craintes`), sauvegardé et effacé avec le reste de « Mes données ». Jamais de
+  « ce que le tabac m'apporte », d'avantages ni d'inconvénients, de promesse (« vous ne grossirez pas »),
+  de compte ni de note. Textes : `docs/patient/craintes.md`.
 - Les données restent sur l'appareil ; elles portent un numéro de version, pour évoluer sans perte.
   « Mes données » permet d'enregistrer une sauvegarde dans un fichier, de la restaurer (elle
   **remplace** les données présentes, après confirmation) et de tout effacer.
@@ -213,7 +247,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - Pas d'IA conversationnelle (reportée, `PROJECT_BRIEF.md`, Version 2) : le compagnon est scripté.
 - Pas de vidéo : les dossiers sont des récits illustrés et animés intégrés, sans fichier ni lien externe.
 - Pas de réseau, pas de compte, rien ne quitte l'appareil.
-- Pas de balance décisionnelle (R9).
+- Pas de balance décisionnelle (R9) : ni dans « Mes motivations » ni dans « Je dépasse mes craintes »
+  (jamais « ce que le tabac m'apporte », jamais avantages et inconvénients en regard, jamais un compte).
+  Aucune promesse non plus (« vous ne grossirez pas », « vos raisons vous feront tenir ») ; les deux modules
+  se disent une aide à la réflexion.
 - **Pas encore** : « Pour vous » et « À lire aujourd'hui » ne proposent pas les trois derniers dossiers
   (leurs règles restent à écrire et à relire) ; les liens de « Et le poids ? » (A3, A6) et de « Hypnose,
   acupuncture et autres » (C5) vers un outil ne sont pas câblés ; deux points de « Et le poids ? »
@@ -647,6 +684,20 @@ texte de la présentation (`GESTE_ENVIE`, écran 2) parle encore de « J'ai une 
 l'ordre des deux boutons de rythme dans la feuille de la consultation (4-7-8 avant cohérence cardiaque) ;
 `monCompagnon/CompagnonEnTete.tsx`, plus monté nulle part.
 
+**Codé par le plan P17 (2026-12-15).** Décision : `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`
+(« Choix de maquette » : les choix de Thibault sur la maquette). Ordre suivi : preuve (trois requêtes OpenEvidence, rapports
+dans `docs/evidence-tabac/`), textes relus en G1 (`craintes.md`, `motivations-guidees.md`), maquette publiée, code. Fait : « Mes
+motivations » en parcours guidé et la carte « Mes raisons » (`src/patient/motivations/`) ; « Je dépasse mes craintes »
+(`src/patient/craintes/`) ; cinq premiers pas (quatre pour « j'ai arrêté ») ; « Mes raisons » en outil réservé à l'app, rangé
+dans « Maintenant », lancé d'office en favori ; les deux entrées côte à côte en tête de la racine d'Outils. Rien ne change pour
+ce qui était déjà là : la clé `etp.patient.motivations` est enrichie (`essentielles`, `precisions`), ni renommée, ni vidée, ni
+migrée, et l'ancienne forme se relit à l'identique ; une seule clé s'ajoute, `etp.patient.craintes` ; la consultation est
+identique (instantanés non régénérés, `outils.ts` gagne une entrée `reserveApp`). Passe d'ensemble de S8 :
+`src/patient/passeEnsembleP17.test.ts`. **Reste ouvert** : aucun écran n'a été vu dans un navigateur (jugements au téléphone :
+`docs/patient/VALIDATION.md`, bloc « P17 ») ; les mots marqués `// à revalider (Thibault)` ; le point des lecteurs de raisons
+(`docs/backlog-revues.md`, plan P17) ; et **savoir si ça sert** — l'app ne collecte rien, on ne le saura que par les retours des
+patients et des collègues de la CPTS.
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si
@@ -665,15 +716,17 @@ l'ordre des deux boutons de rythme dans la feuille de la consultation (4-7-8 ava
     jour ») : trois issues posées à Thibault (resserrer la règle, réécrire les phrases, ou s'en passer) ;
   - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à
     l'écran.
-- **Deux modules décidés, pas encore faits** (2026-12-15,
-  `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`) : « Mes motivations »
-  devient un parcours guidé (explorer, préciser, garder l'essentiel) qui donne une carte « Mes
-  raisons » visible en entier à l'envie ; « Je dépasse mes craintes » fait nommer ses craintes et
-  répond à chacune. Tous deux premiers pas proposés d'office et passables, ouverts à tous depuis
-  Outils. À faire après P16 : preuve et G1, puis maquette, puis code. Textes validés en G1 le
-  2026-12-15 (`docs/patient/craintes.md`, `docs/patient/motivations-guidees.md`). Maquette (P17/S4) :
-  https://claude.ai/artifact/Vjq2L6EyXUX3ANqQbZs9wi · source `design/maquettes/motivations-craintes.html`
-  — six planches, choix attendus de Thibault (place de la carte à l'envie, nombre de raisons en tête,
-  quatre ou cinq premiers pas et leur rang, rangement dans Outils) avant le code (S5 à S7).
+- **Les deux modules sont faits** (plan P17, 2026-12-15 ; décision
+  `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`) : « Mes motivations » en
+  parcours guidé avec la carte « Mes raisons », et « Je dépasse mes craintes », tous deux premiers pas
+  proposés d'office et passables, ouverts à tous depuis Outils (voir « Codé par le plan P17 »). Textes
+  validés en G1 le 2026-12-15 (`docs/patient/craintes.md`, `docs/patient/motivations-guidees.md`) ; choix
+  de maquette de Thibault faits (place de la carte à l'envie, trois raisons au plus en tête, cinq pas lisibles,
+  rangement dans Outils). Maquette (P17/S4) : https://claude.ai/artifact/Vjq2L6EyXUX3ANqQbZs9wi · source
+  `design/maquettes/motivations-craintes.html`. Reste : leurs jugements à l'écran
+  (`docs/patient/VALIDATION.md`, bloc « P17 »).
+- **Savoir si ça sert** (P17) : les deux modules sont une aide à la réflexion, sans preuve qu'ils aident à
+  arrêter quand on les fait seul ; l'app ne collecte rien. On ne le saura que par les retours des patients
+  et des collègues de la CPTS — à recueillir à la diffusion, hors de l'app.
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

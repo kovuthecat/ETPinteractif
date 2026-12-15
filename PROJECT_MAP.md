@@ -119,21 +119,20 @@ Rôle : 2e surface applicative (bundle Vite séparé, `patient/index.html`, serv
 installable et hors-ligne, atteinte par QR ; barre à cinq cases (Aujourd'hui · Comprendre · **Envie** · Outils ·
 Parcours : « Envie » est un geste qui lance un exercice, pas un espace) ; « Mon profil », « Mes données » et
 « À propos » derrière la roue de Mon parcours (`Reglages`). Contenu générique via `src/content/tabac/` (source
-unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détail par lot (L1 à L4, P12, P15,
-P16 : enveloppe refondue) : `docs/patient/CARTE.md`. Autorités de contenu : `docs/patient/L1-se-comprendre.md`,
-`L2-agir.md`, `L4-apprendre.md`.
+unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détail par lot (L1 à L4, P12, P15 à P17) :
+`docs/patient/CARTE.md`. Autorités de contenu : `docs/patient/L1-se-comprendre.md`, `L2-agir.md`, `L4-apprendre.md`,
+`craintes.md`, `motivations-guidees.md`. P17 : `src/patient/motivations/` (parcours guidé, carte « Mes raisons »),
+`src/patient/craintes/` (« Je dépasse mes craintes », clé `etp.patient.craintes`) ; jamais de balance décisionnelle (R9).
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
-fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi qui grandit avec les
-niveaux : `catalogue.ts`, `etat.ts`, `regles.ts`, `dessins/` dont `generes/` généré par
-`scripts/generer-compagnons.mjs`, ne pas éditer ; `mouvements.module.css`).
+fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`,
+`regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
 (manifest + service worker), `src/patient/identite.ts` (nom « En chemin »), `src/content/patientAppUrl.ts`
 + `scripts/generer-qr-patient.mjs` (`npm run qr:patient` régénère `public/qr/patient.png`),
 `src/patient/regarder/` (outil « Regarder » : cadre commun + une animation par dossier),
-`public/patient/sons/` (cinq boucles mp3, `docs/patient/sons-regarder.md`), `public/patient/icons/`
-(icône : sources SVG, PNG rendus d'après elles ; commandes dans `vite/pwaPatient.ts`).
+`public/patient/sons/` (cinq boucles mp3, `docs/patient/sons-regarder.md`), `public/patient/icons/` (icône : `CARTE.md`).
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
