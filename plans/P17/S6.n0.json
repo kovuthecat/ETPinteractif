@@ -4,26 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "ff8dd02edf0a05db574e7f15b9e96f090b9966df40d33d64509f4ea38be95734",
-  "nonSuivis": [
-    "src/patient/craintes/JeDepasseMesCraintes.tsx",
-    "src/patient/craintes/craintes.module.css",
-    "src/patient/craintes/ecrans.tsx",
-    "src/patient/craintes/rendu.test.tsx",
-    "src/patient/craintes/textes.ts"
-  ],
-  "date": "2026-12-15T15:45:28.157Z",
+  "nonSuivis": [],
+  "date": "2026-12-15T15:47:43.313Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 16635
+      "dureeMs": 16200
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 14775
+      "dureeMs": 13698
     }
   ]
 }
