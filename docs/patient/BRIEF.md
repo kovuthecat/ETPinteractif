@@ -605,6 +605,12 @@ le verdict de chaque planche, le bandeau (fixe, selon l'heure, ou aucun), les de
 l'ambre de « Noter une cigarette ». Les mots nouveaux sont provisoires (aucun n'est passé en G1), le
 rangement des outils en deux temps est un choix de contenu à faire ; rien n'est codé.
 
+Maquette du bandeau d'Aujourd'hui (2026-12-15, **choix de Thibault en attente**) :
+https://claude.ai/artifact/KcQxuc28GmvRKp8PfbyMzK · source `design/maquettes/bandeau-accueil.html`.
+Le paysage de collines du deuxième tour est écarté par Thibault. Cinq pistes, en clair et en sombre :
+le chemin de pierres (recommandé), l'horizon au trait, le compagnon, le ciel du moment, le nom seul
+en grand.
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandeau d'Aujourd'hui : cinq pistes</title>
+<meta name="claude:search" content="Planche de maquettes pour l'accueil d'une app patient d'aide à l'arrêt du tabac, nommée En chemin. Cinq pistes pour le bandeau en tête de l'écran Aujourd'hui, chacune dessinée en clair et en sombre dans un haut de téléphone : un chemin de pierres avec une pousse, un horizon au trait, le compagnon, le ciel du moment, le nom seul en grand. On coche une piste, on ajoute ses remarques, puis on copie son choix sous forme de texte.">
+<style>
+/* Mise en page : une colonne de pistes ; chaque piste montre le haut de l'écran Aujourd'hui en clair
+   et en sombre, côte à côte. Jetons de l'app (src/styles/tokens.css) ; le sombre en dérive, comme
+   dans design/maquettes/patient-canevas.html. Dessins en SVG, colorés par les variables du cadre.
+   Police : pile système, rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --accent: oklch(48% 0.08 230);
+  --ok: oklch(38% 0.09 145);
+  --ok-soft: oklch(58% 0.09 145 / 0.16);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 22px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.piste { background: #fff; border-radius: 18px; padding: 22px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; border: 2px solid transparent; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); cursor: pointer; }
+.piste:has(input:checked) { border-color: var(--accent); }
+.piste:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.piste-texte { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 52ch; }
+.choix { display: flex; align-items: flex-start; gap: 10px; }
+.choix input { width: 22px; height: 22px; margin: 4px 0 0; accent-color: var(--accent); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
+.note { font-size: 15px; color: oklch(34% 0.03 240); }
+.note b { color: var(--ink); }
+.ecrans { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 14px; max-width: 100%; }
+.paire { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; }
+.fin { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+#sortie { min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+#etat { font-size: 14.5px; font-weight: 600; color: var(--ok); min-height: 22px; }
+
+/* --- le haut du téléphone : 360 de large, les jetons de l'app --- */
+.tel {
+  --bg: oklch(97% 0.015 75); --surface: #ffffff; --text: oklch(24% 0.02 50); --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14); --nav: oklch(48% 0.08 230); --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --pousse: oklch(58% 0.09 145); --pousse-pale: oklch(58% 0.09 145 / 0.22); --astre: oklch(80% 0.11 80);
+  --astre-pale: oklch(65% 0.13 80 / 0.18); --pierre: oklch(86% 0.018 75); --pierre-2: oklch(79% 0.02 70);
+  width: 372px; max-width: 100%; border: 6px solid oklch(26% 0.02 240); border-bottom: 0; border-radius: 30px 30px 0 0; overflow: hidden;
+  background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.45; cursor: auto; padding: 0 16px 0; display: flex; flex-direction: column; gap: 12px;
+}
+.tel.sombre {
+  --bg: oklch(20% 0.012 60); --surface: oklch(26% 0.014 60); --text: oklch(93% 0.012 80); --soft: oklch(79% 0.015 75);
+  --line: oklch(93% 0.012 80 / 0.16); --nav: oklch(79% 0.07 230); --nav-soft: oklch(79% 0.07 230 / 0.16);
+  --pousse: oklch(74% 0.1 145); --pousse-pale: oklch(74% 0.1 145 / 0.2); --astre: oklch(90% 0.04 90);
+  --astre-pale: oklch(90% 0.04 90 / 0.12); --pierre: oklch(40% 0.02 70); --pierre-2: oklch(34% 0.018 70);
+}
+.bandeau { position: relative; margin: 0 -16px; height: 124px; flex: none; }
+.bandeau svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bandeau .jour { position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.bandeau .nom { position: absolute; left: 16px; bottom: 12px; font-family: var(--font-serif); font-size: 26px; font-weight: 600; line-height: 1.15; }
+.bandeau .nom.grand { font-size: 40px; font-style: italic; bottom: 26px; }
+.bandeau .ligne2 { position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: var(--soft); }
+.bandeau.compagnon .jour, .bandeau.compagnon .nom, .bandeau.compagnon .ligne2 { left: 122px; }
+.bandeau.compagnon .nom { bottom: 38px; }
+.bandeau.compagnon .ligne2 { color: var(--nav); font-weight: 600; }
+.carte { background: var(--surface); border-radius: 16px 16px 0 0; border: 1px solid var(--line); border-bottom: 0; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.carte .t2 { font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+.option { background: var(--nav-soft); border-radius: 12px 12px 0 0; padding: 9px 12px 14px; }
+.option small { display: block; color: var(--soft); font-size: 13.5px; }
+@media (max-width: 460px) { .piste { padding: 14px 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Bandeau d'Aujourd'hui : cinq pistes</h1>
+    <p class="lede">Le paysage de collines ne vous plaisait pas. Voici cinq autres directions pour le haut de l'écran Aujourd'hui, toutes dans l'esthétique actuelle de l'app, chacune en clair et en sombre.</p>
+    <p class="cadre">Seul le haut de l'écran est dessiné, avec le début de la carte du moment pour juger la jonction. Les dessins sont des esquisses fixes : la piste retenue sera redessinée proprement. Les mots nouveaux sont provisoires.</p>
+  </header>
+
+  <label class="piste" data-piste="A. Le chemin de pierres">
+    <div class="piste-texte">
+      <span class="choix"><input type="radio" name="bandeau" value="A. Le chemin de pierres" checked><h2>A. Le chemin de pierres</h2></span>
+      <span class="reco">Recommandé</span>
+      <p class="note">Trois pierres et la pousse, sur le papier nu. C'est l'icône de l'app, déroulée en chemin.</p>
+      <p class="note"><b>Ce que ça apporte :</b> le nom, l'icône et l'accueil disent la même chose ; le même motif sert ensuite à Mon parcours (les pierres du chemin). <b>Revers :</b> image fixe et discrète, qui ne dit rien du moment de la journée.</p>
+    </div>
+    <div class="ecrans" data-dessin="pierres"></div>
+  </label>
+
+  <label class="piste" data-piste="B. L'horizon au trait">
+    <div class="piste-texte">
+      <span class="choix"><input type="radio" name="bandeau" value="B. L'horizon au trait"><h2>B. L'horizon au trait</h2></span>
+      <p class="note">Deux lignes de relief et un soleil, tracés à l'encre, sans aplat.</p>
+      <p class="note"><b>Ce que ça apporte :</b> le plus sobre des dessins ; il passe en sombre sans retouche, le trait prend la couleur du texte. <b>Revers :</b> un style au trait que le reste de l'app n'a pas (ses dessins sont en aplats).</p>
+    </div>
+    <div class="ecrans" data-dessin="trait"></div>
+  </label>
+
+  <label class="piste" data-piste="C. Le compagnon">
+    <div class="piste-texte">
+      <span class="choix"><input type="radio" name="bandeau" value="C. Le compagnon"><h2>C. Le compagnon</h2></span>
+      <p class="note">Le compagnon choisi tient le bandeau, à gauche du nom. Tant qu'aucun n'est choisi, une pousse et « Choisir mon compagnon ».</p>
+      <p class="note"><b>Ce que ça apporte :</b> l'image est celle de la personne et elle change quand le compagnon grandit ; cela va avec votre choix d'en faire la figure principale de la progression. <b>Revers :</b> le compagnon n'est plus « en tête sous les deux gestes » mais dans le bandeau, donc une décision du plan P10 à déplacer ; sans compagnon, le bandeau est une invitation.</p>
+    </div>
+    <div class="ecrans" data-dessin="compagnon"></div>
+  </label>
+
+  <label class="piste" data-piste="D. Le ciel du moment">
+    <div class="piste-texte">
+      <span class="choix"><input type="radio" name="bandeau" value="D. Le ciel du moment"><h2>D. Le ciel du moment</h2></span>
+      <p class="note">Pas de paysage : une bande de ciel aux teintes de l'app et un astre, dont la place suit l'heure (bas le matin, haut à midi, la lune le soir).</p>
+      <p class="note"><b>Ce que ça apporte :</b> l'accueil n'est jamais tout à fait le même, sans rien demander à la personne. <b>Revers :</b> un dégradé, alors que l'app n'en a aucun ; l'heure lue sur le téléphone est une règle de plus à coder et à tester.</p>
+    </div>
+    <div class="ecrans" data-dessin="ciel"></div>
+  </label>
+
+  <label class="piste" data-piste="E. Le nom seul, en grand">
+    <div class="piste-texte">
+      <span class="choix"><input type="radio" name="bandeau" value="E. Le nom seul, en grand"><h2>E. Le nom seul, en grand</h2></span>
+      <p class="note">Aucune image. « En chemin » en grand, en italique à empattements comme vous l'avez arrêté pour le nom, souligné d'une ligne de petites pierres.</p>
+      <p class="note"><b>Ce que ça apporte :</b> rien à dessiner ni à décliner en sombre ; le nom fait l'identité. <b>Revers :</b> ce n'est plus un bandeau en image, l'idée que vous trouviez bonne.</p>
+    </div>
+    <div class="ecrans" data-dessin="nom"></div>
+  </label>
+
+  <section class="fin">
+    <h2>Mon choix</h2>
+    <label class="remarque" for="rem">Remarques (ce qui plaît, ce qui gêne, un mélange de deux pistes…)<textarea id="rem"></textarea></label>
+    <button type="button" id="copier">Copier mon choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller<textarea id="sortie" readonly></textarea></label>
+  </section>
+</main>
+<script>
+{
+  // 1. Les cinq dessins. Chaque couleur vient d'une variable du cadre : le sombre suit tout seul.
+  var pousse = function (x, y, k) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path d="M0 0 V-22" stroke="var(--pousse)" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+      '<path d="M0 -10 q-13 -11 -18 2 q11 7 18 -2z" fill="var(--pousse)"/><path d="M0 -18 q13 -13 20 0 q-11 9 -20 0z" fill="var(--pousse)"/></g>';
+  };
+  var DESSINS = {
+    pierres: function () {
+      return { svg: '<ellipse cx="206" cy="104" rx="34" ry="10" fill="var(--pierre-2)"/><ellipse cx="258" cy="82" rx="27" ry="8.5" fill="var(--pierre)"/><ellipse cx="302" cy="62" rx="21" ry="7" fill="var(--pierre-2)"/>' +
+        '<circle cx="332" cy="46" r="3" fill="var(--pierre)"/><circle cx="346" cy="38" r="2.2" fill="var(--pierre)"/>' + pousse(302, 57, 1.15),
+        html: '<span class="jour">Mardi 15 décembre</span><span class="nom">En chemin</span>' };
+    },
+    trait: function () {
+      return { svg: '<g fill="none" stroke="var(--text)" stroke-width="1.7" stroke-linecap="round" opacity="0.72"><path d="M150 96 Q214 52 270 80 T360 62"/><path d="M196 118 Q270 86 360 104"/>' +
+        '<path d="M214 38 q6 -6 12 0 q6 -6 12 0"/></g><circle cx="306" cy="36" r="15" fill="none" stroke="var(--astre)" stroke-width="2.4"/>',
+        html: '<span class="jour">Mardi 15 décembre</span><span class="nom">En chemin</span>' };
+    },
+    compagnon: function () {
+      return { cls: 'compagnon', svg: '<circle cx="62" cy="64" r="44" fill="var(--pousse-pale)"/><ellipse cx="62" cy="88" rx="24" ry="7" fill="var(--pierre-2)"/>' + pousse(62, 84, 1.7),
+        html: '<span class="jour">Mardi 15 décembre</span><span class="nom">En chemin</span><span class="ligne2">Choisir mon compagnon ›</span>' };
+    },
+    ciel: function (sombre) {
+      var id = 'gc' + (sombre ? 's' : 'c');
+      return { svg: '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--bg)"/><stop offset="0.62" stop-color="var(--astre-pale)"/><stop offset="1" stop-color="var(--pousse-pale)"/></linearGradient></defs>' +
+        '<rect width="360" height="124" fill="url(#' + id + ')"/>' +
+        (sombre ? '<circle cx="286" cy="44" r="15" fill="var(--astre)"/><circle cx="293" cy="39" r="13" fill="var(--bg)" opacity="0.9"/><circle cx="210" cy="28" r="1.6" fill="var(--astre)"/><circle cx="330" cy="76" r="1.4" fill="var(--astre)"/>'
+                : '<circle cx="286" cy="48" r="30" fill="var(--astre-pale)"/><circle cx="286" cy="48" r="17" fill="var(--astre)"/>') +
+        '<path d="M0 123 H360" stroke="var(--line)" stroke-width="2"/>',
+        html: '<span class="jour">' + (sombre ? 'Mardi soir' : 'Mardi 15 décembre') + '</span><span class="nom">En chemin</span>' };
+    },
+    nom: function () {
+      var points = '';
+      for (var i = 0; i < 9; i++) points += '<ellipse cx="' + (22 + i * 19) + '" cy="106" rx="' + (3 + i * 0.5) + '" ry="' + (1.6 + i * 0.22) + '" fill="var(--pierre-2)"/>';
+      return { svg: points + pousse(196, 103, 0.62), html: '<span class="jour">Mardi 15 décembre</span><span class="nom grand">En chemin</span>' };
+    }
+  };
+  var carte = '<div class="carte"><span class="t2">Où en êtes-vous ?</span><div class="option"><b>Je prépare un arrêt</b><small>J\'ai une date en tête, ou je vais la choisir.</small></div></div>';
+  document.querySelectorAll('[data-dessin]').forEach(function (hote) {
+    [false, true].forEach(function (sombre) {
+      var d = DESSINS[hote.dataset.dessin](sombre);
+      hote.insertAdjacentHTML('beforeend', '<div class="paire"><div class="tel' + (sombre ? ' sombre' : '') + '"><div class="bandeau ' + (d.cls || '') + '">' +
+        '<svg viewBox="0 0 360 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + d.svg + '</svg>' + d.html + '</div>' + carte + '</div>' +
+        '<span class="legende">' + (sombre ? 'Sombre' : 'Clair') + '</span></div>');
+    });
+  });
+
+  // 2. Copie du choix.
+  var sortie = document.getElementById('sortie'), etat = document.getElementById('etat'), rem = document.getElementById('rem');
+  function texte() {
+    var coche = document.querySelector('input[name=bandeau]:checked');
+    return ['Maquette « Bandeau d\'Aujourd\'hui : cinq pistes » : mon choix', '', 'Bandeau : ' + (coche ? coche.value : 'aucun'), 'Remarques : ' + (rem.value.trim() || 'aucune')].join('\n');
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    maj();
+    function repli() { sortie.focus(); sortie.select(); etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.'; }
+    try { navigator.clipboard.writeText(sortie.value).then(function () { etat.textContent = 'Copié. Collez-le dans la conversation.'; }, repli); } catch (err) { repli(); }
+  });
+  maj();
+}
+</script>
+</body>
+</html>
