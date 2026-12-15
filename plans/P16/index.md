@@ -78,7 +78,7 @@ seules les sept phrases des situations sont validées (ta réponse du 2026-12-15
 - **Vague 3 — validation-humaine · validée** : S7 (après S4, S5, S6).
   *Pourquoi maintenant* : c'est le premier moment où le rangement des outils, le plein écran et le nouveau Respirer existent ensemble ; avant, « Envie » ne pouvait qu'ouvrir l'ancien écran.
   - **S7** — Un toucher sur « Envie » lance l'exercice : le premier favori parmi les sept outils lancés d'office, sinon Respirer (sur le dernier rythme choisi, avec son bouton de bascule et sa bulle). En haut, une échelle de 0 à 10 qu'on peut ignorer ; en bas, « Autre chose ? » avec d'autres exercices et « Dire ce qui se passe › » vers les sept phrases. À la fin, les mêmes questions qu'aujourd'hui, puis on revient à l'écran d'où l'on venait.
-- **Vague 4 — validation-humaine** : S8 (après S7).
+- **Vague 4 — validation-humaine · validée** : S8 (après S7).
   *Pourquoi maintenant* : le sombre se règle sur les écrans définitifs ; le faire plus tôt aurait obligé à le refaire après chaque vague.
   - **S8** — Téléphone réglé en sombre : fond brun très foncé, jamais noir, mêmes teintes ; les dessins gardent leurs couleurs sur un cartouche clair ; l'ambre de « Noter une cigarette » et des signes du manque ne change pas. En clair, rien ne bouge ; la consultation non plus.
 - **Vague 5** : S9 (après S8).
