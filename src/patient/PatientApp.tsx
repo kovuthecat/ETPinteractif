@@ -328,6 +328,7 @@ function PatientApp() {
             onOpenOutil={(outil) => ouvrir({ outil })}
             onCloseOutil={() => back(1)}
             onOpenMotivations={() => ouvrir({ motivations: true })}
+            onOpenCraintes={() => ouvrir({ craintes: true })}
             // Outil ouvert sans situation : pas d'entrée « situation » à remonter, on empile la
             // liste des situations (racine de Mes outils) ; « précédent » ramène à l'outil.
             // En mode envie, un outil sans situation vient de la racine en mode envie (« Pour

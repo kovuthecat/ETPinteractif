@@ -308,6 +308,25 @@ export const OUTILS: Outil[] = [
       "Choisissez une scène et laissez vos yeux la suivre. Pas besoin de lutter contre l'envie : elle peut rester là pendant que vous regardez. Quand on est trop fatigué ou trop tendu pour faire quelque chose, regarder peut suffire à se poser. Le son est coupé au départ : vous pouvez l'allumer, avec des écouteurs si vous êtes entouré. Si l'envie reste très forte, recommencez, choisissez un autre outil, ou pensez aux substituts nicotiniques, qui peuvent aider.",
     consigneFiche: "Je regarde une scène calme pendant que l'envie est là, sans lutter.",
   },
+  // P17/S7 — la carte « Mes raisons » en outil à part (choix de Thibault sur la maquette P17/S4,
+  // planche 2 (b) : rangée dans « Maintenant », lancée d'office si elle est en favori). Réservé à
+  // l'app, sans niveau de preuve ni `interactif` : l'app la câble elle-même
+  // (src/patient/situations/PatientSituations.tsx), à partir des raisons notées dans Mes motivations.
+  // Titre : D-titre validé (docs/patient/motivations-guidees.md §D) ; les quatre autres textes
+  // reprennent des mots validés (§E-intro, §F1), sans effet promis.
+  {
+    id: 'outil-mes-raisons',
+    titre: 'Mes raisons',
+    // à revalider (Thibault) : accroche, principe, proposition et consigne de « Mes raisons ».
+    accroche: "Ce qui compte pour vous, avec vos mots, à relire au moment d'une envie.",
+    situations: [],
+    transverse: true,
+    reserveApp: true,
+    principe: 'Les raisons notées dans Mes motivations, en entier : celles qui comptent le plus en tête, les autres dessous.',
+    proposition:
+      'Prenez le temps de les relire, à votre rythme. Pour en ajouter ou les changer, ouvrez Mes motivations.',
+    consigneFiche: 'Je relis mes raisons, avec mes mots.',
+  },
 ];
 
 /**

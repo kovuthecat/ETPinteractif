@@ -25,7 +25,17 @@ import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
-import PatientSituations, { CarteOutil, ListePhrases, PIED_OUTIL, RETOUR_OUTIL, accuseOutil, signaleSaFin } from './PatientSituations';
+import PatientSituations, {
+  CarteOutil,
+  ListePhrases,
+  PIED_OUTIL,
+  RETOUR_OUTIL,
+  SOUS_TITRE_CRAINTES,
+  accuseOutil,
+  signaleSaFin,
+} from './PatientSituations';
+import { NOTER_MES_RAISONS } from '../envie/textes';
+import { autresExercices, choisirExercice } from '../outils/exerciceEnvie';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
@@ -1211,8 +1221,8 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
     expect(JOUER.interactif).toBeUndefined();
     expect(aUnDepart(JOUER)).toBe(true);
     // Les autres outils gardent la règle d'avant : un départ s'ils ont un composant au registre
-    // (« Regarder », P15/S8, est lui aussi câblé par l'app : vérifié plus bas).
-    for (const o of OUTILS.filter((x) => x.id !== JOUER.id && x.id !== 'outil-regarder')) {
+    // (« Regarder », P15/S8, et « Mes raisons », P17/S7, sont eux aussi câblés par l'app : vérifiés plus bas).
+    for (const o of OUTILS.filter((x) => x.id !== JOUER.id && x.id !== 'outil-regarder' && x.id !== 'outil-mes-raisons')) {
       expect(aUnDepart(o), o.id).toBe(Boolean(o.interactif));
     }
   });
@@ -1445,12 +1455,12 @@ describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () 
   const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
   const QUATRE = [VAGUE, outilPar('bouger'), outilPar('surfer'), REGARDER];
 
-  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les onze autres, non', () => {
+  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les douze autres (« Mes raisons » compris), non', () => {
     expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(
       [...QUATRE, RESPIRER].map((o) => o.id).sort(),
     );
     const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER);
-    expect(autres).toHaveLength(11);
+    expect(autres).toHaveLength(12);
     for (const o of autres) {
       for (const envie of [false, true]) expect(signaleSaFin(o, envie), `${o.id} envie=${envie}`).toBe(false);
     }
@@ -1511,5 +1521,127 @@ describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () 
         );
       }
     }
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P17/S7 · T2 — « Mes raisons », outil à part rangé dans « Maintenant » (maquette P17/S4, planche 2
+// (b)) ; les deux modules en tête de la racine de Mes outils (planche 6 (a))
+// ---------------------------------------------------------------------------------------
+
+describe('« Mes raisons » : la carte de Mes motivations, outil à part (P17/S7, T2)', () => {
+  const MES_RAISONS = OUTILS.find((o) => o.id === 'outil-mes-raisons')!;
+  const noterMotivations = (m: object) => localStorage.setItem('etp.patient.motivations', JSON.stringify(m));
+
+  it('dans OUTILS, réservé à l\'app, rangé dans « Maintenant », avec un départ câblé par l\'app', () => {
+    expect(MES_RAISONS).toBeDefined();
+    expect(MES_RAISONS.titre).toBe('Mes raisons');
+    expect(MES_RAISONS.reserveApp).toBe(true);
+    expect(tempsDe(MES_RAISONS.id)).toBe('maintenant');
+    expect(aUnDepart(MES_RAISONS)).toBe(true);
+    // Sous toute situation (transverse), parmi « Maintenant ».
+    for (const s of SITUATIONS) {
+      expect(selectionnerOutilsPertinents(OUTILS, [s]).map((o) => o.id), s.id).toContain(MES_RAISONS.id);
+    }
+  });
+
+  it('à l\'envie, trois raisons mises en avant : les trois visibles, chacune avec sa précision, en entier ; les autres dessous', () => {
+    const longue =
+      'Pouvoir courir après mon petit-fils au parc le dimanche sans devoir m\'arrêter au bout de deux minutes pour reprendre mon souffle';
+    noterMotivations({
+      raisons: ['Ma santé', 'Mes proches', 'Le budget', 'Ma liberté'],
+      essentielles: ['Ma santé', 'Mes proches', 'Le budget'],
+      precisions: { 'Ma santé': longue, 'Mes proches': 'Que ma fille ne me voie plus fumer', 'Le budget': 'Partir en vacances cet été' },
+      noteImportance: '',
+      noteConfiance: '',
+    });
+    for (const envie of [true, false]) {
+      const t = texte(ecran({ outil: MES_RAISONS.id, envie }));
+      expect(t, `envie=${envie}`).toContain('Mes raisons');
+      expect(t).toContain(longue); // en entier : aucune troncature
+      expect(t).toContain('Que ma fille ne me voie plus fumer');
+      expect(t).toContain('Partir en vacances cet été');
+      expect(t).toContain('Ma liberté'); // la quatrième, dessous
+      expect(t).not.toContain('…');
+      // La précision remplace la raison telle quelle (doc G1 §D) ; on n'y écrit pas : pas de « Modifier ».
+      expect(t).not.toContain('Modifier');
+      expect(t).toContain(J_AI_TERMINE);
+    }
+    expect(ecran({ outil: MES_RAISONS.id, envie: true })).toMatch(classe('enTete'));
+    // Pendant une envie : le cadre de l'envie (échelle, « Autre chose ? ») l'entoure.
+    const envie = texte(ecran({ outil: MES_RAISONS.id, envie: true }));
+    expect(envie).toContain(QUESTION_ECHELLE);
+    expect(envie).toContain(AUTRE_CHOSE);
+    // Les trois en tête, dans l'ordre choisi, avant la quatrième.
+    expect(envie.indexOf(longue)).toBeLessThan(envie.indexOf('Ma liberté'));
+    expect(envie.indexOf('Partir en vacances cet été')).toBeLessThan(envie.indexOf('Ma liberté'));
+  });
+
+  it('sans raison notée : la ligne d\'avant, « Noter mes raisons », et aucune carte', () => {
+    const html = ecran({ outil: MES_RAISONS.id, envie: true });
+    expect(texte(html)).toContain(NOTER_MES_RAISONS);
+    expect(html).not.toMatch(classe('enTete')); // la liste de tête de la carte n'est pas rendue
+    noterMotivations({ raisons: [], noteImportance: '', noteConfiance: '' });
+    expect(texte(ecran({ outil: MES_RAISONS.id }))).toContain(NOTER_MES_RAISONS);
+  });
+
+  it('« Envie » l\'ouvre d\'office s\'il est en favori ; Respirer lancé, il vient en tête de « Autre chose ? »', () => {
+    expect(choisirExercice([MES_RAISONS.id], OUTILS)).toBe(MES_RAISONS.id);
+    expect(choisirExercice([], OUTILS)).toBe('outil-respiration');
+    expect(autresExercices('outil-respiration', [], OUTILS)[0].id).toBe(MES_RAISONS.id);
+  });
+
+  it('la lecture n\'écrit rien dans Mes motivations', () => {
+    const avant = JSON.stringify({ raisons: ['Ma santé'], noteImportance: '', noteConfiance: '' });
+    localStorage.setItem('etp.patient.motivations', avant);
+    ecran({ outil: MES_RAISONS.id, envie: true });
+    expect(localStorage.getItem('etp.patient.motivations')).toBe(avant);
+  });
+});
+
+describe('Racine de Mes outils : « Mes motivations » et « Je dépasse mes craintes » en tête, côte à côte (P17/S7, T2)', () => {
+  function racineOutils(onOpenCraintes?: () => void): string {
+    return renderToStaticMarkup(
+      createElement(PatientSituations, {
+        onBack: rien,
+        onNavigate: rien,
+        situation: null,
+        outil: null,
+        onOpenSituation: rien,
+        onOpenOutil: rien,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+        onOpenCraintes,
+      }),
+    );
+  }
+
+  it('les deux entrées, dans un même bloc, avant le titre de la racine', () => {
+    const html = racineOutils(rien);
+    const bloc = html.slice(html.search(classe('entreesModules')));
+    const t = texte(bloc);
+    expect(t.indexOf('Mes motivations')).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf('Mes motivations')).toBeLessThan(t.indexOf('Je dépasse mes craintes'));
+    expect(t).toContain(SOUS_TITRE_CRAINTES);
+    expect(t.indexOf('Je dépasse mes craintes')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
+    // Côte à côte : deux colonnes égales (CSS du module).
+    const css = lireFichier('./PatientSituations.module.css');
+    expect(css.split('.entreesModules {')[1].split('}')[0]).toMatch(/grid-auto-flow:\s*column/);
+  });
+
+  it('chaque entrée ouvre son module : PatientApp empile `motivations` ou `craintes`, et monte le module', () => {
+    const app = lireFichier('../PatientApp.tsx');
+    expect(app).toMatch(/onOpenMotivations=\{\(\) => ouvrir\(\{ motivations: true \}\)\}/);
+    expect(app).toMatch(/onOpenCraintes=\{\(\) => ouvrir\(\{ craintes: true \}\)\}/);
+    expect(app).toMatch(/nav\.motivations && <ParcoursMotivations onBack=\{\(\) => back\(1\)\} \/>/);
+    expect(app).toMatch(/nav\.craintes && \(\s*<JeDepasseMesCraintes/);
+    // Les deux boutons de la racine appellent ces ouvertures.
+    expect(sourceSituations).toMatch(/onClick=\{onOpenMotivations\}[\s\S]*?onClick=\{onOpenCraintes\}/);
+  });
+
+  it('en mode envie, la racine ne les montre pas (inchangé)', () => {
+    const t = texte(ecran({ envie: true }));
+    expect(t).not.toContain('Je dépasse mes craintes');
   });
 });

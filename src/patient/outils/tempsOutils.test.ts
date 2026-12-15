@@ -1,6 +1,7 @@
 /**
- * Le rangement des seize outils en deux temps (P16/S5, T1). Le test parcourt `OUTILS` — jamais une
- * liste recopiée — pour qu'un dix-septième outil ajouté sans être rangé le fasse échouer.
+ * Le rangement des dix-sept outils en deux temps (P16/S5, T1 ; « Mes raisons » ajouté par P17/S7). Le
+ * test parcourt `OUTILS` — jamais une liste recopiée — pour qu'un outil ajouté sans être rangé le fasse
+ * échouer.
  */
 import { describe, expect, it } from 'vitest';
 import { OUTILS } from '../../content/tabac/outils';
@@ -28,18 +29,20 @@ describe('le rangement des outils en deux temps', () => {
     expect(OUTILS_RANGES).toHaveLength(OUTILS.length);
   });
 
-  it('dix « Maintenant » et six « Pour la prochaine fois »', () => {
+  it('onze « Maintenant » (« Mes raisons » compris, P17) et six « Pour la prochaine fois »', () => {
     const { maintenant, prochaineFois } = rangerEnDeuxTemps(OUTILS);
-    expect(maintenant).toHaveLength(10);
+    expect(maintenant).toHaveLength(11);
+    expect(tempsDe('outil-mes-raisons')).toBe('maintenant');
     expect(prochaineFois).toHaveLength(6);
     expect(maintenant.length + prochaineFois.length).toBe(OUTILS.length);
     for (const o of maintenant) expect(tempsDe(o.id), o.id).toBe('maintenant');
     for (const o of prochaineFois) expect(tempsDe(o.id), o.id).toBe('prochaine-fois');
   });
 
-  it('le rangement est celui de la réponse (a) de Thibault, par identifiant', () => {
+  it('le rangement est celui de la réponse (a) de Thibault, par identifiant ; « Mes raisons » lancée d\'office (P17, planche 2)', () => {
     expect(LANCES_D_OFFICE).toEqual([
       'outil-respiration',
+      'outil-mes-raisons',
       'outil-vague-4d',
       'outil-bouger',
       'outil-surfer',
@@ -53,9 +56,9 @@ describe('le rangement des outils en deux temps', () => {
     );
   });
 
-  it('sept outils sont lancés d\'office, les trois autres de « Maintenant » et les six de la prochaine fois, non', () => {
+  it('huit outils sont lancés d\'office, les trois autres de « Maintenant » et les six de la prochaine fois, non', () => {
     const lances = OUTILS.filter((o) => lanceDoffice(o.id)).map((o) => o.id);
-    expect(lances).toHaveLength(7);
+    expect(lances).toHaveLength(8);
     expect([...lances].sort()).toEqual([...LANCES_D_OFFICE].sort());
     for (const id of [...MAINTENANT_SANS_LANCEMENT, ...POUR_LA_PROCHAINE_FOIS]) expect(lanceDoffice(id), id).toBe(false);
     // Tout outil lancé d'office est « Maintenant ».

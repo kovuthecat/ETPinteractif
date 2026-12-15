@@ -20,9 +20,11 @@ import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, rangerEnDeuxTemps, tempsDe } fr
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
+import { TITRE_MODULE as TITRE_CRAINTES } from '../craintes/textes';
 import { ecrireRythme, lireRythme } from '../respirer/rythme';
 import { BULLES_RESPIRER } from '../respirer/textes';
 import envieStyles from '../envie/envie.module.css';
+import CarteMesRaisons from '../motivations/CarteMesRaisons';
 import { lireMotivations } from '../motivations/motivations';
 import { cigarettesParJourAvant } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
@@ -66,6 +68,11 @@ interface PatientSituationsProps {
   /** Ouvre l'écran « Mes motivations » (sous-écran empilé de Mes outils). */
   onOpenMotivations: () => void;
   /**
+   * Ouvre « Je dépasse mes craintes » (sous-écran empilé de Mes outils, P17/S7) : son entrée se tient
+   * à côté de « Mes motivations », en tête de la racine. Absent : pas d'entrée.
+   */
+  onOpenCraintes?: () => void;
+  /**
    * Mode envie (bouton « Envie », P7/S11, P16/S7) : sur l'exercice, l'échelle facultative en haut et
    * « Autre chose ? » en bas ; à la racine, une raison et les sept phrases. Faux par l'onglet Mes outils :
    * l'écran est celui d'avant.
@@ -97,6 +104,33 @@ export function signaleSaFin(outil: Outil, envie: boolean): boolean {
     outil.interactif === 'surfer' ||
     outil.interactif === 'respiration'
   );
+}
+
+/** L'outil « Mes raisons » (P17/S7) : la carte de Mes motivations, en outil à part. */
+export const OUTIL_MES_RAISONS = 'outil-mes-raisons';
+
+// à revalider (Thibault) : la phrase sous « Je dépasse mes craintes », à la racine de Mes outils
+// (mots de la maquette P17/S4, planche 6).
+export const SOUS_TITRE_CRAINTES = "Ce qu'on sait, ce qui aide.";
+
+/**
+ * « Mes raisons » ouvert (P17/S7 ; maquette P17/S4, planche 2 (b)) : la carte de Mes motivations, en
+ * entier, lue à l'ouverture — on n'y écrit pas, elle n'a donc pas de « Modifier ». Sans raison notée :
+ * la ligne d'avant, « Noter mes raisons », vers Mes motivations (L3-tenir-ajouts §K : aucun slogan ne
+ * remplace une raison absente).
+ */
+export function OutilMesRaisons({ onNoter }: { onNoter: () => void }) {
+  const [motivations] = useState(() => lireMotivations());
+  if (motivations.raisons.length === 0) {
+    return (
+      <p className={envieStyles.ligneBas}>
+        <button type="button" className={envieStyles.lien} onClick={onNoter}>
+          {NOTER_MES_RAISONS}
+        </button>
+      </p>
+    );
+  }
+  return <CarteMesRaisons motivations={motivations} />;
 }
 
 // à revalider (Thibault) : libellé du renvoi de la carte « Traiter le manque — les substituts » (D39).
@@ -313,6 +347,7 @@ export default function PatientSituations({
   onCloseOutil,
   onOtherSituation,
   onOpenMotivations,
+  onOpenCraintes,
   envie = false,
   onFinEnvie,
   onChangerExercice,
@@ -756,6 +791,12 @@ export default function PatientSituations({
       );
     }
 
+    // « Mes raisons » (P17/S7) : réservé à l'app, absent du registre partagé — câblé ici. Hors envie
+    // comme pendant une envie (lancé d'office s'il est en favori) : la carte, puis le cadre commun.
+    if (activeOutil && activeOutil.id === OUTIL_MES_RAISONS) {
+      return cadreOutil(activeOutil, <OutilMesRaisons onNoter={onOpenMotivations} />);
+    }
+
     // « Bouger » : le minuteur partagé, câblé ici (et non par le registre) pour lui passer `onFin`.
     if (activeOutil && activeOutil.interactif === 'bouger') {
       return cadreOutil(
@@ -843,12 +884,22 @@ export default function PatientSituations({
     );
   }
 
+  // Les deux modules en tête, côte à côte, là où était « Mes motivations » (P17/S7 ; maquette P17/S4,
+  // planche 6 (a)). Ouverts à tous, quel que soit l'objectif.
   // à revalider (Thibault) : titre et phrase de l'entrée « Mes motivations »
   const entreeMotivations = (
-    <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
-      <span className={styles.entreeTitre}>Mes motivations</span>
-      <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
-    </button>
+    <div className={styles.entreesModules}>
+      <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenMotivations}>
+        <span className={styles.entreeTitre}>Mes motivations</span>
+        <span className={styles.entreeTexte}>Mes raisons de changer, et où j'en suis.</span>
+      </button>
+      {onOpenCraintes && (
+        <button type="button" className={`${styles.entreeMotivations} card`} onClick={onOpenCraintes}>
+          <span className={styles.entreeTitre}>{TITRE_CRAINTES}</span>
+          <span className={styles.entreeTexte}>{SOUS_TITRE_CRAINTES}</span>
+        </button>
+      )}
+    </div>
   );
 
   // « Mes favoris » (P12/S10, planche 7) : l'outil s'ouvre par `ouvrirOutil`, le chemin de « Pour vous ».
