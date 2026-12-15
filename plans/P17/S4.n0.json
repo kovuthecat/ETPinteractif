@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P17/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "c03fb753ce9c2c4ef2a22ea71cd5e5c634e911cc6068444f2daf45fc6125163b",
+  "nonSuivis": [
+    "design/maquettes/motivations-craintes.html"
+  ],
+  "date": "2026-12-15T15:00:32.383Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 19067
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 14876
+    }
+  ]
+}

@@ -670,6 +670,10 @@ l'ordre des deux boutons de rythme dans la feuille de la consultation (4-7-8 ava
   devient un parcours guidé (explorer, préciser, garder l'essentiel) qui donne une carte « Mes
   raisons » visible en entier à l'envie ; « Je dépasse mes craintes » fait nommer ses craintes et
   répond à chacune. Tous deux premiers pas proposés d'office et passables, ouverts à tous depuis
-  Outils. À faire après P16 : preuve et G1, puis maquette, puis code.
+  Outils. À faire après P16 : preuve et G1, puis maquette, puis code. Textes validés en G1 le
+  2026-12-15 (`docs/patient/craintes.md`, `docs/patient/motivations-guidees.md`). Maquette (P17/S4) :
+  https://claude.ai/artifact/Vjq2L6EyXUX3ANqQbZs9wi · source `design/maquettes/motivations-craintes.html`
+  — six planches, choix attendus de Thibault (place de la carte à l'envie, nombre de raisons en tête,
+  quatre ou cinq premiers pas et leur rang, rangement dans Outils) avant le code (S5 à S7).
 - Comportement sur iPhone (hors-ligne, données de l'onglet Safari vs app installée, téléchargement
   de la sauvegarde) : à confirmer par l'essai sur téléphone décrit dans `plans/P2/S3.md`.

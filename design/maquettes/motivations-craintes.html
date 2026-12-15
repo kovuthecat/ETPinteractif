@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes motivations guidé, carte « Mes raisons » et craintes</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient d'aide à l'arrêt du tabac, nommée En chemin. Six planches dessinent, dans des cadres de téléphone de 360 × 640, le parcours guidé « Mes motivations » et sa carte « Mes raisons », deux places possibles pour cette carte au moment d'une envie, le nombre de raisons mises en avant, les premiers pas à quatre ou cinq, le module « Je dépasse mes craintes » et le rangement dans Outils. On coche ses choix près de chaque planche, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page reprise de design/maquettes/patient-canevas.html (P16, validée) : planches, variantes à
+   cocher, sous-questions, « Mes choix ». Cadres de téléphone de 360 × 640 dans l'esthétique actuelle de
+   l'app (jetons de src/styles/tokens.css, version P16 « neuf »). Police : pile système, rien n'est
+   chargé depuis le réseau. Les écrans sont fixes ; seuls les choix redessinent ce qui en dépend. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-strong: oklch(40% 0.11 70);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --toxique: oklch(55% 0.15 30);
+  --btn-ink: #ffffff;
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1400px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 78ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+.cadre li { margin-top: 4px; }
+.cadre code { font-size: 13.5px; }
+
+.planche { background: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 78ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.variante { flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid oklch(88% 0.012 230); border-radius: 14px; cursor: pointer; }
+.variante.texte { flex: 1 1 280px; }
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.vue { flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid oklch(92% 0.01 230); border-radius: 14px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.etat-actuel { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: oklch(92% 0.01 230); color: oklch(36% 0.03 240); }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 48ch; }
+.note b { color: var(--ink); }
+.avis { border-left: 4px solid oklch(58% 0.09 145); padding: 4px 0 4px 14px; font-size: 15.5px; max-width: 78ch; }
+.avis + .avis { margin-top: -8px; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.ecrans { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.paire { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; max-width: 372px; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: oklch(98% 0.01 80); border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.sous-question > p { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 78ch; }
+.arevalider { font-size: 13.5px; color: oklch(38% 0.03 240); max-width: 78ch; }
+#copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--nav); border: 0; border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+#sortie { min-height: 300px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+#etat { font-size: 14.5px; font-weight: 600; color: var(--confort-strong); min-height: 22px; }
+/* Repères de maquette (pas dans l'app) */
+.arv { text-decoration: underline dotted var(--vigilance); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cle-arv { text-decoration: underline dotted var(--vigilance); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+.cle-pli { display: inline-block; width: 34px; border-top: 2px dashed var(--toxique); vertical-align: middle; }
+.cle-neuf { display: inline-block; width: 4px; height: 16px; background: var(--vigilance); vertical-align: middle; border-radius: 2px; }
+.supprime { opacity: 0.3; filter: grayscale(1); }
+
+/* --- cadre de téléphone : 360 × 640 --- */
+.tel { position: relative; width: 372px; max-width: 100%; height: 652px; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.45; cursor: auto; }
+.tel.extrait { height: auto; border-radius: 18px; }
+.tel.deroule { height: auto; overflow: visible; }
+.tel.deroule .ecran { flex: none; overflow: visible; }
+.ecran { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ecran.coupe::after { content: 'la suite défile ↓'; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--soft); background: linear-gradient(to bottom, transparent, var(--bg) 62%); }
+.pli { position: absolute; left: -6px; right: -6px; height: 0; border-top: 2px dashed var(--toxique); z-index: 5; pointer-events: none; }
+.pli::after { content: 'fin du premier écran'; position: absolute; right: 10px; top: -19px; font-size: 10.5px; font-weight: 700; color: oklch(42% 0.15 30); background: rgba(255, 255, 255, 0.9); padding: 0 5px; border-radius: 4px; }
+.onglets { flex: none; height: 62px; display: flex; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(60, 40, 20, 0.06); }
+.onglets span { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; font-size: 13px; line-height: 1.2; text-align: center; color: var(--soft); white-space: nowrap; }
+.onglets span::before { content: ''; width: 20px; height: 20px; border-radius: 6px; background: currentColor; opacity: 0.22; flex: none; }
+.onglets span.actif { color: var(--nav); font-weight: 700; }
+.onglets span.actif::before { opacity: 0.85; }
+.onglets span.envie { position: relative; color: var(--text); font-weight: 700; }
+.onglets span.envie::before { width: 54px; height: 54px; border-radius: 50%; opacity: 1; margin-top: -30px; background: var(--soleil); box-shadow: 0 3px 10px rgba(20, 30, 50, 0.25), 0 0 0 4px var(--surface); }
+.onglets span.envie::after { content: ''; position: absolute; top: -10px; left: 50%; width: 26px; height: 10px; margin-left: -13px; border-bottom: 3px solid var(--soleil-ink); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+
+/* éléments de l'app */
+.tel { --soleil: var(--nav); --soleil-ink: #ffffff; --pousse: oklch(58% 0.09 145); --pierre: oklch(86% 0.018 75); --pierre-2: oklch(79% 0.02 70); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.serif { font-family: var(--font-serif); }
+.t1 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.t2 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.doux { color: var(--soft); font-size: 14.5px; line-height: 1.4; }
+.carte { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.past { width: 40px; height: 40px; border-radius: 12px; background: var(--nav-soft); display: grid; place-items: center; color: var(--nav); font-weight: 700; flex: none; }
+.gras { font-weight: 700; }
+.lien { color: var(--nav); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--nav); color: var(--btn-ink); font-weight: 700; }
+.btn.contour { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.btn.petit { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+.pied { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px; background: var(--nav-soft); color: var(--nav); }
+.puce.plein { background: var(--nav); color: #fff; }
+.puce.raisons { background: var(--confort-soft); color: var(--confort-strong); }
+.ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; line-height: 1.3; }
+.ligne small { display: block; font-weight: 400; font-size: 13.5px; color: var(--soft); }
+.chev { color: var(--nav); flex: none; }
+.ligne.ico { justify-content: flex-start; padding: 7px 12px; }
+.ligne.ico > span:nth-child(2) { flex: 1 1 auto; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 6px 0; border-top: 1px solid var(--line); }
+.rang:first-child { border-top: 0; }
+.rond-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--text); display: grid; place-items: center; font-weight: 700; font-size: 20px; flex: none; }
+.pilule { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; }
+.voile { background: rgba(255, 255, 255, 0.92); color: oklch(25% 0.03 240); border-radius: 16px; padding: 12px 14px; }
+.souffle { border-radius: 50%; display: grid; place-items: center; background: var(--nav-soft); border: 2px solid var(--nav); color: var(--text); font-family: var(--font-serif); font-size: 22px; }
+.echelle { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+.echelle i { height: 26px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-style: normal; font-size: 11px; font-weight: 700; color: var(--soft); display: grid; place-items: center; }
+.plein-fond { position: absolute; inset: 0; }
+.plein-fond svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entete { position: relative; margin: -16px -16px 0; height: 112px; flex: none; overflow: hidden; }
+.entete svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entete .nom { position: absolute; left: 16px; bottom: 10px; font-family: var(--font-serif); font-size: 24px; font-weight: 600; color: var(--text); }
+.entete .jour { position: absolute; left: 16px; top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.entete .roue { position: absolute; right: 12px; top: 8px; }
+.chemin { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 34px; }
+.chemin::before { content: ''; position: absolute; left: 12px; top: 10px; bottom: 10px; border-left: 3px dashed var(--line); }
+.pierre { position: relative; }
+.pierre::before { content: ''; position: absolute; left: -31px; top: 14px; width: 22px; height: 14px; border-radius: 50%; background: var(--soft); opacity: 0.55; }
+.pierre.faite::before { background: var(--pousse); opacity: 1; }
+.pierre.ici::before { background: var(--soleil); opacity: 1; box-shadow: 0 0 0 4px var(--nav-soft); }
+.esq { background: repeating-linear-gradient(45deg, var(--line) 0 6px, transparent 6px 12px); border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; color: var(--soft); text-align: center; }
+.retour { color: var(--nav); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+
+/* cases à cocher et champs de l'app */
+.case { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 600; line-height: 1.3; font-size: 15.5px; }
+.case::before { content: ''; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--soft); margin-top: 1px; display: grid; place-items: center; font-size: 13px; color: #fff; }
+.case.coche { background: var(--nav-soft); border-color: transparent; }
+.case.coche::before { content: '✓'; background: var(--nav); border-color: var(--nav); }
+.case .champ-dans { flex: 1 1 auto; border-bottom: 1.5px solid var(--nav); padding-bottom: 2px; }
+.une-a-la-fois .case.crainte::before { content: '›'; border: 0; color: var(--nav); font-size: 20px; width: 14px; background: none; }
+.une-a-la-fois .case.crainte { justify-content: space-between; flex-direction: row-reverse; }
+.une-a-la-fois .case.crainte.coche { background: var(--surface); border-color: var(--line); }
+.une-a-la-fois .seulement-plusieurs { display: none; }
+.champ { min-height: 46px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--soft); font-size: 15.5px; line-height: 1.35; }
+.champ.rempli { color: var(--text); }
+.champ.haut { min-height: 76px; }
+.ajout { display: flex; gap: 8px; align-items: stretch; }
+.ajout .champ { flex: 1 1 auto; }
+.temps { display: flex; flex-direction: column; gap: 6px; }
+.temps h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.temps p { font-size: 15.5px; line-height: 1.42; }
+.renvoi { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--nav-soft); color: var(--nav); font-weight: 700; font-size: 15px; }
+.aide-fixe { font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 8px; }
+.accuse { font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: var(--vigilance-soft); color: var(--vigilance-strong); }
+.citation { font-family: var(--font-serif); font-size: 18px; font-weight: 600; }
+.pistes { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+
+/* la carte « Mes raisons » */
+.mes-raisons { gap: 10px; }
+.mr-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sans-ligne .ligne-carte { display: none; }
+.mr-avant { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.mr-avant li { position: relative; padding-left: 20px; font-family: var(--font-serif); font-size: 18px; font-weight: 600; line-height: 1.28; }
+.mr-avant li::before { content: ''; position: absolute; left: 0; top: 7px; width: 11px; height: 8px; border-radius: 50%; background: var(--pousse); }
+.mr-egal li { font-size: 16.5px; }
+.mr-autres { list-style: none; padding: 8px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; color: var(--soft); line-height: 1.35; }
+.mr-autres-ligne { padding-top: 7px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); line-height: 1.38; }
+.compact .mr-avant { gap: 5px; }
+.compact .mr-avant li { font-size: 16.5px; }
+
+/* premiers pas */
+.pas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.pas li { display: flex; gap: 10px; }
+.pas li.neuf { box-shadow: -10px 0 0 -6px var(--vigilance); }
+.pas-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--nav-soft); color: var(--nav); font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+.pas b { display: block; line-height: 1.3; }
+.pas p { font-size: 14.5px; line-height: 1.4; margin: 2px 0 4px; }
+.pas .lien { font-size: 15px; }
+@media (max-width: 460px) { .planche { padding: 20px 12px; } .variante, .vue { padding: 8px; } }
+</style>
+</head>
+<body>
+
+<!-- Les dessins repris : le bandeau en chemin de pierres (P16), la mer de « Regarder ». -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(72% 0.08 225)"/><stop offset="1" stop-color="oklch(92% 0.05 85)"/></linearGradient>
+    <linearGradient id="g-mer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(45% 0.08 225)"/><stop offset="1" stop-color="oklch(30% 0.07 235)"/></linearGradient>
+  </defs>
+  <symbol id="pay-jour" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
+    <ellipse cx="206" cy="102" rx="34" ry="10" fill="var(--pierre-2)"/><ellipse cx="258" cy="80" rx="27" ry="8.5" fill="var(--pierre)"/><ellipse cx="302" cy="60" rx="21" ry="7" fill="var(--pierre-2)"/>
+    <circle cx="332" cy="44" r="3" fill="var(--pierre)"/><circle cx="346" cy="36" r="2.2" fill="var(--pierre)"/>
+    <g transform="translate(302 55) scale(1.15)"><path d="M0 0 V-22" stroke="var(--pousse)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M0 -10 q-13 -11 -18 2 q11 7 18 -2z" fill="var(--pousse)"/><path d="M0 -18 q13 -13 20 0 q-11 9 -20 0z" fill="var(--pousse)"/></g>
+  </symbol>
+  <symbol id="mer" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+    <rect width="360" height="640" fill="url(#g-ciel)"/>
+    <circle cx="262" cy="150" r="34" fill="oklch(90% 0.12 88)"/>
+    <ellipse cx="80" cy="120" rx="46" ry="14" fill="#fff" opacity="0.85"/><ellipse cx="300" cy="86" rx="38" ry="11" fill="#fff" opacity="0.8"/>
+    <path d="M0 372 Q60 344 120 368 T240 366 T360 360 V640 H0Z" fill="url(#g-mer)"/>
+    <path d="M150 352 h60 l-10 18 h-40z" fill="oklch(70% 0.12 75)"/><path d="M178 352 V292 l34 54z" fill="#fff"/><path d="M174 352 V304 l-26 44z" fill="oklch(95% 0.01 220)"/>
+    <path d="M0 430 Q90 410 180 430 T360 424" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+  </symbol>
+</svg>
+
+<template id="t-onglets"><div class="onglets"><span>Aujourd'hui</span><span>Comprendre</span><span class="envie">Envie</span><span>Outils</span><span>Parcours</span></div></template>
+<template id="t-phrases">
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Le manque est là</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><span>Je suis tendu ou stressé</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></svg></span><span>Je m'ennuie, ou j'ai un coup de mou</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></span><span>C'est un moment où je fume d'habitude</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Je suis avec d'autres</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.3 1.3L21 12l-5.8 2.1a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.6a2 2 0 0 0-1.3-1.3L3 12l5.8-2.1a2 2 0 0 0 1.3-1.3z"/></svg></span><span>J'ai envie d'un plaisir ou d'un coup de fouet</span><span class="chev">›</span></div>
+  <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span>Je dors mal, je me concentre mal, j'ai faim</span><span class="chev">›</span></div>
+</template>
+
+<main class="sans-ligne">
+  <header class="intro">
+    <h1>« Mes motivations » guidé, la carte « Mes raisons » et « Je dépasse mes craintes »</h1>
+    <p class="lede">Six planches à trancher avant le code (plan P17, vagues 4 et 5). Rien n'est encore dans l'app : ces écrans montrent où iront les deux modules et ce que la personne y verra.</p>
+    <div class="cadre">
+      <ul>
+        <li><b>Ce que vous tranchez</b> : où se tient la carte « Mes raisons » au moment d'une envie (planche 2), combien de raisons elle met en avant (planche 3), si quatre ou cinq premiers pas restent lisibles et à quel rang viennent les deux nouveaux (planche 4), la place des deux modules dans Outils (planche 6). Les planches 1 et 5 se valident sur image.</li>
+        <li><b>Textes</b> : ceux de <code>docs/patient/motivations-guidees.md</code> et <code>docs/patient/craintes.md</code>, validés à votre relecture du 15 décembre, avec la recommandation de chaque arbitrage déjà tranché ; les arbitrages que les deux documents renvoyaient à la maquette sont posés ici.</li>
+        <li><span class="cle-arv">Souligné en pointillés ambre</span> : un mot nouveau de la maquette (bouton, titre), absent des deux documents. Il est <b>à revalider</b> et repris sous chaque planche.</li>
+        <li><span class="cle-pli"></span> Trait rouge pointillé : la fin du premier écran à 360 × 640, sur les écrans dessinés en entier. <span class="cle-neuf"></span> Liseré ambre devant un premier pas : l'un des deux pas nouveaux. Ces deux repères ne sont pas dans l'app.</li>
+        <li>Les raisons et les lignes écrites dans les écrans sont des exemples inventés pour la maquette. Esthétique : celle de l'app aujourd'hui (papier chaud, titres à empattements, cartes blanches, bleu de navigation). Les dessins sont fixes ; certains choix redessinent les écrans qui en dépendent.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============================== 1 ============================== -->
+  <section class="planche" data-planche="1. Le parcours des motivations">
+    <div class="planche-tete"><span class="num">Planche 1</span><h2>Le parcours des motivations, écran par écran</h2>
+      <p class="contrainte">Aujourd'hui, « Mes motivations » est une liste de six raisons à cocher et deux échelles. Demain, trois temps : ce qui compte pour vous (des pistes par domaine, le champ libre d'abord), avec vos mots (une raison rendue concrète), le plus important (les raisons mises en tête). Au bout, la carte « Mes raisons ». L'écran actuel reste, derrière « Modifier ».</p></div>
+    <p class="avis"><b>Fixé par les textes validés :</b> chaque écran se passe (« Passer ») ; une seule raison suffit ; une précision est gardée à côté de la raison, et la carte la montre à sa place ; ce qui a fait ses preuves (substituts, accompagnement) se dit sous la carte, au premier affichage. Pour « J'ai arrêté », seule la question du premier temps change (« Pourquoi avoir arrêté, et qu'y gagnez-vous depuis ? »).</p>
+    <div class="vue">
+      <div class="ecrans">
+        <div class="paire"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t1">Mes motivations</div>
+          <p class="doux">Un moment pour mettre en mots ce qui compte pour vous, et le garder sous la main. Chaque écran peut se passer.</p>
+          <div class="t2">Ce qui compte pour vous</div>
+          <p>Pourquoi fumer moins ou arrêter, pour vous ? Il n'y a pas de bonne ou de mauvaise raison.</p>
+          <div class="ajout"><span class="champ">Avec mes mots…</span><span class="btn petit">+ Ajouter</span></div>
+          <p class="doux">Ou partez d'une piste : certaines personnes pensent à…</p>
+          <div class="puces"><span class="puce">Ma santé, ma forme</span><span class="puce plein">Mes proches</span><span class="puce">Mon budget</span><span class="puce">Ma liberté</span><span class="puce">Mon quotidien, l'image de moi</span><span class="puce">L'écologie</span><span class="puce">Autre chose</span></div>
+          <div class="pistes">
+            <span class="case">Mes proches</span>
+            <span class="case">Que mes proches ne respirent plus ma fumée</span>
+            <span class="case">Donner un autre exemple à mes enfants</span>
+            <span class="case coche"><span class="champ-dans">Rester avec les autres au lieu de sortir fumer</span></span>
+          </div>
+          <p class="doux">Une seule raison suffit.</p>
+          <div class="pied"><span class="lien">Passer</span><span class="btn">Suivant</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">1. Ce qui compte pour vous — « Mes proches » ouvert ; une suggestion cochée devient un champ, modifiable avant d'être gardée</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">Avec vos mots</div>
+          <div class="carte"><span class="citation">« Mes proches »</span></div>
+          <p class="gras">Qu'est-ce que ça changerait pour vous, concrètement ?</p>
+          <ul class="doux" style="padding-left:18px"><li>Dans quelle situation y pensez-vous : où, avec qui, à quel moment ?</li><li>Qu'est-ce que vous verriez, sentiriez ou feriez ?</li></ul>
+          <p class="doux" style="font-style:italic">Par exemple, « Le budget » peut devenir « Partir une semaine en vacances l'été prochain ».</p>
+          <span class="champ haut rempli">Rester à table avec mes petits-enfants le dimanche</span>
+          <p class="doux">Si vous le souhaitez. Vous pouvez aussi garder la raison telle quelle.</p>
+          <div class="pied"><span class="lien">Passer</span><span class="btn">Suivant</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">2. Avec vos mots — un écran par raison retenue</span></div>
+
+        <div class="paire" id="ecran-c"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">Le plus important</div>
+          <p>Lesquelles comptent le plus pour vous aujourd'hui ? Elles viendront en tête de la carte. Les autres restent dessous.</p>
+          <p class="doux" id="c-nombre">Une, deux ou trois.</p>
+          <div id="c-liste" style="display:flex;flex-direction:column;gap:6px"></div>
+          <p class="accuse" id="c-auplus">Trois au plus : retirez-en une pour en choisir une autre.</p>
+          <div class="pied"><span class="lien">Passer</span><span class="btn">Voir ma carte</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende" id="c-legende">3. Le plus important — montré s'il y a au moins deux raisons ; la ligne ambre ne paraît que si l'on en touche une de trop</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t1">Mes motivations</div>
+          <div data-carte="choix" data-modifier="1"></div>
+          <p class="doux">Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel.</p>
+          <span class="lien">Repasser par les trois temps ›</span>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">4. La carte « Mes raisons » — la phrase sur les aides au premier affichage seulement</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran coupe">
+          <span class="retour">‹ Retour</span>
+          <div class="t1">Mes motivations</div>
+          <p class="doux">Vos raisons de changer, et où vous en êtes aujourd'hui. À votre rythme, sans jugement : vous pouvez revenir ici quand les choses changent.</p>
+          <div class="carte"><span class="t2" style="font-size:17px">Mes raisons</span>
+            <span class="case coche">Ma santé</span><span class="case coche">Mes proches</span><span class="case coche">Le budget</span><span class="case">Le goût / l'odorat</span><span class="case">Mon souffle / ma forme</span><span class="case coche">Ma liberté</span>
+          </div>
+          <div class="carte"><span class="gras">Importance, confiance : les deux échelles, inchangées</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">5. « Modifier » : l'écran d'aujourd'hui, inchangé (raisons, deux échelles, relances)</span></div>
+      </div>
+      <p class="note" style="max-width:78ch"><b>Ce que ça change :</b> la personne écrit ses raisons dans ses mots et les retrouve sur une carte. <b>Revers :</b> trois écrans de plus que la liste d'aujourd'hui (le deuxième se répète pour chaque raison) ; des raisons peuvent être cochées « parce qu'elles étaient là », d'où le temps « Avec vos mots » juste après.</p>
+    </div>
+    <div class="sous-question" data-question="À l'ouverture, pour qui a déjà des raisons">
+      <h3>Qui a déjà noté des raisons arrive-t-il sur sa carte, ou sur le parcours ?</h3>
+      <p>Arbitrage 1 de <code>motivations-guidees.md</code>, renvoyé à la maquette. Rien de ce qui est noté n'est redemandé.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1o" value="Sur sa carte (écran 4), avec « Modifier » et « Repasser par les trois temps »" checked>Sur sa carte, avec « Modifier » et « Repasser par les trois temps »</span><span class="reco">Recommandé</span><p class="note">Qui n'a encore rien noté arrive sur le parcours. <b>Revers :</b> qui avait coché « Ma santé » il y a un mois ne verra pas de lui-même « Avec vos mots » ; le lien le permet sans le proposer.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1o" value="Toujours sur le parcours, raisons déjà notées cochées">Toujours sur le parcours, raisons déjà cochées</span><p class="note">Chacun repasse par les trois temps. <b>Revers :</b> trois écrans à traverser pour relire sa carte.</p></label>
+      </div>
+    </div>
+    <div class="sous-question" data-question="Ligne sous le titre de la carte">
+      <h3>Une ligne sous « Mes raisons » ?</h3>
+      <p>Arbitrage 6 de <code>motivations-guidees.md</code>, « selon la place sur maquette ». Le choix redessine toutes les cartes de la page.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1l" value="Aucune ligne : le titre suffit" checked>Aucune ligne : le titre suffit</span><span class="reco">Recommandé</span><p class="note">Au moment d'une envie, chaque ligne compte (planche 2). <b>Revers :</b> rien ne dit, la première fois, que ce sont ses propres mots ; « Modifier » le laisse deviner.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1l" value="« Ce qui compte pour moi, avec mes mots. »">« Ce qui compte pour moi, avec mes mots. »</span><p class="note"><b>Revers :</b> une ligne de plus sur une carte voulue lisible d'un coup d'œil.</p></label>
+      </div>
+    </div>
+    <p class="arevalider"><b>À revalider sur cette planche :</b> « Retour » (lien de sortie, déjà dans l'app ailleurs), « + Ajouter » (repris de l'écran actuel). Les écrans 1 à 4 n'ont pas d'autre mot nouveau.</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v1" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v1" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 1<textarea class="rem"></textarea></label>
+  </section>
+
+  <!-- ============================== 2 ============================== -->
+  <section class="planche" data-planche="2. La carte au moment d'une envie">
+    <div class="planche-tete"><span class="num">Planche 2</span><h2>La carte au moment d'une envie : en tête de l'exercice, ou outil à part ?</h2>
+      <p class="contrainte">Aujourd'hui, une seule raison se voit, et seulement sur « Dire ce qui se passe » (« Vous avez noté : », puis « Une autre de mes raisons »). La décision veut la carte <b>en entier</b> au moment de l'envie, sans défiler à 360 px.</p></div>
+    <p class="avis"><b>Dans les deux cas :</b> la carte montre les raisons dans les mots de la personne, sans « Modifier » (on n'écrit pas pendant une envie) ; sur « Dire ce qui se passe », la raison unique laisse place à la même carte. Sans raison notée, rien ne change : la ligne « Noter mes raisons ».</p>
+    <div class="variantes" data-question="Où se tient la carte à l'envie">
+      <div class="vue"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+        <div class="tel"><div class="ecran coupe">
+          <span class="retour">‹ Retour</span>
+          <div class="carte"><span class="doux">Vous avez noté :</span><span class="citation">« Ma santé »</span><span class="lien" style="font-size:14.5px">Une autre de mes raisons</span></div>
+          <div class="t1" style="font-size:22px">Qu'est-ce qui se passe ?</div>
+          <div class="phrases" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div></div>
+        <p class="note">« Dire ce qui se passe », atteint depuis l'exercice. Une raison à la fois.</p></div>
+
+      <label class="variante"><span class="choix"><input type="radio" name="p2" value="(a) En tête de l'exercice lancé par « Envie »">(a) En tête de l'exercice lancé par « Envie »</span>
+        <div class="ecrans">
+          <div class="paire"><div class="tel"><div class="ecran">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="rond-btn">‹</span><span class="pilule serif">Respirer pour redescendre</span></div>
+            <div style="display:flex;flex-direction:column;gap:5px"><span class="doux" style="font-weight:700;font-size:13.5px">Votre envie, là ? (si vous voulez)</span><div class="echelle"><i>0</i><i></i><i></i><i></i><i></i><i>5</i><i></i><i></i><i></i><i></i><i>10</i></div></div>
+            <div data-carte="choix" data-compact="1"></div>
+            <div style="flex:1;display:grid;place-items:center;min-height:0"><div class="souffle" style="width:92px;height:92px;font-size:16px">Inspirez…</div></div>
+            <div class="carte" style="padding:10px 14px"><span class="t2" style="font-size:16px">Autre chose ?</span>
+              <div class="puces"><span class="puce">Les 4D ★</span><span class="puce">Regarder</span><span class="puce">Bouger</span></div>
+              <span class="lien" style="font-size:14.5px">Dire ce qui se passe ›</span></div>
+          </div></div><span class="legende">Respirer, lancé d'office : pour tout tenir, le cercle passe de 190 à 92 px</span></div>
+          <div class="paire"><div class="tel"><div class="ecran" style="justify-content:space-between">
+            <div class="plein-fond"><svg aria-hidden="true"><use href="#mer"/></svg></div>
+            <div style="position:relative;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between"><span class="rond-btn">‹</span><span class="pilule">Son coupé</span></div>
+              <div data-carte="choix" data-compact="1"></div></div>
+            <div style="position:relative;display:flex;flex-direction:column;gap:8px;align-items:center">
+              <div class="voile" style="align-self:stretch;text-align:center;font-family:var(--font-serif)">La mer se lève. Suivez le bateau des yeux.</div>
+              <span class="pilule">✓ J'ai terminé</span></div>
+          </div></div><span class="legende">Le même principe sur « Regarder » : la carte couvre la scène</span></div>
+        </div>
+        <p class="note"><b>Ce que ça change :</b> les raisons sont sous les yeux à chaque envie, sans un geste. <b>Revers :</b> la carte prend la place de l'exercice ; sur les outils en plein écran (Regarder, Jouer), elle couvre la scène ou le jeu, que la planche 6 de la refonte venait d'agrandir. Avec ces six raisons (mesuré à 360 × 640), la carte prend 256 px sur 640 et le cercle de Respirer tombe à 92 px ; avec des raisons plus nombreuses ou plus longues, il ne reste plus de place pour l'exercice.</p></label>
+
+      <label class="variante"><span class="choix"><input type="radio" name="p2" value="(b) Outil à part « Mes raisons », rangé dans « Maintenant »" checked>(b) Outil à part « Mes raisons », rangé dans « Maintenant »</span><span class="reco">Recommandé</span>
+        <div class="ecrans">
+          <div class="paire"><div class="tel"><div class="ecran">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="rond-btn">‹</span><span class="pilule serif">Respirer pour redescendre</span></div>
+            <div style="display:flex;flex-direction:column;gap:5px"><span class="doux" style="font-weight:700;font-size:13.5px">Votre envie, là ? (si vous voulez)</span><div class="echelle"><i>0</i><i></i><i></i><i></i><i></i><i>5</i><i></i><i></i><i></i><i></i><i>10</i></div></div>
+            <div style="flex:1;display:grid;place-items:center"><div class="souffle" style="width:190px;height:190px">Inspirez…</div></div>
+            <div class="carte"><span class="t2" style="font-size:17px">Autre chose ?</span>
+              <div class="puces"><span class="puce raisons">Mes raisons</span><span class="puce">Les 4D ★</span><span class="puce">Regarder</span><span class="puce">Bouger</span></div>
+              <span class="lien">Dire ce qui se passe ›</span></div>
+          </div></div><span class="legende">Sans favori : Respirer part, « Mes raisons » en tête de « Autre chose ? »</span></div>
+          <div class="paire"><div class="tel"><div class="ecran">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="rond-btn">‹</span><span class="pilule serif">Mes raisons <span class="chev">★</span></span></div>
+            <div style="display:flex;flex-direction:column;gap:5px"><span class="doux" style="font-weight:700;font-size:13.5px">Votre envie, là ? (si vous voulez)</span><div class="echelle"><i>0</i><i></i><i></i><i></i><i></i><i>5</i><i></i><i></i><i></i><i></i><i>10</i></div></div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div data-carte="choix"></div></div>
+            <div class="carte" style="padding:10px 14px"><span class="t2" style="font-size:16px">Autre chose ?</span>
+              <div class="puces"><span class="puce">Respirer</span><span class="puce">Regarder</span><span class="puce">Bouger</span></div>
+              <span class="lien" style="font-size:14.5px">Dire ce qui se passe ›</span></div>
+          </div></div><span class="legende">L'outil ouvert ; en favori, c'est lui que « Envie » lance</span></div>
+          <div class="paire"><div class="tel extrait"><div class="ecran">
+            <div class="t1" style="font-size:22px">Stress</div>
+            <div class="eyebrow">Maintenant</div>
+            <div class="carte"><span class="t2" style="font-size:17px">Respirer pour redescendre</span><span class="btn">▷ Démarrer</span></div>
+            <div><div class="rang"><b>Mes raisons</b><span class="chev">›</span></div><div class="rang"><b>Laisser passer la vague — les 4D</b><span class="chev">›</span></div><div class="rang"><b>Bouger 10 minutes</b><span class="chev">›</span></div></div>
+          </div></div><span class="legende">Rangé sous « Maintenant », comme les autres outils du moment</span></div>
+        </div>
+        <p class="note"><b>Ce que ça change :</b> la carte a tout l'écran, l'exercice garde le sien ; qui veut ses raisons d'abord les met en favori. <b>Revers :</b> sans favori, les raisons sont à un toucher, pas sous les yeux d'office ; c'est moins que ce que la décision visait (« visible au moment de l'envie »).</p></label>
+    </div>
+    <div class="sous-question" data-question="Si outil à part : favori lancé d'office ?">
+      <h3>Si « Mes raisons » est un outil à part, peut-il être le favori que « Envie » lance d'office ?</h3>
+      <p>La règle de la refonte : « Envie » lance le premier favori parmi les outils de « Maintenant », jamais un outil où l'on écrit. La carte se lit, on n'y écrit pas.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p2f" value="Oui : en favori, « Envie » ouvre « Mes raisons »" checked>Oui : en favori, « Envie » ouvre « Mes raisons »</span><span class="reco">Recommandé</span><p class="note">La personne qui le veut retrouve la décision : la carte en entier, d'office. <b>Revers :</b> l'envie s'ouvre sur une lecture, pas sur un exercice ; un exercice est à un toucher dessous.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p2f" value="Non : jamais lancé d'office">Non : jamais lancé d'office</span><p class="note"><b>Revers :</b> la carte n'est jamais là sans un geste.</p></label>
+      </div>
+    </div>
+    <p class="arevalider"><b>À revalider sur cette planche :</b> aucun mot nouveau (« Mes raisons » est le titre validé de la carte ; les autres mots sont ceux de l'app).</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v2" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v2" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 2<textarea class="rem"></textarea></label>
+  </section>
+
+  <!-- ============================== 3 ============================== -->
+  <section class="planche" data-planche="3. Combien de raisons mises en avant">
+    <div class="planche-tete"><span class="num">Planche 3</span><h2>Combien de raisons en tête de la carte ?</h2>
+      <p class="contrainte">Aucune étude ne donne de nombre. La décision partait de trois ; le document recommande « une à trois, au choix de la personne », sans classer les autres, qui restent dessous. La même personne, six raisons, trois façons de faire.</p></div>
+    <p class="avis"><b>Le choix redessine</b> l'écran « Le plus important » de la planche 1 et les cartes de la planche 2.</p>
+    <div class="variantes" data-question="Nombre de raisons mises en avant">
+      <label class="variante"><span class="choix"><input type="radio" name="p3" value="Trois au plus (une, deux ou trois, au choix)" checked>Trois au plus (une, deux ou trois, au choix)</span><span class="reco">Recommandé</span>
+        <div class="tel extrait"><div class="ecran"><div data-carte="3" data-modifier="1"></div></div></div>
+        <p class="note">Le point de départ de la décision, laissé au choix. <b>Revers :</b> une décision de plus à prendre au temps 3 ; trois raisons longues remplissent déjà la carte.</p></label>
+      <label class="variante"><span class="choix"><input type="radio" name="p3" value="Deux au plus">Deux au plus</span>
+        <div class="tel extrait"><div class="ecran"><div data-carte="2" data-modifier="1"></div></div></div>
+        <p class="note">La carte la plus courte à lire. <b>Revers :</b> choisir entre trois raisons qui comptent autant peut gêner.</p></label>
+      <label class="variante"><span class="choix"><input type="radio" name="p3" value="Toutes à égalité (pas de temps « Le plus important »)">Toutes à égalité, sans temps 3</span>
+        <div class="tel extrait"><div class="ecran"><div data-carte="toutes" data-modifier="1"></div></div></div>
+        <p class="note">Un écran de moins, aucun tri. <b>Revers :</b> au-delà de quatre ou cinq raisons, rien ne ressort et la carte s'allonge.</p></label>
+    </div>
+    <p class="arevalider"><b>À revalider si « Deux au plus » :</b> « Une ou deux. » et « Deux au plus : retirez-en une pour en choisir une autre. » (les phrases validées disent trois).</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v3" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v3" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 3<textarea class="rem"></textarea></label>
+  </section>
+
+  <!-- ============================== 4 ============================== -->
+  <section class="planche" data-planche="4. Les premiers pas, à quatre et à cinq">
+    <div class="planche-tete"><span class="num">Planche 4</span><h2>Les premiers pas, à quatre et à cinq</h2>
+      <p class="contrainte">Deux pas s'ajoutent aux trois validés : « Écrire mes raisons » (pour tous) et « Répondre à ce qui m'inquiète » (pas pour « J'ai arrêté »). La carte « Pour bien commencer » d'Aujourd'hui passe à cinq pas (quatre pour « J'ai arrêté »), et « Mes premiers pas » de Mon parcours aussi. Les quatre pierres de Mon parcours ne changent pas : les pas vivent dans la pierre « Ce que j'ai fait ».</p></div>
+    <p class="avis"><b>Le choix redessine</b> les trois écrans : rang des pas, phrase d'entrée, carte entière ou repliée.</p>
+    <div class="vue">
+      <div class="ecrans">
+        <div class="paire"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <div class="entete"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="jour">Mardi 15 décembre</span><span class="nom">En chemin</span></div>
+          <div class="carte"><span class="t2">Pour bien commencer</span><div data-pas="prepare"></div><span class="lien" style="font-size:15px">Ranger dans Mon parcours</span></div>
+          <div><div class="rang"><span><b>Noter une cigarette</b></span><span class="chev">+</span></div><div class="rang"><span><b>Ensuite</b><small class="doux">Le point du jour · une question</small></span><span class="chev">›</span></div></div>
+        </div><div data-ecran="onglets" data-actif="0"></div></div>
+        <span class="legende">Aujourd'hui, « Je prépare un arrêt » : cinq pas</span></div>
+
+        <div class="paire"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <div class="entete"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="jour">Mardi 15 décembre</span><span class="nom">En chemin</span></div>
+          <div class="carte"><span class="t2">Pour bien commencer</span><div data-pas="arrete"></div><span class="lien" style="font-size:15px">Ranger dans Mon parcours</span></div>
+          <div><div class="rang"><span><b>Noter une cigarette</b></span><span class="chev">+</span></div><div class="rang"><span><b>Ensuite</b><small class="doux">Le point du jour · une question</small></span><span class="chev">›</span></div></div>
+        </div><div data-ecran="onglets" data-actif="0"></div></div>
+        <span class="legende">Aujourd'hui, « J'ai arrêté » : quatre pas</span></div>
+
+        <div class="paire"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <div class="entete" style="height:96px"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="nom" style="font-size:20px">Mon parcours</span><span class="rond-btn roue" style="font-size:17px">⚙</span></div>
+          <div class="chemin">
+            <div class="pierre faite carte"><span class="lien" style="font-size:15px">Changer d'objectif ›</span><span class="esq">repère de l'objectif « Je diminue »</span></div>
+            <div class="pierre faite carte"><b>Mon carnet de suivi</b><span class="doux">2 cigarettes notées ces 7 derniers jours.</span></div>
+            <div class="pierre ici carte"><b class="serif" style="font-size:17px">Ce que j'ai fait</b>
+              <div style="border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;font-weight:700"><span>Mes premiers pas</span><span class="chev">⌄</span></div>
+                <div data-pas="diminue" data-sans-ranger="1"></div>
+              </div>
+              <span class="esq">le défi en cours</span>
+              <span class="btn contour petit" style="align-self:flex-start">J'ai laissé passer une envie</span><span class="lien" style="font-size:15px">Mes victoires ›</span></div>
+            <div class="pierre carte"><b>Mon compagnon</b><span class="doux">Il grandit avec vos pas.</span></div>
+          </div>
+        </div><div data-ecran="onglets" data-actif="3"></div></div>
+        <span class="legende">Mon parcours, « Je diminue » : « Mes premiers pas » déplié dans la troisième pierre ; quatre pierres, comme aujourd'hui</span></div>
+      </div>
+    </div>
+    <div class="sous-question" data-question="Quatre ou cinq pas : lisibles ?">
+      <h3>Quatre ou cinq pas restent-ils lisibles ?</h3>
+      <p>OPEN 4 de la décision. Avec cinq pas, la carte d'Aujourd'hui dépasse le premier écran : les deux derniers pas sont sous le pli.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4l" value="Oui : tous les pas à la suite" checked>Oui : tous les pas à la suite</span><span class="reco">Recommandé</span><p class="note">Une seule forme, chaque pas lisible tel quel. <b>Revers :</b> on défile pour voir les derniers ; à ce rang, ce sont justement les deux nouveaux.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4l" value="Trois pas, puis une ligne qui déplie les autres">Trois pas, puis une ligne qui déplie les autres</span><p class="note">La carte tient presque dans le premier écran. <b>Revers :</b> un toucher de plus, et les pas repliés se voient moins ; un libellé nouveau à valider.</p></label>
+      </div>
+    </div>
+    <div class="sous-question" data-question="Rang des deux nouveaux pas">
+      <h3>À quel rang viennent les deux nouveaux pas ?</h3>
+      <p>Arbitrage 10 de <code>motivations-guidees.md</code>. Le plan proposait « après le premier pas existant » ; le document validé recommande « après les trois », pour garder en tête ce qui a fait ses preuves (ordre tranché le 13 décembre). Les deux sont dessinables ci-dessous.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4r" value="(a) Après les trois pas validés : raisons 4e, craintes 5e" checked>(a) Après les trois validés : raisons, puis craintes</span><span class="reco">Recommandé</span><p class="note">La date et les aides restent en tête. <b>Revers :</b> les deux modules, en dernier, sont les moins vus.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4r" value="(b) Craintes juste avant « Repérer mes moments difficiles » (je prépare), raisons en dernier">(b) Craintes juste avant « Repérer mes moments difficiles »</span><p class="note">Pour « Je prépare » : obstacle, puis plan « si… alors… ». <b>Revers :</b> défait l'ordre du 13 décembre.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4r" value="(c) Raisons en premier, avant la date">(c) Raisons en premier, avant la date</span><p class="note"><b>Revers :</b> met en tête le pas dont la preuve est la plus faible.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4r" value="(d) Les deux juste après le premier pas existant (proposition du plan)">(d) Les deux après le premier pas (proposition du plan)</span><p class="note"><b>Revers :</b> les aides (« Prévoir mes aides », les substituts) passent au 4e rang.</p></label>
+      </div>
+    </div>
+    <div class="sous-question" data-question="Phrase d'entrée">
+      <h3>La phrase d'entrée dit-elle un nombre ?</h3>
+      <p>Arbitrage 9 : « Trois premiers pas… » devient faux.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4e" value="Sans nombre : « Quelques premiers pas… »" checked>Sans nombre : « Quelques premiers pas… »</span><span class="reco">Recommandé</span><p class="note">Juste à quatre comme à cinq, et si un pas s'ajoute un jour. <b>Revers :</b> « quelques » pour cinq pas sonne un peu vague.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p4e" value="Chiffrée : « Cinq premiers pas… », « Quatre repères… »">Chiffrée : « Cinq premiers pas… »</span><p class="note"><b>Revers :</b> à réécrire au prochain pas ajouté.</p></label>
+      </div>
+    </div>
+    <p class="arevalider"><b>À revalider sur cette planche :</b> les noms d'écran sous les deux nouveaux pas, « Mes motivations › » et « Je dépasse mes craintes › » (ils suivent les titres des modules) ; si la carte se replie, le libellé de la ligne : « <span class="arv">Voir les deux autres pas</span> ». « Ensuite », « Le point du jour · une question » : repris de la refonte.</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v4" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v4" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 4<textarea class="rem"></textarea></label>
+  </section>
+
+  <!-- ============================== 5 ============================== -->
+  <section class="planche" data-planche="5. Je dépasse mes craintes">
+    <div class="planche-tete"><span class="num">Planche 5</span><h2>« Je dépasse mes craintes »</h2>
+      <p class="contrainte">Un module neuf : on coche ses craintes parmi huit ou on écrit la sienne ; chacune s'ouvre sur « Ce qu'on sait », « Ce qui aide » (avec un renvoi vers un outil ou un dossier), « Quand en parler » pour trois d'entre elles, puis une ligne facultative « Ce que je ferai ».</p></div>
+    <p class="avis"><b>Fixé par les textes validés :</b> huit craintes dans cet ordre ; « Quand en parler » sur le stress, « perdre mes moments à moi » et « ne pas y arriver » ; le 39 89 sur chaque crainte, le 3114 sur la seule crainte du stress ; aucune balance, aucune promesse, aucun chiffre neuf. Le module n'est pas proposé d'office pour « J'ai arrêté », mais il s'ouvre depuis Outils.</p>
+    <div class="vue">
+      <div class="ecrans">
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t1">Je dépasse mes craintes</div>
+          <p>Arrêter de fumer fait souvent naître des craintes, et beaucoup de personnes se posent les mêmes questions.</p>
+          <p>Choisissez une crainte : vous verrez ce qu'on en sait, ce qui aide, et vous pourrez noter ce que vous ferez.</p>
+          <p class="doux">C'est une aide pour y réfléchir. Chaque écran peut être passé.</p>
+          <div style="flex:1"></div>
+          <span class="btn">Commencer</span>
+          <span class="lien" style="text-align:center">Plus tard</span>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">1. L'introduction</span></div>
+
+        <div class="paire choix-craintes"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">Laquelle compte le plus pour vous aujourd'hui ?</div>
+          <p class="doux">Vous pourrez en choisir d'autres.</p>
+          <span class="case crainte coche">J'ai peur de ne pas savoir gérer mon stress sans fumer</span>
+          <span class="case crainte">J'ai peur du manque</span>
+          <span class="case crainte">J'ai peur d'être à cran avec mes proches</span>
+          <span class="case crainte">J'ai peur de perdre mes moments à moi</span>
+          <span class="case crainte coche">J'ai peur de prendre du poids</span>
+          <span class="case crainte">J'ai peur de ne pas y arriver</span>
+          <span class="case crainte">J'ai peur de ne pas tenir quand on fume autour de moi</span>
+          <span class="case crainte">J'ai peur de ne plus me reconnaître sans cigarette</span>
+          <div class="ligne"><span>Écrire la mienne</span><span class="chev">+</span></div>
+          <span class="lien">Aucune de ces craintes</span>
+          <span class="lien">Je préfère passer</span>
+          <span class="btn seulement-plusieurs"><span class="arv">Continuer</span></span>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">2. Le choix — deux craintes cochées</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t1"><span class="arv">Mes craintes</span></div>
+          <div class="ligne"><span>J'ai peur de ne pas savoir gérer mon stress sans fumer<small>Si un moment tendu arrive, alors je sors marcher cinq minutes.</small></span><span class="chev">›</span></div>
+          <div class="ligne"><span>J'ai peur de prendre du poids</span><span class="chev">›</span></div>
+          <div class="ligne"><span>J'ai peur de ne plus savoir quoi faire de mes mains au travail</span><span class="chev">›</span></div>
+          <div class="ligne"><span>Écrire la mienne</span><span class="chev">+</span></div>
+          <span class="lien"><span class="arv">Choisir d'autres craintes</span> ›</span>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">3. Mes craintes — où ramène « Revenir à mes craintes » ; la ligne écrite se relit sous la crainte</span></div>
+
+        <div class="paire"><div class="tel deroule"><span class="pli" style="top:578px"></span><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">J'ai peur de ne pas savoir gérer mon stress sans fumer</div>
+          <div class="temps"><h3>Ce qu'on sait</h3>
+            <p>La cigarette calme surtout la tension créée par le manque de nicotine entre deux cigarettes.</p>
+            <p>En moyenne, les personnes qui ont arrêté se sentent moins stressées et moins anxieuses que celles qui continuent.</p></div>
+          <div class="temps"><h3>Ce qui aide</h3>
+            <p>Quelques minutes de marche rapide aident à traverser un moment tendu, et préparer à l'avance ce qu'on fera dans ces moments aide aussi.</p>
+            <span class="renvoi">Bouger 10 minutes ›</span></div>
+          <div class="temps"><h3>Quand en parler</h3>
+            <p>Si vous avez déjà eu une dépression ou un trouble anxieux, parlez-en à votre médecin avant ou au début de l'arrêt, et aussi si l'humeur se dégrade nettement ou dure.</p>
+            <p>Si vous avez une maladie ou un traitement en cours, prévenez votre médecin de votre projet d'arrêt : certains suivis et certains traitements changent à l'arrêt du tabac.</p>
+            <p class="gras">Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112.</p></div>
+          <div class="temps"><h3>Ce que je ferai</h3>
+            <p class="doux">Facultatif. Écrire un plan précis aide : « si…, alors je… ».</p>
+            <span class="champ haut">Si un moment tendu arrive, alors je…</span></div>
+          <p class="aide-fixe">Tabac Info Service répond au 39 89, sans surtaxe.</p>
+          <div class="pied"><span class="lien">Revenir à mes craintes</span><span class="btn">Garder</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">4. Une crainte ouverte — le stress, la plus longue des huit</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran coupe">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">J'ai peur de prendre du poids</div>
+          <div class="temps"><h3>Ce qu'on sait</h3>
+            <p>La plupart des personnes prennent un peu de poids après l'arrêt, mais pas toutes : environ une sur six en perd.</p>
+            <p>Même avec quelques kilos de plus, arrêter protège nettement le cœur et allonge la vie.</p></div>
+          <div class="temps"><h3>Ce qui aide</h3>
+            <p>Pendant l'arrêt, mieux vaut des repas réguliers et équilibrés qu'un régime strict.</p>
+            <span class="renvoi">Et le poids ? ›</span></div>
+          <div class="temps"><h3>Ce que je ferai</h3>
+            <p class="doux">Facultatif. Écrire un plan précis aide : « si…, alors je… ».</p>
+            <span class="champ">Si j'ai envie de grignoter, alors je…</span></div>
+          <p class="aide-fixe">Tabac Info Service répond au 39 89, sans surtaxe.</p>
+          <div class="pied"><span class="lien">Revenir à mes craintes</span><span class="btn">Garder</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">5. Une crainte ouverte — le poids, une fiche courante</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">Ma crainte</div>
+          <span class="champ haut rempli">J'ai peur de ne plus savoir quoi faire de mes mains au travail</span>
+          <span class="btn">Garder</span>
+          <span class="lien" style="text-align:center">Annuler</span>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">6. Écrire la mienne — le champ commence par « J'ai peur de… »</span></div>
+
+        <div class="paire"><div class="tel"><div class="ecran">
+          <span class="retour">‹ Retour</span>
+          <div class="t2">J'ai peur de ne plus savoir quoi faire de mes mains au travail</div>
+          <div class="temps"><h3>Ce qu'on sait</h3><p>Pour cette crainte-là, l'app n'a pas de réponse toute faite.</p></div>
+          <div class="temps"><h3>Ce qui aide</h3><p>Vous pouvez en parler à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appeler Tabac Info Service au 39 89, sans surtaxe.</p></div>
+          <div class="temps"><h3>Ce que je ferai</h3>
+            <p class="doux">Facultatif. Écrire un plan précis aide : « si…, alors je… ».</p>
+            <span class="champ">Si cette crainte se présente, alors je…</span></div>
+          <div class="pied"><span class="lien">Revenir à mes craintes</span><span class="btn">Garder</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <span class="legende">7. Une crainte écrite : la réponse générique, telle quelle</span></div>
+      </div>
+      <p class="note" style="max-width:78ch"><b>Ce que ça change :</b> une crainte nommée reçoit une réponse sourcée et se referme sur une action. <b>Revers :</b> la fiche du stress dépasse le premier écran (le 3114 et « Ce que je ferai » sont sous le pli) ; sur une crainte écrite, la ligne fixe du 39 89 est omise, la réponse générique le donnant déjà — à confirmer.</p>
+    </div>
+    <div class="sous-question" data-question="Une crainte à la fois, ou plusieurs cochées">
+      <h3>Une crainte à la fois, ou plusieurs cochées ?</h3>
+      <p>Arbitrage 2 de <code>craintes.md</code> : « la maquette le montrera ». Le choix redessine l'écran 2.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p5" value="Plusieurs cochées, avec la consigne « Laquelle compte le plus pour vous aujourd'hui ? »" checked>Plusieurs cochées, consigne au singulier</span><span class="reco">Recommandé</span><p class="note">On voit tout de suite ce qui compte ; la consigne invite à commencer par une. <b>Revers :</b> la consigne au singulier sur des cases multiples peut surprendre ; un bouton de plus (« <span class="arv">Continuer</span> »).</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p5" value="Une à la fois : un toucher ouvre la crainte">Une à la fois : un toucher ouvre la crainte</span><p class="note">Un geste de moins, aucune attention portée à plusieurs craintes d'un coup. <b>Revers :</b> la décision disait « coche ses craintes ».</p></label>
+      </div>
+    </div>
+    <p class="arevalider"><b>À revalider sur cette planche :</b> « <span class="arv">Continuer</span> » (écran 2), le titre « <span class="arv">Mes craintes</span> » et le lien « <span class="arv">Choisir d'autres craintes</span> » (écran 3). Le reste vient mot pour mot de <code>craintes.md</code> ; le second renvoi possible de chaque fiche (« Mes plans “SI… ALORS…” » pour le stress) n'est pas dessiné.</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v5" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v5" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 5<textarea class="rem"></textarea></label>
+  </section>
+
+  <!-- ============================== 6 ============================== -->
+  <section class="planche" data-planche="6. Les deux modules dans Outils">
+    <div class="planche-tete"><span class="num">Planche 6</span><h2>Les deux modules dans Outils</h2>
+      <p class="contrainte">Aujourd'hui, une carte « Mes motivations » est en haut d'Outils, au-dessus de « Qu'est-ce qui se passe ? ». « Je dépasse mes craintes » doit s'ouvrir pour tous depuis Outils. Pendant une envie, on n'arrive pas ici (on passe par « Dire ce qui se passe ») : cet écran est celui qu'on ouvre à tête reposée.</p></div>
+    <div class="variantes" data-question="Place des deux entrées dans Outils">
+      <div class="vue"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+        <div class="tel"><div class="ecran coupe">
+          <div class="carte"><span class="t2" style="font-size:17px">Mes motivations</span><span class="doux">Mes raisons de changer, et où j'en suis.</span></div>
+          <div class="t1" style="font-size:22px">Qu'est-ce qui se passe ?</div>
+          <div class="eyebrow">Mes favoris</div><div class="ligne">Laisser passer la vague — les 4D <span class="chev">★</span></div>
+          <div class="phrases" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div></div>
+
+      <label class="variante"><span class="choix"><input type="radio" name="p6" value="(a) Les deux en tête, côte à côte, là où est « Mes motivations »" checked>(a) Les deux en tête, côte à côte</span><span class="reco">Recommandé</span>
+        <div class="tel"><div class="ecran coupe">
+          <div class="deux">
+            <div class="carte" style="padding:12px"><span class="t2" style="font-size:16px">Mes motivations</span><span class="doux" style="font-size:13.5px">Mes raisons de changer, et où j'en suis.</span></div>
+            <div class="carte" style="padding:12px"><span class="t2" style="font-size:16px">Je dépasse mes craintes</span><span class="doux arv" style="font-size:13.5px">Ce qu'on sait, ce qui aide.</span></div>
+          </div>
+          <div class="t1" style="font-size:22px">Qu'est-ce qui se passe ?</div>
+          <div class="eyebrow">Mes favoris</div><div class="ligne">Laisser passer la vague — les 4D <span class="chev">★</span></div>
+          <div class="phrases" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <p class="note"><b>Ce que ça change :</b> à la place de la carte d'aujourd'hui, presque à la même hauteur ; rien d'autre ne bouge. <b>Revers :</b> deux cartes étroites, aux titres sur deux lignes ; un sous-titre nouveau à valider.</p></label>
+
+      <label class="variante"><span class="choix"><input type="radio" name="p6" value="(b) Les deux en tête, l'une sous l'autre">(b) Les deux en tête, l'une sous l'autre</span>
+        <div class="tel"><div class="ecran coupe">
+          <div class="ligne"><span>Mes motivations<small>Mes raisons de changer, et où j'en suis.</small></span><span class="chev">›</span></div>
+          <div class="ligne"><span>Je dépasse mes craintes<small class="arv">Ce qu'on sait, ce qui aide.</small></span><span class="chev">›</span></div>
+          <div class="t1" style="font-size:22px">Qu'est-ce qui se passe ?</div>
+          <div class="eyebrow">Mes favoris</div><div class="ligne">Laisser passer la vague — les 4D <span class="chev">★</span></div>
+          <div class="phrases" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <p class="note"><b>Ce que ça change :</b> deux lignes pleine largeur, lisibles d'un coup. <b>Revers :</b> les sept phrases descendent d'une ligne.</p></label>
+
+      <label class="variante"><span class="choix"><input type="radio" name="p6" value="(c) En bas, sous les sept phrases, sous un intertitre">(c) En bas, sous les sept phrases</span>
+        <div class="tel"><div class="ecran" style="justify-content:flex-end">
+          <div class="esq">… « Qu'est-ce qui se passe ? », favoris et les sept phrases, au-dessus</div>
+          <div class="eyebrow arv">Pour me préparer</div>
+          <div class="ligne"><span>Mes motivations<small>Mes raisons de changer, et où j'en suis.</small></span><span class="chev">›</span></div>
+          <div class="ligne"><span>Je dépasse mes craintes<small class="arv">Ce qu'on sait, ce qui aide.</small></span><span class="chev">›</span></div>
+        </div><div data-ecran="onglets" data-actif="2"></div></div>
+        <p class="note"><b>Ce que ça change :</b> le haut d'Outils ne parle que du moment. <b>Revers :</b> il faut défiler jusqu'en bas pour trouver les deux modules, « Mes motivations » compris, qui est en haut aujourd'hui ; un intertitre nouveau.</p></label>
+    </div>
+    <p class="arevalider"><b>À revalider sur cette planche :</b> le sous-titre « <span class="arv">Ce qu'on sait, ce qui aide.</span> » ; pour (c), l'intertitre « <span class="arv">Pour me préparer</span> ». Les favoris et « Pour vous » (quand il paraît) restent où ils sont.</p>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v6" value="Bon pour le code" checked>Bon pour le code</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v6" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
+    <label class="remarque">Remarques sur la planche 6<textarea class="rem"></textarea></label>
+  </section>
+
+  <section class="planche">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)<textarea id="rg"></textarea></label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller<textarea id="sortie" readonly></textarea></label>
+  </section>
+</main>
+<script>
+{
+  // Données de la maquette. Raisons : exemples inventés ; premiers pas : textes validés
+  // (src/patient/ouverture/premiersPas.ts, docs/patient/motivations-guidees.md §F).
+  const RAISONS = [
+    "Partir une semaine en vacances l'été prochain",
+    "Rester à table avec mes petits-enfants le dimanche",
+    "Monter chez moi sans m'arrêter au deuxième étage",
+    "Ma liberté",
+    "Ne plus sentir le tabac, sur moi ou chez moi",
+    "Être fière de moi"
+  ];
+  const PAS = {
+    prepare: {
+      entree: ["Quelques premiers pas pour préparer votre arrêt, à faire à votre rythme.", "Cinq premiers pas pour préparer votre arrêt, à faire à votre rythme."],
+      p1: ["Choisir le jour où j'arrête", "Un jour proche donne un repère pour se préparer. Si vous vous sentez prêt dès aujourd'hui, aujourd'hui convient aussi.", "Mon objectif"],
+      p2: ["Prévoir mes aides", "Les substituts nicotiniques augmentent nettement les chances de réussir, et être accompagné aussi. Un pharmacien ou un médecin vous conseille sur le choix ; Tabac Info Service répond au 39 89.", "Bien utiliser mes substituts"],
+      p3: ["Repérer mes moments difficiles", "Pensez à deux ou trois moments où l'envie sera sans doute forte, et décidez à l'avance de ce que vous ferez à ce moment-là.", "Mes plans “SI… ALORS…”"],
+      R: ["Écrire mes raisons", "Pourquoi arrêter, pour vous ? Quelques mots suffisent, les vôtres : vous pourrez les relire au moment d'une envie.", "Mes motivations"],
+      C: ["Répondre à ce qui m'inquiète", "Beaucoup de personnes ont des craintes avant d'arrêter. Cochez celles qui vous parlent ou écrivez la vôtre : pour chacune, ce qu'on sait et ce qui aide.", "Je dépasse mes craintes"]
+    },
+    diminue: {
+      entree: ["Quelques premiers pas pour fumer moins. Commencez par celui que vous vous sentez capable de réussir.", "Cinq premiers pas pour fumer moins. Commencez par celui que vous vous sentez capable de réussir."],
+      p1: ["Un premier moment sans cigarette", "Choisissez un moment où vous fumez d'habitude, le café ou la pause par exemple, et essayez de le passer sans fumer. Prenez-en un que vous êtes presque sûr de tenir.", "Casser la routine"],
+      p2: ["Parler des substituts à un pharmacien", "Les substituts peuvent s'utiliser pendant qu'on fume encore, et rendent un arrêt plus probable ensuite. Un pharmacien ou un médecin vous conseille sur le choix.", "Bien utiliser mes substituts"],
+      p3: ["Un lieu sans tabac", "Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. Cela protège aussi vos proches de la fumée.", "Faire place nette"],
+      R: ["Écrire mes raisons", "Pourquoi fumer moins, ou arrêter un jour, pour vous ? Avec vos mots : vous pourrez les relire au moment d'une envie.", "Mes motivations"],
+      C: ["Répondre à ce qui m'inquiète", "Fumer moins, ou penser à arrêter, peut inquiéter. Cochez ce qui vous parle ou écrivez-le : pour chaque crainte, ce qu'on sait et ce qui aide.", "Je dépasse mes craintes"]
+    },
+    arrete: {
+      entree: ["Quelques repères pour tenir, surtout dans les premières semaines.", "Quatre repères pour tenir, surtout dans les premières semaines."],
+      p1: ["Savoir ce qui est normal au début", "Nervosité, tristesse, sommeil perturbé, faim, mal à se concentrer : ce sont des signes fréquents du manque. Ils sont le plus forts les premiers jours, puis diminuent nettement au fil des semaines.", "Pourquoi c'est si dur"],
+      p2: ["Garder mes substituts assez longtemps", "Si vous utilisez des substituts, ne les arrêtez pas trop tôt : un pharmacien ou un médecin vous dit combien de temps les garder. Si le manque est fort sans substitut, il n'est pas trop tard pour en parler à l'un d'eux.", "Dans le temps"],
+      p3: ["Savoir quoi faire si je fume une cigarette", "Mieux vaut éviter même une seule cigarette. Si elle arrive, ce n'est pas la fin : on repart tout de suite, et les jours tenus restent.", "Si j'ai un écart — le plan de secours"],
+      R: ["Écrire mes raisons", "Ce qui a compté pour arrêter, et ce que vous y gagnez depuis, avec vos mots. Vous pourrez les relire au moment d'une envie.", "Mes motivations"]
+    }
+  };
+  const ORDRES = {
+    a: () => ['p1', 'p2', 'p3', 'R', 'C'],
+    b: (obj) => obj === 'prepare' ? ['p1', 'p2', 'C', 'p3', 'R'] : ['p1', 'p2', 'p3', 'R', 'C'],
+    c: () => ['R', 'p1', 'p2', 'p3', 'C'],
+    d: () => ['p1', 'R', 'C', 'p2', 'p3']
+  };
+
+  const val = (nom) => { const r = document.querySelector('input[name="' + nom + '"]:checked'); return r ? r.value : ''; };
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const nombreChoisi = () => { const v = val('p3'); return v.indexOf('Deux') === 0 ? 2 : v.indexOf('Toutes') === 0 ? 'toutes' : 3; };
+
+  // 1. Montage : la barre du bas et les sept phrases, clonées depuis leur <template>.
+  document.querySelectorAll('[data-ecran]').forEach(function (el) {
+    const racine = document.getElementById('t-' + el.dataset.ecran).content.firstElementChild.cloneNode(true);
+    const cases = racine.querySelectorAll('span:not(.envie)');
+    if (el.dataset.actif !== undefined && cases[+el.dataset.actif]) cases[+el.dataset.actif].classList.add('actif');
+    el.replaceWith(racine);
+  });
+  document.querySelectorAll('.phrases').forEach(function (el) {
+    el.appendChild(document.getElementById('t-phrases').content.cloneNode(true));
+  });
+
+  // 2. La carte « Mes raisons ».
+  function carte(n, avecModifier, compact) {
+    const toutes = n === 'toutes';
+    const avant = toutes ? RAISONS : RAISONS.slice(0, n);
+    const autres = toutes ? [] : RAISONS.slice(n);
+    let h = '<div class="carte mes-raisons' + (compact ? ' compact' : '') + '"><div class="mr-tete"><span class="t2">Mes raisons</span>' +
+      (avecModifier ? '<span class="lien">Modifier</span>' : '') + '</div>' +
+      '<p class="doux ligne-carte">Ce qui compte pour moi, avec mes mots.</p>' +
+      '<ul class="mr-avant' + (toutes ? ' mr-egal' : '') + '">' + avant.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+    if (autres.length) {
+      h += compact ? '<p class="mr-autres-ligne">' + autres.map(esc).join(' · ') + '</p>'
+                   : '<ul class="mr-autres">' + autres.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+    }
+    return h + '</div>';
+  }
+  function dessinerCartes() {
+    document.querySelectorAll('[data-carte]').forEach(function (el) {
+      const n = el.dataset.carte === 'choix' ? nombreChoisi() : (el.dataset.carte === 'toutes' ? 'toutes' : +el.dataset.carte);
+      el.innerHTML = carte(n, !!el.dataset.modifier, !!el.dataset.compact);
+    });
+    // L'écran « Le plus important » suit le nombre choisi.
+    const n = nombreChoisi();
+    const ecranC = document.getElementById('ecran-c');
+    ecranC.classList.toggle('supprime', n === 'toutes');
+    document.getElementById('c-legende').textContent = n === 'toutes'
+      ? '3. Le plus important — supprimé : toutes les raisons ont la même place sur la carte'
+      : '3. Le plus important — montré s\'il y a au moins deux raisons ; la ligne ambre ne paraît que si l\'on en touche une de trop';
+    const nombre = document.getElementById('c-nombre');
+    const auPlus = document.getElementById('c-auplus');
+    if (n === 2) {
+      nombre.innerHTML = '<span class="arv">Une ou deux.</span>';
+      auPlus.innerHTML = '<span class="arv">Deux au plus : retirez-en une pour en choisir une autre.</span>';
+    } else {
+      nombre.textContent = 'Une, deux ou trois.';
+      auPlus.textContent = 'Trois au plus : retirez-en une pour en choisir une autre.';
+    }
+    const k = n === 'toutes' ? 3 : n;
+    document.getElementById('c-liste').innerHTML = RAISONS.map((r, i) =>
+      '<span class="case' + (i < k ? ' coche' : '') + '" style="font-size:15px">' + esc(r) + '</span>').join('');
+  }
+
+  // 3. Les premiers pas.
+  function dessinerPas() {
+    const rang = val('p4r').charAt(1);
+    const chiffre = val('p4e').indexOf('Chiffrée') === 0 ? 1 : 0;
+    const replie = val('p4l').indexOf('Trois') === 0;
+    document.querySelectorAll('[data-pas]').forEach(function (el) {
+      const obj = el.dataset.pas;
+      const d = PAS[obj];
+      const ordre = (ORDRES[rang] || ORDRES.a)(obj).filter((k) => d[k]);
+      const montres = replie ? ordre.slice(0, 3) : ordre;
+      let h = '<p class="doux" style="margin-bottom:10px">' + esc(d.entree[chiffre]) + '</p><ol class="pas">';
+      montres.forEach(function (k, i) {
+        const p = d[k];
+        h += '<li' + (k === 'R' || k === 'C' ? ' class="neuf"' : '') + '><span class="pas-num">' + (i + 1) + '</span><div><b>' + esc(p[0]) +
+          '</b><p>' + esc(p[1]) + '</p><span class="lien">' + esc(p[2]) + ' ›</span></div></li>';
+      });
+      h += '</ol>';
+      if (replie) {
+        const reste = ordre.length - 3;
+        h += '<p style="margin-top:10px"><span class="lien arv">' + (reste === 1 ? 'Voir l\'autre pas' : 'Voir les deux autres pas') + '</span> <span class="chev">⌄</span></p>';
+      }
+      el.innerHTML = h;
+    });
+  }
+
+  // 4. Les craintes : une à la fois, ou plusieurs cochées.
+  function dessinerCraintes() {
+    const une = val('p5').indexOf('Une') === 0;
+    document.querySelectorAll('.choix-craintes').forEach((el) => el.classList.toggle('une-a-la-fois', une));
+  }
+
+  // 5. La ligne sous le titre de la carte.
+  function dessinerLigne() {
+    document.querySelector('main').classList.toggle('sans-ligne', val('p1l').indexOf('Aucune') === 0);
+  }
+
+  // 6. Copie des choix : chaque planche, chacune de ses questions, ses remarques.
+  const sortie = document.getElementById('sortie');
+  const etat = document.getElementById('etat');
+  function texte() {
+    const lignes = ['Maquette « Mes motivations guidé, carte « Mes raisons » et craintes » (P17/S4) : mes choix', ''];
+    document.querySelectorAll('.planche[data-planche]').forEach(function (p) {
+      lignes.push('Planche ' + p.dataset.planche);
+      const noms = [];
+      p.querySelectorAll('input[type=radio]').forEach((r) => { if (noms.indexOf(r.name) < 0) noms.push(r.name); });
+      noms.forEach(function (nom) {
+        const coche = p.querySelector('input[name="' + nom + '"]:checked');
+        const q = p.querySelector('input[name="' + nom + '"]').closest('[data-question]');
+        lignes.push('  ' + (q ? q.dataset.question : 'Choix') + ' : ' + (coche ? coche.value : 'aucun'));
+      });
+      const rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    const rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function tout() { dessinerLigne(); dessinerCartes(); dessinerPas(); dessinerCraintes(); sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) { sortie.value = texte(); etat.textContent = ''; } });
+  document.addEventListener('change', tout);
+  document.getElementById('copier').addEventListener('click', function () {
+    sortie.value = texte();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  tout();
+}
+</script>
+</body>
+</html>
