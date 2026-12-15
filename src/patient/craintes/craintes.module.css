@@ -1,0 +1,195 @@
+/* « Je dépasse mes craintes » : mêmes marges, mêmes cartes cochables et mêmes tailles que « Mes
+   motivations » (esthétique actuelle de l'app : papier chaud, titres à empattements, bleu de navigation). */
+
+.screen {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.retourRangee {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.titre {
+  margin: 0;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.titre:focus {
+  outline: none;
+}
+
+.texte {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.doux {
+  margin: 0;
+  max-width: 60ch;
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border, #d8d8d8);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ligne input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.ligneCochee {
+  font-weight: 600;
+}
+
+/* Le texte d'une crainte se replie plutôt que de dépasser la carte. */
+.texteLigne {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.ajouter {
+  align-self: flex-start;
+}
+
+/* « Mes craintes » : une ligne ouvre une crainte. */
+.ouvrir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.apercu {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-soft);
+}
+
+/* Les temps d'une crainte ouverte. */
+.temps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 16px 18px;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.tempsTitre {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.renvoi {
+  align-self: flex-start;
+  max-width: 100%;
+  text-align: left;
+}
+
+.urgence {
+  font-weight: 700;
+}
+
+.numero {
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.champ {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--color-border, #d8d8d8);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.fixe {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 20px 16px 32px;
+  }
+}
