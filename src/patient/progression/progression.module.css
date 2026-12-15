@@ -88,22 +88,53 @@
   background: var(--color-nav);
 }
 
-/* Le compagnon dans la carte du niveau (P10/S3, compagnon.html planche 8) : à gauche des chiffres,
-   environ 64 px ; les chiffres (ou, masqués, le réglage et la ligne) prennent le reste. */
-.avecCompagnon {
-  display: flex;
+/* La carte du compagnon, dernière pierre de Mon parcours (P16/S4, planche 7) : le titre, la phrase,
+   le compagnon en figure principale, puis la ligne repliée des points. */
+.carteTitre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.compagnonGrand {
+  align-self: center;
+  width: 144px;
+  max-width: 50%;
+}
+
+/* « Niveau 3 · afficher mes points ⌄ » : une ligne discrète, toute cliquable, 44 px de haut. */
+.repli {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-md);
-  min-width: 0;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-soft);
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
 }
 
-.compagnon {
+.repli:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.repliChevron {
   flex: none;
-  width: 64px;
+  transition: transform 0.15s ease;
 }
 
+.repli[aria-expanded='true'] .repliChevron {
+  transform: rotate(180deg);
+}
+
+/* Dépliés : le chiffre des points, la jauge, le seuil suivant, le réglage. */
 .pile {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);

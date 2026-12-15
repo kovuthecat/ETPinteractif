@@ -10,6 +10,107 @@
   gap: var(--space-md);
 }
 
+/* Lisible par un lecteur d'écran, absent de l'affichage (le mot de l'état d'une pierre). */
+.masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Le chemin de pierres (P16/S4, planche 7, classes `.chemin` et `.pierre`) : un trait en pointillés
+   à gauche, une marque en galet par pierre, le contenu de la pierre à droite du trait. */
+.chemin {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.chemin::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 14px;
+  border-left: 3px dashed var(--color-line);
+}
+
+.pierre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+/* La marque : un galet, posé sur le trait, à hauteur du haut de la pierre. */
+.marque {
+  position: absolute;
+  left: -36px;
+  top: 12px;
+  width: 28px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  color: var(--color-surface);
+}
+
+/* Faite : verte et cochée. */
+.pierre[data-etat-pierre='faite'] > .marque {
+  background: var(--color-confort-strong);
+  border-color: var(--color-confort-strong);
+}
+
+/* Le prochain pas : la pierre claire, à la couleur de l'app, avec un halo. */
+.pierre[data-etat-pierre='ici'] > .marque {
+  background: var(--color-nav);
+  border-color: var(--color-nav);
+  box-shadow: 0 0 0 5px var(--color-nav-soft);
+}
+
+/* Le titre de la troisième pierre (« Ce que j'ai fait »), au-dessus de ses cartes. */
+.pierreTitre {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* « Choisir mon objectif › », tant qu'il n'y en a pas : une carte entière à toucher. */
+.choisirObjectif {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-md);
+  border: 0;
+  color: var(--color-nav);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.choisirObjectif:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
 /* L'entrée du carnet (planche 4-A) : titre, chiffre des sept derniers jours, « Noter » et « Voir ». */
 .carnet {
   display: flex;

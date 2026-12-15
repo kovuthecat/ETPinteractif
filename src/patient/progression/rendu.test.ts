@@ -53,13 +53,18 @@ function simulerStockage(prog: EtatProgression | null, obj: EtatObjectif | null 
   return m;
 }
 
-function parcours(): string {
+/**
+ * La racine de Mon parcours. Depuis P16/S4, niveau et points sont repliés par défaut : `deplie`
+ * rend la ligne des points dépliée, comme après un toucher sur « Niveau n · afficher mes points ».
+ */
+function parcours(deplie = false): string {
   return renderToStaticMarkup(
     createElement(MonParcours, {
       onOuvrirMonObjectif: rien,
       onOuvrirOutil: rien,
       onOuvrirComprendre: rien,
       onOuvrirVictoires: rien,
+      pointsDeplies: deplie,
     }),
   );
 }
@@ -92,7 +97,14 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
   it("l'exemple de la maquette : Niveau 3, 86 points, prochain niveau à 175 points ; 9 envies traversées", () => {
     aujourdhui();
     simulerStockage(EXEMPLE, objectif({ objectif: 'arrete', choisiLe: '2026-11-28', dateArret: '2026-11-28' }));
-    const t = texte(parcours());
+    // Replié (P16/S4) : le niveau sur la ligne, ni points, ni seuil, ni réglage.
+    const replie = texte(parcours());
+    expect(replie).toContain('Niveau 3 · afficher mes points');
+    expect(replie).not.toContain('86 points');
+    expect(replie).not.toContain('Prochain niveau');
+    expect(replie).not.toContain('Afficher mes points et niveaux');
+    expect(replie).toContain('9 envies traversées');
+    const t = texte(parcours(true));
     expect(t).toContain('Niveau 3');
     expect(t).toContain('86 points');
     expect(t).toContain('Prochain niveau à 175 points');
@@ -105,7 +117,8 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
   it('jauge : la part du chemin entre le niveau 3 (75) et le niveau 4 (175), soit 11 %', () => {
     aujourdhui();
     simulerStockage(EXEMPLE);
-    const html = parcours();
+    expect(parcours()).not.toContain('role="progressbar"');
+    const html = parcours(true);
     expect(html).toContain('aria-valuenow="86"');
     expect(html).toContain('aria-valuemin="75"');
     expect(html).toContain('aria-valuemax="175"');
@@ -116,9 +129,9 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
     aujourdhui();
     const obj = objectif({ objectif: 'arrete', choisiLe: '2026-11-28', dateArret: '2026-11-28' });
     simulerStockage(EXEMPLE, obj, []);
-    const avant = texte(parcours()).match(/Niveau \d+ \d+ points/)?.[0];
+    const avant = texte(parcours(true)).match(/Niveau \d+ \d+ points/)?.[0];
     simulerStockage(EXEMPLE, obj, [{ id: 'c1', dateHeure: '2026-12-11T09:30', contexte: '', ressenti: '' }]);
-    const apres = texte(parcours());
+    const apres = texte(parcours(true));
     expect(avant).toBe('Niveau 3 86 points');
     expect(apres).toContain('Niveau 3 86 points');
     expect(apres).toContain('9 envies traversées');
@@ -133,14 +146,16 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
     expect(masque).toContain('Afficher mes points et niveaux');
     // Le compteur d'envies n'est pas un point : il reste.
     expect(masque).toContain('9 envies traversées');
+    // Masqués, même la ligne dépliée ne montre ni niveau ni points (P16/S4).
+    expect(texte(parcours(true))).toBe(masque);
     simulerStockage({ ...EXEMPLE, afficherPoints: true });
-    expect(texte(parcours())).toContain('Niveau 3 86 points');
+    expect(texte(parcours(true))).toContain('Niveau 3 86 points');
   });
 
   it('nouvel utilisateur (zéro geste) : niveau 1, aucun « 0 envie », aucun « 0 victoire »', () => {
     aujourdhui();
     simulerStockage(null);
-    const t = texte(parcours());
+    const t = texte(parcours(true));
     expect(t).toContain('Niveau 1');
     expect(t).toContain('Prochain niveau à 25 points');
     expect(t).not.toMatch(/\b0 envies?\b/);
@@ -169,7 +184,7 @@ describe('T2 — « Ce que j\'ai remarqué », somme mise de côté, « À propo
   it('aucune phrase : rien ne s\'affiche (ni titre, ni liste vide)', () => {
     aujourdhui();
     simulerStockage({ ...EXEMPLE, phrases: [] });
-    const t = texte(parcours());
+    const t = texte(parcours(true));
     expect(t).not.toContain("Ce que j'ai remarqué");
     // La phrase effacée garde son point : 86 points avec 4 phrases écrites et aucune présente.
     expect(t).toContain('Niveau 3 86 points');

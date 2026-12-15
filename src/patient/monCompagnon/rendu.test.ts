@@ -247,18 +247,21 @@ describe('Aujourd\'hui — le compagnon n\'est plus en tête (P16/S1, décision 
   });
 });
 
-describe('Mon parcours — le compagnon dans la carte du niveau', () => {
-  it('choisi : dans la carte, à gauche des chiffres, au stade 3, et la ligne « Changer de compagnon »', () => {
+describe('Mon parcours — le compagnon, figure principale de sa pierre (P16/S4)', () => {
+  it('choisi : sous le titre « Mon compagnon », au stade 3, la ligne « Changer de compagnon », puis le niveau replié', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'abstrait-1' }));
     const html = parcours();
     const image = html.indexOf(IMAGE);
     expect(image).toBeGreaterThan(-1);
     expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
-    expect(html.indexOf('aria-label="Niveau 3"')).toBeLessThan(image);
-    expect(image).toBeLessThan(html.indexOf('86 points'));
-    expect(image).toBeLessThan(html.indexOf('Prochain niveau à'));
-    expect(html).toContain('Changer de compagnon');
+    expect(html.indexOf('>Mon compagnon</h2>')).toBeLessThan(image);
+    expect(image).toBeLessThan(html.indexOf('Changer de compagnon'));
+    expect(html.indexOf('Changer de compagnon')).toBeLessThan(html.indexOf('Niveau 3 · afficher mes points'));
+    // Niveau et points repliés par défaut (décision P16, choix du 2026-12-11 défait).
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain('86 points');
+    expect(html).not.toContain('Prochain niveau à');
     expect(html).not.toContain('Choisir mon compagnon');
   });
 
