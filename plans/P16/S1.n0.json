@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P16/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "1767b38ca2a30286ca548d07eb7997d467be23b4a984c8b9be3b0a4f647bb7ce",
+  "nonSuivis": [
+    "docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md"
+  ],
+  "date": "2026-12-15T11:01:17.435Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 18175
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 13851
+    }
+  ]
+}
