@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P17/S2",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "7cc4e60a0b2bd42e18a5aa58693a30f0c072b92c539188e3be13b57c479834f4",
+  "nonSuivis": [
+    "docs/patient/craintes.md"
+  ],
+  "date": "2026-12-15T14:29:50.131Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 14788
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 13938
+    }
+  ]
+}
