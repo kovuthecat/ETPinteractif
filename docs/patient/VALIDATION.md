@@ -4,6 +4,17 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## Enveloppe refaite : barre du bas, Aujourd'hui (P16/S1, 2026-12-15)
+
+À l'écran, au téléphone à 360 × 640 : la barre du bas (Aujourd'hui · Comprendre · **Envie** · Outils · Parcours) et l'accueil (chemin de pierres, date, une carte du moment, « Noter une cigarette », « Ensuite »). Décision : `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`. Mots écrits hors du doc, marqués `// à revalider (Thibault)`. N1 non joué (session en arrière-plan, sans navigateur).
+
+- [ ] La barre à 360 px : les cinq libellés lisibles, « Envie » au centre ni trop gros ni noyé ; le mot « Envie » et la boussole ; les libellés courts « Outils » et « Parcours ».
+- [ ] Le chemin de pierres (trois galets et la pousse de l'icône, en haut à droite du bandeau) : formes, place, hauteur ; la date en toutes lettres au-dessus du nom de l'app.
+- [ ] L'ordre de la carte du moment (objectif · pour bien commencer · suivi · choisir un compagnon · annonce · point du jour · à lire · question) : la bonne carte vient-elle en premier ?
+- [ ] Le mot « Ensuite », son compte et sa sous-ligne de noms courts (« Une victoire · le point du jour · une question ») ; les noms courts eux-mêmes.
+- [ ] L'accueil tient-il sans défiler à 360 × 640, carte la plus longue comprise (« Où en êtes-vous ? », « Choisir un compagnon ») ?
+- [ ] La présentation (écran 2 et `GESTE_ENVIE`, `src/patient/ouverture/textes.ts`) parle encore de « J'ai une envie de fumer » sur Aujourd'hui, qui n'y est plus : texte validé, non touché ici, à réécrire.
+
 ## Outil « Jouer » (P13, 2026-12-14)
 
 À essayer **au téléphone, d'une main, à 360 px de large** : Mes outils → une situation → la carte « Jouer » → « Démarrer », et de même en pleine envie (« J'ai une envie de fumer »). Les quatre jeux sont disponibles ; **un jeu jugé raté se retire seul**, sans toucher aux trois autres : `disponible: false` dans son `index.ts` (`src/patient/jouer/<jeu>/`). Texte et mots validés en G1 : `docs/patient/L3-jouer.md`. Aucun geste n'a été joué sur un vrai appareil : la passe d'écran a émulé le toucher.
@@ -183,10 +194,8 @@ Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour
 
 ## L3 — Aujourd'hui (2026-12-11)
 
-À l'écran : Aujourd'hui, dans l'ordre : les deux gestes · les repères épinglés · l'annonce · la carte de suivi (ou « Où en êtes-vous ? ») · le point du jour · le compagnon · la question de test. Textes : `src/patient/objectif/textes.ts`, `cartesSuivi.ts`, `src/patient/pointDuJour/etatPointDuJour.ts`, `src/patient/progression/victoires.ts` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué à 360 et 320 px (voir les bilans de `plans/P7/S10.md`, `S13.md`, `S15.md`).
+À l'écran : Aujourd'hui — sa disposition a été refaite en P16/S1 (bloc ci-dessus) ; restent ici les critères du contenu des cartes. Textes : `src/patient/objectif/textes.ts`, `cartesSuivi.ts`, `src/patient/pointDuJour/etatPointDuJour.ts`, `src/patient/progression/victoires.ts` ; ceux écrits hors du doc sont marqués `// à revalider (Thibault)`. N1 joué à 360 et 320 px (voir les bilans de `plans/P7/S10.md`, `S13.md`, `S15.md`).
 
-- [ ] (S15) Aujourd'hui avec trois repères épinglés, une annonce et une carte de suivi : lisible, ou chargé ? Mesuré à 360 px, pire cas (« je diminue », trois repères, annonce de niveau, question de la semaine) : les deux gestes restent en haut (y = 121 à 241 px), la page fait environ 1 143 px et défile sur environ 1,6 écran. Si c'est trop : réduire à deux repères, ou replier l'annonce après un jour.
-- [ ] (S15) L'ordre : gestes · repères · annonce · carte de suivi · point du jour · compagnon · question. Les repères épinglés sous les gestes, l'annonce juste dessous : le bon endroit ?
 - [ ] (S15) La carte composée de repères : lignes « libellé · valeur » (« Depuis mon arrêt · 13 jours », « Non dépensés · 122 € »…), et le lien « Choisir mes repères ». Quand aucun repère n'est épinglé, le repère d'accueil habituel reste seul, avec ce lien. Se lit-elle comme un tableau de bord ou comme une liste ?
 - [ ] (S15) Annonces, une seule à la fois, une fois par victoire ou par niveau : « Nouvelle victoire » (libellé de la victoire, « Mes victoires », « OK ») et « Nouveau niveau » (« Niveau 3 », « Gagné par vos gestes : 9 envies traversées, 6 outils essayés, 3 défis. »), le niveau d'abord. Aucune annonce de niveau si l'on a masqué ses points. Ton juste, ou trop « jeu » ?
 - [ ] (S15) Textes écrits hors du doc (à relire) : « Choisir mes repères », « OK », « Nouvelle victoire », « Nouveau niveau », et la phrase « Gagné par vos gestes : … » (qui ne cite que les trois sortes de gestes comptés).
@@ -203,7 +212,6 @@ Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour
 - [ ] (S10) Garde ajoutée hors de la règle de S6 : le rappel de l'arrêt ne se montre pas le jour même où « je diminue » vient d'être choisi (journées déjà déclarées, retour de « j'ai arrêté »), il vient dès le lendemain. À garder ?
 - [ ] (S13) Le message devant « Très mal » lu à l'écran, à côté des numéros : « Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin. » puis « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » puis « Pour parler de votre tabac : Tabac Info Service, 39 89. » Les quatre numéros sont vérifiés (P7/S5) : aucune recomposition de phrase n'a été nécessaire.
 - [ ] (S13) La présence d'un numéro de prévention du suicide dans une app de tabac (arbitrage n° 7 : peut surprendre).
-- [ ] (S13) La place de la ligne sur Aujourd'hui : sous le repère et les cartes de suivi, au-dessus du compagnon et de la question de test.
 - [ ] (S13) Écrit hors du doc : le bouton « Valider » (réponse à une seule question suffisante), le lien « Pas aujourd'hui », et « C'est noté. » dit dans la carte après la réponse. Choix de code : après « Très mal », le message et les numéros restent affichés toute la journée (la réponse du jour est gardée) ; le lendemain, rien. À garder, ou seulement le temps de la visite ?
 - [ ] (S13) Les numéros s'appellent d'un appui (`tel:`) : lien de 32 px de haut dans la phrase, pas 44. Suffisant pour un numéro d'urgence ?
 
