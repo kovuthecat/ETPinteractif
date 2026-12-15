@@ -100,6 +100,62 @@
   color: var(--color-text-soft);
 }
 
+/* Forme « dans la page » (P16/S6) : dans le flux de l'hôte, ni voile ni feuille ; l'espacement est
+   celui de la feuille. Le mouvement réduit passe par `data-respirer`, comme pour la feuille. */
+.integre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-md);
+  box-sizing: border-box;
+}
+
+.rythmeNom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.rythmeNomTexte {
+  font: 600 16px 'Work Sans', sans-serif;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.infoBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-nav);
+  cursor: pointer;
+}
+
+.infoBtn:hover,
+.infoBtn:focus-visible,
+.infoBtn[aria-expanded='true'] {
+  background: var(--color-nav-soft);
+}
+
+.bulle {
+  margin: 0;
+  max-width: 34ch;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+  color: var(--color-text);
+  text-align: center;
+  font-size: 14px;
+}
+
 .stage {
   position: relative;
   display: grid;
