@@ -37,6 +37,8 @@ import { JEUX } from '../jouer/jeux';
 import Jouer from '../jouer/Jouer';
 import { TEXTES } from '../jouer/textes';
 import { CLE_PROGRESSION } from '../progression/gestes';
+import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, tempsDe } from '../outils/tempsOutils';
+import sourceSituations from './PatientSituations.tsx?raw';
 
 const rien = () => {};
 
@@ -680,19 +682,123 @@ describe('l\'écran d\'une situation (planche 7-A)', () => {
     expect(html).not.toMatch(classe('commentFaire'));
   });
 
-  it('les autres idées : une liste de titres entiers, sans l\'outil déjà en carte', () => {
+  it('les autres outils : des lignes de titres entiers, sans l\'outil déjà en carte', () => {
     const liste = html.slice(html.search(classe('autresListe')));
-    const titres = [...liste.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'"));
+    const titres = [...liste.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => decoder(m[1]));
     expect(titres.length).toBeGreaterThanOrEqual(2);
-    const carte = html.match(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>/)![1];
-    expect(titres).not.toContain(carte);
+    const cartes = [...html.matchAll(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>/g)].map((m) => decoder(m[1]));
+    for (const carte of cartes) expect(titres).not.toContain(carte);
     // Aucun titre n'est coupé à la main : les titres des outils, en entier.
-    for (const titre of titres) expect(OUTILS.some((o) => o.titre.replace(/"/g, '"') === titre)).toBe(true);
+    for (const titre of titres) expect(OUTILS.some((o) => o.titre === titre)).toBe(true);
   });
 
   it('les images d\'outils ont un texte alternatif vide : le titre est écrit à côté', () => {
     expect(html).toMatch(/<img [^>]*alt=""/);
     expect(html).not.toMatch(/<img [^>]*alt="[^"]+"/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P16/S5 · T1 — deux temps : « Maintenant », puis « Pour la prochaine fois » (planche 5)
+// ---------------------------------------------------------------------------------------
+
+/** Texte d'un attribut ou d'un nœud rendu, entités remises en caractères. */
+function decoder(s: string): string {
+  return s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+}
+
+describe('l\'écran d\'une situation en deux temps (P16/S5, T1)', () => {
+  const titreCarte = (h: string) => decoder(h.match(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>/)![1]);
+  const outilParTitre = (titre: string) => OUTILS.find((o) => o.titre === titre)!;
+
+  it('sur Stress : Respirer en carte, en tête, « Mes plans SI… ALORS… » plus bas, sous « Pour la prochaine fois »', () => {
+    const t = texte(ecran({ situation: 'stress' }));
+    const respirer = OUTILS.find((o) => o.id === 'outil-respiration')!;
+    const plans = OUTILS.find((o) => o.id === 'outil-si-alors')!;
+    expect(t.indexOf(TITRE_MAINTENANT)).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf(respirer.titre)).toBeGreaterThanOrEqual(0);
+    expect(t.indexOf(respirer.titre)).toBeLessThan(t.indexOf(plans.titre));
+    expect(t.indexOf(TITRE_MAINTENANT)).toBeLessThan(t.indexOf(TITRE_PROCHAINE_FOIS));
+    expect(t.indexOf(respirer.titre)).toBeLessThan(t.indexOf(TITRE_PROCHAINE_FOIS));
+    expect(t.indexOf(TITRE_PROCHAINE_FOIS)).toBeLessThan(t.indexOf(plans.titre));
+    // La carte (avec « Démarrer ») est celle de Respirer, et la seule : « Pour la prochaine fois » est en lignes.
+    const h = ecran({ situation: 'stress' });
+    expect(titreCarte(h)).toBe(respirer.titre);
+    expect(h.match(/<h2 class="_cardTitre_/g)).toHaveLength(1);
+    expect(h.match(/Démarrer/g)).toHaveLength(1);
+  });
+
+  it('les deux titres sont posés, avec leur section nommée par eux', () => {
+    expect(TITRE_MAINTENANT).toBe('Maintenant');
+    expect(TITRE_PROCHAINE_FOIS).toBe('Pour la prochaine fois');
+    const h = ecran({ situation: 'stress' });
+    expect(h).toMatch(/<section class="_temps_[0-9a-f]+" aria-labelledby="temps-maintenant"><p class="eyebrow" id="temps-maintenant">Maintenant<\/p>/);
+    expect(h).toMatch(/aria-labelledby="temps-prochaine-fois"><p class="eyebrow" id="temps-prochaine-fois">Pour la prochaine fois<\/p>/);
+  });
+
+  it('la phrase d\'introduction et le titre « Autres idées pour cette situation » ont disparu', () => {
+    const t = texte(ecran({ situation: 'stress' }));
+    expect(t).not.toContain('Voici ce qui peut vous aider dans cette situation');
+    expect(t).not.toContain('Autres idées pour cette situation');
+  });
+
+  it('un seul « ‹ Retour » en tête : plus de « ← Accueil » ni de « ← Autre situation »', () => {
+    const h = ecran({ situation: 'stress' });
+    const t = texte(h);
+    expect(h.match(/<button type="button" class="btn btn--ghost"><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg>Retour<\/button>/g)).toHaveLength(1);
+    expect(t).not.toContain('Accueil');
+    expect(t).not.toContain('Autre situation');
+    expect(t.indexOf('Retour')).toBeLessThan(t.indexOf('Stress'));
+  });
+
+  it('« Retour » ramène à l\'écran d\'où l\'on vient : l\'écran d\'origine pour un outil ouvert seul, sinon la racine ; jamais « Accueil »', () => {
+    const retour = sourceSituations.slice(sourceSituations.indexOf('const backRow = ('), sourceSituations.indexOf('const blocTemps'));
+    expect(retour).toMatch(/if \(outilDirect\) \{\s*onCloseOutil\(\);\s*return;\s*\}[\s\S]*?onOtherSituation\(\);/);
+    expect(retour).not.toContain('onBack');
+  });
+
+  it('pour chacune des vingt situations, la carte porte un outil « Maintenant » (et « Démarrer » quand l\'outil en a un)', () => {
+    expect(SITUATIONS).toHaveLength(20);
+    for (const s of SITUATIONS) {
+      const h = ecran({ situation: s.id });
+      const carte = outilParTitre(titreCarte(h));
+      expect(tempsDe(carte.id), `${s.id} : ${carte.titre}`).toBe('maintenant');
+      // Le titre « Maintenant » vient avant « Pour la prochaine fois », et la carte avant lui.
+      const t = texte(h);
+      expect(t.indexOf(TITRE_MAINTENANT), s.id).toBeLessThan(t.indexOf(carte.titre));
+      expect(t.indexOf(carte.titre), s.id).toBeLessThan(t.indexOf(TITRE_PROCHAINE_FOIS));
+      const corps = h.slice(h.search(classe('card')), h.indexOf('</article>'));
+      if (aUnDepart(carte)) expect(corps, `${s.id} : ${carte.titre}`).toContain('Démarrer');
+    }
+  });
+
+  /** Les titres d'outils de chaque temps, dans l'ordre de l'écran : la carte, puis les lignes. */
+  function titresParTemps(h: string): { maintenant: string[]; prochaineFois: string[] } {
+    const coupe = h.indexOf('id="temps-prochaine-fois"');
+    const titres = (morceau: string) =>
+      [...morceau.matchAll(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>|<li><button[^>]*><span>([^<]+)<\/span>/g)].map((m) =>
+        decoder(m[1] ?? m[2]),
+      );
+    return { maintenant: titres(h.slice(0, coupe)), prochaineFois: titres(h.slice(coupe)) };
+  }
+
+  it('chaque outil de la situation est sous exactement un titre, dans le temps que le rangement lui donne, dans l\'ordre que la situation calcule déjà', () => {
+    for (const s of SITUATIONS) {
+      const h = ecran({ situation: s.id });
+      expect(h.indexOf('id="temps-prochaine-fois"'), s.id).toBeGreaterThan(0);
+      const { maintenant, prochaineFois } = titresParTemps(h);
+      const adaptes = selectionnerOutilsPertinents(OUTILS, [s]);
+      expect(maintenant, s.id).toEqual(adaptes.filter((o) => tempsDe(o.id) === 'maintenant').map((o) => o.titre));
+      expect(prochaineFois, s.id).toEqual(adaptes.filter((o) => tempsDe(o.id) === 'prochaine-fois').map((o) => o.titre));
+    }
+  });
+
+  it('un outil sans départ ouvert seul (« substituts ») : sa carte, sans titre de temps', () => {
+    const h = ecran({ outil: 'outil-substituts' });
+    const t = texte(h);
+    expect(t).not.toContain(TITRE_MAINTENANT);
+    expect(t).not.toContain(TITRE_PROCHAINE_FOIS);
+    expect(titreCarte(h)).toBe(OUTILS.find((o) => o.id === 'outil-substituts')!.titre);
   });
 });
 

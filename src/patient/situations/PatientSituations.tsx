@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronDown, ChevronRight, Play } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import {
   SITUATIONS,
   type PilierId,
@@ -18,6 +18,7 @@ import FinEnvie from '../envie/FinEnvie';
 import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
 import { favorisAffichables } from '../favoris/favoris';
 import { useFavoris } from '../favoris/useFavoris';
+import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, rangerEnDeuxTemps, tempsDe } from '../outils/tempsOutils';
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { J_AI_TERMINE, NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
@@ -37,7 +38,11 @@ import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
 interface PatientSituationsProps {
-  /** Retour à Aujourd'hui, depuis un sous-écran (la racine de l'espace n'a pas de retour : la barre d'onglets le remplace). */
+  /**
+   * Retour à Aujourd'hui. Plus lu par cet écran depuis P16/S5 (les deux boutons « ← Accueil » et
+   * « ← Autre situation » ne font plus qu'un « ‹ Retour », qui ramène à l'écran d'où l'on vient) ;
+   * gardé dans l'interface, `PatientApp` le passe encore.
+   */
   onBack: () => void;
   /**
    * Navigation vers une autre vue de l'app patient (S7/OI11) : seul usage actuel, renvoyer
@@ -248,7 +253,6 @@ export function CarteOutil({
  * autres.
  */
 export default function PatientSituations({
-  onBack,
   onNavigate,
   onOuvrirGuideSubstituts,
   situation: selectedSituation,
@@ -303,6 +307,8 @@ export default function PatientSituations({
   };
   const ouvrirSituation = (id: string) => {
     setAccuse(null);
+    // Une autre situation repart de ses cartes de tête : le choix fait sur la précédente ne la suit pas.
+    setSelectedOutilId(null);
     onOpenSituation(id);
   };
 
@@ -402,8 +408,20 @@ export default function PatientSituations({
     const outilsAdaptes = outilDirect
       ? [outilDirect]
       : selectionnerOutilsPertinents(OUTILS, situation ? [situation] : []);
-    const displayedOutil =
-      outilsAdaptes.find((o) => o.id === selectedOutilId) ?? outilsAdaptes[0] ?? null;
+    // Deux temps (P16/S5) : « Maintenant » d'abord, « Pour la prochaine fois » ensuite, chacun dans
+    // l'ordre déjà calculé pour la situation. Le premier outil de « Maintenant » prend la carte avec
+    // « Démarrer » ; si « Maintenant » est vide, c'est le premier de « Pour la prochaine fois ».
+    // Toucher une ligne la met en carte en tête de son temps.
+    const { maintenant, prochaineFois } = rangerEnDeuxTemps(outilsAdaptes);
+    const choisi = outilsAdaptes.find((o) => o.id === selectedOutilId) ?? null;
+    const carteMaintenant =
+      choisi && tempsDe(choisi.id) === 'maintenant' ? choisi : (maintenant[0] ?? null);
+    const cartePlusTard =
+      choisi && tempsDe(choisi.id) === 'prochaine-fois'
+        ? choisi
+        : maintenant.length === 0
+          ? (prochaineFois[0] ?? null)
+          : null;
     const activeOutil = activeOutilId
       ? (outilsAdaptes.find((o) => o.id === activeOutilId) ?? null)
       : null;
@@ -411,27 +429,88 @@ export default function PatientSituations({
       ? OUTILS_INTERACTIFS[activeOutil.interactif]
       : undefined;
 
+    // Un seul « ‹ Retour » (P16/S5, planche 5) : il ramène à l'écran d'où l'on vient — la racine de Mes
+    // outils depuis une situation, l'écran d'origine depuis un outil ouvert directement (à revalider
+    // (Thibault) : le mot « Retour »).
     const backRow = (
       <div className={styles.backRow}>
-        {/* Outil direct : « précédent » ramène à l'écran d'où l'on vient (à revalider (Thibault)). */}
-        <button type="button" className="btn btn--ghost" onClick={outilDirect ? onCloseOutil : onBack}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          {outilDirect ? 'Retour' : 'Accueil'}
-        </button>
         <button
           type="button"
           className="btn btn--ghost"
           onClick={() => {
+            if (outilDirect) {
+              onCloseOutil();
+              return;
+            }
             setSelectedOutilId(null);
             setAccuse(null);
             onOtherSituation();
           }}
         >
-          <ArrowLeft size={16} aria-hidden="true" />
-          Autre situation
+          <ChevronLeft size={18} aria-hidden="true" />
+          Retour
         </button>
       </div>
     );
+
+    /**
+     * Un temps de l'écran (« Maintenant », « Pour la prochaine fois ») : son titre, la carte avec
+     * « Démarrer » s'il y en a une, puis les autres outils en lignes. Un temps vide ne montre rien, pas
+     * même son titre. Pour un outil ouvert directement, pas de titre : il est seul.
+     */
+    const blocTemps = (
+      titre: string,
+      id: string,
+      outilsDuTemps: readonly Outil[],
+      carte: Outil | null,
+      versLeHaut: boolean,
+    ) => {
+      if (outilsDuTemps.length === 0) return null;
+      const lignes = outilsDuTemps.filter((o) => o.id !== carte?.id);
+      return (
+        <section className={styles.temps} aria-labelledby={outilDirect ? undefined : id}>
+          {!outilDirect && (
+            <p className="eyebrow" id={id}>
+              {titre}
+            </p>
+          )}
+          {carte && (
+            <CarteOutil
+              outil={carte}
+              favori={estFavori(carte.id)}
+              onBasculerFavori={() => basculerFavori(carte)}
+              onDemarrer={() => ouvrirOutil(carte.id)}
+              onOuvrirGuideSubstituts={onOuvrirGuideSubstituts}
+              commentOuvert={commentOuvertPour === carte.id}
+              onBasculerComment={() => setCommentOuvertPour(commentOuvertPour === carte.id ? null : carte.id)}
+            />
+          )}
+          {/* Les autres outils du temps : une liste de titres entiers, à 14 px au moins (D10) ; en
+              choisir un le met en carte, en tête de son temps. */}
+          {lignes.length > 0 && (
+            <ul className={styles.autresListe}>
+              {lignes.map((outil) => (
+                <li key={outil.id}>
+                  <button
+                    type="button"
+                    className={styles.autreIdee}
+                    onClick={() => {
+                      setSelectedOutilId(outil.id);
+                      // La carte de « Maintenant » est en haut de l'écran ; celle de « Pour la prochaine
+                      // fois » apparaît là où l'on a touché.
+                      if (versLeHaut) window.scrollTo(0, 0);
+                    }}
+                  >
+                    <span>{outil.titre}</span>
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    };
 
     /**
      * Sortie d'un outil (P7/S11) : « J'ai terminé » (l'outil compte) ou le retour (ne compte pas).
@@ -659,53 +738,14 @@ export default function PatientSituations({
                 {accuseOutil(accuseIci)}
               </p>
             )}
-            {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
-            <p className={styles.intro}>Voici ce qui peut vous aider dans cette situation.</p>
           </>
         )}
 
-        {/* Planche 7-A : « Démarrer » sous le titre, dans le premier écran ; le principe, puis « Comment
-            faire ⌄ » replié. L'ordre des outils ne change pas (D7 reste au backlog). */}
-        {displayedOutil && (
-          <CarteOutil
-            outil={displayedOutil}
-            favori={estFavori(displayedOutil.id)}
-            onBasculerFavori={() => basculerFavori(displayedOutil)}
-            onDemarrer={() => ouvrirOutil(displayedOutil.id)}
-            onOuvrirGuideSubstituts={onOuvrirGuideSubstituts}
-            commentOuvert={commentOuvertPour === displayedOutil.id}
-            onBasculerComment={() =>
-              setCommentOuvertPour(commentOuvertPour === displayedOutil.id ? null : displayedOutil.id)
-            }
-          />
-        )}
-
-        {/* Les autres idées : une liste de titres entiers, à 14 px au moins (D10) ; en choisir une la
-            met en tête, et on remonte à elle. */}
-        {outilsAdaptes.length > 1 && (
-          <div className={styles.autresIdees}>
-            <span className="eyebrow">Autres idées pour cette situation</span>
-            <ul className={styles.autresListe}>
-              {outilsAdaptes
-                .filter((outil) => outil.id !== displayedOutil?.id)
-                .map((outil) => (
-                  <li key={outil.id}>
-                    <button
-                      type="button"
-                      className={styles.autreIdee}
-                      onClick={() => {
-                        setSelectedOutilId(outil.id);
-                        window.scrollTo(0, 0);
-                      }}
-                    >
-                      <span>{outil.titre}</span>
-                      <ChevronRight size={18} aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        )}
+        {/* Planche 5 (P16/S5) : « Maintenant » d'abord — la carte avec « Démarrer » sous le titre, le
+            principe, puis « Comment faire ⌄ » replié, les autres en lignes — puis « Pour la prochaine
+            fois » en lignes. Plus de phrase d'introduction : les deux titres la remplacent. */}
+        {blocTemps(TITRE_MAINTENANT, 'temps-maintenant', maintenant, carteMaintenant, true)}
+        {blocTemps(TITRE_PROCHAINE_FOIS, 'temps-prochaine-fois', prochaineFois, cartePlusTard, false)}
       </div>
     );
   }

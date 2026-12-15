@@ -807,8 +807,10 @@
   outline-offset: 2px;
 }
 
-/* Les autres idées : une liste verticale de titres entiers, à 14 px au moins (D10). */
-.autresIdees {
+/* Un temps de l'écran d'une situation (P16/S5) : « Maintenant », puis « Pour la prochaine fois » — son
+   titre, sa carte s'il y en a une, ses lignes. Les autres idées sont une liste verticale de titres
+   entiers, à 14 px au moins (D10). */
+.temps {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
