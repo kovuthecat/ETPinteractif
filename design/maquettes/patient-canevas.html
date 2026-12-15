@@ -122,6 +122,8 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   --soleil: var(--nav);
   --soleil-ink: #ffffff;
   --pousse: oklch(58% 0.09 145);
+  --pierre: oklch(86% 0.018 75);
+  --pierre-2: oklch(79% 0.02 70);
 }
 .tel.neuf.sombre {
   --bg: oklch(20% 0.012 60);
@@ -135,14 +137,15 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   --vigilance-strong: oklch(84% 0.1 80);
   --btn-ink: oklch(20% 0.012 60);
   --soleil-ink: oklch(20% 0.012 60);
-  --pousse: oklch(76% 0.1 145);
+  --pousse: oklch(74% 0.1 145);
+  --pierre: oklch(40% 0.02 70);
+  --pierre-2: oklch(34% 0.018 70);
   --shadow-1: none;
 }
 .neuf .entete { position: relative; margin: -16px -16px 0; height: 118px; flex: none; overflow: hidden; }
 .neuf .entete svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .neuf .entete .nom { position: absolute; left: 16px; bottom: 10px; font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--text); }
 .neuf .entete .jour { position: absolute; left: 16px; top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
-.neuf .entete::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to bottom, transparent, var(--bg)); }
 .neuf .entete .nom, .neuf .entete .jour, .neuf .entete .rond-btn { z-index: 1; }
 .calme .rond-btn, .calme .pilule { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 .calme .souffle { background: var(--nav-soft); border: 2px solid var(--nav); color: var(--text); text-shadow: none; }
@@ -178,19 +181,14 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
     <linearGradient id="g-aube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(40% 0.08 240)"/><stop offset="0.6" stop-color="oklch(58% 0.09 215)"/><stop offset="1" stop-color="oklch(80% 0.09 80)"/></linearGradient>
   </defs>
   <symbol id="pay-jour" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
-    <rect width="360" height="120" fill="oklch(95% 0.03 85)"/>
-    <circle cx="292" cy="38" r="19" fill="oklch(84% 0.1 82)"/>
-    <path d="M0 74 Q70 40 150 66 T360 52 V120 H0Z" fill="oklch(86% 0.05 145)"/>
-    <path d="M0 94 Q110 60 210 88 T360 80 V120 H0Z" fill="oklch(76% 0.07 145)"/>
-    <path d="M150 120 Q180 96 232 90 Q262 88 270 80" fill="none" stroke="oklch(97% 0.015 75)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <ellipse cx="206" cy="102" rx="34" ry="10" fill="var(--pierre-2)"/><ellipse cx="258" cy="80" rx="27" ry="8.5" fill="var(--pierre)"/><ellipse cx="302" cy="60" rx="21" ry="7" fill="var(--pierre-2)"/>
+    <circle cx="332" cy="44" r="3" fill="var(--pierre)"/><circle cx="346" cy="36" r="2.2" fill="var(--pierre)"/>
+    <g transform="translate(302 55) scale(1.15)"><path d="M0 0 V-22" stroke="var(--pousse)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M0 -10 q-13 -11 -18 2 q11 7 18 -2z" fill="var(--pousse)"/><path d="M0 -18 q13 -13 20 0 q-11 9 -20 0z" fill="var(--pousse)"/></g>
   </symbol>
   <symbol id="pay-nuit" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
-    <rect width="360" height="120" fill="oklch(27% 0.02 60)"/>
-    <circle cx="292" cy="38" r="14" fill="oklch(90% 0.04 90)"/>
-    <circle cx="60" cy="24" r="1.6" fill="oklch(90% 0.04 90)"/><circle cx="130" cy="40" r="1.3" fill="oklch(90% 0.04 90)"/><circle cx="210" cy="18" r="1.5" fill="oklch(90% 0.04 90)"/>
-    <path d="M0 74 Q70 40 150 66 T360 52 V120 H0Z" fill="oklch(34% 0.035 145)"/>
-    <path d="M0 94 Q110 60 210 88 T360 80 V120 H0Z" fill="oklch(29% 0.03 145)"/>
-    <path d="M150 120 Q180 96 232 90 Q262 88 270 80" fill="none" stroke="oklch(60% 0.02 75)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <ellipse cx="206" cy="102" rx="34" ry="10" fill="var(--pierre-2)"/><ellipse cx="258" cy="80" rx="27" ry="8.5" fill="var(--pierre)"/><ellipse cx="302" cy="60" rx="21" ry="7" fill="var(--pierre-2)"/>
+    <circle cx="332" cy="44" r="3" fill="var(--pierre)"/><circle cx="346" cy="36" r="2.2" fill="var(--pierre)"/>
+    <g transform="translate(302 55) scale(1.15)"><path d="M0 0 V-22" stroke="var(--pousse)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M0 -10 q-13 -11 -18 2 q11 7 18 -2z" fill="var(--pousse)"/><path d="M0 -18 q13 -13 20 0 q-11 9 -20 0z" fill="var(--pousse)"/></g>
   </symbol>
   <symbol id="mer" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
     <rect width="360" height="640" fill="url(#g-ciel)"/>
@@ -261,7 +259,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
     <div class="cadre">
       <ul>
         <li>Esthétique actuelle : le papier chaud, les titres à empattements, les cartes blanches, le bleu de navigation. La palette bleutée du premier tour est abandonnée.</li>
-        <li>Il reste trois questions ouvertes : le bandeau (planche 1), les dessins en mode sombre et l'ambre (planche 8). Chaque planche se termine par « Bon pour le plan » ou « À reprendre ».</li>
+        <li>Le bandeau est choisi : le chemin de pierres. Il reste deux questions ouvertes, planche 8 : les dessins en mode sombre et l'ambre. Chaque planche se termine par « Bon pour le plan » ou « À reprendre ».</li>
         <li>Les mots nouveaux restent provisoires : ils passeront par la relecture de contenu avant d'être codés.</li>
         <li>Les écrans « actuel » sont redessinés d'après l'app ouverte le 15 décembre, ramenés à 360 × 640. Les dessins sont fixes.</li>
       </ul>
@@ -272,7 +270,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="1. Aujourd'hui, une chose à la fois">
     <div class="planche-tete"><span class="num">Planche 1</span><h2>Aujourd'hui, une chose à la fois</h2>
       <p class="contrainte">Aujourd'hui peut empiler une dizaine de blocs de même poids. La proposition montre une seule carte, celle du moment, et range le reste sous une ligne.</p></div>
-    <p class="avis"><b>Décidé le 15 décembre :</b> organisation retenue (une carte du moment, le reste sous « Ensuite »), dans l'esthétique actuelle. Le bandeau en image est gardé, à juger ici dans cette esthétique.</p>
+    <p class="avis"><b>Décidé le 15 décembre :</b> organisation retenue (une carte du moment, le reste sous « Ensuite »), dans l'esthétique actuelle. Le bandeau est le chemin de pierres (trois pierres et la pousse de l'icône, sur le papier nu), choisi parmi cinq pistes ; le même dessin ouvre Mon parcours.</p>
     <div class="variantes">
       <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div data-ecran="accueil-actuel"></div><div data-ecran="onglets-actuel" data-actif="0"></div></div>
@@ -280,15 +278,6 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
       <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div data-ecran="accueil-neuf"></div><div data-ecran="onglets-neuf" data-actif="0"></div></div>
         <p class="note"><b>Ce que ça change :</b> l'écran tient sans défiler. La carte du moment suit l'ordre de priorité déjà codé (objectif, suivi, compagnon…). <b>Revers :</b> la victoire, le point du jour et la question se voient moins ; « J'ai une envie de fumer » quitte l'accueil pour la barre du bas (planche 2).</p></label>
-    </div>
-    <div class="sous-question" data-question="Bandeau d'Aujourd'hui">
-      <h3>Le bandeau en image, tel que dessiné ?</h3>
-      <p>Un paysage en aplats doux, aux couleurs de l'app (vert « confort », ambre du soleil, papier chaud), qui se fond dans la page. Le nom reste écrit à l'encre, comme aujourd'hui.</p>
-      <div class="variantes">
-        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Un paysage fixe, le même toute la journée" checked>Un paysage fixe</span><span class="reco">Recommandé</span><p class="note">Comme dessiné. Simple, et l'accueil se reconnaît. Revers : toujours la même image.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Un paysage qui suit l'heure (matin, journée, soir, nuit)">Un paysage qui suit l'heure</span><p class="note">Quatre versions du même dessin (la version de nuit est sur la planche 8). Revers : quatre dessins à faire et à juger.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Pas de bandeau : le titre seul, comme aujourd'hui">Pas de bandeau</span><p class="note">L'écran gagne 100 px pour la carte du moment. Revers : l'accueil reste sans image.</p></label>
-      </div>
     </div>
     <div class="variantes" data-question="Verdict">
       <label class="variante texte"><span class="choix"><input type="radio" name="v1" value="Bon pour le plan" checked>Bon pour le plan</span></label>
@@ -494,7 +483,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
         <p class="note">Tout est là, dans un ordre réglé au plan P12. Revers : six systèmes de progression se suivent sans lien visible entre eux.</p></label>
       <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran coupe">
-          <div class="entete" style="height:104px"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="nom" style="font-style:normal;font-size:23px">Mon parcours</span><span class="rond-btn" style="position:absolute;right:12px;top:10px;font-size:17px" title="Mon profil, Mes données, À propos">⚙</span></div>
+          <div class="entete" style="height:104px"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="nom" style="font-size:20px">Mon parcours</span><span class="rond-btn" style="position:absolute;left:12px;top:8px;font-size:17px" title="Mon profil, Mes données, À propos">⚙</span></div>
           <div class="chemin">
             <div class="pierre ici carte"><b>Choisir mon objectif</b><span class="doux">Je prépare, je diminue, ou j'ai arrêté.</span><span class="lien">Répondre ›</span></div>
             <div class="pierre carte"><b>Mon carnet de suivi</b><span class="doux">Aucune cigarette notée ces 7 derniers jours.</span><div style="display:flex;justify-content:space-between;align-items:center"><span class="btn" style="min-height:40px">+ Noter</span><span class="lien">Voir mon carnet ›</span></div></div>

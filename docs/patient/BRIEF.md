@@ -605,11 +605,14 @@ le verdict de chaque planche, le bandeau (fixe, selon l'heure, ou aucun), les de
 l'ambre de « Noter une cigarette ». Les mots nouveaux sont provisoires (aucun n'est passé en G1), le
 rangement des outils en deux temps est un choix de contenu à faire ; rien n'est codé.
 
-Maquette du bandeau d'Aujourd'hui (2026-12-15, **choix de Thibault en attente**) :
+Maquette du bandeau d'Aujourd'hui (2026-12-15) :
 https://claude.ai/artifact/KcQxuc28GmvRKp8PfbyMzK · source `design/maquettes/bandeau-accueil.html`.
-Le paysage de collines du deuxième tour est écarté par Thibault. Cinq pistes, en clair et en sombre :
-le chemin de pierres (recommandé), l'horizon au trait, le compagnon, le ciel du moment, le nom seul
-en grand.
+Le paysage de collines du deuxième tour est écarté par Thibault. Cinq pistes, en clair et en sombre.
+**Choix de Thibault (2026-12-15), sans remarque : A, le chemin de pierres** — trois pierres et la
+pousse de l'icône, sur le papier nu, image fixe ; le même dessin ouvre Mon parcours. Reporté dans la
+maquette principale (republiée) ; l'esquisse reste à redessiner proprement au moment de coder. Restent
+en attente, dans la maquette principale : le verdict de chaque planche, les dessins en mode sombre,
+l'ambre de « Noter une cigarette ».
 
 ## Points ouverts
 
