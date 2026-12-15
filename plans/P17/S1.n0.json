@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P17/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "1d5280d06b35cfd05d08aa5588d46e77e485b298264ca2394499f465f8d61e0d",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-15-rapport-openevidence-app-patient-craintes-liste.md",
+    "docs/evidence-tabac/2026-12-15-rapport-openevidence-app-patient-craintes-reponses.md",
+    "docs/evidence-tabac/2026-12-15-rapport-openevidence-app-patient-motivations-guidees.md"
+  ],
+  "date": "2026-12-15T14:20:41.830Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 12900
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 12695
+    }
+  ]
+}
