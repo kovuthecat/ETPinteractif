@@ -36,6 +36,21 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P16 — refonte de l'enveloppe de l'app patient (clos 2026-12-15 · `plans/P16/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P16) ; jugements au téléphone → `docs/patient/VALIDATION.md`
 
+## Plan P17 — « Mes motivations » guidé et « Je dépasse mes craintes » (`plans/P17/index.md`)
+- T-P17-01 — Trois prompts OpenEvidence, craintes et motivations guidées · → plans/P17/S1.md
+- T-P17-02 — Trois requêtes posées, rapports bruts au dépôt · → plans/P17/S1.md
+- T-P17-03 — Doc d'autorité « Je dépasse mes craintes » (G1) · → plans/P17/S2.md
+- T-P17-04 — Doc d'autorité « Mes motivations » guidé et premiers pas (G1) · → plans/P17/S3.md
+- T-P17-05 — Maquette des deux modules, carte « Mes raisons », premiers pas · → plans/P17/S4.md
+- T-P17-06 — Motivations : essentielles et précisions, ancienne forme relue · → plans/P17/S5.md
+- T-P17-07 — Motivations en parcours guidé, carte « Mes raisons » · → plans/P17/S5.md
+- T-P17-08 — Craintes : contenu validé et données sur l'appareil · → plans/P17/S6.md
+- T-P17-09 — Module « Je dépasse mes craintes », écrans · → plans/P17/S6.md
+- T-P17-10 — Motivations et craintes parmi les premiers pas · → plans/P17/S7.md
+- T-P17-11 — Carte « Mes raisons » à l'envie, entrées dans Outils · → plans/P17/S7.md
+- T-P17-12 — Passe d'ensemble · → plans/P17/S8.md
+- T-P17-13 — Documents à jour, jugements consignés · → plans/P17/S8.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
