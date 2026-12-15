@@ -5,6 +5,8 @@ import { surChangementDonnees } from '../lib/storage';
 import envieStyles from '../envie/envie.module.css';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import {
+  cocher,
+  decocher,
   ecrireMotivations,
   lireMotivations,
   relances,
@@ -13,8 +15,10 @@ import {
 import styles from './MesMotivations.module.css';
 
 interface MesMotivationsProps {
-  /** Retour à Mes outils (« précédent »). */
+  /** Retour à Mes outils (« précédent »), ou à la carte « Mes raisons » depuis le parcours. */
   onBack: () => void;
+  /** Libellé du bouton de retour ; « Mes outils » par défaut. */
+  libelleRetour?: string;
 }
 
 /** Mention d'un curseur pas encore réglé (planche 6-A, mot de la maquette). */
@@ -47,9 +51,11 @@ const ECHELLES: EchelleDef[] = [
 /**
  * « Mes motivations » : raisons d'arrêter (graines à cocher + raisons libres) et deux échelles
  * 0-10 (importance, confiance) avec leurs relances. Gardé sur l'appareil, relu à chaque
- * changement global des données (effacement, restauration).
+ * changement global des données (effacement, restauration). Depuis P17/S5, c'est la vue
+ * « Modifier » du parcours guidé (`ParcoursMotivations`) : décocher une raison la retire de
+ * l'essentiel et garde ce qui en a été écrit (`decocher`).
  */
-export default function MesMotivations({ onBack }: MesMotivationsProps) {
+export default function MesMotivations({ onBack, libelleRetour = 'Mes outils' }: MesMotivationsProps) {
   const [etat, setEtat] = useState<Motivations>(() => lireMotivations());
   const [nouvelle, setNouvelle] = useState('');
 
@@ -66,21 +72,18 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
   const libres = etat.raisons.filter((r) => !MOTIVATION_SEED.includes(r));
 
   function basculerGraine(graine: string) {
-    maj((m) => ({
-      ...m,
-      raisons: m.raisons.includes(graine) ? m.raisons.filter((r) => r !== graine) : [...m.raisons, graine],
-    }));
+    maj((m) => (m.raisons.includes(graine) ? decocher(m, graine) : cocher(m, graine)));
   }
 
   function ajouterLibre() {
     const texte = nouvelle.trim();
     if (!texte) return;
-    if (!etat.raisons.includes(texte)) maj((m) => ({ ...m, raisons: [...m.raisons, texte] }));
+    maj((m) => cocher(m, texte));
     setNouvelle('');
   }
 
   function retirerLibre(raison: string) {
-    maj((m) => ({ ...m, raisons: m.raisons.filter((r) => r !== raison) }));
+    maj((m) => decocher(m, raison));
   }
 
   return (
@@ -88,7 +91,7 @@ export default function MesMotivations({ onBack }: MesMotivationsProps) {
       <div className={styles.backRow}>
         <button type="button" className="btn btn--ghost" onClick={onBack}>
           <ArrowLeft size={16} aria-hidden="true" />
-          Mes outils
+          {libelleRetour}
         </button>
       </div>
 

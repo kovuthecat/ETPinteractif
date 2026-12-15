@@ -162,6 +162,226 @@
   display: none;
 }
 
+/* --- Parcours guidé (P17/S5 ; maquette P17/S4, planche 1) --- */
+
+/* Titre d'un temps : « Ce qui compte pour vous », « Avec vos mots », « Le plus important ». */
+.tempsTitre {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.consigne {
+  margin: 0;
+  font-size: 17px;
+}
+
+.questionTemps {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.doux {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.puce {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+  font: 700 15px 'Work Sans', sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.pucePleine {
+  background: var(--color-nav);
+  color: #fff;
+}
+
+.puce:focus-visible,
+.lien:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* Les pistes d'un domaine ouvert, dans un cadre blanc. */
+.pistes {
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* Une suggestion cochée devient un champ, retouchable avant d'être gardée. */
+.champRetouche {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--color-nav);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+.pied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 4px;
+}
+
+.lien {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* La raison que l'on précise, rappelée telle quelle. */
+.raisonRappel {
+  padding: 14px 16px;
+}
+
+.citation {
+  margin: 0;
+  font-family: 'Source Serif 4', serif;
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aides {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.exemple {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-text-soft);
+}
+
+/* Accusé quand une quatrième raison est touchée. */
+.accuse {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-vigilance-soft);
+  color: oklch(40% 0.11 70);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.aidesPreuves {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* --- La carte « Mes raisons » : tout se lit, rien n'est coupé (pas d'ellipse, pas de ligne
+   limitée) ; un mot long passe à la ligne. --- */
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.carteTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.carteTitre {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.carteTete .lien {
+  align-self: auto;
+}
+
+.enTete {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enTete li {
+  position: relative;
+  padding-left: 20px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.enTete li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 11px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-confort);
+}
+
+.autres {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+}
+
 /* Mêmes marges que les autres écrans de Mes outils (D45). */
 @media (max-width: 480px) {
   .screen {
