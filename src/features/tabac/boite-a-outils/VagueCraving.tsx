@@ -137,6 +137,11 @@ interface VagueCravingProps {
    * Absente (consultation) : rendu d'avant, inchangé (`renduConsultation.test.tsx`).
    */
   formeApp?: boolean;
+  /**
+   * Fin du décompte (P16/S2) : appelé une fois chaque fois que l'exercice arrive au bout — l'app y
+   * fait passer « J'ai terminé » au plein. Absent (consultation) : rien ne change.
+   */
+  onFin?: () => void;
 }
 
 /**
@@ -145,7 +150,7 @@ interface VagueCravingProps {
  * minuteur d'exercice, 4D, animation de respiration, fiche « Ma carte anti-envie ».
  * Textes : L4 §C (G1 du 2026-12-12), le même dans l'app et en consultation.
  */
-export default function VagueCraving({ onBack, formeApp = false }: VagueCravingProps) {
+export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueCravingProps) {
   const [phase, setPhase] = useState<Phase>(formeApp ? 'active' : 'idle');
   const [timeLeft, setTimeLeft] = useState(DUREE_EXERCICE);
   // Un seul D actif à la fois : l'activer superpose son contenu sur la vague ;
@@ -174,6 +179,13 @@ export default function VagueCraving({ onBack, formeApp = false }: VagueCravingP
   useEffect(() => {
     if (formeApp && phase === 'done') recommencerRef.current?.focus();
   }, [formeApp, phase]);
+
+  // La fin du décompte, signalée à qui la demande (l'app) ; sans `onFin`, cet effet ne fait rien.
+  const onFinRef = useRef(onFin);
+  onFinRef.current = onFin;
+  useEffect(() => {
+    if (phase === 'done') onFinRef.current?.();
+  }, [phase]);
 
   function scheduleTick() {
     intervalRef.current = window.setInterval(() => {

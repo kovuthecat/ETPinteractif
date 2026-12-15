@@ -10,6 +10,7 @@ import RespirationGuidee from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
+import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
 import EnteteEnvie from '../envie/EnteteEnvie';
@@ -71,6 +72,18 @@ const PILIER_ORDER: PilierId[] = ['physique', 'psychologique', 'comportementale'
 
 /** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
 export { PIED_OUTIL, RETOUR_OUTIL } from './CadreOutil';
+
+/**
+ * Les outils dont l'exercice signale sa fin (P16/S2, liste fermée) : à cette fin, « J'ai terminé »
+ * passe de la pastille au bouton plein. Les 4D et le minuteur de Bouger et de Surfer (`onFin`),
+ * Regarder hors envie (`surFin`) — pendant une envie, sa fin vaut déjà « J'ai terminé ». Respirer
+ * suit en S7 (il vit encore dans sa propre fenêtre). Les autres outils n'ont pas de fin définie : la
+ * pastille reste discrète jusqu'au bout.
+ */
+export function signaleSaFin(outil: Outil, envie: boolean): boolean {
+  if (outil.id === 'outil-regarder') return !envie;
+  return outil.interactif === 'vague4d' || outil.interactif === 'bouger' || outil.interactif === 'surfer';
+}
 
 // à revalider (Thibault) : libellé du renvoi de la carte « Traiter le manque — les substituts » (D39).
 export const VOIR_GUIDE_SUBSTITUTS = 'Voir le guide des substituts';
@@ -309,12 +322,18 @@ export default function PatientSituations({
   // « Regarder » (P15/S8) : l'animation ouverte, ou `null` pour l'écran de choix — même raison, même
   // durée de vie que `jeuJouer` (L3-regarder, Forme arrêtée, planche 1).
   const [animRegarder, setAnimRegarder] = useState<string | null>(null);
-  // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu et l'animation ouverts partent avec lui.
+  // Fin de l'exercice atteinte (P16/S2) : l'identifiant de l'outil dont l'exercice a signalé sa fin,
+  // ou `null`. Vaut pour cet outil seul : un autre outil ouvert repart de la pastille. État d'écran,
+  // jamais enregistré.
+  const [finPour, setFinPour] = useState<string | null>(null);
+  // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu, l'animation ouverts
+  // et la fin atteinte partent avec lui.
   useEffect(() => {
     if (activeOutilId === null) {
       setNomme(null);
       setJeuJouer(null);
       setAnimRegarder(null);
+      setFinPour(null);
     }
   }, [activeOutilId]);
 
@@ -426,6 +445,7 @@ export default function PatientSituations({
       setNomme(null);
       setJeuJouer(null);
       setAnimRegarder(null);
+      setFinPour(null);
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: selectedSituation } : null);
         setSorties((n) => n + 1);
@@ -456,12 +476,17 @@ export default function PatientSituations({
         onBasculerFavori={() => basculerFavori(outil)}
         onRetour={retour}
         onTerminer={() => sortir(true)}
-        finAtteinte={false}
+        finAtteinte={finPour === outil.id}
         zoneFavoris={zoneFavoris}
       >
         {contenu}
       </CadreOutil>
     );
+    // Rappel de fin passé à l'exercice (P16/S2) : seulement pour un outil de la liste fermée
+    // (`signaleSaFin`) ; pour les autres, aucun rappel, la pastille reste discrète.
+    const idOuvert = activeOutil?.id ?? null;
+    const signalerFin =
+      activeOutil && idOuvert !== null && signaleSaFin(activeOutil, envie) ? () => setFinPour(idOuvert) : undefined;
 
     // Outil actif (S1/RP1, parité consultation) : l'outil REMPLACE la vue de la situation
     // (early return), au lieu de se monter sous la liste — sinon il finissait hors écran et
@@ -533,7 +558,7 @@ export default function PatientSituations({
     }
 
     if (activeOutil && activeOutil.interactif === 'vague4d') {
-      return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp />);
+      return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp onFin={signalerFin} />);
     }
 
     // « Jouer » (P13/S6) : réservé à l'app, absent du registre partagé — câblé ici. Le jeu ouvert est
@@ -544,17 +569,40 @@ export default function PatientSituations({
 
     // « Regarder » (P15/S8) : réservé à l'app, absent du registre partagé — câblé ici, à côté de
     // « Jouer ». `enEnvie` est l'état que `sortir` lit déjà : c'est le seul lien avec le parcours envie.
-    // Pendant une envie, la fin de la séquence vaut « J'ai terminé » (Forme arrêtée, planche 5).
+    // Pendant une envie, la fin de la séquence vaut « J'ai terminé » (Forme arrêtée, planche 5) ; hors
+    // envie, elle rend « J'ai terminé » plein (`surFin`, P16/S2).
     if (activeOutil && activeOutil.id === 'outil-regarder') {
       return cadreOutil(
         activeOutil,
-        <Regarder animation={animRegarder} onAnimation={setAnimRegarder} enEnvie={envie} surTermine={() => sortir(true)} />,
+        <Regarder
+          animation={animRegarder}
+          onAnimation={setAnimRegarder}
+          enEnvie={envie}
+          surTermine={() => sortir(true)}
+          surFin={signalerFin}
+        />,
+      );
+    }
+
+    // « Bouger » : le minuteur partagé, câblé ici (et non par le registre) pour lui passer `onFin`.
+    if (activeOutil && activeOutil.interactif === 'bouger') {
+      return cadreOutil(
+        activeOutil,
+        <MinuteurGuide
+          outil={activeOutil}
+          store={patientStore}
+          contexte={{ situationsActives: situation ? [situation] : [] }}
+          onClose={fermer}
+          formeApp
+          onFin={signalerFin}
+        />,
       );
     }
 
     // « Surfer sur l'envie » (planche 6-A) : nommer d'abord, puis le minuteur partagé, inchangé,
     // avec le mot rappelé au-dessus de lui. Le mot vit le temps de l'outil, jamais enregistré.
-    if (activeOutil && activeOutil.interactif === 'surfer' && ActiveOutilComponent) {
+    // Câblé ici (et non par le registre) pour passer `onFin` au minuteur.
+    if (activeOutil && activeOutil.interactif === 'surfer') {
       const motNomme = nomme?.outil === activeOutil.id ? nomme : null;
       return cadreOutil(
         activeOutil,
@@ -571,12 +619,13 @@ export default function PatientSituations({
                 {RAPPEL_MOT} <strong>{motNomme.mot}</strong>
               </p>
             )}
-            <ActiveOutilComponent
+            <MinuteurGuide
               outil={activeOutil}
               store={patientStore}
               contexte={{ situationsActives: situation ? [situation] : [] }}
               onClose={fermer}
               formeApp
+              onFin={signalerFin}
             />
           </>
         ),

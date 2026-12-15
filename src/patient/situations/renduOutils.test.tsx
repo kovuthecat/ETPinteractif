@@ -25,7 +25,8 @@ import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
-import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil } from './PatientSituations';
+import PatientSituations, { CarteOutil, PIED_OUTIL, RETOUR_OUTIL, accuseOutil, signaleSaFin } from './PatientSituations';
+import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import FinEnvie from '../envie/FinEnvie';
@@ -1178,6 +1179,73 @@ describe('« Regarder » entre dans Mes outils (P15/S8, T1)', () => {
     expect(pas.gestes).toEqual([{ type: 'outil', outilId: REGARDER.id, horsEnvie: false }]);
     for (const envie of [false, true]) {
       expect(sortirOutil({ outilId: REGARDER.id, termine: false, envie, avant: 6 }).gestes, `envie=${envie}`).toEqual([]);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P16/S2 · T2 — « J'ai terminé » discret, plein à la fin de l'exercice
+// ---------------------------------------------------------------------------------------
+
+describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () => {
+  const REGARDER = OUTILS.find((o) => o.id === 'outil-regarder')!;
+  const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
+  const QUATRE = [VAGUE, outilPar('bouger'), outilPar('surfer'), REGARDER];
+
+  it('liste fermée : les 4D, Bouger, Surfer et Regarder hors envie signalent leur fin ; Respirer et les onze autres, non', () => {
+    expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(QUATRE.map((o) => o.id).sort());
+    const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER);
+    expect(autres).toHaveLength(11);
+    for (const o of [RESPIRER, ...autres]) {
+      for (const envie of [false, true]) expect(signaleSaFin(o, envie), `${o.id} envie=${envie}`).toBe(false);
+    }
+  });
+
+  it('Regarder pendant une envie : sa fin vaut déjà « J\'ai terminé » (inchangé) — aucun rappel de fin en plus', () => {
+    expect(signaleSaFin(REGARDER, true)).toBe(false);
+    for (const o of QUATRE.filter((x) => x !== REGARDER)) expect(signaleSaFin(o, true), o.id).toBe(true);
+  });
+
+  it('pour chacun des quatre, à l\'ouverture : la pastille, sans la phrase du pied', () => {
+    for (const o of QUATRE) {
+      for (const envie of [false, true]) {
+        const h = ecran({ outil: o.id, envie });
+        const pied = h.slice(h.search(classe('piedOutil')));
+        expect(pied, `${o.id} envie=${envie}`).toMatch(/<button type="button" class="btn btn--ghost _pastille_[0-9a-f]+"/);
+        expect(texte(h), `${o.id} envie=${envie}`).not.toContain(PIED_OUTIL);
+      }
+    }
+  });
+
+  it('pour chacun des quatre, après la fin : le bouton plein et la phrase du pied', () => {
+    for (const o of QUATRE) {
+      const h = cadre(true, o);
+      const pied = h.slice(h.search(classe('piedOutil')));
+      expect(pied, o.id).toMatch(/<button type="button" class="btn btn--primary _termine_[0-9a-f]+"/);
+      expect(texte(pied), o.id).toContain(PIED_OUTIL);
+      expect(h, o.id).toMatch(classe('cadreFin'));
+    }
+  });
+
+  it('un outil hors liste garde la pastille : rien ne lui fait atteindre la fin', () => {
+    expect(signaleSaFin(PLACE_NETTE, false)).toBe(false);
+    const h = ecran({ outil: PLACE_NETTE.id });
+    expect(h).toMatch(classe('pastille'));
+    expect(h).not.toMatch(classe('cadreFin'));
+    expect(texte(h)).not.toContain(PIED_OUTIL);
+  });
+
+  it('les deux composants partagés acceptent `onFin` sans changer leur rendu, dans l\'app comme en consultation', () => {
+    const fin = () => {};
+    for (const formeApp of [false, true]) {
+      expect(renderToStaticMarkup(createElement(VagueCraving, { onBack: rien, formeApp, onFin: fin })), `4D formeApp=${formeApp}`).toBe(
+        renderToStaticMarkup(createElement(VagueCraving, { onBack: rien, formeApp })),
+      );
+      for (const cle of ['bouger', 'surfer'] as const) {
+        expect(rendre(MinuteurGuide, outilPar(cle), formeApp, {}, { onFin: fin }), `${cle} formeApp=${formeApp}`).toBe(
+          rendre(MinuteurGuide, outilPar(cle), formeApp),
+        );
+      }
     }
   });
 });

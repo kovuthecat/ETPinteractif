@@ -37,7 +37,18 @@ function etapeCourante(etapes: EtapeMinuteur[] | undefined, elapsedSec: number):
  * horloge mm:ss, phases idle/active/done) sans modifier ce fichier. Aucune persistance : le
  * `store` injecté n'est pas utilisé ici (rien à mémoriser d'une session à l'autre).
  */
-export default function MinuteurGuide({ outil, onClose, formeApp = false }: OutilInteractifProps) {
+export default function MinuteurGuide({
+  outil,
+  onClose,
+  formeApp = false,
+  onFin,
+}: OutilInteractifProps & {
+  /**
+   * Fin du minuteur (P16/S2) : appelé une fois chaque fois que le décompte arrive au bout — l'app y
+   * fait passer « J'ai terminé » au plein. Absent (consultation, registre) : rien ne change.
+   */
+  onFin?: () => void;
+}) {
   const def = isMinuteurOutilId(outil.interactif) ? MINUTEURS[outil.interactif] : undefined;
   const dureeSec = def?.dureeSec ?? 0;
   // Forme de l'app (P11/S11, planche 3-A) : « Surfer sur l'envie » n'a qu'un départ — le « Commencer »
@@ -63,6 +74,13 @@ export default function MinuteurGuide({ outil, onClose, formeApp = false }: Outi
     };
     // Montage seulement : `formeApp` ne change pas pendant la vie de l'outil.
   }, []);
+
+  // La fin du décompte, signalée à qui la demande (l'app) ; sans `onFin`, cet effet ne fait rien.
+  const onFinRef = useRef(onFin);
+  onFinRef.current = onFin;
+  useEffect(() => {
+    if (phase === 'done') onFinRef.current?.();
+  }, [phase]);
 
   function scheduleTick() {
     intervalRef.current = window.setInterval(() => {
