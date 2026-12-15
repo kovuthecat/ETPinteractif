@@ -4,6 +4,28 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P16 — la refonte de l'enveloppe, vue d'ensemble (passe S9, 2026-12-15)
+
+À juger **au téléphone, à 360 × 640** : aucune session du plan n'a eu de navigateur, rien n'a été vu à l'écran. Ce bloc garde ce que les quatre arrêts n'ont pas tranché (les jugements des sessions S2, S4, S5 et S6 n'avaient pas été reportés ici), puis les mots à revalider, puis ce qui ne se juge que sur l'appareil. Les blocs « P16/S1 », « P16/S7 » et « P16/S8 » ci-dessous gardent les leurs. Décision : `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`.
+
+- [ ] **L'outil en plein écran** — « J'ai terminé » en pastille discrète : se trouve-t-elle sans gêner ? Un outil où l'on écrit (« Mes plans SI… ALORS… ») en plein écran, champ et pastille ensemble : se saisit-il au pouce ? Les onze outils sans fin définie gardent la pastille discrète jusqu'au bout : acceptable, ou faut-il le bouton plein d'emblée pour eux ?
+- [ ] **« Regarder » en plein écran** — la scène garde sa limite de hauteur d'avant (`max-height: calc(100dvh - 260px)`, `regarder.module.css`) : elle ne remplit pas encore les 640 px de la maquette. Assez grande, ou à agrandir ?
+- [ ] **Outils, la racine** — « Qu'est-ce qui se passe ? » et les sept phrases avec leur icône : se lisent-elles d'un coup d'œil ? Déplier ses situations sur place (plutôt qu'ouvrir un écran) convient-il ? Les sept icônes disent-elles leur phrase ?
+- [ ] **Une situation, « Maintenant » puis « Pour la prochaine fois »** — la phrase d'introduction d'avant a disparu (« Voici ce qui peut vous aider… ») : manque-t-elle ? Une situation où « Maintenant » est longue (« Envie irrépressible », sept outils) : la liste reste-t-elle parcourable ? Sur Stress, Respirer en tête et « Mes plans SI… ALORS… » en bas : le bon ordre ?
+- [ ] **Mon parcours en chemin** — le trait, les pierres et leur respiration à 360 px ; la pierre claire (prochain pas) et les pierres vertes (fait) se comprennent-elles sans explication ? Le compagnon, figure principale de sa pierre : assez présent ? « Ce que j'ai fait » regroupe-t-il les bons blocs (premiers pas, défi, envies traversées) ? Points et niveaux repliés derrière « Niveau n · afficher mes points » : trop cachés, ou juste ?
+- [ ] **Derrière la roue** — « Réglages » est-il le bon nom ? Mon profil et Mes données à un toucher de plus (derrière la roue) : gênant ? Les numéros d'aide restent en bas de Mon parcours, hors de la roue : bon endroit ?
+- [ ] **Respirer, la bascule** — « Passer en 4-7-8 » / « Passer en 5 s / 5 s » : les libellés se comprennent-ils, le bouton se trouve-t-il ? Les deux bulles « i » (textes validés en G1) : se lisent-elles bien dans la page ? Respirer se rouvre-t-il sur le dernier rythme, sans surprise ?
+- [ ] **Les mots nouveaux à revalider** (tous marqués `// à revalider (Thibault)` dans le code ; listés ici écran par écran) :
+  - la barre : « Envie » (case centrale), « Outils » et « Parcours » (libellés courts) ;
+  - Aujourd'hui : « Ensuite », les noms courts de la sous-ligne (« votre objectif », « pour bien commencer », « le suivi de votre objectif », « choisir un compagnon », « le point du jour », « à lire aujourd'hui », « une question », « un nouveau niveau », « une victoire »), la phrase lue par le lecteur d'écran sous « Noter une cigarette » (« Ajoutez-la à votre carnet de suivi en quelques secondes. ») ;
+  - Mon parcours : « Prochain pas », « Fait », « À venir » (lus au lecteur d'écran), « Ce que j'ai fait », « Il grandit avec vos pas. », « afficher mes points », « Réglages » ;
+  - Outils : « Qu'est-ce qui se passe ? », « Maintenant », « Pour la prochaine fois », le mot « Retour » (il remplace « Accueil » et « Autre situation »), la phrase de « Pour vous » (« D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction… ») ;
+  - Respirer : les libellés de la bascule (voir plus haut) ;
+  - l'envie : « Votre envie, là ? (si vous voulez) », « Autre chose ? », « Dire ce qui se passe », « en favori » (détaillés dans le bloc « P16/S7 »).
+- [ ] **Sous le pouce, la barre à cinq cases** — « Envie » au centre, ni trop gros ni noyé, atteignable d'une main ; les quatre autres cases assez larges à 360 px (détails de forme : bloc « P16/S1 »).
+- [ ] **Une envie, en situation** — vécue pour de vrai (ou jouée comme telle), un toucher sur « Envie » : l'exercice qui part est-il celui qu'on veut à ce moment-là ? L'enchaînement exercice, fin d'envie, retour d'où l'on vient laisse-t-il le temps de respirer ?
+- [ ] **Le sombre, réellement** — téléphone en sombre, de nuit : le brun se lit-il comme une version de nuit de l'app ? (détails : bloc « P16/S8 »).
+
 ## Mode sombre (P16/S8, 2026-12-15)
 
 Téléphone réglé en sombre (le sombre suit le réglage du téléphone, rien d'autre), à 360 × 640. Feuille : `src/patient/sombre.css` ; contrastes calculés par `src/patient/sombre.test.ts`. N1 non joué (session en arrière-plan, copie isolée) : rien n'a été vu à l'écran.

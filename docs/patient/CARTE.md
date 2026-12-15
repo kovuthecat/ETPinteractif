@@ -65,3 +65,25 @@ Plan P15 (« En chemin », outil « Regarder ») :
   `animations.ts` (la liste, dans l'ordre fixe). Une animation = un dossier : `vague/`, `ciel/`, `jour/`, `ronds/`,
   `pierres/` (`modele.ts` pur et testé, scène `.tsx`, `Vignette.tsx`, `index.ts` avec son drapeau `disponible`).
   `contrat.test.ts` tient les cinq au même contrat. Autorité : `docs/patient/L3-regarder.md`.
+Plan P16 (refonte de l'enveloppe, 2026-12-15 ; décision `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`) :
+- `src/patient/espaces/` : `BarreOnglets.tsx` (cinq cases, « Envie » au centre, bouton d'action et non espace),
+  `CheminDePierres.tsx` (le bandeau commun d'Aujourd'hui et de Mon parcours : trois pierres, la pousse, le titre),
+  `carteDuMoment.ts` (fonction pure : la carte du moment et la liste « Ensuite », dans l'ordre de la décision),
+  `Aujourdhui.tsx`, `MonParcours.tsx` (chemin de quatre pierres : `etatPierres`, `pierresFaites`), `Reglages.tsx`
+  (derrière la roue : Mon profil, Mes données, « À propos » ; les numéros d'aide restent sur Mon parcours).
+- `src/patient/situations/` : `CadreOutil.tsx` (outil ouvert en plein écran, « J'ai terminé » discret puis plein),
+  `phrases.ts` (les sept phrases des situations, mot pour mot ; `phrases.test.ts` les compare), `PatientSituations.tsx`
+  (racine en sept phrases ; écran d'une situation en « Maintenant » puis « Pour la prochaine fois »).
+- `src/patient/outils/` : `tempsOutils.ts` (le rangement des seize outils : sept lancés d'office par « Envie », trois
+  « Maintenant » jamais lancés, six « Pour la prochaine fois » ; le test parcourt `OUTILS`), `exerciceEnvie.ts`
+  (le premier favori lancé d'office, sinon Respirer ; « Autre chose ? »).
+- `src/patient/respirer/` : `rythme.ts` (clé `etp.patient.respirer`, 5 s / 5 s par défaut), `textes.ts` (les deux
+  bulles d'info, validées). Le composant partagé `src/components/RespirationGuidee.tsx` gagne des props facultatives
+  (forme dans la page, bascule, bulles, `onFin`) ; sans elles, rendu d'avant pour la consultation.
+- `src/patient/envie/` : `EcranEnvie.tsx` (l'échelle facultative et « Autre chose ? » sur l'exercice), `EnteteEnvie.tsx` ;
+  `parcours.ts` et `FinEnvie.tsx` (les questions de fin, inchangées). « Envie » n'est pas un espace : l'écran
+  d'envie s'empile sur l'écran courant (`ouvrirEnvie`, `navigation.ts`) et la fin ramène d'où l'on vient.
+- `src/patient/sombre.css` : le mode sombre (jetons redéfinis sous `prefers-color-scheme: dark`), importé par
+  `main.tsx` du bundle patient seulement ; `sombre.test.ts` calcule les contrastes et garde la consultation intacte.
+- Vigilance : le rangement des outils et les sept phrases sont du contenu validé (jamais retouchés « pour sonner
+  mieux ») ; `monCompagnon/CompagnonEnTete.tsx` n'est plus monté (le compagnon vit dans Mon parcours).

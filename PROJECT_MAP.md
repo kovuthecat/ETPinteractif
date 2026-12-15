@@ -116,18 +116,16 @@ Vigilance : **zéro persistance** (Context React uniquement, se réinitialise au
 
 ### App d'aide patient autonome
 Rôle : 2e surface applicative (bundle Vite séparé, `patient/index.html`, servie sous `/patient/`),
-installable et hors-ligne, atteinte par QR ; quatre espaces (Aujourd'hui · Comprendre · Mes outils ·
-Mon parcours) et « Mes données » (sauvegarde, restauration, effacement). Contenu générique via
-`src/content/tabac/` (source unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`.
-Détail par lot (L1 tests et profil, L2 substituts et carte « À lire aujourd'hui », L4 dossiers et quiz,
-P12 ouverture, favoris, illustrations, carnet) : `docs/patient/CARTE.md`. Autorités de contenu :
-`docs/patient/L1-se-comprendre.md`, `L2-agir.md`, `L4-apprendre.md`.
+installable et hors-ligne, atteinte par QR ; barre à cinq cases (Aujourd'hui · Comprendre · **Envie** · Outils ·
+Parcours : « Envie » est un geste qui lance un exercice, pas un espace) ; « Mon profil », « Mes données » et
+« À propos » derrière la roue de Mon parcours (`Reglages`). Contenu générique via `src/content/tabac/` (source
+unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détail par lot (L1 à L4, P12, P15,
+P16 : enveloppe refondue) : `docs/patient/CARTE.md`. Autorités de contenu : `docs/patient/L1-se-comprendre.md`,
+`L2-agir.md`, `L4-apprendre.md`.
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi qui grandit avec les
 niveaux : `catalogue.ts`, `etat.ts`, `regles.ts`, `dessins/` dont `generes/` généré par
 `scripts/generer-compagnons.mjs`, ne pas éditer ; `mouvements.module.css`).
-Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le
-quiz ne retient rien.
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
@@ -142,6 +140,9 @@ consultation (exception assumée : le registre partagé `outils-interactifs/`, c
 Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; règles de sélection
 dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de constat sur la personne
 (`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure).
+Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne
+retient rien. Vigilance P16 : le rangement des outils (`outils/tempsOutils.ts`) et les sept phrases
+(`situations/phrases.ts`) sont du contenu validé ; `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace.
 
 ### Mini-jeux (`src/patient/jouer/`)
 Rôle : l'outil « Jouer » (15e outil, réservé à l'app) : écran de choix, cadre de partie, quatre jeux.

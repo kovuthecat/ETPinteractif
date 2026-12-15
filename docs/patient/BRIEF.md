@@ -13,6 +13,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 
 ## Ce qu'elle fait aujourd'hui (fin des plans P13 et P15)
 
+> Depuis le plan P16 (2026-12-15), la **disposition** des écrans d'entrée a changé (barre à cinq cases,
+> Aujourd'hui, Outils, Mon parcours, outil en plein écran) : voir « Codé par le plan P16 » plus bas. Les
+> puces ci-dessous décrivent le contenu ; là où elles parlent d'une disposition d'avant, P16 fait foi.
+
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
 - Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, la carte du compagnon, une
@@ -472,7 +476,8 @@ que d'habillage ou d'apparence.
 - **Substituts, renvoi au guide de Comprendre (D39)** : `onNavigate` de `PatientSituations` ne connaît
   que le carnet ; le renvoi demande un rappel câblé dans `PatientApp.tsx` — même cas que D29.
 
-**En attente (outils)** — **le rythme de la Respiration à l'ouverture, dans l'app** (D25). La planche
+**Réglé depuis (plan P16, 2026-12-15) : un bouton passe d'un rythme à l'autre, l'app s'ouvre sur le dernier
+rythme choisi (5 s / 5 s la première fois) ; ce qui suit est l'historique.** **En attente (outils)** — **le rythme de la Respiration à l'ouverture, dans l'app** (D25). La planche
 3-A l'ouvre sur 4-7-8, le rythme que décrivent ses textes (la fiche, la consigne, le plan « je respire
 (4-7-8) »), avec ce revers : plus exigeant (retenir 7 secondes) pour qui est essoufflé ou très tendu.
 Le dépôt des choix le note « non tranché : un choix de contenu, pas de forme ». Issues : (i) 4-7-8
@@ -482,8 +487,8 @@ par défaut dans l'app, comme dessiné ; (ii) garder 5 s / 5 s et reprendre les 
 
 **Défauts de la revue non traités par la maquette** — ils restent au backlog ; S16 les verse dans
 `TASKS.md` :
-- **D7** — l'ordre des outils d'une situation (l'outil qui agit tout de suite en tête) : montré sur
-  Stress, règle non écrite (planche 7) ; décision de contenu selon la revue.
+- **D7** — **réglé par le plan P16 (S5)** : l'écran d'une situation montre « Maintenant » (l'outil qui
+  agit tout de suite en tête), puis « Pour la prochaine fois » ; rangement dans la décision du 2026-12-15.
 - **D42** — la consigne du test de Horn reprise du papier (« Entourez le chiffre… ») : texte à
   réécrire pour l'écran, à valider à part (planche 7).
 - **D43** — l'accusé « Merci, c'est noté. » en bas de la racine : la planche dit « à sa place » sans
@@ -493,7 +498,7 @@ par défaut dans l'app, comme dessiné ; (ii) garder 5 s / 5 s et reprendre les 
   maquette, mineur).
 - **D13, en partie** — des images allégées : de nouveaux fichiers sous `public/illustrations/tabac/`,
   hors de toute zone (le texte alternatif vide, lui, est traité planche 7).
-- **D25**, tant que le rythme par défaut n'est pas tranché (ci-dessus).
+- **D25** — **réglé par le plan P16 (S6)** : bascule de rythme, dernier rythme retenu (5 s / 5 s la première fois).
 - **Constat annexe** de la revue : « Mes données » dit effacer « le carnet, les outils et la
   récompense » alors qu'il efface aussi progression, motivations et réponses (hors écrans d'outils).
 
@@ -603,7 +608,7 @@ abandonnée) :
 La maquette republiée (deuxième tour) redessine ces choix dans l'esthétique actuelle. **En attente** :
 le verdict de chaque planche, le bandeau (fixe, selon l'heure, ou aucun), les dessins en mode sombre,
 l'ambre de « Noter une cigarette ». Les mots nouveaux sont provisoires (aucun n'est passé en G1), le
-rangement des outils en deux temps est un choix de contenu à faire ; rien n'est codé.
+rangement des outils en deux temps est un choix de contenu à faire (codé depuis : voir « Codé par le plan P16 »).
 
 Maquette du bandeau d'Aujourd'hui (2026-12-15) :
 https://claude.ai/artifact/KcQxuc28GmvRKp8PfbyMzK · source `design/maquettes/bandeau-accueil.html`.
@@ -617,13 +622,30 @@ maquette principale (republiée) ; l'esquisse reste à redessiner proprement au 
 pour lire d'un coup d'œil (reportée dans la maquette, icônes de `lucide-react`, déjà dans l'app).
 Planche 8 : en mode sombre, **les dessins gardent leurs couleurs claires, posés sur un cartouche
 clair** ; **l'ambre reste tel qu'il est** sur « Noter une cigarette » et les signes du manque. La
-maquette est la référence du chantier ; rien n'est codé, aucun plan n'est découpé. Avant de coder,
+maquette est la référence du chantier ; codée ensuite par le plan P16. Avant de coder,
 trois choix de contenu reviennent à Thibault : ranger les seize outils entre « Maintenant » et « Pour
 la prochaine fois » (ce rangement décide aussi quel favori peut être lancé d'office) ; relire en G1 les
 sept phrases des situations et leurs regroupements ; le rythme de Respirer (D25), lancé d'office sans
 favori. Ce chantier revient sur des décisions antérieures, à dire dans son plan : le compagnon « en
 tête sous les deux gestes » (P10), les points et niveaux visibles (choix du 2026-12-11), l'ordre de Mon
 parcours (P12), le cadre commun des outils avec onglets (P11).
+
+**Codé par le plan P16 (2026-12-15).** Seule l'enveloppe a changé ; contenu médical, règles et textes
+validés sont ceux d'avant, aucune clé de stockage renommée (une seule s'ajoute, `etp.patient.respirer`,
+le rythme de Respirer), la consultation identique (instantanés non régénérés ; trois composants partagés
+gagnent une prop facultative). Fait : la barre du bas à cinq cases (« Envie » au centre) ; Aujourd'hui
+(chemin de pierres, date, une carte du moment, « Noter une cigarette », « Ensuite ») ; l'outil ouvert en
+plein écran, « J'ai terminé » discret puis plein ; Outils en sept phrases, puis « Maintenant » et « Pour la
+prochaine fois » (D7 réglé) ; Respirer dans la page, bascule de rythme, bulle d'info, dernier rythme retenu
+(D25 réglé) ; « Envie » en un toucher (échelle facultative, « Autre chose ? », retour d'où l'on vient) ; Mon
+parcours en chemin de pierres, réglages derrière une roue, compagnon en figure principale, points repliés ;
+le sombre qui suit le téléphone. Les trois réponses de contenu (rangement des seize outils, sept phrases,
+Respirer) et les quatre décisions défaites : `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`.
+**Reste ouvert** : aucun écran n'a été vu dans un navigateur (jugements au téléphone :
+`docs/patient/VALIDATION.md`, blocs « P16 ») ; les mots nouveaux marqués `// à revalider (Thibault)` ; le
+texte de la présentation (`GESTE_ENVIE`, écran 2) parle encore de « J'ai une envie de fumer » sur Aujourd'hui ;
+l'ordre des deux boutons de rythme dans la feuille de la consultation (4-7-8 avant cohérence cardiaque) ;
+`monCompagnon/CompagnonEnTete.tsx`, plus monté nulle part.
 
 ## Points ouverts
 
@@ -641,8 +663,6 @@ parcours (P12), le cadre commun des outils avec onglets (P11).
     et l'écran « Et si je diminue ? » ne sont pas codés ; la question « Marc » du quiz non plus. Les deux
     phrases sur la diminution sont refusées par le contrôle de contenu commun (motif « cigarettes par
     jour ») : trois issues posées à Thibault (resserrer la règle, réécrire les phrases, ou s'en passer) ;
-  - **Respirer** : son rythme par défaut (5 s / 5 s) ne dit pas le même rythme que les textes
-    (4-7-8) ; à trancher (D25) ;
   - les phrases marquées « à revalider » et le texte des quiz (non relu en G1) restent à relire à
     l'écran.
 - **Deux modules décidés, pas encore faits** (2026-12-15,
