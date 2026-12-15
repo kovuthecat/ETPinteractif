@@ -52,7 +52,7 @@ elle perd sa mise en avant et ne la reprend pas d'elle-même.
 | [S5](S5.md) | T1-T2 | « Mes motivations » : données enrichies, parcours guidé, carte « Mes raisons » | Opus | high | — | S4 | `src/patient/motivations/` | [x] 2026-12-15 |
 | [S6](S6.md) | T1-T2 | « Je dépasse mes craintes » : données et écrans | Sonnet | high | — | S4 | `src/patient/craintes/` | [x] 2026-12-15 |
 | [S7](S7.md) | T1-T2 | Branchement : premiers pas, carte à l'envie, entrées dans Outils | Opus | high | — | S5, S6 | `docs/patient/premier-lancement.md` `src/patient/ouverture/premiersPas.ts` `src/patient/ouverture/premiersPas.test.ts` `src/patient/ouverture/CartePremiersPas.tsx` `src/patient/espaces/Aujourdhui.tsx` `src/patient/espaces/MonParcours.tsx` `src/patient/navigation.ts` `src/patient/navigation.test.ts` `src/patient/PatientApp.tsx` `src/patient/envie/` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/renduOutils.test.tsx` `src/patient/outils/tempsOutils.ts` `src/patient/outils/tempsOutils.test.ts` `src/content/tabac/outils.ts` | [x] 2026-12-15 |
-| [S8](S8.md) | T1-T2 | Passe d'ensemble, documents à jour, jugements consignés | Sonnet | high | — | S7 | `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` `docs/backlog-revues.md` `PROJECT_MAP.md` `src/patient/` | [ ] |
+| [S8](S8.md) | T1-T2 | Passe d'ensemble, documents à jour, jugements consignés | Sonnet | high | — | S7 | `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` `docs/backlog-revues.md` `PROJECT_MAP.md` `src/patient/` | [x] 2026-12-15 |
 
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
