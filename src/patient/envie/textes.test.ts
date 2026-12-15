@@ -45,4 +45,14 @@ describe("textes du parcours d'une envie", () => {
   it('la liste des textes à revalider ne nomme que des exports existants', () => {
     for (const nom of HORS_DOC) expect(Object.keys(TEXTES)).toContain(nom);
   });
+
+  it('les mots nouveaux de l\'envie en un toucher (P16/S7) sont marqués à revalider, et l\'échelle se dit facultative', () => {
+    for (const nom of ['QUESTION_ECHELLE', 'AUTRE_CHOSE', 'DIRE_CE_QUI_SE_PASSE', 'EN_FAVORI']) expect(HORS_DOC.has(nom), nom).toBe(true);
+    expect(TEXTES.QUESTION_ECHELLE).toBe('Votre envie, là ? (si vous voulez)');
+    expect(TEXTES.AUTRE_CHOSE).toBe('Autre chose ?');
+    expect(TEXTES.DIRE_CE_QUI_SE_PASSE).toBe('Dire ce qui se passe');
+    // Les textes validés de la fin d'envie ne changent pas.
+    expect(TEXTES.QUESTION_APRES).toBe('Et maintenant ?');
+    expect(TEXTES.J_AI_TERMINE).toBe("J'ai terminé");
+  });
 });

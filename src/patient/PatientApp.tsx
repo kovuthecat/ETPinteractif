@@ -30,6 +30,8 @@ import {
   allerDansPresentation,
   barreVisible,
   changerEspace,
+  changerExercice,
+  direCeQuiSePasse,
   etatOuAccueil,
   lectureDe,
   lireEtat,
@@ -139,6 +141,12 @@ function PatientApp() {
     const suivant = ouvrirEnvie(nav, choisirExercice(favorisCourants(), OUTILS));
     if (suivant !== nav) empiler(suivant);
   };
+
+  /** Remplace l'entrée courante (« Autre chose ? » pendant une envie : pas d'entrée par exercice essayé). */
+  const remplacer = useCallback((entree: Nav) => {
+    window.history.replaceState(entree, '');
+    setNav(entree);
+  }, []);
 
   const ouvrir = useCallback((sous: SousEcran) => empiler(ouvrirSousEcran(nav, sous)), [empiler, nav]);
   const aller = useCallback((espace: Espace) => empiler(ouvrirEspace(nav, espace)), [empiler, nav]);
@@ -284,8 +292,9 @@ function PatientApp() {
         {presentation === null && nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
         {presentation === null && nav.espace === 'outils' && !nav.motivations && (
           <PatientSituations
-            // Le mode envie remonte l'écran à chaque entrée ou sortie du mode : le curseur repart
-            // sans valeur, rien d'un parcours ne passe au suivant.
+            // Le mode envie remonte l'écran à chaque entrée ou sortie du mode : l'échelle repart
+            // sans valeur, rien d'un parcours ne passe au suivant. Pendant l'envie, l'écran reste
+            // monté d'une entrée à l'autre (« Autre chose ? », les phrases) : l'échelle garde sa valeur.
             key={nav.envie ? 'envie' : 'outils'}
             envie={nav.envie === true}
             // Fin du parcours d'une envie : retour à l'écran du raccourci (le mode s'arrête) ;
@@ -295,6 +304,8 @@ function PatientApp() {
               if (retour > 0) back(retour);
               else choisirEspace('aujourdhui');
             }}
+            onChangerExercice={(id) => remplacer(changerExercice(nav, id))}
+            onDireCeQuiSePasse={() => empiler(direCeQuiSePasse(nav))}
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => empiler(ouvrirCarnet(nav))}
             onOuvrirGuideSubstituts={() => empiler(ouvrirComprendre(nav, { liste: 'substituts' }))}

@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OUTILS, selectionnerOutilsPertinents } from '../../content/tabac/outils';
 import { CLE_FAVORIS } from '../favoris/favoris';
 import { effacerDonneesPatient } from '../lib/storage';
-import { QUESTION_AVANT } from '../envie/textes';
+import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_AVANT, QUESTION_ECHELLE } from '../envie/textes';
 import { SITUATIONS } from '../../content/tabac/situations';
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import OutilChecklist from '../../features/tabac/boite-a-outils/outils-interactifs/OutilChecklist';
@@ -225,6 +225,55 @@ describe('le cadre commun d\'un outil (planche 6 de P16, plein écran)', () => {
 
   it('l\'accusé dit l\'outil par son titre', () => {
     expect(accuseOutil('Faire place nette')).toBe("C'est noté : « Faire place nette » compte dans Mon parcours.");
+  });
+});
+
+describe('le cadre pendant une envie (P16/S7, planche 3)', () => {
+  const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
+
+  it('Respirer : l\'échelle dans « en tête », « Autre chose ? » dans « pied » — et aucun voile ni fenêtre ne les précède', () => {
+    const h = ecran({ outil: RESPIRER.id, envie: true });
+    expect(h).not.toContain('role="dialog"');
+    expect(h).not.toContain('aria-modal');
+    expect(h).not.toMatch(classe('overlay'));
+    const barre = h.indexOf('</h1>');
+    const echelle = h.indexOf(QUESTION_ECHELLE);
+    const corps = h.search(classe('corpsOutil'));
+    const autre = h.indexOf(AUTRE_CHOSE);
+    const pied = h.search(classe('piedOutil'));
+    // Barre, échelle, corps (Respirer), « Autre chose ? », puis « J'ai terminé ».
+    expect(barre).toBeLessThan(echelle);
+    expect(echelle).toBeLessThan(corps);
+    expect(corps).toBeLessThan(autre);
+    expect(autre).toBeLessThan(pied);
+    expect(texte(h.slice(autre))).toContain(DIRE_CE_QUI_SE_PASSE);
+  });
+
+  it('les autres outils aussi : l\'échelle et « Autre chose ? », un seul « J\'ai terminé »', () => {
+    for (const o of [VAGUE, outilPar('bouger'), PLACE_NETTE]) {
+      const t = texte(ecran({ outil: o.id, envie: true }));
+      expect(t, o.id).toContain(QUESTION_ECHELLE);
+      expect(t, o.id).toContain(AUTRE_CHOSE);
+      expect(t.match(new RegExp(J_AI_TERMINE, 'g')), o.id).toHaveLength(1);
+    }
+  });
+
+  it('hors envie : ni échelle ni « Autre chose ? » (emplacements vides)', () => {
+    for (const o of [RESPIRER, VAGUE, PLACE_NETTE]) {
+      const h = ecran({ outil: o.id });
+      expect(texte(h), o.id).not.toContain(QUESTION_ECHELLE);
+      expect(texte(h), o.id).not.toContain(AUTRE_CHOSE);
+      expect(h, o.id).not.toMatch(classe('echelleBloc'));
+    }
+  });
+
+  it('l\'échelle : 44 px de haut par case, onze cases sur une ligne ; les pastilles sur une ligne qui défile', () => {
+    const css = lireFichier('../envie/envie.module.css').replace(/\r\n/g, '\n');
+    const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
+    expect(bloc('.echelleCase')).toMatch(/min-height: var\(--target-min\);/);
+    expect(bloc('.echelleCases')).toMatch(/grid-template-columns: repeat\(11, minmax\(0, 1fr\)\);/);
+    expect(bloc('.autreChosePuces')).toMatch(/overflow-x: auto;/);
+    expect(bloc('.puceExercice')).toMatch(/white-space: nowrap;/);
   });
 });
 
@@ -890,12 +939,12 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
     expect(html).not.toContain('situationLigne');
   });
 
-  it('en mode envie : les sept phrases, sous le même titre, après le curseur ; « Mes motivations » vient après', () => {
+  it('en mode envie (P16/S7) : les sept phrases, sous le même titre ; plus de curseur, ni « Mes motivations »', () => {
     const e = texte(ecran({ envie: true }));
     expect(e).toContain(TITRE_RACINE_OUTILS);
     for (const p of PHRASES) expect(e, p.phrase).toContain(p.phrase);
-    expect(e.indexOf(QUESTION_AVANT)).toBeLessThan(e.indexOf(TITRE_RACINE_OUTILS));
-    expect(e.indexOf(PHRASES[6].phrase)).toBeLessThan(e.indexOf('Mes raisons de changer'));
+    expect(e).not.toContain(QUESTION_AVANT);
+    expect(e).not.toContain('Mes raisons de changer');
   });
 
   it('classes : la ligne d\'une phrase fait 64 px de haut, son icône 44 px, une situation dépliée 48 px, le texte en petit 14 px', () => {
@@ -916,13 +965,14 @@ describe('la racine de Mes outils (planche 7-A)', () => {
     localStorage.setItem(CLE_REPONSES, JSON.stringify({ [item.id]: { valeur: 1, date: '2026-12-09T10:00:00.000Z' } }));
   }
 
-  it('en mode envie, « Pour vous » tient en une ligne repliée, et les situations viennent avant « Mes motivations »', () => {
+  it('en mode envie (P16/S7), la racine se simplifie : ni « Pour vous », ni « Mes motivations », ni question', () => {
     avecReponseHorn();
     const html = ecran({ envie: true });
-    expect(html).toMatch(/<button type="button" class="_pourVousLigne_[0-9a-f]+" aria-expanded="false" aria-controls="pour-vous-corps">/);
-    expect(texte(html)).toMatch(/Pour vous · 1 outil\b/);
-    expect(texte(html)).not.toContain('Ce n\'est pas une prédiction');
-    expect(texte(html).indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(texte(html).indexOf('Mes raisons de changer'));
+    expect(texte(html)).not.toContain('Pour vous');
+    expect(html).not.toContain('pourVousLigne');
+    expect(texte(html)).not.toContain('Mes raisons de changer');
+    expect(html).not.toMatch(classe('question'));
+    expect(texte(html)).toContain(TITRE_RACINE_OUTILS);
   });
 
   it('hors mode envie, la racine ne change pas : « Pour vous » ouvert, « Mes motivations » avant les situations', () => {
@@ -997,39 +1047,29 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
     expect(texte(ecran({}))).not.toContain('Mes favoris');
   });
 
-  it('en mode envie : les favoris en tête, dépliés, juste sous le curseur, avant « Pour vous » et avant le titre', () => {
+  it('en mode envie (P16/S7) : pas de bloc à la racine — les favoris lancés d\'office sont les pastilles de « Autre chose ? »', () => {
     avecReponseHorn();
     marquer(PLACE_NETTE.id, VAGUE.id);
     const html = ecran({ envie: true });
-    const t = texte(html);
-    expect(t.indexOf(QUESTION_AVANT)).toBeGreaterThanOrEqual(0);
-    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf('Mes favoris'));
-    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf('Pour vous ·'));
-    expect(t.indexOf('Mes favoris')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
-    // Dépliés : les deux titres sont lus, sans geste ; « Pour vous », lui, reste replié en une ligne.
-    expect(titresDuBloc(html)).toEqual([PLACE_NETTE.titre, VAGUE.titre]);
-    expect(html).toMatch(/aria-expanded="false" aria-controls="pour-vous-corps"/);
-    // Une seule fois, et pas non plus sous le titre : l'ordre de la racine change en envie.
-    expect(html.match(/mes-favoris-titre/g)).toHaveLength(2); // id du titre + aria-labelledby, un seul bloc
-    expect(t.indexOf('Mes favoris')).toBe(t.lastIndexOf('Mes favoris'));
+    expect(texte(html)).not.toContain('Mes favoris');
+    expect(blocFavoris(html)).toBe('');
+    expect(texte(html)).toContain(TITRE_RACINE_OUTILS);
+    // Sur l'exercice : le favori lancé d'office en tête des pastilles, marqué ; celui où l'on range, jamais.
+    const exercice = ecran({ envie: true, outil: RESPIRER.id });
+    const bloc = exercice.slice(exercice.indexOf(AUTRE_CHOSE));
+    expect(texte(bloc).indexOf(VAGUE.titre)).toBeGreaterThan(0);
+    expect(texte(bloc)).not.toContain(PLACE_NETTE.titre);
+    expect(texte(bloc)).toContain(`${VAGUE.titre} , ${EN_FAVORI}`);
   });
 
-  it('en mode envie sans favori : rien ne s\'ajoute, la racine garde sa forme', () => {
-    const t = texte(ecran({ envie: true }));
-    expect(t).not.toContain('Mes favoris');
-    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
-  });
-
-  it('doublon : l\'outil proposé dans « Pour vous » ne s\'affiche pas dans « Mes favoris », hors envie comme en envie', () => {
+  it('doublon : l\'outil proposé dans « Pour vous » ne s\'affiche pas dans « Mes favoris »', () => {
     avecReponseHorn();
     marquer(RESPIRER.id, PLACE_NETTE.id);
-    for (const envie of [false, true]) {
-      const html = ecran({ envie });
-      expect(texte(html), `envie=${envie}`).toMatch(/Pour vous/);
-      expect(titresDuBloc(html), `envie=${envie}`).toEqual([PLACE_NETTE.titre]);
-    }
-    // Hors envie, « Pour vous » est ouvert et nomme bien Respirer : il le garde.
-    expect(texte(ecran({}))).toContain(RESPIRER.titre);
+    const html = ecran({});
+    expect(texte(html)).toMatch(/Pour vous/);
+    expect(titresDuBloc(html)).toEqual([PLACE_NETTE.titre]);
+    // « Pour vous » est ouvert et nomme bien Respirer : il le garde.
+    expect(texte(html)).toContain(RESPIRER.titre);
   });
 
   it('doublon : tous les favoris sont dans « Pour vous » → le bloc ne s\'affiche pas ; un favori que « Pour vous » ne propose plus reprend sa place', () => {
@@ -1405,18 +1445,29 @@ describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () 
   const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
   const QUATRE = [VAGUE, outilPar('bouger'), outilPar('surfer'), REGARDER];
 
-  it('liste fermée : les 4D, Bouger, Surfer et Regarder hors envie signalent leur fin ; Respirer et les onze autres, non', () => {
-    expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(QUATRE.map((o) => o.id).sort());
+  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les onze autres, non', () => {
+    expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(
+      [...QUATRE, RESPIRER].map((o) => o.id).sort(),
+    );
     const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER);
     expect(autres).toHaveLength(11);
-    for (const o of [RESPIRER, ...autres]) {
+    for (const o of autres) {
       for (const envie of [false, true]) expect(signaleSaFin(o, envie), `${o.id} envie=${envie}`).toBe(false);
     }
   });
 
   it('Regarder pendant une envie : sa fin vaut déjà « J\'ai terminé » (inchangé) — aucun rappel de fin en plus', () => {
     expect(signaleSaFin(REGARDER, true)).toBe(false);
-    for (const o of QUATRE.filter((x) => x !== REGARDER)) expect(signaleSaFin(o, true), o.id).toBe(true);
+    for (const o of [...QUATRE.filter((x) => x !== REGARDER), RESPIRER]) expect(signaleSaFin(o, true), o.id).toBe(true);
+  });
+
+  it('Respirer (P16/S7) : à l\'ouverture la pastille, un seul « J\'ai terminé » — celui du cadre, pas de bouton à lui', () => {
+    for (const envie of [false, true]) {
+      const h = ecran({ outil: RESPIRER.id, envie });
+      const pied = h.slice(h.search(classe('piedOutil')));
+      expect(pied, `envie=${envie}`).toMatch(/<button type="button" class="btn btn--ghost _pastille_[0-9a-f]+"/);
+      expect(texte(h).match(new RegExp(J_AI_TERMINE, 'g')), `envie=${envie}`).toHaveLength(1);
+    }
   });
 
   it('pour chacun des quatre, à l\'ouverture : la pastille, sans la phrase du pied', () => {

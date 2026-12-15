@@ -1,0 +1,108 @@
+import { useId } from 'react';
+import { ChevronRight, Star } from 'lucide-react';
+import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE } from './textes';
+import styles from './envie.module.css';
+
+/**
+ * L'écran de l'exercice pendant une envie (P16/S7, T2 ; maquette `design/maquettes/patient-canevas.html`,
+ * planche 3, « Proposition retenue ») : en haut du cadre de l'outil, une échelle de 0 à 10 qu'on peut
+ * ignorer ; en bas, « Autre chose ? ». Composants sans état : la valeur et les choix viennent de l'écran
+ * (`PatientSituations`), qui les garde en mémoire le temps de l'envie — jamais enregistrés.
+ */
+
+const VALEURS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+/** Les cases qui portent leur chiffre au repos (comme la maquette) ; les autres le montrent une fois choisies. */
+const CHIFFRES_VISIBLES = new Set<number>([0, 5, 10]);
+
+interface EchelleEnvieProps {
+  /** `null` tant que personne n'a touché : aucune case choisie (ne pas y toucher vaut « passé »). */
+  valeur: number | null;
+  /** Une case touchée ; la case déjà choisie, touchée de nouveau, rend `null`. */
+  onChoisir: (valeur: number | null) => void;
+}
+
+/**
+ * L'échelle « avant », facultative : onze cases de 0 à 10, aucune choisie à l'ouverture, pas de bouton
+ * « Passer ». Elle reste modifiable tant que l'exercice est ouvert. Aucune couleur ne dit le sens du
+ * chiffre (`L3-tenir-ajouts.md` §J) : la case choisie est marquée au trait.
+ */
+export function EchelleEnvie({ valeur, onChoisir }: EchelleEnvieProps) {
+  const id = useId();
+  return (
+    <div className={styles.echelleBloc} role="group" aria-labelledby={id}>
+      <p id={id} className={styles.echelleQuestion}>
+        {QUESTION_ECHELLE}
+      </p>
+      <div className={styles.echelleCases}>
+        {VALEURS.map((n) => {
+          const choisie = valeur === n;
+          return (
+            <button
+              key={n}
+              type="button"
+              className={styles.echelleCase}
+              aria-pressed={choisie}
+              aria-label={`${n} sur 10`}
+              onClick={() => onChoisir(choisie ? null : n)}
+            >
+              {choisie || CHIFFRES_VISIBLES.has(n) ? n : ''}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+interface AutreChoseProps {
+  /** Les autres exercices lancés d'office, favoris en tête (`autresExercices`). */
+  exercices: readonly { id: string; titre: string }[];
+  /** Les identifiants en favori : leur pastille porte une étoile. */
+  favoris: readonly string[];
+  /** Toucher un exercice : il remplace celui en cours. */
+  onChanger: (id: string) => void;
+  /** « Dire ce qui se passe › » : les sept phrases, en mode envie. */
+  onDire: () => void;
+}
+
+/**
+ * « Autre chose ? » (emplacement `pied` du cadre) : les autres exercices en pastilles, sur une seule
+ * ligne qui défile de côté — l'exercice en cours garde la place —, puis le lien « Dire ce qui se
+ * passe › ».
+ */
+export function AutreChose({ exercices, favoris, onChanger, onDire }: AutreChoseProps) {
+  const id = useId();
+  return (
+    <section className={`${styles.autreChose} card`} aria-labelledby={id}>
+      <div className={styles.autreChoseTete}>
+        <h2 id={id} className={styles.autreChoseTitre}>
+          {AUTRE_CHOSE}
+        </h2>
+        <button type="button" className={styles.lien} onClick={onDire}>
+          {DIRE_CE_QUI_SE_PASSE}
+          <ChevronRight size={16} aria-hidden="true" className={styles.chevron} />
+        </button>
+      </div>
+      {exercices.length > 0 && (
+        <ul className={styles.autreChosePuces}>
+          {exercices.map((o) => {
+            const favori = favoris.includes(o.id);
+            return (
+              <li key={o.id}>
+                <button type="button" className={`${styles.puce} ${styles.puceExercice}`} onClick={() => onChanger(o.id)}>
+                  {o.titre}
+                  {favori && (
+                    <>
+                      <Star size={14} aria-hidden="true" className={styles.etoile} />
+                      <span className={styles.horsFlux}>, {EN_FAVORI}</span>
+                    </>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

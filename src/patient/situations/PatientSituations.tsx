@@ -9,15 +9,19 @@ import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interacti
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
+import { AutreChose, EchelleEnvie } from '../envie/EcranEnvie';
 import EnteteEnvie from '../envie/EnteteEnvie';
 import FinEnvie from '../envie/FinEnvie';
 import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
 import { favorisAffichables } from '../favoris/favoris';
 import { useFavoris } from '../favoris/useFavoris';
+import { autresExercices } from '../outils/exerciceEnvie';
 import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, rangerEnDeuxTemps, tempsDe } from '../outils/tempsOutils';
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
-import { J_AI_TERMINE, NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
+import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
+import { ecrireRythme, lireRythme } from '../respirer/rythme';
+import { BULLES_RESPIRER } from '../respirer/textes';
 import envieStyles from '../envie/envie.module.css';
 import { lireMotivations } from '../motivations/motivations';
 import { cigarettesParJourAvant } from '../objectif/regles';
@@ -62,12 +66,17 @@ interface PatientSituationsProps {
   /** Ouvre l'écran « Mes motivations » (sous-écran empilé de Mes outils). */
   onOpenMotivations: () => void;
   /**
-   * Mode envie (arrivée par « J'ai une envie de fumer », P7/S11) : une raison et le curseur en
-   * tête de la racine. Faux par l'onglet Mes outils : l'écran est celui d'avant.
+   * Mode envie (bouton « Envie », P7/S11, P16/S7) : sur l'exercice, l'échelle facultative en haut et
+   * « Autre chose ? » en bas ; à la racine, une raison et les sept phrases. Faux par l'onglet Mes outils :
+   * l'écran est celui d'avant.
    */
   envie?: boolean;
   /** Fin du parcours d'une envie (« Garder » ou « Pas maintenant ») : retour d'où l'on vient. */
   onFinEnvie?: () => void;
+  /** « Autre chose ? » (mode envie) : l'exercice touché remplace celui en cours. */
+  onChangerExercice?: (id: string) => void;
+  /** « Dire ce qui se passe › » (mode envie) : les sept phrases, toujours en mode envie. */
+  onDireCeQuiSePasse?: () => void;
 }
 
 /** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
@@ -76,13 +85,18 @@ export { PIED_OUTIL, RETOUR_OUTIL } from './CadreOutil';
 /**
  * Les outils dont l'exercice signale sa fin (P16/S2, liste fermée) : à cette fin, « J'ai terminé »
  * passe de la pastille au bouton plein. Les 4D et le minuteur de Bouger et de Surfer (`onFin`),
- * Regarder hors envie (`surFin`) — pendant une envie, sa fin vaut déjà « J'ai terminé ». Respirer
- * suit en S7 (il vit encore dans sa propre fenêtre). Les autres outils n'ont pas de fin définie : la
- * pastille reste discrète jusqu'au bout.
+ * Respirer dans la page (`onFin`, P16/S7), Regarder hors envie (`surFin`) — pendant une envie, sa fin
+ * vaut déjà « J'ai terminé ». Les autres outils n'ont pas de fin définie : la pastille reste discrète
+ * jusqu'au bout.
  */
 export function signaleSaFin(outil: Outil, envie: boolean): boolean {
   if (outil.id === 'outil-regarder') return !envie;
-  return outil.interactif === 'vague4d' || outil.interactif === 'bouger' || outil.interactif === 'surfer';
+  return (
+    outil.interactif === 'vague4d' ||
+    outil.interactif === 'bouger' ||
+    outil.interactif === 'surfer' ||
+    outil.interactif === 'respiration'
+  );
 }
 
 // à revalider (Thibault) : libellé du renvoi de la carte « Traiter le manque — les substituts » (D39).
@@ -301,6 +315,8 @@ export default function PatientSituations({
   onOpenMotivations,
   envie = false,
   onFinEnvie,
+  onChangerExercice,
+  onDireCeQuiSePasse,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -314,9 +330,6 @@ export default function PatientSituations({
   // « Comment faire ⌄ » (planche 7-A) : replié à l'arrivée sur la carte d'un outil, pour que son
   // bouton « Démarrer » tienne dans le premier écran. Vaut pour l'outil dont l'identifiant est noté.
   const [commentOuvertPour, setCommentOuvertPour] = useState<string | null>(null);
-  // « Pour vous · n outils › » (planche 7-A) : replié en mode envie, pour que les situations montent
-  // dans le premier écran ; hors mode envie, le bloc reste ouvert comme avant.
-  const [pourVousOuvert, setPourVousOuvert] = useState(false);
   // La phrase dépliée à la racine (P16/S5) : une seule à la fois ; état d'écran, jamais enregistré.
   const [phraseOuverte, setPhraseOuverte] = useState<string | null>(null);
   const patientStore = usePatientStore();
@@ -351,11 +364,11 @@ export default function PatientSituations({
     onOpenSituation(id);
   };
 
-  // Mode envie (P7/S11) : raisons lues dans Mes motivations (lecture seule) ; chiffre du curseur
-  // d'avant gardé en mémoire le temps du parcours, jamais enregistré (L3-tenir-ajouts.md §S).
+  // Mode envie (P7/S11) : raisons lues dans Mes motivations (lecture seule) ; chiffre de l'échelle
+  // d'avant (P16/S7 : facultative, sur l'exercice) gardé en mémoire le temps de l'envie — d'un exercice
+  // à l'autre par « Autre chose ? » —, jamais enregistré (L3-tenir-ajouts.md §S). `null` : pas touchée.
   const [raisons] = useState<string[]>(() => (envie ? lireMotivations().raisons : []));
   const [avant, setAvant] = useState<number | null>(null);
-  const [avantPasse, setAvantPasse] = useState(false);
   // Fin d'une envie en cours (après la sortie d'un outil ouvert en mode envie), et mot nommé
   // avant « Surfer sur l'envie » : en mémoire le temps de l'écran, jamais enregistrés.
   const [fin, setFin] = useState<EtatFin | null>(null);
@@ -558,7 +571,7 @@ export default function PatientSituations({
      */
     const sortir = (termine: boolean) => {
       if (!activeOutil) return;
-      const pas = sortirOutil({ outilId: activeOutil.id, termine, envie, avant: avantPasse ? null : avant });
+      const pas = sortirOutil({ outilId: activeOutil.id, termine, envie, avant });
       enregistrerGestes(pas.gestes);
       setNomme(null);
       setJeuJouer(null);
@@ -587,6 +600,19 @@ export default function PatientSituations({
      * (sort sans compter) en haut, « J'ai terminé » (sort en comptant) en bas — pastille discrète,
      * puis bouton plein quand l'exercice a signalé sa fin.
      */
+    /**
+     * Quitter l'exercice en cours sans « J'ai terminé », pendant une envie (« Autre chose ? », « Dire ce
+     * qui se passe ») : il ne compte pas, et la fin d'envie ne vient pas — elle viendra à la sortie du
+     * dernier exercice. Ce que l'exercice tenait (mot nommé, jeu, animation, fin atteinte) part avec lui ;
+     * l'échelle, elle, garde sa valeur.
+     */
+    const quitterSansFin = () => {
+      setNomme(null);
+      setJeuJouer(null);
+      setAnimRegarder(null);
+      setFinPour(null);
+    };
+    const autres = envie ? autresExercices(activeOutilId ?? '', favoris, OUTILS) : [];
     const cadreOutil = (outil: Outil, contenu: ReactNode) => (
       <CadreOutil
         outil={outil}
@@ -596,6 +622,24 @@ export default function PatientSituations({
         onTerminer={() => sortir(true)}
         finAtteinte={finPour === outil.id}
         zoneFavoris={zoneFavoris}
+        // Pendant une envie (P16/S7, planche 3) : l'échelle facultative en haut, « Autre chose ? » en bas.
+        enTete={envie ? <EchelleEnvie valeur={avant} onChoisir={setAvant} /> : undefined}
+        pied={
+          envie ? (
+            <AutreChose
+              exercices={autres}
+              favoris={favoris}
+              onChanger={(id) => {
+                quitterSansFin();
+                onChangerExercice?.(id);
+              }}
+              onDire={() => {
+                quitterSansFin();
+                onDireCeQuiSePasse?.();
+              }}
+            />
+          ) : undefined
+        }
       >
         {contenu}
       </CadreOutil>
@@ -662,18 +706,28 @@ export default function PatientSituations({
       );
     }
 
-    // Le « 4D » (P11/S9, planche 2-A) : câblage direct, dans sa forme de l'app — l'exercice démarre
-    // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
-    // Respirer (D24) : la feuille plein écran recouvre le pied du cadre ; son « J'ai terminé » est
-    // donc dans la feuille, à la fin de l'exercice. La croix reste la sortie qui ne compte pas.
-    // `formeApp` (P12/S15) : le cercle ralentit en fin de souffle, et s'immobilise sous « réduire
-    // les animations » (règle `data-respirer` de PatientSituations.module.css).
+    // Respirer (P16/S7) : dans la page (`integre`), hors envie comme pendant une envie — ni voile ni
+    // fenêtre, l'échelle et « Autre chose ? » restent atteignables. Il s'ouvre sur le dernier rythme
+    // choisi et le retient (`respirer/rythme.ts`), avec la bulle de chaque rythme. Sa fin rend « J'ai
+    // terminé » plein, dans le pied du cadre : pas de bouton de fin à lui. `formeApp` (P12/S15) : le
+    // cercle ralentit en fin de souffle, et s'immobilise sous « réduire les animations ».
     if (activeOutil && activeOutil.interactif === 'respiration') {
       return cadreOutil(
         activeOutil,
-        <RespirationGuidee onClose={fermer} onTerminer={() => sortir(true)} libelleTerminer={J_AI_TERMINE} formeApp />,
+        <RespirationGuidee
+          onClose={fermer}
+          integre
+          formeApp
+          rythmeInitial={lireRythme()}
+          onRythme={ecrireRythme}
+          bulles={BULLES_RESPIRER}
+          onFin={signalerFin}
+        />,
       );
     }
+
+    // Le « 4D » (P11/S9, planche 2-A) : câblage direct, dans sa forme de l'app — l'exercice démarre
+    // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
 
     if (activeOutil && activeOutil.interactif === 'vague4d') {
       return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp onFin={signalerFin} />);
@@ -797,8 +851,8 @@ export default function PatientSituations({
     </button>
   );
 
-  // « Mes favoris » (P12/S10, planche 7) : l'outil s'ouvre par `ouvrirOutil`, le chemin de « Pour vous »
-  // (le rappel de `PatientApp` garde le mode envie : la mesure de fin d'envie n'est pas perdue).
+  // « Mes favoris » (P12/S10, planche 7) : l'outil s'ouvre par `ouvrirOutil`, le chemin de « Pour vous ».
+  // Hors envie seulement depuis P16/S7 : pendant une envie, les favoris sont les pastilles de « Autre chose ? ».
   const blocFavoris = (
     <BlocFavoris
       outils={favorisListe}
@@ -806,6 +860,29 @@ export default function PatientSituations({
       onRetirer={basculerFavori}
     />
   );
+
+  // Mode envie (P16/S7) : on arrive ici par « Dire ce qui se passe › », depuis l'exercice. Rien à trier :
+  // la raison rappelée, puis les sept phrases — ni « Pour vous », ni favoris, ni question.
+  if (envie) {
+    return (
+      <div className={`${styles.screen} ${styles.portee}`}>
+        {zoneFavoris}
+        <EnteteEnvie raisons={raisons} />
+        <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
+          {TITRE_RACINE_OUTILS}
+        </h1>
+        <ListePhrases ouverte={phraseOuverte} onBasculer={setPhraseOuverte} onOpenSituation={ouvrirSituation} />
+        {/* Sans raison notée : une ligne discrète, rien de plus (L3-tenir-ajouts.md §K). */}
+        {raisons.length === 0 && (
+          <p className={envieStyles.ligneBas}>
+            <button type="button" className={envieStyles.lien} onClick={onOpenMotivations}>
+              {NOTER_MES_RAISONS}
+            </button>
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={`${styles.screen} ${styles.portee}`}>
@@ -817,88 +894,41 @@ export default function PatientSituations({
       )}
       {zoneFavoris}
 
-      {envie && (
-        <EnteteEnvie
-          raisons={raisons}
-          avant={avant}
-          avantPasse={avantPasse}
-          onAvant={setAvant}
-          onPasserAvant={() => {
-            setAvant(null);
-            setAvantPasse(true);
-          }}
-        />
-      )}
-
-      {/* Mode envie (planche 7, c) : les favoris en tête, juste sous le curseur, dépliés, avant « Pour vous ». */}
-      {envie && blocFavoris}
-
       {pourVous.length > 0 && (
         <section className={`${styles.pourVous} card`} aria-labelledby="pour-vous-titre">
-          {/* Mode envie (planche 7-A) : une ligne repliée, « Pour vous · n outils ›», qui s'ouvre au toucher ;
-              hors mode envie, le bloc reste ouvert comme avant. */}
           <h2 id="pour-vous-titre" className={styles.pourVousTitre}>
-            {envie ? (
-              <button
-                type="button"
-                className={styles.pourVousLigne}
-                aria-expanded={pourVousOuvert}
-                aria-controls="pour-vous-corps"
-                onClick={() => setPourVousOuvert((v) => !v)}
-              >
-                <span>
-                  Pour vous · {pourVous.length} {pourVous.length > 1 ? 'outils' : 'outil'}
-                </span>
-                <ChevronRight size={20} aria-hidden="true" />
-              </button>
-            ) : (
-              'Pour vous'
-            )}
+            Pour vous
           </h2>
-          {(!envie || pourVousOuvert) && (
-            <div id="pour-vous-corps" className={styles.pourVousCorps}>
-              {/* à revalider (Thibault) : d'où vient la sélection, et ce qu'elle n'est pas */}
-              <p className={styles.pourVousTexte}>
-                D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous
-                les autres restent à votre disposition, juste en dessous.
-              </p>
-              <ul className={styles.pourVousListe}>
-                {pourVous.map((outil) => (
-                  <li key={outil.id}>
-                    <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
-                      <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
-                      <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div id="pour-vous-corps" className={styles.pourVousCorps}>
+            {/* à revalider (Thibault) : d'où vient la sélection, et ce qu'elle n'est pas */}
+            <p className={styles.pourVousTexte}>
+              D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction : tous
+              les autres restent à votre disposition, juste en dessous.
+            </p>
+            <ul className={styles.pourVousListe}>
+              {pourVous.map((outil) => (
+                <li key={outil.id}>
+                  <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
+                    <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
+                    <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
-      {/* En mode envie, l'entrée vient sous les situations (planche 7-A) : elles montent dans le premier écran. */}
-      {!envie && entreeMotivations}
+      {entreeMotivations}
 
       <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
         {TITRE_RACINE_OUTILS}
       </h1>
-      {/* Hors envie : sous le titre, au-dessus des phrases (planche 7). */}
-      {!envie && blocFavoris}
+      {/* Sous le titre, au-dessus des phrases (planche 7). */}
+      {blocFavoris}
 
       {/* Les sept phrases (P16/S5, T2 ; planche 4). */}
       <ListePhrases ouverte={phraseOuverte} onBasculer={setPhraseOuverte} onOpenSituation={ouvrirSituation} />
-
-      {envie && entreeMotivations}
-
-      {/* Mode envie sans raison notée : une ligne discrète, rien de plus (L3-tenir-ajouts.md §K). */}
-      {envie && raisons.length === 0 && (
-        <p className={envieStyles.ligneBas}>
-          <button type="button" className={envieStyles.lien} onClick={onOpenMotivations}>
-            {NOTER_MES_RAISONS}
-          </button>
-        </p>
-      )}
 
       {/* Questions sur les raisons de fumer, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>

@@ -4,6 +4,18 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## L'envie en un toucher (P16/S7, 2026-12-15)
+
+Le parcours entier, au téléphone à 360 × 640 : toucher « Envie » lance l'exercice tout de suite (premier favori parmi les sept lancés d'office, sinon Respirer) ; en haut l'échelle 0-10 facultative, en bas « Autre chose ? » ; à la fin, les mêmes questions qu'avant, puis retour à l'écran d'où l'on vient. Mots nouveaux, marqués `// à revalider (Thibault)` (`src/patient/envie/textes.ts`). N1 non joué (session en arrière-plan, sans navigateur) : rien n'a été vu à l'écran.
+
+- [ ] « Envie » **sans favori** : Respirer part-il assez vite, sur le dernier rythme choisi (5 s / 5 s la première fois) ? Le bouton de bascule (« Passer en 4-7-8 ») et la bulle « i » se trouvent-ils sans chercher ?
+- [ ] « Envie » avec un **favori lancé d'office** (ex. les 4D) : c'est lui qui part. Avec un **favori où l'on écrit** (ex. « Une semaine d'observation ») : il ne part jamais, Respirer (ou le favori lancé d'office suivant) part à sa place. Ce choix se comprend-il ?
+- [ ] **L'échelle** (« Votre envie, là ? (si vous voulez) », onze cases, 0 · 5 · 10 écrits) : se laisse-t-elle ignorer ? Une case touchée de nouveau se décoche (choix de code) : utile, ou déroutant ?
+- [ ] **« Autre chose ? »** : le titre et « Dire ce qui se passe › » sur une ligne, les pastilles (titres entiers) sur une ligne qui défile de côté — choix de code pour que l'exercice garde la place. Gêne-t-il l'exercice à 360 × 640 ? Faut-il des noms courts (« Les 4D ») plutôt que les titres entiers ? L'étoile des favoris se voit-elle ?
+- [ ] **Respirer dans la page**, hors envie aussi : plus de fenêtre ; à la fin de la séance, « J'ai terminé » passe au plein dans le pied (Respirer n'a plus son propre bouton). Le passage se remarque-t-il ?
+- [ ] « Dire ce qui se passe › » : la raison rappelée, puis les sept phrases, la barre du bas visible ; ni « Pour vous », ni favoris, ni « Mes motivations », ni question. Trop dépouillé, ou juste ?
+- [ ] Les mots nouveaux : « Votre envie, là ? (si vous voulez) », « Autre chose ? », « Dire ce qui se passe », et « en favori » (lu par le lecteur d'écran après le nom d'un exercice étoilé).
+
 ## Enveloppe refaite : barre du bas, Aujourd'hui (P16/S1, 2026-12-15)
 
 À l'écran, au téléphone à 360 × 640 : la barre du bas (Aujourd'hui · Comprendre · **Envie** · Outils · Parcours) et l'accueil (chemin de pierres, date, une carte du moment, « Noter une cigarette », « Ensuite »). Décision : `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`. Mots écrits hors du doc, marqués `// à revalider (Thibault)`. N1 non joué (session en arrière-plan, sans navigateur).

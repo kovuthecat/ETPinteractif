@@ -1,12 +1,5 @@
 import { useId, useState } from 'react';
-import {
-  BORNE_MAX,
-  BORNE_MIN,
-  PASSER,
-  QUESTION_AVANT,
-  UNE_AUTRE_RAISON,
-  VOUS_AVEZ_NOTE,
-} from './textes';
+import { BORNE_MAX, BORNE_MIN, PASSER, UNE_AUTRE_RAISON, VOUS_AVEZ_NOTE } from './textes';
 import styles from './envie.module.css';
 
 interface CurseurEnvieProps {
@@ -64,39 +57,30 @@ export function CurseurEnvie({ question, valeur, onChange, onPasser }: CurseurEn
 interface EnteteEnvieProps {
   /** Raisons notées dans Mes motivations, dans l'ordre de la liste (lecture seule). */
   raisons: readonly string[];
-  /** Curseur d'avant : valeur (ou `null`), et s'il a été passé. */
-  avant: number | null;
-  avantPasse: boolean;
-  onAvant: (valeur: number) => void;
-  onPasserAvant: () => void;
 }
 
 /**
- * En-tête de Mes outils en « mode envie » (arrivée par « J'ai une envie de fumer », P7/S11) :
- * une raison de la personne, puis le curseur « Votre envie, en ce moment ? ». Aucune raison
- * notée : pas de bloc (la ligne « Noter mes raisons » est en bas de l'écran, posée par
- * `PatientSituations`). Passer le curseur ne change rien à la suite.
+ * En-tête des sept phrases en « mode envie » (P7/S11 ; depuis P16/S7, atteintes par « Dire ce qui se
+ * passe › » depuis l'exercice) : une raison de la personne. Aucune raison notée : pas de bloc (la
+ * ligne « Noter mes raisons » est en bas de l'écran, posée par `PatientSituations`). Le curseur
+ * « avant » n'est plus ici : c'est l'échelle facultative posée sur l'exercice (`EcranEnvie.tsx`).
  */
-export default function EnteteEnvie({ raisons, avant, avantPasse, onAvant, onPasserAvant }: EnteteEnvieProps) {
+export default function EnteteEnvie({ raisons }: EnteteEnvieProps) {
   const [rang, setRang] = useState(0);
   const raison = raisons.length > 0 ? raisons[rang % raisons.length] : null;
 
+  if (raison === null) return null;
   return (
-    <>
-      {raison !== null && (
-        <section className={`${styles.raison} card`}>
-          <p className={styles.raisonLibelle}>{VOUS_AVEZ_NOTE}</p>
-          <p className={styles.raisonTexte} aria-live="polite">
-            «&nbsp;{raison}&nbsp;»
-          </p>
-          {raisons.length > 1 && (
-            <button type="button" className={styles.lien} onClick={() => setRang((r) => r + 1)}>
-              {UNE_AUTRE_RAISON}
-            </button>
-          )}
-        </section>
+    <section className={`${styles.raison} card`}>
+      <p className={styles.raisonLibelle}>{VOUS_AVEZ_NOTE}</p>
+      <p className={styles.raisonTexte} aria-live="polite">
+        «&nbsp;{raison}&nbsp;»
+      </p>
+      {raisons.length > 1 && (
+        <button type="button" className={styles.lien} onClick={() => setRang((r) => r + 1)}>
+          {UNE_AUTRE_RAISON}
+        </button>
       )}
-      {!avantPasse && <CurseurEnvie question={QUESTION_AVANT} valeur={avant} onChange={onAvant} onPasser={onPasserAvant} />}
-    </>
+    </section>
   );
 }

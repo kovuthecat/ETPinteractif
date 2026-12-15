@@ -242,3 +242,128 @@
 .rappelMot strong {
   font-weight: 700;
 }
+
+/* --- L'exercice pendant une envie (P16/S7 ; planche 3, `.echelle`) --- */
+
+/* L'échelle facultative, en tête du cadre : onze cases, aucune choisie à l'ouverture. */
+.echelleBloc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-sm);
+}
+
+.echelleQuestion {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-soft);
+}
+
+.echelleCases {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 3px;
+}
+
+/* 44 px de haut (cible tactile) ; à 360 px de large, onze cases tiennent sur une ligne. */
+.echelleCase {
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: 700 13px 'Work Sans', sans-serif;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+/* La case choisie : au trait, sans couleur qui dirait le sens du chiffre (§J). */
+.echelleCase[aria-pressed='true'] {
+  border: 2px solid var(--color-nav);
+  background: var(--color-nav-soft);
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.echelleCase:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* « Autre chose ? » (emplacement `pied`) : le titre et le lien sur une ligne, les pastilles sur une
+   autre, qui défile de côté — l'exercice garde la hauteur de l'écran. */
+.autreChose {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-md);
+  padding: 10px 16px 12px;
+}
+
+.autreChoseTete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-sm);
+}
+
+.autreChoseTitre {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.autreChoseTete .lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chevron {
+  flex: none;
+}
+
+.autreChosePuces {
+  display: flex;
+  gap: var(--space-sm);
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.autreChosePuces li {
+  flex: none;
+}
+
+/* Une pastille par exercice, sur une ligne : le titre entier, jamais coupé en deux lignes. */
+.puceExercice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  border-color: var(--color-nav);
+  color: var(--color-nav);
+}
+
+.etoile {
+  flex: none;
+  fill: currentColor;
+}
+
+/* Lu par le lecteur d'écran, hors du flux à l'écran. */
+.horsFlux {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

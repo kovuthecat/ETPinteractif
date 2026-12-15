@@ -3,26 +3,53 @@
  * envie et hors envie, la fin d'envie, « nommer d'abord » — et ce qui arrive dans le stockage.
  * (Le N1 au navigateur n'a pas pu être joué depuis la copie isolée : voir le bilan de S11.)
  */
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import CadreOutil from '../situations/CadreOutil';
 import PatientSituations from '../situations/PatientSituations';
-import { TITRE_RACINE_OUTILS } from '../situations/phrases';
+import { PHRASES, TITRE_RACINE_OUTILS } from '../situations/phrases';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_PROGRESSION, lireProgression } from '../progression/gestes';
+import { AutreChose, EchelleEnvie } from './EcranEnvie';
 import FinEnvie from './FinEnvie';
 import { avancer, enregistrerGestes, sortirOutil, type EtatFin } from './parcours';
 import {
+  AUTRE_CHOSE,
+  DIRE_CE_QUI_SE_PASSE,
   J_AI_TERMINE,
   NOMMER_QUESTION,
   NOTER_MES_RAISONS,
   PHRASE_ENVIE,
   QUESTION_APRES,
   QUESTION_AVANT,
+  QUESTION_ECHELLE,
   QUESTION_TRAVERSEE,
   UNE_AUTRE_RAISON,
   VOUS_AVEZ_NOTE,
 } from './textes';
+
+// Banc d'essai des gestes (aucun navigateur ici) : tant que `harnais` est nul, les crochets sont ceux de
+// React (les rendus en chaîne n'y voient rien) ; sinon l'écran est rejoué comme une fonction, son état
+// gardé d'un rendu à l'autre, pour appeler les rappels de l'arbre rendu et relire l'écran d'après. Les
+// effets ne tournent pas.
+interface Harnais {
+  useState: (initial: unknown) => [unknown, (valeur: unknown) => void];
+  useRef: (initial: unknown) => { current: unknown };
+}
+let harnais: Harnais | null = null;
+vi.mock('react', async (importOriginal) => {
+  const reel = await importOriginal<typeof import('react')>();
+  return {
+    ...reel,
+    useState: (initial: unknown) => (harnais ? harnais.useState(initial) : (reel.useState as (i: unknown) => unknown)(initial)),
+    useRef: (initial: unknown) => (harnais ? harnais.useRef(initial) : (reel.useRef as (i: unknown) => unknown)(initial)),
+    useEffect: (...args: Parameters<typeof reel.useEffect>) => (harnais ? undefined : reel.useEffect(...args)),
+    useCallback: <T,>(fn: T, deps: readonly unknown[]) => (harnais ? fn : reel.useCallback(fn as never, deps)),
+    useMemo: <T,>(fabrique: () => T, deps: readonly unknown[]) => (harnais ? fabrique() : reel.useMemo(fabrique, deps)),
+    useId: () => (harnais ? ':banc:' : reel.useId()),
+  };
+});
 
 const rien = () => {};
 
@@ -75,8 +102,8 @@ function situations(props: { envie?: boolean; outil?: string | null; situation?:
 
 const DEUX_RAISONS = { [CLE_MOTIVATIONS]: { raisons: ['Pour ma fille', 'Monter l\'escalier'], noteImportance: '', noteConfiance: '' } };
 
-describe('T1 — Mes outils en mode envie', () => {
-  it('avec deux raisons : la première en tête, le lien vers la suivante, puis le curseur, puis les situations', () => {
+describe('T1 — les sept phrases en mode envie (« Dire ce qui se passe », P16/S7)', () => {
+  it('avec deux raisons : la première en tête, le lien vers la suivante, puis les sept phrases — sans curseur', () => {
     simulerStockage(DEUX_RAISONS);
     const html = situations({ envie: true });
     const t = texte(html);
@@ -84,17 +111,19 @@ describe('T1 — Mes outils en mode envie', () => {
     expect(t).toContain('« Pour ma fille »');
     expect(t).not.toContain('Monter');
     expect(t).toContain(UNE_AUTRE_RAISON);
-    expect(t.indexOf(VOUS_AVEZ_NOTE)).toBeLessThan(t.indexOf(QUESTION_AVANT));
-    expect(t.indexOf(QUESTION_AVANT)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
+    expect(t.indexOf(VOUS_AVEZ_NOTE)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
+    for (const p of PHRASES) expect(t, p.phrase).toContain(p.phrase);
     expect(t).not.toContain(NOTER_MES_RAISONS);
+    // La mesure « avant » n'est plus un écran à franchir : elle est sur l'exercice.
+    expect(t).not.toContain(QUESTION_AVANT);
+    expect(t).not.toContain(QUESTION_ECHELLE);
+    expect(html).not.toContain('type="range"');
   });
 
-  it('le curseur ne montre aucune valeur au départ (bouton masqué, aucun chiffre)', () => {
-    simulerStockage(DEUX_RAISONS);
-    const html = situations({ envie: true });
-    expect(html).toMatch(/type="range"[^>]*class="[^"]*curseurVide/);
-    expect(html).toContain('aria-valuetext="pas encore réglé"');
-    expect(html).toMatch(/<p class="[^"]*valeur[^"]*" aria-hidden="true"><\/p>/);
+  it('rien à trier : ni « Pour vous », ni favoris, ni « Mes motivations », ni question', () => {
+    simulerStockage({ ...DEUX_RAISONS, 'etp.patient.favoris': ['outil-vague-4d'] });
+    const t = texte(situations({ envie: true }));
+    for (const absent of ['Pour vous', 'Mes favoris', 'Mes raisons de changer']) expect(t).not.toContain(absent);
   });
 
   it('une seule raison : pas de lien « Une autre de mes raisons »', () => {
@@ -106,7 +135,6 @@ describe('T1 — Mes outils en mode envie', () => {
     simulerStockage();
     const t = texte(situations({ envie: true }));
     expect(t).not.toContain(VOUS_AVEZ_NOTE);
-    expect(t).toContain(QUESTION_AVANT);
     expect(t).toContain(NOTER_MES_RAISONS);
     expect(t.indexOf(NOTER_MES_RAISONS)).toBeGreaterThan(t.indexOf(TITRE_RACINE_OUTILS));
   });
@@ -196,5 +224,190 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
 
   it('stockage indisponible : l\'écriture échoue sans lever, l\'écran continue', () => {
     expect(enregistrerGestes([{ type: 'envie' }])).toEqual({ ok: false, motif: 'stockage' });
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// P16/S7 · T2 — l'exercice pendant une envie : l'échelle en haut, « Autre chose ? » en bas
+// ---------------------------------------------------------------------------------------------
+
+describe('T2 (P16/S7) — Respirer lancé par « Envie » : l\'échelle et « Autre chose ? » dans la page', () => {
+  it('l\'échelle, Respirer puis « Autre chose ? », dans cet ordre, sans voile ni fenêtre devant', () => {
+    simulerStockage();
+    const html = situations({ envie: true, outil: 'outil-respiration' });
+    const t = texte(html);
+    expect(t).toContain(QUESTION_ECHELLE);
+    expect(t).toContain(AUTRE_CHOSE);
+    expect(t).toContain(DIRE_CE_QUI_SE_PASSE);
+    // Respirer dans la page : ni voile, ni fenêtre, ni capture du focus — rien ne recouvre l'échelle.
+    expect(html).not.toContain('role="dialog"');
+    expect(html).not.toContain('aria-modal');
+    expect(html).not.toMatch(/class="[^"]*_overlay_/);
+    const iEchelle = html.indexOf(QUESTION_ECHELLE);
+    const iRespirer = html.indexOf('aria-label="Exercice de respiration guidée"');
+    const iAutre = html.indexOf(AUTRE_CHOSE);
+    expect(iEchelle).toBeGreaterThan(0);
+    expect(iEchelle).toBeLessThan(iRespirer);
+    expect(iRespirer).toBeLessThan(iAutre);
+  });
+
+  it('l\'échelle : onze cases de 0 à 10, aucune choisie à l\'ouverture, pas de « Passer »', () => {
+    simulerStockage();
+    const html = situations({ envie: true, outil: 'outil-respiration' });
+    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10"/g)];
+    expect(cases.map((c) => Number(c[2]))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(cases.every((c) => c[1] === 'false')).toBe(true);
+    expect(texte(html)).not.toMatch(/\bPasser\b(?! en)/);
+  });
+
+  it('« Autre chose ? » : les six autres exercices lancés d\'office, favoris en tête et marqués d\'une étoile', () => {
+    simulerStockage({ 'etp.patient.favoris': ['outil-journal', 'outil-jouer'] });
+    const html = situations({ envie: true, outil: 'outil-respiration' });
+    const bloc = html.slice(html.indexOf(AUTRE_CHOSE));
+    const pastilles = [...bloc.matchAll(/<button type="button" class="[^"]*_puceExercice_[^"]*">([^<]+)/g)].map((m) =>
+      m[1].replace(/&#x27;/g, "'"),
+    );
+    expect(pastilles).toHaveLength(6);
+    expect(pastilles[0]).toBe('Jouer');
+    expect(pastilles).not.toContain('Respirer pour redescendre');
+    expect(pastilles).not.toContain("Une semaine d'observation"); // un favori où l'on écrit n'y est jamais
+    expect(texte(bloc)).toContain('Jouer , en favori');
+  });
+
+  it('hors envie : ni échelle ni « Autre chose ? » ; Respirer est dans la page aussi', () => {
+    simulerStockage();
+    const html = situations({ outil: 'outil-respiration' });
+    const t = texte(html);
+    expect(t).not.toContain(QUESTION_ECHELLE);
+    expect(t).not.toContain(AUTRE_CHOSE);
+    expect(html).not.toContain('role="dialog"');
+    expect(html).toContain('aria-label="Exercice de respiration guidée"');
+  });
+});
+
+/** Les éléments d'un arbre rendu, en profondeur — enfants et props qui portent des éléments (`enTete`, `pied`). */
+function* elements(noeud: unknown): Generator<ReactElement<Record<string, unknown>>> {
+  if (Array.isArray(noeud)) {
+    for (const n of noeud) yield* elements(n);
+  } else if (isValidElement<Record<string, unknown>>(noeud)) {
+    yield noeud;
+    for (const valeur of Object.values(noeud.props)) yield* elements(valeur);
+  }
+}
+
+function trouver<P>(arbre: unknown, type: unknown): P {
+  const e = [...elements(arbre)].find((x) => x.type === type);
+  expect(e, 'élément introuvable').toBeTruthy();
+  return e!.props as P;
+}
+
+/**
+ * L'écran rejoué comme une fonction (banc d'essai), état gardé entre deux rendus. `outil` change
+ * comme le ferait la navigation (« Autre chose ? » remplace l'entrée), l'écran restant monté.
+ */
+function monterEnvie(rappels: { onChangerExercice?: (id: string) => void } = {}) {
+  const casiers = new Map<number, unknown>();
+  let rang = 0;
+  const banc: Harnais = {
+    useState: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, typeof initial === 'function' ? (initial as () => unknown)() : initial);
+      return [
+        casiers.get(k),
+        (valeur) => {
+          casiers.set(k, typeof valeur === 'function' ? (valeur as (v: unknown) => unknown)(casiers.get(k)) : valeur);
+        },
+      ];
+    },
+    useRef: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, { current: initial });
+      return casiers.get(k) as { current: unknown };
+    },
+  };
+  return (outil: string): ReactElement => {
+    rang = 0;
+    harnais = banc;
+    try {
+      return PatientSituations({
+        onBack: rien,
+        onNavigate: rien,
+        situation: null,
+        outil,
+        onOpenSituation: rien,
+        onOpenOutil: rien,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+        envie: true,
+        onFinEnvie: rien,
+        onChangerExercice: rappels.onChangerExercice,
+      }) as ReactElement;
+    } finally {
+      harnais = null;
+    }
+  };
+}
+
+type PropsEchelle = Parameters<typeof EchelleEnvie>[0];
+type PropsAutre = Parameters<typeof AutreChose>[0];
+type PropsCadre = Parameters<typeof CadreOutil>[0];
+type PropsFin = Parameters<typeof FinEnvie>[0];
+
+describe('T2 (P16/S7) — la valeur de l\'échelle arrive à la fin d\'envie, jamais enregistrée', () => {
+  it('échelle non touchée : « J\'ai terminé » mène à la fin d\'envie avec un « avant » nul', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    expect(trouver<PropsEchelle>(rendu('outil-respiration'), EchelleEnvie).valeur).toBeNull();
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    expect(trouver<PropsFin>(rendu('outil-respiration'), FinEnvie).depart.avant).toBeNull();
+  });
+
+  it('échelle à 6 puis « J\'ai terminé » : la fin d\'envie reçoit 6 ; rien de l\'échelle n\'est sur le disque', () => {
+    const disque = simulerStockage();
+    const rendu = monterEnvie();
+    trouver<PropsEchelle>(rendu('outil-respiration'), EchelleEnvie).onChoisir(6);
+    expect(trouver<PropsEchelle>(rendu('outil-respiration'), EchelleEnvie).valeur).toBe(6);
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    const fin = trouver<PropsFin>(rendu('outil-respiration'), FinEnvie).depart;
+    expect(fin.avant).toBe(6);
+    expect(fin.etape).toBe('mesure');
+    expect([...disque.keys()]).toEqual([CLE_PROGRESSION]);
+    expect(disque.get(CLE_PROGRESSION)).not.toMatch(/"avant"|:6\b/);
+  });
+
+  it('changer d\'exercice par « Autre chose ? » garde la valeur, ne compte rien, ne mène pas à la fin d\'envie', () => {
+    const disque = simulerStockage();
+    const changer = vi.fn();
+    const rendu = monterEnvie({ onChangerExercice: changer });
+    trouver<PropsEchelle>(rendu('outil-respiration'), EchelleEnvie).onChoisir(6);
+    trouver<PropsAutre>(rendu('outil-respiration'), AutreChose).onChanger('outil-bouger');
+    expect(changer).toHaveBeenCalledWith('outil-bouger');
+    expect(disque.size).toBe(0);
+    // La navigation a remplacé l'entrée : le nouvel exercice, l'écran toujours monté.
+    const apres = rendu('outil-bouger');
+    expect([...elements(apres)].some((e) => e.type === FinEnvie)).toBe(false);
+    expect(trouver<PropsEchelle>(apres, EchelleEnvie).valeur).toBe(6);
+    trouver<PropsCadre>(apres, CadreOutil).onTerminer();
+    expect(trouver<PropsFin>(rendu('outil-bouger'), FinEnvie).depart.avant).toBe(6);
+  });
+
+  it('une case touchée de nouveau se décoche : l\'échelle revient à « pas touchée »', () => {
+    const echelle = renderToStaticMarkup(createElement(EchelleEnvie, { valeur: 6, onChoisir: rien }));
+    expect(echelle).toContain('aria-pressed="true" aria-label="6 sur 10"');
+    expect([...echelle.matchAll(/aria-pressed="true"/g)]).toHaveLength(1);
+    // La case choisie rend `null` à son second toucher ; une autre case rend son chiffre.
+    const vus: Array<number | null> = [];
+    harnais = { useState: (i) => [i, rien], useRef: (i) => ({ current: i }) };
+    let arbre: ReactElement;
+    try {
+      arbre = EchelleEnvie({ valeur: 6, onChoisir: (v) => vus.push(v) }) as ReactElement;
+    } finally {
+      harnais = null;
+    }
+    const cases = [...elements(arbre)];
+    (cases.find((e) => e.props['aria-label'] === '6 sur 10')?.props.onClick as () => void)();
+    (cases.find((e) => e.props['aria-label'] === '3 sur 10')?.props.onClick as () => void)();
+    expect(vus).toEqual([null, 3]);
   });
 });

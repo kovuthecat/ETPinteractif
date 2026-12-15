@@ -1,15 +1,16 @@
 /**
- * Respirer dans l'app patient (D24, `docs/patient/revue-outils-2026-12.md`) : la feuille plein écran
- * recouvre le pied du cadre, donc « J'ai terminé » doit lui être passé ; il compte l'outil, la croix
- * ne le compte pas. La feuille est remplacée par une doublure qui garde ses props : l'état « fin de
- * l'exercice » est interne au composant, et le rendu en chaîne ne le joue pas (l'écran est vérifié
- * au navigateur).
+ * Respirer dans l'app patient (P16/S7 ; avant, D24 : une feuille plein écran qui portait son propre
+ * « J'ai terminé ») : dans la page (`integre`), sur le dernier rythme choisi, qu'il retient, avec la
+ * bulle de chaque rythme ; sa fin rend plein le « J'ai terminé » du cadre, sans bouton à lui. Le
+ * composant est remplacé par une doublure qui garde ses props : son état interne (rythme affiché, fin
+ * de la séance) est vérifié par `RespirationGuidee.test.tsx`.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RespirationGuideeProps } from '../../components/RespirationGuidee';
-import { J_AI_TERMINE } from '../envie/textes';
+import { CLE_RYTHME } from '../respirer/rythme';
+import { BULLES_RESPIRER } from '../respirer/textes';
 import PatientSituations, { VOIR_GUIDE_SUBSTITUTS } from './PatientSituations';
 
 let recu: RespirationGuideeProps | null = null;
@@ -40,7 +41,13 @@ afterEach(() => {
 
 const rien = () => {};
 
-function ouvrir(props: { outil: string; situation?: string | null; onCloseOutil?: () => void; onOuvrirGuideSubstituts?: () => void }) {
+function ouvrir(props: {
+  outil: string;
+  situation?: string | null;
+  envie?: boolean;
+  onCloseOutil?: () => void;
+  onOuvrirGuideSubstituts?: () => void;
+}) {
   return renderToStaticMarkup(
     createElement(PatientSituations, {
       onBack: rien,
@@ -53,6 +60,8 @@ function ouvrir(props: { outil: string; situation?: string | null; onCloseOutil?
       onCloseOutil: props.onCloseOutil ?? rien,
       onOtherSituation: rien,
       onOpenMotivations: rien,
+      envie: props.envie,
+      onFinEnvie: rien,
     }),
   );
 }
@@ -65,28 +74,56 @@ function foisCompte(outilId: string): number {
   return outils[outilId] ?? 0;
 }
 
-describe('Respirer dans l\'app patient (D24)', () => {
-  it('la feuille reçoit « J\'ai terminé » : la sortie qui compte vit dans la feuille', () => {
+describe('Respirer dans l\'app patient (P16/S7)', () => {
+  it('dans la page, hors envie comme pendant une envie : `integre`, et sa forme de l\'app (P12/S15)', () => {
+    for (const envie of [false, true]) {
+      recu = null;
+      ouvrir({ outil: 'outil-respiration', envie });
+      // TypeScript ne voit pas que le rendu vient de remplir `recu`.
+      const props = recu as RespirationGuideeProps | null;
+      expect(props, `envie=${envie}`).not.toBeNull();
+      expect(props?.integre, `envie=${envie}`).toBe(true);
+      expect(props?.formeApp, `envie=${envie}`).toBe(true);
+    }
+  });
+
+  it('première ouverture : le rythme 5 s / 5 s ; ensuite, le rythme retenu', () => {
     ouvrir({ outil: 'outil-respiration' });
-    expect(recu).not.toBeNull();
-    expect(recu?.libelleTerminer).toBe(J_AI_TERMINE);
-    expect(typeof recu?.onTerminer).toBe('function');
-  });
-
-  it('« J\'ai terminé » compte l\'outil dans Mon parcours et ferme l\'outil', () => {
-    const fermer = vi.fn();
-    ouvrir({ outil: 'outil-respiration', onCloseOutil: fermer });
-    recu?.onTerminer?.();
-    expect(foisCompte('outil-respiration')).toBe(1);
-    expect(fermer).toHaveBeenCalledTimes(1);
-  });
-
-  it('la feuille est ouverte dans sa forme de l\'app (P12/S15 : souffle ralenti, image fixe sous « réduire les animations »)', () => {
+    expect(recu?.rythmeInitial).toBe('coherence');
+    disque.set(CLE_RYTHME, JSON.stringify('478'));
     ouvrir({ outil: 'outil-respiration' });
-    expect(recu?.formeApp).toBe(true);
+    expect(recu?.rythmeInitial).toBe('478');
   });
 
-  it('la croix ferme sans compter', () => {
+  it('la bascule écrit le rythme choisi, sous sa seule clé ; on se rouvre dessus', () => {
+    ouvrir({ outil: 'outil-respiration' });
+    recu?.onRythme?.('478');
+    expect([...disque.keys()]).toEqual([CLE_RYTHME]);
+    expect(JSON.parse(disque.get(CLE_RYTHME)!)).toBe('478');
+    ouvrir({ outil: 'outil-respiration' });
+    expect(recu?.rythmeInitial).toBe('478');
+    recu?.onRythme?.('coherence');
+    ouvrir({ outil: 'outil-respiration' });
+    expect(recu?.rythmeInitial).toBe('coherence');
+  });
+
+  it('la bulle de chaque rythme : les phrases validées de `respirer/textes.ts`, pour les deux rythmes', () => {
+    ouvrir({ outil: 'outil-respiration' });
+    expect(recu?.bulles).toBe(BULLES_RESPIRER);
+    expect(Object.keys(recu?.bulles ?? {}).sort()).toEqual(['478', 'coherence']);
+  });
+
+  it('sa fin est signalée au cadre (`onFin`) : pas de bouton de fin à lui (`onTerminer` absent)', () => {
+    ouvrir({ outil: 'outil-respiration' });
+    expect(typeof recu?.onFin).toBe('function');
+    expect(recu?.onTerminer).toBeUndefined();
+    expect(recu?.libelleTerminer).toBeUndefined();
+    // Signaler la fin ne compte rien : seul « J'ai terminé » (le cadre) compte.
+    recu?.onFin?.();
+    expect(foisCompte('outil-respiration')).toBe(0);
+  });
+
+  it('la sortie qui ne compte pas (`onClose`) ferme sans compter', () => {
     const fermer = vi.fn();
     ouvrir({ outil: 'outil-respiration', onCloseOutil: fermer });
     recu?.onClose();

@@ -71,8 +71,28 @@ export const JE_NE_SAIS_PAS = 'Je ne sais pas';
 /** à revalider (Thibault) : rappel du mot au-dessus du minuteur (le mot n'est pas enregistré). */
 export const RAPPEL_MOT = "Ce qui vient avec l'envie :";
 
+// --- P16/S7 : l'envie en un toucher (mots de la maquette, planche 3) -------------------------
+
+// à revalider (Thibault) : libellé de l'échelle facultative posée sur l'exercice.
+export const QUESTION_ECHELLE = 'Votre envie, là ? (si vous voulez)';
+// à revalider (Thibault) : titre du bloc des autres exercices, sous l'exercice en cours.
+export const AUTRE_CHOSE = 'Autre chose ?';
+// à revalider (Thibault) : lien vers les sept phrases (le « › » est dessiné à côté).
+export const DIRE_CE_QUI_SE_PASSE = 'Dire ce qui se passe';
+// à revalider (Thibault) : ce que le lecteur d'écran entend après le nom d'un exercice en favori (★).
+export const EN_FAVORI = 'en favori';
+
 /**
  * Exports qui ne viennent pas du doc d'autorité : à revalider (Thibault). Le test vérifie que
  * tous les autres textes figurent mot pour mot dans `L3-tenir-ajouts.md`.
  */
-export const TEXTES_A_REVALIDER: readonly string[] = ['NOMMER_CHAMP', 'COMMENCER', 'JE_NE_SAIS_PAS', 'RAPPEL_MOT'];
+export const TEXTES_A_REVALIDER: readonly string[] = [
+  'NOMMER_CHAMP',
+  'COMMENCER',
+  'JE_NE_SAIS_PAS',
+  'RAPPEL_MOT',
+  'QUESTION_ECHELLE',
+  'AUTRE_CHOSE',
+  'DIRE_CE_QUI_SE_PASSE',
+  'EN_FAVORI',
+];
