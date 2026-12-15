@@ -57,9 +57,15 @@ export interface Nav {
   outil?: string;
   /** Mes outils : écran « Mes motivations » ouvert. */
   motivations?: boolean;
-  /** Mes outils : « mode envie » — arrivée par le raccourci « J'ai une envie de fumer » (P7/S11).
+  /** Mes outils : « mode envie » — arrivée par le bouton « Envie » (P7/S11, P16/S7).
    *  Gardé par les sous-écrans de Mes outils (situation, outil), perdu au changement d'onglet. */
   envie?: boolean;
+  /**
+   * Mode envie (P16/S7) : nombre d'entrées empilées DANS l'envie après la première (« Dire ce qui se
+   * passe », une situation, un outil) — un compte de pas, jamais une donnée saisie. Absent = 0. Il dit
+   * à `retourFinEnvie` combien d'entrées remonter pour revenir à l'écran d'où « Envie » a été touché.
+   */
+  pasEnvie?: number;
   /** Mon parcours : écran « Mes données » ouvert. */
   donnees?: boolean;
   /** Mon parcours : écran « Mon profil » ouvert. */
@@ -190,8 +196,9 @@ function normaliser(nav: Nav): Nav {
     case 'outils': {
       if (nav.motivations) return { espace, idx, motivations: true };
       // Mode envie : ajouté seulement quand il est vrai, pour que les états hors envie gardent
-      // exactement leur forme d'avant (aucun champ ajouté).
-      const envie = nav.envie === true ? { envie: true } : {};
+      // exactement leur forme d'avant (aucun champ ajouté). Le compte des pas, seulement s'il est > 0.
+      const pas = nav.envie === true && estIndex(nav.pasEnvie) && nav.pasEnvie > 0 ? { pasEnvie: nav.pasEnvie } : {};
+      const envie = nav.envie === true ? { envie: true, ...pas } : {};
       // `outil` seul est valide (ouverture directe d'un outil, sans situation choisie).
       if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil, ...envie } : { espace, idx, ...envie };
       return nav.outil
@@ -249,6 +256,8 @@ export function lireEtat(state: unknown): Nav | null {
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
     envie: s.envie === true ? true : undefined,
+    // Compte invalide : écarté (0), le retour de fin d'envie remonte d'une seule entrée.
+    pasEnvie: estIndex(s.pasEnvie) ? s.pasEnvie : undefined,
     donnees: s.donnees === true ? true : undefined,
     profil: s.profil === true ? true : undefined,
     reglages: s.reglages === true ? true : undefined,
@@ -296,9 +305,12 @@ export function estRacine(nav: Nav): boolean {
   );
 }
 
-/** Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). */
+/**
+ * Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). En mode envie, l'entrée
+ * compte un pas de plus (`pasEnvie`) ; un écran qui ne garde pas le mode (« Mes motivations ») le perd.
+ */
 export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
-  return normaliser({ ...nav, ...sous, idx: nav.idx + 1 });
+  return normaliser({ ...nav, ...sous, idx: nav.idx + 1, pasEnvie: (nav.pasEnvie ?? 0) + 1 });
 }
 
 /**
@@ -423,26 +435,48 @@ export function ouvrirEspace(nav: Nav, espace: Espace): Nav {
 }
 
 /**
- * Raccourci « Envie » (bouton central de la barre du bas depuis P16/S1, avant lui « J'ai une envie
- * de fumer » sur Aujourd'hui) : EMPILE la racine de Mes outils en mode envie (une raison de la
- * personne et le curseur en tête, P7/S11) — on ne change pas d'onglet, la fin de l'envie ramène
- * d'où l'on vient. L'onglet Mes outils, lui, n'ouvre jamais ce mode.
+ * Bouton « Envie » (au centre de la barre du bas, P16/S1) : EMPILE **une seule** entrée, l'exercice
+ * choisi ouvert en mode envie (`{ espace: 'outils', envie: true, outil }`, P16/S7) — on ne change pas
+ * d'onglet, la fin de l'envie ramène d'où l'on vient. L'identifiant vient de `PatientApp`, qui lit les
+ * favoris au moment du toucher (`choisirExercice`) : la navigation ne lit aucune donnée. Déjà en mode
+ * envie : rien ne change (l'état est rendu tel quel). L'onglet Mes outils n'ouvre jamais ce mode.
  */
-export function ouvrirEnvie(nav: Nav): Nav {
-  return { espace: 'outils', envie: true, idx: nav.idx + 1 };
+export function ouvrirEnvie(nav: Nav, outil: string): Nav {
+  if (nav.espace === 'outils' && nav.envie) return nav;
+  return normaliser({ espace: 'outils', envie: true, outil, idx: nav.idx + 1 });
 }
 
 /**
- * Fin du parcours d'une envie : nombre d'entrées à remonter pour revenir à l'écran d'où la
- * personne est partie (celui du raccourci). L'entrée « mode envie » est à `1 + profondeur` :
- * une situation et un outil ouverts depuis elle ajoutent chacun une entrée. Jamais plus que
- * `nav.idx` (on ne quitte pas l'app). `0` hors mode envie, ou si l'entrée de départ est
- * introuvable : l'appelant revient alors à Aujourd'hui par un changement d'onglet.
+ * « Autre chose ? » pendant une envie (P16/S7) : l'exercice touché REMPLACE l'entrée courante (même
+ * `idx`, même compte de pas) — « précédent » ne fait pas repasser par chaque exercice essayé. Hors
+ * mode envie, l'état est rendu tel quel.
+ */
+export function changerExercice(nav: Nav, outil: string): Nav {
+  if (nav.espace !== 'outils' || !nav.envie) return nav;
+  return normaliser({ espace: 'outils', envie: true, pasEnvie: nav.pasEnvie, outil, idx: nav.idx });
+}
+
+/**
+ * « Dire ce qui se passe › » pendant une envie (P16/S7) : EMPILE la racine de Mes outils en mode envie
+ * (les sept phrases), un pas de plus. Hors mode envie, l'état est rendu tel quel.
+ */
+export function direCeQuiSePasse(nav: Nav): Nav {
+  if (nav.espace !== 'outils' || !nav.envie) return nav;
+  return normaliser({ espace: 'outils', envie: true, pasEnvie: (nav.pasEnvie ?? 0) + 1, idx: nav.idx + 1 });
+}
+
+/**
+ * Fin du parcours d'une envie : nombre d'entrées à remonter pour revenir à l'écran d'où « Envie » a
+ * été touché — `1 + pasEnvie` (la première entrée de l'envie, puis chaque pas empilé dedans ; un
+ * exercice changé par « Autre chose ? » remplace, il ne compte pas). Jamais plus que `nav.idx` (on
+ * ne quitte pas l'app). `0` hors mode envie, ou si l'entrée de départ est introuvable : l'appelant
+ * revient alors à Aujourd'hui par un changement d'onglet. Un état d'une version précédente (sans
+ * compte) remonte d'une entrée.
  */
 export function retourFinEnvie(nav: Nav): number {
   if (nav.espace !== 'outils' || !nav.envie) return 0;
-  const profondeur = 1 + (nav.situation !== undefined ? 1 : 0) + (nav.outil !== undefined ? 1 : 0);
-  return profondeur <= nav.idx ? profondeur : 0;
+  const n = 1 + (nav.pasEnvie ?? 0);
+  return n <= nav.idx ? n : 0;
 }
 
 /**

@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trouverDossier } from '../content/tabac/dossiers';
+import { OUTILS } from '../content/tabac/outils';
+import { favorisCourants } from './favoris/favoris';
+import { choisirExercice } from './outils/exerciceEnvie';
 import NoterCigarette, { AccuseNote } from './carnet/NoterCigarette';
 import PatientCarnet from './carnet/PatientCarnet';
 import Aujourdhui from './espaces/Aujourdhui';
@@ -127,6 +130,15 @@ function PatientApp() {
     window.history.pushState(entree, '');
     setNav(entree);
   }, []);
+
+  /**
+   * « Envie » (P16/S7) : les favoris sont lus au moment du toucher, l'exercice choisi s'ouvre d'emblée
+   * (une seule entrée). Déjà en mode envie : rien.
+   */
+  const lancerEnvie = () => {
+    const suivant = ouvrirEnvie(nav, choisirExercice(favorisCourants(), OUTILS));
+    if (suivant !== nav) empiler(suivant);
+  };
 
   const ouvrir = useCallback((sous: SousEcran) => empiler(ouvrirSousEcran(nav, sous)), [empiler, nav]);
   const aller = useCallback((espace: Espace) => empiler(ouvrirEspace(nav, espace)), [empiler, nav]);
@@ -352,9 +364,9 @@ function PatientApp() {
           ))}
       </main>
       {avecBarre && (
-        // « Envie » EMPILE l'écran d'envie sur l'écran courant (on ne change pas d'onglet) : la fin
+        // « Envie » EMPILE l'exercice choisi sur l'écran courant (on ne change pas d'onglet) : la fin
         // de l'envie ramène d'où l'on vient (réponse du 2026-12-15).
-        <BarreOnglets actif={nav.espace} onChange={choisirEspace} onEnvie={() => empiler(ouvrirEnvie(nav))} />
+        <BarreOnglets actif={nav.espace} onChange={choisirEspace} onEnvie={lancerEnvie} />
       )}
     </div>
   );
