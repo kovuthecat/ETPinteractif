@@ -12,6 +12,13 @@
   height: auto;
   aspect-ratio: 1;
   overflow: visible;
+  /* Le cartouche (src/patient/sombre.css, planche 8) : transparent et sans marge en clair ; en
+     sombre, le compagnon garde ses couleurs sur un papier clair. Un seul point de montage pour
+     toutes ses apparitions (Aujourd'hui, Mon parcours, grilles de choix). */
+  box-sizing: border-box;
+  padding: var(--cartouche-marge);
+  border-radius: var(--radius);
+  background: var(--cartouche-dessin);
 }
 
 /* La taille vient de l'appelant : par défaut le dessin remplit son parent, et toute classe de

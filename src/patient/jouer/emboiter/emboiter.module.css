@@ -30,7 +30,7 @@
 }
 
 .vide {
-  fill: oklch(95% 0.012 75);
+  fill: var(--case-vide); /* src/patient/sombre.css : en sombre, un cran au-dessus du plateau */
 }
 
 /* Les trois teintes des pièces (couleurs claires de la maquette) : ocre, vert, bleu. */

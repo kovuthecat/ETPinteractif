@@ -91,7 +91,7 @@
 
 .ton_vigilance {
   background: var(--color-vigilance-soft);
-  color: oklch(40% 0.11 70);
+  color: var(--encre-vigilance);
 }
 
 .phraseTexte {
@@ -199,6 +199,10 @@
   height: 100%;
   object-fit: contain;
   border-radius: var(--radius-sm);
+  /* Le cartouche (src/patient/sombre.css) : en sombre, le trait foncé du dessin reste sur du clair. */
+  box-sizing: border-box;
+  padding: var(--cartouche-marge);
+  background: var(--cartouche-dessin);
 }
 
 .illustrationFallback {
@@ -386,9 +390,9 @@
 
 /* Bouton désactivé : pâle, sans ombre (la phrase qui dit quoi faire vient avec l'outil, S11). */
 .portee :global(.btn:disabled) {
-  background: oklch(90% 0.01 230);
+  background: var(--bouton-inactif-fond);
   border-color: transparent;
-  color: oklch(42% 0.02 240);
+  color: var(--bouton-inactif-encre);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -403,7 +407,14 @@
 /* Pastilles : texte foncé sur fond pâle (≥ 4,5 : 1), 14 px au moins (D10, D11). L'ocre de
    « Signes physiques du manque » passe de 2,56 : 1 au brun foncé de la maquette. */
 .portee :global(.chip--vigilance) {
-  --chip-fg: oklch(40% 0.11 70);
+  --chip-fg: var(--encre-vigilance);
+}
+
+/* « Surfer la vague » (outil partagé) : le voile blanc de l'étape ouverte porte un texte aux
+   couleurs de l'app ; en sombre, ce texte s'éclaircit, le voile s'assombrit (src/patient/sombre.css).
+   En clair, la valeur est celle de la feuille de l'outil. */
+.portee :global(#vague-d-overlay) {
+  background: var(--voile-vague);
 }
 
 .portee :global(.chip) {

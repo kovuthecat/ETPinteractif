@@ -23,7 +23,7 @@
 }
 
 .fond {
-  fill: #fff;
+  fill: var(--color-surface); /* #fff en clair ; en sombre, les traits éclaircis se lisent dessus */
   stroke: var(--color-line);
   stroke-width: 1.5;
 }

@@ -4,6 +4,18 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## Mode sombre (P16/S8, 2026-12-15)
+
+Téléphone réglé en sombre (le sombre suit le réglage du téléphone, rien d'autre), à 360 × 640. Feuille : `src/patient/sombre.css` ; contrastes calculés par `src/patient/sombre.test.ts`. N1 non joué (session en arrière-plan, copie isolée) : rien n'a été vu à l'écran.
+
+- [ ] Écran par écran — Aujourd'hui, Comprendre (une fiche, un dossier avec dessin), Outils (sept phrases, une situation, un outil ouvert, Respirer, Regarder, Jouer), Mon parcours (chemin, compagnon sur son cartouche), Réglages, Mes données : le brun du fond (`oklch(20% 0.012 60)`) se lit-il comme la version de nuit de l'app, sans virer au gris ?
+- [ ] Les boutons pleins (bleu éclairci, texte brun foncé — la maquette, planche 8) : le bouton « Envie » de la barre, les boutons principaux ; se lisent-ils comme des boutons ?
+- [ ] Les cartouches clairs : compagnon, images des outils et des substituts, vignettes des dossiers, esquisses de la présentation ; les cadres blancs des fiches et des dossiers. Éblouissent-ils trop ?
+- [ ] L'ambre inchangé : le « + » de « Noter une cigarette », les pastilles des signes du manque (texte ambre clair sur teinte ambre).
+- [ ] Les jeux : plateaux sombres, cases vides d'« Emboîter » et cases fermées de « Relier » un cran plus claires que le plateau (en clair, un cran plus foncées) — se comprennent-elles ?
+- [ ] Repasser en clair : rien n'a bougé. Ouvrir la consultation (même en sombre) : identique.
+- [ ] Restes hors zone, illisibles en sombre (à trancher, voir le bilan de `plans/P16/S8.md`) : boutons du patch de « Ajuster » (substituts), coche des gestes faits de « Mon plan de secours », titre « Détendre » de « Surfer la vague ».
+
 ## L'envie en un toucher (P16/S7, 2026-12-15)
 
 Le parcours entier, au téléphone à 360 × 640 : toucher « Envie » lance l'exercice tout de suite (premier favori parmi les sept lancés d'office, sinon Respirer) ; en haut l'échelle 0-10 facultative, en bas « Autre chose ? » ; à la fin, les mêmes questions qu'avant, puis retour à l'écran d'où l'on vient. Mots nouveaux, marqués `// à revalider (Thibault)` (`src/patient/envie/textes.ts`). N1 non joué (session en arrière-plan, sans navigateur) : rien n'a été vu à l'écran.

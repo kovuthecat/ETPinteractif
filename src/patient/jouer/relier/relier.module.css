@@ -25,7 +25,7 @@
 
 /* Une case fermée : grise, sans bord, à contourner. */
 .fermee {
-  fill: oklch(85% 0.02 75);
+  fill: var(--case-fermee); /* src/patient/sombre.css */
 }
 
 /* Le trait : épais (30 % d'une case), bouts et coudes arrondis, de la couleur de l'app. */

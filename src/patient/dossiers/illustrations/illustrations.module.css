@@ -13,8 +13,11 @@
  * dessins, celles de la maquette (--ill-*), posées sur le cadre et héritées par le SVG.
  */
 
+/* Les teintes de l'app prises par le dessin sont les jetons « --dessin-* » de src/patient/sombre.css :
+   leur valeur du clair, figée. En sombre, le dessin garde ses couleurs : le cadre d'un écran reste
+   clair, la vignette se pose sur le cartouche (planche 8). */
 .illustration {
-  --ill-fond: var(--color-surface);
+  --ill-fond: var(--dessin-surface);
   --ill-sol: oklch(91% 0.015 75);
   --ill-encre: oklch(45% 0.02 240);
   --ill-gris: oklch(76% 0.01 250);
@@ -29,7 +32,7 @@
   --ill-vert-fonce: oklch(60% 0.09 145);
   --ill-bleu: oklch(70% 0.09 235);
   --ill-or: oklch(80% 0.12 85);
-  --ill-tirets: var(--color-text-soft);
+  --ill-tirets: var(--dessin-text-soft);
   /* Dossier 2 (maquette, planche 2) : le sang, ses globules, le monoxyde de carbone. */
   --ill-sang: oklch(93% 0.035 20);
   --ill-paroi: oklch(84% 0.06 20);
@@ -69,6 +72,10 @@
   width: 48px;
   height: 48px;
   flex: none;
+  /* Le cartouche (src/patient/sombre.css) : transparent et sans marge en clair. */
+  padding: calc(var(--cartouche-marge) / 2);
+  border-radius: var(--radius-sm);
+  background: var(--cartouche-dessin);
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -116,7 +123,7 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  fill: var(--color-text-soft);
+  fill: var(--dessin-text-soft);
 }
 
 /* Voiles gris du dossier 3 : invisibles sur l'image fixe (les organes en couleur). */
@@ -211,10 +218,10 @@
 }
 
 /* Vignette « fil qui boucle » (maquette, planche 5) : la teinte de la navigation. */
-.vignetteFond { fill: var(--color-nav-soft); }
+.vignetteFond { fill: var(--dessin-nav-soft); }
 .vignetteFil {
   fill: none;
-  stroke: var(--color-nav);
+  stroke: var(--dessin-nav);
   stroke-width: 3.5;
   stroke-linecap: round;
 }

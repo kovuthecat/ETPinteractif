@@ -104,7 +104,7 @@
 
 .lienSecurite {
   background: var(--color-vigilance-soft);
-  color: oklch(40% 0.11 70);
+  color: var(--encre-vigilance);
 }
 
 .lienFrise {
@@ -223,7 +223,7 @@
 /* Un choix écarté (ou fermé par le bon) se grise, sans croix ni rouge (§3). */
 .ecarte,
 .ferme {
-  background: oklch(95% 0.008 75);
+  background: var(--fond-ecarte);
   border-color: var(--color-line);
   box-shadow: none;
   color: var(--color-text-soft);

@@ -306,6 +306,107 @@ const PAIRES_REGLES: Paire[] = [
     fonds: [resoudre(declaration('espaces/MonParcours.module.css', ".pierre[data-etat-pierre='faite'] > .marque", 'background'))],
     seuil: SIGNE,
   },
+
+  // T2 — les couleurs en dur reprises, chacune par un jeton de sombre.css
+  // texte ambre sur teinte ambre : « signes du manque », phrase « vigilance », lien de sécurité
+  ...(
+    [
+      ['situations/PatientSituations.module.css', '.ton_vigilance', 'color', 'background'],
+      ['situations/PatientSituations.module.css', '.portee :global(.chip--vigilance)', '--chip-fg', null],
+      ['dossiers/dossiers.module.css', '.lienSecurite', 'color', 'background'],
+    ] as Array<[string, string, string, string | null]>
+  ).flatMap(([feuille, selecteur, encre, fond]) =>
+    [FOND, SURFACE].map((dessous) => ({
+      nom: `${feuille} ${selecteur} (sur ${dessous === FOND ? 'fond' : 'surface'})`,
+      encre: resoudre(declaration(feuille, selecteur, encre)),
+      fonds: [fond ? resoudre(declaration(feuille, selecteur, fond)) : resoudre(declarationGlobale('.chip--vigilance', '--chip-bg')), dessous],
+      seuil: TEXTE,
+    })),
+  ),
+  // un choix écarté d'un quiz de dossier : texte doux sur fond grisé
+  {
+    nom: 'dossiers/dossiers.module.css .ecarte, .ferme',
+    encre: resoudre(declaration('dossiers/dossiers.module.css', '.ecarte, .ferme', 'color')),
+    fonds: [resoudre(declaration('dossiers/dossiers.module.css', '.ecarte, .ferme', 'background'))],
+    seuil: TEXTE,
+  },
+  // le bouton désactivé d'un outil
+  {
+    nom: 'situations/PatientSituations.module.css .portee :global(.btn:disabled)',
+    encre: resoudre(declaration('situations/PatientSituations.module.css', '.portee :global(.btn:disabled)', 'color')),
+    fonds: [resoudre(declaration('situations/PatientSituations.module.css', '.portee :global(.btn:disabled)', 'background'))],
+    seuil: TEXTE,
+  },
+  // « Surfer la vague » : l'étape ouverte, son texte (opacité 0,85) et ses titres aux couleurs de
+  // l'app, sur le voile repris, au-dessus de la surface
+  ...(
+    [
+      ['texte (opacité 0,85)', avecAlpha(j('--color-text'), 0.85)],
+      ['titre --color-nav', j('--color-nav')],
+      ['titre --color-confort', j('--color-confort')],
+      ['titre --color-vigilance', j('--color-vigilance')],
+    ] as Array<[string, string]>
+  ).map(([nom, encre]) => ({
+    nom: `« Surfer la vague », étape ouverte : ${nom}`,
+    encre,
+    fonds: [resoudre(declaration('situations/PatientSituations.module.css', '.portee :global(#vague-d-overlay)', 'background')), SURFACE],
+    seuil: TEXTE,
+  })),
+  // « Miroir » : les traits de couleur sur le fond de la grille (repris en --color-surface)
+  ...['bleu', 'vert', 'ocre'].map((trait) => ({
+    nom: `jouer/miroir/miroir.module.css .${trait} sur .fond`,
+    encre: resoudre(declaration('jouer/miroir/miroir.module.css', `.${trait}`, 'stroke')),
+    fonds: [resoudre(declaration('jouer/miroir/miroir.module.css', '.fond', 'fill'))],
+    seuil: SIGNE,
+  })),
+  // un mot repris dans un dessin de dossier, sur le cadre du dessin (figé clair)
+  {
+    nom: 'dossiers/illustrations .mot sur le cadre du dessin',
+    encre: resoudre(declaration('dossiers/illustrations/illustrations.module.css', '.mot', 'fill')),
+    fonds: [resoudre(declaration('dossiers/illustrations/illustrations.module.css', '.illustration', '--ill-fond'))],
+    seuil: TEXTE,
+  },
+];
+
+/** Une couleur avec une opacité de plus (élément en `opacity`). */
+function avecAlpha(couleur: string, alpha: number): string {
+  const c = lireCouleur(couleur);
+  const [r, g, b] = c.rgb.map((v) => Math.round(v * 255));
+  return `rgba(${r}, ${g}, ${b}, ${c.alpha * alpha})`;
+}
+
+/**
+ * États écrits en dur avant, sans texte dessus : une case vide (« Emboîter »), une case fermée
+ * (« Relier »), sur le plateau. Aucun seuil WCAG ne s'y applique ; en sombre, l'écart avec le
+ * plateau reste au moins celui du clair.
+ */
+const ETATS_PLATEAU: Array<{ nom: string; feuille: string; selecteur: string; plateau: [string, string] }> = [
+  { nom: '« Emboîter » : case vide sur le plateau', feuille: 'jouer/emboiter/emboiter.module.css', selecteur: '.vide', plateau: ['jouer/emboiter/emboiter.module.css', '.fond'] },
+  { nom: '« Relier » : case fermée parmi les cases', feuille: 'jouer/relier/relier.module.css', selecteur: '.fermee', plateau: ['jouer/relier/relier.module.css', '.case'] },
+];
+
+/**
+ * Les points de montage des dessins (planche 8) : chaque famille a son conteneur sur le cartouche,
+ * ou un cadre propre figé clair. Les familles sans cartouche sont nommées, avec leur raison, dans
+ * le bilan de P16/S8 : scènes de « Regarder » (peintes plein cadre), badges et chemin de pierres
+ * (dessinés aux jetons, ils suivent le sombre).
+ */
+const MONTAGES_CARTOUCHE: Array<[string, string]> = [
+  ['dossiers/illustrations/illustrations.module.css', '.vignette'], // vignettes des dossiers
+  ['monCompagnon/dessins/dessins.module.css', '.dessin'], // le compagnon, partout
+  ['situations/PatientSituations.module.css', '.illustration'], // images des outils
+  ['substituts/PatientSubstituts.module.css', '.illustration'], // images des substituts
+  ['ouverture/ouverture.module.css', '.esquisse'], // esquisses de la présentation
+];
+const CADRES_CLAIRS: Array<[string, string]> = [
+  ['illustrations/illustrations.module.css', '.cadre'], // fiches et sections : écran
+  ['illustrations/illustrations.module.css', '.vignette'], // fiches : vignette de liste
+  ['dossiers/illustrations/illustrations.module.css', '.cadre'], // dossiers : écran
+];
+const FEUILLES_DESSINS = [
+  'illustrations/illustrations.module.css',
+  'dossiers/illustrations/illustrations.module.css',
+  'monCompagnon/dessins/dessins.module.css',
 ];
 
 // --- les tests ----------------------------------------------------------------------------------
@@ -380,6 +481,69 @@ describe('en sombre, chaque paire reste lisible', () => {
 
   it.each(PAIRES_REGLES.map((p) => [p.nom, p] as const))('règles — %s', (_, p) => {
     expect(contraste(p.encre, p.fonds)).toBeGreaterThanOrEqual(p.seuil);
+  });
+
+  it.each(ETATS_PLATEAU.map((e) => [e.nom, e] as const))('états — %s : l’écart reste celui du clair', (_, e) => {
+    const etat = declaration(e.feuille, e.selecteur, 'fill');
+    const plateau = declaration(e.plateau[0], e.plateau[1], 'fill');
+    const clair = contraste(resoudre(etat, VARIABLES_CLAIR), [resoudre(plateau, VARIABLES_CLAIR)]);
+    const sombre = contraste(resoudre(etat), [resoudre(plateau)]);
+    expect(clair).toBeGreaterThan(1.05); // l'état se voit en clair : la comparaison a un sens
+    expect(sombre).toBeGreaterThanOrEqual(clair);
+  });
+});
+
+describe('les dessins sur leur cartouche (T2)', () => {
+  it('le cartouche : transparent et sans marge en clair, papier clair en sombre', () => {
+    expect(VARIABLES_CLAIR.get('--cartouche-dessin')).toBe('transparent');
+    expect(VARIABLES_CLAIR.get('--cartouche-marge')).toBe('0px');
+    const papier = lireCouleur(j('--cartouche-dessin'));
+    expect(papier.alpha).toBe(1);
+    expect(luminance(papier.rgb)).toBeGreaterThan(0.8);
+    expect(parseFloat(j('--cartouche-marge'))).toBeGreaterThan(0);
+  });
+
+  it.each(MONTAGES_CARTOUCHE)('%s %s est posé sur le cartouche', (feuille, selecteur) => {
+    expect(declaration(feuille, selecteur, 'background')).toBe('var(--cartouche-dessin)');
+    expect(declaration(feuille, selecteur, 'padding')).toMatch(/var\(--cartouche-marge\)/);
+    expect(declaration(feuille, selecteur, 'border-radius')).toMatch(/^var\(--radius/);
+  });
+
+  it.each(CADRES_CLAIRS)('%s %s : le cadre propre du dessin reste clair en sombre', (feuille, selecteur) => {
+    const fond = declaration(feuille, selecteur, 'background');
+    const variables = new Map([...VARIABLES_SOMBRE]);
+    const locales = regle(lireFichier(`./${feuille}`), '.illustration') ?? new Map<string, string>();
+    expect(luminance(lireCouleur(resoudre(fond, variables, locales)).rgb)).toBeGreaterThan(0.8);
+  });
+
+  it('les feuilles des dessins ne prennent aucun jeton --color-* : leurs teintes de l’app sont figées (--dessin-*)', () => {
+    for (const feuille of FEUILLES_DESSINS) {
+      expect(lireFichier(`./${feuille}`), feuille).not.toMatch(/var\(--color-/);
+    }
+  });
+
+  it('chaque jeton --dessin-* vaut le jeton --color-* du clair, et ne change pas en sombre', () => {
+    const figes = [...VARIABLES_CLAIR.keys()].filter((p) => p.startsWith('--dessin-'));
+    expect(figes.length).toBeGreaterThanOrEqual(4);
+    for (const fige of figes) {
+      expect(VARIABLES_CLAIR.get(fige), fige).toBe(resoudre(`var(${fige.replace('--dessin-', '--color-')})`, VARIABLES_CLAIR));
+      expect(VARIABLES_NUIT.has(fige), fige).toBe(false);
+    }
+  });
+
+  it('en clair, chaque jeton repris vaut l’ancienne valeur écrite en dur', () => {
+    expect(Object.fromEntries(
+      ['--fond-ecarte', '--bouton-inactif-fond', '--bouton-inactif-encre', '--case-vide', '--case-fermee', '--voile-vague'].map((p) => [p, VARIABLES_CLAIR.get(p)]),
+    )).toEqual({
+      '--fond-ecarte': 'oklch(95% 0.008 75)',
+      '--bouton-inactif-fond': 'oklch(90% 0.01 230)',
+      '--bouton-inactif-encre': 'oklch(42% 0.02 240)',
+      '--case-vide': 'oklch(95% 0.012 75)',
+      '--case-fermee': 'oklch(85% 0.02 75)',
+      '--voile-vague': 'rgba(255, 255, 255, 0.88)',
+    });
+    // « Miroir » : le fond de la grille était #fff, --color-surface vaut #ffffff en clair
+    expect(lireCouleur(resoudre(declaration('jouer/miroir/miroir.module.css', '.fond', 'fill'), VARIABLES_CLAIR)).rgb).toEqual([1, 1, 1]);
   });
 });
 

@@ -12,9 +12,12 @@
  *  - « réduire les animations » (prefers-reduced-motion) coupe TOUT, d'une seule règle, en bas.
  */
 
+/* Les teintes de l'app prises par le dessin sont les jetons « --dessin-* » de src/patient/sombre.css :
+   leur valeur du clair, figée. En sombre, le dessin garde ses couleurs, sur son cadre clair (le
+   cartouche, planche 8). */
 .illustration {
-  --ill-fond: var(--color-surface);
-  --ill-ciel: var(--color-nav-soft);
+  --ill-fond: var(--dessin-surface);
+  --ill-ciel: var(--dessin-nav-soft);
   --ill-sol: oklch(91% 0.015 75);
   --ill-encre: oklch(45% 0.02 240);
   --ill-gris: oklch(76% 0.01 250);
@@ -28,7 +31,7 @@
   --ill-bleu: oklch(70% 0.09 235);
   --ill-bleu-fonce: oklch(55% 0.09 235);
   --ill-or: oklch(80% 0.12 85);
-  --ill-tirets: var(--color-text-soft);
+  --ill-tirets: var(--dessin-text-soft);
 }
 
 .illustration svg {

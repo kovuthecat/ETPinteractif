@@ -22,6 +22,27 @@
   /* Texte posé sur un voile clair au-dessus d'une scène peinte (« Regarder ») : la scène ne
      change pas en sombre, son encre non plus (= --color-text du clair). */
   --encre-sur-clair: oklch(24% 0.02 50);
+
+  /* Le cartouche des dessins (planche 8) : les dessins gardent leurs couleurs, posés sur un papier
+     clair en sombre. En clair : transparent, sans marge — rien ne bouge. */
+  --cartouche-dessin: transparent;
+  --cartouche-marge: 0px;
+
+  /* Les teintes de l'app que les dessins reprennent, figées à leur valeur du clair (celles de
+     tokens.css, gardées égales par sombre.test.ts) : un dessin ne s'inverse jamais à moitié. */
+  --dessin-surface: #ffffff;
+  --dessin-nav: oklch(48% 0.08 230);
+  --dessin-nav-soft: oklch(48% 0.08 230 / 0.12);
+  --dessin-text-soft: rgba(40, 30, 20, 0.66);
+
+  /* Fonds d'états écrits en dur avant : choix écarté d'un quiz, bouton désactivé d'un outil, case
+     vide d'« Emboîter », case fermée de « Relier », voile de l'étape de « Surfer la vague ». */
+  --fond-ecarte: oklch(95% 0.008 75);
+  --bouton-inactif-fond: oklch(90% 0.01 230);
+  --bouton-inactif-encre: oklch(42% 0.02 240);
+  --case-vide: oklch(95% 0.012 75);
+  --case-fermee: oklch(85% 0.02 75);
+  --voile-vague: rgba(255, 255, 255, 0.88);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,6 +81,14 @@
     /* jetons du patient */
     --encre-sur-plein: oklch(20% 0.012 60);
     --encre-vigilance: oklch(84% 0.1 80);
+    --cartouche-dessin: oklch(97% 0.015 75);
+    --cartouche-marge: 6px;
+    --fond-ecarte: oklch(22% 0.01 60);
+    --bouton-inactif-fond: oklch(32% 0.012 230);
+    --bouton-inactif-encre: oklch(80% 0.015 240);
+    --case-vide: oklch(31% 0.014 60);
+    --case-fermee: oklch(40% 0.02 70);
+    --voile-vague: oklch(20% 0.012 60 / 0.94);
   }
 
   /* Le bleu de navigation s'éclaircit pour se lire comme texte : le texte des boutons pleins passe

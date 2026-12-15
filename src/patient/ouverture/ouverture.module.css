@@ -84,6 +84,11 @@
   width: 100%;
   height: auto;
   max-height: 120px;
+  /* Le cartouche (src/patient/sombre.css) : les esquisses gardent leurs couleurs du clair. */
+  box-sizing: border-box;
+  padding: var(--cartouche-marge);
+  border-radius: var(--radius);
+  background: var(--cartouche-dessin);
 }
 
 .titre {

@@ -74,6 +74,10 @@
   height: 100%;
   object-fit: contain;
   border-radius: var(--radius-sm);
+  /* Le cartouche (src/patient/sombre.css) : en sombre, le trait foncé du dessin reste sur du clair. */
+  box-sizing: border-box;
+  padding: var(--cartouche-marge);
+  background: var(--cartouche-dessin);
 }
 
 .illustrationFallback {
