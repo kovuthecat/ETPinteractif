@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P17/S3",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "7c257e287f85adfadde11b498ff60d26be9ec06fa14a08556c4a80da095557bf",
+  "nonSuivis": [
+    "docs/patient/motivations-guidees.md"
+  ],
+  "date": "2026-12-15T14:28:57.059Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16357
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 14112
+    }
+  ]
+}
