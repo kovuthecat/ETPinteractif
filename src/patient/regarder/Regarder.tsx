@@ -28,7 +28,7 @@ interface RegarderProps {
   animation: string | null;
   /** Ouvre une animation (son identifiant) ou revient à l'écran de choix (`null`). */
   onAnimation: (animation: string | null) => void;
-  /** Ouvert depuis « J'ai une envie de fumer » : la fin de séquence vaut « J'ai terminé ». */
+  /** Ouvert par le bouton « Envie » (mode envie) : la fin de séquence vaut « J'ai terminé ». */
   enEnvie: boolean;
   /** « J'ai terminé », appelé au plus une fois, et seulement pendant une envie. */
   surTermine: () => void;

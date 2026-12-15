@@ -427,7 +427,7 @@ export function retourFinPresentation(nav: Nav): number {
 }
 
 /**
- * Raccourci vers la racine d'un autre espace (ex. « J'ai une envie de fumer ») : EMPILE une
+ * Raccourci vers la racine d'un autre espace (ex. un renvoi d'Aujourd'hui vers Mes outils) : EMPILE une
  * entrée, pour que « précédent » ramène à l'écran d'où l'on vient.
  */
 export function ouvrirEspace(nav: Nav, espace: Espace): Nav {

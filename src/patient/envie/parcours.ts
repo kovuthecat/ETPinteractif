@@ -32,7 +32,7 @@ export interface SortieOutil {
   outilId: string;
   /** Vrai : « J'ai terminé ». Faux : le retour. */
   termine: boolean;
-  /** L'outil était ouvert en mode envie (arrivée par « J'ai une envie de fumer »). */
+  /** L'outil était ouvert en mode envie (arrivée par le bouton « Envie » de la barre). */
   envie: boolean;
   /** Curseur d'avant : sa valeur, ou `null` s'il a été passé (ou jamais touché). */
   avant: number | null;
