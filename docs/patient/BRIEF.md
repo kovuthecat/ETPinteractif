@@ -583,6 +583,14 @@ Maquette du plan P13 (outil « Jouer ») : https://claude.ai/artifact/8nzPaUYsNa
 `docs/patient/L3-jouer.md` § Forme arrêtée (qui fait foi ; texte de l'outil et mots des écrans
 validés en G1 le même jour, dans le même doc).
 
+Maquette « l'actuel et la proposition » (2026-12-15, hors plan, **choix de Thibault en attente**) :
+https://claude.ai/artifact/7AJpby72c2ssohJxaHzn4a · source `design/maquettes/patient-canevas.html`.
+Huit planches, l'écran actuel à gauche et une proposition à droite : Aujourd'hui en une carte du
+moment, un bouton « Envie » au centre de la barre du bas, l'envie qui lance un exercice au premier
+toucher, les situations en sept phrases, l'écran d'une situation en deux temps (D7), l'outil en plein
+écran, Mon parcours en chemin, des couleurs propres à l'app et un mode sombre. Les mots nouveaux y
+sont provisoires (aucun n'est passé en G1) ; rien n'est codé.
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si
