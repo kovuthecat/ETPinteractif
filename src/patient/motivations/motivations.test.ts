@@ -250,6 +250,24 @@ describe('préciser, renommer', () => {
     expect(raisonsDeLaCarte(m).enTete).toContain('constructor');
   });
 
+  it('une raison nommée « constructor » ou « toString » : renommer et vider ne lisent aucune propriété héritée (passe P17/S8)', () => {
+    for (const nom of ['constructor', 'toString']) {
+      // Renommer : aucune « précision » héritée ne suit la raison, la valeur gardée reste du texte.
+      const cochee = cocher(depart(), nom);
+      const renommee = renommer({ ...cochee, precisions: {} }, nom, 'Ma raison');
+      expect(Object.values(renommee.precisions ?? {}).every((p) => typeof p === 'string'), nom).toBe(true);
+      expect(Object.keys(renommee.precisions ?? {}), nom).toEqual([]);
+      // Vider le champ d'une raison qui n'a jamais eu de précision : la même donnée, sans réécriture.
+      const sansPrecision = { ...cochee, precisions: {} };
+      expect(preciser(sansPrecision, nom, ''), nom).toBe(sansPrecision);
+      // Une précision vraiment écrite sous ce nom se lit, se vide, et part avec la raison renommée.
+      const ecrite = preciser(sansPrecision, nom, 'Dans mes mots');
+      expect(precisionDe(ecrite, nom), nom).toBe('Dans mes mots');
+      expect(precisionDe(renommer(ecrite, nom, 'Autre texte'), 'Autre texte'), nom).toBe('Dans mes mots');
+      expect(preciser(ecrite, nom, '').precisions, nom).toEqual({});
+    }
+  });
+
   it('renommer vers un texte vide ou déjà coché ne change rien', () => {
     const m = depart();
     expect(renommer(m, 'Le budget', '  ')).toBe(m);

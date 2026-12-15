@@ -172,7 +172,7 @@ export default function MesDonnees({ onBack }: MesDonneesProps) {
             préfixe `etp.`), pas seulement carnet, outils et récompense comme le disait l'ancien texte. */}
         <p className={styles.blocTexte}>
           Supprime de cet appareil tout ce que l'application y a gardé : objectif, carnet, outils, motivations,
-          réponses aux questions, parcours, compagnon et dossiers lus.
+          craintes, réponses aux questions, parcours, compagnon et dossiers lus.
         </p>
         {confirmeEffacement ? (
           <div className={styles.confirmRow} role="group" aria-label="Confirmer l'effacement">

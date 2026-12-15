@@ -175,7 +175,8 @@ export function retirerDeLEssentiel(m: Motivations, raison: string): Motivations
 export function preciser(m: Motivations, raison: string, precision: string): Motivations {
   const precisions = { ...(m.precisions ?? {}) };
   if (precision.trim() === '') {
-    if (!(raison in precisions)) return m;
+    // `Object.hasOwn`, non `in` : « constructor » ou « toString » ne sont pas des précisions écrites.
+    if (!Object.hasOwn(precisions, raison)) return m;
     delete precisions[raison];
   } else {
     if (precisions[raison] === precision) return m;
@@ -194,9 +195,9 @@ export function renommer(m: Motivations, ancienne: string, nouvelle: string): Mo
   if (n === '' || n === ancienne || !m.raisons.includes(ancienne) || m.raisons.includes(n)) return m;
   const suivant: Motivations = { ...m, raisons: m.raisons.map((r) => (r === ancienne ? n : r)) };
   if (m.essentielles) suivant.essentielles = m.essentielles.map((r) => (r === ancienne ? n : r));
-  if (m.precisions && ancienne in m.precisions) {
+  if (m.precisions && Object.hasOwn(m.precisions, ancienne)) {
     const precisions = { ...m.precisions };
-    if (!(n in precisions)) precisions[n] = precisions[ancienne];
+    if (!Object.hasOwn(precisions, n)) precisions[n] = precisions[ancienne];
     delete precisions[ancienne];
     suivant.precisions = precisions;
   }
