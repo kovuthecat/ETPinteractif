@@ -4,25 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "03ec194efd128242e769ea1851528fea8fe88218561fa357b2cc2266d43e1364",
-  "nonSuivis": [
-    "src/patient/respirer/rythme.test.ts",
-    "src/patient/respirer/rythme.ts",
-    "src/patient/respirer/textes.test.ts",
-    "src/patient/respirer/textes.ts"
-  ],
-  "date": "2026-12-15T11:57:35.048Z",
+  "nonSuivis": [],
+  "date": "2026-12-15T11:59:26.411Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 30907
+      "dureeMs": 15127
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 17056
+      "dureeMs": 15444
     }
   ]
 }
