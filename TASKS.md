@@ -33,6 +33,26 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P15 — outil « Regarder », logo et nom « En chemin » (clos 2026-12-14 · `plans/P15/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P15) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P15
 
+## Plan P16 — refonte de l'enveloppe de l'app patient (`plans/P16/index.md`)
+- T-P16-01 — Décision écrite de la refonte, quatre décisions défaites · → plans/P16/S1.md
+- T-P16-02 — Barre du bas à cinq cases, bouton « Envie » au centre · → plans/P16/S1.md
+- T-P16-03 — Aujourd'hui : chemin de pierres, une carte du moment, « Ensuite » · → plans/P16/S1.md
+- T-P16-04 — Cadre d'un outil en plein écran · → plans/P16/S2.md
+- T-P16-05 — « J'ai terminé » discret, plein à la fin de l'exercice · → plans/P16/S2.md
+- T-P16-06 — Texte des deux bulles d'info de Respirer, sourcé (G1) · → plans/P16/S3.md
+- T-P16-07 — Réglages de Mon parcours derrière une roue · → plans/P16/S4.md
+- T-P16-08 — Mon parcours en chemin de pierres, points repliés · → plans/P16/S4.md
+- T-P16-09 — Outils rangés en deux temps, écran d'une situation (D7) · → plans/P16/S5.md
+- T-P16-10 — Situations en sept phrases à la première personne · → plans/P16/S5.md
+- T-P16-11 — Respirer : forme dans la page, bascule de rythme, bulles (D25) · → plans/P16/S6.md
+- T-P16-12 — Rythme de Respirer retenu sur l'appareil · → plans/P16/S6.md
+- T-P16-13 — « Envie » choisit un exercice et revient d'où l'on vient · → plans/P16/S7.md
+- T-P16-14 — Écran de l'exercice pendant une envie, échelle facultative · → plans/P16/S7.md
+- T-P16-15 — Mode sombre par redéfinition des jetons, contraste testé · → plans/P16/S8.md
+- T-P16-16 — Dessins sur cartouche clair, couleurs en dur reprises · → plans/P16/S8.md
+- T-P16-17 — Passe d'ensemble de la refonte · → plans/P16/S9.md
+- T-P16-18 — Documents à jour, D7 et D25 clos, jugements consignés · → plans/P16/S9.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
