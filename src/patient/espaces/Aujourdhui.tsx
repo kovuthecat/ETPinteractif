@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Cigarette, Compass } from 'lucide-react';
-import Compagnon from '../compagnon/Compagnon';
+import { ChevronRight, Plus } from 'lucide-react';
+import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
 import CarteChoixCompagnon from '../monCompagnon/CarteChoixCompagnon';
-import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
@@ -18,19 +17,22 @@ import type { FinPresentation } from '../ouverture/Presentation';
 import { CartePremiersPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
 import type { CibleComprendre } from '../navigation';
+import { lirePointDuJour } from '../pointDuJour/etatPointDuJour';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
 import { demanderChoixReperes } from '../progression/ChoixReperes';
 import Indicateurs from '../progression/Indicateurs';
+import { useProgression } from '../progression/useProgression';
 import QuestionRepartie from '../questions/QuestionRepartie';
+import { lireEtat as lireReponses, valeursDe } from '../tests/reponses';
+import CheminDePierres from './CheminDePierres';
+import { carteDuMoment, sousLigne, type IdCarte } from './carteDuMoment';
 import styles from './Aujourdhui.module.css';
 
 interface AujourdhuiProps {
-  /** « J'ai une envie de fumer » : ouvre Mes outils, liste des situations. */
-  onEnvie: () => void;
   /** « Noter une cigarette » : ouvre directement l'écran de saisie « Noter une cigarette » (P12/S9). */
   onNoter: () => void;
-  /** L'accusé d'une cigarette notée depuis l'accueil, au retour (`AccuseNote`), sous les deux gestes. */
+  /** L'accusé d'une cigarette notée depuis l'accueil, au retour (`AccuseNote`), sous sa ligne. */
   accuse?: ReactNode;
   /** Une fiche proposée par le compagnon : ouvre son écran dans Comprendre. */
   onOuvrirFiche: (ficheId: string) => void;
@@ -58,17 +60,30 @@ interface AujourdhuiProps {
   depuisPresentation?: FinPresentation;
 }
 
+/** La date du jour en toutes lettres, pour le bandeau : « Mardi 15 décembre ». */
+export function dateDuJour(date: Date): string {
+  const texte = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(date);
+  return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
+
+// à revalider (Thibault) : libellé de la ligne qui déplie les autres cartes
+export const ENSUITE = 'Ensuite';
+
 /**
- * Espace Aujourd'hui : l'accueil. De haut en bas : les deux raccourcis (ils ne quittent jamais le
- * haut) · le compagnon choisi, s'il y en a un (P10/S3) · les repères de l'objectif choisi, ceux
- * que la personne a épinglés ou, à défaut, le repère par défaut (P7/S15) · une annonce de victoire
- * ou de niveau, une fois · la carte « Où en êtes-vous ? » tant qu'elle est due, ou, quand c'est le
- * moment, une carte de suivi (le jour choisi, la question de la semaine, le rappel de l'arrêt),
- * puis, tant qu'elle est à proposer, la carte « Choisir un compagnon » · le point du jour · la carte
- * « À lire aujourd'hui » · la question. Sans objectif et carte passée, l'accueil est celui d'avant L3.
+ * Espace Aujourd'hui : l'accueil (P16/S1, planche 1 de `design/maquettes/patient-canevas.html`).
+ * De haut en bas : le bandeau (chemin de pierres, date du jour, nom de l'app) · **une** carte, celle
+ * du moment (`carteDuMoment` : la première des huit qui a quelque chose à montrer) · les repères de
+ * l'objectif choisi · la ligne « Noter une cigarette » et son accusé · la ligne « Ensuite », qui
+ * déplie les autres cartes dues, dans le même ordre.
+ *
+ * La carte est choisie au montage et ne change pas pendant la visite : répondre au point du jour ou
+ * choisir un détail dans l'annonce laisse son accusé lisible à sa place. Elle se recalcule à la
+ * visite suivante. Exception : « Où en êtes-vous ? » répondue, la phrase de renvoi prend sa place.
+ *
+ * « J'ai une envie de fumer » n'est plus ici (bouton « Envie » de la barre du bas), ni le compagnon
+ * en tête (il vit dans Mon parcours) : décision du 2026-12-15, qui défait celle de P10.
  */
 export default function Aujourdhui({
-  onEnvie,
   onNoter,
   onOuvrirFiche,
   onOuvrirOutil,
@@ -81,7 +96,7 @@ export default function Aujourdhui({
   depuisPresentation,
 }: AujourdhuiProps) {
   const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
-  /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, au-dessus du repère. */
+  /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, à la place de la carte. */
   const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(() =>
     depuisPresentation !== undefined && depuisPresentation !== 'plus-tard' ? depuisPresentation : null,
   );
@@ -89,113 +104,75 @@ export default function Aujourdhui({
   const [plusTardDit] = useState(() => depuisPresentation === 'plus-tard');
   const due = carteObjectifDue(etat, jour);
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
+  const { etat: gestes, contexte } = useProgression();
   const premiersPas = usePremiersPas();
   /** « Ranger dans Mon parcours » pendant cette visite : l'accusé se dit une fois, à la place de la carte. */
   const [rangeIci, setRangeIci] = useState(false);
+  /** « Ensuite » déplié : replié à chaque arrivée, jamais gardé. */
+  const [deplie, setDeplie] = useState(false);
+  const [date] = useState(() => dateDuJour(new Date()));
 
-  return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <span className="eyebrow">Mon accompagnement</span>
-        <h1 className={styles.title}>{NOM_APP}</h1>
-        {/* La phrase d'accueil n'est plus affichée (P7/S1) ; sa réécriture reste au backlog. */}
-      </div>
-      {/* Deux gestes de même poids, côte à côte ; leur explication reste lisible au lecteur d'écran. */}
-      <div className={styles.grid}>
-        {/* à revalider (Thibault) : libellé et résumé du raccourci */}
-        <button type="button" className={`card ${styles.geste}`} onClick={onEnvie}>
-          <span className={`${styles.pastille} ${styles.nav}`} aria-hidden="true">
-            <Compass size={22} strokeWidth={2} />
-          </span>
-          <span className={styles.libelle}>J'ai une envie de fumer</span>
-          <span className={styles.masque}>Choisissez votre situation pour trouver quoi faire maintenant.</span>
-        </button>
-        {/* à revalider (Thibault) : libellé et résumé du raccourci */}
-        <button type="button" className={`card ${styles.geste}`} onClick={onNoter}>
-          <span className={`${styles.pastille} ${styles.vigilance}`} aria-hidden="true">
-            <Cigarette size={22} strokeWidth={2} />
-          </span>
-          <span className={styles.libelle}>Noter une cigarette</span>
-          <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
-        </button>
-      </div>
-      {/* Au retour de « Noter une cigarette » : « C'est noté », ou la phrase après un écart (planche 5-A). */}
-      <div className={styles.accuse}>{accuse}</div>
-      {/* Le compagnon choisi, en tête sous les deux gestes, avant les repères (P10/S3, planche 6) ;
-          rien à cette place tant qu'aucun n'est choisi. */}
-      {memoire.choisi !== null && (
-        <CompagnonEnTete id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} />
-      )}
-      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. Vide sinon : pas de marge fantôme. */}
-      <div className={styles.reperes}>
-        {!due && etat.objectif !== null && (
-          <>
-            {reponse !== null && reponse.objectif === etat.objectif && (
-              <ConfirmationObjectif
-                objectif={reponse.objectif}
-                de={reponse.de}
-                dateArret={etat.dateArret}
-                jour={jour}
-                ecritureImpossible={ecritureImpossible}
-              />
-            )}
-            {/* « Pour bien commencer », sous la phrase de renvoi (planche 3 A), jusqu'à ce qu'elle soit rangée. */}
-            {carteAMontrer(premiersPas, etat.objectif) ? (
-              <CartePremiersPas
-                objectif={etat.objectif}
-                etat={etat}
-                jour={jour}
-                onOuvrirMonObjectif={onOuvrirMonObjectif}
-                onOuvrirOutil={onOuvrirOutil}
-                onOuvrirComprendre={onOuvrirComprendre}
-                onOuvrirDossier={onOuvrirDossier}
-                onRanger={() => {
-                  rangerPremiersPas(etat.objectif!);
-                  setRangeIci(true);
-                }}
-              />
-            ) : (
-              rangeIci && (
-                <p className={styles.plusTard} role="status">
-                  {ACCUSE_RANGE}
-                </p>
-              )
-            )}
-            <Indicateurs
+  // La carte du moment, choisie UNE fois, à l'arrivée sur l'écran (état initial paresseux, comme
+  // `Compagnon` et `QuestionRepartie` figent leurs propositions).
+  const [moment] = useState(() => {
+    const reponses = lireReponses();
+    return carteDuMoment({
+      objectif: etat,
+      jour,
+      premiersPas,
+      vueCompagnon: vue,
+      progression: gestes,
+      contexteVictoires: contexte,
+      pointDuJour: lirePointDuJour(),
+      propositions: lirePropositions(etat.objectif, etat.dateArret, onOuvrirDossier !== undefined),
+      valeurs: valeursDe(reponses),
+      questionsPassees: reponses.questionsPassees,
+    });
+  });
+
+  /** Une carte, à sa place : chacune décide encore seule de ce qu'elle rend pendant la visite. */
+  const carte = (id: IdCarte): ReactNode => {
+    switch (id) {
+      case 'objectif':
+        return (
+          due && (
+            <ChoixObjectif
               etat={etat}
               jour={jour}
-              onOuvrirParcours={onOuvrirParcours}
-              onChoisirReperes={() => {
-                demanderChoixReperes();
-                onOuvrirParcours();
+              variante="carte"
+              onValider={(objectif, saisie) => {
+                choisir(objectif, saisie);
+                setReponse({ objectif, de: null });
               }}
+              onPlusTard={passerCarte}
             />
-          </>
-        )}
-      </div>
-      {/* Une annonce à la fois (nouveau niveau, sinon nouvelle victoire) ; ne rend rien quand il n'y en a pas. */}
-      <div className={styles.annonce}>
-        <Annonce onOuvrirVictoires={onOuvrirVictoires} />
-      </div>
-      {/* L'objectif : la carte tant qu'elle est due, puis, quand sa règle le dit, une seule carte de suivi. */}
-      <div className={styles.objectif}>
-        {plusTardDit && !due && etat.objectif === null && (
-          <p className={styles.plusTard} role="status">
-            {PHRASE_PLUS_TARD}
-          </p>
-        )}
-        {due ? (
-          <ChoixObjectif
+          )
+        );
+      case 'premiersPas':
+        // « Pour bien commencer », jusqu'à ce qu'elle soit rangée ; puis l'accusé, une fois.
+        return etat.objectif !== null && carteAMontrer(premiersPas, etat.objectif) ? (
+          <CartePremiersPas
+            objectif={etat.objectif}
             etat={etat}
             jour={jour}
-            variante="carte"
-            onValider={(objectif, saisie) => {
-              choisir(objectif, saisie);
-              setReponse({ objectif, de: null });
+            onOuvrirMonObjectif={onOuvrirMonObjectif}
+            onOuvrirOutil={onOuvrirOutil}
+            onOuvrirComprendre={onOuvrirComprendre}
+            onOuvrirDossier={onOuvrirDossier}
+            onRanger={() => {
+              rangerPremiersPas(etat.objectif!);
+              setRangeIci(true);
             }}
-            onPlusTard={passerCarte}
           />
         ) : (
+          rangeIci && (
+            <p className={styles.phrase} role="status">
+              {ACCUSE_RANGE}
+            </p>
+          )
+        );
+      case 'suivi':
+        return (
           etat.objectif !== null && (
             <CartesSuivi
               etat={etat}
@@ -207,36 +184,117 @@ export default function Aujourdhui({
               onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
             />
           )
+        );
+      case 'choixCompagnon':
+        return (
+          !due &&
+          vue.choixAProposer && (
+            <CarteChoixCompagnon
+              etat={memoire}
+              stade={vue.stade}
+              onChoisir={(id) => modifierCompagnon((e) => choisirCompagnon(e, id))}
+              onPlusTard={() => modifierCompagnon(reporterChoix)}
+            />
+          )
+        );
+      case 'annonce':
+        // Une annonce à la fois (nouveau niveau, sinon nouvelle victoire).
+        return <Annonce onOuvrirVictoires={onOuvrirVictoires} />;
+      case 'pointDuJour':
+        return <PointDuJour />;
+      case 'aLire':
+        return (
+          <Compagnon
+            onOuvrirFiche={onOuvrirFiche}
+            onOuvrirOutil={onOuvrirOutil}
+            onOuvrirDossier={onOuvrirDossier}
+            objectif={etat.objectif}
+            dateArret={etat.dateArret}
+          />
+        );
+      case 'question':
+        return <QuestionRepartie />;
+    }
+  };
+
+  return (
+    <div className={styles.container}>
+      <CheminDePierres titre={NOM_APP} sousTitre={date} />
+      {/* La carte du moment, et ce qui se dit à sa place : la phrase de « Plus tard » (sortie de la
+          présentation), la phrase de renvoi après une réponse sur l'objectif. Vide : pas de marge fantôme. */}
+      <div className={styles.moment} data-carte={moment.carte ?? undefined}>
+        {plusTardDit && !due && etat.objectif === null && (
+          <p className={styles.phrase} role="status">
+            {PHRASE_PLUS_TARD}
+          </p>
         )}
-        {/* « Choisir un compagnon », sous la carte de suivi : rien de choisi, pas de « Plus tard », et
-            une proposition à la fois (pas quand la carte de l'objectif est due). */}
-        {!due && vue.choixAProposer && (
-          <CarteChoixCompagnon
-            etat={memoire}
-            stade={vue.stade}
-            onChoisir={(id) => modifierCompagnon((e) => choisirCompagnon(e, id))}
-            onPlusTard={() => modifierCompagnon(reporterChoix)}
+        {!due && etat.objectif !== null && reponse !== null && reponse.objectif === etat.objectif && (
+          <ConfirmationObjectif
+            objectif={reponse.objectif}
+            de={reponse.de}
+            dateArret={etat.dateArret}
+            jour={jour}
+            ecritureImpossible={ecritureImpossible}
           />
         )}
+        {moment.carte !== null && carte(moment.carte)}
       </div>
-      {/* Le point du jour : une ligne repliée, avec ou sans objectif ; ne rend rien une fois répondu ou passé. */}
-      <div className={styles.pointDuJour}>
-        <PointDuJour />
+      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. */}
+      {!due && etat.objectif !== null && (
+        <div className={styles.reperes}>
+          <Indicateurs
+            etat={etat}
+            jour={jour}
+            onOuvrirParcours={onOuvrirParcours}
+            onChoisirReperes={() => {
+              demanderChoixReperes();
+              onOuvrirParcours();
+            }}
+          />
+        </div>
+      )}
+      <div className={styles.rangs}>
+        {/* à revalider (Thibault) : résumé du geste, pour le lecteur d'écran */}
+        <button type="button" className={styles.rang} onClick={onNoter}>
+          <span className={styles.rangTexte}>
+            <span className={styles.rangTitre}>Noter une cigarette</span>
+            <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
+          </span>
+          {/* L'ambre reste sur son signe (planche 8). */}
+          <span className={styles.plus} aria-hidden="true">
+            <Plus size={20} strokeWidth={2.4} />
+          </span>
+        </button>
+        {/* Au retour de « Noter une cigarette » : « C'est noté », ou la phrase après un écart (planche 5-A). */}
+        <div className={styles.accuse}>{accuse}</div>
+        {moment.ensuite.length > 0 && (
+          <button
+            type="button"
+            className={styles.rang}
+            aria-expanded={deplie}
+            aria-controls={deplie ? 'aujourdhui-ensuite' : undefined}
+            onClick={() => setDeplie((d) => !d)}
+          >
+            <span className={styles.rangTexte}>
+              <span className={styles.rangTitre}>{ENSUITE}</span>
+              <span className={styles.rangSous}>{sousLigne(moment.noms)}</span>
+            </span>
+            <span className={styles.compte}>
+              {moment.ensuite.length}
+              <ChevronRight size={20} aria-hidden="true" className={deplie ? styles.ouvert : styles.chevron} />
+            </span>
+          </button>
+        )}
       </div>
-      {/* Ce que le compagnon met en avant ; ne rend rien quand il n'y a rien à proposer. */}
-      <div className={styles.compagnon}>
-        <Compagnon
-          onOuvrirFiche={onOuvrirFiche}
-          onOuvrirOutil={onOuvrirOutil}
-          onOuvrirDossier={onOuvrirDossier}
-          objectif={etat.objectif}
-          dateArret={etat.dateArret}
-        />
-      </div>
-      {/* Une question à la fois, tous tests confondus ; ne rend rien quand il n'y en a plus. */}
-      <div className={styles.question}>
-        <QuestionRepartie />
-      </div>
+      {deplie && (
+        <div id="aujourdhui-ensuite" className={styles.ensuite}>
+          {moment.ensuite.map((id) => (
+            <div key={id} className={styles.ensuiteCarte}>
+              {carte(id)}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

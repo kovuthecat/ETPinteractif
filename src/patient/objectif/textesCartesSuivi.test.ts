@@ -309,7 +309,6 @@ function accueil(): string {
   return texte(
     renderToStaticMarkup(
       createElement(Aujourdhui, {
-        onEnvie: rien,
         onNoter: rien,
         onOuvrirFiche: rien,
         onOuvrirOutil: rien,
@@ -320,15 +319,15 @@ function accueil(): string {
   );
 }
 
-describe("Aujourd'hui : les cartes de suivi sous le repère, une seule à la fois", () => {
+describe("Aujourd'hui : les cartes de suivi, une seule à la fois", () => {
   const aujourdhui = jourLocal(new Date());
 
-  it('jour choisi : sous le repère, après les deux gestes', () => {
+  it('jour choisi : la carte du moment (P16/S1), au-dessus des repères et de « Noter une cigarette »', () => {
     simulerStockage(prepare(aujourdhui));
     const t = accueil();
     expect(t).toContain(JOUR_CHOISI);
-    expect(t.indexOf('Noter une cigarette')).toBeLessThan(t.indexOf('Mon arrêt'));
-    expect(t.indexOf('Mon arrêt')).toBeLessThan(t.indexOf(JOUR_CHOISI));
+    expect(t.indexOf(JOUR_CHOISI)).toBeLessThan(t.indexOf('Mon arrêt'));
+    expect(t.indexOf('Mon arrêt')).toBeLessThan(t.indexOf('Noter une cigarette'));
     expect(t).not.toContain(QUESTION_SEMAINE);
   });
 

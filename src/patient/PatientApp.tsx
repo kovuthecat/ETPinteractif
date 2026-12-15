@@ -218,7 +218,6 @@ function PatientApp() {
         )}
         {presentation === null && nav.espace === 'aujourdhui' && (
           <Aujourdhui
-            onEnvie={() => empiler(ouvrirEnvie(nav))}
             onNoter={() => empiler(ouvrirNoter(nav))}
             accuse={accuseIci}
             onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}

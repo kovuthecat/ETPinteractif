@@ -6,9 +6,11 @@ import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_DOSSIERS } from '../dossiers/etat';
 import Aujourdhui from '../espaces/Aujourdhui';
 import sourceAccueil from '../espaces/Aujourdhui.tsx?raw';
+import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { changerObjectif, CLE_OBJECTIF, jourLocal, OBJECTIF_VIDE, type EtatObjectif, type Jour } from '../objectif/objectif';
 import sourceApp from '../PatientApp.tsx?raw';
+import { CLE_POINT_DU_JOUR } from '../pointDuJour/etatPointDuJour';
 import { CLE_REPONSES } from '../tests/reponses';
 import { ETIQUETTE_DOSSIER, ouvrirProposition } from './Compagnon';
 import { FICHES } from './fiches';
@@ -46,16 +48,30 @@ afterEach(() => {
   delete (globalThis as { localStorage?: unknown }).localStorage;
 });
 
+/**
+ * Depuis P16/S1, l'accueil ne montre qu'une carte du moment et range les autres sous « Ensuite »,
+ * replié. Pour que « À lire aujourd'hui » (rang 7) soit la carte montrée, les cartes de rang
+ * précédent n'ont rien à montrer : « Choisir un compagnon » remis à plus tard, point du jour passé
+ * aujourd'hui (sans objectif, la carte « Où en êtes-vous ? » est passée aussi).
+ */
+function rienAvantALire(): void {
+  localStorage.setItem(CLE_COMPAGNON, JSON.stringify({ ...etatCompagnonVide(), plusTard: true }));
+  localStorage.setItem(CLE_POINT_DU_JOUR, JSON.stringify({ jour: jourDecale(0), humeur: null, confiance: null, passe: true }));
+  if (localStorage.getItem(CLE_OBJECTIF) === null) {
+    localStorage.setItem(CLE_OBJECTIF, JSON.stringify({ ...vide(), silences: { carteObjectif: jourDecale(0) } }));
+  }
+}
+
 /** L'accueil d'une personne dont l'objectif est `etat`, avec une cigarette notée hier. */
 function accueilAvecCigaretteHier(etat: EtatObjectif): string {
   localStorage.setItem(CLE_OBJECTIF, JSON.stringify(etat));
+  rienAvantALire();
   localStorage.setItem(
     CLE_CARNET,
     JSON.stringify([{ id: 'a', dateHeure: `${jourDecale(-1)}T21:00`, contexte: '', ressenti: '' }]),
   );
   return renderToStaticMarkup(
     createElement(Aujourdhui, {
-      onEnvie: rien,
       onNoter: rien,
       onOuvrirFiche: rien,
       onOuvrirOutil: rien,
@@ -101,9 +117,9 @@ function profilCite(): void {
 }
 
 function accueil(avecDossier: boolean): string {
+  rienAvantALire();
   return renderToStaticMarkup(
     createElement(Aujourdhui, {
-      onEnvie: rien,
       onNoter: rien,
       onOuvrirFiche: rien,
       onOuvrirOutil: rien,

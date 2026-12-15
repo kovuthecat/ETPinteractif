@@ -8,8 +8,32 @@ import { PLUS_DE_DETAIL, PLUS_TARD_DETAIL, detailChoisi } from '../monCompagnon/
 import { useCompagnon } from '../monCompagnon/useCompagnon';
 import { marquerNiveauAnnonce, marquerVictoiresAnnoncees, type EtatProgression } from './gestes';
 import { useProgression } from './useProgression';
-import { aAnnoncer, MES_VICTOIRES, NOUVEAU_NIVEAU, NOUVELLE_VICTOIRE, OK, phraseNiveau } from './victoires';
+import {
+  aAnnoncer,
+  MES_VICTOIRES,
+  NOUVEAU_NIVEAU,
+  NOUVELLE_VICTOIRE,
+  OK,
+  phraseNiveau,
+  type ContexteVictoires,
+  type Victoire,
+} from './victoires';
 import styles from './progression.module.css';
+
+/** Ce que l'annonce a à dire, une chose à la fois : un nouveau niveau, sinon une victoire. */
+export type AnnonceDue = { niveau: number } | { victoire: Victoire };
+
+/**
+ * L'annonce due (prédicat pur, P16/S1 — seule source de la condition, lue aussi par la carte du
+ * moment d'Aujourd'hui) : un nouveau niveau, si les points sont affichés ; sinon la première
+ * victoire obtenue et non annoncée ; sinon `null`, et l'annonce ne rend rien.
+ */
+export function annonceDue(etat: EtatProgression, contexte: ContexteVictoires): AnnonceDue | null {
+  const { victoires, niveau } = aAnnoncer(etat, contexte);
+  if (etat.afficherPoints && niveau !== null) return { niveau };
+  const victoire = victoires[0];
+  return victoire === undefined ? null : { victoire };
+}
 
 interface AnnonceProps {
   /** « Mes victoires » : ouvre l'écran des victoires (sous-écran de Mon parcours) ; absent : pas de lien. */
@@ -77,9 +101,9 @@ export default function Annonce({ onOuvrirVictoires }: AnnonceProps) {
   const { etat, contexte, modifier } = useProgression();
   const { etat: compagnon, modifier: modifierCompagnon } = useCompagnon();
   const [fige, setFige] = useState<Fige | null>(null);
-  const { victoires, niveau } = aAnnoncer(etat, contexte);
-  const niveauAnnonce = etat.afficherPoints ? niveau : null;
-  const victoire = niveauAnnonce === null ? victoires[0] : undefined;
+  const due = annonceDue(etat, contexte);
+  const niveauAnnonce = due !== null && 'niveau' in due ? due.niveau : null;
+  const victoire = due !== null && 'victoire' in due ? due.victoire : undefined;
 
   if (fige !== null) {
     return (

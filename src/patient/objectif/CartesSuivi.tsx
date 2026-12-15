@@ -44,6 +44,15 @@ interface CartesSuiviProps {
 }
 
 /**
+ * Une carte de suivi est-elle due (prédicat pur, P16/S1 — seule source de la condition, lue aussi
+ * par la carte du moment d'Aujourd'hui) ? Le jour choisi, la question de la semaine ou le rappel de
+ * l'arrêt (`carteSuiviDue`) ; sans objectif, jamais.
+ */
+export function carteSuiviAMontrer(etat: EtatObjectif, jour: Jour): boolean {
+  return carteSuiviDue(etat, jour) !== null;
+}
+
+/**
  * Les cartes de suivi d'Aujourd'hui, sous le repère d'accueil : **une seule à la fois**
  * (`carteSuiviDue`). Chacune a une sortie sans conséquence — « Pas cette semaine »,
  * « Choisir une autre date », « Pas maintenant » — et aucune ne réagit au sens d'un chiffre.
@@ -76,6 +85,8 @@ export default function CartesSuivi({
       </div>
     );
   }
+
+  if (!carteSuiviAMontrer(etat, jour)) return null;
 
   switch (carte) {
     case 'jourChoisi':

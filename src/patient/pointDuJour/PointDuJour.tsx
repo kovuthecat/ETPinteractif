@@ -27,6 +27,18 @@ import {
 import styles from './PointDuJour.module.css';
 
 /**
+ * Le point du jour a-t-il quelque chose à montrer (prédicat pur, P16/S1 — seule source de la
+ * condition, lue aussi par la carte du moment d'Aujourd'hui) ? Répondu ou aide due : seulement
+ * l'aide de « Très mal », ou « C'est noté. » pendant la visite où l'on vient de répondre
+ * (`vientDeRepondre`, faux à l'arrivée sur l'écran). Sinon : la ligne repliée, tant qu'il est dû.
+ */
+export function pointDuJourAMontrer(etat: EtatPointDuJour, jour: string, vientDeRepondre = false): boolean {
+  const aide = aideAffichee(etat, jour);
+  if (aRepondu(etat, jour) || aide) return vientDeRepondre || aide;
+  return estDu(etat, jour);
+}
+
+/**
  * « Le point du jour » : une ligne repliée sur Aujourd'hui (planche 5, variante A de
  * `design/maquettes/L3-tenir-ajouts.html`), qui s'ouvre sur deux questions facultatives.
  *
@@ -79,9 +91,11 @@ export default function PointDuJour() {
     setEcritureImpossible(!resultat.ok);
   }
 
+  // Rien à montrer : répondu (hors de la visite de la réponse) sans aide, ou « Pas aujourd'hui ».
+  if (!pointDuJourAMontrer(etat, jour, vientDeRepondre)) return null;
+
   // Répondu : « C'est noté. » pendant la visite, et l'aide toute la journée si l'humeur est « Très mal ».
   if (repondu || aide) {
-    if (!vientDeRepondre && !aide) return null;
     return (
       <section className={`${styles.carte} card`} aria-label={TITRE}>
         {vientDeRepondre && (
@@ -95,9 +109,7 @@ export default function PointDuJour() {
     );
   }
 
-  // « Pas aujourd'hui » : plus rien jusqu'au lendemain, sans un mot.
-  if (!estDu(etat, jour)) return null;
-
+  // Dû : la ligne repliée (« Pas aujourd'hui » : plus rien jusqu'au lendemain, sans un mot).
   return (
     <section className={`${styles.carte} card`} aria-labelledby="point-du-jour-titre">
       {/* à revalider (Thibault) : titre de la carte (ligne repliée) */}

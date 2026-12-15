@@ -12,10 +12,9 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import Aujourdhui from '../espaces/Aujourdhui';
 import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
-import { AnnonceNiveau, choisirDetailDansAnnonce, fermerEpuisement } from '../progression/Annonce';
+import Annonce, { AnnonceNiveau, choisirDetailDansAnnonce, fermerEpuisement } from '../progression/Annonce';
 import {
   CLE_PROGRESSION,
   ecrireProgression,
@@ -80,18 +79,13 @@ function simulerStockage(prog: EtatProgression, cmp: EtatCompagnon | null) {
 const modifierCompagnon = (t: (e: EtatCompagnon) => EtatCompagnon) => ecrireCompagnon(t(lireCompagnon()));
 const modifierProgression = (t: (e: EtatProgression) => EtatProgression) => ecrireProgression(t(lireProgression()));
 
+/**
+ * L'annonce telle qu'Aujourd'hui la monte. Depuis P16/S1, l'accueil ne montre qu'une carte du moment
+ * et range les autres sous « Ensuite », replié : l'annonce se rend donc par son composant, celui que
+ * l'accueil place (son rang est testé dans `espaces/renduAujourdhui.test.tsx`).
+ */
 function accueil(): string {
-  return renderToStaticMarkup(
-    createElement(Aujourdhui, {
-      onEnvie: rien,
-      onNoter: rien,
-      onOuvrirFiche: rien,
-      onOuvrirOutil: rien,
-      onOuvrirParcours: rien,
-      onOuvrirMonObjectif: rien,
-      onOuvrirVictoires: rien,
-    }),
-  );
+  return renderToStaticMarkup(createElement(Annonce, { onOuvrirVictoires: rien }));
 }
 
 function parcours(): string {
@@ -195,7 +189,7 @@ describe('Annonce — issue « choixDetail »', () => {
     expect(carte).toContain('Mes victoires');
   });
 
-  it('après un choix : la carte figée dit « Détail choisi », « OK » ; rechargée sans « OK », plus d\'annonce, et le compagnon en tête porte le détail', () => {
+  it('après un choix : la carte figée dit « Détail choisi », « OK » ; rechargée sans « OK », plus d\'annonce, et le compagnon de Mon parcours porte le détail', () => {
     aujourdhui();
     simulerStockage(auNiveau(6), compagnon({ choisi: 'plante-1' }));
     expect(choisirDetailDansAnnonce(modifierCompagnon, modifierProgression, 'plante-1', 2, 6)).toBe(true);
@@ -218,9 +212,9 @@ describe('Annonce — issue « choixDetail »', () => {
     expect(figee).not.toContain('Plus tard');
     expect(figee).toContain('Mes victoires');
 
-    const html = accueil();
-    expect(annonce(html)).toBeNull();
-    expect(html).toContain('aria-label="Votre compagnon, une pousse fleurie, un ruban noué"');
+    expect(annonce(accueil())).toBeNull();
+    // Le compagnon a quitté la tête d'Aujourd'hui (P16/S1) : il porte son détail dans Mon parcours.
+    expect(parcours()).toContain('aria-label="Votre compagnon, une pousse fleurie, un ruban noué"');
   });
 
   it('les trois sortes ont leur ligne « Détail choisi »', () => {

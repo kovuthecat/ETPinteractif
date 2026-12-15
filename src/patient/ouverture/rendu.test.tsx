@@ -234,7 +234,6 @@ describe("La fin mène à Aujourd'hui (planche 2 A)", () => {
     const t = texte(
       renderToStaticMarkup(
         <Aujourdhui
-          onEnvie={rien}
           onNoter={rien}
           onOuvrirFiche={rien}
           onOuvrirOutil={rien}
@@ -251,7 +250,7 @@ describe("La fin mène à Aujourd'hui (planche 2 A)", () => {
   it("après « Plus tard » : la phrase de « Plus tard », une fois, sans la carte", () => {
     simulerStockage();
     terminerPlusTard();
-    const props = { onEnvie: rien, onNoter: rien, onOuvrirFiche: rien, onOuvrirOutil: rien, onOuvrirParcours: rien, onOuvrirMonObjectif: rien };
+    const props = { onNoter: rien, onOuvrirFiche: rien, onOuvrirOutil: rien, onOuvrirParcours: rien, onOuvrirMonObjectif: rien };
     const t = texte(renderToStaticMarkup(<Aujourdhui {...props} depuisPresentation="plus-tard" />));
     expect(t).toContain(PHRASE_PLUS_TARD);
     expect(t).not.toContain(TITRE_CARTE);
@@ -280,7 +279,10 @@ describe('La porte, en mémoire (PatientApp)', () => {
     simulerStockage({ [CLE_PRESENTATION]: '1' });
     const vu = monterApp();
     expect(vu).not.toContain(TITRE_BIENVENUE);
-    expect(vu).toContain("J'ai une envie de fumer");
+    // Aujourd'hui depuis P16/S1 : « Noter une cigarette » y reste, « J'ai une envie de fumer » est
+    // devenu « Envie », au centre de la barre du bas.
+    expect(vu).toContain('Noter une cigarette');
+    expect(vu).not.toContain("J'ai une envie de fumer");
     expect(vu).toContain("Aujourd'hui Comprendre Envie Outils Parcours");
   });
 
@@ -345,7 +347,6 @@ describe('Rouverte depuis « À propos » (En attente n° 2, réponse (2-i))', (
 // ---------------------------------------------------------------------------------------
 
 const PROPS_ACCUEIL = {
-  onEnvie: rien,
   onNoter: rien,
   onOuvrirFiche: rien,
   onOuvrirOutil: rien,

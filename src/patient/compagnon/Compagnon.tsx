@@ -47,7 +47,7 @@ function aucunDossierAProposer(): EtatDossiers {
  * passée en paramètre : `proposer` ne lit jamais l'horloge. Une lecture qui échouerait ne fait rien
  * remonter plutôt que de planter l'accueil.
  */
-function lirePropositions(objectif: Objectif | null, dateArret: Jour | undefined, avecDossiers: boolean): Proposition[] {
+export function lirePropositions(objectif: Objectif | null, dateArret: Jour | undefined, avecDossiers: boolean): Proposition[] {
   try {
     return proposer({
       valeurs: valeursDe(lireEtat()),
@@ -61,6 +61,14 @@ function lirePropositions(objectif: Objectif | null, dateArret: Jour | undefined
   } catch {
     return [];
   }
+}
+
+/**
+ * La carte « À lire aujourd'hui » a-t-elle quelque chose à montrer (prédicat pur, P16/S1 — seule
+ * source de la condition, lue aussi par la carte du moment d'Aujourd'hui) ? Au moins une proposition.
+ */
+export function compagnonAMontrer(propositions: readonly Proposition[]): boolean {
+  return propositions.length > 0;
 }
 
 function titreDe(p: Proposition): string {
@@ -89,7 +97,7 @@ export default function Compagnon({ onOuvrirFiche, onOuvrirOutil, onOuvrirDossie
     lirePropositions(objectif, dateArret, onOuvrirDossier !== undefined),
   );
 
-  if (propositions.length === 0) return null;
+  if (!compagnonAMontrer(propositions)) return null;
 
   const ouvrir = (p: Proposition) => ouvrirProposition(p, { onOuvrirFiche, onOuvrirOutil, onOuvrirDossier });
 

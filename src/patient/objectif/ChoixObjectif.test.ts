@@ -186,7 +186,6 @@ function aujourdhui(): string {
   return texte(
     renderToStaticMarkup(
       createElement(Aujourdhui, {
-        onEnvie: rien,
         onNoter: rien,
         onOuvrirFiche: rien,
         onOuvrirOutil: rien,
@@ -198,11 +197,11 @@ function aujourdhui(): string {
 }
 
 describe("Aujourd'hui et l'objectif", () => {
-  it('stockage vide : la carte sous les deux gestes', () => {
+  it('stockage vide : la carte est la carte du moment, au-dessus de « Noter une cigarette » (P16/S1)', () => {
     simulerStockage({});
     const t = aujourdhui();
     expect(t).toContain('Où en êtes-vous ?');
-    expect(t.indexOf('Noter une cigarette')).toBeLessThan(t.indexOf('Où en êtes-vous ?'));
+    expect(t.indexOf('Où en êtes-vous ?')).toBeLessThan(t.indexOf('Noter une cigarette'));
   });
 
   it('objectif choisi : le repère, plus la carte', () => {
@@ -221,7 +220,7 @@ describe("Aujourd'hui et l'objectif", () => {
     const t = aujourdhui();
     expect(t).not.toContain('Où en êtes-vous ?');
     expect(t).not.toContain('Mon parcours');
-    expect(t).toContain("J'ai une envie de fumer");
+    expect(t).toContain('Noter une cigarette');
   });
 
   it('« Plus tard » un autre jour : la carte revient', () => {

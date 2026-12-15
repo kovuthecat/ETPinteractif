@@ -74,7 +74,6 @@ function simulerStockage(prog: EtatProgression, obj: EtatObjectif | null, cmp: E
 function accueil(): string {
   return renderToStaticMarkup(
     createElement(Aujourdhui, {
-      onEnvie: rien,
       onNoter: rien,
       onOuvrirFiche: rien,
       onOuvrirOutil: rien,
@@ -167,14 +166,18 @@ describe('Aujourd\'hui — rien de plus tant que le choix n\'est pas à proposer
     expect(accueil()).toBe(sansCle);
   });
 
-  it('« Plus tard » : l\'accueil est celui sans la carte, au caractère près ; le choix attend dans Mon parcours', () => {
+  it('« Plus tard » : la carte quitte l\'accueil, sans rien en tête ; le choix attend dans Mon parcours', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, null);
     const sansCle = accueil();
     expect(sansCle).toMatch(CARTE);
     simulerStockage(EXEMPLE, ARRETE, compagnon({ plusTard: true }));
     const plusTard = accueil();
-    expect(plusTard).toBe(sansCle.replace(CARTE, ''));
+    // Depuis P16/S1, une carte du moment : la suivante prend la place ; « Choisir un compagnon »
+    // n'est ni montrée ni rangée sous « Ensuite ».
+    expect(plusTard).not.toMatch(CARTE);
+    expect(plusTard).not.toContain('Choisir un compagnon');
+    expect(plusTard.toLowerCase()).not.toContain('choisir un compagnon');
     expect(plusTard).not.toContain(IMAGE);
     const p = parcours();
     expect(p).toContain('Choisir mon compagnon');
@@ -183,16 +186,17 @@ describe('Aujourd\'hui — rien de plus tant que le choix n\'est pas à proposer
 });
 
 describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
-  it('pas de clé, carte de l\'objectif non due : seule la carte s\'ajoute, entre le suivi et le point du jour, rien en tête', () => {
+  it('pas de clé, carte de l\'objectif non due, rien de rang 2 ou 3 : elle est la carte du moment, rien en tête', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, null);
     const html = accueil();
     expect(html).not.toContain(IMAGE);
     const carte = html.indexOf('Choisir un compagnon');
     expect(carte).toBeGreaterThan(-1);
-    expect(html.indexOf('Noter une cigarette')).toBeLessThan(carte);
-    expect(html.indexOf('Choisir mes repères')).toBeLessThan(carte);
-    expect(carte).toBeLessThan(html.indexOf('Le point du jour'));
+    // P16/S1 : la carte, puis les repères, puis « Noter une cigarette » ; le point du jour est sous « Ensuite ».
+    expect(carte).toBeLessThan(html.indexOf('Choisir mes repères'));
+    expect(carte).toBeLessThan(html.indexOf('Noter une cigarette'));
+    expect(html).not.toContain('point-du-jour-titre');
     expect(html).toContain('Il grandit avec vos niveaux. Vous pourrez en changer sans rien perdre.');
     expect(html).toContain('Plus tard');
   });
@@ -224,29 +228,24 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
   });
 });
 
-describe('Aujourd\'hui — le compagnon en tête', () => {
-  it('choisi au niveau 3 : sous les deux gestes et avant les repères, au stade 3, animé ; plus de carte de choix', () => {
+describe('Aujourd\'hui — le compagnon n\'est plus en tête (P16/S1, décision P10 défaite)', () => {
+  it('choisi au niveau 3 : absent d\'Aujourd\'hui, plus de carte de choix ; dans Mon parcours, au stade 3, animé', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'plante-1' }));
     const html = accueil();
-    const image = html.indexOf(IMAGE);
-    expect(image).toBeGreaterThan(-1);
-    expect(html.indexOf("J'ai une envie de fumer")).toBeLessThan(image);
-    expect(html.indexOf('Noter une cigarette')).toBeLessThan(image);
-    expect(image).toBeLessThan(html.indexOf('13 jours'));
-    expect(image).toBeLessThan(html.indexOf('Choisir mes repères'));
-    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
-    expect(html).toContain('data-id="plante-1" data-famille="plante"');
-    expect(classesDesDessins(html)).toHaveLength(1);
-    expect(classesDesDessins(html)[0]).toContain(mouvements.anime);
+    expect(html).not.toContain(IMAGE);
+    expect(html).not.toContain('data-id="plante-1"');
     expect(html).not.toContain('data-carte-compagnon');
+    const p = parcours();
+    expect(p).toContain(IMAGE);
+    expect(p).toContain('data-id="plante-1" data-famille="plante"');
+    expect(classesDesDessins(p)[0]).toContain(mouvements.anime);
   });
 
-  it('il porte ses propres détails : la dernière couleur et ses accessoires, dans son libellé', () => {
+  it('il porte ses propres détails dans Mon parcours : la dernière couleur et ses accessoires, dans son libellé', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'vivant-1', details: { 'vivant-1': [1, 2], 'plante-1': [4] } }));
-    const html = accueil();
-    expect(html).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe rayée"');
+    expect(parcours()).toContain('aria-label="Votre compagnon, un petit être, une autre couleur, avec une écharpe rayée"');
   });
 });
 
@@ -278,12 +277,15 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
   it('Aujourd\'hui, Mon parcours et le sous-écran : compagnon présent, aucun « niveau N » ni « stade N », attributs compris', () => {
     aujourdhui();
     simulerStockage({ ...EXEMPLE, afficherPoints: false, dernierNiveauAnnonce: 1 }, ARRETE, compagnon({ choisi: 'vivant-2' }));
-    const ecrans = { accueil: accueil(), parcours: parcours(), sousEcran: sousEcran() };
+    const ecrans = { parcours: parcours(), sousEcran: sousEcran() };
     for (const [nom, html] of Object.entries(ecrans)) {
       expect(html, nom).toContain('data-id="vivant-2" data-famille="vivant"');
       expect(html, nom).not.toMatch(CHIFFRE_NIVEAU);
     }
-    expect(ecrans.accueil).toContain(IMAGE);
+    // Aujourd'hui ne le montre plus (P16/S1) ; aucun chiffre de niveau non plus.
+    const a = accueil();
+    expect(a).not.toContain(IMAGE);
+    expect(a).not.toMatch(CHIFFRE_NIVEAU);
     expect(ecrans.parcours).toContain(IMAGE);
     expect(ecrans.parcours).toContain('Changer de compagnon');
     expect(ecrans.parcours).not.toContain('Prochain niveau');
@@ -328,18 +330,15 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
   });
 });
 
-describe('Un lieu — en tête d\'Aujourd\'hui, dans Mon parcours, et le choix d\'un détail', () => {
-  it('en tête d\'Aujourd\'hui : le lieu choisi, animé, au stade 3, un seul dessin, sans chiffre de niveau', () => {
+describe('Un lieu — dans Mon parcours, et le choix d\'un détail', () => {
+  it('plus en tête d\'Aujourd\'hui (P16/S1) : le lieu choisi n\'y est pas, ni la carte de choix', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'lieu-1' }));
     const html = accueil();
-    expect(html).toContain('data-id="lieu-1" data-famille="lieu"');
-    expect(html).toContain('aria-label="Votre compagnon, un phare"');
-    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
-    const classes = classesDesDessins(html);
-    expect(classes).toHaveLength(1);
-    expect(classes[0]).toContain(mouvements.anime);
+    expect(html).not.toContain('data-id="lieu-1"');
+    expect(html).not.toContain(IMAGE);
     expect(html).not.toContain('data-carte-compagnon');
+    expect(parcours()).toContain('aria-label="Votre compagnon, un phare"');
   });
 
   it('dans Mon parcours : le lieu dans la carte du niveau, points masqués compris, sans chiffre de niveau', () => {

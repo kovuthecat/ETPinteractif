@@ -1,10 +1,23 @@
 import { ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { Item, TestId } from '../tests/banque';
+import type { Item, TestId, Valeurs } from '../tests/banque';
 import { prochaineQuestion } from '../tests/moteur';
 import { Question } from '../tests/Question';
 import { useReponses } from '../tests/useReponses';
 import styles from './QuestionRepartie.module.css';
+
+/**
+ * La question à poser à l'arrivée sur l'écran, ou `null` quand il n'y en a plus : la carte ne rend
+ * alors rien (prédicat pur, P16/S1 — seule source de la condition, lue aussi par la carte du moment
+ * d'Aujourd'hui).
+ */
+export function questionAPoser(
+  valeurs: Valeurs,
+  questionsPassees: Readonly<Record<string, string>>,
+  test?: TestId,
+): Item | null {
+  return prochaineQuestion(valeurs, questionsPassees, test);
+}
 
 interface Props {
   /** Restreint la question à un seul test ; absent : tous tests confondus (Aujourd'hui). */
@@ -24,7 +37,7 @@ type Issue = 'repondue' | 'passee';
 export default function QuestionRepartie({ test }: Props) {
   const { etat, valeurs, enregistrerReponse, passerQuestion } = useReponses();
   // Figée à l'arrivée : un état initial paresseux, jamais recalculé.
-  const [item] = useState<Item | null>(() => prochaineQuestion(valeurs, etat.questionsPassees, test));
+  const [item] = useState<Item | null>(() => questionAPoser(valeurs, etat.questionsPassees, test));
   const [brouillon, setBrouillon] = useState<number | undefined>(undefined);
   const [issue, setIssue] = useState<Issue | null>(null);
   // Repliée à chaque affichage : état local, jamais persisté.

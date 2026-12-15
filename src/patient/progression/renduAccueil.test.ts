@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Aujourdhui from '../espaces/Aujourdhui';
 import MonParcours from '../espaces/MonParcours';
 import { CLE_CARNET } from '../carnet/lireCarnet';
+import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from './gestes';
 
@@ -33,8 +34,16 @@ const EXEMPLE: EtatProgression = {
   victoiresAnnoncees: ['envies-1', 'envies-5', 'outils-1', 'outils-differents-3', 'outils-differents-5', 'defis-1', 'defis-3'],
 };
 
+/**
+ * Le stockage de l'accueil. « Choisir un compagnon » y est remis à plus tard : depuis P16/S1,
+ * l'accueil ne montre qu'une carte du moment, et cette carte (rang 4) passerait avant l'annonce
+ * (rang 5) que ce fichier observe.
+ */
 function simulerStockage(prog: EtatProgression | null, obj: EtatObjectif | null = null) {
-  const m = new Map<string, string>([[CLE_CARNET, '[]']]);
+  const m = new Map<string, string>([
+    [CLE_CARNET, '[]'],
+    [CLE_COMPAGNON, JSON.stringify({ ...etatCompagnonVide(), plusTard: true })],
+  ]);
   if (prog) m.set(CLE_PROGRESSION, JSON.stringify(prog));
   if (obj) m.set(CLE_OBJECTIF, JSON.stringify(obj));
   (globalThis as { localStorage?: unknown }).localStorage = {
@@ -51,7 +60,6 @@ function simulerStockage(prog: EtatProgression | null, obj: EtatObjectif | null 
 function accueil(): string {
   return renderToStaticMarkup(
     createElement(Aujourdhui, {
-      onEnvie: rien,
       onNoter: rien,
       onOuvrirFiche: rien,
       onOuvrirOutil: rien,
@@ -130,7 +138,7 @@ describe('Aujourd\'hui — les repères', () => {
     expect(t).not.toContain('Prochain repère');
   });
 
-  it('trois repères épinglés : une carte, les trois lignes, et le lien ; les deux gestes restent en tête', () => {
+  it('trois repères épinglés : une carte, les trois lignes, et le lien ; au-dessus de « Noter une cigarette » (P16/S1)', () => {
     aujourdhui();
     simulerStockage({ ...EXEMPLE, indicateurs: ['duree-arret', 'prochain-repere', 'euros'] }, ARRETE);
     const html = accueil();
@@ -139,8 +147,8 @@ describe('Aujourd\'hui — les repères', () => {
     expect(t).toContain('Prochain repère dans 1 jour');
     expect(t).toMatch(/Non dépensés 122 €/);
     expect(t).toContain('Choisir mes repères');
-    expect(html.indexOf("J'ai une envie de fumer")).toBeLessThan(html.indexOf('Depuis mon arrêt'));
-    expect(html.indexOf('Noter une cigarette')).toBeLessThan(html.indexOf('Depuis mon arrêt'));
+    expect(html.indexOf('Depuis mon arrêt')).toBeLessThan(html.indexOf('Noter une cigarette'));
+    expect(html).not.toContain('envie de fumer');
   });
 
   it('arrêté → je diminue : les repères que « je diminue » ne propose pas disparaissent sans un mot, le reste demeure', () => {
@@ -211,20 +219,24 @@ describe('Aujourd\'hui — les annonces', () => {
     expect(t).toContain('Première envie traversée');
   });
 
-  it('l\'annonce vient après les repères et avant la carte de suivi', () => {
+  it('l\'annonce, carte du moment (P16/S1), vient avant les repères ; le point du jour attend sous « Ensuite »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE);
-    const t = texte(accueil());
-    expect(t.indexOf('13 jours depuis mon arrêt')).toBeLessThan(t.indexOf('Nouveau niveau'));
-    expect(t.indexOf('Nouveau niveau')).toBeLessThan(t.indexOf('Le point du jour'));
+    const html = accueil();
+    const t = texte(html);
+    expect(t.indexOf('Nouveau niveau')).toBeLessThan(t.indexOf('13 jours depuis mon arrêt'));
+    // Replié : la carte du point du jour n'est pas rendue, son nom est dans la sous-ligne.
+    expect(html).not.toContain('point-du-jour-titre');
+    expect(t).toMatch(/Ensuite .*point du jour/i);
   });
 
-  it('sans objectif, une annonce se dit quand même, sous les deux gestes, avant la carte « Où en êtes-vous ? »', () => {
+  it('sans objectif, « Où en êtes-vous ? » passe avant l\'annonce, qui attend sous « Ensuite », nommée', () => {
     aujourdhui();
     simulerStockage(EXEMPLE);
     const t = texte(accueil());
-    expect(t.indexOf("J'ai une envie de fumer")).toBeLessThan(t.indexOf('Nouveau niveau'));
-    expect(t.indexOf('Nouveau niveau')).toBeLessThan(t.indexOf('Où en êtes-vous ?'));
+    expect(t).toContain('Où en êtes-vous ?');
+    expect(t).not.toContain('Nouveau niveau Niveau 3');
+    expect(t).toContain('Ensuite Un nouveau niveau');
   });
 });
 
