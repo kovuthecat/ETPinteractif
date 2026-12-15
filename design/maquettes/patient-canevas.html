@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App patient : l'actuel et la proposition</title>
-<meta name="claude:search" content="Planche de maquettes pour une app patient d'aide à l'arrêt du tabac, nommée En chemin. Huit planches comparent, côte à côte dans des cadres de téléphone, l'écran actuel et une proposition : l'accueil, la barre du bas avec un bouton d'envie, le parcours d'envie, les situations, l'ordre des outils, l'outil en plein écran, Mon parcours dessiné en chemin, les couleurs et le mode sombre. On coche un choix par question, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
+<meta name="claude:search" content="Planche de maquettes pour une app patient d'aide à l'arrêt du tabac, nommée En chemin. Huit planches comparent, côte à côte dans des cadres de téléphone, l'écran actuel et la proposition retenue, redessinée dans l'esthétique actuelle de l'app : l'accueil avec un bandeau en image, la barre du bas avec un bouton d'envie, le parcours d'envie, les situations, l'ordre des outils, l'outil en plein écran, Mon parcours en chemin, le clair et le sombre. On dit pour chaque planche si elle est bonne pour le plan, on ajoute ses remarques, puis on copie ses choix sous forme de texte.">
 <style>
 /* Mise en page : une colonne de planches ; dans chaque planche, l'écran actuel à gauche et la
    proposition à droite, dans des cadres de téléphone de 360 × 640. Squelette repris de
@@ -119,33 +119,34 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
 
 /* --- la proposition : mêmes variables, autres valeurs --- */
 .tel.neuf {
-  --bg: oklch(96.5% 0.012 205);
-  --surface: oklch(99.2% 0.004 205);
-  --text: oklch(25% 0.03 240);
-  --soft: oklch(44% 0.03 240);
-  --line: oklch(25% 0.03 240 / 0.13);
-  --nav: oklch(42% 0.075 215);
-  --nav-soft: oklch(42% 0.075 215 / 0.1);
-  --soleil: oklch(82% 0.12 78);
-  --soleil-ink: oklch(30% 0.06 60);
-  --pousse: oklch(50% 0.1 150);
-  --shadow-1: none;
+  --soleil: var(--nav);
+  --soleil-ink: #ffffff;
+  --pousse: oklch(58% 0.09 145);
 }
 .tel.neuf.sombre {
-  --bg: oklch(21% 0.025 245);
-  --surface: oklch(27% 0.03 245);
-  --text: oklch(93% 0.012 220);
-  --soft: oklch(77% 0.02 230);
-  --line: oklch(93% 0.012 220 / 0.15);
-  --nav: oklch(80% 0.08 210);
-  --nav-soft: oklch(80% 0.08 210 / 0.14);
-  --btn-ink: oklch(21% 0.025 245);
-  --pousse: oklch(76% 0.11 150);
+  --bg: oklch(20% 0.012 60);
+  --surface: oklch(26% 0.014 60);
+  --text: oklch(93% 0.012 80);
+  --soft: oklch(79% 0.015 75);
+  --line: oklch(93% 0.012 80 / 0.16);
+  --nav: oklch(79% 0.07 230);
+  --nav-soft: oklch(79% 0.07 230 / 0.16);
+  --confort-strong: oklch(82% 0.09 145);
+  --vigilance-strong: oklch(84% 0.1 80);
+  --btn-ink: oklch(20% 0.012 60);
+  --soleil-ink: oklch(20% 0.012 60);
+  --pousse: oklch(76% 0.1 145);
+  --shadow-1: none;
 }
 .neuf .entete { position: relative; margin: -16px -16px 0; height: 118px; flex: none; overflow: hidden; }
 .neuf .entete svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.neuf .entete .nom { position: absolute; left: 16px; bottom: 10px; font-family: var(--font-serif); font-style: italic; font-size: 26px; font-weight: 600; color: #fff; text-shadow: 0 1px 6px rgba(10, 30, 50, 0.45); }
-.neuf .entete .jour { position: absolute; left: 16px; top: 12px; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(10, 30, 50, 0.5); }
+.neuf .entete .nom { position: absolute; left: 16px; bottom: 10px; font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--text); }
+.neuf .entete .jour { position: absolute; left: 16px; top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.neuf .entete::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to bottom, transparent, var(--bg)); }
+.neuf .entete .nom, .neuf .entete .jour, .neuf .entete .rond-btn { z-index: 1; }
+.calme .rond-btn, .calme .pilule { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+.calme .souffle { background: var(--nav-soft); border: 2px solid var(--nav); color: var(--text); text-shadow: none; }
+.calme .echelle i { background: var(--surface); border: 1px solid var(--line); color: var(--soft); }
 .rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 6px 0; border-top: 1px solid var(--line); }
 .rang:first-of-type { border-top: 0; }
 .rang small { display: block; color: var(--soft); font-size: 13.5px; font-weight: 400; }
@@ -177,19 +178,19 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
     <linearGradient id="g-aube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(40% 0.08 240)"/><stop offset="0.6" stop-color="oklch(58% 0.09 215)"/><stop offset="1" stop-color="oklch(80% 0.09 80)"/></linearGradient>
   </defs>
   <symbol id="pay-jour" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
-    <rect width="360" height="120" fill="url(#g-ciel)"/>
-    <circle cx="290" cy="40" r="20" fill="oklch(88% 0.12 85)"/>
-    <path d="M0 78 Q70 42 150 70 T360 56 V120 H0Z" fill="oklch(70% 0.07 165)"/>
-    <path d="M0 98 Q110 62 210 92 T360 84 V120 H0Z" fill="oklch(56% 0.09 160)"/>
-    <path d="M150 120 Q180 96 232 92 Q262 90 268 84" fill="none" stroke="oklch(92% 0.04 85)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <rect width="360" height="120" fill="oklch(95% 0.03 85)"/>
+    <circle cx="292" cy="38" r="19" fill="oklch(84% 0.1 82)"/>
+    <path d="M0 74 Q70 40 150 66 T360 52 V120 H0Z" fill="oklch(86% 0.05 145)"/>
+    <path d="M0 94 Q110 60 210 88 T360 80 V120 H0Z" fill="oklch(76% 0.07 145)"/>
+    <path d="M150 120 Q180 96 232 90 Q262 88 270 80" fill="none" stroke="oklch(97% 0.015 75)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
   </symbol>
   <symbol id="pay-nuit" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
-    <rect width="360" height="120" fill="url(#g-nuit)"/>
-    <circle cx="290" cy="38" r="15" fill="oklch(92% 0.03 95)"/>
-    <circle cx="60" cy="24" r="1.6" fill="#fff"/><circle cx="130" cy="40" r="1.3" fill="#fff"/><circle cx="210" cy="18" r="1.5" fill="#fff"/>
-    <path d="M0 78 Q70 42 150 70 T360 56 V120 H0Z" fill="oklch(34% 0.05 220)"/>
-    <path d="M0 98 Q110 62 210 92 T360 84 V120 H0Z" fill="oklch(27% 0.045 225)"/>
-    <path d="M150 120 Q180 96 232 92 Q262 90 268 84" fill="none" stroke="oklch(80% 0.04 220)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <rect width="360" height="120" fill="oklch(27% 0.02 60)"/>
+    <circle cx="292" cy="38" r="14" fill="oklch(90% 0.04 90)"/>
+    <circle cx="60" cy="24" r="1.6" fill="oklch(90% 0.04 90)"/><circle cx="130" cy="40" r="1.3" fill="oklch(90% 0.04 90)"/><circle cx="210" cy="18" r="1.5" fill="oklch(90% 0.04 90)"/>
+    <path d="M0 74 Q70 40 150 66 T360 52 V120 H0Z" fill="oklch(34% 0.035 145)"/>
+    <path d="M0 94 Q110 60 210 88 T360 80 V120 H0Z" fill="oklch(29% 0.03 145)"/>
+    <path d="M150 120 Q180 96 232 90 Q262 88 270 80" fill="none" stroke="oklch(60% 0.02 75)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
   </symbol>
   <symbol id="mer" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
     <rect width="360" height="640" fill="url(#g-ciel)"/>
@@ -256,13 +257,13 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
 <main>
   <header class="intro">
     <h1>App patient : l'actuel et la proposition</h1>
-    <p class="lede">Huit planches. À gauche, l'écran tel qu'il est aujourd'hui dans l'app. À droite, ce que je proposerais en partant d'une page blanche. Cochez un choix par question, puis copiez vos choix en bas de page.</p>
+    <p class="lede">Deuxième tour. Vos choix du premier tour sont appliqués : toutes les propositions sont retenues, et redessinées ici dans l'esthétique actuelle de l'app. À gauche l'écran d'aujourd'hui, à droite ce qui serait codé.</p>
     <div class="cadre">
       <ul>
-        <li>Les écrans « actuel » sont redessinés d'après l'app ouverte le 15 décembre à 375 px, avec ses données de test. Ils sont ramenés à 360 × 640 pour se comparer à taille égale.</li>
-        <li>Les propositions montrent toutes les recommandations appliquées ensemble (couleurs comprises). La question d'une planche ne porte que sur son sujet.</li>
-        <li>Les mots nouveaux des propositions sont provisoires : ils passeront par la relecture de contenu avant d'être codés. Les mots repris de l'app sont inchangés.</li>
-        <li>Chaque proposition dit son revers. Les dessins sont fixes.</li>
+        <li>Esthétique actuelle : le papier chaud, les titres à empattements, les cartes blanches, le bleu de navigation. La palette bleutée du premier tour est abandonnée.</li>
+        <li>Il reste trois questions ouvertes : le bandeau (planche 1), les dessins en mode sombre et l'ambre (planche 8). Chaque planche se termine par « Bon pour le plan » ou « À reprendre ».</li>
+        <li>Les mots nouveaux restent provisoires : ils passeront par la relecture de contenu avant d'être codés.</li>
+        <li>Les écrans « actuel » sont redessinés d'après l'app ouverte le 15 décembre, ramenés à 360 × 640. Les dessins sont fixes.</li>
       </ul>
     </div>
   </header>
@@ -271,13 +272,27 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="1. Aujourd'hui, une chose à la fois">
     <div class="planche-tete"><span class="num">Planche 1</span><h2>Aujourd'hui, une chose à la fois</h2>
       <p class="contrainte">Aujourd'hui peut empiler une dizaine de blocs de même poids. La proposition montre une seule carte, celle du moment, et range le reste sous une ligne.</p></div>
-    <div class="variantes" data-question="Aujourd'hui">
-      <label class="variante"><span class="choix"><input type="radio" name="p1" value="Garder l'accueil actuel">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> organisation retenue (une carte du moment, le reste sous « Ensuite »), dans l'esthétique actuelle. Le bandeau en image est gardé, à juger ici dans cette esthétique.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div data-ecran="accueil-actuel"></div><div data-ecran="onglets-actuel" data-actif="0"></div></div>
         <p class="note">Tout se voit en défilant. Rien n'est caché, mais rien ne ressort.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p1" value="Proposition : une carte du moment, le reste sous « Ensuite »" checked>Proposition : une carte du moment</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div data-ecran="accueil-neuf"></div><div data-ecran="onglets-neuf" data-actif="0"></div></div>
         <p class="note"><b>Ce que ça change :</b> l'écran tient sans défiler. La carte du moment suit l'ordre de priorité déjà codé (objectif, suivi, compagnon…). <b>Revers :</b> la victoire, le point du jour et la question se voient moins ; « J'ai une envie de fumer » quitte l'accueil pour la barre du bas (planche 2).</p></label>
+    </div>
+    <div class="sous-question" data-question="Bandeau d'Aujourd'hui">
+      <h3>Le bandeau en image, tel que dessiné ?</h3>
+      <p>Un paysage en aplats doux, aux couleurs de l'app (vert « confort », ambre du soleil, papier chaud), qui se fond dans la page. Le nom reste écrit à l'encre, comme aujourd'hui.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Un paysage fixe, le même toute la journée" checked>Un paysage fixe</span><span class="reco">Recommandé</span><p class="note">Comme dessiné. Simple, et l'accueil se reconnaît. Revers : toujours la même image.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Un paysage qui suit l'heure (matin, journée, soir, nuit)">Un paysage qui suit l'heure</span><p class="note">Quatre versions du même dessin (la version de nuit est sur la planche 8). Revers : quatre dessins à faire et à juger.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p1b" value="Pas de bandeau : le titre seul, comme aujourd'hui">Pas de bandeau</span><p class="note">L'écran gagne 100 px pour la carte du moment. Revers : l'accueil reste sans image.</p></label>
+      </div>
+    </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v1" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v1" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 1<textarea class="rem" id="r1"></textarea></label>
   </section>
@@ -286,13 +301,18 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="2. La barre du bas et le bouton d'envie">
     <div class="planche-tete"><span class="num">Planche 2</span><h2>La barre du bas et le bouton d'envie</h2>
       <p class="contrainte">Aujourd'hui, on ne peut dire « j'ai une envie » que depuis l'accueil. La proposition met ce geste au centre de la barre, visible depuis tous les espaces.</p></div>
-    <div class="variantes" data-question="Barre du bas">
-      <label class="variante"><span class="choix"><input type="radio" name="p2" value="Garder les quatre onglets actuels">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> bouton « Envie » au centre, libellés « Outils » et « Parcours ». Il prend le bleu de navigation de l'app.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel extrait"><div data-ecran="onglets-actuel" data-actif="1"></div></div>
         <p class="note">Quatre espaces. À 375 px, « Mon parcours » touche déjà le bord droit.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p2" value="Proposition : bouton « Envie » au centre, libellés raccourcis (Outils, Parcours)" checked>Proposition : « Envie » au centre</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf extrait" style="padding-top:34px"><div data-ecran="onglets-neuf" data-actif="1"></div></div>
         <p class="note"><b>Ce que ça change :</b> l'aide est à un toucher, où que l'on soit. <b>Revers :</b> cinq cases au lieu de quatre, donc deux libellés raccourcis (« Outils », « Parcours ») ; le bouton reste sous le pouce même quand on n'en a pas besoin.</p></label>
+    </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v2" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v2" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 2<textarea class="rem" id="r2"></textarea></label>
   </section>
@@ -301,8 +321,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="3. L'envie : agir d'abord, choisir ensuite">
     <div class="planche-tete"><span class="num">Planche 3</span><h2>L'envie : agir d'abord, choisir ensuite</h2>
       <p class="contrainte">Aujourd'hui, entre « J'ai une envie de fumer » et le début d'un exercice, il faut cinq à six touchers et lire deux écrans denses. La proposition lance un exercice au premier toucher ; les autres choix restent en bas.</p></div>
-    <div class="variantes" data-question="Parcours d'envie">
-      <label class="variante"><span class="choix"><input type="radio" name="p3" value="Garder le parcours actuel (curseur, situations, carte, Démarrer)">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> un toucher lance un exercice. Lequel : le premier favori <b>parmi les outils qui agissent tout de suite</b> (ceux rangés sous « Maintenant », planche 5), sinon Respirer. Un favori où l'on écrit n'est jamais lancé d'office. La mesure « avant » est une échelle facultative sur l'écran de l'exercice.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="ecrans">
           <div class="paire"><div class="tel"><div class="ecran coupe">
             <div class="carte"><span class="t2" style="font-size:17px">Votre envie, en ce moment ?</span><div class="jauge"></div><div style="display:flex;justify-content:space-between" class="doux"><span>0 · pas d'envie</span><span>10 · très forte</span></div><span class="lien" style="text-decoration:underline;font-size:14.5px">Passer</span></div>
@@ -327,35 +348,20 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           </div><div data-ecran="onglets-actuel" data-actif="2"></div></div><span class="legende">2. La situation, puis « Démarrer »</span></div>
         </div>
         <p class="note">Le choix est riche et rien n'est imposé. Mais il demande de lire et de trier au moment où c'est le plus difficile.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p3" value="Proposition : un toucher lance un exercice, les autres choix en bas" checked>Proposition : un toucher, et ça commence</span><span class="reco">Recommandé</span>
-        <div class="paire"><div class="tel neuf"><div class="ecran" style="color:#fff">
-          <div class="plein"><svg aria-hidden="true"><use href="#aube"/></svg></div>
-          <div style="position:relative;display:flex;justify-content:space-between;align-items:center"><span class="rond-btn">‹</span><span class="pilule">Respirer pour redescendre</span></div>
-          <div style="position:relative;display:flex;flex-direction:column;gap:5px;margin-top:6px"><span style="font-size:13.5px;font-weight:700;text-shadow:0 1px 4px rgba(10,30,50,.5)">Votre envie, là ? (si vous voulez)</span><div class="echelle"><i>0</i><i></i><i></i><i></i><i></i><i>5</i><i></i><i></i><i></i><i></i><i>10</i></div></div>
-          <div style="position:relative;flex:1;display:grid;place-items:center"><div class="souffle">Inspirez…</div></div>
-          <div class="voile" style="position:relative;display:flex;flex-direction:column;gap:8px"><span class="gras">Autre chose ?</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
+        <div class="paire"><div class="tel neuf"><div class="ecran calme">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="rond-btn">‹</span><span class="pilule serif">Respirer pour redescendre</span></div>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px"><span class="doux" style="font-weight:700;font-size:13.5px">Votre envie, là ? (si vous voulez)</span><div class="echelle"><i>0</i><i></i><i></i><i></i><i></i><i>5</i><i></i><i></i><i></i><i></i><i>10</i></div></div>
+          <div style="flex:1;display:grid;place-items:center"><div class="souffle">Inspirez…</div></div>
+          <div class="carte"><span class="t2" style="font-size:17px">Autre chose ?</span>
             <div class="puces"><span class="puce bleu">Les 4D ★</span><span class="puce bleu">Regarder</span><span class="puce bleu">Bouger</span><span class="puce bleu">Jouer</span></div>
-            <span class="lien" style="color:oklch(42% 0.075 215)">Dire ce qui se passe ›</span></div>
+            <span class="lien">Dire ce qui se passe ›</span></div>
         </div></div><span class="legende">Un seul écran, sans barre du bas</span></div>
-        <p class="note"><b>Ce que ça change :</b> l'exercice a commencé avant d'avoir rien lu. Les situations restent à un toucher (« Dire ce qui se passe », planche 4). <b>Revers :</b> l'app choisit le premier exercice à la place de la personne ; la mesure « avant » devient facultative.</p></label>
+        <p class="note"><b>Ce que ça change :</b> l'exercice a commencé avant d'avoir rien lu. Les situations restent à un toucher (« Dire ce qui se passe », planche 4). <b>Revers :</b> l'app choisit le premier exercice à la place de la personne ; la mesure « avant » devient facultative. Avec les données de test (favori : les 4D, un outil qui agit tout de suite), ce sont les 4D qui partiraient ; « Respirer » est dessiné comme exemple du cas sans favori.</p></label>
     </div>
-    <div class="sous-question" data-question="Exercice lancé d'office">
-      <h3>Quel exercice part au premier toucher ?</h3><span class="a-trancher">Choix de contenu : à vous de trancher</span>
-      <p>La maquette montre « Respirer pour redescendre » comme exemple. Son rythme par défaut n'est pas encore tranché (défaut D25), ce qui pèse sur ce choix.</p>
-      <div class="variantes">
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3o" value="Le premier favori, sinon Respirer" checked>Le premier favori, sinon Respirer</span><span class="reco">Recommandé</span><p class="note">La personne garde la main en marquant un favori. Revers : sans favori, tout le monde commence par le même exercice.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3o" value="Le dernier outil terminé, sinon Respirer">Le dernier outil terminé, sinon Respirer</span><p class="note">Suit l'habitude. Revers : un outil où l'on écrit peut se retrouver lancé en pleine envie.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3o" value="Toujours « Regarder », la vague">Toujours « Regarder », la vague</span><p class="note">Ne demande aucun effort. Revers : aucun niveau de preuve à son appui, c'est écrit dans son texte.</p></label>
-      </div>
-    </div>
-    <div class="sous-question" data-question="Mesure de l'envie avant l'exercice">
-      <h3>Que devient la mesure « avant » ?</h3>
-      <p>Aujourd'hui le curseur arrive en premier, avec « Passer ». La comparaison avant / après en dépend.</p>
-      <div class="variantes">
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3m" value="Une échelle facultative sur l'écran de l'exercice, qui ne bloque rien" checked>Une échelle sur l'écran de l'exercice</span><span class="reco">Recommandé</span><p class="note">Comme dessiné : on touche un chiffre si l'on veut, l'exercice tourne déjà. Revers : moins de personnes répondront.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3m" value="Les deux questions à la fin (avant, puis maintenant)">Les deux questions à la fin</span><p class="note">Rien avant l'exercice. Revers : le « avant » est reconstruit de mémoire, donc moins fiable.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p3m" value="Garder le curseur avant l'exercice">Garder le curseur en premier</span><p class="note">La mesure la plus propre. Revers : un écran de plus avant d'agir.</p></label>
-      </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v3" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v3" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 3<textarea class="rem" id="r3"></textarea></label>
   </section>
@@ -364,8 +370,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="4. Les situations, dans les mots de la personne">
     <div class="planche-tete"><span class="num">Planche 4</span><h2>Les situations, dans les mots de la personne</h2>
       <p class="contrainte">Les vingt situations sont rangées sous trois titres de soignant. La proposition les regroupe en sept phrases à la première personne ; chaque phrase ouvre les situations qu'elle contient.</p></div>
-    <div class="variantes" data-question="Liste des situations">
-      <label class="variante"><span class="choix"><input type="radio" name="p4" value="Garder les vingt pastilles en trois catégories">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> sept phrases à la première personne, qui ouvrent leurs situations. Les phrases restent à relire.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div class="ecran coupe">
           <div class="t1" style="font-size:23px">Agir face à une situation</div>
           <div class="serif doux" style="font-style:italic;font-size:15.5px">Quelle situation vous donne le plus envie de fumer ?</div>
@@ -377,7 +384,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           <div class="puces"><span class="puce" style="background:var(--confort-soft);color:var(--confort-strong)">Café-clope</span><span class="puce" style="background:var(--confort-soft);color:var(--confort-strong)">Après les repas</span><span class="puce" style="background:var(--confort-soft);color:var(--confort-strong)">En pause</span><span class="puce" style="background:var(--confort-soft);color:var(--confort-strong)">En voiture</span></div>
         </div><div data-ecran="onglets-actuel" data-actif="2"></div></div>
         <p class="note">La situation exacte est à un toucher. Revers : vingt choix d'un coup, sous des titres que la personne n'emploie pas.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p4" value="Proposition : sept phrases à la première personne, qui ouvrent leurs situations" checked>Proposition : sept phrases</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran">
           <div class="t1" style="font-size:23px">Qu'est-ce qui se passe ?</div>
           <div class="ligne"><span>Le manque est là<small>Manque, irritabilité, nervosité, envie irrépressible</small></span><span class="chev">›</span></div>
@@ -390,6 +397,10 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
         </div><div data-ecran="onglets-neuf" data-actif="3"></div></div>
         <p class="note"><b>Ce que ça change :</b> sept lignes à lire au lieu de vingt pastilles. Les vingt situations et leurs outils restent tous là. <b>Revers :</b> un toucher de plus pour la situation précise ; les regroupements et les sept phrases sont du contenu, à relire.</p></label>
     </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v4" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v4" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
     <label class="remarque">Remarques sur la planche 4<textarea class="rem" id="r4"></textarea></label>
   </section>
 
@@ -397,8 +408,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="5. L'écran d'une situation : ce qui agit tout de suite d'abord">
     <div class="planche-tete"><span class="num">Planche 5</span><h2>L'écran d'une situation : ce qui agit tout de suite d'abord</h2>
       <p class="contrainte">Sur « Stress », le premier outil proposé est « Mes plans SI… ALORS… », où l'on écrit pour la prochaine fois (défaut D7 du backlog). La proposition sépare ce qui aide maintenant de ce qui prépare la suite.</p></div>
-    <div class="variantes" data-question="Ordre des outils d'une situation">
-      <label class="variante"><span class="choix"><input type="radio" name="p5" value="Garder l'ordre actuel des outils">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> « Maintenant » d'abord, « Pour la prochaine fois » ensuite. Ce rangement sert aussi à la règle du favori (planche 3).</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div class="ecran coupe">
           <div style="display:flex;gap:8px"><span class="btn contour" style="min-height:38px;font-size:14px">← Accueil</span><span class="btn contour" style="min-height:38px;font-size:14px">← Autre situation</span></div>
           <div class="t1" style="font-size:23px">Stress</div>
@@ -413,7 +425,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           <div class="ligne">Jouer <span class="chev">›</span></div>
         </div><div data-ecran="onglets-actuel" data-actif="2"></div></div>
         <p class="note">L'outil le mieux étayé est en tête. Revers : en pleine envie, on tombe sur un outil qui demande d'écrire.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p5" value="Proposition : « Maintenant » d'abord, « Pour la prochaine fois » ensuite" checked>Proposition : deux temps</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran coupe">
           <div style="display:flex;align-items:center;gap:10px"><span class="lien">‹ Retour</span></div>
           <div class="t1" style="font-size:23px">Stress</div>
@@ -425,6 +437,10 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
         </div><div data-ecran="onglets-neuf" data-actif="3"></div></div>
         <p class="note"><b>Ce que ça change :</b> le premier bouton lance toujours quelque chose qui se fait sur le moment. Les lignes de niveau de preuve restent (une seule est dessinée). <b>Revers :</b> il faut ranger chacun des seize outils dans l'un des deux temps, et c'est une décision de contenu.</p></label>
     </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v5" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v5" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
+    </div>
     <label class="remarque">Remarques sur la planche 5<textarea class="rem" id="r5"></textarea></label>
   </section>
 
@@ -432,8 +448,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="6. L'outil ouvert, en plein écran">
     <div class="planche-tete"><span class="num">Planche 6</span><h2>L'outil ouvert, en plein écran</h2>
       <p class="contrainte">« La vague » occupe environ 40 % de l'écran, entre la barre du haut, le pied et les onglets. Le lecteur de dossiers, lui, prend déjà tout l'écran. La proposition fait de même pour les outils.</p></div>
-    <div class="variantes" data-question="Cadre d'un outil ouvert">
-      <label class="variante"><span class="choix"><input type="radio" name="p6" value="Garder le cadre actuel (barre, pied, onglets)">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> la scène prend tout l'écran, sans onglets. « J'ai terminé » est discret dès le début, plein à la fin de l'exercice. Aucune remarque : la planche est reprise telle quelle.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div class="barre-outil"><span class="lien">‹ Retour</span><b class="serif" style="flex:1">Regarder</b><span class="chev">☆</span></div>
           <div class="ecran"><div style="position:relative;height:250px;border-radius:14px;overflow:hidden;flex:none"><svg class="plein" style="width:100%;height:100%" aria-hidden="true" viewBox="0 150 360 300" preserveAspectRatio="xMidYMid slice"><use href="#mer"/></svg>
             <span class="pilule" style="position:absolute;right:10px;bottom:74px;min-height:36px">Son coupé</span>
@@ -441,7 +458,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           <div class="pied-outil"><span class="btn large">✓ J'ai terminé</span><span class="doux" style="font-size:13.5px">L'outil compte dans Mon parcours.</span></div>
           <div data-ecran="onglets-actuel" data-actif="2"></div></div>
         <p class="note">On peut changer d'espace à tout moment. Revers : l'image est petite, et « J'ai terminé » est le plus gros bouton dès la première seconde.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p6" value="Proposition : la scène prend tout l'écran, sans onglets" checked>Proposition : plein écran</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran" style="justify-content:space-between">
           <div class="plein"><svg aria-hidden="true"><use href="#mer"/></svg></div>
           <div style="position:relative;display:flex;flex-direction:column;gap:10px"><div class="jauge" style="height:4px;background:rgba(255,255,255,.45)"><div style="width:12%;height:100%;border-radius:999px;background:#fff"></div></div>
@@ -452,13 +469,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
         </div></div>
         <p class="note"><b>Ce que ça change :</b> la scène passe de 250 px à 640 px de haut. <b>Revers :</b> plus d'onglets pendant l'outil (on sort par « ‹ ») ; le cadre commun des seize outils est à reprendre, donc c'est le changement le plus coûteux de la maquette.</p></label>
     </div>
-    <div class="sous-question" data-question="Bouton « J'ai terminé »">
-      <h3>Quand « J'ai terminé » apparaît-il ?</h3>
-      <div class="variantes">
-        <label class="variante texte"><span class="choix"><input type="radio" name="p6t" value="Discret dès le début, plein à la fin de l'exercice" checked>Discret d'abord, plein à la fin</span><span class="reco">Recommandé</span><p class="note">Comme dessiné. On peut toujours finir quand on veut. Revers : un bouton qui change d'aspect en cours de route.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p6t" value="Seulement une fois l'exercice commencé (absent de l'écran de choix)">Absent de l'écran de choix</span><p class="note">Il n'est plus proposé avant d'avoir rien fait. Revers : une règle de plus par outil.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p6t" value="Toujours plein et visible, comme aujourd'hui">Toujours plein, comme aujourd'hui</span><p class="note">Le plus simple. Revers : il attire l'œil plus que l'exercice.</p></label>
-      </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v6" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v6" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 6<textarea class="rem" id="r6"></textarea></label>
   </section>
@@ -467,8 +480,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="7. Mon parcours, dessiné en chemin">
     <div class="planche-tete"><span class="num">Planche 7</span><h2>Mon parcours, dessiné en chemin</h2>
       <p class="contrainte">Mon parcours est une pile de cartes, avec les réglages en tête. La proposition en fait un chemin de pierres, comme l'icône de l'app, et range les réglages derrière une roue.</p></div>
-    <div class="variantes" data-question="Mon parcours">
-      <label class="variante"><span class="choix"><input type="radio" name="p7" value="Garder la pile de cartes actuelle">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+    <p class="avis"><b>Décidé le 15 décembre :</b> un chemin de pierres, les réglages derrière une roue ; le compagnon en figure principale, points et niveaux repliés par défaut.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div class="ecran coupe">
           <div class="t1">Mon parcours</div>
           <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btn contour" style="min-height:40px;font-size:14.5px">Mon profil</span><span class="btn contour" style="min-height:40px;font-size:14.5px">Mes données</span></div>
@@ -478,7 +492,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           <div class="carte"><span class="eyebrow">Envies traversées</span><span class="btn contour" style="align-self:flex-start">J'ai laissé passer une envie</span><span class="lien">Mes victoires ›</span></div>
         </div><div data-ecran="onglets-actuel" data-actif="3"></div></div>
         <p class="note">Tout est là, dans un ordre réglé au plan P12. Revers : six systèmes de progression se suivent sans lien visible entre eux.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p7" value="Proposition : un chemin de pierres, les réglages derrière une roue" checked>Proposition : un chemin</span><span class="reco">Recommandé</span>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran coupe">
           <div class="entete" style="height:104px"><svg aria-hidden="true"><use href="#pay-jour"/></svg><span class="nom" style="font-style:normal;font-size:23px">Mon parcours</span><span class="rond-btn" style="position:absolute;right:12px;top:10px;font-size:17px" title="Mon profil, Mes données, À propos">⚙</span></div>
           <div class="chemin">
@@ -490,32 +504,47 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
         </div><div data-ecran="onglets-neuf" data-actif="4"></div></div>
         <p class="note"><b>Ce que ça change :</b> la pierre claire dit où en est la personne et quel est le prochain pas ; les pierres vertes disent ce qui est fait. <b>Revers :</b> Mon profil et Mes données sont à un toucher de plus ; l'ordre réglé au plan P12 est à reposer.</p></label>
     </div>
-    <div class="sous-question" data-question="Progression visible">
-      <h3>Que montre-t-on de la progression ?</h3>
-      <p>Aujourd'hui : points et niveaux, compagnon, victoires, défi, premiers pas, repères. Vos choix du 11 décembre les ont voulus ; cette question les rouvre, à vous de dire si elle doit l'être.</p>
-      <div class="variantes">
-        <label class="variante texte"><span class="choix"><input type="radio" name="p7p" value="Le compagnon en figure principale, points et niveaux repliés par défaut" checked>Le compagnon devant, les points repliés</span><span class="reco">Recommandé</span><p class="note">Rien n'est supprimé : les points restent comptés et s'affichent à la demande. Revers : qui aime voir son score doit le déplier une fois.</p></label>
-        <label class="variante texte"><span class="choix"><input type="radio" name="p7p" value="Garder points et niveaux visibles d'office, comme aujourd'hui">Points et niveaux visibles, comme aujourd'hui</span><p class="note">Conforme aux choix du 11 décembre. Revers : un chiffre de plus sur un écran déjà chargé.</p></label>
-      </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v7" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v7" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 7<textarea class="rem" id="r7"></textarea></label>
   </section>
 
   <!-- 8 -->
-  <section class="planche" data-planche="8. Les couleurs et le mode sombre">
-    <div class="planche-tete"><span class="num">Planche 8</span><h2>Les couleurs et le mode sombre</h2>
-      <p class="contrainte">L'app porte les couleurs de la consultation, où l'ambre veut dire « vigilance » : il colore « Noter une cigarette » et les signes du manque. La proposition donne à l'app ses propres couleurs, tirées des paysages de « Regarder », et une version sombre pour le soir.</p></div>
-    <div class="variantes" data-question="Couleurs">
-      <label class="variante"><span class="choix"><input type="radio" name="p8" value="Garder les couleurs de la consultation">Garder l'actuel</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
-        <div class="tel"><div data-ecran="accueil-actuel"></div><div data-ecran="onglets-actuel" data-actif="0"></div></div>
-        <p class="note">Une seule palette pour les deux apps. Revers : un code de couleurs pensé pour le soignant, et pas de mode sombre.</p></label>
-      <label class="variante"><span class="choix"><input type="radio" name="p8" value="Proposition : couleurs propres à l'app, claires et sombres" checked>Proposition : couleurs propres, claires et sombres</span><span class="reco">Recommandé</span>
+  <section class="planche" data-planche="8. Clair et sombre, dans l'esthétique actuelle">
+    <div class="planche-tete"><span class="num">Planche 8</span><h2>Clair et sombre, dans l'esthétique actuelle</h2>
+      <p class="contrainte">Le clair garde le papier chaud, les titres à empattements et le bleu de l'app. Le sombre en est la version de nuit : mêmes teintes, fond brun très foncé, jamais de noir pur.</p></div>
+    <p class="avis"><b>Décidé le 15 décembre :</b> clair et sombre, mais dans l'esthétique actuelle. La palette bleutée du premier tour est abandonnée.</p>
+    <div class="variantes">
+      <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
+        <div class="tel"><div data-ecran="accueil-actuel"></div><div data-ecran="onglets-actuel" data-actif="0"></div></div></label>
+      <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="ecrans">
           <div class="paire"><div class="tel neuf"><div data-ecran="accueil-neuf"></div><div data-ecran="onglets-neuf" data-actif="0"></div></div><span class="legende">Clair</span></div>
           <div class="paire"><div class="tel neuf sombre"><div data-ecran="accueil-neuf" data-nuit="1"></div><div data-ecran="onglets-neuf" data-actif="0"></div></div><span class="legende">Sombre, quand le téléphone le demande</span></div>
         </div>
-        <p class="note"><b>Ce que ça change :</b> « Noter une cigarette » n'a plus de couleur d'alerte ; l'app se lit la nuit sans éblouir. <b>Revers :</b> le clair coûte peu (l'app redéfinit ses variables de couleur, la consultation n'y voit rien) ; le sombre demande de revoir un à un les dessins, dont les couleurs sont écrites en dur.</p></label>
-      <label class="variante texte"><span class="choix"><input type="radio" name="p8" value="Couleurs propres en clair seulement, le sombre plus tard">Le clair seulement, le sombre plus tard</span><p class="note">Le gain d'identité tout de suite, sans le chantier des dessins. Revers : toujours pas de version pour la nuit.</p></label>
+        <p class="note"><b>Ce que ça change :</b> l'app se lit la nuit sans éblouir, et reste reconnaissable. <b>Revers :</b> le clair ne coûte rien (rien ne change) ; le sombre demande de revoir un à un les dessins des fiches, des dossiers, des compagnons et de « Regarder », dont les couleurs sont écrites en dur.</p></label>
+    </div>
+    <div class="sous-question" data-question="Dessins en mode sombre">
+      <h3>Que deviennent les dessins en mode sombre ?</h3>
+      <p>C'est ce qui fait le coût du sombre : une soixantaine de dessins ont leurs couleurs écrites en dur.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p8d" value="Les dessins gardent leurs couleurs claires, posés sur un cartouche clair" checked>Dessins inchangés, sur un cartouche clair</span><span class="reco">Recommandé</span><p class="note">Le sombre est livré vite, sans toucher aux dessins. Revers : des rectangles clairs dans un écran sombre, donc un peu d'éblouissement qui reste.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p8d" value="Chaque dessin a sa version de nuit">Chaque dessin a sa version de nuit</span><p class="note">Le rendu le plus soigné. Revers : un chantier long, à faire dessin par dessin, et à juger à l'œil un par un.</p></label>
+      </div>
+    </div>
+    <div class="sous-question" data-question="L'ambre de « Noter une cigarette » et des signes du manque">
+      <h3>L'ambre reste-t-il sur « Noter une cigarette » et les signes du manque ?</h3>
+      <p>Dans la consultation, l'ambre veut dire « vigilance ». Sur le nouvel accueil, « Noter une cigarette » devient une ligne sans pastille ; la question vaut pour les autres écrans.</p>
+      <div class="variantes">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p8a" value="Garder l'ambre tel qu'il est" checked>Garder l'ambre tel qu'il est</span><span class="reco">Recommandé</span><p class="note">Cohérent avec votre choix de garder l'esthétique actuelle. Revers : un ton d'alerte discret reste sur le geste de noter.</p></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p8a" value="Passer « Noter une cigarette » et les signes du manque en bleu neutre">Les passer en bleu neutre</span><p class="note">Plus de couleur d'alerte sur ces gestes. Revers : les trois familles de situations se distinguent moins.</p></label>
+      </div>
+    </div>
+    <div class="variantes" data-question="Verdict">
+      <label class="variante texte"><span class="choix"><input type="radio" name="v8" value="Bon pour le plan" checked>Bon pour le plan</span></label>
+      <label class="variante texte"><span class="choix"><input type="radio" name="v8" value="À reprendre (voir remarques)">À reprendre (dites quoi en remarque)</span></label>
     </div>
     <label class="remarque">Remarques sur la planche 8<textarea class="rem" id="r8"></textarea></label>
   </section>
@@ -550,7 +579,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   var sortie = document.getElementById('sortie');
   var etat = document.getElementById('etat');
   function texte() {
-    var lignes = ['Maquette « App patient : l\'actuel et la proposition » (huit planches) : mes choix', ''];
+    var lignes = ['Maquette « App patient : l\'actuel et la proposition » (huit planches), deuxième tour : mes choix', ''];
     document.querySelectorAll('.planche[data-planche]').forEach(function (p) {
       lignes.push('Planche ' + p.dataset.planche);
       var noms = [];

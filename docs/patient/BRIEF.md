@@ -583,13 +583,27 @@ Maquette du plan P13 (outil « Jouer ») : https://claude.ai/artifact/8nzPaUYsNa
 `docs/patient/L3-jouer.md` § Forme arrêtée (qui fait foi ; texte de l'outil et mots des écrans
 validés en G1 le même jour, dans le même doc).
 
-Maquette « l'actuel et la proposition » (2026-12-15, hors plan, **choix de Thibault en attente**) :
+Maquette « l'actuel et la proposition » (2026-12-15, hors plan) :
 https://claude.ai/artifact/7AJpby72c2ssohJxaHzn4a · source `design/maquettes/patient-canevas.html`.
-Huit planches, l'écran actuel à gauche et une proposition à droite : Aujourd'hui en une carte du
-moment, un bouton « Envie » au centre de la barre du bas, l'envie qui lance un exercice au premier
-toucher, les situations en sept phrases, l'écran d'une situation en deux temps (D7), l'outil en plein
-écran, Mon parcours en chemin, des couleurs propres à l'app et un mode sombre. Les mots nouveaux y
-sont provisoires (aucun n'est passé en G1) ; rien n'est codé.
+Huit planches, l'écran actuel à gauche et la proposition à droite. **Choix de Thibault, premier tour
+(2026-12-15)** : la proposition est retenue sur les huit planches, **mais dans l'esthétique actuelle**
+(papier chaud, titres à empattements, bleu de navigation ; la palette bleutée dessinée d'abord est
+abandonnée) :
+1. Aujourd'hui : une carte du moment, le reste sous « Ensuite » ; un bandeau en image en tête.
+2. Barre du bas : bouton « Envie » au centre, libellés « Outils » et « Parcours ».
+3. L'envie : un toucher lance un exercice — le premier favori **parmi les outils qui agissent tout de
+   suite**, sinon Respirer (un favori où l'on écrit n'est jamais lancé d'office) ; la mesure « avant »
+   est une échelle facultative sur l'écran de l'exercice.
+4. Les situations : sept phrases à la première personne, qui ouvrent leurs situations.
+5. L'écran d'une situation : « Maintenant » d'abord, « Pour la prochaine fois » ensuite (règle D7).
+6. L'outil ouvert : plein écran, sans onglets ; « J'ai terminé » discret d'abord, plein à la fin.
+7. Mon parcours : un chemin de pierres, les réglages derrière une roue ; le compagnon en figure
+   principale, points et niveaux repliés par défaut.
+8. Clair et sombre, tous deux dérivés de l'esthétique actuelle.
+La maquette republiée (deuxième tour) redessine ces choix dans l'esthétique actuelle. **En attente** :
+le verdict de chaque planche, le bandeau (fixe, selon l'heure, ou aucun), les dessins en mode sombre,
+l'ambre de « Noter une cigarette ». Les mots nouveaux sont provisoires (aucun n'est passé en G1), le
+rangement des outils en deux temps est un choix de contenu à faire ; rien n'est codé.
 
 ## Points ouverts
 
