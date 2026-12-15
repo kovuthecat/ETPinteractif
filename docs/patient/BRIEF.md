@@ -610,9 +610,20 @@ https://claude.ai/artifact/KcQxuc28GmvRKp8PfbyMzK · source `design/maquettes/ba
 Le paysage de collines du deuxième tour est écarté par Thibault. Cinq pistes, en clair et en sombre.
 **Choix de Thibault (2026-12-15), sans remarque : A, le chemin de pierres** — trois pierres et la
 pousse de l'icône, sur le papier nu, image fixe ; le même dessin ouvre Mon parcours. Reporté dans la
-maquette principale (republiée) ; l'esquisse reste à redessiner proprement au moment de coder. Restent
-en attente, dans la maquette principale : le verdict de chaque planche, les dessins en mode sombre,
-l'ambre de « Noter une cigarette ».
+maquette principale (republiée) ; l'esquisse reste à redessiner proprement au moment de coder.
+
+**Deuxième tour de la maquette principale, choix de Thibault (2026-12-15) : les huit planches sont
+« bonnes pour le plan ».** Une seule remarque, planche 4 : **une icône sur chaque carte de phrase**,
+pour lire d'un coup d'œil (reportée dans la maquette, icônes de `lucide-react`, déjà dans l'app).
+Planche 8 : en mode sombre, **les dessins gardent leurs couleurs claires, posés sur un cartouche
+clair** ; **l'ambre reste tel qu'il est** sur « Noter une cigarette » et les signes du manque. La
+maquette est la référence du chantier ; rien n'est codé, aucun plan n'est découpé. Avant de coder,
+trois choix de contenu reviennent à Thibault : ranger les seize outils entre « Maintenant » et « Pour
+la prochaine fois » (ce rangement décide aussi quel favori peut être lancé d'office) ; relire en G1 les
+sept phrases des situations et leurs regroupements ; le rythme de Respirer (D25), lancé d'office sans
+favori. Ce chantier revient sur des décisions antérieures, à dire dans son plan : le compagnon « en
+tête sous les deux gestes » (P10), les points et niveaux visibles (choix du 2026-12-11), l'ordre de Mon
+parcours (P12), le cadre commun des outils avec onglets (P11).
 
 ## Points ouverts
 

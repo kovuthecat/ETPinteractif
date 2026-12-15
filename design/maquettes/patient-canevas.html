@@ -110,6 +110,9 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
 .ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
 .ligne small { display: block; font-weight: 400; font-size: 13.5px; color: var(--soft); }
 .chev { color: var(--nav); flex: none; }
+.ligne.ico { justify-content: flex-start; padding: 7px 12px; }
+.ligne.ico .past { flex: none; }
+.ligne.ico > span:nth-child(2) { flex: 1 1 auto; min-width: 0; line-height: 1.3; }
 .option { background: var(--surface); border-radius: 12px; padding: 9px 12px; }
 .option small { display: block; color: var(--soft); font-size: 13.5px; }
 .barre-outil { flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -255,11 +258,11 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
 <main>
   <header class="intro">
     <h1>App patient : l'actuel et la proposition</h1>
-    <p class="lede">Deuxième tour. Vos choix du premier tour sont appliqués : toutes les propositions sont retenues, et redessinées ici dans l'esthétique actuelle de l'app. À gauche l'écran d'aujourd'hui, à droite ce qui serait codé.</p>
+    <p class="lede">Maquette validée le 15 décembre : les huit planches sont « bonnes pour le plan ». À gauche l'écran d'aujourd'hui, à droite ce qui sera codé, dans l'esthétique actuelle de l'app.</p>
     <div class="cadre">
       <ul>
         <li>Esthétique actuelle : le papier chaud, les titres à empattements, les cartes blanches, le bleu de navigation. La palette bleutée du premier tour est abandonnée.</li>
-        <li>Le bandeau est choisi : le chemin de pierres. Il reste deux questions ouvertes, planche 8 : les dessins en mode sombre et l'ambre. Chaque planche se termine par « Bon pour le plan » ou « À reprendre ».</li>
+        <li>Tout est tranché : le bandeau est le chemin de pierres ; en mode sombre les dessins gardent leurs couleurs sur un cartouche clair ; l'ambre reste tel qu'il est. La page sert désormais de référence.</li>
         <li>Les mots nouveaux restent provisoires : ils passeront par la relecture de contenu avant d'être codés.</li>
         <li>Les écrans « actuel » sont redessinés d'après l'app ouverte le 15 décembre, ramenés à 360 × 640. Les dessins sont fixes.</li>
       </ul>
@@ -359,7 +362,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
   <section class="planche" data-planche="4. Les situations, dans les mots de la personne">
     <div class="planche-tete"><span class="num">Planche 4</span><h2>Les situations, dans les mots de la personne</h2>
       <p class="contrainte">Les vingt situations sont rangées sous trois titres de soignant. La proposition les regroupe en sept phrases à la première personne ; chaque phrase ouvre les situations qu'elle contient.</p></div>
-    <p class="avis"><b>Décidé le 15 décembre :</b> sept phrases à la première personne, qui ouvrent leurs situations. Les phrases restent à relire.</p>
+    <p class="avis"><b>Décidé le 15 décembre :</b> sept phrases à la première personne, qui ouvrent leurs situations, <b>chacune avec son icône</b> pour se repérer d'un coup d'œil (votre remarque du deuxième tour ; icônes de la famille déjà utilisée par l'app, esquissées ici). Les phrases restent à relire.</p>
     <div class="variantes">
       <label class="variante"><span class="choix">L'actuel, pour mémoire</span><span class="etat-actuel">Dans l'app aujourd'hui</span>
         <div class="tel"><div class="ecran coupe">
@@ -376,14 +379,14 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
       <label class="variante"><span class="choix">Proposition retenue, redessinée</span><span class="reco">Esthétique actuelle</span>
         <div class="tel neuf"><div class="ecran">
           <div class="t1" style="font-size:23px">Qu'est-ce qui se passe ?</div>
-          <div class="ligne"><span>Le manque est là<small>Manque, irritabilité, nervosité, envie irrépressible</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>Je suis tendu ou stressé<small>Stress, anxiété</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>Je m'ennuie, ou j'ai un coup de mou<small>Ennui, « anti-déprime »</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>C'est un moment où je fume d'habitude<small>Café, après les repas, pause, voiture, téléphone</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>Je suis avec d'autres<small>En société, avec l'alcool</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>J'ai envie d'un plaisir ou d'un coup de fouet<small>Plaisir / récompense, stimulation</small></span><span class="chev">›</span></div>
-          <div class="ligne"><span>Je dors mal, je me concentre mal, j'ai faim<small>Sommeil, concentration, fringales</small></span><span class="chev">›</span></div>
-        </div><div data-ecran="onglets-neuf" data-actif="3"></div></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Le manque est là<small>Manque, irritabilité, nervosité, envie irrépressible</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><span>Je suis tendu ou stressé<small>Stress, anxiété</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></svg></span><span>Je m'ennuie, ou j'ai un coup de mou<small>Ennui, « anti-déprime »</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></span><span>C'est un moment où je fume d'habitude<small>Café, après les repas, pause, voiture, téléphone</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Je suis avec d'autres<small>En société, avec l'alcool</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.3 1.3L21 12l-5.8 2.1a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.6a2 2 0 0 0-1.3-1.3L3 12l5.8-2.1a2 2 0 0 0 1.3-1.3z"/></svg></span><span>J'ai envie d'un plaisir ou d'un coup de fouet<small>Plaisir / récompense, stimulation</small></span><span class="chev">›</span></div>
+          <div class="ligne ico"><span class="past"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span>Je dors mal, je me concentre mal, j'ai faim<small>Sommeil, concentration, fringales</small></span><span class="chev">›</span></div>
+        </div><div data-ecran="onglets-neuf" data-actif="2"></div></div>
         <p class="note"><b>Ce que ça change :</b> sept lignes à lire au lieu de vingt pastilles. Les vingt situations et leurs outils restent tous là. <b>Revers :</b> un toucher de plus pour la situation précise ; les regroupements et les sept phrases sont du contenu, à relire.</p></label>
     </div>
     <div class="variantes" data-question="Verdict">
@@ -423,7 +426,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
           <div><div class="rang"><b>Laisser passer la vague — les 4D</b><span class="chev">›</span></div><div class="rang"><b>Bouger 10 minutes</b><span class="chev">›</span></div><div class="rang"><b>Regarder</b><span class="chev">›</span></div><div class="rang"><b>Jouer</b><span class="chev">›</span></div></div>
           <div class="eyebrow">Pour la prochaine fois</div>
           <div><div class="rang"><span><b>Mes plans “SI… ALORS…”</b><small>Efficacité démontrée dans les études</small></span><span class="chev">›</span></div><div class="rang"><b>Une semaine d'observation</b><span class="chev">›</span></div><div class="rang"><b>Si j'ai un écart — le plan de secours</b><span class="chev">›</span></div></div>
-        </div><div data-ecran="onglets-neuf" data-actif="3"></div></div>
+        </div><div data-ecran="onglets-neuf" data-actif="2"></div></div>
         <p class="note"><b>Ce que ça change :</b> le premier bouton lance toujours quelque chose qui se fait sur le moment. Les lignes de niveau de preuve restent (une seule est dessinée). <b>Revers :</b> il faut ranger chacun des seize outils dans l'un des deux temps, et c'est une décision de contenu.</p></label>
     </div>
     <div class="variantes" data-question="Verdict">
@@ -490,7 +493,7 @@ textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px
             <div class="pierre faite carte"><div style="display:flex;justify-content:space-between"><b>Ce que j'ai fait</b><span class="lien">Mes victoires ›</span></div><span class="doux">Premier outil essayé</span><span class="btn contour" style="align-self:flex-start;min-height:40px">J'ai laissé passer une envie</span></div>
             <div class="pierre carte"><b>Mon compagnon</b><span class="doux">Il grandit avec vos pas.</span><span class="lien">Choisir mon compagnon ›</span><small class="doux" style="font-size:13px">Niveau 1 · afficher mes points ⌄</small></div>
           </div>
-        </div><div data-ecran="onglets-neuf" data-actif="4"></div></div>
+        </div><div data-ecran="onglets-neuf" data-actif="3"></div></div>
         <p class="note"><b>Ce que ça change :</b> la pierre claire dit où en est la personne et quel est le prochain pas ; les pierres vertes disent ce qui est fait. <b>Revers :</b> Mon profil et Mes données sont à un toucher de plus ; l'ordre réglé au plan P12 est à reposer.</p></label>
     </div>
     <div class="variantes" data-question="Verdict">
