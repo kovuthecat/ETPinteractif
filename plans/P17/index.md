@@ -46,7 +46,7 @@ elle perd sa mise en avant et ne la reprend pas d'elle-même.
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [S1](S1.md) | T1-T2 | Trois requêtes OpenEvidence : craintes et motivations guidées | Opus | high | — | — | `docs/evidence-tabac/` | [x] 2026-12-15 |
-| [S2](S2.md) | T1 | Doc d'autorité « Je dépasse mes craintes » | Opus | high | — | S1 | `docs/patient/craintes.md` | [ ] |
+| [S2](S2.md) | T1 | Doc d'autorité « Je dépasse mes craintes » | Opus | high | — | S1 | `docs/patient/craintes.md` | [x] 2026-12-15 |
 | [S3](S3.md) | T1 | Doc d'autorité « Mes motivations » guidé, et textes des premiers pas | Opus | high | — | S1 | `docs/patient/motivations-guidees.md` | [ ] |
 | [S4](S4.md) | T1 | Maquette des deux modules, de la carte « Mes raisons » et des premiers pas | Opus | high | — | S2, S3 | `design/maquettes/motivations-craintes.html` `docs/patient/BRIEF.md` | [ ] |
 | [S5](S5.md) | T1-T2 | « Mes motivations » : données enrichies, parcours guidé, carte « Mes raisons » | Opus | high | — | S4 | `src/patient/motivations/` | [ ] |
