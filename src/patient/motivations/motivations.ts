@@ -114,7 +114,9 @@ export function essentiellesDe(m: Motivations): string[] {
 
 /** Ce que la personne a écrit d'une raison ; chaîne vide s'il n'y a rien. */
 export function precisionDe(m: Motivations, raison: string): string {
-  return m.precisions?.[raison] ?? '';
+  // `Object.hasOwn` : une raison libre nommée « constructor » ne doit pas lire une fonction héritée.
+  const p = m.precisions && Object.hasOwn(m.precisions, raison) ? m.precisions[raison] : undefined;
+  return typeof p === 'string' ? p : '';
 }
 
 /** Une raison dans les mots de la personne : sa précision si elle en a écrit une, sinon la raison telle quelle. */

@@ -243,6 +243,13 @@ describe('préciser, renommer', () => {
     expect(m.precisions).not.toHaveProperty('Mettre de côté pour un projet');
   });
 
+  it('une raison libre nommée comme une propriété d\'objet (« constructor ») se lit sans précision', () => {
+    const m = cocher(depart(), 'constructor');
+    expect(precisionDe(m, 'constructor')).toBe('');
+    expect(motsDe(m, 'constructor')).toBe('constructor');
+    expect(raisonsDeLaCarte(m).enTete).toContain('constructor');
+  });
+
   it('renommer vers un texte vide ou déjà coché ne change rien', () => {
     const m = depart();
     expect(renommer(m, 'Le budget', '  ')).toBe(m);
