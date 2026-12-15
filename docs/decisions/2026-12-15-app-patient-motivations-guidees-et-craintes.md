@@ -131,6 +131,17 @@ Aiguillage `references/protocoles.md` : `NONE`.
 5. **Savoir si ça sert** — *tâche* : l'app ne collecte rien ; on ne le saura que par les retours des
    patients et des collègues de la CPTS.
 
+### Choix de maquette (validés par Thibault, vague 3 de P17)
+
+Relevés sur `design/maquettes/motivations-craintes.html` (six planches, « Bon pour le code » partout, sans remarque) :
+
+- **Parcours** : pour qui a déjà des raisons, l'entrée est la carte « Mes raisons » (écran 4), avec « Modifier » et « Repasser par les trois temps ». Aucune ligne sous le titre de la carte.
+- **Carte à l'envie** : outil à part, « Mes raisons », rangé dans « Maintenant ». En favori, lancé d'office : « Envie » ouvre « Mes raisons ».
+- **Nombre de raisons mises en avant** : trois au plus (une, deux ou trois, au choix).
+- **Premiers pas** : quatre ou cinq, tous à la suite. Les deux nouveaux pas viennent après les trois existants (raisons en 4e, craintes en 5e). Phrase d'entrée sans nombre : « Quelques premiers pas… ».
+- **Craintes** : plusieurs cochées, avec la consigne « Laquelle compte le plus pour vous aujourd'hui ? ».
+- **Outils** : les deux entrées en tête, côte à côte, là où est « Mes motivations ».
+
 ### Impact IA
 
 `/nouveau-plan` lit ce fichier, `docs/patient/BRIEF.md` et `plans/P16/index.md` (qui doit être clos).

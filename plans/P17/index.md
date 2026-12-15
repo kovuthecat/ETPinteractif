@@ -73,7 +73,7 @@ elle perd sa mise en avant et ne la reprend pas d'elle-même.
   - **S3** — Un document à relire : les domaines pour explorer, les questions pour préciser, le
     texte de « garder l'essentiel » et de la carte « Mes raisons », plus les deux nouveaux premiers
     pas et les trois phrases d'entrée réécrites (« Trois premiers pas… » devient faux).
-- **Vague 3 — validation-humaine** : S4 (après S2, S3).
+- **Vague 3 — validation-humaine** : S4 (après S2, S3) · validée.
   *Pourquoi maintenant* : trois choix t'appartiennent et se tranchent sur image avant tout code —
   où se tient la carte à l'envie, combien de raisons mises en avant, quatre ou cinq pas lisibles.
   - **S4** — Une maquette publiée en Artifact, dans l'esthétique actuelle de l'app : le parcours
