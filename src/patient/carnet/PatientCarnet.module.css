@@ -249,7 +249,7 @@
 
 .btnDanger {
   background: var(--color-toxique);
-  color: #fff;
+  color: var(--encre-sur-plein);
 }
 
 .empty {

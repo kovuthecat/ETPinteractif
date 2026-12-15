@@ -329,7 +329,7 @@
 
 .jalon_atteint .rond {
   background: var(--color-confort);
-  color: #fff;
+  color: var(--encre-sur-plein);
 }
 
 .jalon_atteint::before {

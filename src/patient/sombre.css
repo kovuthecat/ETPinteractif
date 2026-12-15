@@ -1,0 +1,78 @@
+/*
+ * Mode sombre de l'app patient (plan P16/S8, planche 8 de design/maquettes/patient-canevas.html).
+ *
+ * Seul le bundle patient importe cette feuille (src/patient/main.tsx, après global.css) : la
+ * consultation ne la voit jamais. Le sombre suit le réglage du téléphone, rien d'autre.
+ *
+ * Mécanisme : sous `prefers-color-scheme: dark`, chaque jeton de couleur de src/styles/tokens.css
+ * reçoit une valeur de nuit. Mêmes teintes que le clair, luminosité inversée ; fond brun très foncé,
+ * jamais de noir pur. L'ambre (--color-vigilance) garde sa valeur du clair.
+ *
+ * Les contrastes sont calculés par src/patient/sombre.test.ts : une paire qui échoue se corrige ici,
+ * jamais en baissant un seuil.
+ */
+
+/* Jetons propres au patient. Leur valeur claire est celle qui était écrite en dur avant : en
+   clair, rien ne change. */
+:root {
+  /* Texte posé sur une couleur pleine (bouton bleu, bouton rouge, rond vert). */
+  --encre-sur-plein: #fff;
+  /* Texte ambre sur teinte ambre douce (pastilles « signes du manque », lien de sécurité). */
+  --encre-vigilance: oklch(40% 0.11 70);
+  /* Texte posé sur un voile clair au-dessus d'une scène peinte (« Regarder ») : la scène ne
+     change pas en sombre, son encre non plus (= --color-text du clair). */
+  --encre-sur-clair: oklch(24% 0.02 50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    /* fonds & texte */
+    --color-bg: oklch(20% 0.012 60);
+    --color-surface: oklch(26% 0.014 60);
+    --color-surface-glass: oklch(26% 0.014 60 / 0.85);
+    --color-text: oklch(93% 0.012 80);
+    --color-text-soft: oklch(93% 0.012 80 / 0.72);
+    --color-text-faint: oklch(93% 0.012 80 / 0.72);
+    --color-line: oklch(93% 0.012 80 / 0.16);
+
+    /* sémantique : mêmes teintes, éclaircies pour se lire sur le brun */
+    --color-nav: oklch(79% 0.07 230);
+    --color-confort: oklch(74% 0.1 145);
+    --color-confort-strong: oklch(82% 0.09 145);
+    --color-toxique: oklch(74% 0.13 30);
+    --color-vigilance: oklch(65% 0.13 80); /* inchangé : planche 8 */
+    --color-accent: var(--color-nav);
+    --color-warn: var(--color-toxique);
+
+    /* teintes douces */
+    --color-nav-soft: oklch(79% 0.07 230 / 0.16);
+    --color-confort-soft: oklch(74% 0.1 145 / 0.16);
+    --color-toxique-soft: oklch(74% 0.13 30 / 0.16);
+    --color-vigilance-soft: oklch(65% 0.13 80 / 0.18);
+
+    /* élévation : sur un fond sombre, l'ombre se fait plus dense pour rester perceptible */
+    --shadow-1: 0 1px 3px oklch(10% 0.01 60 / 0.4);
+    --shadow-2: 0 4px 14px oklch(10% 0.01 60 / 0.5);
+    --shadow-3: 0 8px 28px oklch(10% 0.01 60 / 0.6);
+
+    /* jetons du patient */
+    --encre-sur-plein: oklch(20% 0.012 60);
+    --encre-vigilance: oklch(84% 0.1 80);
+  }
+
+  /* Le bleu de navigation s'éclaircit pour se lire comme texte : le texte des boutons pleins passe
+     au brun du fond (la maquette : --btn-ink). */
+  .btn--primary {
+    color: var(--encre-sur-plein);
+  }
+
+  .activeDoubled::after {
+    color: var(--encre-sur-plein);
+  }
+
+  .chip--vigilance {
+    --chip-fg: var(--encre-vigilance);
+  }
+}

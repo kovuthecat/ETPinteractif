@@ -195,7 +195,7 @@
   border: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--color-text);
+  color: var(--encre-sur-clair);
   font: 700 15px 'Work Sans', sans-serif;
   box-shadow: 0 1px 4px rgba(20, 30, 50, 0.25);
   cursor: pointer;
@@ -203,7 +203,7 @@
 
 .sonAllume {
   background: var(--color-nav);
-  color: #fff;
+  color: var(--encre-sur-plein);
 }
 
 /* La phrase (planche 4) : à empattements, 18 px, centrée, sur un voile crème à 90 %. */

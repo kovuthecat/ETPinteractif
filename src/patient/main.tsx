@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../styles/global.css'
+// Après global.css : en sombre, redéfinit les jetons de couleur (bundle patient seul).
+import './sombre.css'
 import PatientApp from './PatientApp.tsx'
 import { enregistrerSW } from './pwa/enregistrerSW.ts'
 
