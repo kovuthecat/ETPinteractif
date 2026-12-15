@@ -13,7 +13,8 @@ import MesDonnees from './espaces/MesDonnees';
 import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
 import Reglages from './espaces/Reglages';
-import MesMotivations from './motivations/MesMotivations';
+import JeDepasseMesCraintes from './craintes/JeDepasseMesCraintes';
+import ParcoursMotivations from './motivations/ParcoursMotivations';
 import MonObjectif from './objectif/MonObjectif';
 import MesVictoires from './progression/MesVictoires';
 import EcranTest from './profil/EcranTest';
@@ -42,6 +43,7 @@ import {
   ouvrirEspace,
   ouvrirFiche,
   ouvrirMesVictoires,
+  ouvrirModule,
   ouvrirMonObjectif,
   ouvrirNoter,
   ouvrirOutil,
@@ -246,6 +248,7 @@ function PatientApp() {
             onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
             onOuvrirParcours={() => aller('parcours')}
             onOuvrirComprendre={(cible) => empiler(ouvrirComprendre(nav, cible))}
+            onOuvrirModule={(module) => empiler(ouvrirModule(nav, module))}
             onOuvrirMonObjectif={(vers) => empiler(ouvrirMonObjectif(nav, vers))}
             onOuvrirVictoires={() => empiler(ouvrirMesVictoires(nav))}
             depuisPresentation={sortie !== null && (sortie.arrivee === null || sortie.arrivee === nav) ? sortie.fin : undefined}
@@ -289,8 +292,18 @@ function PatientApp() {
               onOpenDossier={(id) => empiler(ouvrirDossier(nav, id))}
             />
           ))}
-        {presentation === null && nav.espace === 'outils' && nav.motivations && <MesMotivations onBack={() => back(1)} />}
-        {presentation === null && nav.espace === 'outils' && !nav.motivations && (
+        {/* Les deux modules (P17/S7) : leurs étapes restent internes (la maquette ne demande pas une
+            entrée d'historique par étape) ; « précédent » sort du module. */}
+        {presentation === null && nav.espace === 'outils' && nav.motivations && <ParcoursMotivations onBack={() => back(1)} />}
+        {presentation === null && nav.espace === 'outils' && nav.craintes && (
+          <JeDepasseMesCraintes
+            onBack={() => back(1)}
+            onOuvrirRenvoi={(renvoi) =>
+              empiler(renvoi.type === 'outil' ? ouvrirOutil(nav, renvoi.id) : ouvrirDossier(nav, renvoi.id))
+            }
+          />
+        )}
+        {presentation === null && nav.espace === 'outils' && !nav.motivations && !nav.craintes && (
           <PatientSituations
             // Le mode envie remonte l'écran à chaque entrée ou sortie du mode : l'échelle repart
             // sans valeur, rien d'un parcours ne passe au suivant. Pendant l'envie, l'écran reste
@@ -371,6 +384,7 @@ function PatientApp() {
               onOuvrirVictoires={() => ouvrir({ victoires: true })}
               onOuvrirCompagnon={() => ouvrir({ compagnon: true })}
               onOuvrirDossier={(id) => empiler(ouvrirDossier(nav, id))}
+              onOuvrirModule={(module) => empiler(ouvrirModule(nav, module))}
             />
           ))}
       </main>

@@ -1,7 +1,9 @@
 /**
  * « Comment débuter » (P12/S14/T2, R2) — autorité : `docs/patient/premier-lancement.md`, §B (les
- * trois premiers pas de chaque objectif, validés en gate G1 le 2026-12-13, recopiés mot pour mot),
- * §C (ce que l'app dit quand on revient) et §G.2 (forme arrêtée : une carte sur Aujourd'hui).
+ * trois premiers pas de chaque objectif, validés en gate G1 le 2026-12-13, recopiés mot pour mot ;
+ * deux pas de plus, « Écrire mes raisons » et « Répondre à ce qui m'inquiète », et les entrées sans
+ * nombre, ajoutés le 2026-12-15, G1 P17), §C (ce que l'app dit quand on revient) et §G.2 (forme
+ * arrêtée : une carte sur Aujourd'hui).
  *
  * Chaque pas : un titre (à la première personne), un texte d'une à deux phrases, un écran cible qui
  * existe déjà (vérifié par `premiersPas.test.ts`). Aucun libellé de défi n'est repris (§B, « Les pas
@@ -9,6 +11,8 @@
  */
 import { trouverDossier } from '../../content/tabac/dossiers';
 import { OUTILS } from '../../content/tabac/outils';
+import { TITRE_MODULE as TITRE_CRAINTES } from '../craintes/textes';
+import { TITRE_MODULE as TITRE_MOTIVATIONS } from '../motivations/textes';
 import { titreListe, type CibleComprendre } from '../navigation';
 import type { EtatObjectif, Jour, Objectif } from '../objectif/objectif';
 import { dateEnLettres, TITRE_MON_OBJECTIF } from '../objectif/textes';
@@ -28,7 +32,16 @@ export type CiblePas =
   | { type: 'objectif'; vers: Objectif }
   | { type: 'outil'; id: string }
   | { type: 'comprendre'; cible: CibleComprendre }
-  | { type: 'dossier'; id: string };
+  | { type: 'dossier'; id: string }
+  /** « Mes motivations », dans Mes outils (P17/S7). */
+  | { type: 'motivations' }
+  /** « Je dépasse mes craintes », dans Mes outils (P17/S7). */
+  | { type: 'craintes' };
+
+/** §B, pas 4 (P17) : « Écrire mes raisons », dernier rang avant les craintes. */
+const ECRIRE_MES_RAISONS = 'Écrire mes raisons';
+/** §B, pas 5 (P17) : « Répondre à ce qui m'inquiète » (« je prépare » et « je diminue »). */
+const REPONDRE_A_CE_QUI_M_INQUIETE = "Répondre à ce qui m'inquiète";
 
 export interface PasDebut {
   titre: string;
@@ -44,7 +57,7 @@ export interface PremiersPasObjectif {
 export const PREMIERS_PAS: Record<Objectif, PremiersPasObjectif> = {
   // §B1 — « Je prépare un arrêt »
   prepare: {
-    entree: 'Trois premiers pas pour préparer votre arrêt, à faire à votre rythme.',
+    entree: 'Quelques premiers pas pour préparer votre arrêt, à faire à votre rythme.',
     pas: [
       {
         titre: "Choisir le jour où j'arrête",
@@ -64,11 +77,23 @@ export const PREMIERS_PAS: Record<Objectif, PremiersPasObjectif> = {
           "Pensez à deux ou trois moments où l'envie sera sans doute forte, et décidez à l'avance de ce que vous ferez à ce moment-là.",
         cible: { type: 'outil', id: 'outil-si-alors' },
       },
+      {
+        titre: ECRIRE_MES_RAISONS,
+        texte:
+          "Pourquoi arrêter, pour vous ? Quelques mots suffisent, les vôtres : vous pourrez les relire au moment d'une envie.",
+        cible: { type: 'motivations' },
+      },
+      {
+        titre: REPONDRE_A_CE_QUI_M_INQUIETE,
+        texte:
+          "Beaucoup de personnes ont des craintes avant d'arrêter. Cochez celles qui vous parlent ou écrivez la vôtre : pour chacune, ce qu'on sait et ce qui aide.",
+        cible: { type: 'craintes' },
+      },
     ],
   },
   // §B2 — « Je diminue »
   diminue: {
-    entree: 'Trois premiers pas pour fumer moins. Commencez par celui que vous vous sentez capable de réussir.',
+    entree: 'Quelques premiers pas pour fumer moins. Commencez par celui que vous vous sentez capable de réussir.',
     pas: [
       {
         titre: 'Un premier moment sans cigarette',
@@ -88,11 +113,23 @@ export const PREMIERS_PAS: Record<Objectif, PremiersPasObjectif> = {
           "Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. Cela protège aussi vos proches de la fumée.",
         cible: { type: 'outil', id: 'outil-place-nette' },
       },
+      {
+        titre: ECRIRE_MES_RAISONS,
+        texte:
+          "Pourquoi fumer moins, ou arrêter un jour, pour vous ? Avec vos mots : vous pourrez les relire au moment d'une envie.",
+        cible: { type: 'motivations' },
+      },
+      {
+        titre: REPONDRE_A_CE_QUI_M_INQUIETE,
+        texte:
+          "Fumer moins, ou penser à arrêter, peut inquiéter. Cochez ce qui vous parle ou écrivez-le : pour chaque crainte, ce qu'on sait et ce qui aide.",
+        cible: { type: 'craintes' },
+      },
     ],
   },
   // §B3 — « J'ai arrêté »
   arrete: {
-    entree: 'Trois repères pour tenir, surtout dans les premières semaines.',
+    entree: 'Quelques repères pour tenir, surtout dans les premières semaines.',
     pas: [
       {
         titre: 'Savoir ce qui est normal au début',
@@ -111,6 +148,13 @@ export const PREMIERS_PAS: Record<Objectif, PremiersPasObjectif> = {
         texte:
           "Mieux vaut éviter même une seule cigarette. Si elle arrive, ce n'est pas la fin : on repart tout de suite, et les jours tenus restent.",
         cible: { type: 'outil', id: 'outil-faux-pas' },
+      },
+      // Pas de pas « craintes » pour « J'ai arrêté » (décision du 2026-12-15, §3).
+      {
+        titre: ECRIRE_MES_RAISONS,
+        texte:
+          "Ce qui a compté pour arrêter, et ce que vous y gagnez depuis, avec vos mots. Vous pourrez les relire au moment d'une envie.",
+        cible: { type: 'motivations' },
       },
     ],
   },
@@ -136,6 +180,10 @@ export function nomCible(cible: CiblePas): string | null {
       if (cible.cible.section !== undefined) return titreEcranSection(cible.cible.section);
       if (cible.cible.liste !== undefined) return titreListe(cible.cible.liste);
       return null;
+    case 'motivations':
+      return TITRE_MOTIVATIONS;
+    case 'craintes':
+      return TITRE_CRAINTES;
   }
 }
 

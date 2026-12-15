@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import type { CibleComprendre } from '../navigation';
+import type { CibleComprendre, ModuleOutils } from '../navigation';
 import type { EtatObjectif, Jour, Objectif } from '../objectif/objectif';
 import {
   MES_PREMIERS_PAS,
@@ -19,6 +19,8 @@ export interface OuverturesPas {
   onOuvrirOutil: (outilId: string) => void;
   onOuvrirComprendre?: (cible: CibleComprendre) => void;
   onOuvrirDossier?: (dossierId: string) => void;
+  /** « Mes motivations » ou « Je dépasse mes craintes », dans Mes outils (P17/S7). */
+  onOuvrirModule?: (module: ModuleOutils) => void;
 }
 
 /** Ouvre l'écran cible d'un pas, par les ouvertures existantes de `navigation.ts`. */
@@ -32,6 +34,9 @@ export function ouvrirCiblePas(cible: CiblePas, o: OuverturesPas): void {
       return o.onOuvrirComprendre?.(cible.cible);
     case 'dossier':
       return o.onOuvrirDossier?.(cible.id);
+    case 'motivations':
+    case 'craintes':
+      return o.onOuvrirModule?.(cible.type);
   }
 }
 
@@ -42,7 +47,8 @@ interface ListePasProps extends OuverturesPas {
 }
 
 /**
- * La phrase d'entrée, puis les trois pas numérotés : le titre, le texte toujours visible dessous, puis
+ * La phrase d'entrée, puis les pas numérotés, tous à la suite (cinq, quatre pour « J'ai arrêté » :
+ * maquette P17/S4, planche 4) : le titre, le texte toujours visible dessous, puis
  * le nom de l'écran cible suivi de « › », qui l'ouvre (En attente n° 1, réponse (1-i)).
  */
 function ListePas({ objectif, etat, jour, ...ouvertures }: ListePasProps) {

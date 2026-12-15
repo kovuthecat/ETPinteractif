@@ -9,7 +9,7 @@ import Defis from '../defis/Defis';
 import { ImageCompagnon } from '../monCompagnon/ChoixCompagnon';
 import { CHANGER_DE_COMPAGNON, CHOISIR_MON_COMPAGNON } from '../monCompagnon/EcranCompagnon';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
-import { TITRE_REGLAGES, type CibleComprendre } from '../navigation';
+import { TITRE_REGLAGES, type CibleComprendre, type ModuleOutils } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import RepereArrete from '../objectif/RepereArrete';
 import RepereDiminue from '../objectif/RepereDiminue';
@@ -115,6 +115,8 @@ interface MonParcoursProps {
   accuse?: ReactNode;
   /** Un premier pas qui mène à un dossier de Comprendre (P12/S14). */
   onOuvrirDossier?: (dossierId: string) => void;
+  /** Un premier pas qui ouvre « Mes motivations » ou « Je dépasse mes craintes » (P17/S7). */
+  onOuvrirModule?: (module: ModuleOutils) => void;
   /** La ligne des points de la carte du compagnon dépliée d'emblée (rendus de test) ; repliée par défaut. */
   pointsDeplies?: boolean;
 }
@@ -148,6 +150,7 @@ export default function MonParcours({
   onOuvrirCarnet,
   accuse,
   onOuvrirDossier,
+  onOuvrirModule,
   pointsDeplies,
 }: MonParcoursProps) {
   const { etat, jour, ecritureImpossible, modifier } = useObjectif();
@@ -231,6 +234,7 @@ export default function MonParcours({
               onOuvrirOutil={onOuvrirOutil}
               onOuvrirComprendre={onOuvrirComprendre}
               onOuvrirDossier={onOuvrirDossier}
+              onOuvrirModule={onOuvrirModule}
             />
           )}
           {/* Un défi à la fois (P7/S12) ; sans objectif, aucun défi. */}

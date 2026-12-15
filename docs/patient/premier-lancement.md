@@ -262,6 +262,15 @@ carte : **En attente, n° 1** (bloque S14).
 Le titre de la carte, sur Aujourd'hui : « Pour bien commencer » ; la ligne qui la rouvre, dans Mon
 parcours : « Mes premiers pas » [sans source — intertitres ; mots de la maquette, tranché n° 13 (a)].
 
+**Ajouté le 2026-12-15, G1 P17** — deux pas de plus, **après les trois pas validés** : « Écrire mes
+raisons » (4e, les trois objectifs) et « Répondre à ce qui m'inquiète » (5e, « je prépare » et « je
+diminue » seulement) ; les trois phrases d'entrée ne disent plus de nombre (« Quelques… »). Textes
+recopiés mot pour mot de `docs/patient/motivations-guidees.md` §F (validés en G1 le 2026-12-15) ; rang
+et entrée sans nombre choisis sur la maquette `design/maquettes/motivations-craintes.html`, planche 4
+(`docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`, « Choix de maquette »).
+Le crible mot pour mot est celui de `motivations-guidees.md` §F5. Les trois premiers pas gardent leur
+ordre et leurs textes.
+
 ### Ce que disent les sources, pour les trois objectifs
 
 - **La séquence défendable** : une action principale par écran, puis l'aide, puis les situations à
@@ -278,14 +287,17 @@ parcours : « Mes premiers pas » [sans source — intertitres ; mots de la maqu
 
 ### B1. « Je prépare un arrêt »
 
-**Entrée** — « Trois premiers pas pour préparer votre arrêt, à faire à votre rythme. » [sans
-source — phrase de présentation ; « à votre rythme » : OE §4 À dire]
+**Entrée** — « Quelques premiers pas pour préparer votre arrêt, à faire à votre rythme. » [sans
+source — phrase de présentation ; « à votre rythme » : OE §4 À dire] — *ajouté le 2026-12-15, G1 P17*
+(`motivations-guidees.md` §F3, arbitrage 9 (a)) ; remplace « Trois premiers pas… », devenu faux.
 
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
 | 1 | « Choisir le jour où j'arrête » | « Un jour proche donne un repère pour se préparer. Si vous vous sentez prêt dès aujourd'hui, aujourd'hui convient aussi. » | « Mon objectif », ouvert sur « je prépare » | D1 p. 30 (B), « fixer une date d'arrêt » ; SD-G1 (programmer la date à l'avance) ; OE §1 « Choisir une date proche » [13-17] — la seconde phrase : tranché n° 4 (a) |
 | 2 | « Prévoir mes aides » | « Les substituts nicotiniques augmentent nettement les chances de réussir, et être accompagné aussi. Un pharmacien ou un médecin vous conseille sur le choix ; Tabac Info Service répond au 39 89. » | Comprendre, « Bien utiliser mes substituts » | OE §1 « Prévoir des substituts » [1-2, 18-19] et « Contacter une aide » [2, 6, 20] ; OE chiffres (« nettement » : affichable sous forme qualitative) ; D1 p. 22, p. 29 — tranché n° 11 (a) |
 | 3 | « Repérer mes moments difficiles » | « Pensez à deux ou trois moments où l'envie sera sans doute forte, et décidez à l'avance de ce que vous ferez à ce moment-là. » | Mes outils, « Mes plans “SI… ALORS…” » | OE §1 « Repérer ses situations à risque » [20-21] (composante habituelle des thérapies, sans preuve isolée) ; D1 p. 32 (repris en L4 A5) ; SD-G1 (éviter les situations à risque) |
+| 4 | « Écrire mes raisons » | « Pourquoi arrêter, pour vous ? Quelques mots suffisent, les vôtres : vous pourrez les relire au moment d'une envie. » | Mes outils, « Mes motivations » | *ajouté le 2026-12-15, G1 P17* — `motivations-guidees.md` §F1 (M4, M13, M5 ; décision §1) |
+| 5 | « Répondre à ce qui m'inquiète » | « Beaucoup de personnes ont des craintes avant d'arrêter. Cochez celles qui vous parlent ou écrivez la vôtre : pour chacune, ce qu'on sait et ce qui aide. » | Mes outils, « Je dépasse mes craintes » | *ajouté le 2026-12-15, G1 P17* — `motivations-guidees.md` §F2 (OE-C ouverture et §1 [1] ; arbitrage 7 (a)) |
 
 **Cibles, vérifiées dans le code** :
 1. `ouvrirMonObjectif(nav, 'prepare')` (`src/patient/navigation.ts`), le lien que le défi « date »
@@ -293,6 +305,9 @@ source — phrase de présentation ; « à votre rythme » : OE §4 À dire]
 2. `ouvrirComprendre(nav, { liste: 'protocole' })` — titre affiché « Bien utiliser mes substituts »
    (`src/patient/substituts/PatientSubstituts.tsx`) ; c'est aussi la cible des défis substituts.
 3. `ouvrirOutil(nav, 'outil-si-alors')` (`src/content/tabac/outils.ts`).
+4. `ouvrirModule(nav, 'motivations')` (`src/patient/navigation.ts`) : « Mes motivations », dans Mes
+   outils (P17/S7).
+5. `ouvrirModule(nav, 'craintes')` : « Je dépasse mes craintes », dans Mes outils (P17/S7).
 
 **Quand une date est déjà choisie** (au choix de l'objectif, ou plus tard) : le pas 1 se montre
 fait — texte au §C.
@@ -313,15 +328,18 @@ Le rapport place substituts et aide « sur le même écran » : le pas 2 les ré
 
 ### B2. « Je diminue »
 
-**Entrée** — « Trois premiers pas pour fumer moins. Commencez par celui que vous vous sentez capable
-de réussir. » [OE §5 À dire (« un premier pas que vous êtes presque sûr de réussir ») ; OE §2
-« Choisir une méthode » [26, 32-33] (aucune façon de diminuer n'est meilleure qu'une autre)]
+**Entrée** — « Quelques premiers pas pour fumer moins. Commencez par celui que vous vous sentez
+capable de réussir. » [OE §5 À dire (« un premier pas que vous êtes presque sûr de réussir ») ; OE §2
+« Choisir une méthode » [26, 32-33] (aucune façon de diminuer n'est meilleure qu'une autre)] —
+*ajouté le 2026-12-15, G1 P17* (`motivations-guidees.md` §F3) ; remplace « Trois premiers pas… ».
 
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
 | 1 | « Un premier moment sans cigarette » | « Choisissez un moment où vous fumez d'habitude, le café ou la pause par exemple, et essayez de le passer sans fumer. Prenez-en un que vous êtes presque sûr de tenir. » | Mes outils, « Casser la routine » | OE §2 « Périodes sans fumer » [31, 34] ; OE §5 À dire [21][46] ; D1 p. 37 (la réduction, étape possible) |
 | 2 | « Parler des substituts à un pharmacien » | « Les substituts peuvent s'utiliser pendant qu'on fume encore, et rendent un arrêt plus probable ensuite. Un pharmacien ou un médecin vous conseille sur le choix. » | Comprendre, « Bien utiliser mes substituts » | OE §2 « Substituts pendant la diminution » [26, 31] et puce [29] ; D1 p. 37 (B) (réduction de préférence avec substituts) ; texte validé de L3 (`SUBSTITUTS_EN_FUMANT`, « Fumer avec un patch n'est pas dangereux ») — tranché n° 7 (a) |
 | 3 | « Un lieu sans tabac » | « Faire de votre maison ou de votre voiture un lieu où l'on ne fume plus. Cela protège aussi vos proches de la fumée. » | Mes outils, « Faire place nette » | OE §2 « Espaces sans tabac » [2, 21] ; Tabac Info Service, « Je protège mon entourage » (page M3 de `comprendre-enrichi.md` §1a, lue par S2, sujet seulement) ; L4 D4 (« votre entourage n'est plus exposé », validé) — la seconde phrase : tranché n° 8 (a) |
+| 4 | « Écrire mes raisons » | « Pourquoi fumer moins, ou arrêter un jour, pour vous ? Avec vos mots : vous pourrez les relire au moment d'une envie. » | Mes outils, « Mes motivations » | *ajouté le 2026-12-15, G1 P17* — `motivations-guidees.md` §F1 (M15, M13) |
+| 5 | « Répondre à ce qui m'inquiète » | « Fumer moins, ou penser à arrêter, peut inquiéter. Cochez ce qui vous parle ou écrivez-le : pour chaque crainte, ce qu'on sait et ce qui aide. » | Mes outils, « Je dépasse mes craintes » | *ajouté le 2026-12-15, G1 P17* — `motivations-guidees.md` §F2 (sans fréquence affirmée) |
 
 **Cibles, vérifiées dans le code** :
 1. `ouvrirOutil(nav, 'outil-routine')` (`outils.ts`, titre « Casser la routine » ; son principe parle
@@ -329,6 +347,8 @@ de réussir. » [OE §5 À dire (« un premier pas que vous êtes presque sûr d
 2. `ouvrirComprendre(nav, { liste: 'protocole' })`.
 3. `ouvrirOutil(nav, 'outil-place-nette')` (titre « Faire place nette » ; sa proposition parle de la
    maison et de la voiture).
+4. `ouvrirModule(nav, 'motivations')`.
+5. `ouvrirModule(nav, 'craintes')`.
 
 **Ce que l'on peut honnêtement dire de la diminution**, et qui n'est pas dans les pas : diminuer peut
 être un chemin vers l'arrêt, surtout avec des substituts ; seule, sans aide, son effet sur l'arrêt
@@ -345,15 +365,20 @@ ses cigarettes* (tranché n° 9 (a)).
 
 ### B3. « J'ai arrêté »
 
-**Entrée** — « Trois repères pour tenir, surtout dans les premières semaines. » [OE §3 [13, 21]
+**Entrée** — « Quelques repères pour tenir, surtout dans les premières semaines. » [OE §3 [13, 21]
 (les premiers jours et le premier mois sont les plus exposés) ; L4 F1 (« Les premiers jours et les
-premières semaines sont les plus difficiles », validé)]
+premières semaines sont les plus difficiles », validé)] — *ajouté le 2026-12-15, G1 P17*
+(`motivations-guidees.md` §F3) ; remplace « Trois repères… ».
 
 | # | Titre | Texte | Écran cible | Source |
 | --- | --- | --- | --- | --- |
 | 1 | « Savoir ce qui est normal au début » | « Nervosité, tristesse, sommeil perturbé, faim, mal à se concentrer : ce sont des signes fréquents du manque. Ils sont le plus forts les premiers jours, puis diminuent nettement au fil des semaines. » | Comprendre, dossier « Pourquoi c'est si dur » | OE §3 « Calendrier du manque » [13, 21] et « Informer sur les symptômes » [2, 36] ; D1 p. 31 ; L4 A3 et A4 (liste des signes sans la fatigue, durée sans compte à rebours, validés) — tranché n° 10 (a) |
 | 2 | « Garder mes substituts assez longtemps » | « Si vous utilisez des substituts, ne les arrêtez pas trop tôt : un pharmacien ou un médecin vous dit combien de temps les garder. Si le manque est fort sans substitut, il n'est pas trop tard pour en parler à l'un d'eux. » | Comprendre, « Bien utiliser mes substituts », section « Dans le temps » | OE §3 « Substituts » [21, 24] (poursuite recommandée, durée non affichable) ; L4 A3 (« il existe des aides contre eux : un pharmacien ou un médecin peut vous conseiller », validé) |
 | 3 | « Savoir quoi faire si je fume une cigarette » | « Mieux vaut éviter même une seule cigarette. Si elle arrive, ce n'est pas la fin : on repart tout de suite, et les jours tenus restent. » | Mes outils, « Si j'ai un écart — le plan de secours » | OE §3 « Écart » [20-21, 37] ; L4 F2 et F3 (« Un écart n'efface pas le chemin fait », « on peut repartir tout de suite », validés) ; Tabac Info Service F59 (relevé L4) — la première phrase : tranché n° 12 (a) |
+| 4 | « Écrire mes raisons » | « Ce qui a compté pour arrêter, et ce que vous y gagnez depuis, avec vos mots. Vous pourrez les relire au moment d'une envie. » | Mes outils, « Mes motivations » | *ajouté le 2026-12-15, G1 P17* — `motivations-guidees.md` §F1 (M16, M13 ; arbitrage 3 (a)) |
+
+Pas de pas « craintes » pour « J'ai arrêté » (décision du 2026-12-15, §3) : le module reste ouvert
+depuis Mes outils.
 
 **Cibles, vérifiées dans le code** :
 1. `ouvrirDossier(nav, 'pourquoi-si-dur')` (`src/content/tabac/dossiers/pourquoi-si-dur.ts`) : le
@@ -361,6 +386,7 @@ premières semaines sont les plus difficiles », validé)]
 2. `ouvrirComprendre(nav, { section: 'dans-le-temps' })` (`SECTIONS_PROTOCOLE`,
    `src/content/tabac/modulation.ts` ; `CibleComprendre` accepte une section seule).
 3. `ouvrirOutil(nav, 'outil-faux-pas')` (`outils.ts`).
+4. `ouvrirModule(nav, 'motivations')`.
 
 **Pourquoi cet ordre** : celui du rapport — ce qui est normal, puis l'éventuel substitut, puis la
 conduite en cas d'écart ; « un seul affiché à la fois » (OE §3, « Ordre proposé »).
@@ -407,7 +433,7 @@ ouvert » et la phrase des trois pas ouverts, écrites pour l'autre réponse, so
 | Juste après « Ranger » | « C'est rangé : vos premiers pas restent dans Mon parcours. » | sans source (accusé) |
 | B1-1, **date déjà choisie** : le titre du pas | « Mon jour d'arrêt est choisi » | sans source (constat de l'app : `datePrevue` renseignée) |
 | B1-1, date déjà choisie : le texte du pas | « Le 20 décembre. Vous pouvez le déplacer quand vous voulez, dans Mon objectif. » (la date en toutes lettres, `dateEnLettres`) | sans source ; reprend le fond de `PHRASE_SOUS_DATE` (« Elle se change quand vous voulez », validé en L3) |
-| Au retour sur un objectif déjà choisi une fois | la même carte, avec les mêmes trois pas ; aucune phrase de plus | — |
+| Au retour sur un objectif déjà choisi une fois | la même carte, avec les mêmes pas (cinq, quatre pour « J'ai arrêté », depuis P17) ; aucune phrase de plus | — |
 
 **Ce que l'app sait d'un pas « fait »** : seulement la date d'arrêt (B1-1), qu'elle lit dans
 l'objectif. Pour tous les autres pas, l'app ne sait pas si la personne a agi ; elle ne félicite pas,

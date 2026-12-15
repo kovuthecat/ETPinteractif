@@ -16,7 +16,7 @@ import { carteAMontrer, rangerPremiersPas, usePremiersPas } from '../ouverture/e
 import type { FinPresentation } from '../ouverture/Presentation';
 import { CartePremiersPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
-import type { CibleComprendre } from '../navigation';
+import type { CibleComprendre, ModuleOutils } from '../navigation';
 import { lirePointDuJour } from '../pointDuJour/etatPointDuJour';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
@@ -44,6 +44,8 @@ interface AujourdhuiProps {
   onOuvrirParcours: () => void;
   /** Un pas de « Pour bien commencer » qui mène à Comprendre (liste ou section). */
   onOuvrirComprendre?: (cible: CibleComprendre) => void;
+  /** Un pas de « Pour bien commencer » qui ouvre « Mes motivations » ou « Je dépasse mes craintes ». */
+  onOuvrirModule?: (module: ModuleOutils) => void;
   /**
    * Ouvre « Mon objectif » (dans Mon parcours), avec un objectif ouvert d'emblée si `vers` est
    * donné : le rappel de l'arrêt (« Préparer un arrêt ») et le jour choisi (« Je diminue pour
@@ -90,6 +92,7 @@ export default function Aujourdhui({
   onOuvrirDossier,
   onOuvrirParcours,
   onOuvrirComprendre,
+  onOuvrirModule,
   onOuvrirMonObjectif,
   onOuvrirVictoires,
   accuse,
@@ -159,6 +162,7 @@ export default function Aujourdhui({
             onOuvrirOutil={onOuvrirOutil}
             onOuvrirComprendre={onOuvrirComprendre}
             onOuvrirDossier={onOuvrirDossier}
+            onOuvrirModule={onOuvrirModule}
             onRanger={() => {
               rangerPremiersPas(etat.objectif!);
               setRangeIci(true);

@@ -1,7 +1,9 @@
 /**
- * La table des premiers pas (P12/S14/T2, étape 1) : trois objectifs couverts, au plus trois pas,
- * chaque cible existe dans le code et s'ouvre par une ouverture existante de `navigation.ts`, chaque
- * texte est celui du doc validé et passe `controlerTexte`, aucun libellé de défi n'est repris.
+ * La table des premiers pas (P12/S14/T2, étape 1 ; P17/S7) : trois objectifs couverts, cinq pas pour
+ * « je prépare » et « je diminue », quatre pour « j'ai arrêté » (les deux modules après les trois pas
+ * validés), chaque cible existe dans le code et s'ouvre par une ouverture existante de
+ * `navigation.ts`, chaque texte est celui du doc validé et passe `controlerTexte`, aucun libellé de
+ * défi n'est repris.
  */
 import { describe, expect, it } from 'vitest';
 import doc from '../../../docs/patient/premier-lancement.md?raw';
@@ -10,7 +12,7 @@ import { controlerTexte } from '../../content/tabac/controleTextes';
 import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
 import { OUTILS } from '../../content/tabac/outils';
 import { tousLesDefis } from '../defis/registreDefis';
-import { ACCUEIL, ouvrirComprendre, ouvrirDossier, ouvrirMonObjectif, ouvrirOutil } from '../navigation';
+import { ACCUEIL, ouvrirComprendre, ouvrirDossier, ouvrirModule, ouvrirMonObjectif, ouvrirOutil } from '../navigation';
 import { OBJECTIFS } from '../objectif/objectif';
 import {
   ACCUSE_RANGE,
@@ -38,15 +40,36 @@ function etatOuvert(cible: CiblePas) {
       return ouvrirComprendre(ACCUEIL, cible.cible);
     case 'dossier':
       return ouvrirDossier(ACCUEIL, cible.id);
+    case 'motivations':
+    case 'craintes':
+      return ouvrirModule(ACCUEIL, cible.type);
   }
 }
 
 describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
-  it('trois objectifs couverts, une entrée et trois pas chacun (« au plus trois »)', () => {
+  it('trois objectifs couverts, une entrée chacun ; cinq pas, quatre pour « j\'ai arrêté » (P17, planche 4)', () => {
     expect(Object.keys(PREMIERS_PAS).sort()).toEqual([...OBJECTIFS].sort());
+    for (const o of OBJECTIFS) expect(PREMIERS_PAS[o].entree.trim()).not.toBe('');
+    expect(PREMIERS_PAS.prepare.pas).toHaveLength(5);
+    expect(PREMIERS_PAS.diminue.pas).toHaveLength(5);
+    expect(PREMIERS_PAS.arrete.pas).toHaveLength(4);
+  });
+
+  it('les deux modules viennent après les trois pas validés : raisons en 4e, craintes en 5e ; pas de craintes pour « j\'ai arrêté »', () => {
+    const types = (o: (typeof OBJECTIFS)[number]) => PREMIERS_PAS[o].pas.map((p) => p.cible.type);
+    expect(types('prepare').slice(3)).toEqual(['motivations', 'craintes']);
+    expect(types('diminue').slice(3)).toEqual(['motivations', 'craintes']);
+    expect(types('arrete').slice(3)).toEqual(['motivations']);
     for (const o of OBJECTIFS) {
-      expect(PREMIERS_PAS[o].entree.trim()).not.toBe('');
-      expect(PREMIERS_PAS[o].pas).toHaveLength(3);
+      expect(types(o).slice(0, 3)).not.toContain('motivations');
+      expect(types(o).slice(0, 3)).not.toContain('craintes');
+    }
+  });
+
+  it('les entrées ne disent aucun nombre (« Trois… » devenu faux, arbitrage 9)', () => {
+    for (const o of OBJECTIFS) {
+      expect(PREMIERS_PAS[o].entree, o).toMatch(/^Quelques /);
+      expect(PREMIERS_PAS[o].entree, o).not.toMatch(/\b(trois|quatre|cinq)\b/i);
     }
   });
 
@@ -70,12 +93,17 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
       { espace: 'parcours', monObjectif: true, vers: 'prepare', idx: 1 },
       { espace: 'comprendre', liste: 'protocole', idx: 1 },
       { espace: 'outils', outil: 'outil-si-alors', idx: 1 },
+      { espace: 'outils', motivations: true, idx: 1 },
+      { espace: 'outils', craintes: true, idx: 1 },
       { espace: 'outils', outil: 'outil-routine', idx: 1 },
       { espace: 'comprendre', liste: 'protocole', idx: 1 },
       { espace: 'outils', outil: 'outil-place-nette', idx: 1 },
+      { espace: 'outils', motivations: true, idx: 1 },
+      { espace: 'outils', craintes: true, idx: 1 },
       { espace: 'comprendre', dossier: 'pourquoi-si-dur', phase: 'ecran', ecran: 0, idx: 1 },
       { espace: 'comprendre', section: 'dans-le-temps', idx: 1 },
       { espace: 'outils', outil: 'outil-faux-pas', idx: 1 },
+      { espace: 'outils', motivations: true, idx: 1 },
     ]);
   });
 
@@ -85,12 +113,17 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
       'Mon objectif',
       'Bien utiliser mes substituts',
       'Mes plans “SI… ALORS…”',
+      'Mes motivations',
+      'Je dépasse mes craintes',
       'Casser la routine',
       'Bien utiliser mes substituts',
       'Faire place nette',
+      'Mes motivations',
+      'Je dépasse mes craintes',
       "Pourquoi c'est si dur",
       'Dans le temps',
       "Si j'ai un écart — le plan de secours",
+      'Mes motivations',
     ]);
   });
 

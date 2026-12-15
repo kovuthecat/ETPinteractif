@@ -57,6 +57,8 @@ export interface Nav {
   outil?: string;
   /** Mes outils : écran « Mes motivations » ouvert. */
   motivations?: boolean;
+  /** Mes outils : module « Je dépasse mes craintes » ouvert (P17/S7). Exclusif de `motivations`. */
+  craintes?: boolean;
   /** Mes outils : « mode envie » — arrivée par le bouton « Envie » (P7/S11, P16/S7).
    *  Gardé par les sous-écrans de Mes outils (situation, outil), perdu au changement d'onglet. */
   envie?: boolean;
@@ -116,6 +118,7 @@ export type SousEcran = Partial<
     | 'situation'
     | 'outil'
     | 'motivations'
+    | 'craintes'
     | 'donnees'
     | 'profil'
     | 'reglages'
@@ -194,7 +197,10 @@ function normaliser(nav: Nav): Nav {
       if (nav.forme) return { espace, idx, forme: nav.forme };
       return estListe(nav.liste) ? { espace, idx, liste: nav.liste } : { espace, idx };
     case 'outils': {
+      // Les deux modules (« Mes motivations », « Je dépasse mes craintes ») : un écran à part, sans
+      // le mode envie ; motivations prime s'il en reste deux.
       if (nav.motivations) return { espace, idx, motivations: true };
+      if (nav.craintes) return { espace, idx, craintes: true };
       // Mode envie : ajouté seulement quand il est vrai, pour que les états hors envie gardent
       // exactement leur forme d'avant (aucun champ ajouté). Le compte des pas, seulement s'il est > 0.
       const pas = nav.envie === true && estIndex(nav.pasEnvie) && nav.pasEnvie > 0 ? { pasEnvie: nav.pasEnvie } : {};
@@ -255,6 +261,7 @@ export function lireEtat(state: unknown): Nav | null {
     situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
+    craintes: s.craintes === true ? true : undefined,
     envie: s.envie === true ? true : undefined,
     // Compte invalide : écarté (0), le retour de fin d'envie remonte d'une seule entrée.
     pasEnvie: estIndex(s.pasEnvie) ? s.pasEnvie : undefined,
@@ -292,6 +299,7 @@ export function estRacine(nav: Nav): boolean {
     nav.situation === undefined &&
     nav.outil === undefined &&
     !nav.motivations &&
+    !nav.craintes &&
     !nav.donnees &&
     !nav.profil &&
     !nav.reglages &&
@@ -307,7 +315,8 @@ export function estRacine(nav: Nav): boolean {
 
 /**
  * Ouvrir un sous-écran de l'espace courant : EMPILE une entrée (`idx + 1`). En mode envie, l'entrée
- * compte un pas de plus (`pasEnvie`) ; un écran qui ne garde pas le mode (« Mes motivations ») le perd.
+ * compte un pas de plus (`pasEnvie`) ; un écran qui ne garde pas le mode (« Mes motivations », « Je
+ * dépasse mes craintes ») le perd.
  */
 export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
   return normaliser({ ...nav, ...sous, idx: nav.idx + 1, pasEnvie: (nav.pasEnvie ?? 0) + 1 });
@@ -319,6 +328,19 @@ export function ouvrirSousEcran(nav: Nav, sous: SousEcran): Nav {
  */
 export function ouvrirOutil(nav: Nav, outil: string): Nav {
   return normaliser({ espace: 'outils', outil, idx: nav.idx + 1 });
+}
+
+/** Les deux modules de Mes outils qu'un premier pas ouvre (P17/S7). */
+export type ModuleOutils = 'motivations' | 'craintes';
+
+/**
+ * Ouvre « Mes motivations » ou « Je dépasse mes craintes » depuis n'importe quel espace (un premier
+ * pas d'Aujourd'hui ou de Mon parcours), sur le modèle de `ouvrirOutil` : EMPILE
+ * `{ espace: 'outils', <module>: true }`, pour que « précédent » ramène d'où l'on vient.
+ */
+export function ouvrirModule(nav: Nav, module: ModuleOutils): Nav {
+  const ecran = module === 'motivations' ? { motivations: true } : { craintes: true };
+  return normaliser({ espace: 'outils', ...ecran, idx: nav.idx + 1 });
 }
 
 /**
@@ -539,6 +561,7 @@ const TITRES_ESPACE: Record<Espace, string | null> = {
 export function titrePage(nav: Nav): string {
   if (nav.presentation !== undefined) return `${titreEcranPresentation(nav.presentation)} — ${NOM_APP}`;
   if (nav.motivations) return `Mes motivations — ${NOM_APP}`;
+  if (nav.craintes) return `Je dépasse mes craintes — ${NOM_APP}`;
   if (nav.section !== undefined) return `${titreEcranSection(nav.section)} — ${NOM_APP}`;
   if (nav.dossier !== undefined) {
     const dossier = trouverDossier(nav.dossier);

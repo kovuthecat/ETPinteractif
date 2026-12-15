@@ -19,6 +19,7 @@ import {
   ouvrirEspace,
   ouvrirFiche,
   ouvrirMesVictoires,
+  ouvrirModule,
   ouvrirMonObjectif,
   ouvrirNoter,
   ouvrirOutil,
@@ -134,6 +135,67 @@ describe('Mes motivations — sous-écran de Mes outils', () => {
 
   it('écarte les sous-écrans de situation quand motivations est ouvert', () => {
     expect(lireEtat({ espace: 'outils', motivations: true, situation: 's1', outil: 'o1', idx: 1 })).toEqual({
+      espace: 'outils',
+      motivations: true,
+      idx: 1,
+    });
+  });
+});
+
+describe('Les deux modules ouverts par un premier pas (P17/S7) : « Mes motivations », « Je dépasse mes craintes »', () => {
+  it('depuis Aujourd\'hui : EMPILE l\'écran dans Mes outils, survit à l\'aller-retour d\'historique', () => {
+    expect(ouvrirModule(ACCUEIL, 'motivations')).toEqual({ espace: 'outils', motivations: true, idx: 1 });
+    expect(ouvrirModule(ACCUEIL, 'craintes')).toEqual({ espace: 'outils', craintes: true, idx: 1 });
+    for (const module of ['motivations', 'craintes'] as const) {
+      const ouvert = ouvrirModule(ACCUEIL, module);
+      expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
+      expect(estRacine(ouvert)).toBe(false);
+      expect(Object.keys(ouvert).sort()).toEqual(['espace', 'idx', module].sort());
+    }
+  });
+
+  it('depuis Mon parcours (« Mes premiers pas », éventuellement depuis un sous-écran) : empilé au-dessus', () => {
+    expect(ouvrirModule(racine('parcours'), 'craintes')).toEqual({ espace: 'outils', craintes: true, idx: 1 });
+    expect(ouvrirModule({ espace: 'parcours', carnet: true, idx: 2 }, 'motivations')).toEqual({
+      espace: 'outils',
+      motivations: true,
+      idx: 3,
+    });
+  });
+
+  it('« précédent » ramène d\'où l\'on vient : Aujourd\'hui, ou Mon parcours', () => {
+    for (const depart of [ACCUEIL, racine('parcours')]) {
+      // La pile d'historique telle que PatientApp l'empile ; le popstate relit chaque entrée.
+      const pile = [depart, ouvrirModule(depart, 'craintes')];
+      pile.forEach((entree, i) => expect(entree.idx).toBe(i));
+      expect(etatOuAccueil(JSON.parse(JSON.stringify(pile[0])))).toEqual(depart);
+      // Un onglet depuis le module remonte jusqu'à l'entrée de base.
+      expect(changerEspace(pile[1], 'outils')).toEqual({ retour: 1, cible: racine('outils') });
+    }
+  });
+
+  it('titres de page ; la barre du bas reste montrée, comme sur « Mes motivations »', () => {
+    expect(titrePage(ouvrirModule(ACCUEIL, 'craintes'))).toBe(`Je dépasse mes craintes — ${NOM_APP}`);
+    expect(titrePage(ouvrirModule(ACCUEIL, 'motivations'))).toBe(`Mes motivations — ${NOM_APP}`);
+    expect(barreVisible(ouvrirModule(ACCUEIL, 'craintes'), false)).toBe(true);
+  });
+
+  it('`craintes` n\'existe que dans Mes outils, seulement à `true` ; il écarte situation, outil et mode envie', () => {
+    expect(lireEtat({ espace: 'parcours', craintes: true, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'outils', craintes: 'oui', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'outils', craintes: true, situation: 's1', outil: 'o1', envie: true, idx: 1 })).toEqual({
+      espace: 'outils',
+      craintes: true,
+      idx: 1,
+    });
+    // Depuis le mode envie, ouvert comme sous-écran, il perd le mode (comme « Mes motivations »).
+    expect(ouvrirSousEcran(ouvrirEnvie(ACCUEIL, 'outil-respiration'), { craintes: true })).toEqual({
+      espace: 'outils',
+      craintes: true,
+      idx: 2,
+    });
+    // Les deux à la fois (état forgé) : motivations prime.
+    expect(lireEtat({ espace: 'outils', craintes: true, motivations: true, idx: 1 })).toEqual({
       espace: 'outils',
       motivations: true,
       idx: 1,
