@@ -199,6 +199,28 @@ aucun pourcentage, aucune dose, aucune marque) ; aucun constat sur la personne.
 
 S6 ne part pas sans (1) et (2).
 
+## Arbitrages rendus (2026-12-15)
+
+Rendus par Thibault ; l'arbitrage 2 a été relayé par la session d'orchestration, ses mots rapportés
+entre guillemets. **Relecture G1 des phrases finales : pas encore faite.**
+
+1. **Intérêt de chaque rythme : requête OpenEvidence posée.** Rapport :
+   `docs/evidence-tabac/2026-12-15-rapport-openevidence-app-patient-respirer.md`. Il n'établit aucun
+   intérêt *propre* à l'un ou l'autre rythme (effet petit et transitoire de la respiration lente en
+   général ; rien sur le 4-7-8 chez le fumeur).
+2. **Bulle et description : la description actuelle reste telle quelle.** Décision : « pas de bulle
+   d'intérêt. On dit de choisir le rythme qui vous convient ». Donc aucune phrase d'intérêt ni de
+   promesse sur l'effet ; chaque rythme garde sa description, et le texte invite à choisir le rythme
+   qui convient.
+3. **Revers du 4-7-8 : (b), forme impersonnelle** — « Si retenir son souffle est inconfortable,
+   l'autre rythme ne demande pas de retenue. »
+4. **Voix : impératif** (« Inspirez… »).
+
+**Reste à trancher avant S6** : le texte exact qui porte « choisissez le rythme qui vous convient »
+(à écrire, à relire en G1) et son emplacement — dans la bulle du 4-7-8 avec la phrase du revers, ou
+commun aux deux rythmes. La consigne du rapport (« raccourcissez ou supprimez la pause si elle est
+inconfortable ») est une piste de formulation, non retenue : elle contredit l'exercice à 7 s fixes.
+
 ## Ce que le code devra savoir (pour S6)
 
 - Deux textes de bulle, un par clé de rythme (`coherence`, `478`) ; aucun autre texte neuf.
