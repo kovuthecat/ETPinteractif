@@ -519,24 +519,39 @@ describe('Un pas ouvre sa cible', () => {
       onOuvrirOutil: (id: string) => appels.push(['outil', id]),
       onOuvrirComprendre: (cible: unknown) => appels.push(['comprendre', cible]),
       onOuvrirDossier: (id: string) => appels.push(['dossier', id]),
+      onOuvrirModule: (module: string) => appels.push(['module', module]),
     };
     for (const o of ['prepare', 'diminue', 'arrete'] as const) for (const p of PREMIERS_PAS[o].pas) ouvrirCiblePas(p.cible, ouvertures);
     expect(appels).toEqual([
       ['objectif', 'prepare'],
       ['comprendre', { liste: 'protocole' }],
       ['outil', 'outil-si-alors'],
+      ['module', 'motivations'],
+      ['module', 'craintes'],
       ['outil', 'outil-routine'],
       ['comprendre', { liste: 'protocole' }],
       ['outil', 'outil-place-nette'],
+      ['module', 'motivations'],
+      ['module', 'craintes'],
       ['dossier', 'pourquoi-si-dur'],
       ['comprendre', { section: 'dans-le-temps' }],
       ['outil', 'outil-faux-pas'],
+      ['module', 'motivations'],
     ]);
   });
 
-  it('chaque pas est un bouton qui porte le nom de son écran ; PatientApp câble les quatre ouvertures', () => {
+  it('chaque pas est un bouton qui porte le nom de son écran ; PatientApp câble les cinq ouvertures', () => {
     const html = renderToStaticMarkup(<CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={rien} />);
-    expect(boutons(html)).toEqual(["Pourquoi c'est si dur", 'Dans le temps', "Si j'ai un écart — le plan de secours", RANGER]);
+    expect(boutons(html)).toEqual([
+      "Pourquoi c'est si dur",
+      'Dans le temps',
+      "Si j'ai un écart — le plan de secours",
+      'Mes motivations',
+      RANGER,
+    ]);
+    // P17/S7 : les deux modules s'ouvrent depuis Aujourd'hui et depuis Mon parcours.
+    expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirModule=\{\(module\) => empiler\(ouvrirModule\(nav, module\)\)\}[\s\S]*?\/>/);
+    expect(sourceApp).toMatch(/<MonParcours[\s\S]*?onOuvrirModule=\{\(module\) => empiler\(ouvrirModule\(nav, module\)\)\}[\s\S]*?\/>/);
     expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirComprendre=\{\(cible\) => empiler\(ouvrirComprendre\(nav, cible\)\)\}[\s\S]*?\/>/);
     expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
     expect(sourceApp).toMatch(/<MonParcours[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
