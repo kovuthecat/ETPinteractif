@@ -275,11 +275,13 @@ describe('La porte, en mémoire (PatientApp)', () => {
     simulerStockage();
     const neuf = monterApp();
     expect(neuf).toContain(TITRE_BIENVENUE);
-    expect(neuf).not.toContain('Mes outils Mon parcours');
+    // La barre du bas à cinq cases (P16/S1) : « Envie », puis les libellés courts.
+    expect(neuf).not.toContain('Envie Outils Parcours');
     simulerStockage({ [CLE_PRESENTATION]: '1' });
     const vu = monterApp();
     expect(vu).not.toContain(TITRE_BIENVENUE);
     expect(vu).toContain("J'ai une envie de fumer");
+    expect(vu).toContain("Aujourd'hui Comprendre Envie Outils Parcours");
   });
 
   it('état d’historique d’un autre écran, porte ouverte : la présentation quand même (jamais l’app avant la fin)', () => {

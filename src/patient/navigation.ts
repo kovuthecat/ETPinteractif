@@ -8,7 +8,7 @@
 import { trouverDossier } from '../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
 import { trouverFiche } from './compagnon/fiches';
-import type { EtatLecture, Phase } from './dossiers/lecture';
+import { pleinEcran, type EtatLecture, type Phase } from './dossiers/lecture';
 import { NOM_APP } from './identite';
 import { ECRANS_PRESENTATION } from './ouverture/textes';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
@@ -412,8 +412,10 @@ export function ouvrirEspace(nav: Nav, espace: Espace): Nav {
 }
 
 /**
- * Raccourci « J'ai une envie de fumer » : EMPILE la racine de Mes outils en mode envie (une raison
- * de la personne et le curseur en tête, P7/S11). L'onglet Mes outils, lui, n'ouvre jamais ce mode.
+ * Raccourci « Envie » (bouton central de la barre du bas depuis P16/S1, avant lui « J'ai une envie
+ * de fumer » sur Aujourd'hui) : EMPILE la racine de Mes outils en mode envie (une raison de la
+ * personne et le curseur en tête, P7/S11) — on ne change pas d'onglet, la fin de l'envie ramène
+ * d'où l'on vient. L'onglet Mes outils, lui, n'ouvre jamais ce mode.
  */
 export function ouvrirEnvie(nav: Nav): Nav {
   return { espace: 'outils', envie: true, idx: nav.idx + 1 };
@@ -441,6 +443,24 @@ export function retourFinEnvie(nav: Nav): number {
  */
 export function changerEspace(nav: Nav, espace: Espace): { retour: number; cible: Nav } {
   return { retour: nav.idx, cible: racine(espace) };
+}
+
+/**
+ * La barre du bas est-elle montrée (P16/S1) ? Non pendant la présentation (première ouverture,
+ * `presentationOuverte`, ou rouverte depuis « À propos »), ni pendant un dossier en plein écran
+ * (écrans, proposition, quiz : elle revient sur l'écran de fin), ni quand un outil est ouvert dans
+ * Mes outils — avec ou sans situation, en mode envie ou non : l'outil prend tout l'écran, on en sort
+ * par « ‹ » (décision du 2026-12-15, `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`).
+ * Partout ailleurs, racines et sous-écrans compris : oui.
+ */
+export function barreVisible(nav: Nav, presentationOuverte: boolean): boolean {
+  if (presentationOuverte || nav.presentation !== undefined) return false;
+  if (nav.espace === 'comprendre' && nav.dossier !== undefined && trouverDossier(nav.dossier) !== undefined) {
+    const lecture = lectureDe(nav);
+    if (lecture !== null && pleinEcran(lecture)) return false;
+  }
+  if (nav.espace === 'outils' && nav.outil !== undefined) return false;
+  return true;
 }
 
 /** Titre d'un écran de la présentation ; au-delà des cinq écrans, celui de la carte de l'objectif. */

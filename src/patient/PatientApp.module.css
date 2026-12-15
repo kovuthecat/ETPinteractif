@@ -2,10 +2,17 @@
   min-height: 100%;
 }
 
-/* Réserve la hauteur de la barre d'onglets fixe (≥ 56 px + bordure) : elle ne masque pas le
-   dernier élément de chaque écran. */
+/* Réserve la hauteur de la barre du bas fixe (≥ 56 px + bordure) : elle ne masque pas le dernier
+   élément de chaque écran. La présentation compte aussi sur ces 64 px pour ses deux boutons fixes
+   (contrat mesuré de P12/S18, `ouverture/rendu.test.tsx`) : elle les garde, barre ou non. */
 .contenu {
   padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* Sans barre (dossier en plein écran, outil ouvert — P16/S1) : la réserve tombe, l'écran descend
+   jusqu'en bas. Le dossier réserve lui-même la place de ses deux boutons fixes (96 px). */
+.sansReserve {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .bandeau {

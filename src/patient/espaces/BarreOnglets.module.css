@@ -19,12 +19,14 @@
   list-style: none;
 }
 
+/* Cinq cases de même largeur : à 360 px, 72 px chacune. */
 .item {
   flex: 1 1 0;
   min-width: 0;
 }
 
-.onglet {
+.onglet,
+.envie {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,7 +34,7 @@
   gap: 2px;
   width: 100%;
   min-height: 56px;
-  padding: 6px 2px;
+  padding: 6px 1px;
   box-sizing: border-box;
   border: 0;
   background: none;
@@ -41,12 +43,14 @@
   cursor: pointer;
 }
 
+/* Les libellés tiennent sur une ligne sans toucher les bords : « Comprendre », le plus long, en
+   gras quand il est actif, fait environ 67 px à 360 px de large (11,9 px de corps). */
 .libelle {
   max-width: 100%;
-  font-size: 13px;
+  font-size: clamp(11.5px, 3.3vw, 13px);
   line-height: 1.2;
   text-align: center;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .actif {
@@ -54,8 +58,26 @@
   font-weight: 700;
 }
 
+/* « Envie », la case centrale : un geste, pas un espace — fond bleu de navigation, texte blanc. */
+.envie {
+  width: calc(100% - 6px);
+  min-height: 48px;
+  margin: 4px 3px;
+  padding: 4px 1px;
+  border-radius: var(--radius);
+  background: var(--color-nav);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-1);
+}
+
 .onglet:focus-visible {
   outline: 3px solid var(--color-nav);
   outline-offset: -3px;
   border-radius: var(--radius-sm);
+}
+
+.envie:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 1px;
 }

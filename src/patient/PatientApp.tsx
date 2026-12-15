@@ -6,7 +6,6 @@ import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
 import LecteurDossier from './dossiers/LecteurDossier';
-import { pleinEcran } from './dossiers/lecture';
 import MesDonnees from './espaces/MesDonnees';
 import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
@@ -25,6 +24,7 @@ import {
   ACCUEIL,
   allerDansDossier,
   allerDansPresentation,
+  barreVisible,
   changerEspace,
   etatOuAccueil,
   lectureDe,
@@ -174,13 +174,13 @@ function PatientApp() {
     else choisirEspace(nav.espace);
   };
 
-  // Dossier ouvert dans Comprendre : sa position de lecture vient de la navigation. Plein écran
-  // pendant les écrans, la proposition et le quiz : la barre des espaces revient à la fin.
+  // Dossier ouvert dans Comprendre : sa position de lecture vient de la navigation.
   const lecture = nav.espace === 'comprendre' ? lectureDe(nav) : null;
   const dossierOuvert = lecture !== null && nav.dossier !== undefined ? trouverDossier(nav.dossier) : undefined;
   /** La présentation, à la première ouverture (porte ouverte) ou rouverte depuis « À propos ». */
   const presentation = presentationOuverte ? 'premiere' : nav.presentation !== undefined ? 'revue' : null;
-  const sansBarre = presentation !== null || (dossierOuvert !== undefined && lecture !== null && pleinEcran(lecture));
+  /** La barre du bas : absente pendant la présentation, un dossier en plein écran, un outil ouvert. */
+  const avecBarre = barreVisible(nav, presentationOuverte);
 
   // La zone de l'accusé est montée sur l'écran d'arrivée dès le retour, vide, puis remplie : son
   // contenu est ainsi annoncé (`role="status"`). Hors d'une saisie, rien n'est monté.
@@ -205,7 +205,7 @@ function PatientApp() {
           Vos données viennent d'une version plus récente de l'application.
         </p>
       )}
-      <main className={styles.contenu}>
+      <main className={avecBarre || presentation !== null ? styles.contenu : `${styles.contenu} ${styles.sansReserve}`}>
         {presentation !== null && (
           <Presentation
             mode={presentation}
@@ -344,7 +344,11 @@ function PatientApp() {
             />
           ))}
       </main>
-      {!sansBarre && <BarreOnglets actif={nav.espace} onChange={choisirEspace} />}
+      {avecBarre && (
+        // « Envie » EMPILE l'écran d'envie sur l'écran courant (on ne change pas d'onglet) : la fin
+        // de l'envie ramène d'où l'on vient (réponse du 2026-12-15).
+        <BarreOnglets actif={nav.espace} onChange={choisirEspace} onEnvie={() => empiler(ouvrirEnvie(nav))} />
+      )}
     </div>
   );
 }

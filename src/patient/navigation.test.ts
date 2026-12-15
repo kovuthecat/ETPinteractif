@@ -3,7 +3,9 @@ import {
   ACCUEIL,
   allerDansDossier,
   allerDansPresentation,
+  barreVisible,
   changerEspace,
+  ESPACES,
   estRacine,
   etatOuAccueil,
   lectureDe,
@@ -844,6 +846,73 @@ describe('mode envie — arrivée par « J\'ai une envie de fumer » (P7/S11)', 
     expect(retourFinEnvie(ACCUEIL)).toBe(0);
     expect(retourFinEnvie({ espace: 'outils', envie: true, idx: 0 })).toBe(0);
     expect(retourFinEnvie({ espace: 'outils', situation: 's1', outil: 'o1', envie: true, idx: 1 })).toBe(0);
+  });
+});
+
+describe('barreVisible — la barre du bas à cinq cases (P16/S1)', () => {
+  it('« Envie » n\'est pas un espace : toujours quatre espaces, et ouvrirEnvie inchangé (on empile)', () => {
+    expect(ESPACES).toEqual(['aujourdhui', 'comprendre', 'outils', 'parcours']);
+    expect(lireEtat({ espace: 'envie', idx: 0 })).toBeNull();
+    expect(ouvrirEnvie(ACCUEIL)).toEqual({ espace: 'outils', envie: true, idx: 1 });
+    expect(ouvrirEnvie({ espace: 'parcours', carnet: true, idx: 2 })).toEqual({ espace: 'outils', envie: true, idx: 3 });
+  });
+
+  it('montrée à la racine de chaque espace', () => {
+    for (const espace of ESPACES) expect(barreVisible(racine(espace), false)).toBe(true);
+  });
+
+  it('cachée pendant la présentation : première ouverture (quel que soit l\'écran) ou rouverte', () => {
+    expect(barreVisible(ACCUEIL, true)).toBe(false);
+    expect(barreVisible(racine('parcours'), true)).toBe(false);
+    expect(barreVisible(allerDansPresentation(racine('parcours'), 0), false)).toBe(false);
+    expect(barreVisible(allerDansPresentation(racine('parcours'), 3), false)).toBe(false);
+  });
+
+  it('cachée pendant un dossier en plein écran, montrée sur sa fin', () => {
+    const e0 = ouvrirDossier(racine('comprendre'), ESSAI.id);
+    expect(barreVisible(e0, false)).toBe(false);
+    expect(barreVisible(allerDansDossier(e0, { phase: 'proposition', ecran: 0 }), false)).toBe(false);
+    expect(barreVisible(allerDansDossier(e0, { phase: 'quiz', ecran: 0 }), false)).toBe(false);
+    expect(barreVisible(allerDansDossier(e0, { phase: 'fin', ecran: 0 }), false)).toBe(true);
+  });
+
+  it('cachée quand un outil est ouvert : avec ou sans situation, avec ou sans mode envie', () => {
+    const outils = racine('outils');
+    expect(barreVisible(ouvrirOutil(ACCUEIL, 'o1'), false)).toBe(false);
+    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(outils, { situation: 's1' }), { outil: 'o1' }), false)).toBe(false);
+    const envie = ouvrirEnvie(ACCUEIL);
+    expect(barreVisible(ouvrirSousEcran(envie, { outil: 'o1' }), false)).toBe(false);
+    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(envie, { situation: 's1' }), { outil: 'o1' }), false)).toBe(false);
+  });
+
+  it('montrée sur les écrans de Mes outils sans outil ouvert : situation, mode envie, motivations', () => {
+    expect(barreVisible(ouvrirSousEcran(racine('outils'), { situation: 's1' }), false)).toBe(true);
+    expect(barreVisible(ouvrirEnvie(ACCUEIL), false)).toBe(true);
+    expect(barreVisible(ouvrirSousEcran(ouvrirEnvie(ACCUEIL), { situation: 's1' }), false)).toBe(true);
+    expect(barreVisible(ouvrirSousEcran(racine('outils'), { motivations: true }), false)).toBe(true);
+  });
+
+  it('montrée sur les sous-écrans de Mon parcours et de Comprendre', () => {
+    const parcours = racine('parcours');
+    for (const sous of [
+      { profil: true },
+      { donnees: true },
+      { test: 'cds' as const },
+      { monObjectif: true },
+      { victoires: true },
+      { compagnon: true },
+      { carnet: true },
+      { noter: true },
+    ]) {
+      expect(barreVisible(ouvrirSousEcran(parcours, sous), false)).toBe(true);
+    }
+    expect(barreVisible(ouvrirComprendre(ACCUEIL, { liste: 'fiches' }), false)).toBe(true);
+  });
+
+  it('un outil ouvert hors de Mes outils n\'existe pas : un champ « outil » dans un autre espace est écarté', () => {
+    const lu = lireEtat({ espace: 'parcours', outil: 'o1', idx: 1 });
+    expect(lu).not.toBeNull();
+    expect(barreVisible(lu!, false)).toBe(true);
   });
 });
 
