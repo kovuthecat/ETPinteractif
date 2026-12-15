@@ -40,8 +40,8 @@ describe('choisirExercice — ce que lance « Envie » (P16/S7, T1)', () => {
     expect(choisirExercice([VAGUE, BOUGER], sansVague)).toBe(BOUGER);
   });
 
-  it('les sept lancés d\'office sont tous choisis à leur tour, chacun seul en favori', () => {
-    expect(LANCES_D_OFFICE).toHaveLength(7);
+  it('les huit lancés d\'office (« Mes raisons » compris, P17/S7) sont tous choisis à leur tour, chacun seul en favori', () => {
+    expect(LANCES_D_OFFICE).toHaveLength(8);
     for (const id of LANCES_D_OFFICE) {
       expect(OUTILS.some((o) => o.id === id), id).toBe(true);
       expect(choisirExercice([id], OUTILS), id).toBe(id);
@@ -53,7 +53,8 @@ describe('choisirExercice — ce que lance « Envie » (P16/S7, T1)', () => {
 describe('autresExercices — « Autre chose ? » (P16/S7, T1)', () => {
   const ids = (outils: readonly { id: string }[]) => outils.map((o) => o.id);
 
-  it('sans favori : les six autres lancés d\'office, dans leur ordre, sans celui en cours', () => {
+  it('sans favori : les sept autres lancés d\'office, dans leur ordre, sans celui en cours (« Mes raisons » en tête)', () => {
+    expect(autresExercices(RESPIRER, [], OUTILS)[0].id).toBe('outil-mes-raisons');
     expect(ids(autresExercices(RESPIRER, [], OUTILS))).toEqual(LANCES_D_OFFICE.filter((id) => id !== RESPIRER));
   });
 
@@ -63,7 +64,7 @@ describe('autresExercices — « Autre chose ? » (P16/S7, T1)', () => {
     expect(autres).not.toContain(JOURNAL);
     expect(autres).not.toContain(RESPIRER);
     expect(new Set(autres).size).toBe(autres.length);
-    expect(autres).toHaveLength(6);
+    expect(autres).toHaveLength(7);
   });
 
   it('un favori en cours n\'est pas reproposé ; Respirer revient parmi les autres', () => {

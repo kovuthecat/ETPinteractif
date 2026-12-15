@@ -260,15 +260,16 @@ describe('T2 (P16/S7) — Respirer lancé par « Envie » : l\'échelle et « Au
     expect(texte(html)).not.toMatch(/\bPasser\b(?! en)/);
   });
 
-  it('« Autre chose ? » : les six autres exercices lancés d\'office, favoris en tête et marqués d\'une étoile', () => {
+  it('« Autre chose ? » : les sept autres exercices lancés d\'office (« Mes raisons » compris, P17/S7), favoris en tête et marqués d\'une étoile', () => {
     simulerStockage({ 'etp.patient.favoris': ['outil-journal', 'outil-jouer'] });
     const html = situations({ envie: true, outil: 'outil-respiration' });
     const bloc = html.slice(html.indexOf(AUTRE_CHOSE));
     const pastilles = [...bloc.matchAll(/<button type="button" class="[^"]*_puceExercice_[^"]*">([^<]+)/g)].map((m) =>
       m[1].replace(/&#x27;/g, "'"),
     );
-    expect(pastilles).toHaveLength(6);
+    expect(pastilles).toHaveLength(7);
     expect(pastilles[0]).toBe('Jouer');
+    expect(pastilles[1]).toBe('Mes raisons');
     expect(pastilles).not.toContain('Respirer pour redescendre');
     expect(pastilles).not.toContain("Une semaine d'observation"); // un favori où l'on écrit n'y est jamais
     expect(texte(bloc)).toContain('Jouer , en favori');

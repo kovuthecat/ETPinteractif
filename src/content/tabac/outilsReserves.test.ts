@@ -45,8 +45,8 @@ describe('outilsDeConsultation', () => {
 });
 
 describe('état des données réelles', () => {
-  it('OUTILS contient exactement deux outils réservés à l\'app : « Jouer » (P13/S6) et « Regarder » (P15/S8)', () => {
-    const reserves = ['outil-jouer', 'outil-regarder'];
+  it('OUTILS contient exactement trois outils réservés à l\'app : « Jouer » (P13/S6), « Regarder » (P15/S8) et « Mes raisons » (P17/S7)', () => {
+    const reserves = ['outil-jouer', 'outil-regarder', 'outil-mes-raisons'];
     expect(OUTILS.filter((o) => o.reserveApp).map((o) => o.id)).toEqual(reserves);
     // La consultation lit tous les autres, dans leur ordre ; la fiche imprimée part de cette liste.
     expect(outilsDeConsultation(OUTILS).map((o) => o.id)).toEqual(
@@ -54,7 +54,7 @@ describe('état des données réelles', () => {
     );
   });
 
-  it.each(['outil-jouer', 'outil-regarder'])(
+  it.each(['outil-jouer', 'outil-regarder', 'outil-mes-raisons'])(
     'tout outil partagé porte un niveau de preuve ; %s n\'en porte aucun (arbitrage n° 1, d)',
     (id) => {
       for (const outil of OUTILS.filter((o) => !o.reserveApp)) {
@@ -66,7 +66,7 @@ describe('état des données réelles', () => {
     },
   );
 
-  it.each(['outil-jouer', 'outil-regarder'])(
+  it.each(['outil-jouer', 'outil-regarder', 'outil-mes-raisons'])(
     '%s : transverse, sans situation ni pilier, sans entrée au registre partagé',
     (id) => {
       const reserve = OUTILS.find((o) => o.id === id)!;

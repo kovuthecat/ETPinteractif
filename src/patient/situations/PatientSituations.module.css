@@ -275,7 +275,24 @@
   }
 }
 
-/* --- Entrée « Mes motivations » (racine de Mes outils) --- */
+/* --- Entrées « Mes motivations » et « Je dépasse mes craintes » (racine de Mes outils, P17/S7 :
+   côte à côte, maquette P17/S4 planche 6 (a)) --- */
+
+.entreesModules {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.entreesModules .entreeMotivations {
+  padding: 12px 14px;
+}
+
+.entreesModules .entreeTitre {
+  font-size: 16px;
+}
+
 
 .entreeMotivations {
   display: flex;

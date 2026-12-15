@@ -6,8 +6,9 @@
  * l'ordre de `etp.patient.favoris` : le plus anciennement marqué en premier) et les outils que l'app
  * connaît ; elles ne lisent ni n'écrivent rien.
  *
- * Seuls les sept outils « lancés d'office » (`LANCES_D_OFFICE`, `tempsOutils.ts`) peuvent partir seuls :
- * un favori où l'on écrit, où l'on choisit ou où l'on lit n'est jamais lancé à la place de la personne.
+ * Seuls les huit outils « lancés d'office » (`LANCES_D_OFFICE`, `tempsOutils.ts`) peuvent partir seuls :
+ * un favori où l'on écrit, où l'on choisit ou où l'on lit n'est jamais lancé à la place de la personne
+ * — sauf « Mes raisons » (P17/S7), ses propres raisons à relire, que Thibault a voulu lançable.
  */
 import { LANCES_D_OFFICE, lanceDoffice } from './tempsOutils';
 
