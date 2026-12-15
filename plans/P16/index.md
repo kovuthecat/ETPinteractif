@@ -65,7 +65,7 @@ seules les sept phrases des situations sont validées (ta réponse du 2026-12-15
 <!-- Statut : [ ] à faire · [x] fait, revue sans bloquant · [x]! fait, revue à bloquant non trié -->
 
 ## Ordonnancement
-- **Vague 1 — validation-humaine** : S1 · S2 · S3 (aucune dépendance, fichiers disjoints).
+- **Vague 1 — validation-humaine · validée** : S1 · S2 · S3 (aucune dépendance, fichiers disjoints).
   *Pourquoi maintenant* : ce sont les trois choses qui n'attendent aucune de tes réponses de contenu ; la barre et le plein écran fixent le cadre dans lequel tout le reste se pose, et le texte des bulles doit être relu avant que Respirer soit touché.
   - **S1** — La barre du bas passe à cinq cases : « Envie » au centre, en bleu, « Outils » et « Parcours » en libellés courts. Aujourd'hui s'ouvre sur le chemin de pierres avec la date, montre une seule carte (celle du moment), puis « Noter une cigarette » et une ligne « Ensuite » qui déplie le reste ; « J'ai une envie de fumer » et le compagnon en tête n'y sont plus. « Envie » ouvre encore l'ancien écran d'envie, jusqu'à la vague 3.
   - **S2** — Un outil ouvert prend tout l'écran, sans barre du bas : on sort par « ‹ ». « J'ai terminé » est une petite pastille en bas, qui devient un bouton plein à la fin de l'exercice pour Regarder, les 4D, Bouger et Surfer (Respirer suit à la vague 3) ; pour les onze autres outils, il reste discret.
