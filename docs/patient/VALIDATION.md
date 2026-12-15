@@ -4,6 +4,16 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P17 — Mes motivations et Je dépasse mes craintes, branchés (S7, 2026-12-15)
+
+À juger **au téléphone, à 360 × 640** : aucune session n'a eu de navigateur. Choix de maquette appliqués : `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md` (« Choix de maquette ») ; détail : bilan de `plans/P17/S7.md`.
+
+- [ ] **Pour bien commencer, à quatre et cinq pas** — la carte d'Aujourd'hui et sa ligne dans Mon parcours, avec « Écrire mes raisons » (4e) et « Répondre à ce qui m'inquiète » (5e, « je prépare » et « je diminue ») : la carte reste-t-elle lisible, « Quelques premiers pas… » sonne-t-il juste ?
+- [ ] **« Mes raisons » à l'envie** — en favori, « Envie » l'ouvre : trois raisons en tête avec leurs mots, les autres dessous, en entier ; tient-elle dans l'écran, se lit-elle d'un coup d'œil au moment de l'envie ? Sans favori, en tête de « Autre chose ? » après Respirer : bon endroit ? Sans raison notée : la ligne « Noter mes raisons » seule suffit-elle ? Pas d'image sur sa carte d'outil (aucune illustration) : manque-t-elle ? Elle figure aussi dans « Maintenant » de chaque situation : gênant ?
+- [ ] **Mes outils, les deux entrées côte à côte** — « Mes motivations » et « Je dépasse mes craintes » à 360 px : les deux titres tiennent-ils sans écraser leur phrase ?
+- [ ] **Les deux modules en vrai** — parcours des motivations en trois temps, puis « Je dépasse mes craintes » (choix, Mes craintes, une crainte ouverte, la sienne écrite) ; depuis une crainte, un renvoi vers un outil ou un dossier puis retour : on revient à l'introduction du module, pas à la crainte quittée — acceptable ?
+- [ ] **Mots à revalider** (`// à revalider (Thibault)`) : l'accroche (« Ce qui compte pour vous, avec vos mots, à relire au moment d'une envie. »), le principe, la proposition et la consigne de « Mes raisons » (`src/content/tabac/outils.ts`) ; « Ce qu'on sait, ce qui aide. » sous « Je dépasse mes craintes ».
+
 ## P16 — la refonte de l'enveloppe, vue d'ensemble (passe S9, 2026-12-15)
 
 À juger **au téléphone, à 360 × 640** : aucune session du plan n'a eu de navigateur, rien n'a été vu à l'écran. Ce bloc garde ce que les quatre arrêts n'ont pas tranché (les jugements des sessions S2, S4, S5 et S6 n'avaient pas été reportés ici), puis les mots à revalider, puis ce qui ne se juge que sur l'appareil. Les blocs « P16/S1 », « P16/S7 » et « P16/S8 » ci-dessous gardent les leurs. Décision : `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`.
