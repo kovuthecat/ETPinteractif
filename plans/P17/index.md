@@ -87,7 +87,7 @@ elle perd sa mise en avant et ne la reprend pas d'elle-même.
     raisons » ; « Modifier » ramène à l'écran d'aujourd'hui. Ce qui était déjà noté se retrouve.
     La carte existe, mais n'est pas encore montrée à l'envie.
   - **S6** — Le module des craintes existe, testé, mais n'est encore ouvert par aucun écran.
-- **Vague 5 — validation-humaine** : S7 (après S5, S6).
+- **Vague 5 — validation-humaine** : S7 (après S5, S6) · validée.
   *Pourquoi maintenant* : c'est le premier moment où les deux modules existent ; tu juges l'ensemble
   sur ton téléphone.
   - **S7** — Les premiers pas passent à cinq (quatre pour « J'ai arrêté ») ; un toucher ouvre le
