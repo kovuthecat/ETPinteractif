@@ -44,16 +44,30 @@ export function terminerPlusTard(): FinPresentation {
   return 'plus-tard';
 }
 
-/** Esquisses de la maquette (`design/maquettes/premier-lancement.html`), en aplats doux ; décoratives. */
+/**
+ * Esquisses de la maquette (`design/maquettes/premier-lancement.html`), en aplats doux ; décoratives.
+ * `p-app` reprend le logo de l'app (`public/patient/icons/icone.svg`, sans son fond).
+ */
 function Esquisse({ id }: { id: IllustrationPresentation }) {
   const commun = { className: styles.esquisse, 'aria-hidden': true, focusable: false } as const;
   switch (id) {
     case 'p-app':
       return (
-        <svg viewBox="0 0 320 120" {...commun}>
-          <circle cx="118" cy="62" r="34" fill="oklch(48% 0.08 230 / 0.16)" />
-          <circle cx="190" cy="56" r="26" fill="oklch(58% 0.09 145 / 0.22)" />
-          <path d="M146 92 h34 a9 9 0 0 0 0 -18 h-13 l7 -15 a6 6 0 0 0 -10 -5 l-18 21 Z" fill="oklch(87% 0.05 10)" />
+        <svg viewBox="110 80 290 340" {...commun}>
+          <ellipse cx="256" cy="404" rx="128" ry="11" fill="#e6dccf" />
+          <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 385 327.6 402 253.6 402C186.2 402 128 385 128 364Z" fill="#2f5872" />
+          <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 371.3 327.6 377.3 253.6 377.3C186.2 377.3 128 371.3 128 364Z" fill="#3b6c8c" />
+          <g transform="rotate(-4 264 290)">
+            <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 305.5 315 318 266.4 318C211.2 318 170 305.5 170 290Z" fill="#bf8f2c" />
+            <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 295.4 315 299.8 266.4 299.8C211.2 299.8 170 295.4 170 290Z" fill="#dba73f" />
+          </g>
+          <path d="M252 204C249 176 259 158.5 256 134" fill="none" stroke="#2f5e3a" strokeWidth="14" strokeLinecap="round" />
+          <path d="M254 146Q218 86 168 100Q196 154 254 146Z" fill="#2f5e3a" />
+          <path d="M258 138Q296 74 348 90Q318 146 258 138Z" fill="#5f9a68" />
+          <g transform="rotate(5 250 228)">
+            <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 240.2 286 250 248.4 250C215.3 250 186 240.2 186 228Z" fill="#76a0b8" />
+            <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 232.3 286 235.7 248.4 235.7C215.3 235.7 186 232.3 186 228Z" fill="#8fb8cf" />
+          </g>
         </svg>
       );
     case 'p-espaces':
