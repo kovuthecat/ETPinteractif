@@ -19,19 +19,23 @@ interface EchelleEnvieProps {
   valeur: number | null;
   /** Une case touchée ; la case déjà choisie, touchée de nouveau, rend `null`. */
   onChoisir: (valeur: number | null) => void;
+  /** La question posée au-dessus des cases ; absente : « Votre envie, là ? (si vous voulez) ». */
+  question?: string;
 }
 
 /**
- * L'échelle « avant », facultative : onze cases de 0 à 10, aucune choisie à l'ouverture, pas de bouton
- * « Passer ». Elle reste modifiable tant que l'exercice est ouvert. Aucune couleur ne dit le sens du
- * chiffre (`L3-tenir-ajouts.md` §J) : la case choisie est marquée au trait.
+ * L'échelle de l'envie, facultative : onze cases de 0 à 10, aucune choisie à l'ouverture, pas de bouton
+ * « Passer ». Elle sert deux fois (P18/S5, planche 6) — « avant », sur l'exercice, et « après », à la
+ * fin de l'envie (`FinEnvie`) : la même réglette, pour voir d'un coup d'œil la différence. Elle reste
+ * modifiable tant que l'écran est ouvert. Aucune couleur ne dit le sens du chiffre
+ * (`L3-tenir-ajouts.md` §J) : la case choisie est marquée au trait.
  */
-export function EchelleEnvie({ valeur, onChoisir }: EchelleEnvieProps) {
+export function EchelleEnvie({ valeur, onChoisir, question = QUESTION_ECHELLE }: EchelleEnvieProps) {
   const id = useId();
   return (
     <div className={styles.echelleBloc} role="group" aria-labelledby={id}>
       <p id={id} className={styles.echelleQuestion}>
-        {QUESTION_ECHELLE}
+        {question}
       </p>
       <div className={styles.echelleCases}>
         {VALEURS.map((n) => {

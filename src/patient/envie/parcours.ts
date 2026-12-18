@@ -6,11 +6,12 @@
  * Règles :
  *  - « outil mené au bout » = la personne a appuyé sur « J'ai terminé » ; le retour ne compte pas ;
  *  - hors envie, « J'ai terminé » compte l'outil hors envie (ses points) et ramène à la liste ;
- *  - en mode envie, « J'ai terminé » comme le retour mènent au second curseur, à la question
- *    « vous l'avez laissée passer ? », puis à « Ce que j'ai remarqué ». L'outil terminé dans une
+ *  - en mode envie, « J'ai terminé » comme le retour mènent à la seconde échelle (onze cases, comme au
+ *    début) et à la question « vous l'avez laissée passer ? », puis à « Ce que j'ai remarqué ». L'outil terminé dans une
  *    envie compte comme outil, sans ses points (compris dans ceux de l'envie, `gestes.ts`) ;
- *  - « Oui » ajoute une envie traversée ; « Pas cette fois » n'ajoute ni ne retire rien ;
- *  - les deux chiffres du curseur ne sortent jamais de cet état d'écran (jamais enregistrés).
+ *  - « Oui » ajoute une envie traversée ; « Pas cette fois » n'ajoute ni ne retire rien (la proposition
+ *    de noter la cigarette est une navigation, pas un geste : P18/S5) ;
+ *  - les deux chiffres de l'échelle ne sortent jamais de cet état d'écran (jamais enregistrés).
  *
  * Les compteurs s'écrivent par les fonctions de `progression/gestes.ts` : aucune clé nouvelle.
  */
@@ -45,23 +46,22 @@ export type Geste =
   | { type: 'phrase'; texte: string };
 
 /**
- * `mesure` : second curseur, puis la question de l'envie traversée (sur le même écran) ;
- * `remarque` : la phrase après la réponse, et « Ce que j'ai remarqué » ; `fini` : on sort.
+ * `mesure` : l'échelle d'après (onze cases, facultative) et la question de l'envie traversée, sur le
+ * même écran ; `remarque` : la phrase après la réponse, et « Ce que j'ai remarqué » ; `fini` : on sort.
  */
 export type Etape = 'mesure' | 'remarque' | 'fini';
 
 export interface EtatFin {
   etape: Etape;
   avant: number | null;
-  /** Curseur d'après : `null` tant qu'il n'est pas touché (aucun réglage par défaut). */
+  /** Échelle d'après : `null` tant qu'aucune case n'est touchée (aucun réglage par défaut). */
   apres: number | null;
-  apresPasse: boolean;
   reponse: Reponse | null;
 }
 
 export type ActionFin =
-  | { type: 'regler'; valeur: number }
-  | { type: 'passer' }
+  /** Une case de l'échelle d'après ; `null` : la case choisie est touchée de nouveau, elle se décoche. */
+  | { type: 'regler'; valeur: number | null }
   | { type: 'repondre'; reponse: Reponse }
   | { type: 'garder'; texte: string }
   | { type: 'pas-maintenant' };
@@ -87,16 +87,18 @@ export function sortirOutil(sortie: SortieOutil): Pas {
       etape: sortie.envie ? 'mesure' : 'fini',
       avant: sortie.envie ? echelle(sortie.avant) : null,
       apres: null,
-      apresPasse: false,
       reponse: null,
     },
     gestes,
   };
 }
 
-/** La question « vous l'avez laissée passer ? » vient juste après le curseur, ou à sa place s'il est passé. */
+/**
+ * La question « vous l'avez laissée passer ? » est sur l'écran dès l'arrivée, sous l'échelle : celle-ci
+ * est facultative (onze cases, sans « Passer »), la réponse n'attend donc pas qu'on y ait touché.
+ */
 export function questionVisible(etat: EtatFin): boolean {
-  return etat.etape === 'mesure' && (etat.apres !== null || etat.apresPasse);
+  return etat.etape === 'mesure';
 }
 
 /** « 6 → 3 » si les deux curseurs ont une valeur ; sinon `null` : ni flèche, ni phrase sur l'envie. */
@@ -110,13 +112,12 @@ export function avancer(etat: EtatFin, action: ActionFin): Pas {
   if (etat.etape === 'mesure') {
     switch (action.type) {
       case 'regler': {
+        // `null` : la case se décoche ; une valeur hors échelle est ignorée.
+        if (action.valeur === null) return { etat: { ...etat, apres: null }, gestes: [] };
         const valeur = echelle(action.valeur);
-        return valeur === null ? rien : { etat: { ...etat, apres: valeur, apresPasse: false }, gestes: [] };
+        return valeur === null ? rien : { etat: { ...etat, apres: valeur }, gestes: [] };
       }
-      case 'passer':
-        return { etat: { ...etat, apres: null, apresPasse: true }, gestes: [] };
       case 'repondre':
-        if (!questionVisible(etat)) return rien;
         return {
           etat: { ...etat, etape: 'remarque', reponse: action.reponse },
           gestes: action.reponse === 'oui' ? [{ type: 'envie' }] : [],

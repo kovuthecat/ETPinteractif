@@ -8,9 +8,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OUTILS } from '../../content/tabac/outils';
 import CadreOutil from '../situations/CadreOutil';
-import PatientSituations from '../situations/PatientSituations';
+import PatientSituations, { ListePhrases } from '../situations/PatientSituations';
 import { PHRASES, TITRE_RACINE_OUTILS } from '../situations/phrases';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
+import { CLE_OBJECTIF } from '../objectif/objectif';
 import { CLE_PROGRESSION, lireProgression } from '../progression/gestes';
 import { AutreChose, EchelleEnvie, REVENIR_EXERCICE, RevenirExercice } from './EcranEnvie';
 import FinEnvie from './FinEnvie';
@@ -19,7 +20,9 @@ import {
   AUTRE_CHOSE,
   DIRE_CE_QUI_SE_PASSE,
   J_AI_TERMINE,
+  MON_PLAN_DE_SECOURS,
   NOMMER_QUESTION,
+  NOTER_CETTE_CIGARETTE,
   NOTER_MES_RAISONS,
   PHRASE_ENVIE,
   QUESTION_APRES,
@@ -215,19 +218,23 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
     expect(t).not.toContain('Démarrer');
   });
 
-  function fin(etat: EtatFin): string {
-    return texte(renderToStaticMarkup(createElement(FinEnvie, { depart: etat, onFini: rien })));
+  function finHtml(etat: EtatFin, props: Partial<Parameters<typeof FinEnvie>[0]> = {}): string {
+    return renderToStaticMarkup(createElement(FinEnvie, { depart: etat, onFini: rien, ...props }));
+  }
+  function fin(etat: EtatFin, props: Partial<Parameters<typeof FinEnvie>[0]> = {}): string {
+    return texte(finHtml(etat, props));
   }
   const depart = sortirOutil({ outilId: 'outil-surfer', termine: true, envie: true, avant: 6 }).etat;
 
-  it('au départ : le second curseur, sans valeur ni flèche ni question', () => {
+  it('au départ : l\'échelle d\'après (onze cases, sans valeur ni flèche), et la question déjà là', () => {
     const t = fin(depart);
     expect(t).toContain(QUESTION_APRES);
     expect(t).not.toContain('→');
-    expect(t).not.toContain(QUESTION_TRAVERSEE);
+    // L'échelle est facultative : la question n'attend pas qu'on y ait touché.
+    expect(t).toContain(QUESTION_TRAVERSEE);
   });
 
-  it('les deux curseurs réglés : « 6 → 3 », la phrase unique, puis la question', () => {
+  it('les deux échelles réglées : « 6 → 3 », la phrase unique, puis la question', () => {
     const t = fin(avancer(depart, { type: 'regler', valeur: 3 }).etat);
     expect(t).toContain('6 → 3');
     expect(t).toContain(PHRASE_ENVIE);
@@ -235,26 +242,76 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
     expect(t).toContain('Pas cette fois');
   });
 
-  it('un curseur passé : ni flèche ni phrase sur l\'envie, la question à sa place', () => {
-    const t = fin(avancer(depart, { type: 'passer' }).etat);
-    expect(t).not.toContain(QUESTION_APRES);
+  it('une échelle non touchée : ni flèche ni phrase sur l\'envie, la question reste', () => {
+    const t = fin(depart);
     expect(t).not.toContain('→');
     expect(t).not.toContain(PHRASE_ENVIE);
     expect(t).toContain(QUESTION_TRAVERSEE);
   });
 
   it('« Ce que j\'ai remarqué » : même écran après « Oui » et après « Pas cette fois »', () => {
-    const mesure = avancer(depart, { type: 'passer' }).etat;
-    const apresOui = fin(avancer(mesure, { type: 'repondre', reponse: 'oui' }).etat);
-    const apresNon = fin(avancer(mesure, { type: 'repondre', reponse: 'pas-cette-fois' }).etat);
+    const apresOui = fin(avancer(depart, { type: 'repondre', reponse: 'oui' }).etat);
+    const apresNon = fin(avancer(depart, { type: 'repondre', reponse: 'pas-cette-fois' }).etat);
     for (const t of [apresOui, apresNon]) {
       expect(t).toContain("Ce que j'ai remarqué");
       expect(t).toContain('Garder');
       expect(t).toContain('Pas maintenant');
-      expect(t).not.toMatch(/cigarette/i);
     }
     expect(apresOui).toContain('Chaque fois, vous vous entraînez');
     expect(apresNon).toContain('compte aussi');
+  });
+
+  // -------------------------------------------------------------------------------------------
+  // P18/S5 · T1 — la fin d'une envie : onze cases, et après une cigarette
+  // -------------------------------------------------------------------------------------------
+
+  it('la fin d\'envie rend onze cases (0 à 10), aucune choisie, aucun curseur ni « Passer »', () => {
+    const html = finHtml(depart);
+    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10"/g)];
+    expect(cases.map((c) => Number(c[2]))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(cases.every((c) => c[1] === 'false')).toBe(true);
+    expect(html).not.toContain('type="range"');
+    expect(texte(html)).not.toMatch(/\bPasser\b/);
+    // La même réglette qu'au début : le composant de l'exercice, deux fois, la fin sous sa propre question.
+    expect(html).toContain('echelleCases');
+  });
+
+  it('une case touchée est marquée ; la case est celle de l\'état (jamais enregistrée)', () => {
+    const html = finHtml(avancer(depart, { type: 'regler', valeur: 3 }).etat);
+    expect([...html.matchAll(/aria-pressed="true" aria-label="(\d+) sur 10"/g)].map((c) => c[1])).toEqual(['3']);
+  });
+
+  const pasCetteFois = avancer(depart, { type: 'repondre', reponse: 'pas-cette-fois' }).etat;
+  const apresOui = avancer(depart, { type: 'repondre', reponse: 'oui' }).etat;
+
+  it('après « Pas cette fois » : « Noter cette cigarette » (un bouton), sous la phrase et avant « Ce que j\'ai remarqué »', () => {
+    const t = fin(pasCetteFois, { onNoterCigarette: rien });
+    expect(t).toContain(NOTER_CETTE_CIGARETTE);
+    expect(t.indexOf(NOTER_CETTE_CIGARETTE)).toBeGreaterThan(t.indexOf('compte aussi'));
+    expect(t.indexOf(NOTER_CETTE_CIGARETTE)).toBeLessThan(t.indexOf("Ce que j'ai remarqué"));
+    // Sans plan de secours fourni (objectif autre que « J'ai arrêté »), le lien n'y est pas.
+    expect(t).not.toContain(MON_PLAN_DE_SECOURS);
+    // Les deux propositions restent facultatives : « Ce que j'ai remarqué » est toujours là.
+    expect(t).toContain('Garder');
+  });
+
+  it('après « Oui » : aucune proposition de noter une cigarette, ni de plan de secours', () => {
+    const t = fin(apresOui, { onNoterCigarette: rien, onPlanDeSecours: rien });
+    expect(t).not.toContain(NOTER_CETTE_CIGARETTE);
+    expect(t).not.toContain(MON_PLAN_DE_SECOURS);
+    expect(t).not.toMatch(/cigarette/i);
+  });
+
+  it('avant la réponse (échelle et question) : aucune proposition', () => {
+    const t = fin(depart, { onNoterCigarette: rien, onPlanDeSecours: rien });
+    expect(t).not.toContain(NOTER_CETTE_CIGARETTE);
+    expect(t).not.toContain(MON_PLAN_DE_SECOURS);
+  });
+
+  it('le plan de secours : le lien paraît quand l\'écran le donne (« J\'ai arrêté »), après « Pas cette fois » seulement', () => {
+    const t = fin(pasCetteFois, { onNoterCigarette: rien, onPlanDeSecours: rien });
+    expect(t).toContain(MON_PLAN_DE_SECOURS);
+    expect(t.indexOf(MON_PLAN_DE_SECOURS)).toBeGreaterThan(t.indexOf(NOTER_CETTE_CIGARETTE));
   });
 
   it('les gestes arrivent dans le stockage, sous la seule clé de la progression', () => {
@@ -357,7 +414,13 @@ function trouver<P>(arbre: unknown, type: unknown): P {
  * L'écran rejoué comme une fonction (banc d'essai), état gardé entre deux rendus. `outil` change
  * comme le ferait la navigation (« Autre chose ? » remplace l'entrée), l'écran restant monté.
  */
-function monterEnvie(rappels: { onChangerExercice?: (id: string) => void } = {}) {
+function monterEnvie(
+  rappels: {
+    onChangerExercice?: (id: string) => void;
+    onNoterCigarette?: (moment?: string) => void;
+    onOuvrirPlanDeSecours?: () => void;
+  } = {},
+) {
   const casiers = new Map<number, unknown>();
   let rang = 0;
   const banc: Harnais = {
@@ -377,7 +440,7 @@ function monterEnvie(rappels: { onChangerExercice?: (id: string) => void } = {})
       return casiers.get(k) as { current: unknown };
     },
   };
-  return (outil: string): ReactElement => {
+  return (outil: string | null): ReactElement => {
     rang = 0;
     harnais = banc;
     try {
@@ -394,6 +457,8 @@ function monterEnvie(rappels: { onChangerExercice?: (id: string) => void } = {})
         envie: true,
         onFinEnvie: rien,
         onChangerExercice: rappels.onChangerExercice,
+        onNoterCigarette: rappels.onNoterCigarette,
+        onOuvrirPlanDeSecours: rappels.onOuvrirPlanDeSecours,
       }) as ReactElement;
     } finally {
       harnais = null;
@@ -442,6 +507,94 @@ describe('T2 (P16/S7) — la valeur de l\'échelle arrive à la fin d\'envie, ja
     expect(trouver<PropsEchelle>(apres, EchelleEnvie).valeur).toBe(6);
     trouver<PropsCadre>(apres, CadreOutil).onTerminer();
     expect(trouver<PropsFin>(rendu('outil-bouger'), FinEnvie).depart.avant).toBe(6);
+  });
+
+  /** `FinEnvie` rejouée comme une fonction (banc d'essai, état de départ donné) : l'arbre rendu, sans DOM. */
+  function arbreFin(props: PropsFin): ReactElement {
+    harnais = { useState: (i) => [typeof i === 'function' ? (i as () => unknown)() : i, rien], useRef: (i) => ({ current: i }) };
+    try {
+      return FinEnvie(props) as ReactElement;
+    } finally {
+      harnais = null;
+    }
+  }
+  const PAS_CETTE_FOIS_ETAT = avancer(sortirOutil({ outilId: 'outil-respiration', termine: true, envie: true, avant: 6 }).etat, {
+    type: 'repondre',
+    reponse: 'pas-cette-fois',
+  }).etat;
+  const objectifArrete = { objectif: 'arrete', choisiLe: '2026-12-01', dateArret: '2026-12-01', journeesSansTabac: [], silences: {} };
+  const objectifDiminue = { objectif: 'diminue', choisiLe: '2026-12-01', journeesSansTabac: [], silences: {} };
+
+  it('P18/S5 — la phrase choisie pendant l\'envie arrive à la fin, et « Noter cette cigarette » la passe au carnet', () => {
+    simulerStockage({ [CLE_OBJECTIF]: objectifDiminue });
+    const noter = vi.fn();
+    const rendu = monterEnvie({ onNoterCigarette: noter });
+    // « Dire ce qui se passe » : les sept phrases ; on touche « Je stresse, je suis à cran »…
+    const stress = PHRASES.find((p) => p.phrase === 'Je stresse, je suis à cran')!;
+    trouver<{ onOuvrir: (id: string) => void }>(rendu(null), ListePhrases).onOuvrir(stress.id);
+    // … on revient à l'exercice (« Revenir à mon exercice » : l'écran reste monté), puis l'envie se termine.
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    const finProps = trouver<PropsFin>(rendu('outil-respiration'), FinEnvie);
+    expect(finProps.momentChoisi).toBe('stress');
+    // Après « Pas cette fois », le toucher sur « Noter cette cigarette » appelle le carnet avec ce moment.
+    const bouton = [...elements(arbreFin({ ...finProps, depart: PAS_CETTE_FOIS_ETAT }))].find(
+      (e) => e.type === 'button' && Array.isArray(e.props.children) && e.props.children.includes(NOTER_CETTE_CIGARETTE),
+    );
+    expect(bouton, 'bouton « Noter cette cigarette »').toBeTruthy();
+    (bouton!.props.onClick as () => void)();
+    expect(noter).toHaveBeenCalledTimes(1);
+    expect(noter).toHaveBeenCalledWith('stress');
+  });
+
+  it('P18/S5 — aucune phrase dite pendant l\'envie : « Noter » ouvre le carnet sans moment', () => {
+    simulerStockage({ [CLE_OBJECTIF]: objectifDiminue });
+    const noter = vi.fn();
+    const rendu = monterEnvie({ onNoterCigarette: noter });
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    const finProps = trouver<PropsFin>(rendu('outil-respiration'), FinEnvie);
+    expect(finProps.momentChoisi).toBeUndefined();
+    const bouton = [...elements(arbreFin({ ...finProps, depart: PAS_CETTE_FOIS_ETAT }))].find(
+      (e) => e.type === 'button' && Array.isArray(e.props.children) && e.props.children.includes(NOTER_CETTE_CIGARETTE),
+    );
+    (bouton!.props.onClick as () => void)();
+    expect(noter).toHaveBeenCalledWith(undefined);
+  });
+
+  it('P18/S5 — la dernière phrase touchée dans l\'envie est celle qui compte', () => {
+    simulerStockage({ [CLE_OBJECTIF]: objectifDiminue });
+    const rendu = monterEnvie();
+    const liste = () => trouver<{ onOuvrir: (id: string) => void }>(rendu(null), ListePhrases);
+    liste().onOuvrir('ennui');
+    liste().onOuvrir('plaisir');
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    expect(trouver<PropsFin>(rendu('outil-respiration'), FinEnvie).momentChoisi).toBe('plaisir');
+  });
+
+  it('P18/S5 — « Mon plan de secours » : proposé pour « J\'ai arrêté », absent pour « Je diminue » et sans rappel', () => {
+    for (const [objectif, attendu] of [
+      [objectifArrete, true],
+      [objectifDiminue, false],
+    ] as const) {
+      simulerStockage({ [CLE_OBJECTIF]: objectif });
+      const plan = vi.fn();
+      const rendu = monterEnvie({ onNoterCigarette: rien, onOuvrirPlanDeSecours: plan });
+      trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+      const finProps = trouver<PropsFin>(rendu('outil-respiration'), FinEnvie);
+      expect(finProps.onPlanDeSecours !== undefined, objectif.objectif).toBe(attendu);
+      const t = texte(renderToStaticMarkup(createElement(FinEnvie, { ...finProps, depart: PAS_CETTE_FOIS_ETAT })));
+      expect(t.includes(MON_PLAN_DE_SECOURS), objectif.objectif).toBe(attendu);
+      // Dans les deux cas, noter la cigarette reste proposé.
+      expect(t).toContain(NOTER_CETTE_CIGARETTE);
+      if (attendu) {
+        finProps.onPlanDeSecours!();
+        expect(plan).toHaveBeenCalledTimes(1);
+      }
+    }
+    // « J'ai arrêté », mais l'écran n'a nulle part où mener : pas de lien.
+    simulerStockage({ [CLE_OBJECTIF]: objectifArrete });
+    const sansRappel = monterEnvie();
+    trouver<PropsCadre>(sansRappel('outil-respiration'), CadreOutil).onTerminer();
+    expect(trouver<PropsFin>(sansRappel('outil-respiration'), FinEnvie).onPlanDeSecours).toBeUndefined();
   });
 
   it('une case touchée de nouveau se décoche : l\'échelle revient à « pas touchée »', () => {

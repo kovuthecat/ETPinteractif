@@ -21,9 +21,6 @@ export const NOTER_MES_RAISONS = 'Noter mes raisons';
 // --- §J point 1 : le curseur avant ----------------------------------------------------------
 
 export const QUESTION_AVANT = 'Votre envie, en ce moment ?';
-export const BORNE_MIN = "0 · pas d'envie";
-export const BORNE_MAX = '10 · très forte';
-export const PASSER = 'Passer';
 
 // --- Compléments du 2026-12-11 : la sortie d'un outil ----------------------------------------
 
@@ -82,6 +79,13 @@ export const DIRE_CE_QUI_SE_PASSE = 'Dire ce qui se passe';
 // à revalider (Thibault) : ce que le lecteur d'écran entend après le nom d'un exercice en favori (★).
 export const EN_FAVORI = 'en favori';
 
+// --- P18/S5 : après « Pas cette fois » (mots de la maquette, planche 6) -----------------------
+
+// à revalider (Thibault) : le bouton qui ouvre « Noter une cigarette », carnet pré-rempli (le « + » est dessiné).
+export const NOTER_CETTE_CIGARETTE = 'Noter cette cigarette dans mon carnet';
+// à revalider (Thibault) : le lien vers le plan de secours, pour « J'ai arrêté » seulement (le « › » est dessiné).
+export const MON_PLAN_DE_SECOURS = 'Mon plan de secours';
+
 /**
  * Exports qui ne viennent pas du doc d'autorité : à revalider (Thibault). Le test vérifie que
  * tous les autres textes figurent mot pour mot dans `L3-tenir-ajouts.md`.
@@ -95,4 +99,6 @@ export const TEXTES_A_REVALIDER: readonly string[] = [
   'AUTRE_CHOSE',
   'DIRE_CE_QUI_SE_PASSE',
   'EN_FAVORI',
+  'NOTER_CETTE_CIGARETTE',
+  'MON_PLAN_DE_SECOURS',
 ];

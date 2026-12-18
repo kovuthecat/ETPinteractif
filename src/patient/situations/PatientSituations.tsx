@@ -109,6 +109,17 @@ interface PatientSituationsProps {
    * envie : retour à l'exercice laissé. Absent (hors envie, ou rien à retrouver) : pas de bouton.
    */
   onRevenirExercice?: () => void;
+  /**
+   * Fin d'une envie, après « Pas cette fois » (P18/S5, planche 6) : « Noter cette cigarette dans mon
+   * carnet ». L'écran passe le moment dit pendant l'envie (l'identifiant de la phrase choisie), s'il y en
+   * a un ; l'appelant ferme l'envie et ouvre « Noter une cigarette » avec cette pastille touchée.
+   */
+  onNoterCigarette?: (moment?: string) => void;
+  /**
+   * Fin d'une envie, après « Pas cette fois » (P18/S5) : « Mon plan de secours › », proposé seulement à
+   * qui a choisi « J'ai arrêté ». L'appelant ferme l'envie et ouvre le plan de secours (`OUTIL_ECART`).
+   */
+  onOuvrirPlanDeSecours?: () => void;
 }
 
 /** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
@@ -465,6 +476,8 @@ export default function PatientSituations({
   onChangerExercice,
   onDireCeQuiSePasse,
   onRevenirExercice,
+  onNoterCigarette,
+  onOuvrirPlanDeSecours,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -519,6 +532,10 @@ export default function PatientSituations({
     onOpenOutil(id);
   };
   const ouvrirPhrase = (id: string) => {
+    // Pendant une envie, la phrase touchée dit ce qui se passe : elle est gardée le temps de l'envie
+    // (« Revenir à mon exercice » ne l'efface pas) pour pré-toucher le moment du carnet à la fin (P18/S5).
+    // Dernière phrase touchée = celle qui compte. Hors envie, rien n'est gardé.
+    if (envie) setMomentChoisi(id);
     setAccuse(null);
     // Une autre phrase repart de « Tout » et de ses cartes de tête : les choix faits sur la précédente
     // ne la suivent pas.
@@ -540,6 +557,10 @@ export default function PatientSituations({
   // Fin d'une envie en cours (après la sortie d'un outil ouvert en mode envie), et mot nommé
   // avant « Surfer sur l'envie » : en mémoire le temps de l'écran, jamais enregistrés.
   const [fin, setFin] = useState<EtatFin | null>(null);
+  // La phrase choisie pendant l'envie (identifiant de `PHRASES`), ou `null` : elle suit l'envie jusqu'à sa
+  // fin, où « Noter cette cigarette » la passe au carnet (P18/S5). Même durée de vie que `avant` : l'écran
+  // reste monté d'une entrée à l'autre de l'envie ; jamais enregistrée.
+  const [momentChoisi, setMomentChoisi] = useState<string | null>(null);
   const [nomme, setNomme] = useState<{ outil: string; mot: string | null } | null>(null);
   // « Jouer » (P13/S6) : le jeu ouvert, ou `null` pour l'écran de choix. Tenu ici parce que la barre
   // du cadre porte « Retour », qui ramène d'un jeu à l'écran de choix (Forme arrêtée, planche 1).
@@ -616,6 +637,10 @@ export default function PatientSituations({
             setFin(null);
             onFinEnvie?.();
           }}
+          momentChoisi={momentChoisi ?? undefined}
+          onNoterCigarette={onNoterCigarette}
+          // « Mon plan de secours › » pour « J'ai arrêté » seulement (planche 6).
+          onPlanDeSecours={objectif.objectif === 'arrete' && onOuvrirPlanDeSecours ? onOuvrirPlanDeSecours : undefined}
         />
       </div>
     );

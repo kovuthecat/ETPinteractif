@@ -1,58 +1,9 @@
-import { useId, useState } from 'react';
-import { BORNE_MAX, BORNE_MIN, PASSER, UNE_AUTRE_RAISON, VOUS_AVEZ_NOTE } from './textes';
+import { useState } from 'react';
+import { UNE_AUTRE_RAISON, VOUS_AVEZ_NOTE } from './textes';
 import styles from './envie.module.css';
 
-interface CurseurEnvieProps {
-  question: string;
-  /** `null` tant que la personne n'a pas touché le curseur : aucun chiffre, aucun bouton affiché. */
-  valeur: number | null;
-  onChange: (valeur: number) => void;
-  onPasser: () => void;
-}
-
-/**
- * Curseur de l'envie, de 0 à 10, bornes écrites, **sans réglage par défaut**
- * (`L3-tenir-ajouts.md` §J). Un `<input type="range">` a toujours une valeur : tant que la
- * personne n'a pas touché, son bouton est masqué et aucun chiffre ne s'affiche. Un appui sur la
- * piste à l'endroit exact de la valeur interne ne déclenche pas `change` : le clic la prend
- * alors comme réponse.
- */
-export function CurseurEnvie({ question, valeur, onChange, onPasser }: CurseurEnvieProps) {
-  const id = useId();
-  return (
-    <div className={`${styles.curseurBloc} card`}>
-      <p id={id} className={styles.question}>
-        {question}
-      </p>
-      <div className={styles.echelle}>
-        <input
-          type="range"
-          min={0}
-          max={10}
-          step={1}
-          className={`${styles.curseur}${valeur === null ? ` ${styles.curseurVide}` : ''}`}
-          value={valeur ?? 5}
-          aria-labelledby={id}
-          aria-valuetext={valeur === null ? 'pas encore réglé' : `${valeur} sur 10`}
-          onChange={(e) => onChange(Number(e.target.value))}
-          onClick={(e) => {
-            if (valeur === null) onChange(Number(e.currentTarget.value));
-          }}
-        />
-        <p className={styles.valeur} aria-hidden="true">
-          {valeur ?? ''}
-        </p>
-      </div>
-      <div className={styles.bornes} aria-hidden="true">
-        <span>{BORNE_MIN}</span>
-        <span>{BORNE_MAX}</span>
-      </div>
-      <button type="button" className={styles.lien} onClick={onPasser}>
-        {PASSER}
-      </button>
-    </div>
-  );
-}
+// Le curseur « Et maintenant ? » de la fin d'envie n'est plus ici (P18/S5, planche 6) : l'envie se mesure
+// avec les onze cases, au début et à la fin — `EchelleEnvie` (`EcranEnvie.tsx`), le même composant.
 
 interface EnteteEnvieProps {
   /** Raisons notées dans Mes motivations, dans l'ordre de la liste (lecture seule). */

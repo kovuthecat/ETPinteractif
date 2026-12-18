@@ -53,20 +53,29 @@ describe('hors envie : seul « J\'ai terminé » compte', () => {
   });
 });
 
-describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqué', () => {
-  it('après « J\'ai terminé » comme après le retour, le parcours commence au second curseur', () => {
-    expect(sortirOutil(ENVIE_TERMINEE).etat).toEqual({ etape: 'mesure', avant: 6, apres: null, apresPasse: false, reponse: null });
+describe('en mode envie : seconde échelle, envie traversée, ce que j\'ai remarqué', () => {
+  it('après « J\'ai terminé » comme après le retour, le parcours commence à la seconde échelle', () => {
+    expect(sortirOutil(ENVIE_TERMINEE).etat).toEqual({ etape: 'mesure', avant: 6, apres: null, reponse: null });
     expect(sortirOutil(ENVIE_RETOUR).etat.etape).toBe('mesure');
   });
 
-  it('le second curseur n\'a aucune valeur au départ, et la question attend qu\'il soit réglé ou passé', () => {
+  it('l\'échelle d\'après n\'a aucune valeur au départ ; la question est là d\'emblée (l\'échelle est facultative)', () => {
     const { etat } = sortirOutil(ENVIE_TERMINEE);
     expect(etat.apres).toBeNull();
-    expect(questionVisible(etat)).toBe(false);
-    // Répondre avant d'avoir réglé ou passé le curseur ne fait rien.
-    expect(avancer(etat, { type: 'repondre', reponse: 'oui' })).toEqual({ etat, gestes: [] });
+    expect(questionVisible(etat)).toBe(true);
+    // Répondre sans avoir touché l'échelle est possible : la réponse ouvre « Ce que j'ai remarqué ».
+    expect(avancer(etat, { type: 'repondre', reponse: 'oui' }).etat.etape).toBe('remarque');
     expect(questionVisible(avancer(etat, { type: 'regler', valeur: 3 }).etat)).toBe(true);
-    expect(questionVisible(avancer(etat, { type: 'passer' }).etat)).toBe(true);
+    // Une fois la réponse donnée, la question n'est plus à l'écran.
+    expect(questionVisible(avancer(etat, { type: 'repondre', reponse: 'oui' }).etat)).toBe(false);
+  });
+
+  it('une case touchée de nouveau se décoche : l\'échelle revient à « pas touchée »', () => {
+    const { etat } = sortirOutil(ENVIE_TERMINEE);
+    const touchee = avancer(etat, { type: 'regler', valeur: 3 }).etat;
+    expect(touchee.apres).toBe(3);
+    expect(avancer(touchee, { type: 'regler', valeur: null }).etat.apres).toBeNull();
+    expect(fleche(avancer(touchee, { type: 'regler', valeur: null }).etat)).toBeNull();
   });
 
   it('les deux chiffres s\'affichent « 6 → 3 », quel que soit le sens', () => {
@@ -77,9 +86,8 @@ describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqu
     expect(fleche(avancer(etat, { type: 'regler', valeur: 0 }).etat)).toBe('6 → 0');
   });
 
-  it('un curseur passé supprime la flèche (celui d\'avant comme celui d\'après)', () => {
-    const apresPasse = avancer(sortirOutil(ENVIE_TERMINEE).etat, { type: 'passer' }).etat;
-    expect(fleche(apresPasse)).toBeNull();
+  it('une échelle non touchée supprime la flèche (celle d\'avant comme celle d\'après)', () => {
+    expect(fleche(sortirOutil(ENVIE_TERMINEE).etat)).toBeNull();
     const avantPasse = sortirOutil({ ...ENVIE_TERMINEE, avant: null }).etat;
     expect(fleche(avancer(avantPasse, { type: 'regler', valeur: 3 }).etat)).toBeNull();
   });
@@ -105,14 +113,14 @@ describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqu
 
   it('« Pas cette fois » n\'ajoute ni ne retire rien', () => {
     const depart = appliquerGestes(etatVide(), [{ type: 'envie' }, { type: 'envie' }], JOUR, DATE);
-    const r = rejouer(ENVIE_RETOUR, [{ type: 'passer' }, { type: 'repondre', reponse: 'pas-cette-fois' }, { type: 'pas-maintenant' }], depart);
+    const r = rejouer(ENVIE_RETOUR, [{ type: 'repondre', reponse: 'pas-cette-fois' }, { type: 'pas-maintenant' }], depart);
     expect(r.gestes).toEqual([]);
     expect(r.prog).toEqual(depart);
     expect(r.points).toBe(0);
   });
 
   it('« Pas cette fois » après « J\'ai terminé » : seul l\'outil essayé compte', () => {
-    const r = rejouer(ENVIE_TERMINEE, [{ type: 'passer' }, { type: 'repondre', reponse: 'pas-cette-fois' }, { type: 'pas-maintenant' }]);
+    const r = rejouer(ENVIE_TERMINEE, [{ type: 'repondre', reponse: 'pas-cette-fois' }, { type: 'pas-maintenant' }]);
     expect(r.prog.enviesTraversees).toBe(0);
     expect(r.prog.outils).toEqual({ 'outil-surfer': 1 });
     expect(r.points).toBe(0);
@@ -125,7 +133,6 @@ describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqu
       expect(avantGarde.etat.reponse).toBe(reponse);
     }
     const r = rejouer(ENVIE_RETOUR, [
-      { type: 'passer' },
       { type: 'repondre', reponse: 'pas-cette-fois' },
       { type: 'garder', texte: "  Ce qui m'a aidé(e) : sortir marcher  " },
     ]);
@@ -136,7 +143,7 @@ describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqu
 
   it('« Pas maintenant », ou « Garder » sans texte : rien n\'est enregistré', () => {
     for (const fin of [{ type: 'pas-maintenant' }, { type: 'garder', texte: '   ' }] as const) {
-      const r = rejouer(ENVIE_RETOUR, [{ type: 'passer' }, { type: 'repondre', reponse: 'pas-cette-fois' }, fin]);
+      const r = rejouer(ENVIE_RETOUR, [{ type: 'repondre', reponse: 'pas-cette-fois' }, fin]);
       expect(r.etat.etape).toBe('fini');
       expect(r.gestes).toEqual([]);
     }
@@ -154,7 +161,7 @@ describe('en mode envie : second curseur, envie traversée, ce que j\'ai remarqu
   });
 
   it('une fois fini, plus rien ne bouge', () => {
-    const r = rejouer(ENVIE_RETOUR, [{ type: 'passer' }, { type: 'repondre', reponse: 'oui' }, { type: 'pas-maintenant' }]);
+    const r = rejouer(ENVIE_RETOUR, [{ type: 'repondre', reponse: 'oui' }, { type: 'pas-maintenant' }]);
     for (const action of [{ type: 'repondre', reponse: 'oui' }, { type: 'garder', texte: 'x' }, { type: 'regler', valeur: 2 }] as const) {
       expect(avancer(r.etat, action)).toEqual({ etat: r.etat, gestes: [] });
     }
