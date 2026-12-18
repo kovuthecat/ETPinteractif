@@ -46,7 +46,7 @@ import PatientSituations, {
 import { NOTER_MES_RAISONS } from '../envie/textes';
 import { autresExercices, choisirExercice } from '../outils/exerciceEnvie';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
-import CadreOutil from './CadreOutil';
+import CadreOutil, { EXEMPTES_GESTE, estUnGeste } from './CadreOutil';
 import { aUnDepart } from './depart';
 import FinEnvie from '../envie/FinEnvie';
 import { enregistrerGestes, sortirOutil } from '../envie/parcours';
@@ -207,6 +207,7 @@ function cadre(finAtteinte: boolean, outil = PLACE_NETTE): string {
       onBasculerFavori: rien,
       onRetour: rien,
       onTerminer: rien,
+      onFermer: rien,
       finAtteinte,
       zoneFavoris: null,
       children: createElement('p', null, 'Contenu de l\'outil'),
@@ -269,12 +270,14 @@ describe('le cadre commun d\'un outil (planche 6 de P16, plein écran)', () => {
     expect(apresBarre).toMatch(/^<\/h1><button[^>]*_etoile_[\s\S]*?<\/button><\/div><div class="_corpsOutil_[0-9a-f]+"><p>Contenu de l&#x27;outil<\/p><\/div><div class="_piedOutil_/);
   });
 
-  it('plein écran : 100dvh, marges de sécurité en haut et en bas, réserve basse recalculée pour la pastille', () => {
+  it('plein écran : 100dvh, marges de sécurité en haut et en bas, réserve basse : le pied et 32 px d\'air (P18/S4)', () => {
     const css = lireFichier('./CadreOutil.module.css').replace(/\r\n/g, '\n');
     const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
     expect(bloc('.cadreOutil')).toMatch(/min-height: 100dvh;/);
-    expect(bloc('.cadreOutil')).toMatch(/padding-bottom: calc\(80px \+ env\(safe-area-inset-bottom\)\);/);
-    expect(bloc('.cadreFin')).toMatch(/padding-bottom: calc\(108px \+ env\(safe-area-inset-bottom\)\);/);
+    // Pastille : 44 + 2 × 10 = 64 px de pied ; bouton plein et sa phrase : ≈ 92 px. Plus 32 px d'air chacun.
+    expect(bloc('.cadreOutil')).toMatch(/padding-bottom: calc\(96px \+ env\(safe-area-inset-bottom\)\);/);
+    expect(bloc('.cadreFin')).toMatch(/padding-bottom: calc\(124px \+ env\(safe-area-inset-bottom\)\);/);
+    expect(bloc('.piedOutil')).toMatch(/padding: 10px 24px calc\(10px \+ env\(safe-area-inset-bottom\)\);/);
     expect(bloc('.barreOutil')).toMatch(/env\(safe-area-inset-top\)/);
     expect(bloc('.piedOutil')).toMatch(/env\(safe-area-inset-bottom\)/);
     // Le pied ne réserve plus la barre d'onglets (64 px) sous « J'ai terminé ».
@@ -2059,5 +2062,172 @@ describe('Racine de Mes outils : « Si j\'ai un écart » et « Tous les outils 
     expect(css.split('.tousBtn {')[1].split('}')[0]).toMatch(/min-height: 48px;/);
     expect(css).toMatch(/\.tousBtn\[aria-expanded='true'\] svg \{\s*transform: rotate\(180deg\);/);
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.tousBtn svg \{\s*transition: none;/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S4 · T3 — « J'ai terminé » ne compte un outil qu'après un geste (planche 9)
+// ---------------------------------------------------------------------------------------
+
+/** Un nœud factice du DOM : sa balise, ses attributs, son parent ; `closest` remonte comme le navigateur. */
+interface Noeud {
+  balise: string;
+  attributs: Record<string, string>;
+  parent: Noeud | null;
+  closest: (selecteur: string) => Noeud | null;
+}
+function noeud(balise: string, attributs: Record<string, string> = {}, parent: Noeud | null = null): Noeud {
+  const vaut = (n: Noeud, s: string) => {
+    const attr = s.match(/^\[([a-z-]+)(?:="([^"]*)")?\]$/);
+    if (attr) return attr[1] in n.attributs && (attr[2] === undefined || n.attributs[attr[1]] === attr[2]);
+    return n.balise === s;
+  };
+  const n: Noeud = {
+    balise,
+    attributs,
+    parent,
+    closest: (selecteur) => {
+      const parts = selecteur.split(',').map((s) => s.trim());
+      for (let x: Noeud | null = n; x; x = x.parent) if (parts.some((s) => vaut(x!, s))) return x;
+      return null;
+    },
+  };
+  return n;
+}
+
+describe('« J\'ai terminé » ne compte un outil qu\'après un geste (P18/S4, T3)', () => {
+  const BOUGER = OUTILS.find((o) => o.id === 'outil-bouger')!;
+  /** Le cadre monté hors de React, avec des rappels qui notent la sortie choisie. */
+  function cadreMonte(outil = BOUGER, finAtteinte = false) {
+    const sorties: string[] = [];
+    const props = {
+      outil,
+      favori: false,
+      onBasculerFavori: rien,
+      onRetour: () => sorties.push('retour'),
+      onTerminer: () => sorties.push('compte'),
+      onFermer: () => sorties.push('ferme'),
+      finAtteinte,
+      zoneFavoris: null,
+      children: createElement('p', null, 'Contenu'),
+    };
+    const rendu = monter(CadreOutil, props);
+    const zone = () => elements(rendu()).find((e) => typeof e.props.onClickCapture === 'function')!;
+    const geste = (type: 'onClickCapture' | 'onInputCapture' | 'onChangeCapture', cible: unknown) =>
+      (zone().props[type] as (e: { target: unknown }) => void)({ target: cible });
+    const terminer = () => boutonNomme(rendu(), J_AI_TERMINE).props.onClick?.();
+    return { sorties, props, rendu, zone, geste, terminer };
+  }
+  const corps = noeud('div');
+
+  it('ouvrir un outil puis « J\'ai terminé » : il ferme sans compter (`sortir(false)`)', () => {
+    const c = cadreMonte();
+    c.terminer();
+    expect(c.sorties).toEqual(['ferme']);
+  });
+
+  it('après un clic sur un bouton de l\'outil (ou sur l\'icône qu\'il contient) : « J\'ai terminé » compte (`sortir(true)`)', () => {
+    const c = cadreMonte();
+    c.geste('onClickCapture', noeud('svg', {}, noeud('button', {}, corps)));
+    c.terminer();
+    expect(c.sorties).toEqual(['compte']);
+  });
+
+  it('une saisie, une case cochée, un `[role=button]`, un dessin (`canvas`) comptent aussi', () => {
+    const cas: Array<['onClickCapture' | 'onInputCapture' | 'onChangeCapture', Noeud]> = [
+      ['onInputCapture', noeud('textarea', {}, corps)],
+      ['onChangeCapture', noeud('input', { type: 'checkbox' }, corps)],
+      ['onChangeCapture', noeud('select', {}, corps)],
+      ['onClickCapture', noeud('span', {}, noeud('div', { role: 'button' }, corps))],
+      ['onClickCapture', noeud('canvas', {}, corps)],
+    ];
+    for (const [type, cible] of cas) {
+      const c = cadreMonte();
+      c.geste(type, cible);
+      c.terminer();
+      expect(c.sorties, `${type} sur ${cible.balise}`).toEqual(['compte']);
+    }
+  });
+
+  it('un clic sur du texte simple ne compte pas, ni la sortie propre à l\'outil partagé (`data-sortie-outil`)', () => {
+    for (const cible of [noeud('p', {}, corps), noeud('span', {}, noeud('h2', {}, corps)), corps, null]) {
+      const c = cadreMonte();
+      c.geste('onClickCapture', cible);
+      c.terminer();
+      expect(c.sorties).toEqual(['ferme']);
+    }
+    const c = cadreMonte();
+    c.geste('onClickCapture', noeud('button', { 'data-sortie-outil': '' }, corps));
+    c.terminer();
+    expect(c.sorties).toEqual(['ferme']);
+    expect(estUnGeste(null)).toBe(false);
+  });
+
+  it('l\'écouteur est délégué : sur la zone de l\'outil seule, en capture, pour le clic, la saisie et le changement', () => {
+    const c = cadreMonte();
+    const zone = c.zone();
+    expect(typeof zone.props.onInputCapture).toBe('function');
+    expect(typeof zone.props.onChangeCapture).toBe('function');
+    expect(String(zone.props.className)).toMatch(/corpsOutil/);
+    // Le « ‹ », l'étoile et « J'ai terminé » sont hors de la zone : les toucher ne compte pas.
+    const dedans = elements(zone);
+    expect(dedans.some((e) => e.type === 'button')).toBe(false);
+    c.rendu();
+    boutonNomme(c.rendu(), J_AI_TERMINE);
+  });
+
+  it('un autre outil ouvert dans le même cadre (« Autre chose ? ») repart sans geste', () => {
+    const c = cadreMonte();
+    c.geste('onClickCapture', noeud('button', {}, corps));
+    c.props.outil = OUTILS.find((o) => o.id === 'outil-surfer')!;
+    // Dès le premier rendu du nouvel outil, « J'ai terminé » ne compte plus.
+    c.terminer();
+    expect(c.sorties).toEqual(['ferme']);
+  });
+
+  it('les outils exemptés (Mes raisons, substituts, Regarder) comptent sans geste, comme avant ; une fin signalée compte aussi', () => {
+    expect([...EXEMPTES_GESTE].sort()).toEqual(['outil-mes-raisons', 'outil-regarder', 'outil-substituts']);
+    for (const id of EXEMPTES_GESTE) {
+      const outil = OUTILS.find((o) => o.id === id);
+      expect(outil, id).toBeDefined();
+      const c = cadreMonte(outil);
+      c.terminer();
+      expect(c.sorties, id).toEqual(['compte']);
+    }
+    const fin = cadreMonte(BOUGER, true);
+    fin.terminer();
+    expect(fin.sorties).toEqual(['compte']);
+  });
+
+  it('chaque outil de `OUTILS`, ouvert dans le cadre, a un élément qui vaut geste — ou figure dans les exemptions', () => {
+    const interactif = /<button\b|<input\b|<textarea\b|<select\b|role="button"|<canvas\b/;
+    const horsCadre: string[] = [];
+    for (const o of OUTILS) {
+      for (const envie of [false, true]) {
+        const h = ecran({ outil: o.id, envie });
+        // Les substituts s'ouvrent sur leur propre écran (pas de cadre, pas de « J'ai terminé »).
+        if (!classe('cadreOutil').test(h)) {
+          horsCadre.push(o.id);
+          continue;
+        }
+        const zone = h
+          .slice(h.search(classe('corpsOutil')), h.search(classe('piedOutil')))
+          // La sortie propre à l'outil partagé ne vaut pas geste ; « Autre chose ? » (pied) est hors zone.
+          .replace(/<button[^>]*data-sortie-outil=""[^>]*>[\s\S]*?<\/button>/g, '');
+        const fin = envie ? zone.search(new RegExp(AUTRE_CHOSE)) : -1;
+        const dedans = fin >= 0 ? zone.slice(0, fin) : zone;
+        if (!EXEMPTES_GESTE.includes(o.id)) expect(dedans, `${o.id} (envie=${envie})`).toMatch(interactif);
+      }
+    }
+    // Seuls les substituts restent hors du cadre : un nouvel outil ne s'y soustrait pas sans qu'on le voie.
+    expect([...new Set(horsCadre)]).toEqual(['outil-substituts']);
+  });
+
+  it('l\'écran de l\'app branche les deux sorties : `onTerminer` compte, `onFermer` ferme sans compter', () => {
+    expect(sourceSituations).toMatch(/onTerminer=\{\(\) => sortir\(true\)\}\s*onFermer=\{fermer\}/);
+    expect(sourceSituations).toMatch(/const fermer = \(\) => sortir\(false\);/);
+    // Sans geste, la sortie ne compte rien (aucun geste enregistré) ; en envie, elle mène quand même à la fin d'envie.
+    expect(sortirOutil({ outilId: BOUGER.id, termine: false, envie: false, avant: null }).gestes).toEqual([]);
+    expect(sortirOutil({ outilId: BOUGER.id, termine: false, envie: true, avant: 6 }).etat.etape).toBe('mesure');
   });
 });

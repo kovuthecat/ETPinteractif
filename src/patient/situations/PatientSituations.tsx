@@ -783,8 +783,9 @@ export default function PatientSituations({
 
     /**
      * Cadre commun d'un outil dans l'app (`CadreOutil`, P16/S2, planche 6) : plein écran, le « ‹ » rond
-     * (sort sans compter) en haut, « J'ai terminé » (sort en comptant) en bas — pastille discrète,
-     * puis bouton plein quand l'exercice a signalé sa fin.
+     * (sort sans compter) en haut, « J'ai terminé » en bas — pastille discrète, puis bouton plein quand
+     * l'exercice a signalé sa fin. Il ne compte qu'après un geste dans l'outil (P18/S4 : le cadre choisit
+     * `onTerminer` ou `onFermer`).
      */
     /**
      * Quitter l'exercice en cours sans « J'ai terminé », pendant une envie (« Autre chose ? », « Dire ce
@@ -806,6 +807,7 @@ export default function PatientSituations({
         onBasculerFavori={() => basculerFavori(outil)}
         onRetour={retour}
         onTerminer={() => sortir(true)}
+        onFermer={fermer}
         finAtteinte={finPour === outil.id}
         zoneFavoris={zoneFavoris}
         // Pendant une envie (P16/S7, planche 3) : l'échelle facultative en haut, « Autre chose ? » en bas.

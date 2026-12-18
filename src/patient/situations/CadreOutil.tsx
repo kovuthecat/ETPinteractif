@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode, type SyntheticEvent } from 'react';
 import { Check, ChevronLeft } from 'lucide-react';
 import type { Outil } from '../../content/tabac/outils';
 import { J_AI_TERMINE } from '../envie/textes';
@@ -14,14 +14,42 @@ import styles from './CadreOutil.module.css';
 export const RETOUR_OUTIL = 'Retour';
 export const PIED_OUTIL = "L'outil compte dans Mon parcours.";
 
+/**
+ * « J'ai terminé » ne compte qu'après un geste dans l'outil (P18/S4, planche 9 ;
+ * `docs/decisions/2026-12-18-app-patient-corrections-revue.md`, « Arbitrages ») : un clic, une saisie
+ * ou un changement sur un de ces éléments, dans la zone de l'outil. Le « ‹ », l'étoile, « J'ai
+ * terminé », l'échelle et « Autre chose ? » sont hors de cette zone : ils ne comptent pas. La sortie
+ * propre à l'outil partagé (`data-sortie-outil`, masquée dans le cadre) non plus.
+ */
+export const SELECTEUR_GESTE = 'button, input, textarea, select, [role="button"], canvas';
+
+/**
+ * Les outils sans geste possible, ou qui ont leur propre fin : « J'ai terminé » y compte comme avant.
+ * Mes raisons et les substituts se lisent ; Regarder se termine de lui-même. Liste fermée, testée : un
+ * outil sans élément interactif oublié ici ne compterait plus jamais.
+ */
+export const EXEMPTES_GESTE: readonly string[] = ['outil-mes-raisons', 'outil-substituts', 'outil-regarder'];
+
+/** La cible d'un événement vaut-elle un geste ? Pure : le cadre l'appelle sur chaque événement délégué. */
+export function estUnGeste(cible: EventTarget | null): boolean {
+  const el = cible as { closest?: (selecteur: string) => unknown } | null;
+  if (!el || typeof el.closest !== 'function') return false;
+  return el.closest(SELECTEUR_GESTE) !== null && el.closest('[data-sortie-outil]') === null;
+}
+
 interface CadreOutilProps {
   outil: Outil;
   favori: boolean;
   onBasculerFavori: () => void;
   /** Le « ‹ » : sort sans compter (ou ramène d'un jeu, d'une animation, à l'écran de choix). */
   onRetour: () => void;
-  /** « J'ai terminé » : sort en comptant. */
+  /**
+   * « J'ai terminé » après un geste dans l'outil, sur un outil exempté (`EXEMPTES_GESTE`) ou quand
+   * l'exercice a signalé sa fin : sort en comptant.
+   */
   onTerminer: () => void;
+  /** « J'ai terminé » sans geste : ferme l'outil sans le compter (P18/S4). */
+  onFermer: () => void;
   /** L'exercice a signalé sa fin : « J'ai terminé » passe de la pastille au bouton plein. */
   finAtteinte: boolean;
   /** La zone d'annonce des favoris (et l'avertissement « pas gardé »), tenue par l'écran. */
@@ -37,7 +65,7 @@ interface CadreOutilProps {
  * Le cadre commun d'un outil ouvert dans l'app (P16/S2 ; maquette `design/maquettes/patient-canevas.html`,
  * planche 6, « Proposition retenue ») : l'outil prend toute la hauteur de l'écran (`100dvh`), sans
  * barre d'onglets. En haut, une barre qui ne défile pas : le « ‹ » rond (sort sans compter), le
- * titre de l'outil et son étoile. En bas, « J'ai terminé » (sort en comptant) : une pastille discrète
+ * titre de l'outil et son étoile. En bas, « J'ai terminé » (sort en comptant après un geste, P18/S4) : une pastille discrète
  * tant que l'exercice n'a pas signalé sa fin, le bouton plein et ce qu'il fait ensuite.
  *
  * Un seul mot par effet : les sorties propres aux outils partagés (`data-sortie-outil`) sont
@@ -50,12 +78,28 @@ export default function CadreOutil({
   onBasculerFavori,
   onRetour,
   onTerminer,
+  onFermer,
   finAtteinte,
   zoneFavoris,
   enTete,
   pied,
   children,
 }: CadreOutilProps) {
+  // Un geste a-t-il eu lieu dans l'outil ouvert ? (délégation d'événements : un seul écouteur sur la
+  // zone de l'outil reçoit ceux de tous ses éléments ; aucun outil n'est modifié pour cela.) Un autre
+  // outil ouvert dans le même cadre (« Autre chose ? ») repart sans geste. État d'écran, jamais écrit.
+  const [geste, setGeste] = useState(false);
+  const [outilVu, setOutilVu] = useState(outil.id);
+  const memeOutil = outilVu === outil.id;
+  if (!memeOutil) {
+    setOutilVu(outil.id);
+    setGeste(false);
+  }
+  const noterGeste = (event: SyntheticEvent) => {
+    if (estUnGeste(event.target)) setGeste(true);
+  };
+  const compte = (geste && memeOutil) || EXEMPTES_GESTE.includes(outil.id) || finAtteinte;
+  const terminer = compte ? onTerminer : onFermer;
   return (
     <div className={`${ecrans.screen} ${ecrans.portee} ${styles.cadreOutil}${finAtteinte ? ` ${styles.cadreFin}` : ''}`}>
       <div className={styles.barreOutil}>
@@ -68,19 +112,27 @@ export default function CadreOutil({
       </div>
       {zoneFavoris}
       {enTete}
-      <div className={styles.corpsOutil}>{children}</div>
+      {/* En capture : le geste est noté avant qu'un outil n'arrête la propagation. */}
+      <div
+        className={styles.corpsOutil}
+        onClickCapture={noterGeste}
+        onInputCapture={noterGeste}
+        onChangeCapture={noterGeste}
+      >
+        {children}
+      </div>
       {pied}
       <div className={`${styles.piedOutil}${finAtteinte ? ` ${styles.piedPlein}` : ''}`}>
         {finAtteinte ? (
           <>
-            <button type="button" className={`btn btn--primary ${styles.termine}`} onClick={onTerminer}>
+            <button type="button" className={`btn btn--primary ${styles.termine}`} onClick={terminer}>
               <Check size={18} aria-hidden="true" />
               {J_AI_TERMINE}
             </button>
             <p className={styles.piedTexte}>{PIED_OUTIL}</p>
           </>
         ) : (
-          <button type="button" className={`btn btn--ghost ${styles.pastille}`} onClick={onTerminer}>
+          <button type="button" className={`btn btn--ghost ${styles.pastille}`} onClick={terminer}>
             <Check size={18} aria-hidden="true" />
             {J_AI_TERMINE}
           </button>
