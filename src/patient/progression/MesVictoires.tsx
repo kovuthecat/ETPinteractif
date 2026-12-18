@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { enregistrerGestes } from '../envie/parcours';
 import { PHRASE_OUI } from '../envie/textes';
 import { ECRITURE_IMPOSSIBLE } from '../objectif/textes';
@@ -248,7 +248,7 @@ export default function MesVictoires({ onBack }: MesVictoiresProps) {
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>{TITRE_MES_VICTOIRES}</h1>

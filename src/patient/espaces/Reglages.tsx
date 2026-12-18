@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
 import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import { TITRE_REGLAGES } from '../navigation';
 import { REVOIR_LA_PRESENTATION } from '../ouverture/textes';
@@ -27,7 +27,7 @@ export default function Reglages({ onBack, onOuvrirProfil, onOuvrirDonnees, onRe
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>{TITRE_REGLAGES}</h1>

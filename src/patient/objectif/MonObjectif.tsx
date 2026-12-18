@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import ChoixObjectif, { ConfirmationObjectif, QuestionSuite } from './ChoixObjectif';
 import type { Objectif, SaisieObjectif } from './objectif';
 import {
@@ -53,7 +53,7 @@ export default function MonObjectif({ vers, onBack }: MonObjectifProps) {
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>{TITRE_MON_OBJECTIF}</h1>

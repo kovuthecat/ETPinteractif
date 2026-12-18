@@ -38,7 +38,7 @@ export const P3 =
 export const E2_NOM = 'Comprendre';
 export const E2 = 'Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe.';
 export const E4_NOM = 'Mon parcours';
-export const E4 = 'Votre objectif, votre carnet de suivi, et le chemin déjà fait.';
+export const E4 = 'Votre objectif, votre carnet, et le chemin déjà fait.';
 export const D_A = "Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé.";
 // P18 (décision du 2026-12-18, point 1) : l'effacement est derrière la roue de Mon parcours, l'écran le dit.
 export const D_B = 'Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».';

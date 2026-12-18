@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { ChevronLeft, RotateCcw } from 'lucide-react';
 import { NOMS_TESTS, type TestId } from '../tests/banque';
 import { useReponses } from '../tests/useReponses';
 import PassationTest from './PassationTest';
@@ -33,7 +33,7 @@ export default function EcranTest({ test, onBack }: EcranTestProps) {
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>{NOMS_TESTS[test]}</h1>

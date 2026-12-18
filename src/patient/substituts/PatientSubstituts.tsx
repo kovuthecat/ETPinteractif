@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Dossier } from '../../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../../content/tabac/modulation';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
@@ -183,7 +183,7 @@ function PourVous({ onOuvrir }: { onOuvrir: (dossierId: string) => void }) {
 function Retour({ onBack }: { onBack: () => void }) {
   return (
     <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-      <ArrowLeft size={16} aria-hidden="true" />
+      <ChevronLeft size={18} aria-hidden="true" />
       Retour
     </button>
   );

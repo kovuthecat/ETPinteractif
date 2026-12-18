@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ArrowRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
 import { NOMS_TESTS, trouverItem, type TestId } from '../tests/banque';
 import { observations } from '../tests/moteur';
@@ -39,7 +39,7 @@ export default function MonProfil({ onBack, onOuvrirOutil, onOuvrirTest }: MonPr
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>Mon profil</h1>

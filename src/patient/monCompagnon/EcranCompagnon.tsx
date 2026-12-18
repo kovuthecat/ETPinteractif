@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { CHOISIR, PHRASE_CARTE_COMPAGNON } from './CarteChoixCompagnon';
 import type { IdCompagnon } from './catalogue';
 import ChoixCompagnon from './ChoixCompagnon';
@@ -35,7 +35,7 @@ export default function EcranCompagnon({ onBack }: EcranCompagnonProps) {
   return (
     <div className={styles.ecran}>
       <button type="button" className={`btn btn--ghost ${styles.retour}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titreEcran}>{aUnCompagnon ? CHANGER_DE_COMPAGNON : CHOISIR_MON_COMPAGNON}</h1>

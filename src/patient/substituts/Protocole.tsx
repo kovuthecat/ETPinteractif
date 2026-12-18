@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ArrowRight } from 'lucide-react';
 import TitrationPatch from '../../components/TitrationPatch';
 import {
   SECTIONS_PROTOCOLE,
@@ -183,7 +183,7 @@ export default function Protocole({ section: id, onBack, onOuvrirOutil }: Protoc
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>{titreEcranSection(section.id)}</h1>

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { ArrowLeft, Download, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { ChevronLeft, Download, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import { exporterDonnees, importerDonnees } from '../lib/donnees';
 import { effacerDonneesPatient } from '../lib/storage';
 import styles from './MesDonnees.module.css';
@@ -108,7 +108,7 @@ export default function MesDonnees({ onBack }: MesDonneesProps) {
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre}>Mes données</h1>

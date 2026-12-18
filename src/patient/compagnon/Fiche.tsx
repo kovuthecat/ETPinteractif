@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
 import type { SectionId } from '../../content/tabac/modulation';
 import { IllustrationPatient } from '../illustrations';
@@ -35,7 +35,7 @@ export default function Fiche({ ficheId, onBack, onOuvrirOutil, onOuvrirSection 
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.ficheTitre}>{fiche.titre}</h1>
