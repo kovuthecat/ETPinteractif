@@ -12,7 +12,7 @@ import PatientSituations from '../situations/PatientSituations';
 import { PHRASES, TITRE_RACINE_OUTILS } from '../situations/phrases';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_PROGRESSION, lireProgression } from '../progression/gestes';
-import { AutreChose, EchelleEnvie } from './EcranEnvie';
+import { AutreChose, EchelleEnvie, REVENIR_EXERCICE, RevenirExercice } from './EcranEnvie';
 import FinEnvie from './FinEnvie';
 import { avancer, enregistrerGestes, sortirOutil, type EtatFin } from './parcours';
 import {
@@ -83,11 +83,19 @@ function texte(html: string): string {
     .replace(/\s+/g, ' ');
 }
 
-function situations(props: { envie?: boolean; outil?: string | null; situation?: string | null }): string {
+function situations(props: {
+  envie?: boolean;
+  outil?: string | null;
+  situation?: string | null;
+  phrase?: string | null;
+  onRevenirExercice?: () => void;
+}): string {
   return renderToStaticMarkup(
     createElement(PatientSituations, {
       onBack: rien,
       onNavigate: rien,
+      phrase: props.phrase ?? null,
+      onRevenirExercice: props.onRevenirExercice,
       situation: props.situation ?? null,
       outil: props.outil ?? null,
       onOpenSituation: rien,
@@ -147,6 +155,47 @@ describe('T1 — les sept phrases en mode envie (« Dire ce qui se passe », P16
     for (const absent of [VOUS_AVEZ_NOTE, QUESTION_AVANT, NOTER_MES_RAISONS, 'Pour ma fille']) expect(t).not.toContain(absent);
     expect(html).not.toContain('type="range"');
     expect(t).toContain(TITRE_RACINE_OUTILS);
+  });
+});
+
+describe('« Revenir à mon exercice » (P18/S3, T3) : pendant une envie seulement', () => {
+  const bouton = (h: string) =>
+    h.match(/<button type="button" class="btn btn--ghost"><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg>Revenir à mon exercice<\/button>/g) ?? [];
+
+  it('en mode envie : sur les sept phrases, en tête, et sur l\'écran d\'une phrase, à côté de « Retour »', () => {
+    simulerStockage();
+    const racine = situations({ envie: true, onRevenirExercice: rien });
+    expect(bouton(racine)).toHaveLength(1);
+    expect(texte(racine).indexOf(REVENIR_EXERCICE)).toBeLessThan(texte(racine).indexOf(TITRE_RACINE_OUTILS));
+    for (const p of PHRASES) {
+      const h = situations({ envie: true, phrase: p.id, onRevenirExercice: rien });
+      expect(bouton(h), p.id).toHaveLength(1);
+      const t = texte(h);
+      expect(t.indexOf('Retour'), p.id).toBeLessThan(t.indexOf(REVENIR_EXERCICE));
+      expect(t.indexOf(REVENIR_EXERCICE), p.id).toBeLessThan(t.indexOf(p.phrase));
+    }
+  });
+
+  it('hors envie : absent, même si l\'écran recevait le rappel — racine, chaque phrase, un outil', () => {
+    simulerStockage();
+    expect(texte(situations({ onRevenirExercice: rien }))).not.toContain(REVENIR_EXERCICE);
+    for (const p of PHRASES) expect(texte(situations({ phrase: p.id, onRevenirExercice: rien })), p.id).not.toContain(REVENIR_EXERCICE);
+    expect(texte(situations({ outil: 'outil-respiration', onRevenirExercice: rien }))).not.toContain(REVENIR_EXERCICE);
+  });
+
+  it('sur l\'exercice lui-même (rien à retrouver : pas de rappel), absent', () => {
+    simulerStockage();
+    expect(texte(situations({ envie: true, outil: 'outil-respiration' }))).not.toContain(REVENIR_EXERCICE);
+    expect(texte(situations({ envie: true }))).not.toContain(REVENIR_EXERCICE);
+  });
+
+  it('le toucher appelle le retour (PatientApp remonte jusqu\'à l\'exercice : `navigation.test.ts` vérifie l\'écran atteint)', () => {
+    let appels = 0;
+    const el = RevenirExercice({ onRevenir: () => (appels += 1) }) as ReactElement<{ onClick: () => void }>;
+    expect(isValidElement(el)).toBe(true);
+    el.props.onClick();
+    expect(appels).toBe(1);
+    expect(REVENIR_EXERCICE).toBe('Revenir à mon exercice');
   });
 });
 

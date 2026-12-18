@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ChevronRight, Star } from 'lucide-react';
+import { ChevronRight, Star, Undo2 } from 'lucide-react';
 import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE } from './textes';
 import styles from './envie.module.css';
 
@@ -51,6 +51,24 @@ export function EchelleEnvie({ valeur, onChoisir }: EchelleEnvieProps) {
         })}
       </div>
     </div>
+  );
+}
+
+// à revalider (Thibault) : le libellé (planche 7).
+export const REVENIR_EXERCICE = 'Revenir à mon exercice';
+
+/**
+ * « Revenir à mon exercice » (P18/S3, T3 ; planche 7) : sur les écrans empilés dans l'envie (« Dire ce
+ * qui se passe », une phrase), la barre du bas cachée, il ramène à l'exercice laissé. Bouton discret,
+ * celui du « ‹ Retour » de l'écran (`btn btn--ghost`) : l'exercice reste le chemin principal, pas une
+ * alerte. Sans état : `onRevenir` vient de `PatientApp`, qui sait combien d'entrées remonter.
+ */
+export function RevenirExercice({ onRevenir }: { onRevenir: () => void }) {
+  return (
+    <button type="button" className="btn btn--ghost" onClick={onRevenir}>
+      <Undo2 size={18} aria-hidden="true" />
+      {REVENIR_EXERCICE}
+    </button>
   );
 }
 

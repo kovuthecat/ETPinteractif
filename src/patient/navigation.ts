@@ -518,6 +518,20 @@ export function retourFinEnvie(nav: Nav): number {
 }
 
 /**
+ * « Revenir à mon exercice » (P18/S3, T3), depuis un écran empilé dans l'envie (« Dire ce qui se passe »,
+ * une phrase, un outil ouvert d'ici) : nombre d'entrées à remonter pour retrouver l'exercice laissé —
+ * la première entrée de l'envie, `pasEnvie` plus bas (un exercice changé par « Autre chose ? » la
+ * remplace : c'est lui qu'on retrouve). Le mode envie reste. `0` quand il n'y a rien à retrouver : hors
+ * mode envie, sur l'exercice lui-même (aucun pas), ou si l'entrée de l'exercice est introuvable (elle
+ * est au moins à `idx` 1 : l'envie s'empile toujours sur un écran).
+ */
+export function retourExercice(nav: Nav): number {
+  if (nav.espace !== 'outils' || !nav.envie) return 0;
+  const n = nav.pasEnvie ?? 0;
+  return n > 0 && n < nav.idx ? n : 0;
+}
+
+/**
  * Changer d'onglet : on revient toujours à la racine de l'espace cible, en entrée de base.
  * `retour` = nombre d'entrées à remonter dans l'historique avant de REMPLACER l'entrée de base
  * par `cible` : 0 à la racine d'une entrée de base (simple remplacement), `nav.idx` sinon (le
@@ -533,8 +547,10 @@ export function changerEspace(nav: Nav, espace: Espace): { retour: number; cible
  * `presentationOuverte`, ou rouverte depuis « À propos »), ni pendant un dossier en plein écran
  * (écrans, proposition, quiz : elle revient sur l'écran de fin), ni quand un outil est ouvert dans
  * Mes outils — avec ou sans situation, en mode envie ou non : l'outil prend tout l'écran, on en sort
- * par « ‹ » (décision du 2026-12-15, `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`).
- * Partout ailleurs, racines et sous-écrans compris : oui.
+ * par « ‹ » (décision du 2026-12-15, `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`),
+ * ni pendant une envie, sur aucun de ses écrans (P18/S3, T3 : « Dire ce qui se passe », les phrases —
+ * la barre, revenue avec « Outils » allumé, laissait croire qu'on avait quitté l'envie ; on en sort par
+ * « Revenir à mon exercice » ou la fin de l'envie). Partout ailleurs, racines et sous-écrans compris : oui.
  */
 export function barreVisible(nav: Nav, presentationOuverte: boolean): boolean {
   if (presentationOuverte || nav.presentation !== undefined) return false;
@@ -543,6 +559,7 @@ export function barreVisible(nav: Nav, presentationOuverte: boolean): boolean {
     if (lecture !== null && pleinEcran(lecture)) return false;
   }
   if (nav.espace === 'outils' && nav.outil !== undefined) return false;
+  if (nav.espace === 'outils' && nav.envie) return false;
   return true;
 }
 

@@ -48,6 +48,7 @@ import {
   ouvrirNoter,
   ouvrirOutil,
   ouvrirSousEcran,
+  retourExercice,
   retourFinEnvie,
   retourFinPresentation,
   titrePage,
@@ -319,6 +320,9 @@ function PatientApp() {
             }}
             onChangerExercice={(id) => remplacer(changerExercice(nav, id))}
             onDireCeQuiSePasse={() => empiler(direCeQuiSePasse(nav))}
+            // « Revenir à mon exercice » (P18/S3, T3) : sur un écran empilé dans l'envie, on remonte
+            // jusqu'à l'exercice laissé ; le mode envie reste. Rien à retrouver : pas de bouton.
+            onRevenirExercice={retourExercice(nav) > 0 ? () => back(retourExercice(nav)) : undefined}
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => empiler(ouvrirCarnet(nav))}
             onOuvrirGuideSubstituts={() => empiler(ouvrirComprendre(nav, { liste: 'substituts' }))}

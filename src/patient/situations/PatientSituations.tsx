@@ -9,7 +9,7 @@ import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interacti
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
 import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
-import { AutreChose, EchelleEnvie } from '../envie/EcranEnvie';
+import { AutreChose, EchelleEnvie, RevenirExercice } from '../envie/EcranEnvie';
 import EnteteEnvie from '../envie/EnteteEnvie';
 import FinEnvie from '../envie/FinEnvie';
 import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
@@ -104,6 +104,11 @@ interface PatientSituationsProps {
   onChangerExercice?: (id: string) => void;
   /** « Dire ce qui se passe › » (mode envie) : les sept phrases, toujours en mode envie. */
   onDireCeQuiSePasse?: () => void;
+  /**
+   * « Revenir à mon exercice » (P18/S3, T3), sur les sept phrases et l'écran d'une phrase pendant une
+   * envie : retour à l'exercice laissé. Absent (hors envie, ou rien à retrouver) : pas de bouton.
+   */
+  onRevenirExercice?: () => void;
 }
 
 /** Mots du cadre commun d'un outil : définis avec lui (`CadreOutil.tsx`, P16/S2), inchangés. */
@@ -459,6 +464,7 @@ export default function PatientSituations({
   onFinEnvie,
   onChangerExercice,
   onDireCeQuiSePasse,
+  onRevenirExercice,
 }: PatientSituationsProps) {
   // Outil dont le détail complet est déplié (S8, plans/recette-outils-2026-08, gate G-densite) :
   // avant cette session, TOUS les outils adaptés à une situation s'affichaient dépliés d'un
@@ -677,6 +683,8 @@ export default function PatientSituations({
           <ChevronLeft size={18} aria-hidden="true" />
           Retour
         </button>
+        {/* Pendant une envie, la barre du bas cachée (P18/S3, T3) : retour direct à l'exercice laissé. */}
+        {envie && onRevenirExercice && <RevenirExercice onRevenir={onRevenirExercice} />}
       </div>
     );
 
@@ -1069,6 +1077,12 @@ export default function PatientSituations({
   if (envie) {
     return (
       <div className={`${styles.screen} ${styles.portee}`}>
+        {/* La barre du bas cachée pendant l'envie (P18/S3, T3) : le chemin de retour vers l'exercice. */}
+        {onRevenirExercice && (
+          <div className={styles.backRow}>
+            <RevenirExercice onRevenir={onRevenirExercice} />
+          </div>
+        )}
         {zoneFavoris}
         <EnteteEnvie raisons={raisons} />
         <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>

@@ -25,10 +25,13 @@ import {
   ouvrirOutil,
   ouvrirSousEcran,
   racine,
+  retourExercice,
   retourFinEnvie,
   retourFinPresentation,
   titrePage,
+  type Nav,
 } from './navigation';
+import sourceApp from './PatientApp.tsx?raw';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
 import { TITRE_BIENVENUE } from './ouverture/textes';
@@ -1052,6 +1055,108 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
   });
 });
 
+/**
+ * Une pile d'historique simulée, comme celle du navigateur : `empiler` (pushState), `remplacer`
+ * (replaceState), `reculer(n)` (history.go(-n)). L'écran atteint est l'entrée courante, relue par
+ * `lireEtat` comme le fait `PatientApp` au `popstate`.
+ */
+function pile(depart: Nav) {
+  const entrees: Nav[] = [depart];
+  let i = 0;
+  return {
+    get courant(): Nav {
+      return lireEtat(JSON.parse(JSON.stringify(entrees[i])))!;
+    },
+    empiler(n: Nav) {
+      entrees.splice(i + 1, entrees.length, n);
+      i += 1;
+      expect(n.idx, 'idx suit la pile').toBe(i);
+    },
+    remplacer(n: Nav) {
+      entrees[i] = n;
+    },
+    reculer(n: number) {
+      expect(n, 'on ne quitte pas l\'app').toBeLessThanOrEqual(i);
+      i -= n;
+    },
+  };
+}
+
+describe('« Revenir à mon exercice » pendant une envie (P18/S3, T3)', () => {
+  const R = 'outil-respiration';
+
+  it('Envie → Dire ce qui se passe → une phrase → un outil : toujours en mode envie, sans barre', () => {
+    const h = pile(ACCUEIL);
+    h.empiler(ouvrirEnvie(h.courant, R));
+    h.empiler(direCeQuiSePasse(h.courant));
+    expect(h.courant.envie).toBe(true);
+    h.empiler(ouvrirSousEcran(h.courant, { phrase: 'manque' }));
+    expect(h.courant).toMatchObject({ espace: 'outils', envie: true, phrase: 'manque' });
+    h.empiler(ouvrirSousEcran(h.courant, { outil: 'outil-surfer' }));
+    expect(h.courant).toMatchObject({ espace: 'outils', envie: true, phrase: 'manque', outil: 'outil-surfer' });
+    expect(barreVisible(h.courant, false)).toBe(false);
+  });
+
+  it('depuis chaque écran empilé dans l\'envie, « Revenir à mon exercice » rend l\'exercice de départ, en mode envie', () => {
+    const depart = ouvrirSousEcran(racine('parcours'), { carnet: true });
+    for (const profondeur of [1, 2, 3]) {
+      const h = pile(racine('parcours'));
+      h.empiler(depart);
+      h.empiler(ouvrirEnvie(h.courant, R));
+      const exercice = h.courant;
+      h.empiler(direCeQuiSePasse(h.courant));
+      if (profondeur >= 2) h.empiler(ouvrirSousEcran(h.courant, { phrase: 'stress' }));
+      if (profondeur >= 3) h.empiler(ouvrirSousEcran(h.courant, { outil: 'outil-bouger' }));
+      const n = retourExercice(h.courant);
+      expect(n, `profondeur ${profondeur}`).toBe(profondeur);
+      h.reculer(n);
+      // L'écran atteint : l'exercice laissé, ouvert, en mode envie, sans phrase — et la barre reste cachée.
+      expect(h.courant, `profondeur ${profondeur}`).toEqual(exercice);
+      expect(h.courant).toEqual({ espace: 'outils', envie: true, outil: R, idx: 2 });
+      expect(barreVisible(h.courant, false)).toBe(false);
+      // La fin de l'envie, de là, ramène toujours au départ.
+      h.reculer(retourFinEnvie(h.courant));
+      expect(h.courant).toEqual(depart);
+    }
+  });
+
+  it('après « Autre chose ? », c\'est l\'exercice choisi qu\'on retrouve, pas le premier', () => {
+    const h = pile(ACCUEIL);
+    h.empiler(ouvrirEnvie(h.courant, R));
+    h.remplacer(changerExercice(h.courant, 'outil-jouer'));
+    h.empiler(direCeQuiSePasse(h.courant));
+    h.empiler(ouvrirSousEcran(h.courant, { phrase: 'ennui' }));
+    h.reculer(retourExercice(h.courant));
+    expect(h.courant).toEqual({ espace: 'outils', envie: true, outil: 'outil-jouer', idx: 1 });
+  });
+
+  it('rien à retrouver → 0 (pas de bouton) : sur l\'exercice lui-même, hors envie, entrée introuvable', () => {
+    expect(retourExercice(ouvrirEnvie(ACCUEIL, R))).toBe(0);
+    expect(retourExercice(changerExercice(ouvrirEnvie(ACCUEIL, R), 'outil-jouer'))).toBe(0);
+    expect(retourExercice(ouvrirSousEcran(racine('outils'), { phrase: 'manque' }))).toBe(0);
+    expect(retourExercice(ACCUEIL)).toBe(0);
+    expect(retourExercice(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(ACCUEIL, R)), { motivations: true }))).toBe(0);
+    // Compte qui dépasserait la pile (état bricolé ou d'une version précédente) : jamais hors de l'app.
+    expect(retourExercice({ espace: 'outils', envie: true, pasEnvie: 3, phrase: 'manque', idx: 3 })).toBe(0);
+    expect(retourExercice(lireEtat({ espace: 'outils', envie: true, idx: 1 })!)).toBe(0);
+  });
+
+  it('hors envie, la barre est visible sur les mêmes écrans (racine, phrase) ; cachée sur un outil, comme avant', () => {
+    const h = pile(racine('outils'));
+    expect(barreVisible(h.courant, false)).toBe(true);
+    h.empiler(ouvrirSousEcran(h.courant, { phrase: 'manque' }));
+    expect(barreVisible(h.courant, false)).toBe(true);
+    h.empiler(ouvrirSousEcran(h.courant, { outil: 'outil-surfer' }));
+    expect(barreVisible(h.courant, false)).toBe(false);
+  });
+
+  it('PatientApp passe le retour à l\'écran quand il y a un exercice à retrouver, et remonte d\'autant', () => {
+    expect(sourceApp).toMatch(/onRevenirExercice=\{retourExercice\(nav\) > 0 \? \(\) => back\(retourExercice\(nav\)\) : undefined\}/);
+    // La barre suit `barreVisible`, qui la cache pendant l'envie.
+    expect(sourceApp).toMatch(/const avecBarre = barreVisible\(nav, presentationOuverte\);/);
+  });
+});
+
 describe('barreVisible — la barre du bas à cinq cases (P16/S1)', () => {
   it('« Envie » n\'est pas un espace : toujours quatre espaces, et ouvrirEnvie empile dans Mes outils', () => {
     expect(ESPACES).toEqual(['aujourdhui', 'comprendre', 'outils', 'parcours']);
@@ -1091,12 +1196,22 @@ describe('barreVisible — la barre du bas à cinq cases (P16/S1)', () => {
     expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(phrases, { phrase: 'manque' }), { outil: 'o1' }), false)).toBe(false);
   });
 
-  it('montrée sur les écrans de Mes outils sans outil ouvert : situation, sept phrases en mode envie, motivations', () => {
+  it('montrée sur les écrans de Mes outils sans outil ouvert, hors envie : racine, phrase, motivations', () => {
+    expect(barreVisible(racine('outils'), false)).toBe(true);
     expect(barreVisible(ouvrirSousEcran(racine('outils'), { phrase: 'manque' }), false)).toBe(true);
-    const phrases = direCeQuiSePasse(ouvrirEnvie(ACCUEIL, 'o1'));
-    expect(barreVisible(phrases, false)).toBe(true);
-    expect(barreVisible(ouvrirSousEcran(phrases, { phrase: 'manque' }), false)).toBe(true);
     expect(barreVisible(ouvrirSousEcran(racine('outils'), { motivations: true }), false)).toBe(true);
+    // « Mes motivations » ouvert depuis l'envie quitte le mode : la barre revient.
+    expect(barreVisible(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(ACCUEIL, 'o1')), { motivations: true }), false)).toBe(true);
+  });
+
+  it('cachée sur chaque écran d\'une envie (P18/S3) : « Dire ce qui se passe », une phrase, un outil — et un état relu', () => {
+    const phrases = direCeQuiSePasse(ouvrirEnvie(ACCUEIL, 'o1'));
+    expect(barreVisible(phrases, false)).toBe(false);
+    const phrase = ouvrirSousEcran(phrases, { phrase: 'manque' });
+    expect(barreVisible(phrase, false)).toBe(false);
+    expect(barreVisible(ouvrirSousEcran(phrase, { outil: 'o2' }), false)).toBe(false);
+    // Un état d'une version précédente (mode envie sans outil), relu : pas de barre non plus.
+    expect(barreVisible(lireEtat({ espace: 'outils', envie: true, idx: 1 })!, false)).toBe(false);
   });
 
   it('montrée sur les sous-écrans de Mon parcours et de Comprendre', () => {
