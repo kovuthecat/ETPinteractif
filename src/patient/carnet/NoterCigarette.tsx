@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ECART_ACCUSE, ECART_SUITE, FICHE_ECART, trouverFiche } from '../compagnon/regles';
 import { useObjectif } from '../objectif/useObjectif';
 import { noterCigarette } from './entreesCarnet';
@@ -57,8 +57,13 @@ export function AccuseNote({ accuse, onOuvrirFiche }: AccuseNoteProps) {
 }
 
 interface NoterCigaretteProps {
-  /** « ← Retour » et « Annuler » : revient d'où l'on vient, sans rien noter. */
+  /** « ‹ Retour » et « Annuler » : revient d'où l'on vient, sans rien noter. */
   onBack: () => void;
+  /**
+   * Le moment déjà touché à l'ouverture (identifiant de phrase, P18/S5) : celui dit pendant l'envie qui
+   * vient de finir. Absent ou inconnu : aucune pastille touchée.
+   */
+  moment?: string;
   /** La cigarette est gardée : l'appelant revient d'où l'on vient, avec l'accusé (`ecart` : la phrase est due). */
   onNotee: (ecart: boolean) => void;
   /** Ouvre une fiche de Comprendre : le lien de la phrase après un écart, si l'écriture a été refusée. */
@@ -74,9 +79,9 @@ interface NoterCigaretteProps {
  * Si l'appareil refuse l'écriture, on reste ici : l'écran le dit (la cigarette vaut pour la
  * session), avec la phrase après un écart quand elle est due.
  */
-export default function NoterCigarette({ onBack, onNotee, onOuvrirFiche }: NoterCigaretteProps) {
+export default function NoterCigarette({ onBack, moment, onNotee, onOuvrirFiche }: NoterCigaretteProps) {
   const { etat: objectif } = useObjectif();
-  const [saisie, setSaisie] = useState<SaisieCigarette>(saisieVide);
+  const [saisie, setSaisie] = useState<SaisieCigarette>(() => saisieVide(moment));
   const [refusee, setRefusee] = useState<{ ecart: boolean } | null>(null);
   const titreRef = useRef<HTMLHeadingElement>(null);
 
@@ -93,7 +98,7 @@ export default function NoterCigarette({ onBack, onNotee, onOuvrirFiche }: Noter
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>

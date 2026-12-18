@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   syntheseCarnet,
   entreesSur7Jours,
+  momentFrequent,
   VOLUME_MIN_SYNTHESE,
   type CarnetEntry,
 } from './carnetSynthese';
@@ -102,5 +103,44 @@ describe('syntheseCarnet — total sur 7 jours', () => {
     const ancienne = entry('vieille', '2026-07-01T08:00');
     const synth = syntheseCarnet([...recentes, ancienne], MAINTENANT)!;
     expect(synth.total7Jours).toBe(6);
+  });
+});
+
+describe('momentFrequent — le moment le plus fréquent de la semaine (P18/S5)', () => {
+  const avec = (id: string, dateHeure: string, moment?: string): CarnetEntry => ({ ...entry(id, dateHeure), ...(moment ? { moment } : {}) });
+
+  it("cinq « un moment d'habitude » sur sept : libellé et compte", () => {
+    const entrees = [
+      avec('1', '2026-08-05T08:00', 'habitude'),
+      avec('2', '2026-08-04T08:00', 'habitude'),
+      avec('3', '2026-08-03T08:00', 'habitude'),
+      avec('4', '2026-08-02T08:00', 'habitude'),
+      avec('5', '2026-08-01T08:00', 'habitude'),
+      avec('6', '2026-08-05T21:00', 'stress'),
+      avec('7', '2026-08-05T22:00'),
+    ];
+    const m = momentFrequent(entrees, MAINTENANT);
+    expect(m).toEqual({ id: 'habitude', libelle: "un moment d'habitude", count: 5 });
+  });
+
+  it('moins de deux entrées avec un moment : rien', () => {
+    expect(momentFrequent([], MAINTENANT)).toBeNull();
+    expect(momentFrequent([avec('1', '2026-08-05T08:00', 'stress'), avec('2', '2026-08-05T09:00')], MAINTENANT)).toBeNull();
+  });
+
+  it('égalité en tête : rien (on ne choisit pas au hasard)', () => {
+    const egal = [avec('1', '2026-08-05T08:00', 'stress'), avec('2', '2026-08-05T09:00', 'ennui')];
+    expect(momentFrequent(egal, MAINTENANT)).toBeNull();
+  });
+
+  it('un moment inconnu ne compte pas ; seule la semaine compte', () => {
+    expect(momentFrequent([avec('1', '2026-08-05T08:00', 'inconnu'), avec('2', '2026-08-05T09:00', 'inconnu')], MAINTENANT)).toBeNull();
+    const vieilles = [avec('1', '2026-07-20T08:00', 'stress'), avec('2', '2026-07-21T09:00', 'stress')];
+    expect(momentFrequent(vieilles, MAINTENANT)).toBeNull();
+  });
+
+  it('un moment l\'emporte sur un autre d\'une entrée', () => {
+    const entrees = [avec('1', '2026-08-05T08:00', 'ennui'), avec('2', '2026-08-05T09:00', 'ennui'), avec('3', '2026-08-05T10:00', 'stress')];
+    expect(momentFrequent(entrees, MAINTENANT)).toMatchObject({ id: 'ennui', count: 2 });
   });
 });

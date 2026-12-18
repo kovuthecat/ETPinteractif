@@ -17,6 +17,38 @@ export interface CarnetEntry {
   dateHeure: string;
   contexte: string;
   ressenti: string;
+  /**
+   * Le moment touché sur « C'était plutôt… » (P18/S5, planche 5) : l'identifiant d'une des sept phrases
+   * de « Qu'est-ce qui se passe ? » (`MOMENTS`). Facultatif : une entrée plus ancienne n'en a pas, un
+   * identifiant inconnu est écarté à la lecture (`lireCarnet`).
+   */
+  moment?: string;
+}
+
+/**
+ * Les sept moments à toucher en notant une cigarette (P18/S5, planche 5), un par phrase de
+ * « Qu'est-ce qui se passe ? » : l'identifiant est celui de la phrase (`situations/phrases.ts`, un test
+ * vérifie qu'ils coïncident), le libellé est celui de la pastille — « C'était plutôt… le stress ». Dans
+ * l'ordre de la maquette. Mots de la planche 5, mot pour mot.
+ */
+export const MOMENTS: readonly { id: string; libelle: string }[] = [
+  { id: 'manque', libelle: 'le manque' },
+  { id: 'habitude', libelle: "un moment d'habitude" },
+  { id: 'stress', libelle: 'le stress' },
+  { id: 'ennui', libelle: "l'ennui" },
+  { id: 'autres', libelle: "avec d'autres" },
+  { id: 'plaisir', libelle: 'un plaisir' },
+  { id: 'sommeil', libelle: 'fatigue, faim' },
+];
+
+/** Un identifiant de moment connu ? */
+export function estMoment(x: unknown): x is string {
+  return typeof x === 'string' && MOMENTS.some((m) => m.id === x);
+}
+
+/** Le libellé de la pastille d'un moment, ou `undefined` si l'identifiant est inconnu. */
+export function libelleMoment(id: string): string | undefined {
+  return MOMENTS.find((m) => m.id === id)?.libelle;
 }
 
 export type TrancheHoraire = 'matin' | 'midi' | 'apres-midi' | 'soir';
@@ -72,6 +104,40 @@ export function entreesSur7Jours(entries: CarnetEntry[], maintenant: Date): Carn
     const t = new Date(entry.dateHeure).getTime();
     return !Number.isNaN(t) && t >= debut && t <= fin;
   });
+}
+
+/** Sous ce nombre d'entrées avec un moment (sur 7 jours), le carnet ne dit pas « le plus souvent ». */
+export const ENTREES_AVEC_MOMENT_MIN = 2;
+
+export interface MomentFrequent {
+  /** Identifiant du moment (`MOMENTS`). */
+  id: string;
+  libelle: string;
+  /** Nombre d'entrées des 7 derniers jours qui portent ce moment. */
+  count: number;
+}
+
+/**
+ * Le moment le plus fréquent des 7 derniers jours (P18/S5), à partir de `ENTREES_AVEC_MOMENT_MIN`
+ * entrées qui en portent un — indépendant du volume minimal de `syntheseCarnet` : deux entrées
+ * suffisent à le dire. `null` s'il y en a moins, ou si deux moments sont à égalité en tête (rien ne se
+ * détache : le carnet ne tranche pas). Les entrées sans moment, ou au moment inconnu, ne comptent pas.
+ */
+export function momentFrequent(entries: CarnetEntry[], maintenant: Date = new Date()): MomentFrequent | null {
+  const comptes = new Map<string, number>();
+  let avecMoment = 0;
+  for (const entry of entreesSur7Jours(entries, maintenant)) {
+    if (!estMoment(entry.moment)) continue;
+    avecMoment += 1;
+    comptes.set(entry.moment, (comptes.get(entry.moment) ?? 0) + 1);
+  }
+  if (avecMoment < ENTREES_AVEC_MOMENT_MIN) return null;
+  const classes = MOMENTS.map((m) => ({ id: m.id, libelle: m.libelle, count: comptes.get(m.id) ?? 0 }))
+    .filter((m) => m.count > 0)
+    .sort((a, b) => b.count - a.count);
+  if (classes.length === 0) return null;
+  if (classes.length > 1 && classes[1].count === classes[0].count) return null;
+  return classes[0];
 }
 
 /** `null` tant que le volume de saisies (sur 7 jours) n'atteint pas `VOLUME_MIN_SYNTHESE`. */

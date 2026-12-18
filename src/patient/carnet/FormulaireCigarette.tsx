@@ -1,5 +1,6 @@
-import type { FormEvent, Ref } from 'react';
+import { useId, type FormEvent, type Ref } from 'react';
 import { Plus, ShieldCheck, X } from 'lucide-react';
+import { estMoment, MOMENTS } from '../lib/carnetSynthese';
 import styles from './PatientCarnet.module.css';
 
 /** La mention de confidentialité du carnet, sur l'écran du carnet et sur l'écran « Noter ». */
@@ -14,12 +15,18 @@ export function MentionConfidentialite() {
   );
 }
 
-/** Les trois champs d'une cigarette notée (rien d'autre n'est gardé, cf. `CarnetEntry`). */
+/** Les champs d'une cigarette notée (rien d'autre n'est gardé, cf. `CarnetEntry`). */
 export interface SaisieCigarette {
   dateHeure: string;
   contexte: string;
   ressenti: string;
+  /** Le moment touché (identifiant de `MOMENTS`), ou absent : facultatif (P18/S5). */
+  moment?: string;
 }
+
+// Mots de la planche 5 : le titre du groupe de pastilles (le « (facultatif) » est écrit à côté).
+export const TITRE_MOMENTS = "C'était plutôt…";
+export const FACULTATIF = 'facultatif';
 
 /** `datetime-local` attend `YYYY-MM-DDTHH:mm` en heure locale (jamais UTC). */
 export function maintenantLocal(): string {
@@ -28,9 +35,18 @@ export function maintenantLocal(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-/** Une saisie neuve : date et heure préremplies à maintenant, le reste vide. */
-export function saisieVide(): SaisieCigarette {
-  return { dateHeure: maintenantLocal(), contexte: '', ressenti: '' };
+/**
+ * Une saisie neuve : date et heure préremplies à maintenant, le reste vide — sauf le moment, déjà touché
+ * si on le sait (P18/S5 : la phrase choisie pendant l'envie qui vient de finir). Un identifiant inconnu
+ * est écarté.
+ */
+export function saisieVide(moment?: string): SaisieCigarette {
+  return {
+    dateHeure: maintenantLocal(),
+    contexte: '',
+    ressenti: '',
+    ...(estMoment(moment) ? { moment } : {}),
+  };
 }
 
 interface FormulaireCigaretteProps {
@@ -62,6 +78,7 @@ export default function FormulaireCigarette({
   formRef,
   premierChampRef,
 }: FormulaireCigaretteProps) {
+  const idMoments = useId();
   function soumettre(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!valeur.dateHeure) return;
@@ -82,6 +99,29 @@ export default function FormulaireCigarette({
           required
         />
       </label>
+      {/* Sept moments à toucher (P18/S5, planche 5), un par phrase de « Qu'est-ce qui se passe ? » :
+          facultatifs, un seul à la fois, le toucher de nouveau le décoche. */}
+      <div className={styles.field} role="group" aria-labelledby={idMoments}>
+        <span id={idMoments} className={styles.fieldLabel}>
+          {TITRE_MOMENTS} <span className={styles.facultatif}>({FACULTATIF})</span>
+        </span>
+        <div className={styles.moments}>
+          {MOMENTS.map((m) => {
+            const choisi = valeur.moment === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={styles.moment}
+                aria-pressed={choisi}
+                onClick={() => onChange({ ...valeur, moment: choisi ? undefined : m.id })}
+              >
+                {m.libelle}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <label className={styles.field}>
         <span className={styles.fieldLabel}>Contexte</span>
         <input

@@ -9,16 +9,22 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { OUTILS } from '../../content/tabac/outils';
+import { SITUATIONS } from '../../content/tabac/situations';
 import { ECART_ACCUSE, ECART_SUITE } from '../compagnon/regles';
 import MonParcours, { CARNET_VIDE_7_JOURS } from '../espaces/MonParcours';
 import type { CarnetEntry } from '../lib/carnetSynthese';
+import { MOMENTS } from '../lib/carnetSynthese';
 import { notifierChangementDonnees } from '../lib/storage';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
+import { rangerPourSituations } from '../outils/tempsOutils';
 import sourceApp from '../PatientApp.tsx?raw';
+import { PHRASES } from '../situations/phrases';
 import { ecrireEntrees, lireEntrees, modifierCigarette, noterCigarette } from './entreesCarnet';
 import { CLE_CARNET } from './lireCarnet';
 import NoterCigarette, { ACCUSE_NOTE, AccuseNote } from './NoterCigarette';
-import PatientCarnet, { EntreeCarnet } from './PatientCarnet';
+import { outilDuMoment } from './outilDuMoment';
+import PatientCarnet, { EntreeCarnet, OUTIL_QUI_VA_AVEC } from './PatientCarnet';
 
 const rien = () => {};
 const MAINTENANT = new Date(2026, 11, 13, 10, 30);
@@ -364,12 +370,7 @@ const SOURCES_PATIENT = import.meta.glob<string>(['/src/patient/**/*.{ts,tsx}', 
   eager: true,
 });
 
-/**
- * `navigation.ts` (titre de l'onglet du navigateur) n'est pas dans la zone de cette session : il
- * appartient à S3 en même temps, puis à S5 ; la passe d'ensemble de S8 le vérifie (écart consigné
- * dans `plans/P18/S2.md`, « Écarts au plan »).
- */
-const HORS_ZONE = ['/src/patient/navigation.ts'];
+// `navigation.ts` (titre de l'onglet du navigateur) n'est plus exempté : S5 y a écrit « Mon carnet ».
 
 /** Le code seul : commentaires retirés (un commentaire qui cite l'ancien nom n'est pas une chaîne). */
 function sansCommentaires(source: string): string {
@@ -378,7 +379,7 @@ function sansCommentaires(source: string): string {
 
 describe('« Mon carnet » partout, « Donner mon chiffre de la semaine » (P18/S2)', () => {
   it("aucune chaîne de src/patient/ ne dit « Mon carnet de suivi » ni « Suivre mes cigarettes jusqu'à la date »", () => {
-    const fichiers = Object.keys(SOURCES_PATIENT).filter((f) => !HORS_ZONE.includes(f));
+    const fichiers = Object.keys(SOURCES_PATIENT);
     expect(fichiers.length).toBeGreaterThan(100);
     const fautifs = fichiers.filter((f) =>
       /Mon carnet de suivi|Suivre mes cigarettes jusqu'à la date/i.test(sansCommentaires(SOURCES_PATIENT[f]).replace(/\s+/g, ' ')),
@@ -387,5 +388,177 @@ describe('« Mon carnet » partout, « Donner mon chiffre de la semaine » (P18/
     // Le contrôle mord : l'ancien nom, dans du code, serait trouvé.
     expect(/Mon carnet de suivi/.test(sansCommentaires("const t = 'Mon carnet de suivi'; // Mon carnet de suivi"))).toBe(true);
     expect(/Mon carnet de suivi/.test(sansCommentaires('/* Mon carnet de suivi */ const t = 1;'))).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Sept moments à toucher, le plus fréquent de la semaine (P18/S5, T2 ; planche 5)
+// ---------------------------------------------------------------------------------------
+
+/** Les pastilles de « C'était plutôt… » d'un rendu : leur texte, dans l'ordre, et lesquelles sont touchées. */
+function pastilles(html: string): Array<{ libelle: string; touchee: boolean }> {
+  return [...html.matchAll(/<button type="button" class="[^"]*_moment_[^"]*" aria-pressed="(true|false)">([^<]*)<\/button>/g)].map((m) => ({
+    libelle: m[2].replace(/&#x27;/g, "'"),
+    touchee: m[1] === 'true',
+  }));
+}
+
+const SEPT_LIBELLES = ['le manque', "un moment d'habitude", 'le stress', "l'ennui", "avec d'autres", 'un plaisir', 'fatigue, faim'];
+
+describe('« Noter une cigarette » : sept moments à toucher, le texte libre en plus (P18/S5, planche 5)', () => {
+  it('sept pastilles facultatives « C\'était plutôt… », aucune touchée à l\'ouverture, et le texte libre toujours là', () => {
+    aujourdhui();
+    simulerStockage([]);
+    const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} />);
+    const t = texte(html);
+    expect(pastilles(html).map((p) => p.libelle)).toEqual(SEPT_LIBELLES);
+    expect(pastilles(html).every((p) => !p.touchee)).toBe(true);
+    expect(t).toContain("C'était plutôt… (facultatif)");
+    // Le texte libre : « Contexte » et « Ressenti », après les pastilles, avant « Ajouter ».
+    const ordre = ['Date et heure', "C'était plutôt", 'Contexte', 'Ressenti', 'Ajouter'].map((r) => t.indexOf(r));
+    expect(ordre.every((i) => i >= 0)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    expect(html.match(/type="text"/g)).toHaveLength(2);
+  });
+
+  it('un seul « ‹ Retour » : le chevron de l\'app, jamais la flèche « ← » (Noter comme le carnet)', () => {
+    aujourdhui();
+    simulerStockage([]);
+    for (const html of [
+      renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} />),
+      renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />),
+    ]) {
+      expect(html).not.toContain('lucide-arrow-left');
+      expect(html).toContain('lucide-chevron-left');
+      expect(texte(html)).toContain('Retour');
+    }
+  });
+
+  it('ouvert avec un moment (la phrase choisie pendant l\'envie), la pastille correspondante est touchée, elle seule', () => {
+    aujourdhui();
+    simulerStockage([]);
+    const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} moment="stress" />);
+    expect(pastilles(html).filter((p) => p.touchee).map((p) => p.libelle)).toEqual(['le stress']);
+  });
+
+  it('un moment inconnu n\'est pas touché (la phrase ne vient pas du catalogue)', () => {
+    aujourdhui();
+    simulerStockage([]);
+    const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} moment="inconnu" />);
+    expect(pastilles(html).some((p) => p.touchee)).toBe(false);
+  });
+
+  it('les sept pastilles reprennent les sept phrases de « Qu\'est-ce qui se passe ? », mêmes identifiants, même ordre de lecture', () => {
+    expect(MOMENTS.map((m) => m.id).sort()).toEqual(PHRASES.map((p) => p.id).sort());
+    expect(MOMENTS.map((m) => m.libelle)).toEqual(SEPT_LIBELLES);
+  });
+
+  it('« Ajouter » avec un moment le range dans l\'entrée, relu dans le stockage ; sans moment, l\'entrée garde ses quatre champs', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const avec = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', moment: 'stress' }, DIMINUE);
+    expect(carnetGarde(m)[0]).toEqual({ id: avec.entree.id, dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', moment: 'stress' });
+    const sans = noterCigarette({ dateHeure: '2026-12-13T11:00', contexte: '', ressenti: '' }, DIMINUE);
+    expect(Object.keys(carnetGarde(m)[0]).sort()).toEqual(['contexte', 'dateHeure', 'id', 'ressenti']);
+    expect(carnetGarde(m)[0].id).toBe(sans.entree.id);
+    // Un moment inconnu n'est pas rangé.
+    const inconnu = noterCigarette({ dateHeure: '2026-12-13T11:30', contexte: '', ressenti: '', moment: 'inconnu' }, DIMINUE);
+    expect('moment' in inconnu.entree).toBe(false);
+  });
+
+  it('« Modifier » : le moment se change ou se retire, le reste de l\'entrée suit', () => {
+    const avant = [entree('a', '2026-12-13T09:00', 'Café')];
+    avant[0].moment = 'habitude';
+    const apres = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '', moment: 'ennui' });
+    expect(apres[0].moment).toBe('ennui');
+    const retire = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '' });
+    expect('moment' in retire[0]).toBe(false);
+  });
+});
+
+describe('Mon carnet : le moment le plus fréquent de la semaine, et l\'outil qui va avec (P18/S5, planche 5)', () => {
+  const avecMoment = (id: string, dateHeure: string, moment?: string): CarnetEntry => ({ ...entree(id, dateHeure), ...(moment ? { moment } : {}) });
+  // Sept cigarettes sur la semaine : cinq « un moment d'habitude », une « le stress », une sans moment.
+  const SEPT: CarnetEntry[] = [
+    avecMoment('1', '2026-12-13T08:00', 'habitude'),
+    avecMoment('2', '2026-12-12T13:00', 'habitude'),
+    avecMoment('3', '2026-12-11T08:30', 'habitude'),
+    avecMoment('4', '2026-12-10T19:00', 'habitude'),
+    avecMoment('5', '2026-12-09T08:10', 'habitude'),
+    avecMoment('6', '2026-12-08T21:00', 'stress'),
+    avecMoment('7', '2026-12-08T22:00'),
+  ];
+
+  it('cinq « moment d\'habitude » sur sept : « Le plus souvent cette semaine : un moment d\'habitude (5 fois) »', () => {
+    aujourdhui();
+    simulerStockage(SEPT, ARRETE);
+    const t = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
+    expect(t).toContain("Le plus souvent cette semaine : un moment d'habitude (5 fois)");
+    // Avant « Noter une cigarette » et l'historique.
+    expect(t.indexOf('Le plus souvent cette semaine')).toBeLessThan(t.indexOf('Noter une cigarette'));
+    expect(t.indexOf('Le plus souvent cette semaine')).toBeGreaterThan(t.indexOf('Vos tendances'));
+  });
+
+  it('propose l\'outil qui va avec : le premier « Maintenant » de la phrase du moment', () => {
+    aujourdhui();
+    simulerStockage(SEPT, ARRETE);
+    const outil = outilDuMoment('habitude');
+    expect(outil).not.toBeNull();
+    // C'est bien ce que l'écran de la phrase mettrait en tête de « Maintenant ».
+    const phrase = PHRASES.find((p) => p.id === 'habitude')!;
+    const maintenant = rangerPourSituations(OUTILS, phrase.situations.map((id) => SITUATIONS.find((s) => s.id === id)!)).maintenant;
+    expect(outil!.id).toBe(maintenant[0].id);
+    const t = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} onOuvrirOutil={rien} />));
+    expect(t).toContain(`${OUTIL_QUI_VA_AVEC} ${outil!.titre}`);
+    // Sans de quoi l'ouvrir, la phrase reste, le bouton non.
+    const sansOuvrir = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
+    expect(sansOuvrir).toContain("un moment d'habitude (5 fois)");
+    expect(sansOuvrir).not.toContain(OUTIL_QUI_VA_AVEC);
+  });
+
+  it('chacun des sept moments a un outil à proposer', () => {
+    for (const m of MOMENTS) expect(outilDuMoment(m.id), m.id).not.toBeNull();
+    expect(outilDuMoment('inconnu')).toBeNull();
+  });
+
+  it('dès deux entrées avec un moment, sans attendre le volume de la synthèse ; une seule : rien', () => {
+    aujourdhui();
+    simulerStockage([avecMoment('1', '2026-12-13T08:00', 'stress'), avecMoment('2', '2026-12-12T08:00', 'stress')]);
+    const deux = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
+    expect(deux).toContain('Le plus souvent cette semaine : le stress (2 fois)');
+    expect(deux).not.toContain('Vos tendances');
+    simulerStockage([avecMoment('1', '2026-12-13T08:00', 'stress'), avecMoment('2', '2026-12-12T08:00')]);
+    expect(texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />))).not.toContain('Le plus souvent');
+  });
+
+  it('le moment d\'une entrée se lit dans l\'historique ; un identifiant inconnu ne s\'affiche pas', () => {
+    aujourdhui();
+    const html = renderToStaticMarkup(
+      <ul>
+        <EntreeCarnet entree={avecMoment('a', '2026-12-13T08:00', 'stress')} edition={null} onModifier={rien} onSupprimer={rien} onChangeEdition={rien} onEnregistrer={rien} onAnnulerEdition={rien} />
+        <EntreeCarnet entree={avecMoment('b', '2026-12-13T09:00', 'inconnu')} edition={null} onModifier={rien} onSupprimer={rien} onChangeEdition={rien} onEnregistrer={rien} onAnnulerEdition={rien} />
+      </ul>,
+    );
+    const t = texte(html);
+    expect(t.match(/C'était plutôt —/g)).toHaveLength(1);
+    expect(t).toContain("C'était plutôt — le stress");
+    expect(t).not.toContain('inconnu');
+  });
+
+  it('modifier une entrée rouvre le formulaire avec son moment touché', () => {
+    const html = renderToStaticMarkup(
+      <ul>
+        <EntreeCarnet
+          entree={avecMoment('a', '2026-12-13T08:00', 'ennui')}
+          edition={{ dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', moment: 'ennui' }}
+          onModifier={rien}
+          onSupprimer={rien}
+          onChangeEdition={rien}
+          onEnregistrer={rien}
+          onAnnulerEdition={rien}
+        />
+      </ul>,
+    );
+    expect(pastilles(html).filter((p) => p.touchee).map((p) => p.libelle)).toEqual(["l'ennui"]);
   });
 });

@@ -10,7 +10,7 @@
  * mémoire est oubliée, le disque fait foi.
  */
 import { phraseApresEcartDue } from '../compagnon/regles';
-import type { CarnetEntry } from '../lib/carnetSynthese';
+import { estMoment, type CarnetEntry } from '../lib/carnetSynthese';
 import { lireBrut, readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
 import type { EtatObjectif } from '../objectif/objectif';
 import type { SaisieCigarette } from './FormulaireCigarette';
@@ -53,9 +53,17 @@ export function ecrireEntrees(entrees: CarnetEntry[]): { ok: boolean } {
   return { ok };
 }
 
-/** Ce qu'une saisie donne une fois rangée : date telle quelle, contexte et ressenti sans espaces autour. */
+/**
+ * Ce qu'une saisie donne une fois rangée : date telle quelle, contexte et ressenti sans espaces autour,
+ * et le moment seulement s'il est connu (P18/S5) — sans moment, l'entrée garde la forme d'avant.
+ */
 function ranger(saisie: SaisieCigarette): Omit<CarnetEntry, 'id'> {
-  return { dateHeure: saisie.dateHeure, contexte: saisie.contexte.trim(), ressenti: saisie.ressenti.trim() };
+  return {
+    dateHeure: saisie.dateHeure,
+    contexte: saisie.contexte.trim(),
+    ressenti: saisie.ressenti.trim(),
+    ...(estMoment(saisie.moment) ? { moment: saisie.moment } : {}),
+  };
 }
 
 /** Résultat d'une cigarette neuve notée. */
@@ -79,7 +87,10 @@ export function noterCigarette(saisie: SaisieCigarette, objectif: Pick<EtatObjec
   return { entree, ecart, ok };
 }
 
-/** Modifie une entrée existante (sur place, dans le carnet) : jamais de phrase après un écart. */
+/**
+ * Modifie une entrée existante (sur place, dans le carnet) : jamais de phrase après un écart. Un moment
+ * décoché pendant la modification est retiré de l'entrée (elle est reconstruite, pas fusionnée).
+ */
 export function modifierCigarette(entrees: CarnetEntry[], id: string, saisie: SaisieCigarette): CarnetEntry[] {
-  return entrees.map((entree) => (entree.id === id ? { ...entree, ...ranger(saisie) } : entree));
+  return entrees.map((entree) => (entree.id === id ? { id: entree.id, ...ranger(saisie) } : entree));
 }

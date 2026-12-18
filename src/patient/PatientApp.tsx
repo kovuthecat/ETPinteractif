@@ -21,7 +21,7 @@ import EcranTest from './profil/EcranTest';
 import MonProfil from './profil/MonProfil';
 import PatientSubstituts from './substituts/PatientSubstituts';
 import Protocole from './substituts/Protocole';
-import PatientSituations from './situations/PatientSituations';
+import PatientSituations, { OUTIL_ECART } from './situations/PatientSituations';
 import { initialiserDonnees } from './lib/donnees';
 import { presentationAMontrer } from './ouverture/etat';
 import Presentation, { type FinPresentation } from './ouverture/Presentation';
@@ -74,6 +74,12 @@ function PatientApp() {
   const enAttente = useRef<Nav | null>(null);
   /** Fin de la présentation au-delà du premier écran : la porte se ferme au retour sur l'entrée de base. */
   const fermerAuRetour = useRef(false);
+  /**
+   * Fin d'une envie vers un autre écran (P18/S5 : « Noter cette cigarette », « Mon plan de secours ») : on
+   * remonte d'abord à l'écran d'où « Envie » a été touché, puis ce rappel empile le nouvel écran sur lui
+   * — rien de l'envie ne reste dans la pile. Le rappel reçoit l'écran atteint.
+   */
+  const apresEnvie = useRef<((arrivee: Nav) => Nav) | null>(null);
 
   useEffect(() => {
     // Premier chargement : état absent ou d'un ancien format → Aujourd'hui est l'entrée de base
@@ -89,6 +95,14 @@ function PatientApp() {
           setPresentationOuverte(false);
         }
         setNav(cible);
+        return;
+      }
+      const suite = apresEnvie.current;
+      if (suite) {
+        apresEnvie.current = null;
+        const entree = suite(etatOuAccueil(e.state));
+        window.history.pushState(entree, '');
+        setNav(entree);
         return;
       }
       setNav(etatOuAccueil(e.state));
@@ -143,6 +157,19 @@ function PatientApp() {
   const lancerEnvie = () => {
     const suivant = ouvrirEnvie(nav, choisirExercice(favorisCourants(), OUTILS));
     if (suivant !== nav) empiler(suivant);
+  };
+
+  /**
+   * Quitte l'envie pour un autre écran (fin d'envie, après « Pas cette fois ») : remonte à l'écran d'où
+   * « Envie » a été touché (`retourFinEnvie`), puis empile `construire(arrivee)` dessus ; « précédent »
+   * ramène alors à cet écran, pas à l'exercice. Entrée de départ introuvable : on empile sur l'écran courant.
+   */
+  const sortirDeLEnvieVers = (construire: (arrivee: Nav) => Nav) => {
+    const retour = retourFinEnvie(nav);
+    if (retour > 0) {
+      apresEnvie.current = construire;
+      back(retour);
+    } else empiler(construire(nav));
   };
 
   /** Remplace l'entrée courante (« Autre chose ? » pendant une envie : pas d'entrée par exercice essayé). */
@@ -323,6 +350,11 @@ function PatientApp() {
             // « Revenir à mon exercice » (P18/S3, T3) : sur un écran empilé dans l'envie, on remonte
             // jusqu'à l'exercice laissé ; le mode envie reste. Rien à retrouver : pas de bouton.
             onRevenirExercice={retourExercice(nav) > 0 ? () => back(retourExercice(nav)) : undefined}
+            // Fin d'une envie après « Pas cette fois » (P18/S5, planche 6) : on remonte d'où « Envie » a été
+            // touché, puis « Noter une cigarette » (moment dit pendant l'envie touché d'avance) ou le plan
+            // de secours s'empile dessus — « précédent » ramène à cet écran, pas à l'exercice.
+            onNoterCigarette={(moment) => sortirDeLEnvieVers((arrivee) => ouvrirNoter(arrivee, moment))}
+            onOuvrirPlanDeSecours={() => sortirDeLEnvieVers((arrivee) => ouvrirOutil(arrivee, OUTIL_ECART))}
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => empiler(ouvrirCarnet(nav))}
             onOuvrirGuideSubstituts={() => empiler(ouvrirComprendre(nav, { liste: 'substituts' }))}
@@ -370,12 +402,20 @@ function PatientApp() {
             />
           ) : nav.noter ? (
             <NoterCigarette
+              // Le moment dit pendant l'envie, touché d'avance (P18/S5) ; sans moment, aucune pastille.
+              moment={nav.moment}
               onBack={() => back(1)}
               onNotee={apresNote}
               onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             />
           ) : nav.carnet ? (
-            <PatientCarnet onBack={() => back(1)} onNoter={() => empiler(ouvrirNoter(nav))} accuse={accuseIci} />
+            <PatientCarnet
+              onBack={() => back(1)}
+              onNoter={() => empiler(ouvrirNoter(nav))}
+              accuse={accuseIci}
+              // L'outil proposé pour le moment le plus fréquent de la semaine (P18/S5).
+              onOuvrirOutil={(id) => empiler(ouvrirOutil(nav, id))}
+            />
           ) : (
             <MonParcours
               onNoter={() => empiler(ouvrirNoter(nav))}

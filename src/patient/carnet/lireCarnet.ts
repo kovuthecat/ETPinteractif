@@ -6,7 +6,7 @@
  * et rien ne lève : stockage absent, illisible ou qui n'est pas un tableau → tableau vide.
  */
 import { readJSON } from '../lib/storage';
-import type { CarnetEntry } from '../lib/carnetSynthese';
+import { estMoment, type CarnetEntry } from '../lib/carnetSynthese';
 
 /** Clé localStorage du carnet (E7, revue-chrome-2026-07). NE JAMAIS la changer : elle viderait le
  *  carnet de tous les appareils déjà installés. */
@@ -28,6 +28,9 @@ export function lireCarnet(): CarnetEntry[] {
       dateHeure: o.dateHeure,
       contexte: typeof o.contexte === 'string' ? o.contexte : '',
       ressenti: typeof o.ressenti === 'string' ? o.ressenti : '',
+      // Le moment touché (P18/S5) : facultatif ; une entrée ancienne n'en a pas, un identifiant inconnu
+      // (sauvegarde retouchée, version future) est écarté, l'entrée reste lisible.
+      ...(estMoment(o.moment) ? { moment: o.moment } : {}),
     });
   });
   return entrees;

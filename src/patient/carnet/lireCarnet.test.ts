@@ -105,3 +105,28 @@ describe('lireCarnet', () => {
     expect(lireCarnet()).toEqual(ecrit);
   });
 });
+
+describe('lireCarnet — le moment (P18/S5)', () => {
+  it("une entrée d'avant (sans moment) est relue telle quelle, sans champ en plus", () => {
+    const ancienne = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: 'Café', ressenti: 'Envie' };
+    fake.setItem(CLE_CARNET, JSON.stringify([ancienne]));
+    const lu = lireCarnet();
+    expect(lu).toEqual([ancienne]);
+    expect('moment' in lu[0]).toBe(false);
+  });
+
+  it('un moment connu est lu, avec le reste de l\'entrée', () => {
+    const avec = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', moment: 'stress' };
+    fake.setItem(CLE_CARNET, JSON.stringify([avec]));
+    expect(lireCarnet()).toEqual([avec]);
+  });
+
+  it('un moment inconnu ou mal typé est ignoré, l\'entrée reste', () => {
+    for (const moment of ['inconnu', 42, null, '', ['stress']]) {
+      fake.setItem(CLE_CARNET, JSON.stringify([{ id: 'a', dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', moment }]));
+      const lu = lireCarnet();
+      expect(lu, JSON.stringify(moment)).toHaveLength(1);
+      expect('moment' in lu[0], JSON.stringify(moment)).toBe(false);
+    }
+  });
+});

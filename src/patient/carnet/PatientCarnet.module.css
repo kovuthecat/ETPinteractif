@@ -95,6 +95,67 @@
   width: 100%;
 }
 
+/* « C'était plutôt… » (P18/S5, planche 5) : sept pastilles facultatives, qui passent à la ligne. */
+.facultatif {
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.moments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.moment {
+  min-height: var(--target-min);
+  padding: 8px 14px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font: 600 15px 'Work Sans', sans-serif;
+  color: var(--color-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.moment[aria-pressed='true'] {
+  border-color: var(--color-nav);
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
+}
+
+.moment:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+/* Le moment le plus fréquent de la semaine, et l'outil qui va avec (P18/S5). */
+.momentFrequent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--color-nav);
+  border-radius: 0;
+}
+
+.momentFrequentTexte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.momentFrequentOutil {
+  gap: 2px;
+  color: var(--color-nav);
+  text-align: left;
+}
+
 .formActions {
   display: flex;
   flex-wrap: wrap;

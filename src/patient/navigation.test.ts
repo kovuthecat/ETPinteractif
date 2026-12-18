@@ -34,7 +34,9 @@ import {
 import sourceApp from './PatientApp.tsx?raw';
 import { SECTIONS_PROTOCOLE } from '../content/tabac/modulation';
 import { NOM_APP } from './identite';
+import { libelleMoment, MOMENTS } from './lib/carnetSynthese';
 import { TITRE_BIENVENUE } from './ouverture/textes';
+import { PHRASES } from './situations/phrases';
 
 /**
  * Un dossier d'essai ajouté au registre pour ces tests : la navigation se prouve sans dépendre du
@@ -558,7 +560,7 @@ describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
   });
 });
 
-describe('« Mon carnet de suivi » — sous-écran de Mon parcours (P12/S9, remplace l\'arrivée de D29)', () => {
+describe('« Mon carnet » — sous-écran de Mon parcours (P12/S9, remplace l\'arrivée de D29)', () => {
   it('« Ouvrir mon carnet » (journal) ou « Voir mon carnet » : EMPILE l\'écran du carnet, d\'où que l\'on vienne', () => {
     const depuisOutil = ouvrirCarnet({ espace: 'outils', phrase: 'manque', outil: 'outil-journal', idx: 2 });
     expect(depuisOutil).toEqual({ espace: 'parcours', carnet: true, idx: 3 });
@@ -566,10 +568,10 @@ describe('« Mon carnet de suivi » — sous-écran de Mon parcours (P12/S9, rem
     expect(ouvrirSousEcran(racine('parcours'), { carnet: true })).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
   });
 
-  it('un sous-écran, plus un repère : pas la racine, titre « Mon carnet de suivi », survit au rechargement', () => {
+  it('un sous-écran, plus un repère : pas la racine, titre « Mon carnet », survit au rechargement', () => {
     const ouvert = ouvrirCarnet(racine('parcours'));
     expect(estRacine(ouvert)).toBe(false);
-    expect(titrePage(ouvert)).toBe(`Mon carnet de suivi — ${NOM_APP}`);
+    expect(titrePage(ouvert)).toBe(`Mon carnet — ${NOM_APP}`);
     expect(lireEtat(ouvert)).toEqual(ouvert);
     expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
   });
@@ -579,7 +581,7 @@ describe('« Mon carnet de suivi » — sous-écran de Mon parcours (P12/S9, rem
     const lu = lireEtat(ancien);
     expect(lu).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
     expect(estRacine(lu!)).toBe(false);
-    expect(titrePage(lu!)).toBe(`Mon carnet de suivi — ${NOM_APP}`);
+    expect(titrePage(lu!)).toBe(`Mon carnet — ${NOM_APP}`);
   });
 
   it('retour : « précédent » ramène d\'où l\'on vient (une entrée) ; un onglet remonte à l\'entrée de base', () => {
@@ -1154,6 +1156,84 @@ describe('« Revenir à mon exercice » pendant une envie (P18/S3, T3)', () => {
     expect(sourceApp).toMatch(/onRevenirExercice=\{retourExercice\(nav\) > 0 \? \(\) => back\(retourExercice\(nav\)\) : undefined\}/);
     // La barre suit `barreVisible`, qui la cache pendant l'envie.
     expect(sourceApp).toMatch(/const avecBarre = barreVisible\(nav, presentationOuverte\);/);
+  });
+});
+
+describe('« Noter cette cigarette » à la fin d\'une envie : le moment dit pendant l\'envie (P18/S5, T1)', () => {
+  const R = 'outil-respiration';
+  /** La phrase de l'écran « Qu'est-ce qui se passe ? », par ses mots (jamais par son identifiant écrit en dur). */
+  const phraseStress = PHRASES.find((p) => p.phrase === 'Je stresse, je suis à cran')!;
+
+  it('Envie → Dire ce qui se passe → « Je stresse, je suis à cran » → fin : « Noter » s\'empile sur l\'écran d\'où l\'on vient, moment « le stress »', () => {
+    const depart = ouvrirSousEcran(racine('parcours'), { carnet: true });
+    const h = pile(racine('parcours'));
+    h.empiler(depart);
+    h.empiler(ouvrirEnvie(h.courant, R));
+    h.empiler(direCeQuiSePasse(h.courant));
+    h.empiler(ouvrirSousEcran(h.courant, { phrase: phraseStress.id }));
+    h.empiler(ouvrirSousEcran(h.courant, { outil: 'outil-bouger' }));
+    // La phrase choisie pendant l'envie est dans l'état de navigation de l'écran ouvert (identifiant seul).
+    const moment = h.courant.phrase;
+    expect(moment).toBe(phraseStress.id);
+    // La fin de l'envie remonte d'où « Envie » a été touché (c'est ce que fait `PatientApp`), puis « Noter » s'empile.
+    h.reculer(retourFinEnvie(h.courant));
+    expect(h.courant).toEqual(depart);
+    h.empiler(ouvrirNoter(h.courant, moment));
+    expect(h.courant).toEqual({ espace: 'parcours', noter: true, moment: 'stress', idx: depart.idx + 1 });
+    expect(libelleMoment(h.courant.moment!)).toBe('le stress');
+    // « précédent » (ou « Annuler ») ramène à l'écran de départ, jamais à l'exercice de l'envie.
+    h.reculer(1);
+    expect(h.courant).toEqual(depart);
+  });
+
+  it('chacune des sept phrases a son moment à toucher, du même identifiant', () => {
+    expect(PHRASES.map((p) => p.id).sort()).toEqual(MOMENTS.map((m) => m.id).sort());
+    for (const p of PHRASES) {
+      const noter = ouvrirNoter(racine('parcours'), p.id);
+      expect(noter.moment, p.id).toBe(p.id);
+      expect(libelleMoment(noter.moment!), p.id).toBeTruthy();
+    }
+  });
+
+  it('le moment est un identifiant, il survit à un aller-retour JSON ; sans moment, l\'état garde la forme d\'avant', () => {
+    const avec = ouvrirNoter(racine('parcours'), 'stress');
+    expect(estRacine(avec)).toBe(false);
+    expect(lireEtat(JSON.parse(JSON.stringify(avec)))).toEqual(avec);
+    expect(Object.keys(avec).sort()).toEqual(['espace', 'idx', 'moment', 'noter']);
+    expect(Object.keys(ouvrirNoter(racine('parcours'))).sort()).toEqual(['espace', 'idx', 'noter']);
+    expect(titrePage(avec)).toBe(`Noter une cigarette — ${NOM_APP}`);
+  });
+
+  it('un moment inconnu est écarté (état ancien ou retouché) ; hors de « Noter », il n\'existe pas', () => {
+    expect(ouvrirNoter(racine('parcours'), 'inconnu')).toEqual({ espace: 'parcours', noter: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', noter: true, moment: 'inconnu', idx: 1 })).toEqual({ espace: 'parcours', noter: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', noter: true, moment: 42, idx: 1 })).toEqual({ espace: 'parcours', noter: true, idx: 1 });
+    expect(lireEtat({ espace: 'parcours', moment: 'stress', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
+    expect(lireEtat({ espace: 'parcours', carnet: true, moment: 'stress', idx: 1 })).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
+    expect(lireEtat({ espace: 'outils', envie: true, moment: 'stress', idx: 1 })).toEqual({ espace: 'outils', envie: true, idx: 1 });
+  });
+
+  it('PatientApp : la fin d\'envie remonte d\'abord, puis empile « Noter » (moment) ou le plan de secours ; l\'écran reçoit le moment', () => {
+    expect(sourceApp).toMatch(
+      /onNoterCigarette=\{\(moment\) => sortirDeLEnvieVers\(\(arrivee\) => ouvrirNoter\(arrivee, moment\)\)\}/,
+    );
+    expect(sourceApp).toMatch(
+      /onOuvrirPlanDeSecours=\{\(\) => sortirDeLEnvieVers\(\(arrivee\) => ouvrirOutil\(arrivee, OUTIL_ECART\)\)\}/,
+    );
+    expect(sourceApp).toMatch(/<NoterCigarette[\s\S]*?moment=\{nav\.moment\}/);
+    // Le rappel est appliqué à l'écran atteint, au `popstate`, jamais avant : rien de l'envie ne reste dans la pile.
+    expect(sourceApp).toMatch(/apresEnvie\.current = construire;\s*back\(retour\);/);
+  });
+
+  it('le plan de secours s\'ouvre comme un outil direct, sans mode envie, sur l\'écran d\'où l\'on vient', () => {
+    const h = pile(ACCUEIL);
+    h.empiler(ouvrirEnvie(h.courant, R));
+    h.reculer(retourFinEnvie(h.courant));
+    h.empiler(ouvrirOutil(h.courant, 'outil-faux-pas'));
+    expect(h.courant).toEqual({ espace: 'outils', outil: 'outil-faux-pas', idx: 1 });
+    expect(barreVisible(h.courant, false)).toBe(false);
+    h.reculer(1);
+    expect(h.courant).toEqual(ACCUEIL);
   });
 });
 

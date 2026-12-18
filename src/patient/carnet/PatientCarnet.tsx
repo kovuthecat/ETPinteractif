@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, Ref } from 'react';
-import { ArrowLeft, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import { surChangementDonnees } from '../lib/storage';
 import {
+  libelleMoment,
+  momentFrequent,
   syntheseCarnet,
   TRANCHE_ORDER,
   TRANCHE_LABELS,
@@ -10,15 +12,26 @@ import {
 } from '../lib/carnetSynthese';
 import { ecrireEntrees, lireEntrees, modifierCigarette } from './entreesCarnet';
 import FormulaireCigarette, { MentionConfidentialite, type SaisieCigarette } from './FormulaireCigarette';
+import { outilDuMoment } from './outilDuMoment';
 import styles from './PatientCarnet.module.css';
 
+/** Le moment le plus fréquent de la semaine (P18/S5, planche 5) : « Le plus souvent cette semaine : le stress (3 fois) ». */
+export function phraseMomentFrequent(libelle: string, count: number): string {
+  return `Le plus souvent cette semaine : ${libelle} (${count} fois)`;
+}
+
+// à revalider (Thibault) : l'introduction du bouton qui ouvre l'outil proposé pour ce moment.
+export const OUTIL_QUI_VA_AVEC = 'Un outil qui va avec :';
+
 interface PatientCarnetProps {
-  /** « ← Retour » (« précédent ») : revient d'où l'on vient. */
+  /** « ‹ Retour » (« précédent ») : revient d'où l'on vient. */
   onBack: () => void;
   /** « + Noter une cigarette » : ouvre l'écran « Noter une cigarette » (empilé sur le carnet). */
   onNoter: () => void;
   /** L'accusé d'une cigarette notée depuis le carnet, au retour (`AccuseNote`) ; absent : rien. */
   accuse?: ReactNode;
+  /** Ouvre l'outil proposé pour le moment le plus fréquent (identifiant de l'outil) ; absent : pas de bouton. */
+  onOuvrirOutil?: (id: string) => void;
 }
 
 /** Une chaîne `datetime-local` sans décalage est interprétée en heure locale par `Date` (spec ES2015). */
@@ -40,7 +53,7 @@ function formatDateHeure(value: string): string {
  * Modifier une entrée ne dit jamais la phrase après un écart (P7/S12) : elle ne suit qu'une
  * cigarette neuve, notée sur l'écran « Noter une cigarette ».
  */
-export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnetProps) {
+export default function PatientCarnet({ onBack, onNoter, accuse, onOuvrirOutil }: PatientCarnetProps) {
   const [entries, setEntries] = useState<CarnetEntry[]>(lireEntrees);
   const [form, setForm] = useState<SaisieCigarette | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -87,7 +100,7 @@ export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnet
   function startEdit(entry: CarnetEntry) {
     setConfirmClear(false);
     setEditingId(entry.id);
-    setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti });
+    setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti, moment: entry.moment });
   }
 
   function enregistrer(saisie: SaisieCigarette) {
@@ -113,11 +126,15 @@ export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnet
   // liste seule ne tenait pas la promesse du libellé d'intro. `null` tant que le volume de
   // saisies (7 jours glissants) est trop faible pour qu'un agrégat ait du sens.
   const synthese = syntheseCarnet(entries);
+  // Le moment le plus fréquent de la semaine (P18/S5) : dès deux entrées qui en portent un, sans attendre
+  // le volume de la synthèse ; l'outil qui va avec est le premier « Maintenant » de la phrase du même nom.
+  const frequent = momentFrequent(entries);
+  const outilFrequent = frequent ? outilDuMoment(frequent.id) : null;
 
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
       <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>
@@ -158,6 +175,22 @@ export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnet
         entries.length === 0 && (
           <p className={styles.empty}>Aucune entrée pour l'instant. Notez votre première consommation avec le bouton ci-dessous.</p>
         )
+      )}
+
+      {frequent && (
+        <div className={`${styles.momentFrequent} card`}>
+          <p className={styles.momentFrequentTexte}>{phraseMomentFrequent(frequent.libelle, frequent.count)}</p>
+          {outilFrequent && onOuvrirOutil && (
+            <button
+              type="button"
+              className={`btn btn--tertiary ${styles.momentFrequentOutil}`}
+              onClick={() => onOuvrirOutil(outilFrequent.id)}
+            >
+              {OUTIL_QUI_VA_AVEC} {outilFrequent.titre}
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       )}
 
       {/* Au retour de l'écran « Noter » : « C'est noté », ou la phrase après un écart quand elle est due. */}
@@ -244,6 +277,8 @@ export function EntreeCarnet({
   premierChampRef,
 }: EntreeCarnetProps) {
   const date = formatDateHeure(entree.dateHeure);
+  // Un identifiant de moment inconnu (sauvegarde retouchée) ne s'affiche pas.
+  const libelleMomentEntree = entree.moment === undefined ? undefined : libelleMoment(entree.moment);
   return (
     <li className={styles.entryBloc}>
       <div className={`${styles.entry} card`}>
@@ -272,6 +307,11 @@ export function EntreeCarnet({
         {entree.ressenti && (
           <p className={styles.entryLine}>
             <span className={styles.entryLabel}>Ressenti —</span> {entree.ressenti}
+          </p>
+        )}
+        {libelleMomentEntree !== undefined && (
+          <p className={styles.entryLine}>
+            <span className={styles.entryLabel}>C'était plutôt —</span> {libelleMomentEntree}
           </p>
         )}
       </div>

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P18/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "32c7530d5937b8069de68f4f20a281ac702b8add6d1a817a5721073ecabd42be",
+  "nonSuivis": [
+    "src/patient/carnet/outilDuMoment.ts"
+  ],
+  "date": "2026-12-18T12:08:56.738Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16629
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15264
+    }
+  ]
+}
