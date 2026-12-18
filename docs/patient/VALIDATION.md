@@ -4,6 +4,14 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P18/S2 — Aujourd'hui un pas à la fois, Mon parcours aux titres exacts (2026-12-18)
+
+À juger au téléphone (S8 rassemble). Maquette : `design/maquettes/corrections-revue.html`, planches 3 et 4.
+
+- [ ] **Aujourd'hui, « je prépare » avec une date** — le compte à rebours en tête, puis « Mon prochain pas » (un seul pas, « 2 sur 5 », « Voir tous mes premiers pas », « Ne plus afficher ici ») : l'écran dit-il bien « où j'en suis, et quoi faire ensuite » ? La coche des pas faits, dans la liste dépliée, se lit-elle ?
+- [ ] **Mon parcours au premier jour** — « Fait », « Prochain pas », « À essayer », « Ce que j'ai fait » avec la phrase d'attente, ni niveau ni compagnon : paraît-il trop vide (revers dit sur la planche 4) ?
+- [ ] **« J'ai tenu face à une envie, sans l'app ›»** en simple lien sous la phrase d'attente (un bouton discret, comme avant, une fois une victoire obtenue) : assez visible ?
+
 ## P18/S1 — « Je n'y suis pas encore », présentation, 3114 (2026-12-18)
 
 À juger au téléphone (S8 rassemble). Décision : `docs/decisions/2026-12-18-app-patient-corrections-revue.md` ; textes : `docs/patient/premier-lancement.md` §A et §B4.
