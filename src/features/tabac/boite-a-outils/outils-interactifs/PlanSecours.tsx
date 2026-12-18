@@ -13,13 +13,14 @@ import styles from './PlanSecours.module.css';
 
 type GesteKey = 'jeter' | 'appeler' | 'relire';
 
-// Verbatim, extrait (sans reformulation) de `outil.proposition` (outils.ts, l.233) :
-// « Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je jette immédiatement
-// le paquet et le briquet. 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89.
+// Verbatim, extrait (sans reformulation) de `outil.proposition` (outils.ts) :
+// « Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je me débarrasse de ce
+// qui reste (paquet, briquet). 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89.
 // 3. Je relis mes raisons. » — isolés en 3 items cochables (même texte, mise en
-// forme différente).
+// forme différente). Le premier geste suit le texte atténué de P18 (planche 10) : l'outil ne
+// redit pas « Je jette immédiatement » quand la fiche dit « Je me débarrasse de ce qui reste ».
 const GESTES: { id: GesteKey; texte: string }[] = [
-  { id: 'jeter', texte: 'Je jette immédiatement le paquet et le briquet.' },
+  { id: 'jeter', texte: 'Je me débarrasse de ce qui reste (paquet, briquet).' },
   { id: 'appeler', texte: "J'appelle quelqu'un — un proche, mon soignant, le 39 89." },
   { id: 'relire', texte: 'Je relis mes raisons.' },
 ];
