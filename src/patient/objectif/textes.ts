@@ -423,8 +423,11 @@ export const DEPLACER_LA_DATE = 'Déplacer la date';
 export const PHRASE_SOUS_DATE = 'Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.';
 /** L3 §C point 2. */
 export const DIMINUER_OU_PAS = "Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.";
-/** Le lien qui active le suivi des cigarettes (L3 §C point 2, G1 n° 2). */
-export const SUIVRE_MES_CIGARETTES = "Suivre mes cigarettes jusqu'à la date";
+/**
+ * Le lien qui active le suivi des cigarettes (L3 §C point 2, G1 n° 2) — renommé pour dire ce qu'il
+ * fait (P18, planche 5 « Les noms » ; décision du 2026-12-18, n° 5).
+ */
+export const SUIVRE_MES_CIGARETTES = 'Donner mon chiffre de la semaine';
 
 // ---------------------------------------------------------------------------------------
 // Stockage impossible

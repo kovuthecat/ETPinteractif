@@ -6,6 +6,7 @@ import { epinglerIndicateur, MAX_INDICATEURS, retirerIndicateur } from './gestes
 import { useSourcesIndicateurs } from './useSourcesIndicateurs';
 import { valeursIndicateurs } from './valeursIndicateurs';
 import {
+  CHOISIR_MES_REPERES,
   EPINGLER,
   PAS_ENCORE_DE_VALEUR,
   reperesAffiches,
@@ -43,7 +44,8 @@ interface ChoixReperesProps {
  * aujourd'hui et de quoi l'épingler sur l'accueil ou l'en retirer (`L3-tenir-ajouts.md` §N ; maquette
  * `L3-tenir-ajouts.html`, planche 1, variante C). Trois au plus ; au quatrième, l'écran dit qu'il
  * faut en retirer un et n'en retire aucun. Sans objectif, rien : l'accueil reste celui d'avant.
- * Replié par défaut ; « Choisir mes repères » l'ouvre.
+ * Replié par défaut ; sous son titre, « Choisir mes repères » (P18, planche 4 : le lien a quitté
+ * Aujourd'hui pour vivre ici), qui l'ouvre.
  */
 export default function ChoixReperes({ objectif, jour }: ChoixReperesProps) {
   const { gestes, proposes, sources, modifier } = useSourcesIndicateurs(objectif, jour);
@@ -91,7 +93,10 @@ export default function ChoixReperes({ objectif, jour }: ChoixReperesProps) {
       onToggle={(e) => setOuvert(e.currentTarget.open)}
     >
       <summary className={styles.choixTitre}>
-        <span>{TITRE_CHOIX_REPERES}</span>
+        <span className={styles.choixTete}>
+          <span>{TITRE_CHOIX_REPERES}</span>
+          <span className={styles.choixSous}>{CHOISIR_MES_REPERES}</span>
+        </span>
         <ChevronDown size={20} aria-hidden="true" className={styles.choixChevron} />
       </summary>
       <div className={styles.choixCorps}>

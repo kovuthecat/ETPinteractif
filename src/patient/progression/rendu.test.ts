@@ -110,7 +110,7 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
     expect(t).toContain('Prochain niveau à 175 points');
     expect(t).toContain('9 envies traversées');
     expect(t).toContain('Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.');
-    expect(t).toContain("J'ai laissé passer une envie");
+    expect(t).toContain("J'ai tenu face à une envie, sans l'app");
     expect(t).toContain('Afficher mes points et niveaux');
   });
 
@@ -152,16 +152,18 @@ describe('T1 — niveau et envies traversées dans Mon parcours', () => {
     expect(texte(parcours(true))).toContain('Niveau 3 86 points');
   });
 
-  it('nouvel utilisateur (zéro geste) : niveau 1, aucun « 0 envie », aucun « 0 victoire »', () => {
+  it('nouvel utilisateur (zéro geste) : ni niveau (P18/S2 : après le premier point), aucun « 0 envie », aucun « 0 victoire »', () => {
     aujourdhui();
     simulerStockage(null);
     const t = texte(parcours(true));
-    expect(t).toContain('Niveau 1');
-    expect(t).toContain('Prochain niveau à 25 points');
+    expect(t).not.toContain('Niveau 1');
+    expect(t).not.toContain('Prochain niveau');
     expect(t).not.toMatch(/\b0 envies?\b/);
     expect(t).not.toMatch(/\b0 victoires?\b/);
-    expect(t).toContain("J'ai laissé passer une envie");
-    expect(t).toContain('Mes victoires');
+    // « Ce que j'ai fait » vide : la phrase d'attente et le bouton renommé, pas encore « Mes victoires ».
+    expect(t).toContain('Vos victoires viendront ici : envies traversées, outils essayés, jours tenus.');
+    expect(t).toContain("J'ai tenu face à une envie, sans l'app");
+    expect(t).not.toContain('Mes victoires');
   });
 });
 

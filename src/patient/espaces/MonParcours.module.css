@@ -81,11 +81,18 @@
   box-shadow: 0 0 0 5px var(--color-nav-soft);
 }
 
-/* Le titre de la troisième pierre (« Ce que j'ai fait »), au-dessus de ses cartes. */
+/* Le mot de tête d'une pierre (P18, planche 4) : son état (« Fait », « Prochain pas ») ou son titre
+   (« À essayer », « Ce que j'ai fait »), à hauteur de la marque. */
+.pierreEtat,
 .pierreTitre {
-  margin: 8px 0 0;
-  font-size: 18px;
-  font-weight: 700;
+  margin: 0;
+  line-height: 44px;
+  min-height: 44px;
+}
+
+/* « À venir » : estompé, comme sa marque. */
+.pierre[data-etat-pierre='a-venir'] > .pierreEtat {
+  color: var(--color-text-soft);
 }
 
 /* « Choisir mon objectif › », tant qu'il n'y en a pas : une carte entière à toucher. */

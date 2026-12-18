@@ -1,5 +1,5 @@
 /**
- * « Noter une cigarette » et « Mon carnet de suivi », deux écrans à part (P12/S9, R8 et R9), et la
+ * « Noter une cigarette » et « Mon carnet », deux écrans à part (P12/S9, R8 et R9), et la
  * racine de Mon parcours allégée : rendus statiques avec un stockage simulé et la date du jour fixée
  * au 13 décembre 2026, 10 h 30. (Copie isolée : les écrans se jouent au navigateur en S18.)
  *
@@ -106,7 +106,7 @@ describe('La racine de Mon parcours, allégée (planche 4-A)', () => {
       expect(t).not.toContain(absent);
     }
     // L'entrée : titre, chiffre des sept derniers jours (l'entrée du 20 novembre n'y est pas), deux gestes.
-    expect(t).toContain('Mon carnet de suivi 2 consommations notées ces 7 derniers jours');
+    expect(t).toContain('Mon carnet 2 consommations notées ces 7 derniers jours');
     expect(t).toContain('Noter une cigarette');
     expect(t).toContain('Voir mon carnet');
   });
@@ -114,25 +114,23 @@ describe('La racine de Mon parcours, allégée (planche 4-A)', () => {
   it('le chiffre dès une seule cigarette notée, au singulier ; sans aucune, la phrase de la maquette', () => {
     aujourdhui();
     simulerStockage([entree('a', '2026-12-13T08:00')]);
-    expect(texte(parcours())).toContain('Mon carnet de suivi 1 consommation notée ces 7 derniers jours');
+    expect(texte(parcours())).toContain('Mon carnet 1 consommation notée ces 7 derniers jours');
     simulerStockage([]);
     const vide = texte(parcours());
     expect(vide).toContain(CARNET_VIDE_7_JOURS);
     expect(vide).not.toMatch(/\b0 consommation/);
   });
 
-  it("l'ordre du chemin (P16/S4) : objectif et repère, carnet, ce que j'ai fait et victoires, compagnon et niveau, numéros d'aide ; profil, données et À propos derrière la roue", () => {
+  it("l'ordre du chemin (P16/S4 ; P18/S2) : objectif et repère, carnet, à essayer, ce que j'ai fait, numéros d'aide ; profil, données et À propos derrière la roue", () => {
     aujourdhui();
     simulerStockage([entree('a', '2026-12-13T08:00')], ARRETE);
     const t = texte(parcours());
     const ordre = [
       "Changer d'objectif",
       '12 jours depuis mon arrêt',
-      'Mon carnet de suivi',
+      'Mon carnet',
+      'À essayer',
       "Ce que j'ai fait",
-      'Mes victoires',
-      'Mon compagnon',
-      'Niveau 1',
       '3114',
     ].map((repere) => t.indexOf(repere));
     expect(ordre.every((i) => i >= 0)).toBe(true);
@@ -279,7 +277,7 @@ describe('« Modifier » sur place, dans le carnet (planche 6, acquis)', () => {
   });
 });
 
-describe("L'écran « Mon carnet de suivi » (planche 6, A)", () => {
+describe("L'écran « Mon carnet » (planche 6, A ; un seul nom, P18)", () => {
   it("Retour, titre, phrase, confidentialité, tendances, « Noter une cigarette », Historique avec « Effacer le carnet », entrées", () => {
     aujourdhui();
     simulerStockage(
@@ -288,10 +286,10 @@ describe("L'écran « Mon carnet de suivi » (planche 6, A)", () => {
     );
     const html = renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />);
     const t = texte(html);
-    expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Mon carnet de suivi<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Mon carnet<\/h1>/);
     const ordre = [
       'Retour',
-      'Mon carnet de suivi',
+      'Mon carnet',
       'Notez chaque cigarette',
       'Ces données restent uniquement sur cet appareil',
       'Vos tendances — 7 derniers jours',
@@ -352,5 +350,42 @@ describe('Câblage (PatientApp) : le repère d\'arrivée au carnet a disparu', (
     // Plus d'arrivée calée sur le titre du carnet : ni identifiant, ni défilement vers lui.
     expect(sourceApp).not.toContain('ID_TITRE_CARNET');
     expect(sourceApp).not.toContain('scrollIntoView');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Un seul nom pour le carnet (P18/S2, planche 5 « Les noms »)
+// ---------------------------------------------------------------------------------------
+
+/** Les sources de l'app patient, tests exceptés (ils citent les anciens noms pour les interdire). */
+const SOURCES_PATIENT = import.meta.glob<string>(['/src/patient/**/*.{ts,tsx}', '!/src/patient/**/*.test.{ts,tsx}'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+/**
+ * `navigation.ts` (titre de l'onglet du navigateur) n'est pas dans la zone de cette session : il
+ * appartient à S3 en même temps, puis à S5 ; la passe d'ensemble de S8 le vérifie (écart consigné
+ * dans `plans/P18/S2.md`, « Écarts au plan »).
+ */
+const HORS_ZONE = ['/src/patient/navigation.ts'];
+
+/** Le code seul : commentaires retirés (un commentaire qui cite l'ancien nom n'est pas une chaîne). */
+function sansCommentaires(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+}
+
+describe('« Mon carnet » partout, « Donner mon chiffre de la semaine » (P18/S2)', () => {
+  it("aucune chaîne de src/patient/ ne dit « Mon carnet de suivi » ni « Suivre mes cigarettes jusqu'à la date »", () => {
+    const fichiers = Object.keys(SOURCES_PATIENT).filter((f) => !HORS_ZONE.includes(f));
+    expect(fichiers.length).toBeGreaterThan(100);
+    const fautifs = fichiers.filter((f) =>
+      /Mon carnet de suivi|Suivre mes cigarettes jusqu'à la date/i.test(sansCommentaires(SOURCES_PATIENT[f]).replace(/\s+/g, ' ')),
+    );
+    expect(fautifs).toEqual([]);
+    // Le contrôle mord : l'ancien nom, dans du code, serait trouvé.
+    expect(/Mon carnet de suivi/.test(sansCommentaires("const t = 'Mon carnet de suivi'; // Mon carnet de suivi"))).toBe(true);
+    expect(/Mon carnet de suivi/.test(sansCommentaires('/* Mon carnet de suivi */ const t = 1;'))).toBe(false);
   });
 });

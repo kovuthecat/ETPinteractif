@@ -29,7 +29,7 @@ function formatDateHeure(value: string): string {
 }
 
 /**
- * Écran « Mon carnet de suivi » (E7, revue-chrome-2026-07 ; écran à part depuis P12/S9, R9,
+ * Écran « Mon carnet » (un seul nom depuis P18, planche 5 ; E7, revue-chrome-2026-07 ; écran à part depuis P12/S9, R9,
  * planche 6) : sous-écran de Mon parcours. La phrase du carnet, la mention de confidentialité, les
  * tendances des 7 derniers jours, « + Noter une cigarette » (qui ouvre l'écran de saisie),
  * l'historique chronologique, la modification d'une entrée **sur place** (le formulaire s'ouvre sous
@@ -121,7 +121,7 @@ export default function PatientCarnet({ onBack, onNoter, accuse }: PatientCarnet
         Retour
       </button>
       <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>
-        Mon carnet de suivi
+        Mon carnet
       </h1>
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>

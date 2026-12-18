@@ -365,8 +365,17 @@ export function libelleEnviesTraversees(n: number): string {
 /** Sous-titre fixe du compteur (réponse G1 n° 10). */
 export const SOUS_TITRE_ENVIES = 'Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.';
 
-/** Déclarer une envie sans outil, depuis Mon parcours (§J point 3). */
-export const J_AI_LAISSE_PASSER = "J'ai laissé passer une envie";
+/**
+ * Déclarer une envie tenue sans outil, depuis Mon parcours (§J point 3) — renommé pour dire qu'il ne
+ * compte pas une envie déjà dite en fin d'exercice (P18, planche 4 ; décision du 2026-12-18, n° 4).
+ */
+export const J_AI_LAISSE_PASSER = "J'ai tenu face à une envie, sans l'app";
+
+/**
+ * « Ce que j'ai fait », tant que rien n'y est encore (P18, planche 4) : la phrase d'attente, à la
+ * place de cartes qui ne disent encore rien.
+ */
+export const ATTENTE_VICTOIRES = 'Vos victoires viendront ici : envies traversées, outils essayés, jours tenus.';
 
 // ---------------------------------------------------------------------------------------
 // Se récompenser : déclarer une somme mise de côté (P7/S14, T2)

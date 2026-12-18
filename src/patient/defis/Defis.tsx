@@ -143,7 +143,8 @@ export default function Defis({
     <section className={`${styles.defis} card`} aria-labelledby="defis-titre">
       {/* à revalider (Thibault) : titres et boutons de la carte des défis (N2) */}
       <h2 id="defis-titre" className={styles.titre}>
-        {enCours === undefined ? 'Un défi à essayer' : 'Mon défi'}
+        {/* « Un défi », sous la pierre « À essayer » (P18, planche 4) : plus « Un défi à essayer ». */}
+        {enCours === undefined ? 'Un défi' : 'Mon défi'}
       </h2>
 
       {montre !== undefined && <p className={styles.libelle}>{montre.libelle}</p>}

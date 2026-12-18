@@ -33,8 +33,11 @@ import styles from './MonParcours.module.css';
 // Le chemin de pierres (P16/S4) : logique pure, testée (`renduParcours.test.tsx`)
 // ---------------------------------------------------------------------------------------
 
-/** Les quatre pierres du chemin, dans l'ordre (décision du 2026-12-15 : l'ordre P12 est défait). */
-export const PIERRES = ['objectif', 'carnet', 'fait', 'compagnon'] as const;
+/**
+ * Les pierres du chemin, dans l'ordre (décision du 2026-12-15 : l'ordre P12 est défait ; P18,
+ * planche 4 : « À essayer » — les premiers pas et le défi — sort de « Ce que j'ai fait »).
+ */
+export const PIERRES = ['objectif', 'carnet', 'defi', 'fait', 'compagnon'] as const;
 export type Pierre = (typeof PIERRES)[number];
 
 /** `ici` : le prochain pas (pierre claire) ; `faite` : son geste a eu lieu (pierre verte) ; `a-venir` sinon. */
@@ -44,7 +47,7 @@ export type EtatPierre = 'ici' | 'faite' | 'a-venir';
  * L'état de chaque pierre, d'après les gestes déjà faits : `faite` dès que son geste a eu lieu au
  * moins une fois ; `ici` pour la première pierre qui attend encore un geste — l'objectif tant qu'il
  * n'y en a pas (il n'est jamais « fait » sans lui), sinon la première non faite ; aucune `ici` quand
- * les quatre sont faites ; `a-venir` pour les autres.
+ * toutes sont faites ; `a-venir` pour les autres.
  */
 export function etatPierres(faites: Readonly<Record<Pierre, boolean>>): Record<Pierre, EtatPierre> {
   const ici = PIERRES.find((p) => !faites[p]);
@@ -55,25 +58,31 @@ export function etatPierres(faites: Readonly<Record<Pierre, boolean>>): Record<P
 
 /**
  * Le geste de chaque pierre a-t-il eu lieu au moins une fois ? L'objectif : choisi. Le carnet : une
- * cigarette notée ou une journée sans tabac marquée. « Ce que j'ai fait » : un outil mené au bout ou
- * une envie traversée. Le compagnon : choisi. Lecture seule : rien n'est écrit ni compté ici.
+ * cigarette notée ou une journée sans tabac marquée. « À essayer » : un défi fait. « Ce que j'ai
+ * fait » : un outil mené au bout ou une envie traversée. Le compagnon : choisi. Lecture seule : rien
+ * n'est écrit ni compté ici.
  */
 export function pierresFaites(donnees: {
   objectif: Objectif | null;
   journeesSansTabac: readonly string[];
   entreesCarnet: readonly CarnetEntry[];
-  gestes: Pick<EtatProgression, 'outils' | 'enviesTraversees'>;
+  gestes: Pick<EtatProgression, 'outils' | 'enviesTraversees'> & Partial<Pick<EtatProgression, 'defisFaits'>>;
   compagnonChoisi: boolean;
 }): Record<Pierre, boolean> {
   return {
     objectif: donnees.objectif !== null,
     carnet: donnees.entreesCarnet.length > 0 || donnees.journeesSansTabac.length > 0,
+    defi: (donnees.gestes.defisFaits ?? 0) > 0,
     fait: Object.keys(donnees.gestes.outils).length > 0 || donnees.gestes.enviesTraversees > 0,
     compagnon: donnees.compagnonChoisi,
   };
 }
 
-/** Ce que dit chaque état au lecteur d'écran : la couleur n'est jamais le seul signal. */
+/**
+ * Le mot de chaque état, en tête des pierres sans titre (l'objectif, le carnet : « Fait »,
+ * « Prochain pas », P18, planche 4) ; dit au seul lecteur d'écran sur les pierres titrées — sauf
+ * « À venir », qui ne s'y dit pas (il ne paraît qu'une fois). La couleur n'est jamais le seul signal.
+ */
 // à revalider (Thibault)
 export const MOT_ETAT_PIERRE: Record<EtatPierre, string> = {
   ici: 'Prochain pas',
@@ -81,8 +90,10 @@ export const MOT_ETAT_PIERRE: Record<EtatPierre, string> = {
   'a-venir': 'À venir',
 };
 
-/** Le titre de la troisième pierre (mot de la maquette, planche 7). */
-// à revalider (Thibault)
+/** Le titre de la pierre des premiers pas et du défi (P18, planche 4). */
+export const A_ESSAYER = 'À essayer';
+
+/** Le titre de la pierre de ce qui est fait (mot de la maquette, planche 7 ; P18, planche 4). */
 export const CE_QUE_J_AI_FAIT = "Ce que j'ai fait";
 
 /** La phrase sous « Mon compagnon », sur la quatrième pierre (mot de la maquette, planche 7). */
@@ -128,14 +139,19 @@ interface MonParcoursProps {
  * `design/maquettes/patient-canevas.html` ; décision `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`).
  *
  * Sous le bandeau d'Aujourd'hui (le titre de l'espace, la roue des réglages : Mon profil, Mes
- * données et « À propos » sont derrière elle, écran `Reglages`), quatre pierres reliées par un trait :
+ * données et « À propos » sont derrière elle, écran `Reglages`), des pierres reliées par un trait
+ * (P18, planche 4 : « Fait », « Prochain pas », « À essayer », « Ce que j'ai fait ») :
  *  1. l'objectif — « Choisir mon objectif » tant qu'il n'y en a pas ; ensuite « Changer d'objectif »
  *     et le repère de l'objectif déclaré (P7/S9) ;
- *  2. Mon carnet de suivi (P12/S9 — le carnet a son écran, comme la saisie), avec l'accusé d'une
+ *  2. Mon carnet (un seul nom depuis P18 ; P12/S9 — le carnet a son écran, comme la saisie), avec l'accusé d'une
  *     cigarette notée d'ici ;
- *  3. « Ce que j'ai fait » : les premiers pas (P12/S14), le défi (un à la fois, P7/S12), les envies
- *     traversées avec l'entrée vers « Mes victoires » (P7/S14) ;
- *  4. Mon compagnon, figure principale, niveau et points repliés (`CarteNiveau`).
+ *  3. « À essayer » : les premiers pas (P12/S14), le défi (un à la fois, P7/S12) ; sans objectif, pas
+ *     de pierre ;
+ *  4. « Ce que j'ai fait » : seulement ce qui est fait — les envies traversées avec l'entrée vers
+ *     « Mes victoires » (P7/S14) ; rien encore, la phrase d'attente et « J'ai tenu face à une envie,
+ *     sans l'app › » (`CarteEnvies`) ;
+ *  5. Mon compagnon, figure principale, niveau et points repliés (`CarteNiveau`) — après le premier
+ *     point (ou un compagnon déjà choisi) ; avant, pas de pierre.
  * La pierre claire est le prochain pas, les vertes ce qui est fait (`etatPierres`). Sous le chemin,
  * hors pierres : le choix des repères de l'accueil (P7/S15), « Ce que j'ai remarqué », les numéros
  * d'aide (en permanence, réponse G1 n° 7). Sans objectif : aucun repère, ni premier pas, ni défi.
@@ -178,6 +194,9 @@ export default function MonParcours({
       compagnonChoisi: memoire.choisi !== null,
     }),
   );
+  const prog = progression(gestes, contexte.journeesSansTabac);
+  /** Niveau et compagnon après le premier point (P18, planche 4) ; un compagnon déjà choisi reste. */
+  const montrerCompagnon = prog.points > 0 || memoire.choisi !== null;
 
   return (
     <div className={styles.screen}>
@@ -231,10 +250,9 @@ export default function MonParcours({
           <CarteCarnet entrees={entrees} onNoter={onNoter} onOuvrirCarnet={onOuvrirCarnet} />
           {accuse}
         </PierreDuChemin>
-        <PierreDuChemin pierre="fait" etat={etats.fait}>
-          <h2 className={styles.pierreTitre}>{CE_QUE_J_AI_FAIT}</h2>
-          {/* « Mes premiers pas › », au-dessus du défi (P12/S14) ; sans objectif, rien. */}
-          {etat.objectif !== null && (
+        {etat.objectif !== null && (
+          <PierreDuChemin pierre="defi" etat={etats.defi} titre={A_ESSAYER}>
+            {/* « Mes premiers pas › », au-dessus du défi (P12/S14). */}
             <LignePremiersPas
               key={`premiers-pas-${etat.objectif}`}
               objectif={etat.objectif}
@@ -246,45 +264,49 @@ export default function MonParcours({
               onOuvrirDossier={onOuvrirDossier}
               onOuvrirModule={onOuvrirModule}
             />
-          )}
-          {/* Un défi à la fois (P7/S12) ; sans objectif, ou « je n'y suis pas encore », aucun défi. */}
-          {etat.objectif !== null && etat.objectif !== 'reflexion' && (
-            <Defis
-              key={etat.objectif}
-              objectif={etat.objectif}
-              onOuvrirOutil={onOuvrirOutil}
-              onOuvrirComprendre={onOuvrirComprendre}
-              onOuvrirMonObjectif={onOuvrirMonObjectif}
-              datePrevue={etat.datePrevue}
-            />
-          )}
-          {/* Les envies traversées et « Mes victoires › » : avec ou sans objectif. */}
+            {/* Un défi à la fois (P7/S12) ; « je n'y suis pas encore », aucun défi. */}
+            {etat.objectif !== 'reflexion' && (
+              <Defis
+                key={etat.objectif}
+                objectif={etat.objectif}
+                onOuvrirOutil={onOuvrirOutil}
+                onOuvrirComprendre={onOuvrirComprendre}
+                onOuvrirMonObjectif={onOuvrirMonObjectif}
+                datePrevue={etat.datePrevue}
+              />
+            )}
+          </PierreDuChemin>
+        )}
+        <PierreDuChemin pierre="fait" etat={etats.fait} titre={CE_QUE_J_AI_FAIT}>
+          {/* Les envies traversées et « Mes victoires › », ou la phrase d'attente : avec ou sans objectif. */}
           <CarteEnvies onOuvrirVictoires={onOuvrirVictoires} />
         </PierreDuChemin>
-        <PierreDuChemin pierre="compagnon" etat={etats.compagnon}>
-          {/* Le compagnon en figure principale ; niveau et points repliés (les gestes valent pour tous). */}
-          <CarteNiveau
-            titre="Mon compagnon"
-            phrase={IL_GRANDIT_AVEC_VOS_PAS}
-            progression={progression(gestes, contexte.journeesSansTabac)}
-            afficher={gestes.afficherPoints}
-            onReglage={(afficher) => modifierGestes((e) => reglerAffichagePoints(e, afficher))}
-            deplieeAuDepart={pointsDeplies}
-            compagnon={
-              memoire.choisi !== null && (
-                <ImageCompagnon id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} animer />
-              )
-            }
-            ligneCompagnon={
-              onOuvrirCompagnon && (
-                <button type="button" className={`btn btn--tertiary ${styles.lienObjectif}`} onClick={onOuvrirCompagnon}>
-                  {memoire.choisi === null ? CHOISIR_MON_COMPAGNON : CHANGER_DE_COMPAGNON}
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              )
-            }
-          />
-        </PierreDuChemin>
+        {montrerCompagnon && (
+          <PierreDuChemin pierre="compagnon" etat={etats.compagnon}>
+            {/* Le compagnon en figure principale ; niveau et points repliés (les gestes valent pour tous). */}
+            <CarteNiveau
+              titre="Mon compagnon"
+              phrase={IL_GRANDIT_AVEC_VOS_PAS}
+              progression={prog}
+              afficher={gestes.afficherPoints}
+              onReglage={(afficher) => modifierGestes((e) => reglerAffichagePoints(e, afficher))}
+              deplieeAuDepart={pointsDeplies}
+              compagnon={
+                memoire.choisi !== null && (
+                  <ImageCompagnon id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} animer />
+                )
+              }
+              ligneCompagnon={
+                onOuvrirCompagnon && (
+                  <button type="button" className={`btn btn--tertiary ${styles.lienObjectif}`} onClick={onOuvrirCompagnon}>
+                    {memoire.choisi === null ? CHOISIR_MON_COMPAGNON : CHANGER_DE_COMPAGNON}
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                )
+              }
+            />
+          </PierreDuChemin>
+        )}
       </ol>
       {/* Sous le chemin, hors pierres. Les repères de l'accueil, à épingler (P7/S15) ; sans objectif, rien. */}
       <ChoixReperes objectif={etat} jour={jour} />
@@ -298,20 +320,31 @@ export default function MonParcours({
 interface PierreDuCheminProps {
   pierre: Pierre;
   etat: EtatPierre;
+  /** Le titre de la pierre (« À essayer », « Ce que j'ai fait ») ; absent : le mot de l'état en tient lieu. */
+  titre?: string;
   children: ReactNode;
 }
 
 /**
  * Une pierre du chemin : la marque à gauche du trait (claire pour le prochain pas, verte et cochée
- * pour ce qui est fait, estompée sinon), le mot de l'état pour le lecteur d'écran, puis son contenu.
+ * pour ce qui est fait, estompée sinon), puis son mot de tête — le mot de l'état (« Fait »,
+ * « Prochain pas »), ou son titre, l'état alors dit au lecteur d'écran (P18, planche 4) —, puis son
+ * contenu.
  */
-function PierreDuChemin({ pierre, etat, children }: PierreDuCheminProps) {
+function PierreDuChemin({ pierre, etat, titre, children }: PierreDuCheminProps) {
   return (
     <li className={styles.pierre} data-pierre={pierre} data-etat-pierre={etat}>
       <span className={styles.marque} aria-hidden="true">
         {etat === 'faite' && <Check size={14} strokeWidth={3} />}
       </span>
-      <span className={styles.masque}>{MOT_ETAT_PIERRE[etat]}</span>
+      {titre === undefined ? (
+        <span className={`eyebrow ${styles.pierreEtat}`}>{MOT_ETAT_PIERRE[etat]}</span>
+      ) : (
+        <>
+          {etat !== 'a-venir' && <span className={styles.masque}>{MOT_ETAT_PIERRE[etat]}</span>}
+          <h2 className={`eyebrow ${styles.pierreTitre}`}>{titre}</h2>
+        </>
+      )}
       {children}
     </li>
   );
@@ -372,7 +405,7 @@ function CarteCarnet({ entrees, onNoter, onOuvrirCarnet }: CarteCarnetProps) {
   return (
     <section className={`card ${styles.carnet}`} aria-labelledby="titre-carte-carnet">
       <h2 id="titre-carte-carnet" className={styles.carnetTitre}>
-        Mon carnet de suivi
+        Mon carnet
       </h2>
       {n > 0 ? (
         <p className={styles.carnetChiffre}>

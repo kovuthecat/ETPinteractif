@@ -74,11 +74,8 @@ export const DEFIS: Readonly<Record<Objectif, readonly Defi[]>> = {
       libelle: "Choisir ma date d'arrêt.",
       lien: { type: 'objectif', vers: 'prepare', titre: 'Mon objectif' },
     },
-    {
-      id: 'prepare-observation',
-      libelle: 'Noter chaque cigarette pendant une semaine.',
-      lien: outil('outil-journal'),
-    },
+    // « Noter chaque cigarette pendant une semaine » (`prepare-observation`) est retiré (P18, planche 5
+    // « Les noms » : c'est le carnet) ; un état qui le garde se relit sans lui (`normaliserDefis`).
     {
       id: 'prepare-si-alors',
       libelle: 'Écrire trois plans « si… alors… » pour mes moments difficiles.',

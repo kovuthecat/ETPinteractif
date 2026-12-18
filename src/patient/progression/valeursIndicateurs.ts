@@ -106,8 +106,11 @@ export function ligneIndicateur(id: IndicateurId, s: SourcesIndicateurs): LigneI
       return ligne(s.defi ?? null);
     case 'une-raison':
       return ligne(s.raison === undefined ? null : `« ${s.raison} »`);
-    case 'niveau':
-      return ligne(`Niveau ${progression(gestes, contexte.journeesSansTabac).niveau}`);
+    case 'niveau': {
+      // Pas de niveau avant le premier point (P18, planche 4) : « pas encore de valeur ».
+      const p = progression(gestes, contexte.journeesSansTabac);
+      return ligne(p.points > 0 ? `Niveau ${p.niveau}` : null);
+    }
     case 'derniere-victoire':
       return ligne(derniereVictoire(gestes, contexte)?.libelle ?? null);
   }

@@ -100,6 +100,8 @@ describe('ligne d\'un repère (P7/S15)', () => {
     expect(ligneIndicateur('defi-en-cours', s).valeur).toBe('Un défi');
     expect(ligneIndicateur('une-raison', s).valeur).toBe('« Mes enfants »');
     expect(ligneIndicateur('niveau', s).valeur).toBe('Niveau 2');
+    // P18/S2 : à 0 point, pas de niveau (« pas encore de valeur »).
+    expect(ligneIndicateur('niveau', { ...s, progression: etatVide(), contexte: { ...s.contexte, journeesSansTabac: 0 } }).valeur).toBeNull();
   });
 
   it('pour « je diminue » et « je prépare », aucune ligne ne parle de jalon, de pourcentage ni de santé', () => {

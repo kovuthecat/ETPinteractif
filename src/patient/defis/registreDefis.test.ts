@@ -25,6 +25,7 @@ import {
   normaliserDefis,
   ordreDePropositions,
   tousLesDefis,
+  trouverDefi,
   type EtatDefis,
 } from './registreDefis';
 
@@ -79,10 +80,34 @@ function texte(html: string): string {
 // ---------------------------------------------------------------------------------------
 
 describe('les trois listes de défis', () => {
-  it('comptent 5, 6 et 5 défis (L3 §F)', () => {
+  it('comptent 5, 5 et 5 défis (L3 §F ; P18 : « Noter chaque cigarette pendant une semaine » retiré)', () => {
     expect(DEFIS.diminue).toHaveLength(5);
-    expect(DEFIS.prepare).toHaveLength(6);
+    expect(DEFIS.prepare).toHaveLength(5);
     expect(DEFIS.arrete).toHaveLength(5);
+  });
+
+  it("P18 : `prepare-observation` n'est plus dans le registre — ni proposé, ni tiré, à aucun rang", () => {
+    expect(trouverDefi('prepare-observation')).toBeUndefined();
+    expect(tousLesDefis().map((d) => d.id)).not.toContain('prepare-observation');
+    expect(tousLesDefis().map((d) => d.libelle)).not.toContain('Noter chaque cigarette pendant une semaine.');
+    for (const date of [undefined, null, '2026-12-28']) {
+      const ids = ordreDePropositions('prepare', etatDefisVide(), date).map((d) => d.id);
+      expect(ids).not.toContain('prepare-observation');
+      for (let r = 0; r < 12; r++) expect(defiPropose('prepare', etatDefisVide(), r, date)?.id).not.toBe('prepare-observation');
+    }
+  });
+
+  it('P18 : un état qui le garde (en cours, ou fait) se relit sans erreur ; un autre défi est proposé à sa place', () => {
+    const ancien = { enCours: { prepare: 'prepare-observation', diminue: 'diminue-voiture' }, faits: ['prepare-observation', 'prepare-date'] };
+    let lu: ReturnType<typeof normaliserDefis> | undefined;
+    expect(() => {
+      lu = normaliserDefis(JSON.parse(JSON.stringify(ancien)));
+    }).not.toThrow();
+    expect(lu!.enCours).toEqual({ diminue: 'diminue-voiture' });
+    expect(defiEnCours('prepare', lu!)).toBeUndefined();
+    expect(defisFaits(lu!).map((d) => d.id)).toEqual(['prepare-date']);
+    expect(defiPropose('prepare', lu!, 0, null)).toBeDefined();
+    expect(choisirDefi(lu!, 'prepare', 'prepare-observation')).toBe(lu);
   });
 
   it('ont des identifiants uniques, sur les trois listes', () => {
@@ -278,7 +303,7 @@ describe('« Choisir ma date d\'arrêt » suit la date choisie (R7)', () => {
     expect(compterDateChoisie(pris, progressionVide(), 'prepare', undefined).fait).toBe(false);
     expect(compterDateChoisie(pris, progressionVide(), 'prepare', null).fait).toBe(false);
     expect(defiEnCours('prepare', pris, null)?.id).toBe('prepare-date');
-    const autre = choisirDefi(etatDefisVide(), 'prepare', 'prepare-observation');
+    const autre = choisirDefi(etatDefisVide(), 'prepare', 'prepare-si-alors');
     expect(compterDateChoisie(autre, progressionVide(), 'prepare', DATE).fait).toBe(false);
     expect(compterDateChoisie(pris, progressionVide(), 'arrete', DATE).fait).toBe(false);
   });

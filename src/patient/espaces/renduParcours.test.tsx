@@ -1,7 +1,7 @@
 /**
- * Mon parcours en chemin de pierres (P16/S4) : l'état des pierres (logique pure), puis le rendu de la
- * racine avec un stockage simulé et la date du jour fixée au 11 décembre 2026 — l'ordre des quatre
- * pierres, l'état de chacune dans trois jeux de données, niveau et points repliés, le réglage
+ * Mon parcours en chemin de pierres (P16/S4 ; P18/S2, planche 4) : l'état des pierres (logique pure),
+ * puis le rendu de la racine avec un stockage simulé et la date du jour fixée au 11 décembre 2026 —
+ * l'ordre des pierres, le premier jour, l'état de chacune dans trois jeux de données, niveau et points repliés, le réglage
  * « Afficher mes points et niveaux » à faux, chaque bloc de l'ancienne racine retrouvé, les numéros
  * d'aide sur la page et le reste d'« À propos » derrière la roue.
  */
@@ -14,9 +14,10 @@ import { LignePremiersPas } from '../ouverture/CartePremiersPas';
 import { MES_PREMIERS_PAS } from '../ouverture/premiersPas';
 import CarteNiveau, { AFFICHER_POINTS } from '../progression/CarteNiveau';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
-import { J_AI_LAISSE_PASSER, TITRE_CHOIX_REPERES } from '../progression/victoires';
+import { ATTENTE_VICTOIRES, CHOISIR_MES_REPERES, J_AI_LAISSE_PASSER, TITRE_CHOIX_REPERES } from '../progression/victoires';
 import { REMARQUE_TITRE } from '../envie/textes';
 import MonParcours, {
+  A_ESSAYER,
   CE_QUE_J_AI_FAIT,
   etatPierres,
   IL_GRANDIT_AVEC_VOS_PAS,
@@ -36,46 +37,49 @@ const rien = () => {};
 // ---------------------------------------------------------------------------------------
 
 function faites(patch: Partial<Record<Pierre, boolean>>): Record<Pierre, boolean> {
-  return { objectif: false, carnet: false, fait: false, compagnon: false, ...patch };
+  return { objectif: false, carnet: false, defi: false, fait: false, compagnon: false, ...patch };
 }
 
 describe('etatPierres — la pierre claire est le prochain pas, les vertes ce qui est fait', () => {
-  it('rien de fait : l\'objectif est le prochain pas, les trois autres à venir', () => {
-    expect(etatPierres(faites({}))).toEqual({ objectif: 'ici', carnet: 'a-venir', fait: 'a-venir', compagnon: 'a-venir' });
+  it('rien de fait : l\'objectif est le prochain pas, les autres à venir', () => {
+    expect(etatPierres(faites({}))).toEqual({ objectif: 'ici', carnet: 'a-venir', defi: 'a-venir', fait: 'a-venir', compagnon: 'a-venir' });
   });
 
   it('pas d\'objectif : il reste le prochain pas, même si tout le reste est fait', () => {
-    expect(etatPierres(faites({ carnet: true, fait: true, compagnon: true }))).toEqual({
+    expect(etatPierres(faites({ carnet: true, defi: true, fait: true, compagnon: true }))).toEqual({
       objectif: 'ici',
       carnet: 'faite',
+      defi: 'faite',
       fait: 'faite',
       compagnon: 'faite',
     });
   });
 
   it('objectif choisi : le prochain pas est la première pierre non faite', () => {
-    expect(etatPierres(faites({ objectif: true }))).toEqual({ objectif: 'faite', carnet: 'ici', fait: 'a-venir', compagnon: 'a-venir' });
-    expect(etatPierres(faites({ objectif: true, carnet: true, compagnon: true }))).toEqual({
+    expect(etatPierres(faites({ objectif: true }))).toEqual({
+      objectif: 'faite',
+      carnet: 'ici',
+      defi: 'a-venir',
+      fait: 'a-venir',
+      compagnon: 'a-venir',
+    });
+    expect(etatPierres(faites({ objectif: true, carnet: true, defi: true, compagnon: true }))).toEqual({
       objectif: 'faite',
       carnet: 'faite',
+      defi: 'faite',
       fait: 'ici',
       compagnon: 'faite',
     });
-    expect(etatPierres(faites({ objectif: true, fait: true }))).toEqual({
-      objectif: 'faite',
-      carnet: 'ici',
-      fait: 'faite',
-      compagnon: 'a-venir',
-    });
+    expect(etatPierres(faites({ objectif: true, carnet: true }))).toMatchObject({ defi: 'ici', fait: 'a-venir' });
   });
 
   it('tout est fait : aucune pierre claire', () => {
-    const tout = etatPierres(faites({ objectif: true, carnet: true, fait: true, compagnon: true }));
-    expect(Object.values(tout)).toEqual(['faite', 'faite', 'faite', 'faite']);
+    const tout = etatPierres(faites({ objectif: true, carnet: true, defi: true, fait: true, compagnon: true }));
+    expect(Object.values(tout)).toEqual(['faite', 'faite', 'faite', 'faite', 'faite']);
   });
 
   it('au plus une pierre claire, quel que soit le jeu de gestes', () => {
-    for (let masque = 0; masque < 16; masque++) {
+    for (let masque = 0; masque < 2 ** PIERRES.length; masque++) {
       const f = faites(Object.fromEntries(PIERRES.map((p, i) => [p, (masque & (1 << i)) !== 0])));
       const ici = Object.values(etatPierres(f)).filter((e) => e === 'ici');
       expect(ici.length).toBeLessThanOrEqual(1);
@@ -93,6 +97,10 @@ describe('pierresFaites — le geste de chaque pierre a-t-il eu lieu au moins un
   it('carnet : une cigarette notée, ou une journée sans tabac marquée', () => {
     expect(pierresFaites({ ...vide, entreesCarnet: [{ id: 'a', dateHeure: '2026-10-01T08:00', contexte: '', ressenti: '' }] }).carnet).toBe(true);
     expect(pierresFaites({ ...vide, journeesSansTabac: ['2026-12-10'] }).carnet).toBe(true);
+  });
+
+  it('« À essayer » : un défi fait', () => {
+    expect(pierresFaites({ ...vide, gestes: { ...etatVide(), defisFaits: 1 } }).defi).toBe(true);
   });
 
   it('« Ce que j\'ai fait » : un outil mené au bout, ou une envie traversée', () => {
@@ -207,50 +215,135 @@ function aujourdhui() {
   vi.setSystemTime(JOUR);
 }
 
-describe('Le chemin : quatre pierres, dans l\'ordre', () => {
-  it('objectif, carnet, ce que j\'ai fait, compagnon — chacune avec le mot de son état pour le lecteur d\'écran', () => {
+describe('Le chemin : ses pierres, dans l\'ordre', () => {
+  it('objectif, carnet, à essayer, ce que j\'ai fait, compagnon — chacune avec son mot de tête', () => {
     aujourdhui();
-    simulerStockage({});
+    simulerStockage({ progression: GESTES, objectif: ARRETE, compagnon: compagnon({ choisi: 'plante-1' }) });
     const html = parcours();
     expect(pierres(html).map(([p]) => p)).toEqual([...PIERRES]);
-    expect(PIERRES).toEqual(['objectif', 'carnet', 'fait', 'compagnon']);
+    expect(PIERRES).toEqual(['objectif', 'carnet', 'defi', 'fait', 'compagnon']);
     // La couleur n'est jamais le seul signal : chaque pierre porte un mot lisible.
     const etats = pierres(html).map(([, e]) => e as EtatPierre);
-    for (const e of etats) expect(texte(html)).toContain(MOT_ETAT_PIERRE[e]);
+    for (const e of etats.filter((e) => e !== 'a-venir')) expect(texte(html)).toContain(MOT_ETAT_PIERRE[e]);
     // Le contenu de chaque pierre est dans la bonne pierre.
     const debut = (p: Pierre) => html.indexOf(`data-pierre="${p}"`);
     const t = (s: string) => html.indexOf(s);
-    expect(debut('objectif')).toBeLessThan(t('Choisir mon objectif'));
-    expect(t('Choisir mon objectif')).toBeLessThan(debut('carnet'));
-    expect(debut('carnet')).toBeLessThan(t('Mon carnet de suivi'));
-    expect(t('data-accuse-essai')).toBeLessThan(debut('fait'));
+    expect(debut('objectif')).toBeLessThan(t('Changer d&#x27;objectif'));
+    expect(t('Changer d&#x27;objectif')).toBeLessThan(debut('carnet'));
+    expect(debut('carnet')).toBeLessThan(t('>Mon carnet</h2>'));
     expect(debut('carnet')).toBeLessThan(t('data-accuse-essai'));
+    expect(t('data-accuse-essai')).toBeLessThan(debut('defi'));
+    expect(debut('defi')).toBeLessThan(t(A_ESSAYER));
+    expect(t(A_ESSAYER)).toBeLessThan(t(MES_PREMIERS_PAS));
+    expect(t(MES_PREMIERS_PAS)).toBeLessThan(t('id="defis-titre"'));
+    expect(t('id="defis-titre"')).toBeLessThan(debut('fait'));
     expect(debut('fait')).toBeLessThan(t('Ce que j&#x27;ai fait'));
     expect(t('Mes victoires')).toBeLessThan(debut('compagnon'));
     expect(debut('compagnon')).toBeLessThan(t('>Mon compagnon</h2>'));
   });
+
+  it('« Fait » (objectif posé), « Prochain pas » (carnet), « À essayer » (défi), « Ce que j\'ai fait » : les mots de tête de la planche 4', () => {
+    aujourdhui();
+    simulerStockage({ objectif: ARRETE });
+    const t = texte(parcours());
+    const ordre = ['Fait', 'Prochain pas', A_ESSAYER, CE_QUE_J_AI_FAIT].map((m) => t.indexOf(m));
+    expect(ordre.every((i) => i >= 0), JSON.stringify(ordre)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    expect(t).toContain('Mon carnet Aucune cigarette notée ces 7 derniers jours.');
+  });
+});
+
+describe('Le premier jour (P18/S2, planche 4)', () => {
+  /** Objectif posé, rien d'autre : ni geste, ni point, ni compagnon. */
+  function premierJour(objectif: EtatObjectif = ARRETE): string {
+    aujourdhui();
+    simulerStockage({ objectif });
+    return parcours();
+  }
+
+  /** Le contenu de la pierre « Ce que j'ai fait », seul. */
+  function ceQueJaiFait(html: string): string {
+    const debut = html.indexOf('data-pierre="fait"');
+    const fin = html.indexOf('</li>', debut);
+    return html.slice(debut, fin);
+  }
+
+  it("« Ce que j'ai fait » ne contient ni premier pas ni défi : la phrase d'attente, et « J'ai tenu face à une envie, sans l'app »", () => {
+    const html = premierJour();
+    const fait = ceQueJaiFait(html);
+    expect(texte(fait)).toContain(CE_QUE_J_AI_FAIT);
+    expect(texte(fait)).toContain(ATTENTE_VICTOIRES);
+    expect(texte(fait)).toContain(J_AI_LAISSE_PASSER);
+    expect(J_AI_LAISSE_PASSER).toBe("J'ai tenu face à une envie, sans l'app");
+    expect(fait).not.toContain(MES_PREMIERS_PAS);
+    expect(fait).not.toContain('defis-titre');
+    expect(texte(fait)).not.toMatch(/défi/i);
+    expect(texte(fait)).not.toContain('Mes victoires');
+    // Les premiers pas et le défi sont sous « À essayer ».
+    expect(texte(html)).toContain(MES_PREMIERS_PAS);
+    expect(html).toContain('id="defis-titre"');
+  });
+
+  it('« À venir » au plus une fois, avec ou sans objectif (la planche : « je prépare », date choisie)', () => {
+    const prepare: EtatObjectif = { ...ARRETE, objectif: 'prepare', dateArret: undefined, datePrevue: '2026-12-28' };
+    for (const html of [premierJour(prepare), premierJour({ ...ARRETE, objectif: 'diminue', dateArret: undefined }), (aujourdhui(), simulerStockage({}), parcours())]) {
+      expect(texte(html).split(MOT_ETAT_PIERRE['a-venir']).length - 1).toBeLessThanOrEqual(1);
+    }
+    // « J'ai arrêté » : les seuls « À venir » sont ceux des repères de santé, aucun sur les pierres.
+    const arrete = premierJour();
+    const tetes = [...arrete.matchAll(/data-etat-pierre="[\w-]+">(?:<span[^>]*>(?:<svg[\s\S]*?<\/svg>)?<\/span>)?<(?:span|h2)[^>]*>([^<]*)</g)].map((m) => m[1].replace(/&#x27;/g, "'"));
+    expect(tetes).toEqual(['Fait', 'Prochain pas', A_ESSAYER, CE_QUE_J_AI_FAIT]);
+  });
+
+  it('« Niveau » absent à 0 point (ni compagnon, ni niveau) ; présent après un point', () => {
+    const avant = texte(premierJour());
+    expect(avant).not.toMatch(/Niveau/);
+    expect(avant).not.toContain('Mon compagnon');
+    aujourdhui();
+    simulerStockage({ objectif: ARRETE, progression: { ...etatVide(), enviesTraversees: 1, enviesAyantRapporte: 1 } });
+    const apres = texte(parcours());
+    expect(apres).toMatch(/Niveau 1/);
+    expect(apres).toContain('Mon compagnon');
+    // Un point : « Ce que j'ai fait » montre ce qui est fait, plus la phrase d'attente.
+    expect(apres).toContain('1 envie traversée');
+    expect(apres).not.toContain(ATTENTE_VICTOIRES);
+  });
+
+  it('« Choisir mes repères » sous « Ce que je veux voir en ouvrant l\'app »', () => {
+    const t = texte(premierJour());
+    expect(t).toContain(`${TITRE_CHOIX_REPERES} ${CHOISIR_MES_REPERES}`);
+  });
+
+  it('sans objectif : pas de pierre « À essayer » ; « je n\'y suis pas encore » : les premiers pas, pas de défi', () => {
+    aujourdhui();
+    simulerStockage({});
+    expect(pierres(parcours()).map(([p]) => p)).toEqual(['objectif', 'carnet', 'fait']);
+    const reflexion = premierJour({ ...ARRETE, objectif: 'reflexion', dateArret: undefined });
+    expect(texte(reflexion)).toContain(`${A_ESSAYER} ${MES_PREMIERS_PAS}`);
+    expect(reflexion).not.toContain('id="defis-titre"');
+  });
 });
 
 describe('L\'état de chaque pierre, dans trois jeux de données', () => {
-  it('sans aucune donnée : l\'objectif est la pierre claire, les autres à venir', () => {
+  it('sans aucune donnée : l\'objectif est la pierre claire, les autres à venir ; ni « À essayer » ni compagnon', () => {
     aujourdhui();
     simulerStockage({});
     expect(pierres(parcours())).toEqual([
       ['objectif', 'ici'],
       ['carnet', 'a-venir'],
       ['fait', 'a-venir'],
-      ['compagnon', 'a-venir'],
     ]);
   });
 
-  it('objectif, carnet et compagnon : trois pierres vertes, « Ce que j\'ai fait » est le prochain pas', () => {
+  it('objectif, carnet et compagnon : trois pierres vertes, « À essayer » est le prochain pas', () => {
     aujourdhui();
     simulerStockage({ objectif: ARRETE, carnet: [CIGARETTE], compagnon: compagnon({ choisi: 'plante-1' }) });
     const html = parcours();
     expect(pierres(html)).toEqual([
       ['objectif', 'faite'],
       ['carnet', 'faite'],
-      ['fait', 'ici'],
+      ['defi', 'ici'],
+      ['fait', 'a-venir'],
       ['compagnon', 'faite'],
     ]);
     expect(texte(html).split(MOT_ETAT_PIERRE.faite).length - 1).toBeGreaterThanOrEqual(3);
@@ -329,11 +422,12 @@ describe('Rien n\'est perdu : chaque bloc de l\'ancienne racine est sur le chemi
     const surLeChemin = [
       "Changer d'objectif",
       '13 jours depuis mon arrêt',
-      'Mon carnet de suivi',
+      'Mon carnet',
       'Noter une cigarette',
       'Voir mon carnet',
-      CE_QUE_J_AI_FAIT,
+      A_ESSAYER,
       MES_PREMIERS_PAS,
+      CE_QUE_J_AI_FAIT,
       '9 envies traversées',
       J_AI_LAISSE_PASSER,
       'Mes victoires',

@@ -7,6 +7,7 @@ import Badge from './Badge';
 import { deposerSomme } from './gestes';
 import { useProgression } from './useProgression';
 import {
+  ATTENTE_VICTOIRES,
   INFORMATION_ECOLOGIE,
   J_AI_LAISSE_PASSER,
   J_AI_MIS_DE_COTE,
@@ -16,6 +17,7 @@ import {
   SOUS_TITRE_ENVIES,
   libelleEnviesTraversees,
   textesEcologie,
+  victoiresObtenues,
   victoiresParFamille,
   type Famille,
 } from './victoires';
@@ -32,12 +34,15 @@ interface CarteEnviesProps {
 
 /**
  * Le compteur d'envies traversées, dans Mon parcours (§J point 4) : « 9 envies traversées » et son
- * sous-titre fixe ; « J'ai laissé passer une envie » (même enregistrement et même phrase qu'en fin
- * de parcours d'une envie, S11) ; l'entrée vers « Mes victoires ». Le total seul, cumulé : ni par
- * jour, ni par semaine, ni record. À zéro, aucun « 0 » : le bouton et l'entrée seulement.
+ * sous-titre fixe ; « J'ai tenu face à une envie, sans l'app » (même enregistrement et même phrase
+ * qu'en fin de parcours d'une envie, S11) ; l'entrée vers « Mes victoires ». Le total seul, cumulé :
+ * ni par jour, ni par semaine, ni record. À zéro, aucun « 0 » : le bouton et l'entrée seulement.
+ *
+ * Tant qu'aucune victoire n'est obtenue (P18, planche 4 : « Ce que j'ai fait » ne montre que ce qui
+ * est fait), la phrase d'attente et le lien « J'ai tenu face à une envie, sans l'app › » seuls.
  */
 export function CarteEnvies({ onOuvrirVictoires }: CarteEnviesProps) {
-  const { etat } = useProgression();
+  const { etat, contexte } = useProgression();
   const [note, setNote] = useState(false);
   const [ecritureImpossible, setEcritureImpossible] = useState(false);
   const n = etat.enviesTraversees;
@@ -46,6 +51,19 @@ export function CarteEnvies({ onOuvrirVictoires }: CarteEnviesProps) {
     const resultat = enregistrerGestes([{ type: 'envie' }]);
     setNote(true);
     setEcritureImpossible(!resultat.ok);
+  }
+
+  if (victoiresObtenues(etat, contexte).length === 0) {
+    return (
+      <section className={`${styles.carte} card`} data-attente-victoires>
+        <p className={styles.petit}>{ATTENTE_VICTOIRES}</p>
+        <button type="button" className={`btn btn--tertiary ${styles.lien}`} onClick={laisserPasser}>
+          {J_AI_LAISSE_PASSER}
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+        {note && ecritureImpossible && <p className={styles.ecritureImpossible}>{ECRITURE_IMPOSSIBLE}</p>}
+      </section>
+    );
   }
 
   return (

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import decisionP18 from '../../../docs/decisions/2026-12-18-app-patient-corrections-revue.md?raw';
 import {
   MAX_INDICATEURS,
   deposerSomme,
@@ -14,6 +15,7 @@ import {
 import {
   INFORMATIONS_ECOLOGIE,
   INFORMATION_ECOLOGIE,
+  ATTENTE_VICTOIRES,
   J_AI_LAISSE_PASSER,
   J_AI_MIS_DE_COTE,
   KG_CO2_PAR_CIGARETTE,
@@ -395,9 +397,16 @@ describe('envies traversées (§J point 4)', () => {
     expect(libelleEnviesTraversees(1200)).toBe('1 200 envies traversées');
   });
 
-  it('sous-titre de la réponse G1 n° 10 et bouton du §J point 3, mot pour mot', () => {
+  it('sous-titre de la réponse G1 n° 10 et bouton du §J point 3 (renommé en P18), mot pour mot', () => {
     expect(SOUS_TITRE_ENVIES).toBe('Autant de fois où vous vous êtes entraîné(e) à laisser passer une envie.');
-    expect(J_AI_LAISSE_PASSER).toBe("J'ai laissé passer une envie");
+    expect(J_AI_LAISSE_PASSER).toBe("J'ai tenu face à une envie, sans l'app");
+  });
+
+  it("« Ce que j'ai fait », vide : la phrase d'attente de la décision du 2026-12-18, mot pour mot", () => {
+    expect(ATTENTE_VICTOIRES).toBe('Vos victoires viendront ici : envies traversées, outils essayés, jours tenus.');
+    const decision = decisionP18.replace(/\s+/g, ' ');
+    expect(decision).toContain(ATTENTE_VICTOIRES);
+    expect(decision).toContain(J_AI_LAISSE_PASSER);
   });
 });
 
