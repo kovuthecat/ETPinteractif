@@ -68,6 +68,8 @@ import {
   tempsDans,
   tempsDe,
 } from '../outils/tempsOutils';
+import NommerDabord from '../envie/NommerDabord';
+import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
 import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
 
@@ -87,6 +89,10 @@ vi.mock('react', async (importOriginal) => {
     useState: (initial: unknown) => (harnais ? harnais.useState(initial) : (reel.useState as (i: unknown) => unknown)(initial)),
     useRef: (initial: unknown) => (harnais ? harnais.useRef(initial) : (reel.useRef as (i: unknown) => unknown)(initial)),
     useEffect: (...args: Parameters<typeof reel.useEffect>) => (harnais ? undefined : reel.useEffect(...args)),
+    // Les hooks de lecture de l'app (favoris, magasin, objectif) s'appuient sur eux : sans rendu React,
+    // ils rendent leur valeur telle quelle (P18/S6, correctif de revue : l'écran réel monté dans le banc).
+    useCallback: (...args: Parameters<typeof reel.useCallback>) => (harnais ? args[0] : reel.useCallback(...args)),
+    useMemo: (...args: Parameters<typeof reel.useMemo>) => (harnais ? args[0]() : reel.useMemo(...args)),
   };
 });
 
@@ -861,6 +867,92 @@ describe('la tirelire dans l\'app (planche 6-A)', () => {
     expect(html).not.toContain('data-outil');
     expect(html).not.toContain('placeholder="Combien');
     expect(texte(html)).not.toContain('—');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S6, correctif de revue — les trois effets de l'Objectif, par l'ÉCRAN RÉEL (PatientSituations),
+// avec l'état tel que l'app le porte : retirer le câblage de l'écran fait échouer ces tests.
+// ---------------------------------------------------------------------------------------
+describe('l\'écran de l\'app câble les effets de l\'Objectif (P18/S6, correctif de revue)', () => {
+  const CLE = 'etp.patient.objectif';
+  const sansEspaceInsecable = (h: string) => texte(h).replace(/[  ]/g, ' ');
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('Tirelire, « j\'ai arrêté » : « Depuis le 2 décembre : environ 96 € de côté », rien de « si vous arrêtiez »', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 18, 12, 0, 0));
+    localStorage.setItem(
+      CLE,
+      JSON.stringify({ objectif: 'arrete', dateArret: '2026-12-02', cigsParJourAvant: 10, prixPaquet: 12, cigsParPaquet: 20 }),
+    );
+    const t = sansEspaceInsecable(ecran({ outil: outilPar('tirelire').id }));
+    expect(t).toContain('Depuis le 2 décembre : environ 96 € de côté.');
+    expect(t).not.toContain('Si vous arrêtiez');
+  });
+
+  it('Tirelire, « je diminue » : « Si vous arrêtiez », aucune somme passée', () => {
+    localStorage.setItem(
+      CLE,
+      JSON.stringify({ objectif: 'diminue', dateArret: '2026-12-02', cigsParJourAvant: 10, prixPaquet: 12, cigsParPaquet: 20 }),
+    );
+    const t = sansEspaceInsecable(ecran({ outil: outilPar('tirelire').id }));
+    expect(t).toContain('Si vous arrêtiez');
+    expect(t).not.toContain('Depuis le');
+    expect(t).not.toContain('de côté');
+  });
+
+  it('Substituts, en pleine envie : la carte dit la forme rapide ; hors envie, elle est celle d\'avant', () => {
+    const substituts = OUTILS.find((o) => o.id === 'outil-substituts')!;
+    const enEnvie = ecran({ outil: substituts.id, envie: true });
+    expect(texte(enEnvie)).toContain(LIGNE_FORME_RAPIDE);
+    expect(enEnvie).toContain('data-substituts="forme-rapide"');
+    expect(texte(ecran({ outil: substituts.id }))).not.toContain(LIGNE_FORME_RAPIDE);
+    // Seule la carte des substituts la porte : un autre outil, même en envie, ne la dit pas.
+    expect(texte(ecran({ outil: PLACE_NETTE.id, envie: true }))).not.toContain(LIGNE_FORME_RAPIDE);
+  });
+
+  it('Surfer : le mot nommé avant de commencer arrive au minuteur (l\'invite de 30 s le garde en tête)', () => {
+    const surfer = OUTILS.find((o) => o.id === 'outil-surfer')!;
+    const rendu = monter(PatientSituations, {
+      onBack: rien,
+      onNavigate: rien,
+      phrase: null,
+      situation: null,
+      outil: surfer.id,
+      onOpenOutil: rien,
+      onCloseOutil: rien,
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+      onFinEnvie: rien,
+    });
+    // Avant de nommer : « nommer d'abord », pas de minuteur.
+    const premier = elements(rendu());
+    expect(premier.some((e) => e.type === MinuteurGuide)).toBe(false);
+    const nommer = premier.find((e) => e.type === NommerDabord)!;
+    expect(nommer, '« nommer d\'abord » introuvable').toBeDefined();
+    (nommer.props.onCommencer as (mot: string) => void)('Ennui');
+    const minuteur = elements(rendu()).find((e) => e.type === MinuteurGuide)!;
+    expect(minuteur, 'le minuteur de Surfer est monté').toBeDefined();
+    expect(minuteur.props.mot).toBe('Ennui');
+    // « Je ne sais pas » : le minuteur, sans mot (l'invite de repli).
+    const passe = monter(PatientSituations, {
+      onBack: rien,
+      onNavigate: rien,
+      phrase: null,
+      situation: null,
+      outil: surfer.id,
+      onOpenOutil: rien,
+      onCloseOutil: rien,
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+      onFinEnvie: rien,
+    });
+    (elements(passe()).find((e) => e.type === NommerDabord)!.props.onPasser as () => void)();
+    expect(elements(passe()).find((e) => e.type === MinuteurGuide)!.props.mot).toBeNull();
   });
 });
 

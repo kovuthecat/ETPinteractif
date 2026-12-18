@@ -28,11 +28,13 @@ import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
 import { TITRE_MODULE as TITRE_CRAINTES } from '../craintes/textes';
+import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
 import { lireRythme } from '../respirer/rythme';
 import { BULLES_RESPIRER } from '../respirer/textes';
 import envieStyles from '../envie/envie.module.css';
 import CarteMesRaisons from '../motivations/CarteMesRaisons';
 import { lireMotivations } from '../motivations/motivations';
+import { reperesTirelire } from '../objectif/objectif';
 import { cigarettesParJourAvant } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
@@ -246,6 +248,11 @@ interface CarteOutilProps {
    * en « Maintenant », à un moment d'habitude — « Changer un détail, maintenant »). Absente : rien.
    */
   presentation?: string | null;
+  /**
+   * Pleine envie (P18/S6) : la carte des substituts dit d'abord qu'une forme rapide conseillée par un
+   * professionnel, c'est le moment de la prendre. Absent ou faux : la carte est celle d'avant.
+   */
+  enEnvie?: boolean;
 }
 
 /**
@@ -262,6 +269,7 @@ export function CarteOutil({
   commentOuvert,
   onBasculerComment,
   presentation = null,
+  enEnvie = false,
 }: CarteOutilProps) {
   return (
     <article className={`${styles.card} card`}>
@@ -281,6 +289,12 @@ export function CarteOutil({
           <Play size={16} aria-hidden="true" />
           Démarrer
         </button>
+      )}
+      {/* Pleine envie, sur la carte des substituts (P18/S6) : la forme rapide d'abord, avant le guide. */}
+      {enEnvie && outil.renvoi?.id === 'substituts' && (
+        <p className={styles.principe} data-substituts="forme-rapide">
+          {LIGNE_FORME_RAPIDE}
+        </p>
       )}
       {/* Fiche de lecture sans outil (D39) : sa suite est le guide des substituts de Comprendre. */}
       {!outil.interactif && outil.renvoi?.id === 'substituts' && onOuvrirGuideSubstituts && (
@@ -746,6 +760,7 @@ export default function PatientSituations({
               commentOuvert={commentOuvertPour === carte.id}
               onBasculerComment={() => setCommentOuvertPour(commentOuvertPour === carte.id ? null : carte.id)}
               presentation={presentationDans(carte.id, idsEcran)}
+              enEnvie={envie}
             />
           )}
           {/* Les autres outils du temps : une liste de titres entiers, à 14 px au moins (D10) ; en
@@ -914,6 +929,9 @@ export default function PatientSituations({
             cigsParJour: cigarettesParJourAvant(objectif),
             prixPaquet: objectif.prixPaquet,
             cigsParPaquet: objectif.cigsParPaquet,
+            // P18/S6 : la date d'arrêt (« Depuis le … : environ N € de côté ») ou « si vous arrêtiez »,
+            // selon l'objectif ; rien d'écrit, calculé ici à chaque rendu.
+            ...reperesTirelire(objectif),
           }}
         />,
       );
@@ -1021,6 +1039,7 @@ export default function PatientSituations({
               onClose={fermer}
               formeApp
               onFin={signalerFin}
+              mot={motNomme.mot}
             />
           </>
         ),
