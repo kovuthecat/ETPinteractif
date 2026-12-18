@@ -79,9 +79,14 @@ export function joursEntre(de: Jour, a: Jour): number {
 // Forme de la donnée
 // ---------------------------------------------------------------------------------------
 
-/** L'ordre suit la HAS et la carte « Où en êtes-vous ? » (G1 n° 9). */
-export const OBJECTIFS = ['prepare', 'diminue', 'arrete'] as const;
-/** « je prépare un arrêt » · « je diminue » · « j'ai arrêté ». */
+/**
+ * L'ordre suit la HAS et la carte « Où en êtes-vous ? » (G1 n° 9) ; « je n'y suis pas encore »
+ * vient en premier, la plus ouverte (P18, décision `docs/decisions/2026-12-18-app-patient-corrections-revue.md`,
+ * planche 1). Une ancienne version de l'app qui lirait `'reflexion'` la ramène à « pas d'objectif »
+ * (lecture tolérante) : accepté.
+ */
+export const OBJECTIFS = ['reflexion', 'prepare', 'diminue', 'arrete'] as const;
+/** « je n'y suis pas encore » · « je prépare un arrêt » · « je diminue » · « j'ai arrêté ». */
 export type Objectif = (typeof OBJECTIFS)[number];
 
 /** Un chiffre de cigarettes par jour, avec le jour où il a été donné. */
@@ -127,6 +132,12 @@ export interface EtatObjectif {
   suiviHebdo: boolean;
   /** Dernier jour où le rappel de l'arrêt a commencé à être montré (règle des 30 jours). */
   rappelArretMontreLe?: Jour;
+  /**
+   * « Je n'y suis pas encore » : dernier jour où la carte « Où en êtes-vous aujourd'hui ? » a été
+   * montrée, ou où une réponse a été donnée (même identique). Elle revient quatorze jours après
+   * (`carteObjectifDue`, `regles.ts`).
+   */
+  revueLe?: Jour;
   silences: Silences;
 }
 
@@ -204,6 +215,7 @@ export function normaliserObjectif(brut: unknown): EtatObjectif {
     cigsParPaquet: strictementPositif(brut.cigsParPaquet),
     suiviHebdo: brut.suiviHebdo === true,
     rappelArretMontreLe: jourOuRien(brut.rappelArretMontreLe),
+    revueLe: jourOuRien(brut.revueLe),
     silences: sansIndefinis({
       carteObjectif: jourOuRien(s.carteObjectif),
       questionSemaine: jourOuRien(s.questionSemaine),
@@ -313,7 +325,19 @@ export function changerObjectif(
     if (n !== undefined) suivant = avecChiffre(suivant, n, jour);
   }
 
+  // « Je n'y suis pas encore » : aucune question de suite ; une réponse (même identique) fait
+  // repartir le délai de la carte « Où en êtes-vous aujourd'hui ? ».
+  if (nouvel === 'reflexion' && estJour(jour)) suivant.revueLe = jour;
+
   return suivant;
+}
+
+/**
+ * La carte « Où en êtes-vous aujourd'hui ? » vient d'être montrée (« je n'y suis pas encore ») :
+ * le délai de quatorze jours repart de ce jour. Jour invalide → inchangé.
+ */
+export function noterRevueMontree(etat: EtatObjectif, jour: Jour): EtatObjectif {
+  return estJour(jour) ? { ...etat, revueLe: jour } : etat;
 }
 
 /** « Choisir une autre date » (je prépare) : remplace la date prévue ; jour invalide → inchangé. */

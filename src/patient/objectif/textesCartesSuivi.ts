@@ -31,7 +31,8 @@ export type CarteSuivi = 'jourChoisi' | 'questionSemaine' | 'rappelArret';
  * fait reste fait », à contre-sens. Il se montre dès le lendemain, si la règle le dit toujours.
  */
 export function carteSuiviDue(etat: EtatObjectif, jour: Jour): CarteSuivi | null {
-  if (etat.objectif === null) return null;
+  // Sans objectif, ou « je n'y suis pas encore » (ni date, ni chiffre, P18) : aucune carte de suivi.
+  if (etat.objectif === null || etat.objectif === 'reflexion') return null;
   if (carteJourJDue(etat, jour)) return 'jourChoisi';
   if (questionSemaineDue(etat, jour)) return 'questionSemaine';
   if (etat.choisiLe !== jour && rappelArretDu(etat, jour)) return 'rappelArret';

@@ -91,8 +91,9 @@ export default function MonObjectif({ vers, onBack }: MonObjectifProps) {
             </span>
             <p className={styles.courantLibelle}>{REPONSES[courant].libelle}</p>
             <p className={styles.texte}>{REPONSES[courant].explication}</p>
-            {courant !== 'diminue' && (
+            {courant !== 'diminue' && courant !== 'reflexion' && (
               // La date de l'objectif courant se corrige ici ; le formulaire repart de la valeur enregistrée.
+              // « Je n'y suis pas encore » n'a ni date ni chiffre à corriger (P18).
               <QuestionSuite
                 key={`${courant}-${etat.dateArret ?? ''}-${etat.datePrevue ?? ''}`}
                 objectif={courant}

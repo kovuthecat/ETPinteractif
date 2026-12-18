@@ -19,6 +19,16 @@
   font-weight: 600;
 }
 
+/* La carte des quatorze jours (« je n'y suis pas encore ») : discrète, sous la carte du moment. */
+.carteRevue {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.carteRevue .titre {
+  font-size: 16px;
+}
+
 .sousTitre {
   margin: 0 0 var(--space-xs);
   font-size: 15px;
@@ -191,6 +201,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
+}
+
+/* Un lien, pas un bouton (P18, planche 1) : souligné, sans fond ni cadre. */
+.lienPlusTard {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .plusTardPhrase {

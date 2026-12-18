@@ -93,7 +93,9 @@ describe('les premiers pas suivent le tableau de la décision du 2026-12-15 (§3
   );
 
   it('les trois objectifs du code sont ceux du tableau, ni un de plus ni un de moins', () => {
-    expect(ETIQUETTES.map(([, o]) => o).sort()).toEqual([...OBJECTIFS].sort());
+    // « Je n'y suis pas encore » (P18) est postérieure à ce tableau : ses pas sont tenus par
+    // `premiersPas.test.ts` (Mes motivations, Je dépasse mes craintes, « Pourquoi c'est si dur »).
+    expect(ETIQUETTES.map(([, o]) => o).sort()).toEqual(OBJECTIFS.filter((o) => o !== 'reflexion').sort());
   });
 });
 
@@ -125,7 +127,8 @@ function textesDeBranchement(): Record<string, string[]> {
   return {
     'outil « Mes raisons »': aplatirTextes({ ...mesRaisons, preuve: undefined }),
     'phrase sous « Je dépasse mes craintes », racine de Mes outils': [SOUS_TITRE_CRAINTES],
-    'entrées des premiers pas': OBJECTIFS.map((o) => PREMIERS_PAS[o].entree),
+    // « Je n'y suis pas encore » (P18) n'a pas de phrase d'entrée.
+    'entrées des premiers pas': OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].entree ?? []),
     'deux pas de départ, « je prépare »': nouveauxPas('prepare'),
     'deux pas de départ, « je diminue »': nouveauxPas('diminue'),
     'un pas de départ, « j’ai arrêté »': nouveauxPas('arrete'),

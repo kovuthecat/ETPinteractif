@@ -400,6 +400,37 @@ passer, les envies peuvent revenir, L4 A4).
 rechute »* — sans bénéfice démontré chez qui a arrêté avec aide (OE §3 [23, 38-39]) : des messages
 brefs plutôt qu'une formation.
 
+### B4. « Je n'y suis pas encore » (P18, 2026-12-18)
+
+*Ajouté par P18/S1* — la 4e réponse de « Où en êtes-vous ? », pour qui se pose des questions sur son
+tabac sans avoir décidé (`docs/decisions/2026-12-18-app-patient-corrections-revue.md`, maquette
+`design/maquettes/corrections-revue.html`, planche 2, recommandation retenue). **À revalider** : le
+titre, les trois pas et leurs textes (même mention sur la planche).
+
+Titre de la carte : « Pour commencer à y voir clair ». Pas de phrase d'entrée : le titre suffit.
+
+| # | Titre | Texte | Écran cible | Source |
+| --- | --- | --- | --- | --- |
+| 1 | « Ce qui compte pour moi » | « Ce qui pourrait vous donner envie de changer, avec vos mots. Une seule chose suffit. » | Mes outils, « Mes motivations » | planche 2, mot pour mot ; fond de `motivations-guidees.md` §F1 (ses propres raisons, avec ses mots) |
+| 2 | « Ce qui m'inquiète » | « Les craintes les plus fréquentes, ce qu'on en sait et ce qui aide. » | Mes outils, « Je dépasse mes craintes » | planche 2, mot pour mot ; fond de `motivations-guidees.md` §F2 |
+| 3 | « Comprendre ma dépendance » | « Pourquoi c'est si dur, sans jugement. » | Comprendre, dossier « Pourquoi c'est si dur » | planche 2, mot pour mot (titre du dossier) |
+
+**Règle R9** : aucun pas ne fait lister ce que le tabac apporte ni ne met en regard « avantages » et
+« inconvénients » (test : `premiersPas.test.ts`). Aucun pas ne parle de date ni d'arrêt.
+
+**Ce qui ne s'affiche pas pour cette réponse** : ni compte à rebours, ni date, ni chiffre, ni carte de
+suivi, ni défi, ni repères à épingler. Le repère d'Aujourd'hui, le même dans Mon parcours à la place
+du compte à rebours : « Je n'y suis pas encore » / « Prenez le temps qu'il faut. Rien ne presse ici. »
+/ « Changer de réponse › » (ouvre « Mon objectif »). « Noter une cigarette » reste sur Aujourd'hui,
+sans défi associé. Aucune phrase de renvoi après la réponse, aucune phrase de passage vers ou depuis
+elle (choix sobre de P18/S1, à revalider).
+
+**La question revient d'elle-même, tous les quatorze jours** : une carte discrète « Où en êtes-vous
+aujourd'hui ? », sous la carte du moment, avec les **quatre** réponses (la courante comprise), sans
+« Plus tard ». Le délai repart du jour où elle s'est montrée, ou du jour d'une réponse, même la même
+(`revueLe` dans l'état de l'objectif ; `JOURS_ENTRE_REVUES`, `regles.ts`). Revers dit sur la
+planche : peut être ressentie comme une relance.
+
 ### Les pas face aux défis : aucun libellé recopié
 
 | Pas | Défi qui vise le même geste | Libellé du défi (`registreDefis.ts`) |

@@ -49,8 +49,10 @@ const outil = (id: string): LienDefi => ({ type: 'outil', id });
 /**
  * Les trois listes de `L3-tenir.md` §F, libellés mot pour mot. À revalider (Thibault) : la place
  * et la lecture des libellés à l'écran (N2). « Prévenir l'entourage » est gardé (G1 n° 12).
+ * « Je n'y suis pas encore » : aucun défi (P18, planche 2 de la maquette des corrections).
  */
 export const DEFIS: Readonly<Record<Objectif, readonly Defi[]>> = {
+  reflexion: [],
   diminue: [
     {
       id: 'diminue-moment',
@@ -198,9 +200,13 @@ export function ordreDePropositions(objectif: Objectif, etat: EtatDefis, datePre
   return [...liste.filter((d) => !etat.faits.includes(d.id)), ...liste.filter((d) => etat.faits.includes(d.id))];
 }
 
-/** Le défi proposé au rang donné (« Un autre » passe au rang suivant, en boucle). */
-export function defiPropose(objectif: Objectif, etat: EtatDefis, rang: number, datePrevue?: Jour | null): Defi {
+/**
+ * Le défi proposé au rang donné (« Un autre » passe au rang suivant, en boucle) ; `undefined` pour
+ * un objectif sans défi (« je n'y suis pas encore »).
+ */
+export function defiPropose(objectif: Objectif, etat: EtatDefis, rang: number, datePrevue?: Jour | null): Defi | undefined {
   const ordre = ordreDePropositions(objectif, etat, datePrevue);
+  if (ordre.length === 0) return undefined;
   return ordre[((rang % ordre.length) + ordre.length) % ordre.length];
 }
 

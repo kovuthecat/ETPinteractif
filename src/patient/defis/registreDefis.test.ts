@@ -116,6 +116,25 @@ describe('les trois listes de défis', () => {
     expect(DEFIS.prepare[0].lien).toEqual({ type: 'objectif', vers: 'prepare', titre: 'Mon objectif' });
   });
 
+  it("« Je n'y suis pas encore » n'a aucun défi, et rien ne plante (P18)", () => {
+    expect(DEFIS.reflexion).toEqual([]);
+    // `tousLesDefis` parcourt les quatre objectifs (son flatMap planterait sur une entrée absente).
+    expect(tousLesDefis()).toHaveLength(DEFIS.diminue.length + DEFIS.prepare.length + DEFIS.arrete.length);
+    const vide = etatDefisVide();
+    expect(ordreDePropositions('reflexion', vide)).toEqual([]);
+    for (let r = 0; r < 3; r++) expect(defiPropose('reflexion', vide, r)).toBeUndefined();
+    expect(defiEnCours('reflexion', vide)).toBeUndefined();
+    expect(choisirDefi(vide, 'reflexion', 'arrete-bouger')).toBe(vide);
+    // Un défi en cours écrit pour « reflexion » (donnée abîmée) est écarté à la lecture.
+    expect(normaliserDefis({ enCours: { reflexion: 'arrete-bouger' }, faits: [] }).enCours).toEqual({});
+    // La carte ne rend rien, même avec des défis faits pour un autre objectif.
+    ecrireDefis({ enCours: {}, faits: ['arrete-bouger'] });
+    const html = renderToStaticMarkup(
+      createElement(Defis, { objectif: 'reflexion', onOuvrirOutil: rien, onOuvrirComprendre: rien, onOuvrirMonObjectif: rien }),
+    );
+    expect(html).toBe('');
+  });
+
   it('gardent « Prévenir l\'entourage » pour « je prépare » (G1 n° 12)', () => {
     expect(DEFIS.prepare.map((d) => d.id)).toContain('prepare-entourage');
   });
@@ -166,7 +185,7 @@ describe('un seul défi à la fois', () => {
   it('« Un autre » fait défiler les propositions en boucle, les défis déjà faits en dernier', () => {
     const vide = etatDefisVide();
     const ids = DEFIS.arrete.map((d) => d.id);
-    expect(Array.from({ length: ids.length + 1 }, (_, r) => defiPropose('arrete', vide, r).id)).toEqual([...ids, ids[0]]);
+    expect(Array.from({ length: ids.length + 1 }, (_, r) => defiPropose('arrete', vide, r)?.id)).toEqual([...ids, ids[0]]);
 
     const avecUnFait: EtatDefis = { enCours: {}, faits: ['arrete-attendre'] };
     expect(ordreDePropositions('arrete', avecUnFait).map((d) => d.id)).toEqual([
@@ -176,7 +195,7 @@ describe('un seul défi à la fois', () => {
       'arrete-recompenser',
       'arrete-attendre',
     ]);
-    expect(defiPropose('arrete', avecUnFait, 0).id).toBe('arrete-bouger');
+    expect(defiPropose('arrete', avecUnFait, 0)?.id).toBe('arrete-bouger');
   });
 });
 
@@ -230,14 +249,14 @@ describe('« Choisir ma date d\'arrêt » suit la date choisie (R7)', () => {
     const vide = etatDefisVide();
     expect(idsPropose(vide, DATE)).not.toContain('prepare-date');
     expect(idsPropose(vide, DATE)).toHaveLength(DEFIS.prepare.length - 1);
-    for (let r = 0; r < 12; r++) expect(defiPropose('prepare', vide, r, DATE).id).not.toBe('prepare-date');
+    for (let r = 0; r < 12; r++) expect(defiPropose('prepare', vide, r, DATE)?.id).not.toBe('prepare-date');
     // Même déjà fait : il ne se repropose pas quand la date est là.
     expect(idsPropose({ enCours: {}, faits: ['prepare-date'] }, DATE)).not.toContain('prepare-date');
   });
 
   it('(b) sans date (absente ou null) : il est proposé en tête, comme avant', () => {
     for (const date of [undefined, null]) {
-      expect(defiPropose('prepare', etatDefisVide(), 0, date).id).toBe('prepare-date');
+      expect(defiPropose('prepare', etatDefisVide(), 0, date)?.id).toBe('prepare-date');
     }
   });
 
@@ -406,7 +425,7 @@ describe('rendu de la carte', () => {
     expect(rendre(null)).toBe('');
   });
 
-  it.each(OBJECTIFS)('%s, aucun défi en cours : un défi proposé, « Choisir ce défi », « Un autre »', (objectif) => {
+  it.each(OBJECTIFS.filter((o) => o !== 'reflexion'))('%s, aucun défi en cours : un défi proposé, « Choisir ce défi », « Un autre »', (objectif) => {
     const t = rendre(objectif);
     expect(t).toContain(DEFIS[objectif][0].libelle);
     expect(t).toContain('Choisir ce défi');

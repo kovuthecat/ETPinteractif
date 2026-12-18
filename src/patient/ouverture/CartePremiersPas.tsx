@@ -8,7 +8,7 @@ import {
   pasAMontrer,
   PREMIERS_PAS,
   RANGER,
-  TITRE_CARTE_PREMIERS_PAS,
+  titreCartePremiersPas,
   type CiblePas,
 } from './premiersPas';
 import styles from './ouverture.module.css';
@@ -52,9 +52,10 @@ interface ListePasProps extends OuverturesPas {
  * le nom de l'écran cible suivi de « › », qui l'ouvre (En attente n° 1, réponse (1-i)).
  */
 function ListePas({ objectif, etat, jour, ...ouvertures }: ListePasProps) {
+  const entree = PREMIERS_PAS[objectif].entree;
   return (
     <>
-      <p className={styles.pasEntree}>{PREMIERS_PAS[objectif].entree}</p>
+      {entree && <p className={styles.pasEntree}>{entree}</p>}
       <ol className={styles.pas}>
         {pasAMontrer(objectif, etat, jour).map((pas, i) => (
           <li key={i} className={styles.unPas}>
@@ -82,7 +83,8 @@ interface CartePremiersPasProps extends ListePasProps {
 }
 
 /**
- * « Pour bien commencer » (planche 3, A) : sur Aujourd'hui, juste après un choix d'objectif, sous la
+ * « Pour bien commencer » (planche 3, A ; « Pour commencer à y voir clair » pour « je n'y suis pas
+ * encore », P18) : sur Aujourd'hui, juste après un choix d'objectif, sous la
  * phrase de renvoi ; elle y reste tant que la personne ne la range pas. Rien n'y est imposé.
  */
 export function CartePremiersPas({ onRanger, ...liste }: CartePremiersPasProps) {
@@ -90,7 +92,7 @@ export function CartePremiersPas({ onRanger, ...liste }: CartePremiersPasProps) 
   return (
     <section className={`card ${styles.carte}`} aria-labelledby={`${id}-titre`}>
       <h2 id={`${id}-titre`} className={styles.carteTitre}>
-        {TITRE_CARTE_PREMIERS_PAS}
+        {titreCartePremiersPas(liste.objectif)}
       </h2>
       <ListePas {...liste} />
       <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>

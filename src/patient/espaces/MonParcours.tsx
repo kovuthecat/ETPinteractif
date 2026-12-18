@@ -12,6 +12,7 @@ import { CHANGER_DE_COMPAGNON, CHOISIR_MON_COMPAGNON } from '../monCompagnon/Ecr
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import { TITRE_REGLAGES, type CibleComprendre, type ModuleOutils } from '../navigation';
 import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
+import { RepereReflexion } from '../objectif/RepereAccueil';
 import RepereArrete from '../objectif/RepereArrete';
 import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
@@ -204,8 +205,9 @@ export default function MonParcours({
               {CHOISIR_MON_OBJECTIF}
               <ChevronRight size={20} aria-hidden="true" />
             </button>
-          ) : (
-            // Lien discret, au-dessus du repère (L3 §B point 5).
+          ) : etat.objectif === 'reflexion' ? null : (
+            // Lien discret, au-dessus du repère (L3 §B point 5). « Je n'y suis pas encore » : son
+            // repère porte déjà « Changer de réponse » (P18), pas de second lien vers le même écran.
             <button type="button" className={`btn btn--tertiary ${styles.lienObjectif}`} onClick={() => onOuvrirMonObjectif()}>
               {CHANGER_D_OBJECTIF}
               <ChevronRight size={16} aria-hidden="true" />
@@ -217,6 +219,8 @@ export default function MonParcours({
             <RepereDiminue etat={etat} jour={jour} modifier={ecrire} onOuvrirComprendre={onOuvrirComprendre} />
           )}
           {etat.objectif === 'prepare' && <ReperePrepare etat={etat} jour={jour} modifier={ecrire} />}
+          {/* « Je n'y suis pas encore » (P18, planche 2) : le même repère qu'Aujourd'hui, sans date ni chiffre. */}
+          {etat.objectif === 'reflexion' && <RepereReflexion onChangerReponse={() => onOuvrirMonObjectif()} />}
           {aEcrit && ecritureImpossible && (
             <p className={styles.ecritureImpossible} role="status">
               {ECRITURE_IMPOSSIBLE}
@@ -243,8 +247,8 @@ export default function MonParcours({
               onOuvrirModule={onOuvrirModule}
             />
           )}
-          {/* Un défi à la fois (P7/S12) ; sans objectif, aucun défi. */}
-          {etat.objectif !== null && (
+          {/* Un défi à la fois (P7/S12) ; sans objectif, ou « je n'y suis pas encore », aucun défi. */}
+          {etat.objectif !== null && etat.objectif !== 'reflexion' && (
             <Defis
               key={etat.objectif}
               objectif={etat.objectif}

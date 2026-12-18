@@ -70,6 +70,25 @@ export interface CarteDuMoment {
   ensuite: IdCarte[];
   /** Le nom court de chaque carte d'« Ensuite », dans le même ordre (la sous-ligne). */
   noms: string[];
+  /**
+   * « Je n'y suis pas encore », quatorze jours passés : la carte discrète « Où en êtes-vous
+   * aujourd'hui ? », juste **après** la carte du moment — jamais à sa place, jamais sous « Ensuite »
+   * (P18, planche 2).
+   */
+  revue: boolean;
+}
+
+/**
+ * La question « Où en êtes-vous ? » du premier choix (aucun objectif) est-elle due ? Pour « je n'y
+ * suis pas encore », la carte des quatorze jours n'en est pas une : elle ne prend la place de rien.
+ */
+function questionDue(s: SourcesCarte): boolean {
+  return s.objectif.objectif === null && carteObjectifDue(s.objectif, s.jour);
+}
+
+/** La carte des quatorze jours de « je n'y suis pas encore » est-elle due ? */
+export function revueDue(objectif: EtatObjectif, jour: Jour): boolean {
+  return objectif.objectif === 'reflexion' && carteObjectifDue(objectif, jour);
 }
 
 /**
@@ -77,7 +96,7 @@ export interface CarteDuMoment {
  * placement de l'accueil : jamais tant que « Où en êtes-vous ? » est due (une proposition à la fois).
  */
 export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
-  const due = carteObjectifDue(s.objectif, s.jour);
+  const due = questionDue(s);
   switch (id) {
     case 'objectif':
       return due;
@@ -130,5 +149,5 @@ export function sousLigne(noms: readonly string[]): string {
 export function carteDuMoment(s: SourcesCarte): CarteDuMoment {
   const montrees = ORDRE_CARTES.filter((id) => aMontrer(id, s));
   const [carte = null, ...ensuite] = montrees;
-  return { carte, ensuite, noms: ensuite.map((id) => nomCourt(id, s)) };
+  return { carte, ensuite, noms: ensuite.map((id) => nomCourt(id, s)), revue: revueDue(s.objectif, s.jour) };
 }

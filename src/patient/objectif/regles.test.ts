@@ -3,7 +3,11 @@ import { JALONS_ARRET } from '../../content/tabac/jalons';
 import {
   CLE_TIRELIRE_PARAMS,
   OBJECTIF_VIDE,
+  changerObjectif,
+  ecrireObjectif,
+  lireObjectif,
   lirePreremplissagePrix,
+  noterRevueMontree,
   preremplissageDepuisTirelire,
   type EtatObjectif,
 } from './objectif';
@@ -19,6 +23,7 @@ import {
   joursAvantDatePrevue,
   joursDepuisArret,
   journeesCompteesDepuis,
+  JOURS_ENTRE_REVUES,
   MINUTES_PAR_JOUR,
   nombreJourneesSansTabac,
   noterRappelArretMontre,
@@ -59,10 +64,67 @@ describe('carte de l\'objectif', () => {
     expect(carteObjectifDue(vide({ silences: { carteObjectif: '2026-12-10' } }), J)).toBe(true);
   });
 
-  it('jamais due une fois un objectif choisi', () => {
+  it('jamais due une fois un objectif choisi (hors « je n\'y suis pas encore »)', () => {
     for (const objectif of ['prepare', 'diminue', 'arrete'] as const) {
       expect(carteObjectifDue(vide({ objectif }), J)).toBe(false);
     }
+  });
+});
+
+describe("« je n'y suis pas encore » : la carte revient tous les quatorze jours (P18/S1)", () => {
+  /** Écrit l'état sur un faux disque et le relit : un champ oublié par `normaliserObjectif` se verrait. */
+  function parLeDisque(etat: EtatObjectif): EtatObjectif {
+    const m = new Map<string, string>();
+    (globalThis as unknown as { localStorage: unknown }).localStorage = {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+      key: (i: number) => [...m.keys()][i] ?? null,
+      get length() {
+        return m.size;
+      },
+    };
+    expect(ecrireObjectif(etat)).toEqual({ ok: true });
+    return lireObjectif();
+  }
+
+  it('quatorze jours', () => {
+    expect(JOURS_ENTRE_REVUES).toBe(14);
+  });
+
+  it('après écriture et relecture : pas due à J+13, due à J+14', () => {
+    const relu = parLeDisque(changerObjectif(vide(), 'reflexion', '2026-12-01'));
+    expect(carteObjectifDue(relu, '2026-12-01')).toBe(false);
+    expect(carteObjectifDue(relu, '2026-12-14')).toBe(false);
+    expect(carteObjectifDue(relu, '2026-12-15')).toBe(true);
+    expect(carteObjectifDue(relu, '2027-01-30')).toBe(true);
+  });
+
+  it('montrée à J+14 : le délai repart de ce jour (relu du disque), même sans réponse', () => {
+    const montre = parLeDisque(noterRevueMontree(parLeDisque(changerObjectif(vide(), 'reflexion', '2026-12-01')), '2026-12-15'));
+    expect(carteObjectifDue(montre, '2026-12-15')).toBe(false);
+    expect(carteObjectifDue(montre, '2026-12-28')).toBe(false);
+    expect(carteObjectifDue(montre, '2026-12-29')).toBe(true);
+  });
+
+  it('la même réponse redonnée : le délai repart aussi', () => {
+    const e = parLeDisque(changerObjectif(changerObjectif(vide(), 'reflexion', '2026-12-01'), 'reflexion', '2026-12-10'));
+    expect(carteObjectifDue(e, '2026-12-23')).toBe(false);
+    expect(carteObjectifDue(e, '2026-12-24')).toBe(true);
+  });
+
+  it('« Plus tard » ne la concerne pas : le silence du jour ne compte que sans objectif', () => {
+    const e = parLeDisque(changerObjectif(vide({ silences: { carteObjectif: '2026-12-15' } }), 'reflexion', '2026-12-01'));
+    expect(carteObjectifDue(e, '2026-12-15')).toBe(true);
+  });
+
+  it("aucune autre règle par objectif ne s'allume pour elle", () => {
+    const e = changerObjectif(vide(), 'reflexion', '2026-12-01');
+    expect(questionSemaineDue(e, J)).toBe(false);
+    expect(carteJourJDue(e, J)).toBe(false);
+    expect(rappelArretDu(e, J)).toBe(false);
+    expect(joursDepuisArret(e, J)).toBeUndefined();
+    expect(joursAvantDatePrevue(e, J)).toBeUndefined();
   });
 });
 

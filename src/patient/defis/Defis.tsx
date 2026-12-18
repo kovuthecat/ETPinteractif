@@ -12,6 +12,7 @@ import {
   compterDateChoisie,
   defiEnCours,
   defiPropose,
+  DEFIS,
   defisFaits,
   ecrireDefis,
   jeLaiFait,
@@ -22,7 +23,7 @@ import {
 import styles from './Defis.module.css';
 
 interface DefisProps {
-  /** Objectif déclaré ; sans objectif, aucun défi (rien n'est rendu). */
+  /** Objectif déclaré ; sans objectif, ou « je n'y suis pas encore », aucun défi (rien n'est rendu). */
   objectif: Objectif | null;
   /** Ouvre un outil de Mes outils (par identifiant). */
   onOuvrirOutil: (outilId: string) => void;
@@ -95,7 +96,8 @@ export default function Defis({
     setEcritureImpossible(!resultat.ok || !geste.ok);
   }, [objectif, datePrevue, etat]);
 
-  if (objectif === null) return null;
+  // Sans objectif, ou un objectif sans défi (« je n'y suis pas encore », P18) : rien.
+  if (objectif === null || DEFIS[objectif].length === 0) return null;
 
   const faits = defisFaits(etat);
   const enCours = defiEnCours(objectif, etat, datePrevue);

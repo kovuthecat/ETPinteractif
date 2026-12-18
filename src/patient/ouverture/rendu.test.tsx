@@ -244,7 +244,7 @@ describe("La fin mène à Aujourd'hui (planche 2 A)", () => {
         />,
       ),
     );
-    expect(t).toContain(renvoiPour('diminue'));
+    expect(t).toContain(renvoiPour('diminue')!);
     expect(t).not.toContain(TITRE_CARTE);
   });
 
@@ -368,9 +368,9 @@ describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1
     const t = accueil({ objectif: 'prepare', de: null });
     const { entree, pas } = PREMIERS_PAS.prepare;
     const ordre = [
-      renvoiPour('prepare'),
+      renvoiPour('prepare')!,
       TITRE_CARTE_PREMIERS_PAS,
-      entree,
+      entree!,
       pas[0].titre,
       pas[0].texte,
       'Mon objectif',
@@ -455,7 +455,7 @@ describe('Le déclenchement, où que se fasse le choix', () => {
     terminerSurChoix('arrete', { dateArret: '2026-12-10' }, null);
     expect(lirePremiersPas()).toEqual({ objectif: 'arrete', range: false });
     const t = accueil({ objectif: 'arrete', de: null });
-    expect(t.indexOf(renvoiPour('arrete'))).toBeLessThan(t.indexOf(TITRE_CARTE_PREMIERS_PAS));
+    expect(t.indexOf(renvoiPour('arrete')!)).toBeLessThan(t.indexOf(TITRE_CARTE_PREMIERS_PAS));
     expect(t).toContain(PREMIERS_PAS.arrete.entree);
   });
 

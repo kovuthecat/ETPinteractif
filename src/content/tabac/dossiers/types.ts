@@ -10,8 +10,12 @@
  * Pas d'accroche : aucun écran n'en montre (tuiles, « Pour vous », carte) ; le titre seul suffit.
  */
 
-/** Les trois objectifs de la personne, recopiés de `OBJECTIFS` (`src/patient/objectif/objectif.ts`). */
-export type ObjectifDossier = 'prepare' | 'diminue' | 'arrete';
+/**
+ * Les quatre objectifs de la personne, recopiés de `OBJECTIFS` (`src/patient/objectif/objectif.ts`).
+ * Aucun écran n'est restreint à « je n'y suis pas encore » (`'reflexion'`) : elle lit les dossiers
+ * comme sans objectif déclaré (ni l'écran F0 de « je diminue », ni le lien vers la frise).
+ */
+export type ObjectifDossier = 'reflexion' | 'prepare' | 'diminue' | 'arrete';
 
 /**
  * Identifiant d'une illustration (un dessin animé en SVG/CSS, ou une vignette). Une chaîne, pas un

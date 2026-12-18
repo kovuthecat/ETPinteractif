@@ -73,12 +73,12 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
   });
 
   it('rien à montrer : aucune carte, « Ensuite » vide', () => {
-    expect(carteDuMoment(rien())).toEqual({ carte: null, ensuite: [], noms: [] });
+    expect(carteDuMoment(rien())).toEqual({ carte: null, ensuite: [], noms: [], revue: false });
   });
 
   for (const id of ORDRE_CARTES) {
     it(`seule « ${id} » a quelque chose à montrer : elle est la carte, « Ensuite » est vide`, () => {
-      expect(carteDuMoment(rien(ALLUMER[id]))).toEqual({ carte: id, ensuite: [], noms: [] });
+      expect(carteDuMoment(rien(ALLUMER[id]))).toEqual({ carte: id, ensuite: [], noms: [], revue: false });
     });
   }
 
@@ -92,6 +92,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
       carte: 'annonce',
       ensuite: ['pointDuJour', 'aLire', 'question'],
       noms: ['le point du jour', "à lire aujourd'hui", 'une question'],
+      revue: false,
     });
     expect(carteDuMoment(rien({ ...ALLUMER.aLire, ...ALLUMER.question })).carte).toBe('aLire');
   });
@@ -106,7 +107,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     const m = carteDuMoment(
       rien({ objectif: objectif(), premiersPas: { objectif: 'arrete', range: false }, ...ALLUMER.choixCompagnon, ...ALLUMER.annonce }),
     );
-    expect(m).toEqual({ carte: 'objectif', ensuite: ['annonce'], noms: ['une victoire'] });
+    expect(m).toEqual({ carte: 'objectif', ensuite: ['annonce'], noms: ['une victoire'], revue: false });
   });
 
   it('premiers pas et suivi ensemble : premiers pas d\'abord, le suivi sous « Ensuite »', () => {
@@ -116,6 +117,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
       carte: 'premiersPas',
       ensuite: ['suivi', 'choixCompagnon'],
       noms: ['le suivi de votre objectif', 'choisir un compagnon'],
+      revue: false,
     });
   });
 
@@ -142,6 +144,37 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
   it('une question passée reste à poser (la plus anciennement passée) : seule une question répondue s\'éteint', () => {
     const passees = Object.fromEntries(ORDRE_QUESTIONS.map((item) => [item.id, '2026-12-01T10:00:00.000Z']));
     expect(carteDuMoment(rien({ valeurs: {}, questionsPassees: passees })).carte).toBe('question');
+  });
+});
+
+describe("« Je n'y suis pas encore » : la carte des quatorze jours, après la carte du moment (P18/S1)", () => {
+  /** Choisie le 1er décembre : la carte revient le 15 (quatorze jours), pas le 14. */
+  const REFLEXION = changerObjectif(objectif(), 'reflexion', '2026-12-01');
+
+  it('jamais la carte du moment, jamais sous « Ensuite » : un champ à part, qui ne bloque rien', () => {
+    const m = carteDuMoment(
+      rien({ objectif: REFLEXION, premiersPas: { objectif: 'reflexion', range: false }, ...ALLUMER.choixCompagnon, ...ALLUMER.annonce }),
+    );
+    expect(m).toEqual({
+      carte: 'premiersPas',
+      ensuite: ['choixCompagnon', 'annonce'],
+      noms: ['choisir un compagnon', 'une victoire'],
+      revue: true,
+    });
+    // Seule, sans rien d'autre à montrer : aucune carte du moment, la revue quand même.
+    expect(carteDuMoment(rien({ objectif: REFLEXION }))).toEqual({ carte: null, ensuite: [], noms: [], revue: true });
+  });
+
+  it('due à J+14, pas à J+13 ; ni suivi, ni « Où en êtes-vous ? » à sa place', () => {
+    expect(carteDuMoment(rien({ objectif: REFLEXION, jour: '2026-12-14' })).revue).toBe(false);
+    expect(carteDuMoment(rien({ objectif: REFLEXION, jour: '2026-12-15' })).revue).toBe(true);
+    expect(carteDuMoment(rien({ objectif: REFLEXION, jour: '2026-12-15' })).carte).toBeNull();
+  });
+
+  it('les trois autres objectifs, et sans objectif : jamais de revue', () => {
+    expect(carteDuMoment(rien({ objectif: ARRETE })).revue).toBe(false);
+    expect(carteDuMoment(rien({ objectif: JOUR_CHOISI })).revue).toBe(false);
+    expect(carteDuMoment(rien(ALLUMER.objectif)).revue).toBe(false);
   });
 });
 

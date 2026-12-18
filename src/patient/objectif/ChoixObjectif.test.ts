@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import Aujourdhui from '../espaces/Aujourdhui';
-import ChoixObjectif, { ConfirmationObjectif } from './ChoixObjectif';
+import ChoixObjectif, { aUneQuestionDeSuite, ConfirmationObjectif, QuestionSuite } from './ChoixObjectif';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, changerObjectif, jourLocal, noterSilence, type EtatObjectif } from './objectif';
 import RepereAccueil from './RepereAccueil';
 import { RENVOI_ARRET, RENVOI_DIMINUE } from './textes';
@@ -42,10 +42,11 @@ describe('la carte « Où en êtes-vous ? », stockage vide', () => {
   const html = carte(vide());
   const t = texte(html);
 
-  it('titre, sous-titre, les trois réponses dans l\'ordre de la G1 n° 9, chacune avec sa ligne', () => {
+  it('titre, sous-titre, les quatre réponses, « Je n\'y suis pas encore » en premier, chacune avec sa ligne', () => {
     expect(t).toContain('Où en êtes-vous ?');
     expect(t).toContain("Votre réponse change ce que l'app vous montre.");
-    const i = ['Je prépare un arrêt', 'Je diminue', "J'ai arrêté"].map((l) => t.indexOf(l));
+    const i = ["Je n'y suis pas encore", 'Je prépare un arrêt', 'Je diminue', "J'ai arrêté"].map((l) => t.indexOf(l));
+    expect(t).toContain('Je me pose des questions sur mon tabac, sans avoir décidé.');
     expect(i.every((n) => n >= 0)).toBe(true);
     expect(i).toEqual([...i].sort((a, b) => a - b));
     expect(t).toContain("J'ai une date en tête, ou je vais la choisir.");
@@ -57,13 +58,59 @@ describe('la carte « Où en êtes-vous ? », stockage vide', () => {
     expect(t).toContain('Plus tard');
     expect(t).toContain('Cette question reviendra. Vous pouvez aussi répondre dans Mon parcours.');
     expect(html).not.toContain('<form');
+    // Les trois réponses à question de suite se déplient ; « Je n'y suis pas encore » n'en a pas.
     expect(html.match(/aria-expanded="false"/g)).toHaveLength(3);
   });
 
-  it('aucune réponse mise en avant : les trois boutons ont la même classe', () => {
+  it('« Plus tard » en lien discret (bouton tertiaire), pas un bouton plein', () => {
+    expect(html).toMatch(/<button type="button" class="btn btn--tertiary[^"]*">Plus tard<\/button>/);
+  });
+
+  it('aucune réponse mise en avant : les quatre boutons ont la même classe', () => {
     const classes = [...html.matchAll(/<li class="([^"]*)"/g)].map((m) => m[1]);
-    expect(classes).toHaveLength(3);
+    expect(classes).toHaveLength(4);
     expect(new Set(classes).size).toBe(1);
+  });
+});
+
+describe("« Je n'y suis pas encore » : aucune question de suite (P18/S1)", () => {
+  it('pré-choisie : rien ne s\'ouvre, aucun formulaire', () => {
+    const html = carte(vide(), 'reflexion');
+    expect(html).not.toContain('<form');
+    expect(html).not.toContain('aria-expanded="true"');
+  });
+
+  it('QuestionSuite de « reflexion » ne rend rien ; aUneQuestionDeSuite le dit', () => {
+    const html = renderToStaticMarkup(
+      createElement(QuestionSuite, { objectif: 'reflexion', de: null, etat: vide(), jour: JOUR, onValider: rien }),
+    );
+    expect(html).toBe('');
+    expect(aUneQuestionDeSuite('reflexion')).toBe(false);
+    for (const o of ['prepare', 'diminue', 'arrete'] as const) expect(aUneQuestionDeSuite(o)).toBe(true);
+  });
+
+  it('sa confirmation : aucune phrase de renvoi (rien à dire de plus), sauf l\'écriture impossible', () => {
+    const c = (ecritureImpossible: boolean) =>
+      texte(
+        renderToStaticMarkup(
+          createElement(ConfirmationObjectif, { objectif: 'reflexion', de: null, jour: JOUR, ecritureImpossible }),
+        ),
+      );
+    expect(c(false)).toBe('');
+    expect(c(true)).toContain("Votre réponse n'a pas pu être enregistrée sur cet appareil");
+  });
+
+  it("la carte des quatorze jours : « Où en êtes-vous aujourd'hui ? », les quatre réponses, la courante comprise, sans « Plus tard »", () => {
+    const etat = changerObjectif(vide(), 'reflexion', '2026-11-20');
+    const html = renderToStaticMarkup(
+      createElement(ChoixObjectif, { etat, jour: JOUR, variante: 'revue', onValider: rien, onPlusTard: rien }),
+    );
+    const t = texte(html);
+    expect(t).toContain("Où en êtes-vous aujourd'hui ?");
+    expect(html.match(/<li class="/g)).toHaveLength(4);
+    expect(t.indexOf("Je n'y suis pas encore")).toBeLessThan(t.indexOf('Je prépare un arrêt'));
+    expect(t).not.toContain('Plus tard');
+    expect(html).not.toContain('<form');
   });
 });
 
@@ -126,6 +173,14 @@ describe('la confirmation, une fois', () => {
 describe("le repère d'accueil", () => {
   const repere = (etat: EtatObjectif) =>
     texte(renderToStaticMarkup(createElement(RepereAccueil, { etat, jour: JOUR, onOuvrirParcours: rien })));
+
+  it("« je n'y suis pas encore » : son libellé, « Prenez le temps qu'il faut. Rien ne presse ici. », « Changer de réponse »", () => {
+    const t = repere(changerObjectif(vide(), 'reflexion', '2026-11-29'));
+    expect(t).toContain("Je n'y suis pas encore");
+    expect(t).toContain("Prenez le temps qu'il faut. Rien ne presse ici.");
+    expect(t).toContain('Changer de réponse');
+    expect(t).not.toMatch(/\d|date|jours?\b|arrêt/i);
+  });
 
   it('sans objectif : rien', () => {
     expect(repere(vide())).toBe('');

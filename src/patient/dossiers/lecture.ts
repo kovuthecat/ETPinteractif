@@ -8,7 +8,8 @@
  * seule la phase « quiz » est connue.
  *
  * Deux écrans seulement dépendent de l'objectif déclaré (F0 et le bouton de D5) ; l'objectif non
- * déclaré (`null`) ne montre ni l'un ni l'autre. Le compteur ne compte que les écrans montrés.
+ * déclaré (`null`) ne montre ni l'un ni l'autre, « je n'y suis pas encore » (`'reflexion'`) non plus
+ * (aucun écran ne lui est restreint, P18/S1). Le compteur ne compte que les écrans montrés.
  *
  * Rien de cet état n'est écrit sur l'appareil : seule la marque « Lu » l'est (`etat.ts`), à
  * l'affichage du dernier écran (`estDernierEcran`).

@@ -24,10 +24,14 @@ import {
   PREMIERS_PAS,
   RANGER,
   TITRE_CARTE_PREMIERS_PAS,
+  titreCartePremiersPas,
   type CiblePas,
 } from './premiersPas';
 
 const DOC = doc.replace(/\s+/g, ' ');
+
+/** Les trois objectifs d'avant P18 : « je n'y suis pas encore » a ses propres tests, plus bas. */
+const TROIS = OBJECTIFS.filter((o) => o !== 'reflexion');
 
 /** L'état de navigation qu'ouvre une cible, depuis Aujourd'hui. */
 function etatOuvert(cible: CiblePas) {
@@ -49,7 +53,7 @@ function etatOuvert(cible: CiblePas) {
 describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
   it('trois objectifs couverts, une entrée chacun ; cinq pas, quatre pour « j\'ai arrêté » (P17, planche 4)', () => {
     expect(Object.keys(PREMIERS_PAS).sort()).toEqual([...OBJECTIFS].sort());
-    for (const o of OBJECTIFS) expect(PREMIERS_PAS[o].entree.trim()).not.toBe('');
+    for (const o of TROIS) expect(PREMIERS_PAS[o].entree?.trim() ?? '').not.toBe('');
     expect(PREMIERS_PAS.prepare.pas).toHaveLength(5);
     expect(PREMIERS_PAS.diminue.pas).toHaveLength(5);
     expect(PREMIERS_PAS.arrete.pas).toHaveLength(4);
@@ -60,14 +64,14 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
     expect(types('prepare').slice(3)).toEqual(['motivations', 'craintes']);
     expect(types('diminue').slice(3)).toEqual(['motivations', 'craintes']);
     expect(types('arrete').slice(3)).toEqual(['motivations']);
-    for (const o of OBJECTIFS) {
+    for (const o of TROIS) {
       expect(types(o).slice(0, 3)).not.toContain('motivations');
       expect(types(o).slice(0, 3)).not.toContain('craintes');
     }
   });
 
   it('les entrées ne disent aucun nombre (« Trois… » devenu faux, arbitrage 9)', () => {
-    for (const o of OBJECTIFS) {
+    for (const o of TROIS) {
       expect(PREMIERS_PAS[o].entree, o).toMatch(/^Quelques /);
       expect(PREMIERS_PAS[o].entree, o).not.toMatch(/\b(trois|quatre|cinq)\b/i);
     }
@@ -90,6 +94,9 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
   it("chaque cible s'ouvre par une ouverture existante, qui garde l'écran demandé (aucune cible morte)", () => {
     const ouverts = OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].pas.map((p) => etatOuvert(p.cible)));
     expect(ouverts).toEqual([
+      { espace: 'outils', motivations: true, idx: 1 },
+      { espace: 'outils', craintes: true, idx: 1 },
+      { espace: 'comprendre', dossier: 'pourquoi-si-dur', phase: 'ecran', ecran: 0, idx: 1 },
       { espace: 'parcours', monObjectif: true, vers: 'prepare', idx: 1 },
       { espace: 'comprendre', liste: 'protocole', idx: 1 },
       { espace: 'outils', outil: 'outil-si-alors', idx: 1 },
@@ -110,6 +117,9 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
   it("le nom affiché sous chaque titre est celui de l'écran cible", () => {
     const noms = OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].pas.map((p) => nomCible(p.cible)));
     expect(noms).toEqual([
+      'Mes motivations',
+      'Je dépasse mes craintes',
+      "Pourquoi c'est si dur",
       'Mon objectif',
       'Bien utiliser mes substituts',
       'Mes plans “SI… ALORS…”',
@@ -129,8 +139,12 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
 
   it('chaque texte est celui du doc validé, mot pour mot, et passe `controlerTexte`', () => {
     const textes = [
-      ...OBJECTIFS.flatMap((o) => [PREMIERS_PAS[o].entree, ...PREMIERS_PAS[o].pas.flatMap((p) => [p.titre, p.texte])]),
+      ...OBJECTIFS.flatMap((o) => [
+        ...(PREMIERS_PAS[o].entree === undefined ? [] : [PREMIERS_PAS[o].entree]),
+        ...PREMIERS_PAS[o].pas.flatMap((p) => [p.titre, p.texte]),
+      ]),
       TITRE_CARTE_PREMIERS_PAS,
+      titreCartePremiersPas('reflexion'),
       MES_PREMIERS_PAS,
       RANGER,
       ACCUSE_RANGE,
@@ -156,6 +170,41 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
         }
       }
     }
+  });
+});
+
+describe("« Je n'y suis pas encore » (P18, planche 2)", () => {
+  it('« Pour commencer à y voir clair » : trois pas, sans phrase d\'entrée, dans l\'ordre de la planche', () => {
+    expect(titreCartePremiersPas('reflexion')).toBe('Pour commencer à y voir clair');
+    expect(PREMIERS_PAS.reflexion.entree).toBeUndefined();
+    expect(PREMIERS_PAS.reflexion.pas).toEqual([
+      {
+        titre: 'Ce qui compte pour moi',
+        texte: 'Ce qui pourrait vous donner envie de changer, avec vos mots. Une seule chose suffit.',
+        cible: { type: 'motivations' },
+      },
+      {
+        titre: "Ce qui m'inquiète",
+        texte: "Les craintes les plus fréquentes, ce qu'on en sait et ce qui aide.",
+        cible: { type: 'craintes' },
+      },
+      { titre: 'Comprendre ma dépendance', texte: "Pourquoi c'est si dur, sans jugement.", cible: { type: 'dossier', id: 'pourquoi-si-dur' } },
+    ]);
+    // Les trois autres objectifs gardent « Pour bien commencer ».
+    for (const o of TROIS) expect(titreCartePremiersPas(o)).toBe(TITRE_CARTE_PREMIERS_PAS);
+  });
+
+  it('R9 : aucun texte ne fait lister ce que le tabac apporte, ni ne parle d\'arrêt, de date ou de chiffre', () => {
+    const textes = [titreCartePremiersPas('reflexion'), ...PREMIERS_PAS.reflexion.pas.flatMap((p) => [p.titre, p.texte])];
+    for (const t of textes) {
+      expect(t).not.toMatch(/m'apporte|avantages|inconvénients|plaisirs? du tabac/i);
+      expect(t).not.toMatch(/arr[êe]t|date|\d/i);
+      expect(controlerTexte(t), t).toEqual([]);
+    }
+  });
+
+  it('rien de marqué : aucune date ne change ses pas', () => {
+    expect(pasAMontrer('reflexion', { datePrevue: '2026-12-20' }, '2026-12-13')).toEqual(PREMIERS_PAS.reflexion.pas);
   });
 });
 

@@ -63,12 +63,12 @@ function plein(objectif: Objectif): EtatObjectif {
 }
 
 describe('« Mon objectif », sans objectif', () => {
-  it('les trois objectifs, sans phrase de passage', () => {
+  it('les quatre réponses, sans phrase de passage', () => {
     simulerStockage(null);
     const t = texte(ecran());
     expect(t).toContain('Mon objectif');
     expect(t).toContain('Choisir mon objectif');
-    for (const l of ['Je prépare un arrêt', 'Je diminue', "J'ai arrêté"]) expect(t).toContain(l);
+    for (const l of ["Je n'y suis pas encore", 'Je prépare un arrêt', 'Je diminue', "J'ai arrêté"]) expect(t).toContain(l);
     expect(t).not.toContain("C'est noté.");
     expect(t).not.toContain('En ce moment');
   });
@@ -81,8 +81,20 @@ describe('« Mon objectif », un objectif choisi', () => {
     const t = texte(html);
     expect(t).toContain('En ce moment');
     expect(t).toContain("Changer d'objectif");
-    // Deux réponses proposées seulement.
-    expect(html.match(/aria-expanded=/g)).toHaveLength(2);
+    // Trois réponses proposées seulement (l'objectif courant ne l'est pas).
+    expect(html.match(/<li class="/g)).toHaveLength(3);
+  });
+
+  it("« je n'y suis pas encore » courant : ni date ni chiffre à corriger, aucun formulaire", () => {
+    simulerStockage(plein('reflexion'));
+    const html = ecran();
+    expect(texte(html)).toContain("Je n'y suis pas encore");
+    expect(html).not.toContain('<form');
+  });
+
+  it("« je n'y suis pas encore » pré-choisi : rien ne s'ouvre, il n'a pas de question de suite", () => {
+    simulerStockage(plein('arrete'));
+    expect(ecran('reflexion')).not.toContain('aria-expanded="true"');
   });
 
   it("« j'ai arrêté » : la date d'arrêt se corrige sur place, la date enregistrée proposée", () => {
@@ -92,24 +104,32 @@ describe('« Mon objectif », un objectif choisi', () => {
     expect(html).toContain('value="2026-11-28"');
   });
 
-  const SIX: Array<[Objectif, Objectif]> = OBJECTIFS.flatMap((de) =>
+  // Les douze passages ; vers ou depuis « je n'y suis pas encore », aucune phrase de passage (P18).
+  const DOUZE: Array<[Objectif, Objectif]> = OBJECTIFS.flatMap((de) =>
     OBJECTIFS.filter((vers) => vers !== de).map((vers): [Objectif, Objectif] => [de, vers]),
   );
 
-  it.each(SIX)('passage %s → %s : la bonne phrase, au-dessus de sa question de suite', (de, vers) => {
+  it("vers ou depuis « je n'y suis pas encore » : aucune phrase de passage", () => {
+    for (const o of OBJECTIFS) {
+      expect(PASSAGES.reflexion[o]).toBeUndefined();
+      expect(PASSAGES[o].reflexion).toBeUndefined();
+    }
+  });
+
+  it.each(DOUZE)('passage %s → %s : la bonne phrase, au-dessus de sa question de suite', (de, vers) => {
     simulerStockage(plein(de));
     const t = texte(ecran(vers));
-    const p = PASSAGES[de][vers]!;
-    expect(t).toContain(p.annonce);
+    const p = PASSAGES[de][vers];
+    if (p) expect(t).toContain(p.annonce);
     // Aucune autre phrase de passage à l'écran (« C'est noté. » seul commence toutes les autres).
     for (const autre of OBJECTIFS) {
       if (autre === vers || autre === de) continue;
-      const annonce = PASSAGES[de][autre]!.annonce;
-      if (annonce !== "C'est noté.") expect(t).not.toContain(annonce);
+      const annonce = PASSAGES[de][autre]?.annonce;
+      if (annonce !== undefined && annonce !== "C'est noté.") expect(t).not.toContain(annonce);
     }
     if (vers === 'diminue') expect(t).toContain('En ce moment, combien de cigarettes par jour, à peu près ?');
     if (vers === 'arrete') expect(t).toContain('Depuis quand ?');
-    if (vers === 'prepare') expect(t).toContain(p.question ?? 'Quelle date choisissez-vous ?');
+    if (vers === 'prepare') expect(t).toContain(p?.question ?? 'Quelle date choisissez-vous ?');
     expect(t).not.toMatch(/pourquoi|rechute|échec|zéro/i);
   });
 

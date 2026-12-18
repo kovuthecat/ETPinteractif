@@ -64,6 +64,9 @@ import {
   RENVOI_ARRET,
   RENVOI_DIMINUE,
   renvoiPour,
+  REPERE_REFLEXION,
+  CHANGER_DE_REPONSE,
+  TITRE_REVUE,
   repereArrete,
   repereDiminue,
   reperePrepare,
@@ -106,8 +109,14 @@ describe('textes de la carte, mot pour mot (L3 §A)', () => {
     expect(PHRASE_PLUS_TARD).toBe('Cette question reviendra. Vous pouvez aussi répondre dans Mon parcours.');
   });
 
-  it("les trois réponses dans l'ordre de la G1 n° 9, chacune avec sa ligne", () => {
-    expect(OBJECTIFS.map((o) => REPONSES[o].libelle)).toEqual(['Je prépare un arrêt', 'Je diminue', "J'ai arrêté"]);
+  it("les quatre réponses, « Je n'y suis pas encore » en premier (P18), chacune avec sa ligne", () => {
+    expect(OBJECTIFS.map((o) => REPONSES[o].libelle)).toEqual([
+      "Je n'y suis pas encore",
+      'Je prépare un arrêt',
+      'Je diminue',
+      "J'ai arrêté",
+    ]);
+    expect(REPONSES.reflexion.explication).toBe('Je me pose des questions sur mon tabac, sans avoir décidé.');
     expect(REPONSES.prepare.explication).toBe("J'ai une date en tête, ou je vais la choisir.");
     expect(REPONSES.diminue.explication).toBe("Je fume moins, sans viser l'arrêt pour l'instant.");
     expect(REPONSES.arrete.explication).toBe('Je ne fume plus depuis une date.');
@@ -130,6 +139,14 @@ describe('textes de la carte, mot pour mot (L3 §A)', () => {
       'Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89.';
     expect(renvoiPour('prepare')).toBe(g1n8);
     expect(renvoiPour('arrete')).toBe(g1n8);
+    // « Je n'y suis pas encore » (P18) : aucune phrase de renvoi après la réponse.
+    expect(renvoiPour('reflexion')).toBeUndefined();
+  });
+
+  it("« je n'y suis pas encore » : son repère, son lien, la carte des quatorze jours (P18)", () => {
+    expect(REPERE_REFLEXION).toBe("Prenez le temps qu'il faut. Rien ne presse ici.");
+    expect(CHANGER_DE_REPONSE).toBe('Changer de réponse');
+    expect(TITRE_REVUE).toBe("Où en êtes-vous aujourd'hui ?");
   });
 });
 
@@ -145,7 +162,7 @@ describe('phrases de passage (L3 §E)', () => {
     expect(p!.annonce.startsWith(C_EST_NOTE)).toBe(true);
   });
 
-  it('exactement six passages ; aucun vers le même objectif ; aucun depuis « pas d\'objectif »', () => {
+  it('exactement six passages ; aucun vers le même objectif ; aucun depuis « pas d\'objectif », ni vers ou depuis « je n\'y suis pas encore »', () => {
     const couples = OBJECTIFS.flatMap((de) => OBJECTIFS.filter((vers) => PASSAGES[de][vers] !== undefined));
     expect(couples).toHaveLength(6);
     for (const o of OBJECTIFS) {

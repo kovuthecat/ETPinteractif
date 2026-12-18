@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronRight, Plus } from 'lucide-react';
 import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
@@ -9,7 +9,8 @@ import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
 import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
-import type { Objectif } from '../objectif/objectif';
+import { noterRevueMontree, type Objectif } from '../objectif/objectif';
+import { RepereReflexion } from '../objectif/RepereAccueil';
 import { carteObjectifDue } from '../objectif/regles';
 import { PHRASE_PLUS_TARD } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
@@ -106,7 +107,10 @@ export default function Aujourdhui({
   );
   /** « Plus tard » sur le dernier écran de la présentation : sa phrase se dit une fois, ici. */
   const [plusTardDit] = useState(() => depuisPresentation === 'plus-tard');
-  const due = carteObjectifDue(etat, jour);
+  // « Où en êtes-vous ? » du premier choix (aucun objectif) : elle prend la place de tout le reste.
+  // Pour « je n'y suis pas encore », la carte des quatorze jours ne prend la place de rien (`moment.revue`).
+  const due = etat.objectif === null && carteObjectifDue(etat, jour);
+  const reflexion = etat.objectif === 'reflexion';
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
   const { etat: gestes, contexte } = useProgression();
   const premiersPas = usePremiersPas();
@@ -133,6 +137,14 @@ export default function Aujourdhui({
       questionsPassees: reponses.questionsPassees,
     });
   });
+
+  /** La carte des quatorze jours, une fois répondue pendant cette visite : elle part. */
+  const [revueRepondue, setRevueRepondue] = useState(false);
+  // Montrée : le délai de quatorze jours repart d'aujourd'hui (elle reste lisible pendant la visite,
+  // la carte du moment étant figée à l'arrivée ; elle ne revient pas à la visite suivante).
+  useEffect(() => {
+    if (moment.revue) modifier(noterRevueMontree);
+  }, [moment.revue, modifier]);
 
   /** Une carte, à sa place : chacune décide encore seule de ce qu'elle rend pendant la visite. */
   const carte = (id: IdCarte): ReactNode => {
@@ -177,8 +189,10 @@ export default function Aujourdhui({
           )
         );
       case 'suivi':
+        // « Je n'y suis pas encore » : aucune carte de suivi (ni date, ni chiffre de la semaine).
         return (
-          etat.objectif !== null && (
+          etat.objectif !== null &&
+          !reflexion && (
             <CartesSuivi
               etat={etat}
               jour={jour}
@@ -252,18 +266,40 @@ export default function Aujourdhui({
         )}
         {moment.carte !== null && carte(moment.carte)}
       </div>
-      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. */}
-      {!due && etat.objectif !== null && (
-        <div className={styles.reperes}>
-          <Indicateurs
+      {/* « Je n'y suis pas encore », tous les quatorze jours : discrète, juste après la carte du moment
+          (P18, planche 2), les quatre réponses ; elle part une fois répondue. */}
+      {moment.revue && !revueRepondue && (
+        <div className={styles.moment} data-carte="revue">
+          <ChoixObjectif
             etat={etat}
             jour={jour}
-            onOuvrirParcours={onOuvrirParcours}
-            onChoisirReperes={() => {
-              demanderChoixReperes();
-              onOuvrirParcours();
+            variante="revue"
+            onValider={(objectif, saisie) => {
+              const de = etat.objectif;
+              choisir(objectif, saisie);
+              setRevueRepondue(true);
+              setReponse({ objectif, de });
             }}
           />
+        </div>
+      )}
+      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. « Je n'y suis pas
+          encore » : son repère fixe, sans date ni chiffre, ni repères à épingler. */}
+      {!due && etat.objectif !== null && (
+        <div className={styles.reperes}>
+          {reflexion ? (
+            <RepereReflexion onChangerReponse={() => onOuvrirMonObjectif()} />
+          ) : (
+            <Indicateurs
+              etat={etat}
+              jour={jour}
+              onOuvrirParcours={onOuvrirParcours}
+              onChoisirReperes={() => {
+                demanderChoixReperes();
+                onOuvrirParcours();
+              }}
+            />
+          )}
         </div>
       )}
       <div className={styles.rangs}>

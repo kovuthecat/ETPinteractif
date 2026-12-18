@@ -50,11 +50,42 @@ export interface PasDebut {
 }
 
 export interface PremiersPasObjectif {
-  entree: string;
+  /** Le titre de la carte, s'il n'est pas « Pour bien commencer » (`TITRE_CARTE_PREMIERS_PAS`). */
+  titre?: string;
+  /** La phrase d'entrée, sous le titre ; absente : aucune. */
+  entree?: string;
   pas: readonly PasDebut[];
 }
 
+/** Le titre de la carte des premiers pas d'un objectif, sur Aujourd'hui. */
+export function titreCartePremiersPas(objectif: Objectif): string {
+  return PREMIERS_PAS[objectif].titre ?? TITRE_CARTE_PREMIERS_PAS;
+}
+
 export const PREMIERS_PAS: Record<Objectif, PremiersPasObjectif> = {
+  // « Je n'y suis pas encore » (P18) — planche 2 de `design/maquettes/corrections-revue.html`, textes
+  // recopiés mot pour mot (`docs/decisions/2026-12-18-app-patient-corrections-revue.md`, n° 2) ; ni
+  // phrase d'entrée, ni défi. Rien ne fait lister ce que le tabac apporte (R9).
+  reflexion: {
+    titre: 'Pour commencer à y voir clair',
+    pas: [
+      {
+        titre: 'Ce qui compte pour moi',
+        texte: 'Ce qui pourrait vous donner envie de changer, avec vos mots. Une seule chose suffit.',
+        cible: { type: 'motivations' },
+      },
+      {
+        titre: "Ce qui m'inquiète",
+        texte: "Les craintes les plus fréquentes, ce qu'on en sait et ce qui aide.",
+        cible: { type: 'craintes' },
+      },
+      {
+        titre: 'Comprendre ma dépendance',
+        texte: "Pourquoi c'est si dur, sans jugement.",
+        cible: { type: 'dossier', id: 'pourquoi-si-dur' },
+      },
+    ],
+  },
   // §B1 — « Je prépare un arrêt »
   prepare: {
     entree: 'Quelques premiers pas pour préparer votre arrêt, à faire à votre rythme.',

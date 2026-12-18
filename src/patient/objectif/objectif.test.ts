@@ -14,7 +14,9 @@ import {
   joursEntre,
   lireObjectif,
   normaliserObjectif,
+  noterRevueMontree,
   noterSilence,
+  OBJECTIFS,
   type EtatObjectif,
   type Objectif,
 } from './objectif';
@@ -353,5 +355,46 @@ describe('stockage : une seule clé etp.patient.objectif', () => {
 
     expect(importerDonnees(sauvegarde)).toEqual({ ok: true });
     expect(lireObjectif()).toEqual(PLEIN);
+  });
+});
+
+describe("« Je n'y suis pas encore » : écrite, puis relue du disque (P18/S1)", () => {
+  const vide = (): EtatObjectif => ({ ...OBJECTIF_VIDE, journeesSansTabac: [], silences: {} });
+  beforeEach(() => {
+    installer();
+  });
+
+  it('en premier dans OBJECTIFS', () => {
+    expect(OBJECTIFS).toEqual(['reflexion', 'prepare', 'diminue', 'arrete']);
+  });
+
+  it('écrite puis relue par lireObjectif : la réponse et la date de la dernière revue restent', () => {
+    const e = changerObjectif(vide(), 'reflexion', '2026-12-01');
+    expect(e.objectif).toBe('reflexion');
+    expect(e.revueLe).toBe('2026-12-01');
+    expect(ecrireObjectif(e)).toEqual({ ok: true });
+    const relu = lireObjectif();
+    expect(relu.objectif).toBe('reflexion');
+    expect(relu.revueLe).toBe('2026-12-01');
+    expect(relu.choisiLe).toBe('2026-12-01');
+  });
+
+  it('la carte montrée : revueLe avance, rien d\'autre ne change ; jour invalide : rien', () => {
+    const e = changerObjectif(vide(), 'reflexion', '2026-12-01');
+    expect(noterRevueMontree(e, '2026-12-15')).toEqual({ ...e, revueLe: '2026-12-15' });
+    expect(noterRevueMontree(e, 'demain')).toBe(e);
+  });
+
+  it('la même réponse redonnée fait repartir le délai ; une autre réponse le garde', () => {
+    const e = changerObjectif(vide(), 'reflexion', '2026-12-01');
+    expect(changerObjectif(e, 'reflexion', '2026-12-15').revueLe).toBe('2026-12-15');
+    expect(changerObjectif(e, 'prepare', '2026-12-15', { datePrevue: null }).revueLe).toBe('2026-12-01');
+  });
+
+  it('valeur inconnue sur le disque → pas d\'objectif ; revueLe abîmée écartée', () => {
+    globalThis.localStorage.setItem(CLE_OBJECTIF, JSON.stringify({ objectif: 'pas-encore', revueLe: '2026-12-01' }));
+    expect(lireObjectif().objectif).toBeNull();
+    globalThis.localStorage.setItem(CLE_OBJECTIF, JSON.stringify({ objectif: 'reflexion', revueLe: 'hier' }));
+    expect(lireObjectif()).toEqual({ ...OBJECTIF_VIDE, objectif: 'reflexion' });
   });
 });

@@ -56,12 +56,29 @@ export function suitSonChiffre(etat: EtatObjectif): boolean {
 // ---------------------------------------------------------------------------------------
 
 /**
- * Carte « Où en êtes-vous ? » : aucun objectif, et pas de « Plus tard » aujourd'hui.
- * Après « Plus tard », elle revient le lendemain. // à revalider (Thibault) : seuil inventé
- * (L3 §A point 4 dit seulement « Cette question reviendra »).
+ * « Je n'y suis pas encore » : la carte « Où en êtes-vous aujourd'hui ? » revient quatorze jours
+ * après la dernière fois où elle a été montrée ou répondue (P18, planche 2, « une fois tous les
+ * quatorze jours »).
+ */
+export const JOURS_ENTRE_REVUES = 14;
+
+/**
+ * Carte « Où en êtes-vous ? » :
+ * - aucun objectif, et pas de « Plus tard » aujourd'hui. Après « Plus tard », elle revient le
+ *   lendemain. // à revalider (Thibault) : seuil inventé (L3 §A point 4 dit seulement « Cette
+ *   question reviendra ») ;
+ * - « je n'y suis pas encore » : quatorze jours au moins depuis `revueLe` (dernière fois montrée ou
+ *   répondue), à défaut depuis le jour du choix. C'est alors la carte discrète « Où en êtes-vous
+ *   aujourd'hui ? », sous la carte du moment (`carteDuMoment.ts`), jamais à sa place.
+ * - les trois autres objectifs : jamais.
  */
 export function carteObjectifDue(etat: EtatObjectif, jour: Jour): boolean {
-  return etat.objectif === null && etat.silences.carteObjectif !== jour;
+  if (etat.objectif === null) return etat.silences.carteObjectif !== jour;
+  if (etat.objectif === 'reflexion') {
+    const depuis = plusRecent(etat.revueLe, etat.choisiLe);
+    return auMoinsNJours(depuis, jour, JOURS_ENTRE_REVUES);
+  }
+  return false;
 }
 
 /**

@@ -19,8 +19,11 @@
 import { MAX_INDICATEURS, type EtatProgression } from './gestes';
 import { progression } from './points';
 
-/** Objectif déclaré (S6) ; `null` = aucun objectif choisi. */
-export type Objectif = 'prepare' | 'diminue' | 'arrete';
+/**
+ * Objectif déclaré (S6) ; `null` = aucun objectif choisi. « Je n'y suis pas encore »
+ * (`'reflexion'`, P18) : aucun repère à épingler, comme sans objectif (son repère est fixe).
+ */
+export type Objectif = 'reflexion' | 'prepare' | 'diminue' | 'arrete';
 
 export type FamilleId = 'envies' | 'outils' | 'defis' | 'journees' | 'recompense' | 'ecologie';
 
@@ -408,7 +411,10 @@ export type IndicateurId =
   | 'niveau'
   | 'derniere-victoire';
 
-/** Repère montré par défaut tant que rien n'est choisi ; `null` sans objectif (accueil inchangé). */
+/**
+ * Repère montré par défaut tant que rien n'est choisi ; `null` sans objectif (accueil inchangé) et
+ * pour « je n'y suis pas encore », dont le repère n'a ni date ni chiffre (`RepereReflexion`).
+ */
 export function indicateurParDefaut(objectif: Objectif | null): IndicateurId | null {
   if (objectif === 'arrete') return 'duree-arret';
   if (objectif === 'diminue') return 'deux-chiffres';
@@ -422,13 +428,15 @@ export function indicateurParDefaut(objectif: Objectif | null): IndicateurId | n
  * diminue » ni à « je prépare ». « Mon niveau » seulement si les points sont affichés.
  * « Euros non dépensés » est proposé à « je diminue » (et à « je prépare » avec suivi, réponse
  * n° 12) : il ne s'AFFICHE que si le chiffre a baissé, règle de l'écran des économies.
+ * « Je n'y suis pas encore » : aucun, comme sans objectif — son repère est fixe, sans date ni
+ * chiffre (P18/S1), et il n'a aucun défi.
  */
 export function indicateursProposables(
   objectif: Objectif | null,
   suiviActive: boolean,
   pointsAffiches: boolean,
 ): IndicateurId[] {
-  if (objectif === null) return [];
+  if (objectif === null || objectif === 'reflexion') return [];
   const arrete = objectif === 'arrete';
   const diminue = objectif === 'diminue';
   const prepare = objectif === 'prepare';

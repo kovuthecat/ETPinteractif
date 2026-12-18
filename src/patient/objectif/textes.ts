@@ -60,8 +60,13 @@ export const TITRE_CARTE = 'Où en êtes-vous ?';
 export const SOUS_TITRE_CARTE =
   "Votre réponse change ce que l'app vous montre. Vous pourrez la changer quand vous voulez.";
 
-/** Les trois réponses, chacune avec sa ligne d'explication (§A point 3). Ordre : `OBJECTIFS` (G1 n° 9). */
+/**
+ * Les quatre réponses, chacune avec sa ligne d'explication (§A point 3). Ordre : `OBJECTIFS` (G1
+ * n° 9 ; « Je n'y suis pas encore » en premier, P18, planche 1 de `design/maquettes/corrections-revue.html`).
+ */
 export const REPONSES: Record<Objectif, { libelle: string; explication: string }> = {
+  // Planche 1, libellé retenu le 2026-12-18 (`docs/decisions/2026-12-18-app-patient-corrections-revue.md`, n° 1).
+  reflexion: { libelle: "Je n'y suis pas encore", explication: 'Je me pose des questions sur mon tabac, sans avoir décidé.' },
   // à revalider (Thibault) : les lignes d'explication
   prepare: { libelle: 'Je prépare un arrêt', explication: "J'ai une date en tête, ou je vais la choisir." },
   diminue: { libelle: 'Je diminue', explication: "Je fume moins, sans viser l'arrêt pour l'instant." },
@@ -111,8 +116,12 @@ export const RENVOI_DIMINUE =
 export const RENVOI_ARRET =
   'Être accompagné par un professionnel augmente les chances de réussir son arrêt : parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89.';
 
-/** La phrase de renvoi de l'objectif choisi. */
-export function renvoiPour(objectif: Objectif): string {
+/**
+ * La phrase de renvoi de l'objectif choisi ; aucune pour « je n'y suis pas encore » (P18) : la
+ * phrase de l'arrêt parlerait d'un arrêt que la personne n'a pas décidé, et « rien ne presse ici ».
+ */
+export function renvoiPour(objectif: Objectif): string | undefined {
+  if (objectif === 'reflexion') return undefined;
   return objectif === 'diminue' ? RENVOI_DIMINUE : RENVOI_ARRET;
 }
 
@@ -135,6 +144,20 @@ export function repereDiminue(depart: number, semaine?: number): string {
 
 // à revalider (Thibault)
 export const PAS_ENCORE_DE_DATE = 'Pas encore de date.';
+
+/**
+ * « Je n'y suis pas encore » (P18, planche 2 de `design/maquettes/corrections-revue.html`) : le
+ * repère, sans date ni chiffre, le même sur Aujourd'hui et dans Mon parcours. « À revalider » sur la
+ * maquette (ton du repère : N2).
+ */
+export const REPERE_REFLEXION = "Prenez le temps qu'il faut. Rien ne presse ici.";
+/** Le lien du repère de « je n'y suis pas encore » : ouvre « Mon objectif ». */
+export const CHANGER_DE_REPONSE = 'Changer de réponse';
+/**
+ * La carte qui revient tous les quatorze jours pour « je n'y suis pas encore » (planche 2,
+ * sous-question « La question revient-elle ? »), avec les quatre réponses.
+ */
+export const TITRE_REVUE = "Où en êtes-vous aujourd'hui ?";
 
 /** Où mène un appui sur le repère (nom de l'onglet). */
 export const VERS_MON_PARCOURS = 'Mon parcours';
@@ -181,7 +204,10 @@ export function reperesAPartirDu(dateArret: Jour, jour: Jour): string {
 }
 
 // à revalider (Thibault) : toutes les phrases de passage (§E, jugement, aucune étude)
+// « Je n'y suis pas encore » (P18) : aucune phrase de passage, ni vers elle ni depuis elle — le doc
+// n'en écrit pas ; la question de suite de l'objectif choisi suffit.
 export const PASSAGES: Record<Objectif, Partial<Record<Objectif, Passage>>> = {
+  reflexion: {},
   diminue: {
     prepare: {
       annonce: "C'est noté. Vos chiffres et vos journées sans tabac restent là.",
