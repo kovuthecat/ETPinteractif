@@ -6,9 +6,11 @@
  * l'ordre de `etp.patient.favoris` : le plus anciennement marqué en premier) et les outils que l'app
  * connaît ; elles ne lisent ni n'écrivent rien.
  *
- * Seuls les huit outils « lancés d'office » (`LANCES_D_OFFICE`, `tempsOutils.ts`) peuvent partir seuls :
+ * Seuls les sept outils « lancés d'office » (`LANCES_D_OFFICE`, `tempsOutils.ts`) peuvent partir seuls :
  * un favori où l'on écrit, où l'on choisit ou où l'on lit n'est jamais lancé à la place de la personne
  * — sauf « Mes raisons » (P17/S7), ses propres raisons à relire, que Thibault a voulu lançable.
+ * « Occuper les mains et la bouche » n'en est plus (P18/S3, planche 8 : rangé en « Pour la prochaine
+ * fois ») : ni lancé d'office, ni proposé dans « Autre chose ? ».
  */
 import { LANCES_D_OFFICE, lanceDoffice } from './tempsOutils';
 

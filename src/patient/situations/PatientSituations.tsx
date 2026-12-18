@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { SITUATIONS } from '../../content/tabac/situations';
-import { OUTILS, PREUVE_LABELS, selectionnerOutilsPertinents, type Outil } from '../../content/tabac/outils';
+import { OUTILS, PREUVE_LABELS, type Outil } from '../../content/tabac/outils';
 import RespirationGuidee from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
@@ -16,7 +16,14 @@ import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../f
 import { favorisAffichables } from '../favoris/favoris';
 import { useFavoris } from '../favoris/useFavoris';
 import { autresExercices } from '../outils/exerciceEnvie';
-import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, rangerEnDeuxTemps, tempsDe } from '../outils/tempsOutils';
+import {
+  TITRE_MAINTENANT,
+  TITRE_PROCHAINE_FOIS,
+  presentationDans,
+  rangerEnDeuxTemps,
+  rangerPourSituations,
+  tempsDans,
+} from '../outils/tempsOutils';
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
@@ -218,6 +225,11 @@ interface CarteOutilProps {
   onOuvrirGuideSubstituts?: () => void;
   commentOuvert: boolean;
   onBasculerComment: () => void;
+  /**
+   * Une ligne sous le titre, quand l'outil se présente autrement d'ici (P18/S3 : « Casser la routine »
+   * en « Maintenant », à un moment d'habitude — « Changer un détail, maintenant »). Absente : rien.
+   */
+  presentation?: string | null;
 }
 
 /**
@@ -233,6 +245,7 @@ export function CarteOutil({
   onOuvrirGuideSubstituts,
   commentOuvert,
   onBasculerComment,
+  presentation = null,
 }: CarteOutilProps) {
   return (
     <article className={`${styles.card} card`}>
@@ -242,6 +255,7 @@ export function CarteOutil({
         </span>
         <div className={styles.cardHeadText}>
           <h2 className={styles.cardTitre}>{outil.titre}</h2>
+          {presentation && <p className={styles.presentation}>{presentation}</p>}
           {outil.preuve && <p className={styles.preuve}>{PREUVE_LABELS[outil.preuve]}</p>}
         </div>
         <EtoileFavori titre={outil.titre} favori={favori} onBasculer={onBasculerFavori} />
@@ -347,6 +361,73 @@ export function NuancesPhrase({ nuances: ids, choisie, onChoisir }: NuancesPhras
   );
 }
 
+/** « Si j'ai un écart » (P18/S3, planche 8) : l'outil que l'entrée directe de la racine ouvre. */
+export const OUTIL_ECART = 'outil-faux-pas';
+// à revalider (Thibault) : titre (mots de la planche 8) et phrase de l'entrée « Si j'ai un écart ».
+export const TITRE_ECART = "Si j'ai un écart";
+export const SOUS_TITRE_ECART = 'Le plan de secours.';
+
+// à revalider (Thibault) : titre de la liste complète, en bas de la racine (mots de la planche 8).
+export const TOUS_LES_OUTILS = 'Tous les outils';
+
+interface TousLesOutilsProps {
+  /** Dépliée ? Repliée à l'arrivée. */
+  ouvert: boolean;
+  onBasculer: () => void;
+  /** Toucher un outil l'ouvre seul (comme « Pour vous » ou « Mes favoris »). */
+  onOuvrir: (id: string) => void;
+}
+
+/**
+ * « Tous les outils » (P18/S3, planche 8), en bas de la racine de Mes outils : un bouton qui déplie
+ * (`aria-expanded`), puis tous les outils de `OUTILS`, rangés en deux temps — « Maintenant », puis
+ * « Pour la prochaine fois » —, en lignes de titres entiers. Sans état : tout vient de l'écran.
+ */
+export function TousLesOutils({ ouvert, onBasculer, onOuvrir }: TousLesOutilsProps) {
+  const { maintenant, prochaineFois } = rangerEnDeuxTemps(OUTILS);
+  const temps: ReadonlyArray<readonly [string, string, readonly Outil[]]> = [
+    ['tous-maintenant', TITRE_MAINTENANT, maintenant],
+    ['tous-prochaine-fois', TITRE_PROCHAINE_FOIS, prochaineFois],
+  ];
+  return (
+    <section className={styles.tous}>
+      <h2 className={styles.tousTitre}>
+        <button
+          type="button"
+          className={styles.tousBtn}
+          aria-expanded={ouvert}
+          aria-controls="tous-les-outils"
+          onClick={onBasculer}
+        >
+          {TOUS_LES_OUTILS}
+          <ChevronDown size={20} aria-hidden="true" />
+        </button>
+      </h2>
+      {ouvert && (
+        <div id="tous-les-outils" className={styles.tousCorps}>
+          {temps.map(([id, titre, outils]) => (
+            <section key={id} className={styles.temps} aria-labelledby={id}>
+              <p className="eyebrow" id={id}>
+                {titre}
+              </p>
+              <ul className={styles.autresListe}>
+                {outils.map((outil) => (
+                  <li key={outil.id}>
+                    <button type="button" className={styles.autreIdee} onClick={() => onOuvrir(outil.id)}>
+                      <span>{outil.titre}</span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /**
  * Écran patient de Mes outils (plans/aide-patient/S4.md, T4 ; refait en P16/S5, puis P18/S3) : sept
  * phrases à la première personne (`phrases.ts`) ; une phrase touchée ouvre d'emblée les outils réunis
@@ -401,6 +482,8 @@ export default function PatientSituations({
   // personne n'a touché une pastille (la situation d'entrée, s'il y en a une). État d'écran, jamais
   // enregistré ; une nuance qui n'est pas de la phrase ouverte vaut « Tout ».
   const [nuanceTouchee, setNuanceTouchee] = useState<string | null | undefined>(undefined);
+  // « Tous les outils » (P18/S3), replié à l'arrivée sur la racine ; état d'écran, jamais enregistré.
+  const [tousOuverts, setTousOuverts] = useState(false);
   const nuanceVoulue = nuanceTouchee === undefined ? situationDentree : nuanceTouchee;
   const nuance = phraseCourante && nuanceVoulue && phraseCourante.situations.includes(nuanceVoulue) ? nuanceVoulue : null;
   const patientStore = usePatientStore();
@@ -546,19 +629,22 @@ export default function PatientSituations({
     const situationsOutil = phraseCourante
       ? defs(nuance ? [nuance] : nuances(phraseCourante.situations)).map(enVoixPatient)
       : [];
-    // Pertinence par pilier (E4) : même fonction de sélection/tri que la consultation
-    // (BoiteAOutilsModule), sur les situations de l'écran.
-    const outilsAdaptes = outilDirect ? [outilDirect] : selectionnerOutilsPertinents(OUTILS, situationsEcran);
-    // Deux temps (P16/S5) : « Maintenant » d'abord, « Pour la prochaine fois » ensuite, chacun dans
-    // l'ordre déjà calculé pour la situation. Le premier outil de « Maintenant » prend la carte avec
-    // « Démarrer » ; si « Maintenant » est vide, c'est le premier de « Pour la prochaine fois ».
-    // Toucher une ligne la met en carte en tête de son temps.
-    const { maintenant, prochaineFois } = rangerEnDeuxTemps(outilsAdaptes);
+    // Deux temps (P16/S5) : « Maintenant » d'abord, « Pour la prochaine fois » ensuite. Pertinence par
+    // pilier (E4) : la sélection et le tri de la consultation, sur les situations de l'écran, puis le
+    // rangement de l'app selon d'où l'on vient (P18/S3, `rangerPourSituations` : ajouts, « Casser la
+    // routine » aux moments d'habitude, l'outil propre en tête). Le premier outil de « Maintenant »
+    // prend la carte avec « Démarrer » ; si « Maintenant » est vide, c'est le premier de « Pour la
+    // prochaine fois ». Toucher une ligne la met en carte en tête de son temps.
+    const idsEcran = situationsEcran.map((s) => s.id);
+    const { maintenant, prochaineFois } = outilDirect
+      ? rangerEnDeuxTemps([outilDirect])
+      : rangerPourSituations(OUTILS, situationsEcran);
+    const outilsAdaptes = [...maintenant, ...prochaineFois];
     const choisi = outilsAdaptes.find((o) => o.id === selectedOutilId) ?? null;
     const carteMaintenant =
-      choisi && tempsDe(choisi.id) === 'maintenant' ? choisi : (maintenant[0] ?? null);
+      choisi && tempsDans(choisi.id, idsEcran) === 'maintenant' ? choisi : (maintenant[0] ?? null);
     const cartePlusTard =
-      choisi && tempsDe(choisi.id) === 'prochaine-fois'
+      choisi && tempsDans(choisi.id, idsEcran) === 'prochaine-fois'
         ? choisi
         : maintenant.length === 0
           ? (prochaineFois[0] ?? null)
@@ -624,6 +710,7 @@ export default function PatientSituations({
               onOuvrirGuideSubstituts={onOuvrirGuideSubstituts}
               commentOuvert={commentOuvertPour === carte.id}
               onBasculerComment={() => setCommentOuvertPour(commentOuvertPour === carte.id ? null : carte.id)}
+              presentation={presentationDans(carte.id, idsEcran)}
             />
           )}
           {/* Les autres outils du temps : une liste de titres entiers, à 14 px au moins (D10) ; en
@@ -955,6 +1042,15 @@ export default function PatientSituations({
           <span className={styles.entreeTexte}>{SOUS_TITRE_CRAINTES}</span>
         </button>
       )}
+      {/* « Si j'ai un écart » en entrée directe (P18/S3, planche 8) : le plan de secours, ouvert seul. */}
+      <button
+        type="button"
+        className={`${styles.entreeMotivations} ${styles.entreeEcart} card`}
+        onClick={() => ouvrirOutil(OUTIL_ECART)}
+      >
+        <span className={styles.entreeTitre}>{TITRE_ECART}</span>
+        <span className={styles.entreeTexte}>{SOUS_TITRE_ECART}</span>
+      </button>
     </div>
   );
 
@@ -1041,6 +1137,9 @@ export default function PatientSituations({
       <div className={styles.question}>
         <QuestionRepartie test="horn" />
       </div>
+
+      {/* En bas, repliée (P18/S3, planche 8) : tous les outils, rangés en deux temps. */}
+      <TousLesOutils ouvert={tousOuverts} onBasculer={() => setTousOuverts(!tousOuverts)} onOuvrir={ouvrirOutil} />
     </div>
   );
 }

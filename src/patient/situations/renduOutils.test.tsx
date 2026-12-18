@@ -31,7 +31,12 @@ import PatientSituations, {
   ListePhrases,
   NOM_NUANCES,
   NuancesPhrase,
+  OUTIL_ECART,
+  SOUS_TITRE_ECART,
+  TITRE_ECART,
+  TOUS_LES_OUTILS,
   TOUT,
+  TousLesOutils,
   PIED_OUTIL,
   RETOUR_OUTIL,
   SOUS_TITRE_CRAINTES,
@@ -51,7 +56,15 @@ import { JEUX } from '../jouer/jeux';
 import Jouer from '../jouer/Jouer';
 import { TEXTES } from '../jouer/textes';
 import { CLE_PROGRESSION } from '../progression/gestes';
-import { TITRE_MAINTENANT, TITRE_PROCHAINE_FOIS, tempsDe } from '../outils/tempsOutils';
+import {
+  AJOUTS_PAR_SITUATION,
+  TITRE_MAINTENANT,
+  TITRE_PROCHAINE_FOIS,
+  rangerEnDeuxTemps,
+  rangerPourSituations,
+  tempsDans,
+  tempsDe,
+} from '../outils/tempsOutils';
 import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
 
@@ -99,11 +112,12 @@ function lireFichier(cheminRelatif: string): string {
   return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8');
 }
 
-function ecran(props: { situation?: string | null; outil?: string | null; envie?: boolean }): string {
+function ecran(props: { situation?: string | null; phrase?: string | null; outil?: string | null; envie?: boolean }): string {
   return renderToStaticMarkup(
     createElement(PatientSituations, {
       onBack: rien,
       onNavigate: rien,
+      phrase: props.phrase ?? null,
       situation: props.situation ?? null,
       outil: props.outil ?? null,
       onOpenSituation: rien,
@@ -826,7 +840,7 @@ describe('l\'écran d\'une situation en deux temps (P16/S5, T1)', () => {
     for (const s of SITUATIONS) {
       const h = ecran({ situation: s.id });
       const carte = outilParTitre(titreCarte(h));
-      expect(tempsDe(carte.id), `${s.id} : ${carte.titre}`).toBe('maintenant');
+      expect(tempsDans(carte.id, [s.id]), `${s.id} : ${carte.titre}`).toBe('maintenant');
       // Le titre « Maintenant » vient avant « Pour la prochaine fois », et la carte avant lui.
       const t = texte(h);
       expect(t.indexOf(TITRE_MAINTENANT), s.id).toBeLessThan(t.indexOf(carte.titre));
@@ -846,15 +860,35 @@ describe('l\'écran d\'une situation en deux temps (P16/S5, T1)', () => {
     return { maintenant: titres(h.slice(0, coupe)), prochaineFois: titres(h.slice(coupe)) };
   }
 
-  it('chaque outil de la situation est sous exactement un titre, dans le temps que le rangement lui donne, dans l\'ordre que la situation calcule déjà', () => {
+  it('chaque outil de la situation est sous exactement un titre, dans le temps et l\'ordre que le rangement de l\'app lui donne (P18/S3)', () => {
     for (const s of SITUATIONS) {
       const h = ecran({ situation: s.id });
       expect(h.indexOf('id="temps-prochaine-fois"'), s.id).toBeGreaterThan(0);
       const { maintenant, prochaineFois } = titresParTemps(h);
-      const adaptes = selectionnerOutilsPertinents(OUTILS, [s]);
-      expect(maintenant, s.id).toEqual(adaptes.filter((o) => tempsDe(o.id) === 'maintenant').map((o) => o.titre));
-      expect(prochaineFois, s.id).toEqual(adaptes.filter((o) => tempsDe(o.id) === 'prochaine-fois').map((o) => o.titre));
+      const range = rangerPourSituations(OUTILS, [s]);
+      expect(maintenant, s.id).toEqual(range.maintenant.map((o) => o.titre));
+      expect(prochaineFois, s.id).toEqual(range.prochaineFois.map((o) => o.titre));
+      for (const o of range.maintenant) expect(tempsDans(o.id, [s.id]), `${s.id} : ${o.id}`).toBe('maintenant');
+      for (const o of range.prochaineFois) expect(tempsDans(o.id, [s.id]), `${s.id} : ${o.id}`).toBe('prochaine-fois');
     }
+  });
+
+  it('au café, « Casser la routine » en carte, avec « Changer un détail, maintenant » sous son titre ; ailleurs, aucune ligne', () => {
+    const routine = OUTILS.find((o) => o.id === 'outil-routine')!;
+    for (const phrase of [{ situation: 'cafe' }, { phrase: 'habitude' }]) {
+      const h = ecran(phrase);
+      expect(titreCarte(h)).toBe(routine.titre);
+      expect(h).toMatch(/<h2 class="_cardTitre_[0-9a-f]+">[^<]+<\/h2><p class="_presentation_[0-9a-f]+">Changer un détail, maintenant<\/p>/);
+    }
+    for (const s of SITUATIONS.filter((x) => !['cafe', 'repas', 'pause', 'voiture', 'telephone'].includes(x.id))) {
+      expect(ecran({ situation: s.id }), s.id).not.toContain('Changer un détail');
+    }
+  });
+
+  it('au manque, « Respirer » en carte, en tête de « Maintenant » (ajout de l\'app)', () => {
+    const respirer = OUTILS.find((o) => o.id === 'outil-respiration')!;
+    expect(titreCarte(ecran({ situation: 'manque' }))).toBe(respirer.titre);
+    expect(titreCarte(ecran({ phrase: 'manque' }))).toBe(respirer.titre);
   });
 
   it('un outil sans départ ouvert seul (« substituts ») : sa carte, sans titre de temps', () => {
@@ -971,6 +1005,12 @@ describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pas
       (m) => decoder(m[1] ?? m[2]),
     );
   const defs = (ids: readonly string[]) => ids.map((id) => SITUATIONS.find((s) => s.id === id)!);
+  /** Les outils attendus : la sélection de la consultation, plus les ajouts de l'app (P18/S3, T2), chacun une fois. */
+  const attendusDe = (ids: readonly string[]) => {
+    const choisis = selectionnerOutilsPertinents(OUTILS, defs(ids)).map((o) => o.id);
+    const ajouts = ids.flatMap((id) => AJOUTS_PAR_SITUATION[id] ?? []);
+    return [...new Set([...choisis, ...ajouts])].map((id) => OUTILS.find((o) => o.id === id)!.titre);
+  };
   const MANQUE = PHRASES.find((p) => p.phrase === 'Le manque est là')!;
 
   it('« Le manque est là » rend « Maintenant » et ses outils, sans écran intermédiaire : la phrase en titre, une carte avec « Démarrer »', () => {
@@ -991,7 +1031,7 @@ describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pas
     for (const p of PHRASES) {
       const titres = titresOutils(ecranPhrase(p.id));
       expect(new Set(titres).size, p.id).toBe(titres.length);
-      const attendus = selectionnerOutilsPertinents(OUTILS, defs(p.situations)).map((o) => o.titre);
+      const attendus = attendusDe(p.situations);
       expect([...titres].sort(), p.id).toEqual([...attendus].sort());
       // Chaque outil propre à une des situations de la phrase y est.
       for (const id of p.situations) {
@@ -1018,7 +1058,7 @@ describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pas
       for (const id of p.situations.filter((x) => !SANS_NUANCE.includes(x))) {
         const h = ecranPhrase(p.id, { situation: id });
         const reduite = titresOutils(h);
-        const attendus = selectionnerOutilsPertinents(OUTILS, defs([id])).map((o) => o.titre);
+        const attendus = attendusDe([id]);
         expect([...reduite].sort(), `${p.id} / ${id}`).toEqual([...attendus].sort());
         for (const titre of reduite) expect(tout, `${p.id} / ${id}`).toContain(titre);
         expect(h.match(/aria-pressed="true"/g), `${p.id} / ${id}`).toHaveLength(1);
@@ -1226,7 +1266,7 @@ describe('les favoris dans Mes outils (P12/S10)', () => {
   });
 
   it('l\'étoile de la carte d\'une situation : vide « Ajouter aux favoris », pleine « Retirer des favoris », avec le nom de l\'outil', () => {
-    const premier = selectionnerOutilsPertinents(OUTILS, [SITUATION])[0];
+    const premier = rangerPourSituations(OUTILS, [SITUATION]).maintenant[0];
     const carte = (html: string) => html.slice(html.search(classe('cardHead')), html.indexOf('</article>'));
     const vide = carte(ecran({ situation: SITUATION.id }));
     expect(vide).toMatch(/<button type="button" class="_etoile_[0-9a-f]+" aria-pressed="false" aria-label="Ajouter aux favoris : /);
@@ -1743,9 +1783,10 @@ describe('Racine de Mes outils : « Mes motivations » et « Je dépasse mes cra
     expect(t.indexOf('Mes motivations')).toBeLessThan(t.indexOf('Je dépasse mes craintes'));
     expect(t).toContain(SOUS_TITRE_CRAINTES);
     expect(t.indexOf('Je dépasse mes craintes')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
-    // Côte à côte : deux colonnes égales (CSS du module).
+    // Côte à côte : deux colonnes égales (CSS du module) ; « Si j'ai un écart » dessous, sur la largeur (P18/S3).
     const css = lireFichier('./PatientSituations.module.css');
-    expect(css.split('.entreesModules {')[1].split('}')[0]).toMatch(/grid-auto-flow:\s*column/);
+    expect(css.split('.entreesModules {')[1].split('}')[0]).toMatch(/grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+    expect(css.split('.entreesModules .entreeEcart {')[1].split('}')[0]).toMatch(/grid-column:\s*1 \/ -1/);
   });
 
   it('chaque entrée ouvre son module : PatientApp empile `motivations` ou `craintes`, et monte le module', () => {
@@ -1761,5 +1802,105 @@ describe('Racine de Mes outils : « Mes motivations » et « Je dépasse mes cra
   it('en mode envie, la racine ne les montre pas (inchangé)', () => {
     const t = texte(ecran({ envie: true }));
     expect(t).not.toContain('Je dépasse mes craintes');
+    expect(t).not.toContain(TITRE_ECART);
+    expect(t).not.toContain(TOUS_LES_OUTILS);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S3 · T2 — « Si j'ai un écart » en entrée directe, « Tous les outils » en bas (planche 8)
+// ---------------------------------------------------------------------------------------
+
+describe('Racine de Mes outils : « Si j\'ai un écart » et « Tous les outils » (P18/S3, T2)', () => {
+  const ouverts: string[] = [];
+  function racine(onOpenOutil: (id: string) => void = rien): string {
+    return renderToStaticMarkup(
+      createElement(PatientSituations, {
+        onBack: rien,
+        onNavigate: rien,
+        outil: null,
+        onOpenOutil,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+        onOpenCraintes: rien,
+      }),
+    );
+  }
+  /** Les titres d'une liste « Tous les outils », par temps, dans l'ordre. */
+  function titresTous(h: string): { maintenant: string[]; prochaineFois: string[] } {
+    const corps = h.slice(h.indexOf('id="tous-les-outils"'));
+    const coupe = corps.indexOf('id="tous-prochaine-fois"');
+    const titres = (m: string) => [...m.matchAll(/<li><button type="button" class="_autreIdee_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map((x) => decoder(x[1]));
+    return { maintenant: titres(corps.slice(0, coupe)), prochaineFois: titres(corps.slice(coupe)) };
+  }
+  const deplie = () => renderToStaticMarkup(createElement(TousLesOutils, { ouvert: true, onBasculer: rien, onOuvrir: rien }));
+
+  it('« Si j\'ai un écart » : entrée directe, après « Mes motivations » et « Je dépasse mes craintes », dans leur bloc', () => {
+    const h = racine();
+    const bloc = h.slice(h.search(classe('entreesModules')));
+    const t = texte(bloc);
+    expect(TITRE_ECART).toBe("Si j'ai un écart");
+    expect(t).toContain(TITRE_ECART);
+    expect(t).toContain(SOUS_TITRE_ECART);
+    expect(t.indexOf('Je dépasse mes craintes')).toBeLessThan(t.indexOf(TITRE_ECART));
+    expect(t.indexOf(TITRE_ECART)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
+    expect(bloc).toMatch(/<button type="button" class="_entreeMotivations_[0-9a-f]+ _entreeEcart_[0-9a-f]+ card">/);
+  });
+
+  it('toucher « Si j\'ai un écart » ouvre le plan de secours seul (`outil-faux-pas`)', () => {
+    ouverts.length = 0;
+    // Le bouton appelle `ouvrirOutil(OUTIL_ECART)` ; l'outil existe et c'est bien le plan de secours.
+    expect(sourceSituations).toMatch(/onClick=\{\(\) => ouvrirOutil\(OUTIL_ECART\)\}/);
+    expect(OUTIL_ECART).toBe('outil-faux-pas');
+    expect(OUTILS.find((o) => o.id === OUTIL_ECART)).toBeDefined();
+    const h = ecran({ outil: OUTIL_ECART });
+    expect(texte(h)).toContain(OUTILS.find((o) => o.id === OUTIL_ECART)!.titre);
+  });
+
+  it('« Tous les outils » : en bas de la racine, replié à l\'arrivée (`aria-expanded="false"`), après la question', () => {
+    const h = racine();
+    expect(h).toMatch(/<button type="button" class="_tousBtn_[0-9a-f]+" aria-expanded="false" aria-controls="tous-les-outils">Tous les outils<svg/);
+    expect(h).not.toContain('id="tous-les-outils"');
+    const t = texte(h);
+    expect(t.indexOf(PHRASES[PHRASES.length - 1].phrase)).toBeLessThan(t.indexOf(TOUS_LES_OUTILS));
+    // Rien après lui dans la racine : c'est le dernier bloc.
+    expect(h.slice(h.lastIndexOf('<section'))).toMatch(/^<section class="_tous_[0-9a-f]+">/);
+    expect(texte(h.slice(h.lastIndexOf('<section'))).trim()).toBe(TOUS_LES_OUTILS);
+  });
+
+  it('déplié, il contient chaque outil de `OUTILS`, une fois, rangés en deux temps — comparé à `OUTILS`, jamais un nombre recopié', () => {
+    const h = deplie();
+    expect(h).toMatch(/aria-expanded="true"/);
+    const { maintenant, prochaineFois } = titresTous(h);
+    const tous = [...maintenant, ...prochaineFois];
+    expect([...tous].sort()).toEqual(OUTILS.map((o) => o.titre).sort());
+    expect(new Set(tous).size).toBe(tous.length);
+    const attendu = rangerEnDeuxTemps(OUTILS);
+    expect(maintenant).toEqual(attendu.maintenant.map((o) => o.titre));
+    expect(prochaineFois).toEqual(attendu.prochaineFois.map((o) => o.titre));
+    for (const titre of maintenant) expect(tempsDe(OUTILS.find((o) => o.titre === titre)!.id), titre).toBe('maintenant');
+    for (const titre of prochaineFois) expect(tempsDe(OUTILS.find((o) => o.titre === titre)!.id), titre).toBe('prochaine-fois');
+    // Les deux titres de temps, dans l'ordre.
+    const t = texte(h);
+    expect(t.indexOf(TITRE_MAINTENANT)).toBeLessThan(t.indexOf(TITRE_PROCHAINE_FOIS));
+  });
+
+  it('toucher un outil de la liste l\'ouvre, par son identifiant ; toucher le titre bascule', () => {
+    const vus: string[] = [];
+    let bascule = 0;
+    const arbre = TousLesOutils({ ouvert: true, onBasculer: () => (bascule += 1), onOuvrir: (id) => vus.push(id) });
+    const boutons = elements(arbre).filter((e) => e.type === 'button');
+    boutons[0].props.onClick?.();
+    expect(bascule).toBe(1);
+    for (const b of boutons.slice(1)) b.props.onClick?.();
+    expect([...vus].sort()).toEqual(OUTILS.map((o) => o.id).sort());
+  });
+
+  it('CSS : le bouton fait 48 px de haut au moins, le chevron tourne (sans mouvement si réduit)', () => {
+    const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
+    expect(css.split('.tousBtn {')[1].split('}')[0]).toMatch(/min-height: 48px;/);
+    expect(css).toMatch(/\.tousBtn\[aria-expanded='true'\] svg \{\s*transform: rotate\(180deg\);/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.tousBtn svg \{\s*transition: none;/);
   });
 });
