@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Plus } from 'lucide-react';
+import { ChevronLeft, Plus } from 'lucide-react';
 import { MOTIVATION_SEED } from '../../features/tabac/motivation/data';
 import { surChangementDonnees } from '../lib/storage';
 import envieStyles from '../envie/envie.module.css';
@@ -90,7 +90,7 @@ export default function MesMotivations({ onBack, libelleRetour = 'Mes outils' }:
     <div className={styles.screen}>
       <div className={styles.backRow}>
         <button type="button" className="btn btn--ghost" onClick={onBack}>
-          <ArrowLeft size={16} aria-hidden="true" />
+          <ChevronLeft size={18} aria-hidden="true" />
           {libelleRetour}
         </button>
       </div>

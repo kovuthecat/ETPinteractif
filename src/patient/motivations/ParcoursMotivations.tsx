@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, Plus } from 'lucide-react';
+import { ChevronLeft, Plus } from 'lucide-react';
 import { surChangementDonnees } from '../lib/storage';
 import { lireObjectif, type Objectif } from '../objectif/objectif';
 import CarteMesRaisons from './CarteMesRaisons';
@@ -248,7 +248,7 @@ export default function ParcoursMotivations({ onBack, etape: etapePilotee, onEta
     <div className={styles.screen}>
       <div className={styles.backRow}>
         <button type="button" className="btn btn--ghost" onClick={() => aller(etapePrecedente(etape, m))}>
-          <ArrowLeft size={16} aria-hidden="true" />
+          <ChevronLeft size={18} aria-hidden="true" />
           {RETOUR}
         </button>
       </div>
@@ -271,7 +271,7 @@ interface PiedProps {
 /** « Passer » à gauche, l'action à droite (maquette, planche 1). */
 function Pied({ onPasser, onSuivant, libelle = SUIVANT, desactive = false }: PiedProps) {
   return (
-    <div className={styles.pied}>
+    <div className={`${styles.pied} ${styles.piedMarge}`}>
       <button type="button" className={styles.lien} onClick={onPasser}>
         {PASSER}
       </button>

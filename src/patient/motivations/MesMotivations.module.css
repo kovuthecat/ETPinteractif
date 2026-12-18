@@ -248,6 +248,11 @@
   margin-top: 4px;
 }
 
+/* « Suivant » reste au-dessus de la barre du bas fixe (64 px + zone sûre, comme `.contenu` de PatientApp). */
+.piedMarge {
+  margin-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
 .lien {
   align-self: flex-start;
   min-height: 44px;

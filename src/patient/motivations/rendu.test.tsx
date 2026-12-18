@@ -166,6 +166,20 @@ describe('entrée du module', () => {
     expect(html).toMatch(/<button type="button" class="btn btn--primary" disabled="">Suivant<\/button>/);
   });
 
+  it('« Suivant » reste au-dessus de la barre du bas : le pied porte la marge basse, définie en CSS', () => {
+    const html = rendre();
+    expect(html).toMatch(/class="_pied_[0-9a-f]+ _piedMarge_[0-9a-f]+"/);
+    expect(sourceCss).toMatch(/\.piedMarge\s*\{[^}]*margin-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom\)\)/);
+  });
+
+  it('un seul style de retour « ‹ » : aucune flèche « ← » dans le module', () => {
+    expect(rendre()).not.toContain('lucide-arrow-left');
+    expect(rendre()).toContain('lucide-chevron-left');
+    poser({ raisons: ['Ma santé', 'Pour ma fille'], noteImportance: '', noteConfiance: '' });
+    expect(rendre()).not.toContain('lucide-arrow-left');
+    expect(rendre({ etape: { temps: 'modifier' } as EtapeMotivations })).not.toContain('lucide-arrow-left');
+  });
+
   it('« J\'ai arrêté » : seule la question du premier temps change (prop, ou objectif lu sur l\'appareil)', () => {
     expect(texte(rendre({ objectif: 'arrete' }))).toContain(A_QUESTION_ARRETE);
     stockage.set(CLE_OBJECTIF, JSON.stringify({ objectif: 'arrete', journeesSansTabac: [], suiviHebdo: false, silences: {} }));
