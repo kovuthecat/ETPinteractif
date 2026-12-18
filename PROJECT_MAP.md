@@ -141,7 +141,7 @@ dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de
 (`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure).
 Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne
 retient rien. Vigilance P16 : le rangement des outils (`outils/tempsOutils.ts`) et les sept phrases
-(`situations/phrases.ts`) sont du contenu validé ; `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace.
+(`situations/phrases.ts`) sont du contenu validé ; `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace. P18 : libellés patient des situations dans `situations/libellesPatient.ts` (la consultation garde ses noms) ; passe d'ensemble `passeEnsembleP18.test.ts`.
 
 ### Mini-jeux (`src/patient/jouer/`)
 Rôle : l'outil « Jouer » (15e outil, réservé à l'app) : écran de choix, cadre de partie, quatre jeux.

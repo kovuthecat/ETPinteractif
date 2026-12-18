@@ -4,6 +4,32 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P18/S8 — les corrections de la revue, jugements à rendre (2026-12-18)
+
+À juger **au téléphone, à 360 × 640** : aucune session de P18 n'a vu un écran dans un navigateur (le serveur de prévisualisation sert le dépôt principal, pas la copie de travail de la session) ; le parcours de premier lancement a été **joué en rendu de test** (`src/patient/passeEnsembleP18.test.ts` : présentation, objectif, Aujourd'hui, Envie, phrase, outil, « J'ai terminé », Mon parcours, pour « Je n'y suis pas encore » et « Je prépare »), mais **ni vu ni mesuré**. Ce que seul un navigateur constate — débordement à 360 px, hauteur des jeux avec leur consigne, chevauchement de la barre du bas, erreurs de console, rendu en sombre — reste à constater (`/verif-visuelle`) et n'est pas listé ici. Maquette : `design/maquettes/corrections-revue.html` ; décision : `docs/decisions/2026-12-18-app-patient-corrections-revue.md`. Les blocs « P18/S1 » et « P18/S2 » ci-dessous gardent leurs jugements.
+
+**Clinique — relecture des cinq textes atténués (S4) et d'une ligne nouvelle (S6)**, à relire avec le regard d'un tabacologue ; le principe est « dire moins, jamais autre chose », aucun chiffre nouveau :
+
+- [ ] **Substituts** — le texte de l'outil (`outil-substituts`) dit moins qu'avant : dit-il encore assez pour qu'on s'en serve, sans promesse ? **Resté tel quel, hors de la planche 10** : sa proposition dit encore « fait disparaître les signes de manque » (`src/content/tabac/outils.ts`) — à trancher.
+- [ ] **« Mes plans SI… ALORS… »** — le texte et l'étiquette « Recommandé par les experts en tabacologie » : l'étiquette est-elle juste pour ce qu'on dit désormais ?
+- [ ] **Respirer** — la consigne « Inspirez et expirez lentement, 5 secondes chacun, quelques minutes. », sans « Autre rythme » ; le 4-7-8 a quitté l'app (la consultation garde son sélecteur à deux rythmes).
+- [ ] **Plan de secours** — « Je me débarrasse de ce qui reste (paquet, briquet). » (la fiche et l'outil disent maintenant la même chose, correctif de S8). **Resté tel quel** : la consigne de la fiche (`outil-faux-pas.consigneFiche`) dit encore « je jette le paquet », hors planche 10 ; de même `src/features/tabac/idees-recues/data.ts` (consultation) — à trancher.
+- [ ] **4D** — la courbe sans repère de temps, le minuteur qui compte le temps passé, la fin « quand on veut » : dit-on assez, trop peu ?
+- [ ] **Substituts, la ligne de pleine envie** — « Si un professionnel vous a conseillé une forme rapide (gomme, pastille, spray), c'est le moment de la prendre. » : **texte médical nouveau**, validé par Thibault sur la maquette (planche 9), pas relu en G1 ; juste dans la bouche d'une app ?
+
+**Remarque « un seul style d'outil de respiration »** (planche 11) — lue comme **un seul rythme** (5 s / 5 s). Si elle visait autre chose (un seul dessin, un seul écran), le dire. **À lister, pas corrigé** : la bulle d'info de Respirer finit toujours par « Choisissez le rythme qui vous convient. » (`src/patient/respirer/textes.ts`, autorité `docs/patient/L3-respirer.md`, verrouillée par un test) — elle laisse croire à un choix qui n'existe plus dans l'app.
+
+**Ton et lisibilité**
+
+- [ ] **« Rien ne presse ici »** et les libellés en voix patient des situations (« Je m'ennuie · J'ai le moral en baisse », « Le café · Après manger · La pause… », « L'envie est très forte · Je suis irritable… ») : le ton est-il juste ? Les libellés se comprennent-ils sans l'ancien nom ?
+- [ ] **« Mon prochain pas »** (S2) — un seul pas, son rang, « Voir tous mes premiers pas » : se lit-il d'un coup d'œil ? **Mon parcours au premier jour** : assez rempli, ou trop vide ?
+- [ ] **S3 — « Qu'est-ce qui se passe ? » en un toucher** : le groupe de pastilles « Préciser ce qui se passe » et « Tout » (par défaut) se comprennent-ils ? « Si j'ai un écart » en entrée directe, sous-titre « Le plan de secours. » ; « Changer un détail, maintenant » dit-il bien le geste ? « Revenir à mon exercice », bouton discret pendant une envie : se trouve-t-il, et la barre du bas cachée gêne-t-elle ?
+- [ ] **S4 — le cadre des outils** : « Terminer l'exercice » (Respirer, 4D), « Jouer » / « Regarder » proposés par Détourner, la courbe statique, la consigne de Respirer, la ligne « passées » du minuteur : tout se lit-il ? « J'ai terminé » ne compte l'outil qu'après un geste — un geste « trop discret » (lecture seule) laisse-t-il l'outil non compté sans que la personne comprenne ?
+- [ ] **S5 — après une cigarette** : « Noter cette cigarette dans mon carnet » et, pour « J'ai arrêté », « Mon plan de secours › » sont-ils proposés avec assez de douceur (pas de reproche) ? **L'insistance des propositions après un écart** : le carnet dit « Le plus souvent cette semaine : … » et propose l'outil qui va avec — trop insistant, ou juste ? Les **sept pastilles « C'était plutôt… »** se lisent-elles à 360 px, et **la vitesse du formulaire du carnet** (heure, moment, texte) est-elle assez rapide en pleine envie ?
+- [ ] **S6 — Bouger guidé assis** (5 × 10 s serrer, 10 s relâcher) : **le rythme** convient-il ? **La présentation de l'exercice** (principe affiché une fois) est-elle claire ? **Les jeux** avec leur ligne de consigne tiennent-ils dans la hauteur à 360 × 640 (à mesurer) ? **Les moments du SI** (« je prends mon café », « je viens de manger », « c'est la pause »…) couvrent-ils les cas, et la phrase d'explication au-dessus du formulaire se lit-elle ? **La tirelire** pour « J'ai arrêté » (« Depuis le 2 décembre : environ 96 € de côté ») : la formule « environ » rassure-t-elle, et pour qui diminue « si vous arrêtiez » se comprend-il ?
+- [ ] **S7 — Mes motivations, Je dépasse mes craintes** : « Suivant » n'est plus caché par la barre du bas ; l'introduction des craintes fondue dans le premier écran : lit-on encore ce qu'est le module ?
+- [ ] **Mots nouveaux à revalider** — les nouveaux textes de P18 marqués `// à revalider (Thibault)`, dont les listes sont dans les bilans de `plans/P18/S1.md` à `S7.md` : à repasser une fois les écrans vus.
+
 ## P18/S2 — Aujourd'hui un pas à la fois, Mon parcours aux titres exacts (2026-12-18)
 
 À juger au téléphone (S8 rassemble). Maquette : `design/maquettes/corrections-revue.html`, planches 3 et 4.

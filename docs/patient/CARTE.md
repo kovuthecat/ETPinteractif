@@ -109,3 +109,15 @@ Plan P17 (« Mes motivations » guidé, « Je dépasse mes craintes », 2026-12-
 - Passe d'ensemble : `src/patient/passeEnsembleP17.test.ts` (tableau des premiers pas lu dans la décision, R9 hors des
   deux modules, chaque écran se passe). Vigilance : aucun texte ne met en regard ce que le tabac apporte (R9) ; une
   précision ou une ligne n'est jamais perdue en décochant ; la consultation ne lit rien de ces deux dossiers.
+Plan P18 (corrections de la revue critique, 2026-12-18 ; décision `docs/decisions/2026-12-18-app-patient-corrections-revue.md`) :
+- `src/patient/objectif/` : `OBJECTIFS` à quatre valeurs (« Je n'y suis pas encore » en premier, `revueLe` : la carte des
+  quatorze jours) ; `ouverture/` : présentation à quatre réponses, `premiersPas.ts` (trois pas de réflexion pour la 4e réponse).
+- `src/patient/espaces/` : Aujourd'hui un pas à la fois (« Mon prochain pas », son rang, la liste dépliable), Mon parcours en
+  chemin aux titres exacts (« Fait », « Prochain pas », « À essayer », « Ce que j'ai fait »).
+- `src/patient/situations/libellesPatient.ts` : les noms des situations en voix patient, dans l'app seulement (`phrases.ts` :
+  une phrase ouvre d'un toucher les outils de ses situations, pastilles facultatives) ; la consultation garde
+  `src/content/tabac/situations.ts` à l'identique. `CadreOutil.tsx` : « J'ai terminé » ne compte qu'après un geste.
+- `src/patient/envie/` (onze cases au début et à la fin, « Pas cette fois » : noter la cigarette, plan de secours) ·
+  `src/patient/carnet/` + `lib/carnetSynthese.ts` (sept moments « C'était plutôt… », le plus fréquent de la semaine).
+- Passe d'ensemble : `src/patient/passeEnsembleP18.test.ts` (aucun ancien mot, aucun « ← », Aujourd'hui et Mon parcours pour
+  les quatre objectifs, le premier lancement joué en rendu). Textes : `docs/patient/premier-lancement.md` §B4 et §B5.

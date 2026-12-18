@@ -440,6 +440,30 @@ aujourd'hui ? », sous la carte du moment, avec les **quatre** réponses (la cou
 (`revueLe` dans l'état de l'objectif ; `JOURS_ENTRE_REVUES`, `regles.ts`). Revers dit sur la
 planche : peut être ressentie comme une relance.
 
+### B5. Les pas, un à la fois, et le chemin de Mon parcours (P18, 2026-12-18)
+
+*Ajouté par P18/S8, pour dire l'état des écrans après S2 à S5* — aucun texte de pas ne change, seule la
+façon de les montrer (décision `docs/decisions/2026-12-18-app-patient-corrections-revue.md`, points 3 à 5).
+
+- **Un pas à la fois** : sur Aujourd'hui, la carte « Mon prochain pas » montre **un seul pas**, le
+  premier non fait, avec son rang (« 2 sur 5 ») ; « Voir tous mes premiers pas » déplie la liste, les pas
+  faits cochés ; « Ne plus afficher ici » remplace « Ranger dans Mon parcours ». Le compte à rebours (ou le
+  repère de l'objectif) passe **en tête**. Le choix du compagnon n'est proposé qu'**après un premier geste**.
+- **Le chemin de Mon parcours** : « Fait » (l'objectif posé), « Prochain pas » (le carnet), « À essayer » (le
+  défi), « Ce que j'ai fait » (seulement ce qui est fait ; vide : « Vos victoires viendront ici : envies
+  traversées, outils essayés, jours tenus. »). Niveau et compagnon n'y viennent qu'après le premier point.
+  « Choisir mes repères › » vit dans Mon parcours, sous « Ce que je veux voir en ouvrant l'app ».
+- **Le carnet à sept moments** : « Noter une cigarette » propose sept pastilles facultatives, « C'était
+  plutôt… » (le manque, un moment d'habitude, le stress, l'ennui, avec d'autres, un plaisir, fatigue ou
+  faim — une par phrase de « Qu'est-ce qui se passe ? »). Le carnet n'a plus qu'un nom, **« Mon carnet »** ;
+  il peut dire « Le plus souvent cette semaine : … » et proposer l'outil qui va avec.
+- **Les phrases en un toucher** : une phrase de « Qu'est-ce qui se passe ? » ouvre d'un coup les outils
+  de ses situations ; les situations deviennent des pastilles facultatives (« Tout » par défaut). Les
+  libellés sont ceux de la **voix patient**, propres à l'app (`src/patient/situations/libellesPatient.ts`) ;
+  la consultation garde les siens.
+- **Les quatre réponses** : la présentation, la carte d'Aujourd'hui et Mon objectif proposent les mêmes
+  quatre réponses, « Je n'y suis pas encore » en premier (§B4).
+
 ### Les pas face aux défis : aucun libellé recopié
 
 | Pas | Défi qui vise le même geste | Libellé du défi (`registreDefis.ts`) |

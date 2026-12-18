@@ -698,6 +698,17 @@ identique (instantanés non régénérés, `outils.ts` gagne une entrée `reserv
 (`docs/backlog-revues.md`, plan P17) ; et **savoir si ça sert** — l'app ne collecte rien, on ne le saura que par les retours des
 patients et des collègues de la CPTS.
 
+**Corrections de la revue critique du 2026-12-18 (plan P18).** Maquette : https://claude.ai/artifact/NKhfRmaszNB84KLnHzhk3y ·
+source `design/maquettes/corrections-revue.html` (onze planches, toutes les recommandations retenues, sauf une remarque
+en planche 11). Décision : `docs/decisions/2026-12-18-app-patient-corrections-revue.md`. Fait : quatre réponses à « Où en
+êtes-vous ? » (« Je n'y suis pas encore » en premier) ; Aujourd'hui un pas à la fois ; Mon parcours en chemin aux titres
+exacts ; « Qu'est-ce qui se passe ? » en un toucher, libellés en voix patient ; le carnet à sept moments, « Mon carnet »
+partout ; la fin d'envie à onze cases et la cigarette notée ; cinq textes médicaux atténués ; un seul rythme de respiration ;
+« J'ai terminé » qui ne compte qu'après un geste ; l'intérieur des outils ; un seul style de retour « ‹ ». Passe d'ensemble :
+`src/patient/passeEnsembleP18.test.ts`. **Reste ouvert** : aucun écran n'a été vu dans un navigateur (jugements au téléphone :
+`docs/patient/VALIDATION.md`, bloc « P18/S8 ») ; les cinq textes atténués et la ligne « forme rapide » des substituts à relire
+en clinique ; trois restes de « jeter » / « fait disparaître » hors de la planche 10 (listés dans ce bloc).
+
 ## Points ouverts
 
 - Aucune date d'arrêt n'existe dans l'app avant L3 : le carnet enregistre des cigarettes sans savoir si
