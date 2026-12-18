@@ -79,9 +79,10 @@ describe("Mon parcours, « j'ai arrêté » (T1)", () => {
     expect(compter(html, 'data-etat="avenir"')).toBe(4);
     // Ordre de la racine allégée (P12/S9, planche 4-A) : le repère, puis l'entrée du carnet, puis le
     // niveau — le carnet n'est plus en bas.
-    expect(t.indexOf('13 jours')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
-    expect(t.indexOf('Mes repères')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
-    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf('Niveau 1'));
+    // P18/S2 : « Mon carnet », un seul nom ; à 0 point, plus de niveau — « À essayer » le suit.
+    expect(t.indexOf('13 jours')).toBeLessThan(t.indexOf('Mon carnet'));
+    expect(t.indexOf('Mes repères')).toBeLessThan(t.indexOf('Mon carnet'));
+    expect(t.indexOf('Mon carnet')).toBeLessThan(t.indexOf('À essayer'));
   });
 
   it("anti-raccourci, trois dates : aujourd'hui (rien d'atteint), 13 jours, 2 ans", () => {
@@ -152,8 +153,8 @@ describe('Mon parcours, « je diminue » (T2)', () => {
     expect(t).toContain('9 par jour cette semaine le 2 décembre');
     expect(t).toContain("6 cigarettes de moins par jour qu'au départ");
     expect(t).toContain("Au rythme de cette semaine, environ 110 € de moins par mois qu'au départ.");
-    expect(t.indexOf('par jour au départ')).toBeLessThan(t.indexOf('Mon carnet de suivi'));
-    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf('Niveau 1'));
+    expect(t.indexOf('par jour au départ')).toBeLessThan(t.indexOf('Mon carnet'));
+    expect(t.indexOf('Mon carnet')).toBeLessThan(t.indexOf('À essayer'));
   });
 
   it.each([15, 18])('anti-raccourci, chiffre égal ou plus haut (%i) : rien de plus que les deux chiffres', (semaine) => {
@@ -225,7 +226,7 @@ describe('Mon parcours, « je prépare un arrêt » (T2)', () => {
     expect(t).toContain('Choisir une date');
     expect(t).toContain('Choisir une date donne un repère pour se préparer.');
     expect(t).toContain("Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.");
-    expect(t).toContain("Suivre mes cigarettes jusqu'à la date");
+    expect(t).toContain('Donner mon chiffre de la semaine');
   });
 
   it('avec une date : « Mon arrêt est prévu le 20 décembre », « dans 9 jours », de quoi la déplacer', () => {
@@ -264,7 +265,7 @@ describe('Mon parcours, « je prépare un arrêt » (T2)', () => {
     expect(t).toContain('12 par jour cette semaine le 8 décembre');
     expect(t).toContain("3 cigarettes de moins par jour qu'au départ");
     expect(t).toContain('environ 50 € de moins par mois'); // 3 × 0,60 € × 30 = 54 € → arrondi à la dizaine
-    expect(t).not.toContain("Suivre mes cigarettes jusqu'à la date");
+    expect(t).not.toContain('Donner mon chiffre de la semaine');
   });
 
   it('aucune frise, aucun jalon, quel que soit l\'état', () => {

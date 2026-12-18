@@ -508,8 +508,10 @@ describe('Retrouvables depuis Mon parcours (§C : « Mes premiers pas », au-des
     rangerPremiersPas('diminue');
     const t = parcours();
     expect(t).toContain(MES_PREMIERS_PAS);
-    expect(t.indexOf(MES_PREMIERS_PAS)).toBeLessThan(t.indexOf('Un défi à essayer'));
-    expect(t.indexOf('Mon carnet de suivi')).toBeLessThan(t.indexOf(MES_PREMIERS_PAS));
+    // P18/S2 : sous « À essayer », avant le défi (« Un défi »).
+    expect(t.indexOf('À essayer')).toBeLessThan(t.indexOf(MES_PREMIERS_PAS));
+    expect(t.indexOf(MES_PREMIERS_PAS)).toBeLessThan(t.indexOf('Un défi'));
+    expect(t.indexOf('Mon carnet')).toBeLessThan(t.indexOf(MES_PREMIERS_PAS));
     simulerStockage();
     expect(parcours()).not.toContain(MES_PREMIERS_PAS);
   });
