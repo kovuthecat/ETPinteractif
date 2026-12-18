@@ -253,9 +253,10 @@ describe('Mon parcours — le compagnon, figure principale de sa pierre (P16/S4)
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'abstrait-1' }));
     const html = parcours();
-    const image = html.indexOf(IMAGE);
-    expect(image).toBeGreaterThan(-1);
-    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"']);
+    // Deux images : celle de la bannière (en haut à gauche), puis celle de la pierre, qui suit le titre.
+    expect(html.match(/data-stade="(\d)"/g)).toEqual(['data-stade="3"', 'data-stade="3"']);
+    const image = html.lastIndexOf(IMAGE);
+    expect(image).toBeGreaterThan(html.indexOf('<h1'));
     expect(html.indexOf('>Mon compagnon</h2>')).toBeLessThan(image);
     expect(image).toBeLessThan(html.indexOf('Changer de compagnon'));
     expect(html.indexOf('Changer de compagnon')).toBeLessThan(html.indexOf('Niveau 3 · afficher mes points'));

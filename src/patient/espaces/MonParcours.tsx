@@ -7,6 +7,7 @@ import { surChangementDonnees } from '../lib/storage';
 import { NUMEROS_A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import Defis from '../defis/Defis';
 import { ImageCompagnon } from '../monCompagnon/ChoixCompagnon';
+import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { CHANGER_DE_COMPAGNON, CHOISIR_MON_COMPAGNON } from '../monCompagnon/EcranCompagnon';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import { TITRE_REGLAGES, type CibleComprendre, type ModuleOutils } from '../navigation';
@@ -182,6 +183,11 @@ export default function MonParcours({
       {/* Le bandeau d'Aujourd'hui (P16/S1), le titre de l'espace ; la roue des réglages en haut à droite. */}
       <CheminDePierres
         titre="Mon parcours"
+        compagnon={
+          memoire.choisi !== null && (
+            <CompagnonEnTete id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} />
+          )
+        }
         enfants={
           onOuvrirReglages && (
             <button type="button" className={styles.roue} aria-label={ROUE_LIBELLE} onClick={onOuvrirReglages}>
