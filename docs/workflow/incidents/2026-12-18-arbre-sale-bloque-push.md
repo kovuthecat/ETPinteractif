@@ -26,4 +26,5 @@ Moteur (sortie) : `question — arbre non commité : impossible de pousser sans 
 
 Première occurrence (après S4) : journal committé par l'utilisateur (`afd8bfa`), snapshot restauré (`git checkout --`), relance OK.
 Deuxième occurrence (après S5) : seul le snapshot est modifié, fins de ligne seules ; restauré (`git checkout --`), relance OK. Le journal ne bouge pas cette fois.
-Troisième (après S6) : même cause, même remède. Pas de blocage après S7, S8. Piste : le moteur ou vitest réécrit ce `.snap` en CRLF après chaque fusion.
+Troisième (après S6) et quatrième (à la clôture) : même cause, même remède. Pas de blocage après S7 ni S8.
+Cause probable : chaque blocage suit la ligne « N0 de S<k> vert » du moteur, donc le `vitest` du N0 réécrit ce `.snap` en CRLF juste avant le push. À corriger côté moteur (restaurer ou ignorer les fichiers réécrits en fins de ligne) ou par `.gitattributes`.
