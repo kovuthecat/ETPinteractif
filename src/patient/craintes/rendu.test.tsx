@@ -28,10 +28,9 @@ import JeDepasseMesCraintes, { titreRenvoi, type Etape } from './JeDepasseMesCra
 import * as ecrans from './ecrans';
 import * as textes from './textes';
 
-type NomEcran = 'Introduction' | 'ChoixCraintes' | 'MesCraintes' | 'CrainteOuverte' | 'EcrireCrainte';
+type NomEcran = 'ChoixCraintes' | 'MesCraintes' | 'CrainteOuverte' | 'EcrireCrainte';
 type Props<K extends NomEcran> = Parameters<(typeof ecrans)[K]>[0];
 const vus = vi.hoisted(() => ({
-  introduction: [] as unknown[],
   choix: [] as unknown[],
   liste: [] as unknown[],
   ouverte: [] as unknown[],
@@ -42,7 +41,6 @@ vi.mock('./ecrans', async (importOriginal) => {
   const original = await importOriginal<typeof import('./ecrans')>();
   return {
     ...original,
-    Introduction: (p: Props<'Introduction'>) => (vus.introduction.push(p), original.Introduction(p)),
     ChoixCraintes: (p: Props<'ChoixCraintes'>) => (vus.choix.push(p), original.ChoixCraintes(p)),
     MesCraintes: (p: Props<'MesCraintes'>) => (vus.liste.push(p), original.MesCraintes(p)),
     CrainteOuverte: (p: Props<'CrainteOuverte'>) => (vus.ouverte.push(p), original.CrainteOuverte(p)),
@@ -95,24 +93,39 @@ function rendre(etape?: Etape, rappels: { onBack?: () => void; onOuvrirRenvoi?: 
   );
 }
 
-describe("l'introduction", () => {
-  it('rend le titre, les trois phrases, « Commencer » et « Plus tard »', () => {
-    const t = lu(rendre({ nom: 'introduction' }));
+describe('l\'ouverture : le texte d\'accueil, puis la liste des craintes', () => {
+  it('rend le titre, les trois phrases d\'accueil et la liste des craintes, sans « Commencer » ni « Plus tard »', () => {
+    const t = lu(rendre({ nom: 'choix' }));
     expect(t).toContain(textes.TITRE_MODULE);
     for (const phrase of [...textes.INTRODUCTION, textes.INTRODUCTION_DOUCE]) expect(t).toContain(phrase);
-    expect(t).toContain(textes.COMMENCER);
-    expect(t).toContain(textes.PLUS_TARD);
+    for (const c of CRAINTES) expect(t).toContain(c.libelle);
+    expect(t).not.toContain(textes.COMMENCER);
+    expect(t).not.toContain(textes.PLUS_TARD);
   });
 
-  it('sans rien de gardé, le module s’ouvre sur l’introduction ; avec des craintes, sur la liste', () => {
-    expect(lu(rendre())).toContain(textes.INTRODUCTION_DOUCE);
+  it('sans rien de gardé, le module s\'ouvre sur l\'accueil et la liste ; avec des craintes, sur Mes craintes', () => {
+    const ouverture = lu(rendre());
+    expect(ouverture).toContain(textes.INTRODUCTION_DOUCE);
+    expect(ouverture).toContain(CRAINTES[0].libelle);
     ecrireCraintes(basculerCrainte(CRAINTES_VIDES, 'poids'));
     const t = lu(rendre());
     expect(t).toContain(textes.TITRE_MES_CRAINTES);
     expect(t).not.toContain(textes.INTRODUCTION_DOUCE);
   });
 
-  it('sans stockage, le module s’ouvre quand même', () => {
+  it('une étape \'introduction\' mémorisée est relue comme la liste des craintes', () => {
+    expect(lu(rendre({ nom: 'introduction' }))).toBe(lu(rendre({ nom: 'choix' })));
+  });
+
+  it('aucun « ← Retour » : le retour est le « ‹ » de l\'app', () => {
+    for (const etape of [{ nom: 'choix' }, { nom: 'liste' }, { nom: 'ecrire' }] as Etape[]) {
+      const html = rendre(etape);
+      expect(html).not.toContain('lucide-arrow-left');
+      expect(html).toContain('lucide-chevron-left');
+    }
+  });
+
+  it('sans stockage, le module s\'ouvre quand même', () => {
     delete (globalThis as { localStorage?: unknown }).localStorage;
     expect(lu(rendre())).toContain(textes.TITRE_MODULE);
   });
@@ -290,30 +303,22 @@ describe('écrire sa propre crainte', () => {
 });
 
 describe('chaque écran peut être passé, et les étapes se pilotent de l’extérieur', () => {
-  it('l’introduction, le choix et la liste ont une sortie', () => {
+  it('le choix (premier écran) et la liste ont une sortie', () => {
     const onBack = vi.fn();
-    rendre({ nom: 'introduction' }, { onBack });
-    const intro = dernier<Props<'Introduction'>>(vus.introduction);
-    intro.onPlusTard();
-    intro.onRetour();
-    expect(onBack).toHaveBeenCalledTimes(2);
-
     rendre({ nom: 'choix' }, { onBack });
-    dernier<Props<'ChoixCraintes'>>(vus.choix).onSortir();
-    expect(onBack).toHaveBeenCalledTimes(3);
+    const choix = dernier<Props<'ChoixCraintes'>>(vus.choix);
+    choix.onSortir();
+    choix.onRetour();
+    expect(onBack).toHaveBeenCalledTimes(2);
 
     rendre({ nom: 'liste' }, { onBack });
     dernier<Props<'MesCraintes'>>(vus.liste).onRetour();
-    expect(onBack).toHaveBeenCalledTimes(4);
+    expect(onBack).toHaveBeenCalledTimes(3);
   });
 
   it('les gestes demandent l’étape suivante par onEtape', () => {
     const onEtape = vi.fn();
     ecrireCraintes(basculerCrainte(CRAINTES_VIDES, 'stress'));
-    rendre({ nom: 'introduction' }, { onEtape });
-    dernier<Props<'Introduction'>>(vus.introduction).onCommencer();
-    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'choix' });
-
     rendre({ nom: 'choix' }, { onEtape });
     dernier<Props<'ChoixCraintes'>>(vus.choix).onContinuer();
     expect(onEtape).toHaveBeenLastCalledWith({ nom: 'liste' });

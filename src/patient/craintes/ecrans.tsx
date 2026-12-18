@@ -6,7 +6,7 @@
  * Pas de balance décisionnelle (R9) : aucun écran ne fait lister ce que le tabac apporte, ne met en
  * regard des avantages et des inconvénients, ne compte rien. Chaque écran peut être passé.
  */
-import { ArrowLeft, ChevronRight, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { NUMEROS_AIDE, lignesAide, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 import { MAX_CRAINTE_LIBRE, MAX_LIGNE } from './craintes';
 import type { QuandEnParler } from './contenu';
@@ -18,7 +18,6 @@ import {
   CHOISIR_D_AUTRES,
   CHOIX_CONSIGNE,
   CHOIX_SOUS_CONSIGNE,
-  COMMENCER,
   CONTINUER,
   ECRIRE_LA_MIENNE,
   GARDER,
@@ -26,7 +25,6 @@ import {
   INTRODUCTION_DOUCE,
   LIBELLE_CHAMP_CRAINTE,
   LIBELLE_CHAMP_LIGNE,
-  PLUS_TARD,
   PREFERE_PASSER,
   RETIRER_CRAINTE,
   RETOUR,
@@ -49,7 +47,7 @@ function Retour({ onClick }: { onClick: () => void }) {
   return (
     <div className={styles.retourRangee}>
       <button type="button" className="btn btn--ghost" onClick={onClick}>
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft size={18} aria-hidden="true" />
         {RETOUR}
       </button>
     </div>
@@ -65,40 +63,7 @@ function Titre({ children }: { children: string }) {
 }
 
 // ---------------------------------------------------------------------------------------
-// 1. L'introduction
-// ---------------------------------------------------------------------------------------
-
-export interface PropsIntroduction {
-  onRetour: () => void;
-  onCommencer: () => void;
-  onPlusTard: () => void;
-}
-
-export function Introduction({ onRetour, onCommencer, onPlusTard }: PropsIntroduction) {
-  return (
-    <div className={styles.screen}>
-      <Retour onClick={onRetour} />
-      <Titre>{TITRE_MODULE}</Titre>
-      {INTRODUCTION.map((phrase) => (
-        <p key={phrase} className={styles.texte}>
-          {phrase}
-        </p>
-      ))}
-      <p className={styles.doux}>{INTRODUCTION_DOUCE}</p>
-      <div className={styles.actions}>
-        <button type="button" className="btn btn--primary" onClick={onCommencer}>
-          {COMMENCER}
-        </button>
-        <button type="button" className="btn btn--tertiary" onClick={onPlusTard}>
-          {PLUS_TARD}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------------------
-// 2. Le choix
+// 1. Le choix, premier écran : le texte d'accueil en tête, puis la liste des craintes
 // ---------------------------------------------------------------------------------------
 
 export interface PropsChoix {
@@ -126,7 +91,14 @@ export function ChoixCraintes({
   return (
     <div className={styles.screen}>
       <Retour onClick={onRetour} />
-      <Titre>{CHOIX_CONSIGNE}</Titre>
+      <Titre>{TITRE_MODULE}</Titre>
+      {INTRODUCTION.map((phrase) => (
+        <p key={phrase} className={styles.texte}>
+          {phrase}
+        </p>
+      ))}
+      <p className={styles.doux}>{INTRODUCTION_DOUCE}</p>
+      <h2 className={styles.consigneChoix}>{CHOIX_CONSIGNE}</h2>
       <p className={styles.doux}>{CHOIX_SOUS_CONSIGNE}</p>
       <ul className={styles.liste}>
         {craintes.map((c) => (
@@ -160,7 +132,7 @@ export function ChoixCraintes({
 }
 
 // ---------------------------------------------------------------------------------------
-// 3. Mes craintes
+// 2. Mes craintes
 // ---------------------------------------------------------------------------------------
 
 export interface PropsMesCraintes {
@@ -207,7 +179,7 @@ export function MesCraintes({ craintes, onRetour, onOuvrir, onEcrire, onChoisirA
 }
 
 // ---------------------------------------------------------------------------------------
-// 4. Une crainte ouverte
+// 3. Une crainte ouverte
 // ---------------------------------------------------------------------------------------
 
 function Segment({ segment }: { segment: SegmentAide }) {
@@ -348,7 +320,7 @@ export function CrainteOuverte({
 }
 
 // ---------------------------------------------------------------------------------------
-// 5. Écrire sa crainte
+// 4. Écrire sa crainte
 // ---------------------------------------------------------------------------------------
 
 export interface PropsEcrire {

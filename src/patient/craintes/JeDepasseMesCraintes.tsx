@@ -14,14 +14,14 @@ import {
   retirerCrainteLibre,
   type Craintes,
 } from './craintes';
-import { ATTRIBUT_TITRE, ChoixCraintes, CrainteOuverte, EcrireCrainte, Introduction, MesCraintes } from './ecrans';
+import { ATTRIBUT_TITRE, ChoixCraintes, CrainteOuverte, EcrireCrainte, MesCraintes } from './ecrans';
 
 /**
  * Les écrans du module, un à la fois. `ouverte` porte la clé de la crainte : l'identifiant d'une crainte
  * de la liste, ou `cleLibre(texte)` pour une crainte écrite par la personne.
  */
 export type Etape =
-  | { nom: 'introduction' }
+  | { nom: 'introduction' } // ancienne étape, relue comme `choix` (l'accueil est en tête du choix)
   | { nom: 'choix' }
   | { nom: 'liste' }
   | { nom: 'ouverte'; cle: string }
@@ -45,15 +45,16 @@ export function titreRenvoi(renvoi: Renvoi): string | undefined {
 }
 
 function etapeDepart(c: Craintes): Etape {
-  return c.cochees.length + c.libres.length > 0 ? { nom: 'liste' } : { nom: 'introduction' };
+  return c.cochees.length + c.libres.length > 0 ? { nom: 'liste' } : { nom: 'choix' };
 }
 
 function cleEtape(e: Etape): string {
-  return e.nom === 'ouverte' ? `ouverte:${e.cle}` : e.nom;
+  if (e.nom === 'ouverte') return `ouverte:${e.cle}`;
+  return e.nom === 'introduction' ? 'choix' : e.nom;
 }
 
 /**
- * « Je dépasse mes craintes » : l'introduction, le choix (plusieurs craintes cochées, ou la sienne), la
+ * « Je dépasse mes craintes » : le choix, sous le texte d'accueil (plusieurs craintes cochées, ou la sienne), la
  * liste de ses craintes, puis, pour chacune, ce qu'on sait, ce qui aide et une ligne facultative « ce que
  * je ferai ». Tout est gardé sur l'appareil à chaque saisie, relu à chaque changement global des données
  * (effacement, restauration). Aucun écran ne fait lister ce que le tabac apporte (R9).
@@ -112,17 +113,14 @@ export default function JeDepasseMesCraintes({ onBack, onOuvrirRenvoi, etape, on
   const apresEcriture: Etape = choisies.length > 0 ? { nom: 'liste' } : { nom: 'choix' };
 
   switch (etapeActive.nom) {
+    // Le texte d'accueil est en tête du premier écran : une étape `introduction` mémorisée s'y rouvre.
     case 'introduction':
-      return (
-        <Introduction onRetour={onBack} onCommencer={() => aller({ nom: 'choix' })} onPlusTard={onBack} />
-      );
-
     case 'choix':
       return (
         <ChoixCraintes
           craintes={CRAINTES.map((c) => ({ id: c.id, libelle: c.libelle, cochee: etat.cochees.includes(c.id) }))}
           peutContinuer={choisies.length > 0}
-          onRetour={() => aller(choisies.length > 0 ? { nom: 'liste' } : { nom: 'introduction' })}
+          onRetour={() => (choisies.length > 0 ? aller({ nom: 'liste' }) : onBack())}
           onBasculer={(id) => maj((c) => basculerCrainte(c, id))}
           onEcrire={() => aller({ nom: 'ecrire' })}
           onContinuer={() => aller({ nom: 'liste' })}
