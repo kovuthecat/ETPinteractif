@@ -87,3 +87,25 @@
   font-size: 14px;
   padding: 6px 10px;
 }
+
+/* --- Renvoi dans l'app (P18/S6, planche 11) : l'outil occupe l'écran au lieu d'une petite carte en haut.
+   Ce bloc n'existe que dans l'app (`onOuvrirCarnet` n'y est passé que par elle). --- */
+
+.renvoiApp {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-lg) 0;
+  text-align: center;
+}
+
+.renvoiApp .intro {
+  font-size: 17px;
+  line-height: 1.5;
+  opacity: 1;
+  color: var(--color-text-soft);
+}

@@ -58,7 +58,8 @@ export default function GabaritJournal({ outil, onClose, onOuvrirCarnet }: Gabar
 
   if (onOuvrirCarnet) {
     return (
-      <div className={`${styles.centerCard} card`}>
+      // L'écran de l'app (P18/S6, planche 11) : le renvoi occupe l'écran, sans petite carte en haut.
+      <div className={styles.renvoiApp}>
         <p className={styles.titre}>{outil.titre}</p>
         <p className={styles.intro}>
           Notez chaque cigarette dans votre carnet : l'heure, le contexte, ce que vous ressentez.

@@ -135,3 +135,89 @@
   gap: var(--space-sm);
   margin-top: var(--space-md);
 }
+
+/* --- Forme de l'app (P18/S6, planche 11) : Bouger et Surfer occupent l'écran au lieu d'une petite carte
+   en haut. Ces classes ne sont posées que dans la forme de l'app : la consultation garde la carte. --- */
+
+.moduleApp {
+  flex: 1 1 auto;
+}
+
+/* L'exercice en cours prend la hauteur qui reste, sans cadre : le texte est au milieu de l'écran. */
+.activeCard.activeApp {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: var(--space-md);
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.activeApp .invite {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: 0;
+  font-size: 1.3em;
+  line-height: 1.5;
+}
+
+/* Surfer : le mot gardé en tête, en grand, sous l'invite. */
+.mot {
+  margin: 0;
+  text-align: center;
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.6em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Bouger, exercice guidé assis : le geste en très grand, le tour et les secondes dessous. */
+.guide {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 12em;
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-vigilance-soft);
+  text-align: center;
+}
+
+.geste {
+  margin: 0;
+  font-family: 'Source Serif 4', serif;
+  font-size: 2.6em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tours {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+/* La fin : le message de clôture au milieu de l'écran, sans carte. */
+.moduleApp .centerCard {
+  flex: 1 1 auto;
+  justify-content: center;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}

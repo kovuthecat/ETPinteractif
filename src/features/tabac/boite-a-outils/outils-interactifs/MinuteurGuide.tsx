@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, Play } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
-import { MINUTEURS, type EtapeMinuteur, type MinuteurOutilId } from './data/minuteurs';
+import {
+  BOUTON_GUIDE,
+  GESTE_RELACHER,
+  GESTE_SERRER,
+  MINUTEURS,
+  PRESENTATION_GUIDE,
+  dureeGuide,
+  etapeCourante,
+  etapeGuidee,
+  texteEtape,
+  tourSur,
+  type MinuteurOutilId,
+} from './data/minuteurs';
 import styles from './MinuteurGuide.module.css';
 
 type Phase = 'idle' | 'active' | 'done';
@@ -18,17 +30,6 @@ function formatClock(seconds: number): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-/** Dernière invite dont `aSec` est atteint par le temps écoulé (`etapes` triées croissant). */
-function etapeCourante(etapes: EtapeMinuteur[] | undefined, elapsedSec: number): EtapeMinuteur | undefined {
-  if (!etapes || etapes.length === 0) return undefined;
-  let courante = etapes[0];
-  for (const etape of etapes) {
-    if (etape.aSec <= elapsedSec) courante = etape;
-    else break;
-  }
-  return courante;
-}
-
 /**
  * Minuteur guidé générique (S5, OI8) : sert deux outils de la boîte à outils —
  * `bouger` (effort 10 min + rappel d'exercices de repli) et `surfer` (invites d'observation de
@@ -42,22 +43,34 @@ export default function MinuteurGuide({
   onClose,
   formeApp = false,
   onFin,
+  mot = null,
+  departGuide = false,
 }: OutilInteractifProps & {
   /**
    * Fin du minuteur (P16/S2) : appelé une fois chaque fois que le décompte arrive au bout — l'app y
    * fait passer « J'ai terminé » au plein. Absent (consultation, registre) : rien ne change.
    */
   onFin?: () => void;
+  /**
+   * Forme de l'app, « Surfer sur l'envie » (P18/S6) : le mot choisi avant de commencer, que l'invite de
+   * 30 s demande de garder en tête. Absent ou vide : l'invite le dit sans mot.
+   */
+  mot?: string | null;
+  /** Forme de l'app, « Bouger » : l'exercice guidé assis démarre au montage (sans passer par le bouton). */
+  departGuide?: boolean;
 }) {
   const def = isMinuteurOutilId(outil.interactif) ? MINUTEURS[outil.interactif] : undefined;
-  const dureeSec = def?.dureeSec ?? 0;
+  // L'exercice guidé assis (P18/S6, planche 9) : dans la forme de l'app seulement, pour l'outil qui en a un.
+  const guideDef = formeApp ? def?.guide : undefined;
+  const [assis, setAssis] = useState(departGuide && guideDef !== undefined);
+  const dureeSec = (assis && guideDef ? dureeGuide(guideDef) : def?.dureeSec) ?? 0;
   // Forme de l'app (P11/S11, planche 3-A) : « Surfer sur l'envie » n'a qu'un départ — le « Commencer »
   // de l'écran « nommer d'abord » (habillage patient) ; le minuteur part donc au montage.
   const departDirect = formeApp && outil.interactif === 'surfer' && def !== undefined;
   // Attribut `data-outil` posé dans la forme de l'app seulement : la consultation n'en voit rien.
   const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
 
-  const [phase, setPhase] = useState<Phase>(departDirect ? 'active' : 'idle');
+  const [phase, setPhase] = useState<Phase>(departDirect || (departGuide && assis) ? 'active' : 'idle');
   const [timeLeft, setTimeLeft] = useState(dureeSec);
   // Pause (S6, plans/recette-outils-2026-08) : une interruption (appel, quelqu'un qui parle)
   // ne doit plus obliger à repartir de zéro sur un minuteur de 10 min. `paused` ne coexiste
@@ -67,7 +80,7 @@ export default function MinuteurGuide({
   const intervalRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (departDirect) scheduleTick();
+    if (departDirect || (departGuide && assis)) scheduleTick();
     return () => {
       if (intervalRef.current !== null) clearInterval(intervalRef.current);
       intervalRef.current = null;
@@ -97,11 +110,13 @@ export default function MinuteurGuide({
     }, 1000);
   }
 
-  function start() {
+  function start(guide = false) {
     if (intervalRef.current !== null) clearInterval(intervalRef.current);
+    const departGuideTouche = guide && guideDef !== undefined;
+    setAssis(departGuideTouche);
     setPhase('active');
     setPaused(false);
-    setTimeLeft(dureeSec);
+    setTimeLeft(departGuideTouche && guideDef ? dureeGuide(guideDef) : (def?.dureeSec ?? 0));
     scheduleTick();
   }
 
@@ -125,7 +140,8 @@ export default function MinuteurGuide({
     }
     setPhase('idle');
     setPaused(false);
-    setTimeLeft(dureeSec);
+    setAssis(false);
+    setTimeLeft(def?.dureeSec ?? 0);
   }
 
   // Défensif : le registre (`registry.ts`) ne monte ce composant que pour `bouger`/`surfer`.
@@ -142,11 +158,17 @@ export default function MinuteurGuide({
   }
 
   const elapsed = dureeSec - timeLeft;
-  const invite = etapeCourante(def.etapes, elapsed);
+  const enGuide = assis && guideDef !== undefined;
+  // Forme de l'app : « Surfer » ne repose pas la question déjà posée avant de commencer (P18/S6).
+  const invite = etapeCourante(formeApp ? (def.etapesApp ?? def.etapes) : def.etapes, elapsed);
+  const motUtile = mot !== null && mot.trim() !== '' ? mot.trim() : null;
+  const texteInvite = invite ? texteEtape(invite, formeApp, motUtile) : undefined;
+  const rappel = formeApp ? (def.rappelApp ?? def.rappel) : def.rappel;
+  const etapeGuide = enGuide && guideDef ? etapeGuidee(guideDef, elapsed) : null;
   const progressPct = dureeSec > 0 ? Math.round((elapsed / dureeSec) * 100) : 0;
 
   return (
-    <div className={styles.module}>
+    <div className={formeApp ? `${styles.module} ${styles.moduleApp}` : styles.module}>
       <button type="button" className={styles.backBtn} onClick={onClose} data-sortie-outil="">
         <ChevronLeft aria-hidden="true" /> Retour aux outils
       </button>
@@ -157,7 +179,7 @@ export default function MinuteurGuide({
       {phase === 'idle' && !formeApp && (
         <div className={`${styles.centerCard} card`}>
           <p className={styles.centerTitle}>{outil.titre}</p>
-          <button type="button" className="btn btn--primary" onClick={start}>
+          <button type="button" className="btn btn--primary" onClick={() => start()}>
             Démarrer
           </button>
           <p className={styles.centerHint}>Durée : {formatClock(dureeSec)}</p>
@@ -167,25 +189,54 @@ export default function MinuteurGuide({
       {/* Forme de l'app (planche 3-A) : la consigne d'abord, puis un seul bouton, la durée dedans. */}
       {phase === 'idle' && formeApp && (
         <div data-outil="depart">
-          {def.rappel && <p data-outil="consigne">{def.rappel}</p>}
-          <button type="button" className="btn btn--primary" onClick={start}>
+          {rappel && <p data-outil="consigne">{rappel}</p>}
+          <button type="button" className="btn btn--primary" onClick={() => start()}>
             <Play size={16} aria-hidden="true" />
             Démarrer · {formatClock(dureeSec)}
           </button>
+          {/* « Je ne peux pas bouger » : l'exercice guidé assis (P18/S6), 5 × serrer 10 s, relâcher 10 s. */}
+          {guideDef && (
+            <>
+              <button type="button" className="btn btn--ghost" data-outil="assis" onClick={() => start(true)}>
+                {BOUTON_GUIDE}
+              </button>
+              <p data-outil="lisible">{PRESENTATION_GUIDE}</p>
+            </>
+          )}
           <p data-outil="principe">{outil.principe}</p>
         </div>
       )}
 
       {phase === 'active' && (
-        <div className={`${styles.activeCard} card`}>
+        <div className={`${styles.activeCard} card${formeApp ? ` ${styles.activeApp}` : ''}`}>
           <div className={styles.activeHeader}>
             <p className={styles.activeTitle}>{outil.titre}</p>
             <p className={styles.clock}>{formatClock(timeLeft)}</p>
           </div>
 
-          <p className={styles.invite} role="status">
-            {paused ? 'En pause.' : invite ? invite.texte : def.rappel}
-          </p>
+          {etapeGuide ? (
+            // Exercice guidé assis : le geste en grand, le tour et les secondes qui restent à ce geste.
+            <div className={styles.guide} data-outil="guide">
+              <p className={styles.geste} role="status">
+                {paused ? 'En pause.' : etapeGuide.geste === 'serrer' ? GESTE_SERRER : GESTE_RELACHER}
+              </p>
+              <p className={styles.tours} data-outil="tours">
+                {tourSur(etapeGuide.tour, guideDef?.tours ?? 0)} · {etapeGuide.resteSec} s
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className={styles.invite} role="status">
+                {paused ? 'En pause.' : texteInvite !== undefined ? texteInvite : rappel}
+              </p>
+              {/* Surfer : le mot choisi avant de commencer, sous l'invite qui demande de le garder en tête. */}
+              {formeApp && !paused && invite?.avecMot && motUtile !== null && (
+                <p className={`${styles.mot} texte-saisi`} data-outil="mot">
+                  {motUtile}
+                </p>
+              )}
+            </>
+          )}
 
           <div className={styles.progressTrack}>
             <div className={styles.progressFill} style={{ width: `${progressPct}%` }} />
