@@ -226,7 +226,7 @@ describe('« Je dépasse mes craintes » : chaque écran se passe', () => {
   }
 
   it.each<[string, Etape, string]>([
-    ['introduction', { nom: 'introduction' }, textesCraintes.PLUS_TARD],
+    ['introduction (relue comme le choix)', { nom: 'introduction' }, textesCraintes.PREFERE_PASSER],
     ['choix', { nom: 'choix' }, textesCraintes.PREFERE_PASSER],
     ['choix, l’autre sortie', { nom: 'choix' }, textesCraintes.AUCUNE_CRAINTE],
     ['une crainte ouverte', { nom: 'ouverte', cle: 'poids' }, textesCraintes.REVENIR],
