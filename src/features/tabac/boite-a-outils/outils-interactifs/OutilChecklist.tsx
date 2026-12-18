@@ -2,7 +2,14 @@ import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ChevronLeft, Plus, X } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
-import { CHECKLISTS, isChecklistInteractifId } from './data/checklists';
+import {
+  CHECKLISTS,
+  PIOCHER_UNE_IDEE,
+  candidatsPioche,
+  isChecklistInteractifId,
+  piocherIdee,
+  relireLigne,
+} from './data/checklists';
 import type { ChecklistData, ChecklistPaire } from './data/checklists';
 import styles from './OutilChecklist.module.css';
 
@@ -23,10 +30,17 @@ function formatPaireLigne(rituel: string, substitution: string): string {
   return `${rituel} → ${substitution}`;
 }
 
-function suggestedItemsOf(data: ChecklistData): string[] {
+/** Les idées suggérées : dans l'app, la liste de l'app si l'outil en a une (P18/S6). */
+function suggestedItemsOf(data: ChecklistData, formeApp = false): string[] {
   if (data.groupes) return data.groupes.flatMap((g) => g.items);
+  if (formeApp && data.itemsApp) return data.itemsApp;
   if (data.items) return data.items;
   return [];
+}
+
+/** Les rituels : dans l'app, ceux de l'app si l'outil en a (P18/S6 : voiture et téléphone en plus). */
+function pairesDe(data: ChecklistData, formeApp: boolean): ChecklistPaire[] | undefined {
+  return formeApp && data.pairesApp ? data.pairesApp : data.paires;
 }
 
 interface PaireState {
@@ -45,12 +59,12 @@ function initPaireStates(paires: ChecklistPaire[], saved: string[], formeApp: bo
   });
 }
 
-function initCustom(data: ChecklistData, saved: string[]): string[] {
-  if (data.paires) {
-    const paires = data.paires;
+function initCustom(data: ChecklistData, saved: string[], formeApp: boolean): string[] {
+  const paires = pairesDe(data, formeApp);
+  if (paires) {
     return saved.filter((s) => !paires.some((p) => s.startsWith(`${p.rituel} → `)));
   }
-  const suggested = suggestedItemsOf(data);
+  const suggested = suggestedItemsOf(data, formeApp);
   return saved.filter((s) => !suggested.includes(s));
 }
 
@@ -59,17 +73,22 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
   const app = (nom: string) => (formeApp ? { 'data-liste': nom } : undefined);
   const champAjoutRef = useRef<HTMLInputElement>(null);
   const data = isChecklistInteractifId(outil.interactif) ? CHECKLISTS[outil.interactif] : undefined;
-  const [saved] = useState(() => store.get(outil.id));
+  // Dans l'app, ce qui a été enregistré sous un texte renommé se relit sous le nouveau (P18/S6) : la case
+  // cochée le reste, et l'ancien texte ne revient pas comme une ligne libre en double.
+  const [saved] = useState(() => (formeApp ? store.get(outil.id).map(relireLigne) : store.get(outil.id)));
 
-  const suggestedItems = data ? suggestedItemsOf(data) : [];
+  const suggestedItems = data ? suggestedItemsOf(data, formeApp) : [];
+  const paires = data ? pairesDe(data, formeApp) : undefined;
   const [checked, setChecked] = useState<Set<string>>(
     () => new Set(saved.filter((s) => suggestedItems.includes(s))),
   );
   const [paireStates, setPaireStates] = useState<PaireState[]>(() =>
-    data?.paires ? initPaireStates(data.paires, saved, formeApp) : [],
+    paires ? initPaireStates(paires, saved, formeApp) : [],
   );
-  const [custom, setCustom] = useState<string[]>(() => (data ? initCustom(data, saved) : []));
+  const [custom, setCustom] = useState<string[]>(() => (data ? initCustom(data, saved, formeApp) : []));
   const [nouvel, setNouvel] = useState('');
+  // « Piocher une idée » (forme de l'app) : l'idée tirée, gardée à l'écran le temps de l'outil, jamais enregistrée.
+  const [ideePiochee, setIdeePiochee] = useState<string | null>(null);
 
   if (!data) {
     return (
@@ -84,11 +103,9 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
   }
 
   function persist(nextChecked: Set<string>, nextPaireStates: PaireState[], nextCustom: string[]) {
-    const lignesSuggerees = data!.paires
+    const lignesSuggerees = paires
       ? nextPaireStates
-          .map((state, index) =>
-            state.actif ? formatPaireLigne(data!.paires![index].rituel, state.substitution) : null,
-          )
+          .map((state, index) => (state.actif ? formatPaireLigne(paires[index].rituel, state.substitution) : null))
           .filter((ligne): ligne is string => ligne !== null)
       : suggestedItems.filter((item) => nextChecked.has(item));
     store.setList(outil.id, [...lignesSuggerees, ...nextCustom]);
@@ -135,7 +152,11 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
     persist(checked, paireStates, next);
   }
 
-  const totalChoisis = (data.paires ? paireStates.filter((s) => s.actif).length : checked.size) + custom.length;
+  const totalChoisis = (paires ? paireStates.filter((s) => s.actif).length : checked.size) + custom.length;
+
+  function piocher() {
+    setIdeePiochee((precedente) => piocherIdee(candidatsPioche(suggestedItems, checked, custom), precedente));
+  }
 
   return (
     <div className={styles.module}>
@@ -152,6 +173,21 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
         <p className={styles.progression} {...app('compteur')}>
           {totalChoisis} / {data.cible} choisis
         </p>
+      )}
+
+      {/* Forme de l'app (P18/S6, planche 9) : en pleine envie, relire une liste de dix ne choisit pas pour
+          soi — « Piocher une idée » en tire une parmi les cochées (ou toutes, si rien n'est coché). */}
+      {formeApp && data.piocher && (
+        <div className={styles.pioche} {...app('pioche')}>
+          <button type="button" className="btn btn--primary" onClick={piocher}>
+            {PIOCHER_UNE_IDEE}
+          </button>
+          {ideePiochee !== null && (
+            <p className={styles.ideePiochee} role="status" {...app('idee-piochee')}>
+              {ideePiochee}
+            </p>
+          )}
+        </div>
       )}
 
       {data.groupes && (
@@ -174,10 +210,10 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
         </div>
       )}
 
-      {data.items && (
+      {(formeApp ? (data.itemsApp ?? data.items) : data.items) && (
         <div className={`${styles.itemsCard} card`}>
           <div className={styles.itemsList}>
-            {data.items.map((item) => (
+            {(formeApp ? (data.itemsApp ?? data.items) : data.items)!.map((item) => (
               <label key={item} className={styles.item}>
                 <input type="checkbox" checked={checked.has(item)} onChange={() => toggleItem(item)} />
                 <span>{item}</span>
@@ -187,9 +223,9 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
         </div>
       )}
 
-      {data.paires && !formeApp && (
+      {paires && !formeApp && (
         <div className={styles.paires}>
-          {data.paires.map((paire, index) => {
+          {paires.map((paire, index) => {
             const state = paireStates[index] as PaireState | undefined;
             return (
               <div key={paire.rituel} className={`${styles.paire} card`}>
@@ -217,9 +253,9 @@ export default function OutilChecklist({ outil, store, onClose, formeApp = false
 
       {/* Forme de l'app (planche 4-A) : la suggestion se lit en entier sous le rituel, hors du champ ;
           le champ est à la personne, « Reprendre cette idée » y recopie la suggestion. */}
-      {data.paires && formeApp && (
+      {paires && formeApp && (
         <div className={styles.paires}>
-          {data.paires.map((paire, index) => {
+          {paires.map((paire, index) => {
             const substitution = paireStates[index]?.substitution ?? '';
             return (
               <div key={paire.rituel} className={`${styles.paire} card`} {...app('rituel')}>

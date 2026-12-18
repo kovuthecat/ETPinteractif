@@ -29,6 +29,16 @@ import { OUTILS_INTERACTIFS } from './registry';
 import type { OutilInteractifComponent } from './types';
 import { useConsultationStore } from './useConsultationStore';
 import MinuteurGuide from './MinuteurGuide';
+import OutilChecklist from './OutilChecklist';
+import PlansSiAlors, { MOMENTS_APP } from './PlansSiAlors';
+import {
+  CHECKLISTS,
+  PIOCHER_UNE_IDEE,
+  TEXTES_RENOMMES,
+  candidatsPioche,
+  piocherIdee,
+  relireLigne,
+} from './data/checklists';
 import {
   GESTE_RELACHER,
   GESTE_SERRER,
@@ -210,5 +220,124 @@ describe('Bouger dans l\'app (P18/S6, planche 9) : « Je ne peux pas bouger » e
     expect(html).not.toContain('Je ne peux pas bouger');
     expect(html).not.toContain(GESTE_SERRER);
     expect(html).not.toContain('data-outil');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S6 · T2 — listes à cocher et SI…ALORS, dans la forme de l'app seulement
+// ---------------------------------------------------------------------------------------
+
+function rendreAvec(Composant: typeof OutilChecklist | typeof PlansSiAlors, cle: NonNullable<Outil['interactif']>, formeApp: boolean, saved: string[] = [], plus: Record<string, unknown> = {}): string {
+  const outil = OUTILS.find((o) => o.interactif === cle)!;
+  const store = { get: () => saved, setList: () => {} };
+  return renderToStaticMarkup(createElement(Composant as never, { outil, store, onClose: rienFaire, formeApp, ...plus }));
+}
+
+describe('liste anti-ennui dans l\'app (P18/S6, planche 9)', () => {
+  const ANCIEN = "Sortir prendre l'air 5 minutes";
+  const NOUVEAU = 'Faire quelques pas là où je ne fumais pas';
+
+  it('l\'ancien texte mémorisé est relu comme le nouveau : coché, sans ligne libre en double', () => {
+    // Une valeur stockée avant le renommage (et pas un état vide, qui passerait sans la table).
+    const html = rendreAvec(OutilChecklist, 'anti-ennui', true, [ANCIEN, "Appeler quelqu'un"]);
+    expect(html).toContain(`<input type="checkbox" checked=""/><span>${NOUVEAU}</span>`);
+    expect(html).not.toContain(ANCIEN);
+    expect(html).not.toContain('(mon idée)');
+    // Deux idées choisies, pas trois : l'ancien texte n'est pas compté en plus comme une ligne libre.
+    expect(texteDe(html)).toContain('2 / 10 choisis');
+  });
+
+  it('sans la table, le même rendu aurait donné une ligne libre en double (la table est bien ce qui sauve la coche)', () => {
+    expect(TEXTES_RENOMMES[ANCIEN]).toBe(NOUVEAU);
+    expect(relireLigne(ANCIEN)).toBe(NOUVEAU);
+    expect(relireLigne("Appeler quelqu'un")).toBe("Appeler quelqu'un");
+    // Le rituel d'une ligne « rituel → idée » est relu de même ; le reste de la ligne est gardé.
+    expect(relireLigne(`${ANCIEN} → autre chose`)).toBe(`${NOUVEAU} → autre chose`);
+    expect(relireLigne('Café → Un thé')).toBe('Café → Un thé');
+    // Ce qui est déjà au nouveau texte reste tel quel.
+    const html = rendreAvec(OutilChecklist, 'anti-ennui', true, [NOUVEAU]);
+    expect(html).toContain(`<input type="checkbox" checked=""/><span>${NOUVEAU}</span>`);
+    expect(texteDe(html)).toContain('1 / 10 choisis');
+  });
+
+  it('l\'app propose le nouveau texte, la consultation garde l\'ancien', () => {
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', true))).toContain(NOUVEAU);
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', true))).not.toContain(ANCIEN);
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', false))).toContain(ANCIEN);
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', false))).not.toContain(NOUVEAU);
+    expect(CHECKLISTS['anti-ennui'].itemsApp).toHaveLength(CHECKLISTS['anti-ennui'].items!.length);
+  });
+
+  it('« Piocher une idée » : le bouton est dans l\'app seulement', () => {
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', true))).toContain(PIOCHER_UNE_IDEE);
+    expect(PIOCHER_UNE_IDEE).toBe('Piocher une idée');
+    expect(texteDe(rendreAvec(OutilChecklist, 'anti-ennui', false))).not.toContain(PIOCHER_UNE_IDEE);
+    expect(texteDe(rendreAvec(OutilChecklist, 'mains-bouche', true))).not.toContain(PIOCHER_UNE_IDEE);
+  });
+
+  it('piocher tire une idée de la liste : parmi les cochées, ou toutes si rien n\'est coché', () => {
+    const toutes = CHECKLISTS['anti-ennui'].itemsApp!;
+    // Rien de coché : toutes les idées sont candidates, et l'idée tirée est l'une d'elles.
+    const candidats = candidatsPioche(toutes, new Set(), []);
+    expect(candidats).toEqual(toutes);
+    for (const alea of [0, 0.5, 0.999999]) expect(toutes).toContain(piocherIdee(candidats, null, () => alea));
+    // Des idées cochées (et un ajout perso) : seulement celles-là.
+    const cochees = new Set([toutes[1], toutes[4]]);
+    const choisies = candidatsPioche(toutes, cochees, ['Ma liste de courses']);
+    expect(choisies).toEqual([toutes[1], toutes[4], 'Ma liste de courses']);
+    for (const alea of [0, 0.4, 0.99]) expect(choisies).toContain(piocherIdee(choisies, null, () => alea));
+    // Jamais deux fois de suite la même, quand il y a le choix.
+    for (const alea of [0, 0.3, 0.6, 0.99]) expect(piocherIdee(choisies, toutes[1], () => alea)).not.toBe(toutes[1]);
+    // Une seule candidate : elle revient ; aucune : rien.
+    expect(piocherIdee(['seule'], 'seule', () => 0.5)).toBe('seule');
+    expect(piocherIdee([], null)).toBeNull();
+  });
+});
+
+describe('« Casser la routine » dans l\'app (P18/S6, planche 9)', () => {
+  it('l\'app a « En voiture » et « Sur mon téléphone », avec leurs idées', () => {
+    const t = texteDe(rendreAvec(OutilChecklist, 'routine', true));
+    expect(t).toContain('En voiture');
+    expect(t).toContain('Une musique ou un podcast dès que je démarre');
+    expect(t).toContain('Sur mon téléphone');
+    expect(t).toContain('Poser le téléphone dans une autre pièce quelques minutes');
+    // Les trois rituels d'avant y sont toujours.
+    for (const rituel of ['Café', 'Fin de repas', 'Pause']) expect(t).toContain(rituel);
+  });
+
+  it('un rituel nouveau écrit dans l\'app est relu comme sa ligne, sans ligne libre en double', () => {
+    const html = rendreAvec(OutilChecklist, 'routine', true, ['En voiture → Une radio']);
+    expect(html).toContain('>Une radio</textarea>');
+    expect(html).not.toContain('(mon idée)');
+  });
+
+  it('la consultation garde ses trois rituels', () => {
+    const t = texteDe(rendreAvec(OutilChecklist, 'routine', false));
+    expect(t).not.toContain('En voiture');
+    expect(t).not.toContain('Sur mon téléphone');
+  });
+});
+
+describe('SI…ALORS dans l\'app (P18/S6, planche 9)', () => {
+  const SITUATION_CLINIQUE = {
+    id: 'craving',
+    label: 'Envie irrépressible',
+    themeId: 'tabac',
+  } as unknown as (typeof SITUATIONS)[number];
+
+  it('le SI propose des moments concrets, jamais le nom d\'une situation clinique pré-rempli', () => {
+    const html = rendreAvec(PlansSiAlors, 'si-alors', true, [], { contexte: { situationsActives: [SITUATION_CLINIQUE] } });
+    const t = texteDe(html);
+    for (const moment of MOMENTS_APP) expect(t).toContain(moment);
+    expect(MOMENTS_APP.length).toBeGreaterThanOrEqual(5);
+    expect(t).not.toContain('Envie irrépressible');
+    expect(html).not.toContain('aria-checked="true"');
+    expect(html).toContain('aria-label="Choisir un moment"');
+  });
+
+  it('la consultation garde le nom de la situation cochée', () => {
+    const html = rendreAvec(PlansSiAlors, 'si-alors', false, [], { contexte: { situationsActives: [SITUATION_CLINIQUE] } });
+    expect(texteDe(html)).toContain('Envie irrépressible');
+    expect(html).not.toContain('Choisir un moment');
   });
 });

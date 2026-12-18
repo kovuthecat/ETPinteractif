@@ -221,3 +221,31 @@
   outline-offset: 2px;
   border-color: var(--color-nav);
 }
+
+/* --- Forme de l'app (P18/S6, planche 9) : « Piocher une idée » et l'idée tirée. Classes posées dans la
+   forme de l'app seulement : la consultation n'en voit rien. --- */
+
+.pioche {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+}
+
+.pioche .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.ideePiochee {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-vigilance-soft);
+  text-align: center;
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

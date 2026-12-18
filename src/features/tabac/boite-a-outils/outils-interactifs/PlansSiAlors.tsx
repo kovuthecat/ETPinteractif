@@ -32,14 +32,30 @@ const PARADES_APP: string[] = PARADES_SUGGEREES.map((parade) =>
   parade === 'je respire (4-7-8)' ? 'je respire' : parade,
 );
 
+// Forme de l'app (P18/S6, planche 9) : le « SI » se choisit parmi des moments concrets, que l'on reconnaît,
+// plutôt que parmi le nom d'une situation clinique (« Envie irrépressible ») affiché deux fois. Chaque
+// moment complète « SI … » (le plan s'enregistre « SI je prends mon café, ALORS … »).
+// à revalider (Thibault) : le texte des moments (planche 9 : le café, après manger, la pause, en voiture,
+// avec d'autres, quand je stresse…).
+export const MOMENTS_APP: string[] = [
+  'je prends mon café',
+  'je viens de manger',
+  "c'est la pause",
+  'je suis en voiture',
+  "je suis avec d'autres",
+  'je stresse',
+];
+
+/** Ce qui manque au « SI » dans l'app : un moment, plus une situation (P18/S6). */
+export const MANQUE_MOMENT = "Choisissez d'abord un moment.";
+
 const MAX_PLANS = 5;
 
 export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp = false }: OutilInteractifProps) {
   const situations = contexte?.situationsActives ?? [];
-  // Forme de l'app (planche 5-A) : le « SI » arrive prérempli avec la situation d'où l'on vient,
-  // quand il n'y en a qu'une ; « Mes plans (n) » passe en haut ; le bouton désactivé dit ce qui
-  // manque. Attributs `data-outil` posés dans cette forme seulement.
-  const siDeDepart = formeApp && situations.length === 1 ? situations[0].label : '';
+  // Forme de l'app (planche 5-A) : « Mes plans (n) » passe en haut ; le bouton désactivé dit ce qui
+  // manque. Attributs `data-outil` posés dans cette forme seulement. Le « SI » ne part plus prérempli
+  // (P18/S6) : un nom de situation n'est pas un moment que l'on reconnaît ; on choisit parmi `MOMENTS_APP`.
   const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
   const idAide = useId();
   const listeRef = useRef<HTMLDivElement>(null);
@@ -47,7 +63,7 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
   // Lu une seule fois au montage (cf. plan, étape 3) — la persistance est ensuite tenue à
   // jour localement en parallèle de chaque écriture dans `store`.
   const [plans, setPlans] = useState<string[]>(() => store.get(outil.id));
-  const [si, setSi] = useState(siDeDepart);
+  const [si, setSi] = useState('');
   const [alors, setAlors] = useState('');
 
   const plein = plans.length >= MAX_PLANS;
@@ -60,7 +76,7 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
     const next = [...plans, ligne];
     setPlans(next);
     store.setList(outil.id, next);
-    setSi(siDeDepart);
+    setSi('');
     setAlors('');
     // Forme de l'app : le plan ajouté est en haut — on y ramène le regard (D32).
     if (formeApp) window.requestAnimationFrame(() => listeRef.current?.scrollIntoView?.({ block: 'nearest' }));
@@ -91,7 +107,22 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
   );
 
   // Ce qui manque pour ajouter un plan : le « SI » d'abord (c'est le premier champ), puis la parade.
-  const manque = !si.trim() ? "Choisissez d'abord une situation." : !alors.trim() ? "Choisissez d'abord une parade." : null;
+  const manque = !si.trim()
+    ? formeApp
+      ? MANQUE_MOMENT
+      : "Choisissez d'abord une situation."
+    : !alors.trim()
+      ? "Choisissez d'abord une parade."
+      : null;
+
+  const introduction = (
+    <div className={styles.intro}>
+      <p className={styles.principe}>{outil.principe}</p>
+      <p className={styles.cadrage}>
+        Composez ci-dessous 3 à 5 plans précis, prêts à l'emploi le moment venu.
+      </p>
+    </div>
+  );
 
   return (
     <div className={styles.module}>
@@ -117,6 +148,9 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
         </div>
       )}
 
+      {/* Forme de l'app : l'explication passe au-dessus du formulaire (P18/S6). */}
+      {formeApp && introduction}
+
       {plein ? (
         <p className={styles.hint}>
           Vous avez déjà {MAX_PLANS} plans — retirez-en un pour en ajouter un autre.
@@ -125,7 +159,25 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
         <div className={`${styles.composer} card`}>
           <div className={styles.champ}>
             <p className={styles.champLabel}>SI…</p>
-            {situations.length > 0 ? (
+            {formeApp ? (
+              <div className={styles.chipRow} role="radiogroup" aria-label="Choisir un moment">
+                {MOMENTS_APP.map((moment) => {
+                  const active = si === moment;
+                  return (
+                    <button
+                      key={moment}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      className={`chip ${styles.chipBtn}${active ? ' activeDoubled' : ''}`}
+                      onClick={() => setSi(moment)}
+                    >
+                      {moment}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : situations.length > 0 ? (
               <div className={styles.chipRow} role="radiogroup" aria-label="Choisir un déclencheur">
                 {situations.map((situation) => {
                   const active = si === situation.label;
@@ -208,16 +260,6 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
       )}
 
       {!formeApp && plans.length > 0 && listePlans}
-
-      {/* Forme de l'app : le principe et le cadrage, sous le formulaire. */}
-      {formeApp && (
-        <div className={styles.intro}>
-          <p className={styles.principe}>{outil.principe}</p>
-          <p className={styles.cadrage}>
-            Composez ci-dessous 3 à 5 plans précis, prêts à l'emploi le moment venu.
-          </p>
-        </div>
-      )}
 
       <p className={styles.rappel}>{outil.consigneFiche}</p>
     </div>

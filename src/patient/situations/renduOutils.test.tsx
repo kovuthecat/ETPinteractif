@@ -18,7 +18,10 @@ import { SITUATIONS } from '../../content/tabac/situations';
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import OutilChecklist from '../../features/tabac/boite-a-outils/outils-interactifs/OutilChecklist';
 import PlanSecours from '../../features/tabac/boite-a-outils/outils-interactifs/PlanSecours';
-import PlansSiAlors from '../../features/tabac/boite-a-outils/outils-interactifs/PlansSiAlors';
+import PlansSiAlors, {
+  MANQUE_MOMENT,
+  MOMENTS_APP,
+} from '../../features/tabac/boite-a-outils/outils-interactifs/PlansSiAlors';
 import Tirelire, { type ValeursDepartTirelire } from '../../features/tabac/boite-a-outils/outils-interactifs/Tirelire';
 import type { OutilStore } from '../../features/tabac/boite-a-outils/outils-interactifs/types';
 import { J_AI_TERMINE } from '../envie/textes';
@@ -675,24 +678,32 @@ describe('les plans « si… alors » dans l\'app (planche 5-A)', () => {
   const plans = outilPar('si-alors');
   const unePlan = { [plans.id]: ['SI Café-clope, ALORS je bouge 10 minutes.'] };
 
-  it('le « SI » arrive prérempli avec la situation d\'où l\'on vient', () => {
-    const html = rendre(PlansSiAlors, plans, true, {}, { contexte: { situationsActives: [SITUATION] } });
-    expect(html).toMatch(new RegExp(`aria-checked="true"[^>]*>${SITUATION.label}</button>`));
-    expect(html).toContain(`value="${SITUATION.label}"`);
+  // P18/S6 (planche 9) : le « SI » ne part plus prérempli avec le nom d'une situation (« Envie
+  // irrépressible », déjà affiché ailleurs) ; il se choisit parmi des moments concrets.
+  it('le « SI » propose des moments concrets, et rien n\'est prérempli, même venant d\'une situation', () => {
+    for (const contexte of [{ situationsActives: [] }, { situationsActives: [SITUATION] }, { situationsActives: [SITUATION, SITUATIONS[1]] }]) {
+      const html = rendre(PlansSiAlors, plans, true, {}, { contexte });
+      const t = texte(html);
+      expect(html).not.toContain('aria-checked="true"');
+      expect(html).not.toContain(`value="${SITUATION.label}"`);
+      for (const situation of SITUATIONS) expect(t, situation.label).not.toContain(situation.label);
+      for (const moment of MOMENTS_APP) expect(t).toContain(moment);
+      expect(t).toContain('je prends mon café');
+      expect(t).toContain('je suis en voiture');
+      expect(t).toContain(MANQUE_MOMENT);
+    }
   });
 
-  it('sans situation, ou avec plusieurs, rien n\'est prérempli, et le bouton dit « situation » d\'abord', () => {
-    for (const contexte of [{ situationsActives: [] }, { situationsActives: [SITUATION, SITUATIONS[1]] }]) {
-      const html = rendre(PlansSiAlors, plans, true, {}, { contexte });
-      expect(html).not.toContain('aria-checked="true"');
-      expect(texte(html)).toContain("Choisissez d'abord une situation.");
-    }
+  it('l\'explication passe au-dessus du formulaire', () => {
+    const t = texte(rendre(PlansSiAlors, plans, true));
+    expect(t.indexOf('Composez ci-dessous 3 à 5 plans')).toBeGreaterThan(-1);
+    expect(t.indexOf('Composez ci-dessous 3 à 5 plans')).toBeLessThan(t.indexOf('SI…'));
   });
 
   it('le bouton désactivé dit ce qui manque, et est relié à sa phrase', () => {
     const html = rendre(PlansSiAlors, plans, true, {}, { contexte: { situationsActives: [SITUATION] } });
     expect(html).toMatch(/<button type="button" class="btn btn--primary" disabled="" aria-describedby="[^"]+">Ajouter ce plan<\/button>/);
-    expect(texte(html)).toContain("Choisissez d'abord une parade.");
+    expect(texte(html)).toContain(MANQUE_MOMENT);
     const id = html.match(/aria-describedby="([^"]+)"/)![1];
     expect(html).toContain(`<p id="${id}" data-outil="manque">`);
   });
@@ -1260,7 +1271,9 @@ describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pas
     expect(SITUATIONS.find((s) => s.id === 'plaisir')!.label).toBe('Plaisir / récompense');
   });
 
-  it('un outil ouvert d\'ici reçoit les situations en voix patient (le « SI » des plans)', () => {
+  // P18/S6 (planche 9) : le « SI » des plans ne reprend plus le nom de la situation, ni en voix patient :
+  // il se choisit parmi des moments concrets, rien n'est prérempli.
+  it('un outil ouvert d\'ici propose des moments concrets pour le « SI » des plans, sans nom de situation', () => {
     const plans = OUTILS.find((o) => o.id === 'outil-si-alors')!;
     const html = renderToStaticMarkup(
       createElement(PatientSituations, {
@@ -1275,7 +1288,8 @@ describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pas
         onOpenMotivations: rien,
       }),
     );
-    expect(html).toMatch(/aria-checked="true"[^>]*>Le café<\/button>/);
+    expect(html).not.toContain('aria-checked="true"');
+    expect(html).toMatch(/aria-checked="false"[^>]*>je prends mon café<\/button>/);
     expect(texte(html)).not.toContain('Café-clope');
   });
 
