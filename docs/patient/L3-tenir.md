@@ -340,8 +340,8 @@ préparation) ; rapport §8 ; FR D1 p. 21-23, p. 30 ; FR D15 ; outils existants
 - **Repérer ses automatismes une semaine avant** (outil « Une semaine d'observation ») et **faire place
   nette** (outil « Faire place nette ») : outils existants, « recommandés par les experts du sevrage »
   (rapport du 2026-07-10, `outils.ts`). **Avis d'experts.**
-- **Préparer ses plans « si… alors… »** : « la technique la mieux démontrée du sevrage comportemental »
-  (`outils.ts`, rapport du 2026-07-10). **Étayé.**
+- **Préparer ses plans « si… alors… »** : « Cette technique a été étudiée pour l'arrêt du tabac »
+  (`outils.ts`, rapport du 2026-07-10 ; atténué en P18, voir « Textes atténués (P18) »). **Étayé.**
 - **Prévenir l'entourage** : **aucune source** dans les documents lus pour le projet (ni le rapport, ni
   la HAS telle que lue, ni le rapport du 2026-07-10). C'est du **jugement**, à dire tel quel,
   conservé par décision du 2026-12-11 (G1 n° 12).
@@ -608,6 +608,27 @@ proposé » vaut donc « inchangé ».
 | `PlanSecours.tsx` l. 93 | « Notez vos raisons dans « Mon plan d'arrêt ». » | **Défaut trouvé en chemin** : dans l'app patient, ce bloc est toujours vide (aucune raison n'y est transmise) et renvoie à un module qui n'existe que dans la consultation. Proposition : dans l'app patient, « Notez vos raisons dans « Mes motivations ». » ; inchangé en consultation. | P+C |
 | `src/features/tabac/boite-a-outils/outils-interactifs/PhraseRefus.tsx` l. 20-23 | quatre phrases au choix : « Non merci, j'ai arrêté. » · « Non merci, je ne fume plus. » · « Non merci, plus pour moi. » · « Non, ça va, merci. » | Ajouter une cinquième phrase : « Non merci, je fume moins en ce moment. » Les autres restent : c'est la personne qui choisit. | P+C |
 | `src/features/tabac/boite-a-outils/outils-interactifs/GabaritJournal.tsx` l. 82, 114 | « À remettre pour la semaine qui précède l'arrêt : … » · « Avant l'arrêt : une ligne par cigarette » | Vérifié : l'app patient affiche l'autre branche du composant, déjà neutre (« Notez chaque cigarette dans votre carnet… »). Ces deux textes ne s'affichent qu'en consultation : **inchangés proposés**. | C |
+
+### Textes atténués (P18)
+
+Revue critique du 2026-12-18 (`docs/decisions/2026-12-18-app-patient-corrections-revue.md`, n° 10 et
+« un seul style d'outil de respiration ») : ces textes disaient plus que ce que la preuve permet. Textes
+de la planche 10 (`design/maquettes/corrections-revue.html`, colonne « Proposé »), recopiés mot pour
+mot en P18/S4 ; ils disent moins, jamais autre chose, sans chiffre nouveau. Partagés : la consultation
+les affiche aussi. Relecture clinique à faire (`docs/patient/VALIDATION.md`, P18/S8).
+
+| Fichier | Texte d'avant | Texte retenu | Où |
+| --- | --- | --- | --- |
+| `outils.ts` (`outil-substituts`, principe) | « … Bien dosés, les substituts les font disparaître — et toutes les techniques de cette boîte à outils marchent mieux avec eux. » | « … Bien dosés, les substituts les réduisent nettement, et les autres outils marchent mieux avec eux. » | P+C |
+| `outils.ts` (`outil-si-alors`, principe) | « … court-circuite la décision au moment où l'envie frappe. C'est la technique la mieux démontrée du sevrage comportemental. » | « … évite d'avoir à décider au moment où l'envie arrive. Cette technique a été étudiée pour l'arrêt du tabac. » | P+C |
+| `outils.ts` (`outil-si-alors`, étiquette) | « Efficacité démontrée dans les études » | « Recommandé par les experts en tabacologie » | P+C |
+| `outils.ts` (`outil-respiration`, accroche) | « Deux minutes de respiration lente calment plus durablement qu'une cigarette. » | « Quelques minutes de respiration lente aident à redescendre. » | P+C |
+| `outils.ts` (`outil-respiration`, consigne : « Comment faire » et fiche) | 4-7-8 (« inspirez … jusqu'à 4, retenez jusqu'à 7, soufflez … jusqu'à 8 … » ; « Inspirez 4 s — retenez 7 s — soufflez 8 s, 3 fois. ») | « Inspirez et expirez lentement, 5 secondes chacun, quelques minutes. » (sans « Autre rythme : 4-7-8 » : un seul rythme dans l'app) | P+C |
+| `outils.ts` (`outil-faux-pas`, comment faire) | « 1. Je jette immédiatement le paquet et le briquet. … Puis je continue mes substituts exactement comme avant : les 24 heures qui suivent sont décisives, et une cigarette ne fait pas de vous un fumeur — c'est acheter un paquet qui le ferait. Comprendre ce qui a déclenché l'écart, sans se blâmer, prépare la suite. » | « 1. Je me débarrasse de ce qui reste (paquet, briquet). … Si j'utilise des substituts, je les continue comme avant. Comprendre ce qui a déclenché l'écart, sans me blâmer, prépare la suite. » | P+C |
+| `PlansSiAlors.tsx` (parade, forme de l'app) | « je respire (4-7-8) » | « je respire » | P |
+
+Inchangé : **Bouger** garde « 20 à 30 minutes » (chiffre sourcé, choix de la planche 10). Le 4-7-8
+reste dans la consultation (sélecteur de `RespirationGuidee`), pas dans l'app.
 
 ### Relevé complémentaire, sans proposition de changement
 

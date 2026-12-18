@@ -26,6 +26,12 @@ const PARADES_SUGGEREES: string[] = [
   "je surfe sur l'envie",
 ];
 
+// Forme de l'app (P18/S4) : un seul rythme de respiration dans l'app, la parade ne nomme plus le 4-7-8.
+// La consultation garde sa liste, et son sélecteur à deux rythmes.
+const PARADES_APP: string[] = PARADES_SUGGEREES.map((parade) =>
+  parade === 'je respire (4-7-8)' ? 'je respire' : parade,
+);
+
 const MAX_PLANS = 5;
 
 export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp = false }: OutilInteractifProps) {
@@ -156,7 +162,7 @@ export default function PlansSiAlors({ outil, store, contexte, onClose, formeApp
           <div className={styles.champ}>
             <p className={styles.champLabel}>ALORS…</p>
             <div className={styles.chipRow} role="radiogroup" aria-label="Choisir une parade">
-              {PARADES_SUGGEREES.map((parade) => {
+              {(formeApp ? PARADES_APP : PARADES_SUGGEREES).map((parade) => {
                 const active = alors === parade;
                 return (
                   <button

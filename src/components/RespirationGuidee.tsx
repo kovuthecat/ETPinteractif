@@ -17,9 +17,11 @@ import styles from './RespirationGuidee.module.css';
  * (changer de rythme en cours de cycle n'aurait pas de sens pédagogique).
  *
  * Forme « dans la page » (`integre`, P16/S6 ; `docs/patient/L3-respirer.md`) : le composant se
- * rend dans le flux de l'hôte, sans voile ni capture du focus ; un seul bouton passe d'un rythme à
- * l'autre, y compris en cours d'exercice (D25). Elle est réservée à l'app patient : sans `integre`
- * (consultation), le rendu et le sélecteur d'origine sont inchangés.
+ * rend dans le flux de l'hôte, sans voile ni capture du focus. Depuis P18/S4 (« un seul style d'outil
+ * de respiration », `docs/decisions/2026-12-18-app-patient-corrections-revue.md`), elle n'a plus de
+ * bascule : un seul rythme, celui de l'ouverture (`rythmeInitial`, la cohérence cardiaque dans l'app).
+ * Elle est réservée à l'app patient : sans `integre` (consultation), le rendu et le sélecteur à deux
+ * rythmes d'origine sont inchangés.
  */
 
 export type RythmeId = 'coherence' | '478';
@@ -40,8 +42,6 @@ interface Phase {
 interface RythmeDef {
   label: string;
   description: string;
-  /** Libellé du bouton de bascule quand CE rythme est l'autre, celui où l'on passe (forme `integre`). */
-  libelleVers: string; // à revalider (Thibault)
   phases: Phase[];
 }
 
@@ -49,7 +49,6 @@ const RYTHMES: Record<RythmeId, RythmeDef> = {
   coherence: {
     label: 'Cohérence cardiaque — 5 s / 5 s',
     description: 'Un rythme égal : inspirez et expirez sur 5 secondes chacun.',
-    libelleVers: 'Passer en 5 s / 5 s',
     phases: [
       { key: 'inspir', duree: 5, label: 'Inspirez…' },
       { key: 'expir', duree: 5, label: 'Expirez…' },
@@ -58,7 +57,6 @@ const RYTHMES: Record<RythmeId, RythmeDef> = {
   '478': {
     label: '4-7-8',
     description: 'Inspirez 4 s, retenez 7 s, soufflez lentement sur 8 s.',
-    libelleVers: 'Passer en 4-7-8',
     phases: [
       { key: 'inspir', duree: 4, label: 'Inspirez…' },
       { key: 'retenue', duree: 7, label: 'Retenez…' },
@@ -99,25 +97,24 @@ export interface RespirationGuideeProps {
   /**
    * Forme « dans la page » (P16/S6) : le composant se rend dans le flux de l'hôte — pas de voile, pas
    * de capture du focus, pas de fermeture au toucher du fond, pas de croix ni de titre (le cadre de
-   * l'outil porte l'un et l'autre). Le cercle, les consignes et `onTerminer` sont les mêmes. Le
-   * sélecteur à deux boutons laisse place à un seul bouton, au nom de l'autre rythme, utilisable aussi
-   * en cours d'exercice : le cycle repart au début de l'inspiration du nouveau rythme, le temps écoulé
-   * de la séance continue. Absente (consultation) : le rendu d'avant, à l'octet près.
+   * l'outil porte l'un et l'autre). Le cercle, les consignes et `onTerminer` sont les mêmes. Pas de
+   * sélecteur (P18/S4) : le seul rythme est celui de l'ouverture, nommé au-dessus du cercle. Absente
+   * (consultation) : le rendu d'avant, à l'octet près.
    */
   integre?: boolean;
   /** Rythme affiché à l'ouverture (défaut `'coherence'`). Lu une fois, au montage. */
   rythmeInitial?: RythmeId;
   /**
-   * Appelé à chaque changement de rythme, avec le nouveau. Le composant ne lit ni n'écrit le stockage :
-   * il est partagé avec la consultation, qui ne garde rien (c'est l'hôte patient qui retient le choix).
+   * Appelé à chaque changement de rythme, avec le nouveau (feuille de la consultation : son sélecteur).
+   * Le composant ne lit ni n'écrit le stockage : il est partagé avec la consultation, qui ne garde rien.
    */
   onRythme?: (rythme: RythmeId) => void;
   /**
    * Une phrase d'info par rythme (forme `integre` seulement) : un bouton « i » à côté du nom du rythme
-   * affiché déplie celle de ce rythme, repliée à l'ouverture. Sans cette prop, pas de bouton. Les
-   * phrases viennent de l'hôte : aucune n'est écrite ici.
+   * affiché déplie celle de ce rythme, repliée à l'ouverture. Sans phrase pour le rythme affiché, pas
+   * de bouton. Les phrases viennent de l'hôte : aucune n'est écrite ici.
    */
-  bulles?: Record<RythmeId, string>;
+  bulles?: Partial<Record<RythmeId, string>>;
   /**
    * Fin de la séance (P16/S7) : appelé une fois chaque fois que le minuteur arrive au bout — l'app y
    * fait passer « J'ai terminé » (porté par son cadre) au plein, sans bouton de fin ici. Absent
@@ -212,8 +209,8 @@ export default function RespirationGuidee({
     }
   }, [etat, totalTimeLeft]);
 
-  // Changer de rythme : le cycle repart au début de l'inspiration du nouveau rythme (l'effet des phases
-  // se relance de lui-même, `phases` changeant), le minuteur de la séance, lui, continue.
+  // Changer de rythme (sélecteur de la feuille, verrouillé pendant l'exercice) : le cycle repart au
+  // début de l'inspiration du nouveau rythme.
   function choisir(id: RythmeId) {
     if (id === rythmeId) return;
     setRythmeId(id);
@@ -221,7 +218,7 @@ export default function RespirationGuidee({
     onRythme?.(id);
   }
 
-  const autreRythme: RythmeId = rythmeId === 'coherence' ? '478' : 'coherence';
+  const bulle = bulles?.[rythmeId];
 
   function start() {
     setPhaseIndex(0);
@@ -252,13 +249,13 @@ export default function RespirationGuidee({
     ...(formeApp ? { transitionTimingFunction: 'ease-in-out' } : {}),
   } as CSSProperties;
 
-  // Choix du rythme. Feuille : les deux boutons d'origine. Dans la page : le nom du rythme affiché (avec
-  // son « i » si l'hôte fournit les phrases), puis un seul bouton au nom de l'autre rythme.
+  // Choix du rythme. Feuille : les deux boutons d'origine. Dans la page : le nom du seul rythme (avec son
+  // « i » si l'hôte fournit sa phrase), sans bascule (P18/S4).
   const choixRythme = integre ? (
     <>
       <div className={styles.rythmeNom}>
         <span className={styles.rythmeNomTexte}>{RYTHMES[rythmeId].label}</span>
-        {bulles && (
+        {bulle !== undefined && (
           <button
             type="button"
             className={styles.infoBtn}
@@ -271,15 +268,12 @@ export default function RespirationGuidee({
           </button>
         )}
       </div>
-      {bulles && bulleOuverte && (
+      {bulle !== undefined && bulleOuverte && (
         <p className={styles.bulle} id={idBulle}>
-          {bulles[rythmeId]}
+          {bulle}
         </p>
       )}
       <p className={styles.description}>{RYTHMES[rythmeId].description}</p>
-      <button type="button" className="btn btn--ghost" onClick={() => choisir(autreRythme)}>
-        {RYTHMES[autreRythme].libelleVers}
-      </button>
     </>
   ) : (
     <>

@@ -1,6 +1,6 @@
 /**
- * Les deux bulles de Respirer (P16/S6) : mot pour mot le texte validé à la gate G1, et conformes au
- * contrôle des textes patient (`controleTextes.ts`).
+ * La bulle de Respirer (P16/S6 ; une seule depuis P18/S4, un seul rythme dans l'app) : mot pour mot le
+ * texte validé à la gate G1, et conforme au contrôle des textes patient (`controleTextes.ts`).
  */
 import { describe, expect, it } from 'vitest';
 import { controlerTextes } from '../../content/tabac/controleTextes';
@@ -14,11 +14,12 @@ function lireFichier(cheminRelatif: string): string {
 }
 
 describe('BULLES_RESPIRER', () => {
-  it('une phrase par rythme, pas une de plus', () => {
-    expect(Object.keys(BULLES_RESPIRER).sort()).toEqual(['478', 'coherence']);
+  it('une seule phrase, celle de la cohérence cardiaque : plus de bulle du 4-7-8 dans l\'app (P18/S4)', () => {
+    expect(Object.keys(BULLES_RESPIRER)).toEqual(['coherence']);
+    for (const phrase of Object.values(BULLES_RESPIRER)) expect(phrase).not.toMatch(/4-7-8|retenez|7 secondes/i);
   });
 
-  it('les deux phrases passent le contrôle des motifs refusés', () => {
+  it('la phrase passe le contrôle des motifs refusés', () => {
     expect(controlerTextes(BULLES_RESPIRER)).toEqual([]);
   });
 

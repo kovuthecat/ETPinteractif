@@ -142,10 +142,11 @@ describe('RespirationGuidee — dans la page (`integre`, P16/S6)', () => {
     expect(integre).toMatch(/style="transform:scale\(0\.55\);transition-duration:5s"/);
   });
 
-  it('un seul bouton de bascule, au nom de l\'autre rythme', () => {
-    expect(integre.match(/Passer en/g)).toHaveLength(1);
-    expect(integre).toContain('Passer en 4-7-8');
+  it('un seul rythme, sans bascule (P18/S4) : le 5 s / 5 s nommé, aucun 4-7-8', () => {
     expect(integre).toContain('Cohérence cardiaque — 5 s / 5 s'); // le rythme affiché
+    expect(integre).not.toContain('Passer en');
+    expect(integre).not.toContain('4-7-8');
+    expect(integre).not.toContain('Retenez');
   });
 
   it('le mouvement réduit s\'applique au cercle de la forme intégrée (même attribut que l\'app)', () => {
@@ -157,11 +158,11 @@ describe('RespirationGuidee — dans la page (`integre`, P16/S6)', () => {
     expect(avec).toBe(integre);
   });
 
-  it('`rythmeInitial: \'478\'` ouvre en 4-7-8, et le bouton propose de revenir à 5 s / 5 s', () => {
+  it('le rythme est celui de l\'ouverture (`rythmeInitial`), toujours sans bascule', () => {
     const html = rendre({ integre: true, rythmeInitial: '478' });
     expect(html).toContain('Inspirez 4 s, retenez 7 s, soufflez lentement sur 8 s.');
-    expect(html).toContain('Passer en 5 s / 5 s');
-    expect(html).not.toContain('Passer en 4-7-8');
+    expect(html).not.toContain('Passer en');
+    expect(html).not.toContain('aria-pressed');
     expect(html).toMatch(/style="transform:scale\(0\.55\);transition-duration:4s"/);
   });
 
@@ -275,44 +276,14 @@ function bouton(arbre: ReactElement, nom: string) {
 /** Les phrases `<p>` de l'arbre rendu. */
 const paragraphes = (arbre: ReactElement) => [...elements(arbre)].filter((e) => e.type === 'p').map((e) => texte(e.props.children));
 
-describe('RespirationGuidee — la bascule de rythme (D25, P16/S6)', () => {
-  it('un clic passe à l\'autre rythme, appelle `onRythme` avec lui, et le bouton propose de revenir', () => {
-    const onRythme = vi.fn();
-    const rendu = monter({ integre: true, onRythme });
-    expect(paragraphes(rendu())).toContain('Un rythme égal : inspirez et expirez sur 5 secondes chacun.');
-
-    bouton(rendu(), 'Passer en 4-7-8').cliquer();
-    expect(onRythme).toHaveBeenCalledTimes(1);
-    expect(onRythme).toHaveBeenLastCalledWith('478');
-    const apres = rendu();
-    expect(paragraphes(apres)).toContain('Inspirez 4 s, retenez 7 s, soufflez lentement sur 8 s.');
-    expect(boutons(apres).map((b) => b.texte)).toContain('Passer en 5 s / 5 s');
-
-    bouton(apres, 'Passer en 5 s / 5 s').cliquer();
-    expect(onRythme).toHaveBeenCalledTimes(2);
-    expect(onRythme).toHaveBeenLastCalledWith('coherence');
-  });
-
-  it('ouvert en 4-7-8 (`rythmeInitial`), le premier clic ramène à 5 s / 5 s', () => {
-    const onRythme = vi.fn();
-    const rendu = monter({ integre: true, rythmeInitial: '478', onRythme });
-    bouton(rendu(), 'Passer en 5 s / 5 s').cliquer();
-    expect(onRythme).toHaveBeenCalledWith('coherence');
-    expect(paragraphes(rendu())).toContain('Un rythme égal : inspirez et expirez sur 5 secondes chacun.');
-  });
-
-  it('en cours d\'exercice, la bascule est permise : l\'exercice continue, sur l\'autre rythme', () => {
-    const onRythme = vi.fn();
-    const rendu = monter({ integre: true, onRythme });
-    bouton(rendu(), 'Démarrer l\'exercice').cliquer();
-    const enCours = rendu();
-    expect(boutons(enCours).map((b) => b.texte)).toContain('Pause');
-    bouton(enCours, 'Passer en 4-7-8').cliquer();
-    expect(onRythme).toHaveBeenCalledWith('478');
-    const apres = rendu();
-    expect(boutons(apres).map((b) => b.texte)).toContain('Pause'); // toujours en cours, pas revenu à l'attente
-    expect(boutons(apres).map((b) => b.texte)).not.toContain('Démarrer l\'exercice');
-    expect(paragraphes(apres)).toContain('Inspirez…'); // le cycle repart au début de l'inspiration
+describe('RespirationGuidee — les rythmes (P18/S4 : deux dans la consultation, un dans l\'app)', () => {
+  it('la feuille de la consultation garde ses deux rythmes : 5 s / 5 s et 4-7-8, au choix', () => {
+    const rendu = monter({});
+    const noms = boutons(rendu()).map((b) => b.texte);
+    expect(noms).toContain('Cohérence cardiaque — 5 s / 5 s');
+    expect(noms).toContain('4-7-8');
+    bouton(rendu(), '4-7-8').cliquer();
+    expect(paragraphes(rendu())).toContain('Inspirez 4 s, retenez 7 s, soufflez lentement sur 8 s.');
   });
 
   it('la feuille garde son sélecteur : choisir un rythme appelle aussi `onRythme`, le même rythme non', () => {
@@ -322,6 +293,18 @@ describe('RespirationGuidee — la bascule de rythme (D25, P16/S6)', () => {
     expect(onRythme).not.toHaveBeenCalled();
     bouton(rendu(), '4-7-8').cliquer();
     expect(onRythme).toHaveBeenCalledWith('478');
+  });
+
+  it('dans la page, ni à l\'ouverture ni en cours d\'exercice, aucun bouton ne change de rythme', () => {
+    const onRythme = vi.fn();
+    const rendu = monter({ integre: true, onRythme });
+    const avant = boutons(rendu()).map((b) => b.texte);
+    expect(avant.some((t) => /4-7-8|Passer en|Cohérence/.test(t))).toBe(false);
+    bouton(rendu(), 'Démarrer l\'exercice').cliquer();
+    const enCours = boutons(rendu()).map((b) => b.texte);
+    expect(enCours).toContain('Pause');
+    expect(enCours.some((t) => /4-7-8|Passer en|Cohérence/.test(t))).toBe(false);
+    expect(onRythme).not.toHaveBeenCalled();
   });
 });
 
@@ -342,14 +325,13 @@ describe('RespirationGuidee — la bulle d\'info (P16/S6)', () => {
     expect(paragraphes(rendu())).not.toContain(BULLES.coherence);
   });
 
-  it('la phrase change avec le rythme affiché', () => {
-    const rendu = monter({ integre: true, bulles: BULLES });
+  it('la phrase est celle du rythme affiché ; sans phrase pour lui, pas de « i »', () => {
+    const rendu = monter({ integre: true, rythmeInitial: '478', bulles: BULLES });
     bouton(rendu(), 'À propos de ce rythme').cliquer();
-    expect(paragraphes(rendu())).toContain(BULLES.coherence);
-    bouton(rendu(), 'Passer en 4-7-8').cliquer();
-    const apres = rendu();
-    expect(paragraphes(apres)).toContain(BULLES['478']);
-    expect(paragraphes(apres)).not.toContain(BULLES.coherence);
+    expect(paragraphes(rendu())).toContain(BULLES['478']);
+    expect(paragraphes(rendu())).not.toContain(BULLES.coherence);
+    const sansPhrase = rendre({ integre: true, bulles: { '478': BULLES['478'] } });
+    expect(sansPhrase).not.toContain('À propos de ce rythme');
   });
 
   it('le « i » désigne la phrase qu\'il déplie (`aria-controls` = `id`)', () => {

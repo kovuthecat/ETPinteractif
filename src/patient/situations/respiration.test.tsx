@@ -87,30 +87,42 @@ describe('Respirer dans l\'app patient (P16/S7)', () => {
     }
   });
 
-  it('première ouverture : le rythme 5 s / 5 s ; ensuite, le rythme retenu', () => {
+  it('un seul rythme (P18/S4) : le 5 s / 5 s, même si `\'478\'` avait été retenu avant', () => {
     ouvrir({ outil: 'outil-respiration' });
     expect(recu?.rythmeInitial).toBe('coherence');
     disque.set(CLE_RYTHME, JSON.stringify('478'));
     ouvrir({ outil: 'outil-respiration' });
-    expect(recu?.rythmeInitial).toBe('478');
-  });
-
-  it('la bascule écrit le rythme choisi, sous sa seule clé ; on se rouvre dessus', () => {
-    ouvrir({ outil: 'outil-respiration' });
-    recu?.onRythme?.('478');
-    expect([...disque.keys()]).toEqual([CLE_RYTHME]);
-    expect(JSON.parse(disque.get(CLE_RYTHME)!)).toBe('478');
-    ouvrir({ outil: 'outil-respiration' });
-    expect(recu?.rythmeInitial).toBe('478');
-    recu?.onRythme?.('coherence');
-    ouvrir({ outil: 'outil-respiration' });
     expect(recu?.rythmeInitial).toBe('coherence');
   });
 
-  it('la bulle de chaque rythme : les phrases validées de `respirer/textes.ts`, pour les deux rythmes', () => {
+  it('plus de bascule : l\'app ne passe pas `onRythme`, et n\'écrit rien sous la clé du rythme', () => {
+    ouvrir({ outil: 'outil-respiration' });
+    expect(recu?.onRythme).toBeUndefined();
+    expect(disque.has(CLE_RYTHME)).toBe(false);
+  });
+
+  it('la bulle : la phrase validée de `respirer/textes.ts`, pour la cohérence seulement', () => {
     ouvrir({ outil: 'outil-respiration' });
     expect(recu?.bulles).toBe(BULLES_RESPIRER);
-    expect(Object.keys(recu?.bulles ?? {}).sort()).toEqual(['478', 'coherence']);
+    expect(Object.keys(recu?.bulles ?? {})).toEqual(['coherence']);
+  });
+
+  it('l\'app ne rend aucun « 4-7-8 » : ni Respirer (le vrai composant, avec les props de l\'app), ni la parade des plans', async () => {
+    disque.set(CLE_RYTHME, JSON.stringify('478'));
+    const cadre = ouvrir({ outil: 'outil-respiration' });
+    const { default: Vrai } = await vi.importActual<typeof import('../../components/RespirationGuidee')>(
+      '../../components/RespirationGuidee',
+    );
+    const respirer = renderToStaticMarkup(createElement(Vrai, recu!));
+    expect(respirer).toContain('Cohérence cardiaque — 5 s / 5 s');
+    for (const html of [cadre, respirer]) {
+      expect(html).not.toContain('4-7-8');
+      expect(html).not.toContain('Retenez');
+    }
+    // SI…ALORS dans l'app : « je respire », sans rythme nommé.
+    const plans = ouvrir({ outil: 'outil-si-alors' });
+    expect(plans).toContain('je respire');
+    expect(plans).not.toContain('4-7-8');
   });
 
   it('sa fin est signalée au cadre (`onFin`) : pas de bouton de fin à lui (`onTerminer` absent)', () => {

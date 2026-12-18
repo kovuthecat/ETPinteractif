@@ -102,11 +102,13 @@ export const OUTILS: Outil[] = [
     situations: [],
     transverse: true,
     piliers: ['psychologique', 'comportementale'], // parade préparée : utile aux déclencheurs émotionnels comme aux automatismes
+    // Atténué en P18/S4 (planche 10 de `design/maquettes/corrections-revue.html`, texte et étiquette) :
+    // `docs/patient/L3-tenir.md`, « Textes atténués (P18) ».
     principe:
-      "Pré-programmer une réponse précise pour chaque situation à risque court-circuite la décision au moment où l'envie frappe. C'est la technique la mieux démontrée du sevrage comportemental.",
+      "Pré-programmer une réponse précise pour chaque situation à risque évite d'avoir à décider au moment où l'envie arrive. Cette technique a été étudiée pour l'arrêt du tabac.",
     proposition:
       "Formulez 3 à 5 plans précis : “SI un collègue me propose une cigarette, ALORS je réponds : non merci — et je prends un verre d'eau.” “SI l'envie monte après le repas, ALORS je sors marcher 5 minutes.” Écrivez-les, et relisez-les chaque matin les premières semaines.",
-    preuve: 'demontree',
+    preuve: 'experts',
     consigneFiche: "J'écris 3 à 5 plans “SI… ALORS…” et je les relis chaque matin.",
     interactif: 'si-alors',
   },
@@ -126,15 +128,16 @@ export const OUTILS: Outil[] = [
   {
     id: 'outil-respiration',
     titre: 'Respirer pour redescendre',
-    accroche: "Deux minutes de respiration lente calment plus durablement qu'une cigarette.",
+    // Accroche et consigne atténuées en P18/S4 (planche 10) : un seul rythme, le 5 s / 5 s que l'outil
+    // lance ; la consultation garde son sélecteur à deux rythmes (`RespirationGuidee`).
+    accroche: 'Quelques minutes de respiration lente aident à redescendre.',
     situations: ['stress', 'anxiete', 'nervosite', 'irritabilite'],
     piliers: ['psychologique'], // apaisement émotionnel (stress/anxiété) — devant en priorité sur ces situations
     principe:
       "La respiration lente active le système d'apaisement du corps. Rappel utile : la cigarette ne réduit pas le stress — elle soulage le manque qu'elle a elle-même créé ; après le sevrage, le niveau de stress de fond diminue chez la plupart des personnes.",
-    proposition:
-      "Quand le stress monte : inspirez par le nez en comptant jusqu'à 4, retenez jusqu'à 7, soufflez lentement par la bouche jusqu'à 8. Répétez 3 fois — moins de 2 minutes, faisable partout. Autre option : une main sur le ventre, 10 respirations lentes en gonflant le ventre.",
+    proposition: 'Inspirez et expirez lentement, 5 secondes chacun, quelques minutes.',
     preuve: 'experts',
-    consigneFiche: 'Inspirez 4 s — retenez 7 s — soufflez 8 s, 3 fois.',
+    consigneFiche: 'Inspirez et expirez lentement, 5 secondes chacun, quelques minutes.',
     renvoi: { id: 'soulagement', label: 'Pourquoi la cigarette ne détend pas vraiment' },
     interactif: 'respiration',
   },
@@ -255,8 +258,9 @@ export const OUTILS: Outil[] = [
     transverse: true,
     principe:
       "Fumer une cigarette pendant le sevrage n'efface rien de ce qui est acquis. Ce qui transforme un écart en rechute, c'est la pensée “tout est foutu”. La plupart des ex-fumeurs ont connu des faux pas en chemin ; ce qui compte, c'est le geste d'après.",
+    // Atténué en P18/S4 (planche 10).
     proposition:
-      "Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je jette immédiatement le paquet et le briquet. 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89. 3. Je relis mes raisons. Puis je continue mes substituts exactement comme avant : les 24 heures qui suivent sont décisives, et une cigarette ne fait pas de vous un fumeur — c'est acheter un paquet qui le ferait. Comprendre ce qui a déclenché l'écart, sans se blâmer, prépare la suite.",
+      "Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je me débarrasse de ce qui reste (paquet, briquet). 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89. 3. Je relis mes raisons. Si j'utilise des substituts, je les continue comme avant. Comprendre ce qui a déclenché l'écart, sans me blâmer, prépare la suite.",
     preuve: 'experts',
     consigneFiche: "Un écart n'est pas une rechute : je jette le paquet, j'appelle, je relis mes raisons.",
     interactif: 'plan-secours',
@@ -268,7 +272,7 @@ export const OUTILS: Outil[] = [
     situations: ['manque', 'irritabilite', 'nervosite', 'concentration', 'sommeil', 'fringales', 'craving'],
     piliers: ['physique'], // signes du manque = pilier physique
     principe:
-      "Irritabilité, nervosité, troubles de la concentration ou du sommeil, fringales : ces signes traduisent le manque de nicotine. Bien dosés, les substituts les font disparaître — et toutes les techniques de cette boîte à outils marchent mieux avec eux.",
+      "Irritabilité, nervosité, troubles de la concentration ou du sommeil, fringales : ces signes traduisent le manque de nicotine. Bien dosés, les substituts les réduisent nettement, et les autres outils marchent mieux avec eux.",
     proposition:
       "Le patch assure un fond stable toute la journée ; une forme orale (gomme, pastille, spray) répond aux pics d'envie. Le bon dosage est celui qui fait disparaître les signes de manque — il s'ajuste, avec un professionnel.",
     preuve: 'demontree',

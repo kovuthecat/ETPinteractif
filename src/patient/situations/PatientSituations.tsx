@@ -28,7 +28,7 @@ import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
 import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
 import { TITRE_MODULE as TITRE_CRAINTES } from '../craintes/textes';
-import { ecrireRythme, lireRythme } from '../respirer/rythme';
+import { lireRythme } from '../respirer/rythme';
 import { BULLES_RESPIRER } from '../respirer/textes';
 import envieStyles from '../envie/envie.module.css';
 import CarteMesRaisons from '../motivations/CarteMesRaisons';
@@ -891,8 +891,8 @@ export default function PatientSituations({
     }
 
     // Respirer (P16/S7) : dans la page (`integre`), hors envie comme pendant une envie — ni voile ni
-    // fenêtre, l'échelle et « Autre chose ? » restent atteignables. Il s'ouvre sur le dernier rythme
-    // choisi et le retient (`respirer/rythme.ts`), avec la bulle de chaque rythme. Sa fin rend « J'ai
+    // fenêtre, l'échelle et « Autre chose ? » restent atteignables. Un seul rythme (P18/S4), la
+    // cohérence cardiaque (`respirer/rythme.ts`), sans bascule, avec sa bulle. Sa fin rend « J'ai
     // terminé » plein, dans le pied du cadre : pas de bouton de fin à lui. `formeApp` (P12/S15) : le
     // cercle ralentit en fin de souffle, et s'immobilise sous « réduire les animations ».
     if (activeOutil && activeOutil.interactif === 'respiration') {
@@ -903,7 +903,6 @@ export default function PatientSituations({
           integre
           formeApp
           rythmeInitial={lireRythme()}
-          onRythme={ecrireRythme}
           bulles={BULLES_RESPIRER}
           onFin={signalerFin}
         />,

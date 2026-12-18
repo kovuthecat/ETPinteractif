@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { controlerTextes } from './controleTextes';
+import { OUTILS, PREUVE_LABELS, type Outil } from './outils';
 
 /**
  * Garde-fou du « 4D » (P11/S9, T2 ; texte validé : `docs/patient/L4-apprendre.md` §C, G1 du
@@ -110,5 +112,77 @@ describe('le texte validé est recopié (L4 §C, en bloc)', () => {
     ]) {
       expect(vague).toContain(attendu);
     }
+  });
+});
+
+/**
+ * Les textes atténués de P18/S4 (planche 10 de `design/maquettes/corrections-revue.html`, colonne
+ * « Proposé », mot pour mot ; `docs/patient/L3-tenir.md`, « Textes atténués (P18) ») : ils disent
+ * moins qu'avant, jamais autre chose. Partagés : la consultation les affiche aussi.
+ */
+describe('les textes atténués (P18/S4, planche 10)', () => {
+  const outil = (id: string): Outil => {
+    const trouve = OUTILS.find((o) => o.id === id);
+    expect(trouve, id).toBeDefined();
+    return trouve!;
+  };
+
+  it('substituts : « les réduisent nettement, et les autres outils marchent mieux avec eux »', () => {
+    expect(outil('outil-substituts').principe).toBe(
+      'Irritabilité, nervosité, troubles de la concentration ou du sommeil, fringales : ces signes traduisent le manque de nicotine. Bien dosés, les substituts les réduisent nettement, et les autres outils marchent mieux avec eux.',
+    );
+  });
+
+  it('SI…ALORS : le principe atténué, et l\'étiquette « Recommandé par les experts en tabacologie »', () => {
+    const si = outil('outil-si-alors');
+    expect(si.principe).toBe(
+      "Pré-programmer une réponse précise pour chaque situation à risque évite d'avoir à décider au moment où l'envie arrive. Cette technique a été étudiée pour l'arrêt du tabac.",
+    );
+    expect(si.preuve).toBe('experts');
+    expect(PREUVE_LABELS[si.preuve!]).toBe('Recommandé par les experts en tabacologie');
+  });
+
+  it('Respirer : l\'accroche, et une consigne à un seul rythme (sans « Autre rythme : 4-7-8 »)', () => {
+    const r = outil('outil-respiration');
+    expect(r.accroche).toBe('Quelques minutes de respiration lente aident à redescendre.');
+    const consigne = 'Inspirez et expirez lentement, 5 secondes chacun, quelques minutes.';
+    expect(r.proposition).toBe(consigne);
+    expect(r.consigneFiche).toBe(consigne);
+    for (const texte of [r.accroche, r.principe, r.proposition, r.consigneFiche]) {
+      expect(texte).not.toMatch(/4-7-8|retenez|jusqu'à 7/i);
+    }
+  });
+
+  it('plan de secours : « Je me débarrasse de ce qui reste », substituts au conditionnel, sans blâme', () => {
+    expect(outil('outil-faux-pas').proposition).toBe(
+      "Préparez, avant le jour J, un plan de secours en 3 gestes : 1. Je me débarrasse de ce qui reste (paquet, briquet). 2. J'appelle quelqu'un — un proche, mon soignant, le 39 89. 3. Je relis mes raisons. Si j'utilise des substituts, je les continue comme avant. Comprendre ce qui a déclenché l'écart, sans me blâmer, prépare la suite.",
+    );
+  });
+
+  it('aucune fiche ne dit plus ce que la preuve ne permet pas', () => {
+    for (const o of OUTILS) {
+      const tout = [o.titre, o.accroche, o.principe, o.proposition, o.consigneFiche].join(' ');
+      for (const interdit of [
+        'font disparaître',
+        'la mieux démontrée',
+        "plus durablement qu'une cigarette",
+        'acheter un paquet',
+        'les 24 heures qui suivent sont décisives',
+      ]) {
+        expect(tout, `${o.id} : « ${interdit} »`).not.toContain(interdit);
+      }
+    }
+  });
+
+  it('Bouger garde son chiffre sourcé : « 20 à 30 minutes »', () => {
+    expect(outil('outil-bouger').principe).toContain('20 à 30 minutes');
+  });
+
+  it('les textes changés passent le contrôle des motifs refusés', () => {
+    const changes = ['outil-substituts', 'outil-si-alors', 'outil-respiration', 'outil-faux-pas'].map((id) => {
+      const o = outil(id);
+      return [o.accroche, o.principe, o.proposition, o.consigneFiche];
+    });
+    expect(controlerTextes(changes)).toEqual([]);
   });
 });
