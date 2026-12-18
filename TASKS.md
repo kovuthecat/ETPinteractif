@@ -36,41 +36,11 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P16 — refonte de l'enveloppe de l'app patient (clos 2026-12-15 · `plans/P16/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P16) ; jugements au téléphone → `docs/patient/VALIDATION.md`
 
-## Plan P17 — « Mes motivations » guidé et « Je dépasse mes craintes » (`plans/P17/index.md`)
-- T-P17-01 — Trois prompts OpenEvidence, craintes et motivations guidées · → plans/P17/S1.md
-- T-P17-02 — Trois requêtes posées, rapports bruts au dépôt · → plans/P17/S1.md
-- T-P17-03 — Doc d'autorité « Je dépasse mes craintes » (G1) · → plans/P17/S2.md
-- T-P17-04 — Doc d'autorité « Mes motivations » guidé et premiers pas (G1) · → plans/P17/S3.md
-- T-P17-05 — Maquette des deux modules, carte « Mes raisons », premiers pas · → plans/P17/S4.md
-- T-P17-06 — Motivations : essentielles et précisions, ancienne forme relue · → plans/P17/S5.md
-- T-P17-07 — Motivations en parcours guidé, carte « Mes raisons » · → plans/P17/S5.md
-- T-P17-08 — Craintes : contenu validé et données sur l'appareil · → plans/P17/S6.md
-- T-P17-09 — Module « Je dépasse mes craintes », écrans · → plans/P17/S6.md
-- T-P17-10 — Motivations et craintes parmi les premiers pas · → plans/P17/S7.md
-- T-P17-11 — Carte « Mes raisons » à l'envie, entrées dans Outils · → plans/P17/S7.md
-- T-P17-12 — Passe d'ensemble · → plans/P17/S8.md
-- T-P17-13 — Documents à jour, jugements consignés · → plans/P17/S8.md
+## Plan P17 — « Mes motivations » guidé et « Je dépasse mes craintes » (clos 2026-12-15 · `plans/P17/index.md`)
+- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P17) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc « P17 »
 
-## Plan P18 — corrections de la revue critique de l'app patient (`plans/P18/index.md`)
-- T-P18-01 — 4e réponse « Je n'y suis pas encore », question tous les quatorze jours · → plans/P18/S1.md
-- T-P18-02 — Écrans de « Je n'y suis pas encore », présentation, 3114 · → plans/P18/S1.md
-- T-P18-03 — Aujourd'hui : compte à rebours en tête, un pas à la fois · → plans/P18/S2.md
-- T-P18-04 — Mon parcours aux titres exacts, un seul nom pour le carnet · → plans/P18/S2.md
-- T-P18-05 — « Qu'est-ce qui se passe ? » en un toucher, libellés patient · → plans/P18/S3.md
-- T-P18-06 — Rangement retouché, « Tous les outils », « Si j'ai un écart » · → plans/P18/S3.md
-- T-P18-07 — Barre cachée pendant l'envie, retour à l'exercice · → plans/P18/S3.md
-- T-P18-08 — Cinq textes atténués, un seul rythme de respiration · → plans/P18/S4.md
-- T-P18-09 — 4D sans compte à rebours, un geste par D · → plans/P18/S4.md
-- T-P18-10 — « J'ai terminé » compté après un geste · → plans/P18/S4.md
-- T-P18-11 — Fin d'envie : onze cases, noter la cigarette, plan de secours · → plans/P18/S5.md
-- T-P18-12 — Carnet à sept moments · → plans/P18/S5.md
-- T-P18-13 — Surfer, Bouger guidé, outils en plein écran · → plans/P18/S6.md
-- T-P18-14 — Listes à cocher et SI…ALORS · → plans/P18/S6.md
-- T-P18-15 — Tirelire réelle, consignes des jeux, forme rapide des substituts · → plans/P18/S6.md
-- T-P18-16 — Mes motivations : « Suivant » visible · → plans/P18/S7.md
-- T-P18-17 — Je dépasse mes craintes s'ouvre sur la liste · → plans/P18/S7.md
-- T-P18-18 — Passe d'ensemble · → plans/P18/S8.md
-- T-P18-19 — Documents à jour, jugements consignés · → plans/P18/S8.md
+## Plan P18 — corrections de la revue critique de l’app patient (clos 2026-12-18 · `plans/P18/index.md`)
+- Relu, 0 bloquant (celui de S6 levé par un correctif) ; backlog et N1 à faire → `docs/backlog-revues.md` (section P18) ; jugements au téléphone → `docs/patient/VALIDATION.md`, blocs P18
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
