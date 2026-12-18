@@ -275,6 +275,22 @@
   justify-content: center;
 }
 
+/* --- Forme de l'app (P18/S4) : « Pause » et « Terminer l'exercice » côte à côte ; les gestes d'un D
+   (« Détourner l'attention » : Jouer, Regarder) en boutons sous sa phrase. --- */
+
+.actionsApp {
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
 /* --- Contenu de la fiche « Ma carte anti-envie » (cf. plans/extensions-tabac/X2.md) --- */
 
 .ficheDList {

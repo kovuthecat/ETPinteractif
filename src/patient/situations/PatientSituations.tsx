@@ -655,8 +655,10 @@ export default function PatientSituations({
         : maintenant.length === 0
           ? (prochaineFois[0] ?? null)
           : null;
+    // Un outil ouvert depuis un autre (P18/S4 : les gestes des 4D — Respirer, Jouer, Regarder) peut ne
+    // pas être de la phrase : on le prend alors dans tous les outils, plutôt que de retomber sur la liste.
     const activeOutil = activeOutilId
-      ? (outilsAdaptes.find((o) => o.id === activeOutilId) ?? null)
+      ? (outilsAdaptes.find((o) => o.id === activeOutilId) ?? OUTILS.find((o) => o.id === activeOutilId) ?? null)
       : null;
     const ActiveOutilComponent = activeOutil?.interactif
       ? OUTILS_INTERACTIFS[activeOutil.interactif]
@@ -910,10 +912,15 @@ export default function PatientSituations({
     }
 
     // Le « 4D » (P11/S9, planche 2-A) : câblage direct, dans sa forme de l'app — l'exercice démarre
-    // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ).
+    // à l'ouverture (« Démarrer » sur la carte de la situation est le seul départ). Un geste par D
+    // (P18/S4) : l'outil qu'il ouvre s'empile sur les 4D (« ‹ » y ramène), pendant une envie comme hors
+    // envie ; les 4D ne comptent pas pour autant.
 
     if (activeOutil && activeOutil.interactif === 'vague4d') {
-      return cadreOutil(activeOutil, <VagueCraving onBack={fermer} formeApp onFin={signalerFin} />);
+      return cadreOutil(
+        activeOutil,
+        <VagueCraving onBack={fermer} formeApp onFin={signalerFin} onOuvrirOutil={ouvrirOutil} />,
+      );
     }
 
     // « Jouer » (P13/S6) : réservé à l'app, absent du registre partagé — câblé ici. Le jeu ouvert est

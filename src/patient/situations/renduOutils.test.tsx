@@ -9,7 +9,7 @@
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OUTILS, selectionnerOutilsPertinents } from '../../content/tabac/outils';
 import { CLE_FAVORIS } from '../favoris/favoris';
 import { effacerDonneesPatient } from '../lib/storage';
@@ -67,6 +67,64 @@ import {
 } from '../outils/tempsOutils';
 import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
+
+// Banc d'essai des clics (P18/S4 ; même principe que `RespirationGuidee.test.tsx`) : aucun navigateur
+// ici. Tant que `harnais` est nul, les crochets sont ceux de React (tous les rendus en chaîne de ce
+// fichier n'y voient rien) ; sinon `monter` rejoue un composant comme une fonction, avec un état gardé
+// d'un rendu à l'autre, pour appeler les gestionnaires de l'arbre rendu. Les effets ne tournent pas.
+interface Harnais {
+  useState: (initial: unknown) => [unknown, (valeur: unknown) => void];
+  useRef: (initial: unknown) => { current: unknown };
+}
+let harnais: Harnais | null = null;
+vi.mock('react', async (importOriginal) => {
+  const reel = await importOriginal<typeof import('react')>();
+  return {
+    ...reel,
+    useState: (initial: unknown) => (harnais ? harnais.useState(initial) : (reel.useState as (i: unknown) => unknown)(initial)),
+    useRef: (initial: unknown) => (harnais ? harnais.useRef(initial) : (reel.useRef as (i: unknown) => unknown)(initial)),
+    useEffect: (...args: Parameters<typeof reel.useEffect>) => (harnais ? undefined : reel.useEffect(...args)),
+  };
+});
+
+/** Monte `Composant(props)` hors de React : chaque appel du résultat rend l'arbre, état gardé. */
+function monter<P>(Composant: (props: P) => unknown, props: P): () => unknown {
+  const casiers = new Map<number, unknown>();
+  let rang = 0;
+  const banc: Harnais = {
+    useState: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, typeof initial === 'function' ? (initial as () => unknown)() : initial);
+      return [
+        casiers.get(k),
+        (valeur) => {
+          casiers.set(k, typeof valeur === 'function' ? (valeur as (v: unknown) => unknown)(casiers.get(k)) : valeur);
+        },
+      ];
+    },
+    useRef: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, { current: initial });
+      return casiers.get(k) as { current: unknown };
+    },
+  };
+  return () => {
+    rang = 0;
+    harnais = banc;
+    try {
+      return Composant(props);
+    } finally {
+      harnais = null;
+    }
+  };
+}
+
+/** Le bouton de l'arbre dont le texte contient `nom` (échoue s'il manque). */
+function boutonNomme(arbre: unknown, nom: string): ElementReact {
+  const trouve = elements(arbre).find((e) => e.type === 'button' && texteElement(e).includes(nom));
+  expect(trouve, `bouton « ${nom} » introuvable`).toBeDefined();
+  return trouve!;
+}
 
 const rien = () => {};
 
@@ -319,8 +377,6 @@ describe('le « 4D » dans l\'app (planche 2-A)', () => {
     expect(html).toContain('data-vague="app"');
     expect(html).toContain('data-vague="exercice"');
     expect(t).toContain('Laissez passer la vague');
-    expect(t).toContain('3:00');
-    expect(t).toContain("L'exercice dure 3 minutes.");
     for (const absent of ['Une envie arrive ?', "J'ai une envie de fumer", 'Retour aux outils', 'Préparer ma carte']) {
       expect(t).not.toContain(absent);
     }
@@ -341,6 +397,107 @@ describe('le « 4D » dans l\'app (planche 2-A)', () => {
 
   it('aucune durée d\'envie à l\'écran (texte validé, L4 §C)', () => {
     expect(t).not.toMatch(/3 à 5|2 à 3|redescend toujours|La vague est passée/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S4 · T2 — 4D : le temps passé, un geste par D (planches 9 et 10)
+// ---------------------------------------------------------------------------------------
+
+describe('le « 4D » dans l\'app : le temps passé, un geste par D (P18/S4, T2)', () => {
+  const app = (plus: { onOuvrirOutil?: (id: string) => void; onFin?: () => void } = {}) =>
+    monter(VagueCraving, { onBack: rien, formeApp: true, ...plus });
+
+  it('aucun compte à rebours ni durée : le minuteur dit le temps passé, « 0:00 passées » à l\'ouverture', () => {
+    for (const envie of [false, true]) {
+      const h = ecran({ situation: SITUATION.id, outil: VAGUE.id, envie });
+      // Le corps de l'outil seul (pendant une envie, « Autre chose ? » nomme d'autres exercices).
+      const t = texte(h.slice(h.indexOf('data-vague="app"'), h.indexOf('data-vague="annonce"')));
+      expect(t, `envie=${envie}`).toContain('0:00 passées');
+      expect(t).not.toContain('3:00');
+      expect(t).not.toMatch(/\d+\s*min|minutes?\b|dure\b/i);
+    }
+  });
+
+  it('la courbe reste, sans repère de temps : ni point qui avance, ni tracé partiel', () => {
+    const html = renderToStaticMarkup(createElement(VagueCraving, { onBack: rien, formeApp: true }));
+    const courbe = html.slice(html.indexOf('data-vague="courbe"'), html.indexOf('</svg>', html.indexOf('data-vague="courbe"')));
+    expect(courbe).toContain('<path');
+    expect(courbe.match(/<path/g)).toHaveLength(1);
+    expect(courbe).not.toContain('<circle');
+  });
+
+  it('l\'exercice se termine quand on veut : « Terminer l\'exercice » mène à la fin (que l\'effet sur la phase signale, `onFin`)', () => {
+    const rendu = app();
+    const avant = rendu();
+    expect(texteElement(avant)).toContain('passées');
+    boutonNomme(avant, "Terminer l'exercice").props.onClick?.();
+    const apres = rendu();
+    expect(texteElement(apres)).toContain("Fin de l'exercice.");
+    expect(texteElement(apres)).toContain('Recommencer');
+    expect(texteElement(apres)).not.toContain('passées');
+    expect(elements(apres).some((e) => e.props['data-vague'] === 'fin')).toBe(true);
+    // « Recommencer » repart de zéro (minuteurs du navigateur neutres : aucun ne tourne ici).
+    const fenetreAvant = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = { setInterval: () => 1, clearInterval: () => {} };
+    try {
+      boutonNomme(apres, 'Recommencer').props.onClick?.();
+    } finally {
+      (globalThis as { window?: unknown }).window = fenetreAvant;
+    }
+    expect(texteElement(rendu())).toContain('0:00 passées');
+  });
+
+  it('« Se détendre » lance Respirer : l\'ouverture de `outil-respiration` est appelée, sans carte à lire', () => {
+    const ouverts: string[] = [];
+    const rendu = app({ onOuvrirOutil: (id) => ouverts.push(id) });
+    boutonNomme(rendu(), 'Se détendre').props.onClick?.();
+    expect(ouverts).toEqual(['outil-respiration']);
+    expect(elements(rendu()).some((e) => e.props['data-vague'] === 'carte-d')).toBe(false);
+  });
+
+  it('« Détourner l\'attention » propose Jouer ou Regarder : chacun ouvre son outil', () => {
+    const ouverts: string[] = [];
+    const rendu = app({ onOuvrirOutil: (id) => ouverts.push(id) });
+    boutonNomme(rendu(), "Détourner l'attention").props.onClick?.();
+    const carte = rendu();
+    expect(texteElement(carte)).toContain('Occupez vos mains ou votre tête quelques minutes');
+    boutonNomme(carte, 'Jouer').props.onClick?.();
+    boutonNomme(carte, 'Regarder').props.onClick?.();
+    expect(ouverts).toEqual(['outil-jouer', 'outil-regarder']);
+  });
+
+  it('« D\'eau » dit le verre à boire ; « Différer » garde sa phrase', () => {
+    const rendu = app({ onOuvrirOutil: rien });
+    boutonNomme(rendu(), "D'eau").props.onClick?.();
+    expect(texteElement(rendu())).toContain("Buvez un grand verre d'eau, lentement.");
+    boutonNomme(rendu(), 'Différer').props.onClick?.();
+    expect(texteElement(rendu())).toContain('Attendez encore un peu : une envie monte, puis finit par redescendre.');
+  });
+
+  it('sans l\'ouverture d\'outils (rappel absent), chaque D garde sa carte d\'avant', () => {
+    const rendu = app();
+    boutonNomme(rendu(), 'Se détendre').props.onClick?.();
+    expect(elements(rendu()).some((e) => e.props['data-vague'] === 'respiration')).toBe(true);
+    boutonNomme(rendu(), "Détourner l'attention").props.onClick?.();
+    expect(elements(rendu()).some((e) => e.type === 'button' && texteElement(e) === 'Jouer')).toBe(false);
+  });
+
+  it('l\'écran de l\'app passe l\'ouverture d\'outils aux 4D, et un outil ouvert d\'eux s\'affiche même hors de la phrase', () => {
+    expect(sourceSituations).toMatch(/<VagueCraving onBack=\{fermer\} formeApp onFin=\{signalerFin\} onOuvrirOutil=\{ouvrirOutil\} \/>/);
+    // Respirer n'est pas un outil des moments d'habitude : ouvert depuis les 4D sur cette phrase, il s'affiche.
+    const respirer = OUTILS.find((o) => o.id === 'outil-respiration')!;
+    expect(rangerPourSituations(OUTILS, [SITUATIONS.find((s) => s.id === 'cafe')!]).maintenant.map((o) => o.id)).not.toContain(respirer.id);
+    const h = ecran({ situation: 'cafe', outil: respirer.id });
+    expect(h).toMatch(classe('cadreOutil'));
+    expect(h).toContain(`>${respirer.titre}</h1>`);
+  });
+
+  it('la consultation ne change pas : ni temps passé, ni « Terminer l\'exercice », le décompte d\'avant', () => {
+    const html = renderToStaticMarkup(createElement(VagueCraving, { onBack: rien }));
+    expect(texte(html)).toContain("L'exercice dure 3 minutes.");
+    expect(texte(html)).not.toContain('passées');
+    expect(texte(html)).not.toContain("Terminer l'exercice");
   });
 });
 

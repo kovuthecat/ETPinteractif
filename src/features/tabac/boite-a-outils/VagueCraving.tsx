@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import FicheOverlay from '../../../components/FicheOverlay';
 import styles from './VagueCraving.module.css';
 
@@ -38,6 +38,22 @@ const D_INFO: Record<DKey, { titre: string; corps: string; couleur: string; coul
     couleurSoft: 'oklch(55% 0.10 200 / .16)',
   },
 };
+
+/**
+ * Forme de l'app (P18/S4, planche 9 de `design/maquettes/corrections-revue.html`) : chaque D mène à un
+ * geste. « Se détendre » lance Respirer, « Détourner l'attention » propose Jouer ou Regarder, « D'eau »
+ * dit le verre à boire ; « Différer » garde sa phrase. Les outils s'ouvrent par `onOuvrirOutil`.
+ */
+const CORPS_EAU_APP = "Buvez un grand verre d'eau, lentement.";
+const OUTIL_RESPIRER = 'outil-respiration';
+// à revalider (Thibault) : libellés des deux gestes de « Détourner l'attention » (titres des outils).
+const GESTES_DETOURNER: ReadonlyArray<{ id: string; libelle: string }> = [
+  { id: 'outil-jouer', libelle: 'Jouer' },
+  { id: 'outil-regarder', libelle: 'Regarder' },
+];
+// à revalider (Thibault) : le bouton qui termine l'exercice quand on veut, et le temps passé.
+const TERMINER_EXERCICE = "Terminer l'exercice";
+const PASSEES = 'passées';
 
 // Consignes raccourcies pour la carte imprimée (une ligne) — distinctes du corps affiché à
 // l'écran dans D_INFO. Textes de l'écran et de la carte : validés en bloc à la G1 du 2026-12-12
@@ -138,10 +154,16 @@ interface VagueCravingProps {
    */
   formeApp?: boolean;
   /**
-   * Fin du décompte (P16/S2) : appelé une fois chaque fois que l'exercice arrive au bout — l'app y
-   * fait passer « J'ai terminé » au plein. Absent (consultation) : rien ne change.
+   * Fin de l'exercice (P16/S2) : appelé une fois chaque fois que l'exercice arrive au bout — l'app y
+   * fait passer « J'ai terminé » au plein. Dans l'app, depuis P18/S4, l'exercice se termine quand on
+   * veut (« Terminer l'exercice ») : c'est là qu'il est appelé. Absent (consultation) : rien ne change.
    */
   onFin?: () => void;
+  /**
+   * Ouvre un autre outil de l'app (P18/S4, forme de l'app seulement) : « Se détendre » lance Respirer,
+   * « Détourner l'attention » propose Jouer ou Regarder. Absent : chaque D garde sa carte d'avant.
+   */
+  onOuvrirOutil?: (id: string) => void;
 }
 
 /**
@@ -150,9 +172,12 @@ interface VagueCravingProps {
  * minuteur d'exercice, 4D, animation de respiration, fiche « Ma carte anti-envie ».
  * Textes : L4 §C (G1 du 2026-12-12), le même dans l'app et en consultation.
  */
-export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueCravingProps) {
+export default function VagueCraving({ onBack, formeApp = false, onFin, onOuvrirOutil }: VagueCravingProps) {
   const [phase, setPhase] = useState<Phase>(formeApp ? 'active' : 'idle');
   const [timeLeft, setTimeLeft] = useState(DUREE_EXERCICE);
+  // Forme de l'app (P18/S4) : le temps passé, qui monte sans fin — jamais un compte à rebours, qui se
+  // lirait comme la durée de l'envie.
+  const [ecoule, setEcoule] = useState(0);
   // Un seul D actif à la fois : l'activer superpose son contenu sur la vague ;
   // le désactiver (reclic) revient à « aucun D actif » et laisse la vague dégagée.
   const [activeD, setActiveD] = useState<DKey | null>(null);
@@ -189,6 +214,11 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
 
   function scheduleTick() {
     intervalRef.current = window.setInterval(() => {
+      // Forme de l'app : le temps passé monte ; l'exercice ne s'arrête pas de lui-même.
+      if (formeApp) {
+        setEcoule((s) => s + 1);
+        return;
+      }
       setTimeLeft((t) => {
         const next = t - 1;
         if (next <= 0) {
@@ -207,8 +237,20 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
     setPhase('active');
     setPaused(false);
     setTimeLeft(DUREE_EXERCICE);
+    setEcoule(0);
     setActiveD(null);
     scheduleTick();
+  }
+
+  /** Forme de l'app : l'exercice se termine quand on veut (P18/S4). */
+  function terminer() {
+    if (intervalRef.current !== null) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setPaused(false);
+    setActiveD(null);
+    setPhase('done');
   }
 
   function pause() {
@@ -305,21 +347,25 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
       : activeD
         ? 'Touchez à nouveau le D actif pour revenir à la vague'
         : "Touchez un D pour agir — il aide à tenir pendant le pic de l'envie";
+    // « Se détendre » lance Respirer quand l'app sait l'ouvrir (P18/S4) ; sinon, sa carte d'avant.
+    const toucherD = (id: DKey) => {
+      if (id === 'detendre' && onOuvrirOutil) onOuvrirOutil(OUTIL_RESPIRER);
+      else selectD(id);
+    };
     return (
       <div className={styles.module} data-vague="app">
         {phase === 'active' && (
           <div data-vague="exercice">
             <h2 data-vague="titre">Laissez passer la vague</h2>
+            {/* La courbe entière, sans repère de temps (P18/S4) : ni point qui avance, ni graduation. */}
             <div data-vague="courbe">
               <svg viewBox="0 0 580 130" preserveAspectRatio="xMidYMid meet" className={styles.svg} aria-hidden="true">
-                <path d={WAVE_BG_PATH} className={styles.waveBg} />
-                <path d={wavePath} className={styles.waveProgress} />
-                <circle cx={dot.x} cy={dot.y} r={13} className={styles.markerHalo} />
-                <circle cx={dot.x} cy={dot.y} r={7} className={styles.marker} />
+                <path d={WAVE_BG_PATH} className={styles.waveProgress} />
               </svg>
             </div>
-            <p data-vague="decompte">{formatClock(timeLeft)}</p>
-            <p data-vague="duree">L'exercice dure 3 minutes.</p>
+            <p data-vague="decompte">
+              {formatClock(ecoule)} {PASSEES}
+            </p>
 
             <div data-vague="grille">
               {D_ORDER.map((id) => {
@@ -331,7 +377,7 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
                     type="button"
                     data-vague="d"
                     style={dStyle}
-                    onClick={() => selectD(id)}
+                    onClick={() => toucherD(id)}
                     aria-pressed={activeD === id}
                   >
                     {info.titre}
@@ -347,7 +393,22 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
                 return (
                   <div data-vague="carte-d" style={carteStyle} role="status">
                     <p data-vague="carte-d-titre">{info.titre}</p>
-                    <p>{info.corps}</p>
+                    <p>{activeD === 'eau' ? CORPS_EAU_APP : info.corps}</p>
+                    {activeD === 'detourner' && onOuvrirOutil && (
+                      <div className={styles.gestes} data-vague="gestes">
+                        {GESTES_DETOURNER.map((geste) => (
+                          <button
+                            key={geste.id}
+                            type="button"
+                            className="btn btn--ghost"
+                            onClick={() => onOuvrirOutil(geste.id)}
+                          >
+                            {geste.libelle}
+                            <ChevronRight size={18} aria-hidden="true" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {activeD === 'detendre' && (
                       <div className={styles.respiration} data-vague="respiration">
                         <svg viewBox="0 0 120 120" className={styles.respirationSvg} aria-hidden="true">
@@ -362,7 +423,7 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
               })()}
 
             <p data-vague="indication">{indication}</p>
-            <div className={styles.ficheButtonRow}>
+            <div className={`${styles.ficheButtonRow} ${styles.actionsApp}`}>
               {paused ? (
                 <button type="button" className="btn btn--primary" onClick={reprendre}>
                   Reprendre
@@ -372,6 +433,9 @@ export default function VagueCraving({ onBack, formeApp = false, onFin }: VagueC
                   Pause
                 </button>
               )}
+              <button type="button" className="btn btn--ghost" onClick={terminer}>
+                {TERMINER_EXERCICE}
+              </button>
             </div>
           </div>
         )}
