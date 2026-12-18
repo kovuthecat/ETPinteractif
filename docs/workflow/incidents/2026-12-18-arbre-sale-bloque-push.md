@@ -24,4 +24,5 @@ Moteur (sortie) : `question — arbre non commité : impossible de pousser sans 
 
 ## Sur place
 
-Committé par l'utilisateur : `chore: journal des modèles` (afd8bfa). Snapshot restauré (`git checkout --`), relance du moteur : push OK, relecture de S4 et S7 lancée.
+Première occurrence (après S4) : journal committé par l'utilisateur (`afd8bfa`), snapshot restauré (`git checkout --`), relance OK.
+Deuxième occurrence (après S5) : seul le snapshot est modifié, fins de ligne seules ; restauré (`git checkout --`), relance OK. Le journal ne bouge pas cette fois.
