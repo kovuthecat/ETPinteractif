@@ -301,7 +301,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
         type: 'paragraphe',
         // à revalider (Thibault)
         texte:
-          'Pour diminuer, on peut le faire progressivement ou d’un coup : les deux se font. Si l’envie de fumer, l’irritabilité ou le mauvais sommeil reviennent après une baisse, revenir à l’étape précédente n’est pas un échec.',
+          'Pour arrêter les substituts, mieux vaut baisser peu à peu que d’un coup : arrêter d’un coup expose à plus de risque de reprendre la cigarette. Si l’envie de fumer, l’irritabilité ou le mauvais sommeil reviennent après une baisse, revenir à l’étape précédente n’est pas un échec.',
       },
       {
         type: 'paragraphe',
@@ -340,7 +340,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
   {
     id: 'idees-fausses',
     titre: 'Idées fausses',
-    accroche: 'Trois idées répandues, et ce que disent les sources.',
+    accroche: 'Cinq idées répandues, et ce que disent les sources.',
     corps: IDEES_FAUSSES.flatMap((i): Bloc[] => [
       { type: 'paragraphe', texte: `« ${i.idee} »` },
       { type: 'paragraphe', texte: i.fait },

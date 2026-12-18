@@ -121,6 +121,12 @@ describe('modulation : autres exports', () => {
     ]);
   });
 
+  it('l’accroche des idées fausses annonce le bon nombre', () => {
+    const mots = ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit'];
+    const section = SECTIONS_PROTOCOLE.find((s) => s.id === 'idees-fausses')!;
+    expect(section.accroche.startsWith(`${mots[IDEES_FAUSSES.length]} idées`)).toBe(true);
+  });
+
   it('situations de renvoi, signes d’urgence et idées fausses sont renseignés', () => {
     expect(SITUATIONS_RENVOI.length).toBe(6);
     expect(SIGNES_URGENCE.urgence.items.length).toBeGreaterThan(0);
