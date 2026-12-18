@@ -433,6 +433,24 @@ export function lirePreremplissagePrix(): PreremplissagePrix | undefined {
   return preremplissageDepuisTirelire(readJSON<unknown>(CLE_TIRELIRE_PARAMS, null));
 }
 
+/**
+ * Ce que la tirelire sait de l'objectif (P18/S6, planche 9) : la date d'arrêt de qui a arrêté (elle compte
+ * la somme déjà gardée depuis ce jour), ou, pour qui n'a pas arrêté, que son calcul est une hypothèse
+ * (« si vous arrêtiez »). La tirelire lit ces deux repères dans ses `valeursDepart` : ni elle ni l'objectif
+ * n'écrivent rien pour cela, et `src/features/` n'importe rien de `src/patient/`. Même forme que
+ * `ValeursDepartTirelire` (`depuisLe`, `siArret`). Pas d'objectif → aucun repère.
+ */
+export interface ReperesTirelire {
+  depuisLe?: Jour;
+  siArret?: boolean;
+}
+
+export function reperesTirelire(etat: EtatObjectif): ReperesTirelire {
+  if (etat.objectif === null) return {};
+  if (etat.objectif === 'arrete') return estJour(etat.dateArret) ? { depuisLe: etat.dateArret } : {};
+  return { siArret: true };
+}
+
 /** « Suivre mes cigarettes jusqu'à la date » (je prépare) : activé ou non, par la personne. */
 export function activerSuiviHebdo(etat: EtatObjectif, actif: boolean): EtatObjectif {
   return { ...etat, suiviHebdo: actif };

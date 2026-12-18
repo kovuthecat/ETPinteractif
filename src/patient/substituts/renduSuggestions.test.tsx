@@ -17,6 +17,7 @@ import { CLE_OBJECTIF, OBJECTIF_VIDE, changerObjectif } from '../objectif/object
 import sourceProfil from '../profil/MonProfil.tsx?raw';
 import { CLE_REPONSES } from '../tests/reponses';
 import PatientSubstituts, { TITRE_POUR_VOUS } from './PatientSubstituts';
+import { LIGNE_FORME_RAPIDE } from './formeRapide';
 import sourceComprendre from './PatientSubstituts.tsx?raw';
 
 const rien = () => {};
@@ -210,6 +211,35 @@ describe('aucune phrase d\'explication sur les trois écrans touchés (L4-appren
       'Recommandé pour vous',
     ]) {
       expect(fautive).toMatch(INTERDITES);
+    }
+  });
+});
+
+describe('la forme rapide, en pleine envie (P18/S6, planche 9)', () => {
+  it('le texte est celui validé sur la maquette, sans aucun chiffre de dose', () => {
+    expect(LIGNE_FORME_RAPIDE).toBe(
+      "Si un professionnel vous a conseillé une forme rapide (gomme, pastille, spray), c'est le moment de la prendre.",
+    );
+    expect(LIGNE_FORME_RAPIDE).not.toMatch(/\d/);
+    expect(LIGNE_FORME_RAPIDE).not.toMatch(/\b(mg|dose|dosage|heure|minute)s?\b/i);
+  });
+
+  it('la liste « Mes substituts » la dit en pleine envie, avant la phrase de cadrage', () => {
+    const t = texte(sommaire({ liste: 'substituts', enEnvie: true }));
+    expect(t).toContain(LIGNE_FORME_RAPIDE);
+    expect(t.indexOf(LIGNE_FORME_RAPIDE)).toBeLessThan(t.indexOf('Choisissez le substitut'));
+    expect(t.indexOf('Mes substituts')).toBeLessThan(t.indexOf(LIGNE_FORME_RAPIDE));
+  });
+
+  it('hors envie, et sur les autres écrans, l\'écran est exactement celui d\'avant', () => {
+    const sans = sommaire({ liste: 'substituts' });
+    expect(texte(sans)).not.toContain(LIGNE_FORME_RAPIDE);
+    expect(sommaire({ liste: 'substituts', enEnvie: false })).toBe(sans);
+    // La ligne retirée du rendu en envie, il reste l'écran d'avant, octet pour octet.
+    const avec = sommaire({ liste: 'substituts', enEnvie: true });
+    expect(avec.replace(/<p class="[^"]*" data-substituts="forme-rapide">[\s\S]*?<\/p>/, '')).toBe(sans);
+    for (const props of [{}, { liste: 'protocole' as const }, { liste: 'fiches' as const }]) {
+      expect(texte(sommaire({ ...props, enEnvie: true })), JSON.stringify(props)).not.toContain(LIGNE_FORME_RAPIDE);
     }
   });
 });

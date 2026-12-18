@@ -17,6 +17,7 @@ import {
   noterRevueMontree,
   noterSilence,
   OBJECTIFS,
+  reperesTirelire,
   type EtatObjectif,
   type Objectif,
 } from './objectif';
@@ -396,5 +397,34 @@ describe("« Je n'y suis pas encore » : écrite, puis relue du disque (P18/S1)"
     expect(lireObjectif().objectif).toBeNull();
     globalThis.localStorage.setItem(CLE_OBJECTIF, JSON.stringify({ objectif: 'reflexion', revueLe: 'hier' }));
     expect(lireObjectif()).toEqual({ ...OBJECTIF_VIDE, objectif: 'reflexion' });
+  });
+});
+
+describe('ce que la tirelire sait de l\'objectif (P18/S6, planche 9)', () => {
+  const vide = (): EtatObjectif => ({ ...OBJECTIF_VIDE, journeesSansTabac: [], silences: {} });
+
+  it('j\'ai arrêté : la date d\'arrêt arrive à la tirelire, et rien d\'autre', () => {
+    const e = changerObjectif(vide(), 'arrete', '2026-12-18', { dateArret: '2026-12-02' });
+    expect(reperesTirelire(e)).toEqual({ depuisLe: '2026-12-02' });
+  });
+
+  it('j\'ai arrêté sans date lisible : aucun repère (pas de somme passée inventée)', () => {
+    expect(reperesTirelire({ ...vide(), objectif: 'arrete' })).toEqual({});
+    expect(reperesTirelire({ ...vide(), objectif: 'arrete', dateArret: 'hier' })).toEqual({});
+  });
+
+  it('je diminue, je prépare, je n\'y suis pas encore : le calcul se lit « si vous arrêtiez », sans date', () => {
+    for (const objectif of ['diminue', 'prepare', 'reflexion'] as const) {
+      // Même avec une date d'arrêt gardée d'un ancien choix : elle ne compte pas tant qu'on n'a pas arrêté.
+      const e: EtatObjectif = { ...vide(), objectif, dateArret: '2026-12-02' };
+      expect(reperesTirelire(e), objectif).toEqual({ siArret: true });
+    }
+  });
+
+  it('pas d\'objectif : aucun repère ; et la fonction n\'écrit rien', () => {
+    const fake = installer();
+    expect(reperesTirelire(vide())).toEqual({});
+    expect(reperesTirelire({ ...vide(), objectif: 'arrete', dateArret: '2026-12-02' })).toEqual({ depuisLe: '2026-12-02' });
+    expect(fake.length).toBe(0);
   });
 });

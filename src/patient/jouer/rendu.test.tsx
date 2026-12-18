@@ -176,13 +176,39 @@ describe('« Jouer » rendu : l\'écran de choix, ou la partie du jeu ouvert', (
     expect(html).toContain('GRILLE-FACTICE');
     expect(html).not.toContain('data-jouer="choix"');
     expect(html).not.toMatch(/Retour|terminé|Quitter|Fermer/);
-    // Au départ : ni fin, ni phrase des trois minutes.
-    expect(texte(html)).toBe('GRILLE-FACTICE');
+    // Au départ : la consigne du jeu (P18/S6), puis la grille ; ni fin, ni phrase des trois minutes.
+    expect(texte(html)).toBe('Ligne relier GRILLE-FACTICE');
   });
 
   it('un jeu demandé mais pas disponible : on reste sur l\'écran de choix', () => {
     const html = renderToStaticMarkup(createElement(Jouer, { jeu: 'tuiles', onJeu: rien, jeux }));
     expect(html).toContain('data-jouer="choix"');
+  });
+
+  // P18/S6 (planche 9) : un jeu s'ouvrait sans dire quoi faire ; la consigne est la ligne de l'écran de choix.
+  it('chaque jeu rend sa consigne en tête, avant sa grille : la ligne de l\'écran de choix', () => {
+    const consignes = [
+      TEXTES['ligne-miroir'],
+      TEXTES['ligne-relier'],
+      TEXTES['ligne-tuiles'],
+      TEXTES['ligne-emboiter'],
+    ];
+    expect(JEUX.map((j) => j.ligne)).toEqual(consignes);
+    expect(jeuxDisponibles().length).toBeGreaterThan(0);
+    for (const jeu of jeuxDisponibles()) {
+      const html = renderToStaticMarkup(createElement(Jouer, { jeu: jeu.id, onJeu: rien }));
+      expect(texte(html), jeu.id).toContain(jeu.ligne);
+      expect(html, jeu.id).toContain('data-jouer="consigne"');
+      // En tête : la consigne vient avant la zone de jeu.
+      expect(html.indexOf('data-jouer="consigne"'), jeu.id).toBeLessThan(html.indexOf('_zoneJeu_'));
+      // Un seul jeu à l'écran, une seule consigne : celle de ce jeu, pas celle d'un autre.
+      for (const autre of JEUX) if (autre.id !== jeu.id) expect(texte(html), `${jeu.id}/${autre.id}`).not.toContain(autre.ligne);
+    }
+  });
+
+  it('l\'écran de choix n\'a pas de consigne en plus (elle est dans chaque ligne de jeu)', () => {
+    const html = renderToStaticMarkup(createElement(Jouer, { jeu: null, onJeu: rien }));
+    expect(html).not.toContain('data-jouer="consigne"');
   });
 
   it('les jeux de la vraie liste qui sont disponibles s\'ouvrent', () => {
@@ -201,7 +227,7 @@ describe('la fin d\'une grille (planche 6-A) et « Une autre grille »', () => {
     expect(fini).toContain('GRILLE-FACTICE');
     expect(fini.indexOf('GRILLE-FACTICE')).toBeLessThan(fini.indexOf(TEXTES['autre-grille']));
     expect(fini).toMatch(new RegExp(`<button type="button" class="btn _boutonContour_[0-9a-f]+ _autreGrille_[0-9a-f]+">${TEXTES['autre-grille']}</button>`));
-    expect(texte(fini)).toBe(`GRILLE-FACTICE ${TEXTES['autre-grille']}`);
+    expect(texte(fini)).toBe(`Ligne relier GRILLE-FACTICE ${TEXTES['autre-grille']}`);
   });
 
   it('le jeu reçoit le `surFin` du cadre ; signaler la fin passe à l\'écran de fin, sans rien changer d\'autre', () => {

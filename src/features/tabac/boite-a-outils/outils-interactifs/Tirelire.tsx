@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, Minus, Plus } from 'lucide-react';
 import type { OutilInteractifProps } from './types';
-import { calculerEconomies, normaliserCigsParPaquet, parseEntree } from './tirelireCalcul';
+import {
+  calculerEconomies,
+  dateEnToutesLettres,
+  economiesDepuis,
+  jourLocal,
+  normaliserCigsParPaquet,
+  parseEntree,
+} from './tirelireCalcul';
 import styles from './Tirelire.module.css';
 
 /**
@@ -154,11 +161,23 @@ export interface ValeursDepartTirelire {
   cigsParJour?: number;
   prixPaquet?: number;
   cigsParPaquet?: number;
+  /**
+   * Qui a arrêté : le jour de son arrêt (`AAAA-MM-JJ`). La tirelire dit alors la somme déjà gardée depuis
+   * ce jour (P18/S6). Sans cette date (ou date à venir), aucune somme passée n'est annoncée.
+   */
+  depuisLe?: string;
+  /** Qui n'a pas arrêté (diminue, prépare, réfléchit) : le calcul est une hypothèse, il dit « si vous arrêtiez ». */
+  siArret?: boolean;
 }
 
 interface TirelireProps extends OutilInteractifProps {
   /** Forme de l'app : d'où partent les compteurs quand la tirelire n'a encore rien enregistré. */
   valeursDepart?: ValeursDepartTirelire;
+  /**
+   * Forme de l'app : le jour d'aujourd'hui (`AAAA-MM-JJ`), injecté pour compter les jours depuis l'arrêt.
+   * Absent : le jour du téléphone, lu au rendu — jamais une date figée dans le code.
+   */
+  aujourdhui?: string;
 }
 
 /** Une valeur enregistrée sous forme de texte : vide ou illisible → `null` (forme de l'app). */
@@ -190,7 +209,14 @@ function ligneSynthese(e: Etat & { cigsParJour: number; prixPaquet: number }): s
   return e.recompense.trim() ? `${base} → récompense prévue : ${e.recompense.trim()}` : base;
 }
 
-export default function Tirelire({ outil, store, onClose, formeApp = false, valeursDepart }: TirelireProps) {
+export default function Tirelire({
+  outil,
+  store,
+  onClose,
+  formeApp = false,
+  valeursDepart,
+  aujourdhui,
+}: TirelireProps) {
   const paramsKey = `${outil.id}.params`;
   // Attribut `data-outil` posé dans la forme de l'app seulement : la consultation n'en voit rien.
   const app = (nom: string) => (formeApp ? { 'data-outil': nom } : undefined);
@@ -254,6 +280,14 @@ export default function Tirelire({ outil, store, onClose, formeApp = false, vale
     [cigsParJour, prixPaquet, cigsParPaquet],
   );
 
+  // Forme de l'app (P18/S6) : pour qui a arrêté, la somme déjà gardée depuis sa date d'arrêt, à partir des
+  // chiffres de l'écran ; pour qui n'a pas arrêté, le calcul se lit « si vous arrêtiez ».
+  const jourDuJour = aujourdhui ?? jourLocal(new Date());
+  const depuis =
+    formeApp && cigsParJour !== null && prixPaquet !== null
+      ? economiesDepuis(cigsParJour, prixPaquet, cigsParPaquet, valeursDepart?.depuisLe, jourDuJour)
+      : null;
+
   return (
     <div className={styles.module}>
       <button type="button" className={styles.backBtn} onClick={onClose} data-sortie-outil="">
@@ -315,6 +349,18 @@ export default function Tirelire({ outil, store, onClose, formeApp = false, vale
           />
         )}
       </div>
+
+      {depuis !== null && valeursDepart?.depuisLe !== undefined && (
+        <p className={styles.recompenseLabel} {...app('depuis')}>
+          Depuis le {dateEnToutesLettres(valeursDepart.depuisLe, jourDuJour)} : environ {formatEuro(depuis.somme, 0)} de
+          côté.
+        </p>
+      )}
+      {formeApp && valeursDepart?.siArret === true && eco !== null && (
+        <p className={styles.recompenseLabel} {...app('si-arret')}>
+          Si vous arrêtiez, voici ce que vous garderiez.
+        </p>
+      )}
 
       <div className={styles.paliers}>
         <div className={`${styles.palier} card`}>

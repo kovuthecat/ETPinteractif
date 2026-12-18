@@ -20,6 +20,18 @@
   font-size: 28px;
 }
 
+/* La ligne « forme rapide » en pleine envie (P18/S6) : lisible d'un regard, avant le reste de l'écran. */
+.formeRapide {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
 .intro {
   margin: 0;
   max-width: 60ch;

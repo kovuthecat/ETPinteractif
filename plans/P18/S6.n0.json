@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P18/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "0d9563f8692a2bc00c2ff8b002b0817ec5a973c35d947274ea871217a4f1b9b2",
+  "nonSuivis": [
+    "src/patient/substituts/formeRapide.ts"
+  ],
+  "date": "2026-12-18T12:12:20.278Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 17180
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15483
+    }
+  ]
+}

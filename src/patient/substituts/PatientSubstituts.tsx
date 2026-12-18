@@ -15,6 +15,7 @@ import type { ListeComprendre } from '../navigation';
 import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { useReponses } from '../tests/useReponses';
+import { LIGNE_FORME_RAPIDE } from './formeRapide';
 import styles from './PatientSubstituts.module.css';
 
 /** Titre du bloc des dossiers mis en avant, en tête du sommaire (« Forme arrêtée » §7 ; même mot que Mes outils). */
@@ -59,6 +60,11 @@ interface PatientSubstitutsProps {
    * sommaire ne montre pas les dossiers (rendus isolés des autres écrans).
    */
   onOpenDossier?: (dossierId: string) => void;
+  /**
+   * Pleine envie (P18/S6) : la liste « Mes substituts » dit d'abord qu'une forme rapide conseillée par un
+   * professionnel, c'est le moment de la prendre. Absent ou faux : l'écran est celui d'avant.
+   */
+  enEnvie?: boolean;
 }
 
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
@@ -198,6 +204,7 @@ export default function PatientSubstituts({
   onOpenSection,
   onOpenFiche,
   onOpenDossier,
+  enEnvie = false,
 }: PatientSubstitutsProps) {
   const selectedForme = FORME_IDS.find((f) => f === formeOuverte) ?? null;
 
@@ -238,6 +245,12 @@ export default function PatientSubstituts({
         <Retour onBack={onBack} />
         <h1 className={styles.titre}>Mes substituts</h1>
         {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
+        {/* Pleine envie : la forme rapide d'abord, avant de chercher laquelle revoir (P18/S6). */}
+        {enEnvie && (
+          <p className={styles.formeRapide} data-substituts="forme-rapide">
+            {LIGNE_FORME_RAPIDE}
+          </p>
+        )}
         <p className={styles.intro}>
           Choisissez le substitut qu'on a vu ensemble pour revoir comment l'utiliser.
         </p>

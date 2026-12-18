@@ -30,6 +30,7 @@ import type { OutilInteractifComponent } from './types';
 import { useConsultationStore } from './useConsultationStore';
 import MinuteurGuide from './MinuteurGuide';
 import OutilChecklist from './OutilChecklist';
+import Tirelire from './Tirelire';
 import PlansSiAlors, { MOMENTS_APP } from './PlansSiAlors';
 import {
   CHECKLISTS,
@@ -339,5 +340,43 @@ describe('SI…ALORS dans l\'app (P18/S6, planche 9)', () => {
     const html = rendreAvec(PlansSiAlors, 'si-alors', false, [], { contexte: { situationsActives: [SITUATION_CLINIQUE] } });
     expect(texteDe(html)).toContain('Envie irrépressible');
     expect(html).not.toContain('Choisir un moment');
+  });
+});
+
+describe('Tirelire dans l\'app (P18/S6, planche 9) : la somme déjà gardée depuis l\'arrêt', () => {
+  const DEPART = { cigsParJour: 10, prixPaquet: 12, cigsParPaquet: 20 };
+  const rendreTirelire = (formeApp: boolean, valeursDepart: Record<string, unknown>, aujourdhui?: string) =>
+    texteDe(rendreAvec(Tirelire as never, 'tirelire', formeApp, [], { valeursDepart, aujourdhui })).replace(/[\u202f\u00a0]/g, ' ');
+
+  it('« Depuis le 2 décembre : environ 96 € de côté. » pour qui a arrêté ce jour-là', () => {
+    const t = rendreTirelire(true, { ...DEPART, depuisLe: '2026-12-02' }, '2026-12-18');
+    expect(t).toContain('Depuis le 2 décembre : environ 96 € de côté.');
+    expect(t).not.toContain('Si vous arrêtiez');
+  });
+
+  it('la phrase suit la date du jour injectée', () => {
+    expect(rendreTirelire(true, { ...DEPART, depuisLe: '2026-12-02' }, '2026-12-19')).toContain('environ 102 € de côté');
+  });
+
+  it('date d\'arrêt à venir, du jour même ou absente : aucune somme passée', () => {
+    for (const depuisLe of ['2026-12-25', '2026-12-18', undefined]) {
+      const t = rendreTirelire(true, { ...DEPART, depuisLe }, '2026-12-18');
+      expect(t, String(depuisLe)).not.toContain('Depuis le');
+      expect(t).not.toContain('de côté');
+    }
+  });
+
+  it('pour qui diminue, le calcul dit « si vous arrêtiez », sans somme passée', () => {
+    const t = rendreTirelire(true, { ...DEPART, siArret: true }, '2026-12-18');
+    expect(t).toContain('Si vous arrêtiez');
+    expect(t).not.toContain('Depuis le');
+    // Sans chiffres, pas de calcul à qualifier.
+    expect(rendreTirelire(true, { siArret: true }, '2026-12-18')).not.toContain('Si vous arrêtiez');
+  });
+
+  it('la consultation n\'a ni la somme passée ni « si vous arrêtiez », même si on les demande', () => {
+    const t = rendreTirelire(false, { ...DEPART, depuisLe: '2026-12-02', siArret: true }, '2026-12-18');
+    expect(t).not.toContain('Depuis le');
+    expect(t).not.toContain('Si vous arrêtiez');
   });
 });
