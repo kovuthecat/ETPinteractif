@@ -202,7 +202,7 @@ describe('T2 — « Ce que j\'ai remarqué », somme mise de côté, « À propo
       expect(html).toContain(`href="${tel}">${affichage}</a>`);
     }
     const t = texte(html);
-    expect(t).toContain('Si vous avez des idées de mort : appelez le 3114');
+    expect(t).toContain('Si vous avez des idées noires : appelez le 3114');
     expect(t).toContain('En cas de danger immédiat : le 15 ou le 112');
     expect(t).toContain('Pour parler de votre tabac : Tabac Info Service, 39 89');
   });

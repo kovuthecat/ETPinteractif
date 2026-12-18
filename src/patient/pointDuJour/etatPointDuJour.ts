@@ -80,7 +80,8 @@ export function lignesAide(numeros: Record<keyof typeof NUMEROS_AIDE, NumeroAide
 
   const crise: SegmentAide[] = [];
   if (numeros.suicide.verifie) {
-    crise.push('Si vous avez des idées de mort : appelez le ', numeros.suicide, ', gratuit, jour et nuit.');
+    // « idées noires » partout (P18, décision du 2026-12-18, point 4), présentation comprise.
+    crise.push('Si vous avez des idées noires : appelez le ', numeros.suicide, ', gratuit, jour et nuit.');
   }
   const danger = [numeros.samu, numeros.urgences].filter((n) => n.verifie);
   if (danger.length > 0) {

@@ -109,7 +109,7 @@ phrase, et les formulations écartées.
   possible : `outil-si-alors`).
 - **Quand en parler** : « Si vous avez déjà eu une dépression ou un trouble anxieux, parlez-en à
   votre médecin avant ou au début de l'arrêt, et aussi si l'humeur se dégrade nettement ou dure. »
-  Puis, en ligne d'aide : « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit.
+  Puis, en ligne d'aide : « Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit.
   En cas de danger immédiat : le 15 ou le 112. » **[validée, `lignesAide`]**
 - **Invite** : « Si un moment tendu arrive, alors je… »
 

@@ -4,6 +4,15 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P18/S1 — « Je n'y suis pas encore », présentation, 3114 (2026-12-18)
+
+À juger au téléphone (S8 rassemble). Décision : `docs/decisions/2026-12-18-app-patient-corrections-revue.md` ; textes : `docs/patient/premier-lancement.md` §A et §B4.
+
+- [ ] **Le ton du repère** — « Je n'y suis pas encore » / « Prenez le temps qu'il faut. Rien ne presse ici. » / « Changer de réponse › », sur Aujourd'hui et dans Mon parcours (à la place du compte à rebours) : rassurant, ou trop vague ? « Rien ne presse ici » peut-il se lire comme « l'app ne sert à rien tant que je n'ai pas décidé » ?
+- [ ] **La carte des quatorze jours** — « Où en êtes-vous aujourd'hui ? » sous la carte du moment, les quatre réponses, sans « Plus tard » (elle ne revient que dans quatorze jours de toute façon) : discrète comme voulu, ou ressentie comme une relance (revers dit sur la planche 2) ?
+- [ ] **Choix sobres pris sans arrêt** (à confirmer) : après « Je n'y suis pas encore », **aucune phrase de renvoi** vers un professionnel ; **aucune phrase de passage** (« C'est noté. … ») vers ou depuis elle ; **aucun repère à épingler** (« Choisir mes repères » absent) ; dans « Mes motivations », la question du premier temps reste « Pourquoi fumer moins ou arrêter, pour vous ? » (celle de « je prépare » et « je diminue ») — juste pour qui n'a rien décidé ?
+- [ ] **« Plus tard » en lien discret** — sur la carte d'Aujourd'hui et au dernier écran de la présentation : se trouve-t-il encore ?
+
 ## P17 — Mes motivations et Je dépasse mes craintes (S5 à S8, 2026-12-15)
 
 À juger **au téléphone, à 360 × 640** : aucune session n'a eu de navigateur, rien n'a été vu à l'écran. Ce bloc ne garde que des jugements (ton, lisibilité, UX) ; ce qu'un navigateur constate seul (débordement à 360 px, erreurs de console, rendu en sombre) est au backlog, `docs/backlog-revues.md`, plan P17. Choix de maquette appliqués : `docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md` (« Choix de maquette ») ; détail : bilans de `plans/P17/S5.md` à `S8.md`.

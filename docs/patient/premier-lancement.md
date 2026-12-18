@@ -63,14 +63,12 @@ se tranche par défaut ; chaque point dit ce qu'il bloque.
    cas, n'est dessiné nulle part. Issues : (i) « Fermer » aussi en bas de l'écran 5 ; (ii)
    « Terminer » ; (iii) rouverte, la présentation garde l'écran de l'objectif. **Bloque S14 sur ce
    seul point.**
-3. **« Idées noires » ailleurs que dans la présentation** (H1, §A). La remarque de la planche 1
-   remplace « idées de mort » par « idées noires » dans la présentation (H1, **à revalider**). La même
-   phrase vit dans « Le point du jour » (`lignesAide`, `src/patient/pointDuJour/etatPointDuJour.ts`,
-   et son test) et dans « À propos » ; la remarque ne dit pas si elle vaut aussi là. Tant que ce n'est
-   pas dit, ces écrans gardent leur texte. **Ne bloque aucune session du plan** (S14 code H1 avec
-   « idées noires » dans la présentation seule). Point clinique signalé à la relecture : le 3114 est
-   le numéro national de prévention du suicide ; « idées noires » est plus large et plus flou
-   qu'« idées de mort » (relevé des numéros d'aide du 2026-12-11) — à confirmer en clinicien.
+3. ~~**« Idées noires » ailleurs que dans la présentation**~~ — **tranché le 2026-12-18**
+   (`docs/decisions/2026-12-18-app-patient-corrections-revue.md`, point 4) : « Si vous avez des idées
+   noires » **partout** — présentation, « Le point du jour », « À propos », craintes (une seule
+   phrase, celle de `lignesAide`, P18/S1). Le point clinique reste noté : le 3114 est le numéro
+   national de prévention du suicide ; « idées noires » est plus large et plus flou qu'« idées de
+   mort » (relevé des numéros d'aide du 2026-12-11) — à confirmer en clinicien.
 
 ## En trois lignes
 
@@ -182,8 +180,8 @@ retenue : cinq écrans** (planche 1 de S4, variante B, choix du 2026-12-13), sui
 | E2 | **Comprendre** — « Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe. » | sans source (description de l'app) |
 | E4 | **Mon parcours** — « Votre objectif, votre carnet de suivi, et le chemin déjà fait. » | sans source (description de l'app) |
 | D-a | « Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé. » | `A_PROPOS`, phrase 3 (fond) ; invariant n° 1 de `CLAUDE.md` |
-| D-b | « Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ». » | sans source (écran « Mes données », bloc « Tout effacer », `src/patient/espaces/MesDonnees.tsx`) |
-| H1 | « Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » **à revalider** | texte de `lignesAide` (numéros vérifiés, relevé du 2026-12-11 ; OE §4 [5]), un mot changé par la remarque de la planche 1 (« remplacer « idées de mort » par « idées noires » », Thibault, 2026-12-13) — portée et point clinique : En attente, n° 3 |
+| D-b | « Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ». » | sans source (écran « Mes données », bloc « Tout effacer », `src/patient/espaces/MesDonnees.tsx`, derrière la roue de Mon parcours) — *récrite le 2026-12-18* (décision P18, point 1) |
+| H1 | « Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » **à revalider** | texte de `lignesAide` (numéros vérifiés, relevé du 2026-12-11 ; OE §4 [5]), un mot changé par la remarque de la planche 1 (« remplacer « idées de mort » par « idées noires » », Thibault, 2026-12-13) ; partout dans l'app depuis le 2026-12-18 (En attente, n° 3, tranché) — point clinique : même endroit |
 | H2 | « Pour parler de votre tabac : Tabac Info Service, 39 89. » | **texte existant, recopié** de `lignesAide` |
 | H3 | « Ces numéros restent dans Mon parcours, « À propos ». » | sans source (`NUMEROS_A_PROPOS`, `aPropos.ts`) |
 
@@ -203,9 +201,12 @@ H0 (« Besoin d'aide ? ») l'est aussi : l'écran 5 a son titre.
   maquette de S5 (aplats doux).
 
 **Écran 2 sur 6 — « Quand l'envie arrive »**
-- Les deux gestes dessinés : « J'ai une envie de fumer », « Noter une cigarette ».
-- « Sur Aujourd'hui, « J'ai une envie de fumer » ouvre Mes outils : dites ce qui se passe, l'app
-  propose quoi faire. » [sans source — description de l'app : `ouvrirEnvie`, `src/patient/navigation.ts`]
+- Les deux gestes dessinés : « Envie » (la case centrale de la barre du bas, `LIBELLE_ENVIE`), « Noter
+  une cigarette ».
+- « Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe. »
+  [sans source — description de l'app : `ouvrirEnvie`, `src/patient/navigation.ts` ; *récrite le
+  2026-12-18*, décision P18, point 1 : l'ancienne phrase décrivait « J'ai une envie de fumer » sur
+  Aujourd'hui, qui ouvrait Mes outils — le geste a rejoint la barre du bas en P16]
 - « « Noter une cigarette » la garde dans votre carnet, sans commentaire. » [sans source —
   description de l'app]
 
@@ -230,6 +231,11 @@ inchangés** (`TITRE_CARTE`, `SOUS_TITRE_CARTE`, `REPONSES`, `PLUS_TARD`,
 `src/patient/objectif/textes.ts`) — aucun mot neuf. « Plus tard » y est la sortie de la
 présentation ; un choix d'objectif ouvre sur place sa question de suite (la date, le chiffre du
 moment), comme la carte d'aujourd'hui (planche 2, A).
+
+*Depuis le 2026-12-18* (P18/S1, décision du jour, point 1) : **quatre** réponses, « Je n'y suis pas
+encore » / « Je me pose des questions sur mon tabac, sans avoir décidé. » **en premier** — elle n'a
+pas de question de suite (ni date, ni chiffre : un appui suffit ; ses pas et sa carte des quatorze
+jours : §B4) ; « Plus tard » devient un lien discret, ici comme sur la carte d'Aujourd'hui.
 
 ### Les mots d'interface (sans source)
 
@@ -270,6 +276,9 @@ et entrée sans nombre choisis sur la maquette `design/maquettes/motivations-cra
 (`docs/decisions/2026-12-15-app-patient-motivations-guidees-et-craintes.md`, « Choix de maquette »).
 Le crible mot pour mot est celui de `motivations-guidees.md` §F5. Les trois premiers pas gardent leur
 ordre et leurs textes.
+
+**Ajouté le 2026-12-18, P18** — la 4e réponse, « Je n'y suis pas encore », a ses trois pas à elle,
+sous son propre titre (« Pour commencer à y voir clair »), sans phrase d'entrée : §B4.
 
 ### Ce que disent les sources, pour les trois objectifs
 

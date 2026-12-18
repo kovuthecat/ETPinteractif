@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_COMPAGNON, etatCompagnonVide, type EtatCompagnon } from '../monCompagnon/etat';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
+import { LignePremiersPas } from '../ouverture/CartePremiersPas';
 import { MES_PREMIERS_PAS } from '../ouverture/premiersPas';
 import CarteNiveau, { AFFICHER_POINTS } from '../progression/CarteNiveau';
 import { CLE_PROGRESSION, etatVide, type EtatProgression } from '../progression/gestes';
@@ -381,5 +382,62 @@ describe('Rien n\'est perdu : chaque bloc de l\'ancienne racine est sur le chemi
     expect(ordre.every((i) => i >= 0)).toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
     expect(html).not.toContain('tel:');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// « Je n'y suis pas encore » (P18/S1)
+// ---------------------------------------------------------------------------------------
+
+describe("Mon parcours — « Je n'y suis pas encore »", () => {
+  const REFLEXION: EtatObjectif = {
+    ...OBJECTIF_VIDE,
+    journeesSansTabac: [],
+    silences: {},
+    objectif: 'reflexion',
+    choisiLe: '2026-12-01',
+    revueLe: '2026-12-01',
+  };
+
+  it('le même repère qu\'Aujourd\'hui, à la place du compte à rebours ; « Mes premiers pas » ; aucun élément d\'arrêt', () => {
+    aujourdhui();
+    simulerStockage({ objectif: REFLEXION, progression: GESTES });
+    const html = parcours();
+    const t = texte(html);
+    expect(html).toContain('data-repere="reflexion"');
+    expect(t).toContain("Je n'y suis pas encore");
+    expect(t).toContain("Prenez le temps qu'il faut. Rien ne presse ici.");
+    expect(t).toContain('Changer de réponse');
+    expect(t).toContain(MES_PREMIERS_PAS);
+    // Un seul chemin vers « Mon objectif » : le repère, pas de « Changer d'objectif » à côté.
+    expect(t).not.toContain("Changer d'objectif");
+    for (const motif of [/depuis mon arrêt/i, /Mon arrêt/, /au départ/, /Pas encore de date/, /journées? sans tabac/i, /\bdans \d+ jours?\b/]) {
+      expect(t, String(motif)).not.toMatch(motif);
+    }
+    // Aucun défi, aucun repère à épingler.
+    expect(html).not.toContain('id="defis-titre"');
+    expect(t).not.toContain(TITRE_CHOIX_REPERES);
+  });
+
+  it('les trois pas, une fois « Mes premiers pas » ouvert, sans un mot sur ce que le tabac apporte', () => {
+    aujourdhui();
+    simulerStockage({ objectif: REFLEXION });
+    const t = texte(
+      renderToStaticMarkup(
+        <LignePremiersPas
+          ouvertAuDepart
+          objectif="reflexion"
+          etat={REFLEXION}
+          jour="2026-12-11"
+          onOuvrirMonObjectif={rien}
+          onOuvrirOutil={rien}
+          onOuvrirComprendre={rien}
+          onOuvrirDossier={rien}
+          onOuvrirModule={rien}
+        />,
+      ),
+    );
+    for (const pas of ['Ce qui compte pour moi', "Ce qui m'inquiète", 'Comprendre ma dépendance']) expect(t).toContain(pas);
+    expect(t).not.toMatch(/m'apporte|avantages|inconvénients/i);
   });
 });

@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import doc from '../../../docs/patient/premier-lancement.md?raw';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import Aujourdhui from '../espaces/Aujourdhui';
+import { LIBELLE_ENVIE } from '../espaces/BarreOnglets';
 import MonParcours from '../espaces/MonParcours';
 import Reglages from '../espaces/Reglages';
 import { CLE_OBJECTIF, lireObjectif } from '../objectif/objectif';
@@ -31,6 +32,7 @@ import sourcePresentation from './Presentation.tsx?raw';
 import {
   ECRANS_PRESENTATION,
   FERMER,
+  GESTE_ENVIE,
   lignesAidePresentation,
   NOMBRE_ECRANS_PREMIERE,
   NOMBRE_ECRANS_REVUE,
@@ -174,7 +176,7 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
     }
   });
 
-  it('écrans 1 à 5 : « Suivant » ; écran 6 : « Où en êtes-vous ? », les trois réponses, « Précédent » et « Plus tard »', () => {
+  it('écrans 1 à 5 : « Suivant » ; écran 6 : « Où en êtes-vous ? », les quatre réponses, « Précédent » et « Plus tard »', () => {
     for (let i = 0; i < 5; i++) expect(boutons(ecranPremiere(i)).at(-1)).toBe('Suivant');
     simulerStockage();
     const html = ecranPremiere(5);
@@ -182,14 +184,30 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
     expect(html).toMatch(new RegExp(`<h1[^>]*>${TITRE_CARTE.replace('?', '\\?')}</h1>`));
     expect(t).toContain(SOUS_TITRE_CARTE);
     for (const r of Object.values(REPONSES)) expect(t).toContain(r.libelle);
+    expect(Object.keys(REPONSES)).toHaveLength(4);
+    expect(t.indexOf(REPONSES.reflexion.libelle)).toBeLessThan(t.indexOf(REPONSES.prepare.libelle));
     expect(boutons(html).slice(-2)).toEqual(['Précédent', PLUS_TARD]);
+    // « Plus tard » en lien discret (P18) : le bouton tertiaire, comme sur la carte d'Aujourd'hui.
+    expect(html).toMatch(/<button type="button" class="btn btn--tertiary">Plus tard<\/button>/);
     expect(t).not.toContain('Suivant');
+  });
+
+  it("écrans 2 et 4 aux textes de P18 : « Envie » au centre de la barre, la roue de Mon parcours", () => {
+    const deux = texte(ecranPremiere(1));
+    expect(deux).toContain(
+      "Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe.",
+    );
+    expect(deux).not.toContain('Mes outils');
+    expect(deux).not.toContain("J'ai une envie de fumer");
+    expect(GESTE_ENVIE).toBe(LIBELLE_ENVIE);
+    const quatre = texte(ecranPremiere(3));
+    expect(quatre).toContain('Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».');
   });
 
   it("l'écran 2 montre les deux gestes, inertes (aucun bouton de plus) ; le contenu suit le doc écran par écran", () => {
     const html = ecranPremiere(1);
     expect(boutons(html)).toEqual(['Précédent', 'Suivant']);
-    expect(texte(html)).toContain("J'ai une envie de fumer Noter une cigarette");
+    expect(texte(html)).toContain('Envie Noter une cigarette');
     expect(ECRANS_PRESENTATION.map((e) => e.titre)).toEqual([
       TITRE_BIENVENUE,
       "Quand l'envie arrive",
@@ -575,5 +593,30 @@ describe('Passe d\'ensemble (P12/S18) : la présentation tient sans défiler à 
     expect(ecran).toMatch(/padding:\s*16px 20px calc\(32px \+ env\(safe-area-inset-bottom\)\);/);
     const contenu = lireFichier('../PatientApp.module.css').split('.contenu {')[1].split('}')[0];
     expect(contenu).toMatch(/padding-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom\)\);/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Le 3114 : une seule phrase dans toute l'app patient (P18/S1)
+// ---------------------------------------------------------------------------------------
+
+/** Les sources de l'app patient, tests exceptés (ils citent l'ancienne phrase pour l'interdire). */
+const SOURCES_PATIENT = import.meta.glob<string>(['/src/patient/**/*.{ts,tsx}', '!/src/patient/**/*.test.{ts,tsx}'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+describe("« Si vous avez des idées noires », partout (décision du 2026-12-18)", () => {
+  it("aucune chaîne de src/patient/ ne dit « idées de mort »", () => {
+    const fichiers = Object.keys(SOURCES_PATIENT);
+    expect(fichiers.length).toBeGreaterThan(100);
+    const fautifs = fichiers.filter((f) => /idées de mort/i.test(SOURCES_PATIENT[f].replace(/\s+/g, ' ')));
+    expect(fautifs).toEqual([]);
+  });
+
+  it('la présentation et le point du jour disent la même phrase', () => {
+    const ligne = lignesAidePresentation()[0].map((s) => (typeof s === 'string' ? s : s.affichage)).join('');
+    expect(ligne.startsWith('Si vous avez des idées noires : appelez le 3114')).toBe(true);
   });
 });

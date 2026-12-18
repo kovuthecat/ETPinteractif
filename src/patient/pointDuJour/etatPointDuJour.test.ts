@@ -96,7 +96,7 @@ describe('numéros d\'aide', () => {
 
   it('les phrases validées, mot pour mot', () => {
     expect(texte(lignesAide())).toEqual([
-      "Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112.",
+      "Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112.",
       'Pour parler de votre tabac : Tabac Info Service, 39 89.',
     ]);
   });
@@ -107,7 +107,7 @@ describe('numéros d\'aide', () => {
 
     const sans112 = { ...NUMEROS_AIDE, urgences: { ...NUMEROS_AIDE.urgences, verifie: false } };
     expect(texte(lignesAide(sans112))[0]).toBe(
-      'Si vous avez des idées de mort : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15.',
+      'Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15.',
     );
 
     const sansTis = { ...NUMEROS_AIDE, tabacInfoService: { ...NUMEROS_AIDE.tabacInfoService, verifie: false } };

@@ -186,3 +186,83 @@ describe("Aujourd'hui — la carte ne change pas pendant la visite", () => {
     expect(sourceAccueil).not.toMatch(/setMoment/);
   });
 });
+
+// ---------------------------------------------------------------------------------------
+// « Je n'y suis pas encore » (P18/S1)
+// ---------------------------------------------------------------------------------------
+
+describe("Aujourd'hui — « Je n'y suis pas encore »", () => {
+  /** Choisie il y a cinq jours, ses premiers pas proposés. */
+  function reflexion(choisiLe = '2026-12-10'): void {
+    baseRang7();
+    poser(CLE_OBJECTIF, changerObjectif(objectif(), 'reflexion', choisiLe));
+    poser(CLE_PREMIERS_PAS, { objectif: 'reflexion', range: false });
+  }
+
+  /** Ce qu'une personne qui n'a rien décidé ne doit jamais voir sur l'accueil. */
+  const ELEMENTS_D_ARRET = [
+    /depuis mon arrêt/i,
+    /Mon arrêt/,
+    /au départ/,
+    /Pas encore de date/,
+    /journées? sans tabac/i,
+    /\bdans \d+ jours?\b/,
+    /Choisir mes repères/,
+    /défi/i,
+    new RegExp(JOUR_CHOISI),
+  ];
+
+  it('le repère, puis les trois pas sous « Pour commencer à y voir clair » ; « Noter une cigarette » reste', () => {
+    reflexion();
+    const html = accueil();
+    const t = texte(html);
+    expect(carteRendue(html)).toBe('premiersPas');
+    expect(t).toContain('Pour commencer à y voir clair');
+    for (const pas of ['Ce qui compte pour moi', "Ce qui m'inquiète", 'Comprendre ma dépendance']) expect(t).toContain(pas);
+    expect(t).toContain("Je n'y suis pas encore");
+    expect(t).toContain("Prenez le temps qu'il faut. Rien ne presse ici.");
+    expect(t).toContain('Changer de réponse');
+    expect(t).toContain('Noter une cigarette');
+    expect(html).toContain('data-repere="reflexion"');
+  });
+
+  it("aucun élément d'arrêt : ni compte à rebours, ni date, ni carte de suivi, ni défi, ni journées sans tabac", () => {
+    reflexion();
+    const t = texte(accueil());
+    for (const motif of ELEMENTS_D_ARRET) expect(t, String(motif)).not.toMatch(motif);
+    // Ni « Où en êtes-vous ? » (choisie), ni la carte des quatorze jours (pas encore due).
+    expect(t).not.toContain('Où en êtes-vous');
+  });
+
+  it('même la veille de la date d\'une ancienne « je prépare » gardée : pas de carte du jour choisi', () => {
+    baseRang7();
+    const ancien = changerObjectif(objectif(), 'prepare', '2026-11-25', { datePrevue: JOUR });
+    poser(CLE_OBJECTIF, changerObjectif(ancien, 'reflexion', '2026-12-10'));
+    const html = accueil();
+    expect(carteRendue(html)).not.toBe('suivi');
+    expect(texte(html)).not.toContain(JOUR_CHOISI);
+  });
+
+  it("quatorze jours après : « Où en êtes-vous aujourd'hui ? », discrète, après la carte du moment, les quatre réponses", () => {
+    reflexion('2026-12-01');
+    const html = accueil();
+    const t = texte(html);
+    expect(carteRendue(html)).toBe('premiersPas');
+    expect(html).toContain('data-carte="revue"');
+    expect(html.indexOf('data-carte="premiersPas"')).toBeLessThan(html.indexOf('data-carte="revue"'));
+    expect(t).toContain("Où en êtes-vous aujourd'hui ?");
+    const revue = html.slice(html.indexOf('data-carte="revue"'));
+    expect(revue.match(/<li class="/g)?.length).toBeGreaterThanOrEqual(4);
+    for (const r of ["Je n'y suis pas encore", 'Je prépare un arrêt', 'Je diminue', "J'ai arrêté"]) expect(texte(revue)).toContain(r);
+    expect(t).not.toContain('Plus tard');
+  });
+
+  it('treize jours après : pas encore', () => {
+    reflexion('2026-12-02');
+    expect(accueil()).not.toContain('data-carte="revue"');
+  });
+
+  it("montrée, elle fait repartir le délai à l'arrivée (effet sur `moment.revue`, `noterRevueMontree`)", () => {
+    expect(sourceAccueil).toMatch(/if \(moment\.revue\) modifier\(noterRevueMontree\)/);
+  });
+});

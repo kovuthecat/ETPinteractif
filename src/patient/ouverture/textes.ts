@@ -7,6 +7,7 @@
  * L'écran 6 (« Où en êtes-vous ? ») n'a pas de texte à lui : c'est la carte de l'objectif, avec ses
  * textes actuels (`src/patient/objectif/textes.ts`).
  */
+import { LIBELLE_ENVIE } from '../espaces/BarreOnglets';
 import { lignesAide, NUMEROS_AIDE, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 
 // Le nom en tête de chaque écran (§G.1) est `NOM_APP` (`../identite`), écrit à ce seul endroit.
@@ -39,28 +40,31 @@ export const E2 = 'Les substituts, des fiches et de courts dossiers pour compren
 export const E4_NOM = 'Mon parcours';
 export const E4 = 'Votre objectif, votre carnet de suivi, et le chemin déjà fait.';
 export const D_A = "Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé.";
-export const D_B = 'Vous pouvez tout effacer quand vous voulez, dans Mon parcours, « Mes données ».';
+// P18 (décision du 2026-12-18, point 1) : l'effacement est derrière la roue de Mon parcours, l'écran le dit.
+export const D_B = 'Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».';
 export const H3 = 'Ces numéros restent dans Mon parcours, « À propos ».';
 
-/** Écran 2 : les deux gestes dessinés, puis leurs deux phrases (§A, écran 2). */
-export const GESTE_ENVIE = "J'ai une envie de fumer";
+/**
+ * Écran 2 : les deux gestes dessinés, puis leurs deux phrases (§A, écran 2). Depuis P16, l'envie se
+ * dit par « Envie », au centre de la barre du bas (`LIBELLE_ENVIE`, `BarreOnglets.tsx`) ; P18 récrit
+ * la phrase en conséquence (décision du 2026-12-18, point 1).
+ */
+export const GESTE_ENVIE = LIBELLE_ENVIE;
 export const GESTE_NOTER = 'Noter une cigarette';
 export const ECRAN2_ENVIE =
-  "Sur Aujourd'hui, « J'ai une envie de fumer » ouvre Mes outils : dites ce qui se passe, l'app propose quoi faire.";
+  "Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe.";
 export const ECRAN2_NOTER = '« Noter une cigarette » la garde dans votre carnet, sans commentaire.';
 
 /**
- * H1 et H2 : les lignes d'aide de l'app (`lignesAide`, numéros vérifiés, liens d'appel), avec un mot
- * changé dans la présentation seule — « idées noires » au lieu d'« idées de mort » (H1, **à
- * revalider** ; portée hors de la présentation : En attente n° 3, non tranchée). Un numéro qui cesse
- * d'être vérifié disparaît, et la phrase se recompose, comme dans `lignesAide`.
+ * H1 et H2 : les lignes d'aide de l'app (`lignesAide`, numéros vérifiés, liens d'appel). Depuis P18,
+ * « Si vous avez des idées noires » partout (présentation, point du jour, À propos) : une seule
+ * phrase, celle de `lignesAide` (En attente n° 3 du doc, tranché par la décision du 2026-12-18). Un
+ * numéro qui cesse d'être vérifié disparaît, et la phrase se recompose.
  */
-// à revalider (Thibault) : H1, « idées noires » (point clinique signalé, En attente n° 3)
-export const H1_DEBUT_APP = 'Si vous avez des idées de mort : appelez le ';
 export const H1_DEBUT = 'Si vous avez des idées noires : appelez le ';
 
 export function lignesAidePresentation(numeros: Parameters<typeof lignesAide>[0] = NUMEROS_AIDE): SegmentAide[][] {
-  return lignesAide(numeros).map((ligne) => ligne.map((segment) => (segment === H1_DEBUT_APP ? H1_DEBUT : segment)));
+  return lignesAide(numeros);
 }
 
 // --- Les cinq écrans (§A, « Les cinq écrans ») -----------------------------------------------------
