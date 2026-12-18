@@ -14,7 +14,36 @@
   margin-top: 16px;
 }
 
-/* Les repères de l'objectif choisi, sous la carte. */
+/* La phrase d'après une réponse (passage, renvoi, écriture impossible), au-dessus de la carte. */
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--color-confort-soft);
+}
+
+.confirmationApres {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.confirmationRenvoi {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+/* Les repères de l'objectif choisi, en tête (P18, planche 3 : le compte à rebours d'abord). */
 .reperes {
   display: flex;
   flex-direction: column;

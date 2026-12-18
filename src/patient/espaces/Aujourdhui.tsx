@@ -8,13 +8,13 @@ import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
-import ChoixObjectif, { ConfirmationObjectif } from '../objectif/ChoixObjectif';
-import { noterRevueMontree, type Objectif } from '../objectif/objectif';
+import ChoixObjectif from '../objectif/ChoixObjectif';
+import { noterRevueMontree, type Jour, type Objectif } from '../objectif/objectif';
 import { RepereReflexion } from '../objectif/RepereAccueil';
 import { carteObjectifDue } from '../objectif/regles';
-import { PHRASE_PLUS_TARD } from '../objectif/textes';
+import { ECRITURE_IMPOSSIBLE, passage, PHRASE_PLUS_TARD, renvoiSurAujourdhui } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
-import { carteAMontrer, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
+import { carteAMontrer, lireSourcesPas, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
 import type { FinPresentation } from '../ouverture/Presentation';
 import { CartePremiersPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
@@ -22,7 +22,6 @@ import type { CibleComprendre, ModuleOutils } from '../navigation';
 import { lirePointDuJour } from '../pointDuJour/etatPointDuJour';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
-import { demanderChoixReperes } from '../progression/ChoixReperes';
 import Indicateurs from '../progression/Indicateurs';
 import { useProgression } from '../progression/useProgression';
 import QuestionRepartie from '../questions/QuestionRepartie';
@@ -73,12 +72,40 @@ export function dateDuJour(date: Date): string {
 // à revalider (Thibault) : libellé de la ligne qui déplie les autres cartes
 export const ENSUITE = 'Ensuite';
 
+interface PhraseApresChoixProps {
+  objectif: Objectif;
+  de: Objectif | null;
+  dateArret?: Jour;
+  jour: Jour;
+  ecritureImpossible: boolean;
+}
+
 /**
- * Espace Aujourd'hui : l'accueil (P16/S1, planche 1 de `design/maquettes/patient-canevas.html`).
- * De haut en bas : le bandeau (chemin de pierres, date du jour, nom de l'app) · **une** carte, celle
- * du moment (`carteDuMoment` : la première des huit qui a quelque chose à montrer) · les repères de
- * l'objectif choisi · la ligne « Noter une cigarette » et son accusé · la ligne « Ensuite », qui
- * déplie les autres cartes dues, dans le même ordre.
+ * Juste après une réponse à « Où en êtes-vous ? », une fois : la phrase d'après le passage s'il y en
+ * a une (§E), la phrase de renvoi d'Aujourd'hui (`renvoiSurAujourdhui` : plus le bandeau de l'arrêt,
+ * P18, planche 3), la ligne d'écriture impossible. Rien à dire : rien de rendu.
+ */
+function PhraseApresChoix({ objectif, de, dateArret, jour, ecritureImpossible }: PhraseApresChoixProps) {
+  const apres = de !== objectif ? passage(de, objectif)?.apres : undefined;
+  const renvoi = renvoiSurAujourdhui(objectif);
+  if (!renvoi && !(apres && dateArret) && !ecritureImpossible) return null;
+  return (
+    <div className={styles.confirmation} role="status">
+      {apres && dateArret && <p className={styles.confirmationApres}>{apres(dateArret, jour)}</p>}
+      {renvoi && <p className={styles.confirmationRenvoi}>{renvoi}</p>}
+      {ecritureImpossible && <p className={styles.ecritureImpossible}>{ECRITURE_IMPOSSIBLE}</p>}
+    </div>
+  );
+}
+
+/**
+ * Espace Aujourd'hui : l'accueil (P16/S1, planche 1 de `design/maquettes/patient-canevas.html` ;
+ * P18/S2, planche 3 de `design/maquettes/corrections-revue.html`). De haut en bas : le bandeau
+ * (chemin de pierres, date du jour, nom de l'app) · **en tête**, le repère de l'objectif choisi (le
+ * compte à rebours de « Je prépare un arrêt ») · **une** carte, celle du moment (`carteDuMoment` : la
+ * première des huit qui a quelque chose à montrer — « Mon prochain pas » au premier jour) · la ligne
+ * « Noter une cigarette » et son accusé · la ligne « Ensuite », qui déplie les autres cartes dues,
+ * dans le même ordre. « Choisir mes repères » n'est plus ici : il vit dans Mon parcours.
  *
  * La carte est choisie au montage et ne change pas pendant la visite : répondre au point du jour ou
  * choisir un détail dans l'annonce laisse son accusé lisible à sa place. Elle se recalcule à la
@@ -114,11 +141,13 @@ export default function Aujourdhui({
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
   const { etat: gestes, contexte } = useProgression();
   const premiersPas = usePremiersPas();
-  /** « Ranger dans Mon parcours » pendant cette visite : l'accusé se dit une fois, à la place de la carte. */
+  /** « Ne plus afficher ici » pendant cette visite : l'accusé se dit une fois, à la place de la carte. */
   const [rangeIci, setRangeIci] = useState(false);
   /** « Ensuite » déplié : replié à chaque arrivée, jamais gardé. */
   const [deplie, setDeplie] = useState(false);
   const [date] = useState(() => dateDuJour(new Date()));
+  /** Ce que l'appareil sait des pas faits, lu à l'arrivée : la carte du moment et « Mon prochain pas » le partagent. */
+  const [sourcesPas] = useState(() => lireSourcesPas(etat));
 
   // La carte du moment, choisie UNE fois, à l'arrivée sur l'écran (état initial paresseux, comme
   // `Compagnon` et `QuestionRepartie` figent leurs propositions).
@@ -128,6 +157,7 @@ export default function Aujourdhui({
       objectif: etat,
       jour,
       premiersPas,
+      sourcesPas,
       vueCompagnon: vue,
       progression: gestes,
       contexteVictoires: contexte,
@@ -165,12 +195,13 @@ export default function Aujourdhui({
           )
         );
       case 'premiersPas':
-        // « Pour bien commencer », jusqu'à ce qu'elle soit rangée ; puis l'accusé, une fois.
+        // « Mon prochain pas », jusqu'à ce qu'elle soit retirée ; puis l'accusé, une fois.
         return etat.objectif !== null && carteAMontrer(premiersPas, etat.objectif) ? (
           <CartePremiersPas
             objectif={etat.objectif}
             etat={etat}
             jour={jour}
+            sources={{ ...sourcesPas, datePrevue: etat.datePrevue }}
             onOuvrirMonObjectif={onOuvrirMonObjectif}
             onOuvrirOutil={onOuvrirOutil}
             onOuvrirComprendre={onOuvrirComprendre}
@@ -247,8 +278,20 @@ export default function Aujourdhui({
           )
         }
       />
+      {/* En tête, les repères (P18, planche 3 : le compte à rebours d'abord) — seulement une fois
+          l'objectif choisi et sa question passée. « Je n'y suis pas encore » : son repère fixe, sans
+          date ni chiffre. « Choisir mes repères » n'est plus ici (Mon parcours). */}
+      {!due && etat.objectif !== null && (
+        <div className={styles.reperes}>
+          {reflexion ? (
+            <RepereReflexion onChangerReponse={() => onOuvrirMonObjectif()} />
+          ) : (
+            <Indicateurs etat={etat} jour={jour} onOuvrirParcours={onOuvrirParcours} />
+          )}
+        </div>
+      )}
       {/* La carte du moment, et ce qui se dit à sa place : la phrase de « Plus tard » (sortie de la
-          présentation), la phrase de renvoi après une réponse sur l'objectif. Vide : pas de marge fantôme. */}
+          présentation), la phrase après une réponse sur l'objectif. Vide : pas de marge fantôme. */}
       <div className={styles.moment} data-carte={moment.carte ?? undefined}>
         {plusTardDit && !due && etat.objectif === null && (
           <p className={styles.phrase} role="status">
@@ -256,7 +299,7 @@ export default function Aujourdhui({
           </p>
         )}
         {!due && etat.objectif !== null && reponse !== null && reponse.objectif === etat.objectif && (
-          <ConfirmationObjectif
+          <PhraseApresChoix
             objectif={reponse.objectif}
             de={reponse.de}
             dateArret={etat.dateArret}
@@ -283,31 +326,12 @@ export default function Aujourdhui({
           />
         </div>
       )}
-      {/* Les repères : seulement une fois l'objectif choisi et sa carte passée. « Je n'y suis pas
-          encore » : son repère fixe, sans date ni chiffre, ni repères à épingler. */}
-      {!due && etat.objectif !== null && (
-        <div className={styles.reperes}>
-          {reflexion ? (
-            <RepereReflexion onChangerReponse={() => onOuvrirMonObjectif()} />
-          ) : (
-            <Indicateurs
-              etat={etat}
-              jour={jour}
-              onOuvrirParcours={onOuvrirParcours}
-              onChoisirReperes={() => {
-                demanderChoixReperes();
-                onOuvrirParcours();
-              }}
-            />
-          )}
-        </div>
-      )}
       <div className={styles.rangs}>
         {/* à revalider (Thibault) : résumé du geste, pour le lecteur d'écran */}
         <button type="button" className={styles.rang} onClick={onNoter}>
           <span className={styles.rangTexte}>
             <span className={styles.rangTitre}>Noter une cigarette</span>
-            <span className={styles.masque}>Ajoutez-la à votre carnet de suivi en quelques secondes.</span>
+            <span className={styles.masque}>Ajoutez-la à votre carnet en quelques secondes.</span>
           </span>
           {/* L'ambre reste sur son signe (planche 8). */}
           <span className={styles.plus} aria-hidden="true">

@@ -18,14 +18,27 @@ import type { EtatObjectif, Jour, Objectif } from '../objectif/objectif';
 import { dateEnLettres, TITRE_MON_OBJECTIF } from '../objectif/textes';
 import { titreEcranSection } from '../substituts/titresSections';
 
-/** Titre de la carte, sur Aujourd'hui (§B, tranché n° 13 (a)). */
-export const TITRE_CARTE_PREMIERS_PAS = 'Pour bien commencer';
+/**
+ * Titre de la carte, sur Aujourd'hui : un seul pas à la fois (P18, planche 3 de
+ * `design/maquettes/corrections-revue.html` ; `docs/decisions/2026-12-18-app-patient-corrections-revue.md`,
+ * n° 3). Remplace « Pour bien commencer » (§B, tranché n° 13 (a)).
+ */
+export const TITRE_CARTE_PREMIERS_PAS = 'Mon prochain pas';
 /** La ligne qui rouvre les pas, dans Mon parcours (§C). */
 export const MES_PREMIERS_PAS = 'Mes premiers pas';
-/** Le lien qui range la carte (§C). */
-export const RANGER = 'Ranger dans Mon parcours';
-/** Juste après « Ranger » (§C). */
+/** Le lien qui retire la carte d'Aujourd'hui ; la liste reste dans Mon parcours (P18, planche 3, « Libellés »). */
+export const RANGER = 'Ne plus afficher ici';
+/** Juste après « Ne plus afficher ici » (§C). */
 export const ACCUSE_RANGE = "C'est rangé : vos premiers pas restent dans Mon parcours.";
+/** Sous le pas montré : déplie la liste entière, les pas faits cochés (P18, planche 3). */
+export const VOIR_TOUS_MES_PREMIERS_PAS = 'Voir tous mes premiers pas';
+/** Le mot d'un pas fait, pour le lecteur d'écran (la coche le montre). */
+// à revalider (Thibault)
+export const PAS_FAIT = 'Fait';
+/** Le rang du pas montré : « 2 sur 5 » (P18, planche 3). */
+export function rangDuPas(rang: number, total: number): string {
+  return `${rang} sur ${total}`;
+}
 
 /** L'écran qu'ouvre un pas : uniquement des ouvertures qui existent dans `navigation.ts`. */
 export type CiblePas =
@@ -218,14 +231,127 @@ export function nomCible(cible: CiblePas): string | null {
   }
 }
 
+/** Une date d'arrêt est-elle choisie (« je prépare ») ? */
+function dateChoisie(datePrevue: Jour | null | undefined): datePrevue is Jour {
+  return typeof datePrevue === 'string' && datePrevue !== '';
+}
+
 /**
  * Les pas à montrer pour un objectif, tels qu'ils s'affichent : pour « je prépare », une date déjà
- * choisie fait de B1-1 un pas fait (§C) — le seul pas que l'app sait fait.
+ * choisie donne à B1-1 son titre de pas fait (§C).
  */
 export function pasAMontrer(objectif: Objectif, etat: Pick<EtatObjectif, 'datePrevue'>, jour?: Jour): PasDebut[] {
   return PREMIERS_PAS[objectif].pas.map((p, i) =>
-    objectif === 'prepare' && i === 0 && typeof etat.datePrevue === 'string' && etat.datePrevue !== ''
+    objectif === 'prepare' && i === 0 && dateChoisie(etat.datePrevue)
       ? { ...p, titre: JOUR_CHOISI_TITRE, texte: jourChoisiTexte(etat.datePrevue, jour) }
       : p,
   );
+}
+
+// ---------------------------------------------------------------------------------------
+// Les pas faits (P18/S2 ; arbitrage « fait » d'un premier pas, décision du 2026-12-18)
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Ce que l'appareil garde déjà et qui dit qu'un pas est fait — aucune clé nouvelle : la date
+ * d'arrêt choisie, les outils menés au bout (`progression.outils`), les raisons de « Mes
+ * motivations », les craintes cochées ou écrites, les dossiers lus. Seule chose ajoutée, dans la
+ * clé déjà existante des premiers pas (`etp.patient.premiersPas`) : les pas **touchés** depuis la
+ * carte — un outil ainsi ouvert, ou un pas qui n'a aucune autre source (un écran de Comprendre).
+ */
+export interface SourcesPasFaits {
+  datePrevue?: Jour | null;
+  /** Outils menés au bout : identifiant → nombre de fois. */
+  outilsTermines: Readonly<Record<string, number>>;
+  /** Raisons retenues dans « Mes motivations ». */
+  raisons: number;
+  /** Craintes cochées ou écrites dans « Je dépasse mes craintes ». */
+  craintes: number;
+  /** Identifiants des dossiers lus. */
+  dossiersLus: readonly string[];
+  /** Pas touchés depuis la carte (`clePas`). */
+  touches: readonly string[];
+}
+
+/** Aucune source : rien n'est fait. */
+export const SOURCES_PAS_VIDES: SourcesPasFaits = { outilsTermines: {}, raisons: 0, craintes: 0, dossiersLus: [], touches: [] };
+
+/** La clé d'un pas touché : son écran cible (deux pas qui ouvrent le même écran se touchent ensemble). */
+export function clePas(cible: CiblePas): string {
+  switch (cible.type) {
+    case 'objectif':
+      return `objectif:${cible.vers}`;
+    case 'outil':
+      return `outil:${cible.id}`;
+    case 'dossier':
+      return `dossier:${cible.id}`;
+    case 'comprendre':
+      return `comprendre:${Object.entries(cible.cible)
+        .filter(([, v]) => v !== undefined)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}=${String(v)}`)
+        .join(',')}`;
+    case 'motivations':
+    case 'craintes':
+      return cible.type;
+  }
+}
+
+/**
+ * Un pas est-il fait ? Selon son écran : la date choisie (« Mon objectif ») ; l'outil mené au bout,
+ * ou ouvert depuis la carte ; une raison écrite ; une crainte cochée ou écrite ; le dossier lu ;
+ * un écran de Comprendre, qui n'a pas d'autre source, ouvert depuis la carte.
+ */
+export function pasFait(pas: PasDebut, s: SourcesPasFaits): boolean {
+  const cible = pas.cible;
+  switch (cible.type) {
+    case 'objectif':
+      return dateChoisie(s.datePrevue);
+    case 'outil':
+      return (s.outilsTermines[cible.id] ?? 0) > 0 || s.touches.includes(clePas(cible));
+    case 'motivations':
+      return s.raisons > 0;
+    case 'craintes':
+      return s.craintes > 0;
+    case 'dossier':
+      return s.dossiersLus.includes(cible.id);
+    case 'comprendre':
+      return s.touches.includes(clePas(cible));
+  }
+}
+
+/** Les pas de l'objectif, faits ou non, dans l'ordre. */
+export function pasFaits(objectif: Objectif, s: SourcesPasFaits): boolean[] {
+  return PREMIERS_PAS[objectif].pas.map((p) => pasFait(p, s));
+}
+
+export interface ProchainPas {
+  /** Sa place dans la liste (0 pour le premier). */
+  index: number;
+  /** Son rang affiché (« 2 » de « 2 sur 5 »). */
+  rang: number;
+  total: number;
+}
+
+/** Le premier pas non fait de l'objectif, avec son rang ; `null` quand tous sont faits. */
+export function prochainPas(objectif: Objectif, s: SourcesPasFaits): ProchainPas | null {
+  const faits = pasFaits(objectif, s);
+  const index = faits.indexOf(false);
+  return index === -1 ? null : { index, rang: index + 1, total: faits.length };
+}
+
+/**
+ * Un premier pas fait par un geste de la personne (pour le compagnon, P18, planche 3) : la date
+ * choisie ne compte pas — elle vient de la réponse à « Où en êtes-vous ? », pas d'un pas.
+ */
+export function pasFaitParUnGeste(objectif: Objectif, s: SourcesPasFaits): boolean {
+  return PREMIERS_PAS[objectif].pas.some((p) => p.cible.type !== 'objectif' && pasFait(p, s));
+}
+
+/**
+ * Un pas à la fois (« Mon prochain pas », planche 3) pour les trois objectifs d'arrêt ; « je n'y
+ * suis pas encore » garde ses trois pas à la suite, sous son propre titre (planche 2).
+ */
+export function unPasALaFois(objectif: Objectif): boolean {
+  return objectif !== 'reflexion';
 }

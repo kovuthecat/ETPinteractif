@@ -127,16 +127,16 @@ describe('Aujourd\'hui — les repères', () => {
     expect(t).not.toContain('Envies traversées');
   });
 
-  it('objectif choisi, rien d\'épinglé : le seul repère par défaut et le lien', () => {
+  it('objectif choisi, rien d\'épinglé : le seul repère par défaut, sans lien (P18/S2 : le choix vit dans Mon parcours)', () => {
     aujourdhui();
     simulerStockage(etatVide(), ARRETE);
     const t = texte(accueil());
     expect(t).toContain('13 jours depuis mon arrêt');
-    expect(t).toContain('Choisir mes repères');
+    expect(t).not.toContain('Choisir mes repères');
     expect(t).not.toContain('Prochain repère');
   });
 
-  it('trois repères épinglés : une carte, les trois lignes, et le lien ; au-dessus de « Noter une cigarette » (P16/S1)', () => {
+  it('trois repères épinglés : une carte, les trois lignes, sans lien ; au-dessus de « Noter une cigarette » (P16/S1)', () => {
     aujourdhui();
     simulerStockage({ ...EXEMPLE, indicateurs: ['duree-arret', 'prochain-repere', 'euros'] }, ARRETE);
     const html = accueil();
@@ -144,7 +144,7 @@ describe('Aujourd\'hui — les repères', () => {
     expect(t).toContain('Depuis mon arrêt 13 jours');
     expect(t).toContain('Prochain repère dans 1 jour');
     expect(t).toMatch(/Non dépensés 122 €/);
-    expect(t).toContain('Choisir mes repères');
+    expect(t).not.toContain('Choisir mes repères');
     expect(html.indexOf('Depuis mon arrêt')).toBeLessThan(html.indexOf('Noter une cigarette'));
     expect(html).not.toContain('envie de fumer');
   });
@@ -217,12 +217,12 @@ describe('Aujourd\'hui — les annonces', () => {
     expect(t).toContain('Première envie traversée');
   });
 
-  it('l\'annonce, carte du moment (P16/S1), vient avant les repères ; le point du jour attend sous « Ensuite »', () => {
+  it('l\'annonce, carte du moment (P16/S1), vient sous les repères en tête (P18/S2) ; le point du jour attend sous « Ensuite »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE);
     const html = accueil();
     const t = texte(html);
-    expect(t.indexOf('Nouveau niveau')).toBeLessThan(t.indexOf('13 jours depuis mon arrêt'));
+    expect(t.indexOf('13 jours depuis mon arrêt')).toBeLessThan(t.indexOf('Nouveau niveau'));
     // Replié : la carte du point du jour n'est pas rendue, son nom est dans la sous-ligne.
     expect(html).not.toContain('point-du-jour-titre');
     expect(t).toMatch(/Ensuite .*point du jour/i);

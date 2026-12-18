@@ -191,8 +191,9 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
     expect(html).not.toContain(IMAGE);
     const carte = html.indexOf('Choisir un compagnon');
     expect(carte).toBeGreaterThan(-1);
-    // P16/S1 : la carte, puis les repères, puis « Noter une cigarette » ; le point du jour est sous « Ensuite ».
-    expect(carte).toBeLessThan(html.indexOf('Choisir mes repères'));
+    // P18/S2 : les repères en tête (sans « Choisir mes repères »), la carte, puis « Noter une
+    // cigarette » ; le point du jour est sous « Ensuite ».
+    expect(html).not.toContain('Choisir mes repères');
     expect(carte).toBeLessThan(html.indexOf('Noter une cigarette'));
     expect(html).not.toContain('point-du-jour-titre');
     expect(html).toContain('Il grandit avec vos niveaux. Vous pourrez en changer sans rien perdre.');

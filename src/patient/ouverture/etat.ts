@@ -7,14 +7,22 @@
  * 1. **La présentation vue** (`CLE_PRESENTATION`) : écrite à la fin de la présentation, jamais à son
  *    ouverture. La porte se décide **une fois, au lancement** (`presentationAMontrer`), et vit en
  *    mémoire dans `PatientApp` : ce module n'offre aucun abonnement pour elle.
- * 2. **Les premiers pas proposés** (`CLE_PREMIERS_PAS`) : l'objectif pour lequel la carte « Pour bien
- *    commencer » est proposée, et s'il a été rangé (§C, §G.2). Rien d'autre : pas d'historique des
- *    pas. Écrit à chaque **changement** d'objectif (`choisirObjectif`, `objectif/useObjectif.ts`).
+ * 2. **Les premiers pas proposés** (`CLE_PREMIERS_PAS`) : l'objectif pour lequel la carte « Mon
+ *    prochain pas » est proposée, s'il a été retiré d'Aujourd'hui (§C, §G.2), et — P18/S2 — les pas
+ *    **touchés** depuis la carte (`touches`, clés `clePas`), seule source de « fait » des pas qui
+ *    n'en ont pas d'autre. Aucune clé nouvelle : la même clé, donc sauvegardée et effacée avec le
+ *    reste. Écrit à chaque **changement** d'objectif (`choisirObjectif`, `objectif/useObjectif.ts`),
+ *    et à chaque pas touché (`toucherPas`).
  */
 import { useEffect, useState } from 'react';
+import { lireCraintes } from '../craintes/craintes';
+import { lireDossiers } from '../dossiers/etat';
 import { CLE_VERSION, type EtatDonnees } from '../lib/donnees';
 import { ecrireBrut, lireBrut, listerClesDonnees, surChangementDonnees } from '../lib/storage';
-import { OBJECTIFS, type Objectif } from '../objectif/objectif';
+import { lireMotivations } from '../motivations/motivations';
+import { OBJECTIFS, type EtatObjectif, type Objectif } from '../objectif/objectif';
+import { lireProgression } from '../progression/gestes';
+import type { SourcesPasFaits } from './premiersPas';
 
 // ---------------------------------------------------------------------------------------
 // La présentation vue
@@ -63,12 +71,21 @@ export const CLE_PREMIERS_PAS = 'etp.patient.premiersPas';
 export interface EtatPremiersPas {
   /** L'objectif pour lequel les premiers pas restent proposés. */
   objectif: Objectif;
-  /** « Ranger dans Mon parcours » : la carte a quitté Aujourd'hui (elle reste dans Mon parcours). */
+  /** « Ne plus afficher ici » : la carte a quitté Aujourd'hui (elle reste dans Mon parcours). */
   range: boolean;
+  /** Les pas touchés depuis la carte (`clePas`), sans doublon ; absent tant qu'aucun ne l'est. */
+  touches?: string[];
 }
 
 function estObjectif(x: unknown): x is Objectif {
   return typeof x === 'string' && (OBJECTIFS as readonly string[]).includes(x);
+}
+
+/** Les pas touchés, lus avec tolérance : des chaînes non vides, sans doublon ; rien → champ absent. */
+function lireTouches(x: unknown): Pick<EtatPremiersPas, 'touches'> {
+  if (!Array.isArray(x)) return {};
+  const touches = [...new Set(x.filter((t): t is string => typeof t === 'string' && t !== ''))];
+  return touches.length === 0 ? {} : { touches };
 }
 
 /** Lecture tolérante du disque : absent, illisible ou d'une autre forme → `null`. */
@@ -78,9 +95,9 @@ export function lirePremiersPasStockes(): EtatPremiersPas | null {
     if (brut === null) return null;
     const valeur: unknown = JSON.parse(brut);
     if (typeof valeur !== 'object' || valeur === null) return null;
-    const { objectif, range } = valeur as Record<string, unknown>;
+    const { objectif, range, touches } = valeur as Record<string, unknown>;
     if (!estObjectif(objectif)) return null;
-    return { objectif, range: range === true };
+    return { objectif, range: range === true, ...lireTouches(touches) };
   } catch {
     return null;
   }
@@ -106,14 +123,49 @@ function ecrire(etat: EtatPremiersPas): void {
   abonnes.forEach((rappel) => rappel(etat));
 }
 
-/** Un nouvel objectif vient d'être choisi : ses premiers pas sont proposés, la carte revient. */
-export function proposerPremiersPas(objectif: Objectif): void {
-  ecrire({ objectif, range: false });
+/** Les pas déjà touchés : ils le restent d'un objectif à l'autre (un écran vu reste vu). */
+function touchesGardees(): Pick<EtatPremiersPas, 'touches'> {
+  const touches = lirePremiersPas()?.touches;
+  return touches === undefined ? {} : { touches };
 }
 
-/** « Ranger dans Mon parcours » : la carte quitte Aujourd'hui, pour cet objectif. */
+/** Un nouvel objectif vient d'être choisi : ses premiers pas sont proposés, la carte revient. */
+export function proposerPremiersPas(objectif: Objectif): void {
+  ecrire({ objectif, range: false, ...touchesGardees() });
+}
+
+/** « Ne plus afficher ici » : la carte quitte Aujourd'hui, pour cet objectif. */
 export function rangerPremiersPas(objectif: Objectif): void {
-  ecrire({ objectif, range: true });
+  ecrire({ objectif, range: true, ...touchesGardees() });
+}
+
+/**
+ * Un pas touché depuis la carte (son écran va s'ouvrir) : sa clé est gardée, une fois. Sans
+ * premiers pas proposés (personne d'avant P12/S14, qui les ouvre depuis Mon parcours), l'état
+ * s'écrit rangé : la carte n'apparaît pas pour autant sur Aujourd'hui.
+ */
+export function toucherPas(cle: string, objectif: Objectif): void {
+  const etat = lirePremiersPas();
+  const touches = etat?.touches ?? [];
+  if (cle === '' || touches.includes(cle)) return;
+  ecrire({ objectif: etat?.objectif ?? objectif, range: etat?.range ?? true, touches: [...touches, cle] });
+}
+
+/**
+ * Ce que l'appareil sait des pas faits, lu une fois (au montage de la carte ou de l'écran) : la date
+ * prévue (passée par l'écran, qui a l'objectif), et le reste relu ici. Lecture tolérante : chaque
+ * lecteur rend un état vide plutôt que de lever.
+ */
+export function lireSourcesPas(objectif: Pick<EtatObjectif, 'datePrevue'>): SourcesPasFaits {
+  const craintes = lireCraintes();
+  return {
+    datePrevue: objectif.datePrevue,
+    outilsTermines: lireProgression().outils,
+    raisons: lireMotivations().raisons.length,
+    craintes: craintes.cochees.length + craintes.libres.length,
+    dossiersLus: Object.keys(lireDossiers().lus),
+    touches: lirePremiersPas()?.touches ?? [],
+  };
 }
 
 /** La carte « Pour bien commencer » est-elle sur Aujourd'hui ? Seulement pour l'objectif en cours, non rangée. */

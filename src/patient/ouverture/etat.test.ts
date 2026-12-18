@@ -7,7 +7,23 @@ import { CLE_CARNET } from '../carnet/lireCarnet';
 import { CLE_VERSION, exporterDonnees, importerDonnees, initialiserDonnees } from '../lib/donnees';
 import { effacerDonneesPatient } from '../lib/storage';
 import { CLE_OBJECTIF, OBJECTIF_VIDE } from '../objectif/objectif';
-import { CLE_PRESENTATION, marquerPresentationVue, presentationAMontrer } from './etat';
+import { CLE_CRAINTES } from '../craintes/craintes';
+import { CLE_DOSSIERS } from '../dossiers/etat';
+import { CLE_MOTIVATIONS } from '../motivations/motivations';
+import { CLE_PROGRESSION } from '../progression/gestes';
+import {
+  CLE_PREMIERS_PAS,
+  CLE_PRESENTATION,
+  lirePremiersPasStockes,
+  lireSourcesPas,
+  marquerPresentationVue,
+  oublierMemoirePremiersPas,
+  presentationAMontrer,
+  proposerPremiersPas,
+  rangerPremiersPas,
+  toucherPas,
+} from './etat';
+import { prochainPas } from './premiersPas';
 
 /** Un stockage simulé ; `refuser` : chaque écriture lève (mode privé strict, quota). */
 function simulerStockage(contenu: Record<string, string> = {}, refuser = false) {
@@ -34,6 +50,7 @@ function lancement(): boolean {
 
 afterEach(() => {
   delete (globalThis as { localStorage?: unknown }).localStorage;
+  oublierMemoirePremiersPas();
 });
 
 describe('La présentation à montrer, au lancement', () => {
@@ -96,5 +113,79 @@ describe('La présentation à montrer, au lancement', () => {
     simulerStockage();
     expect(importerDonnees(JSON.parse(JSON.stringify(sauvegarde)))).toEqual({ ok: true });
     expect(lancement()).toBe(false);
+  });
+});
+
+describe('Les pas touchés (P18/S2) : dans la clé des premiers pas, sauvegardés et effacés avec elle', () => {
+  it('un pas touché est gardé une fois, sous `etp.patient.` ; proposer et retirer la carte le gardent', () => {
+    const m = simulerStockage();
+    proposerPremiersPas('prepare');
+    expect(JSON.parse(m.get(CLE_PREMIERS_PAS)!)).toEqual({ objectif: 'prepare', range: false });
+    toucherPas('comprendre:liste=protocole', 'prepare');
+    toucherPas('comprendre:liste=protocole', 'prepare');
+    expect(CLE_PREMIERS_PAS.startsWith('etp.patient.')).toBe(true);
+    expect(JSON.parse(m.get(CLE_PREMIERS_PAS)!)).toEqual({ objectif: 'prepare', range: false, touches: ['comprendre:liste=protocole'] });
+    rangerPremiersPas('prepare');
+    proposerPremiersPas('diminue');
+    expect(lirePremiersPasStockes()).toEqual({ objectif: 'diminue', range: false, touches: ['comprendre:liste=protocole'] });
+  });
+
+  it('sans premiers pas proposés : le pas touché s\'écrit, la carte reste retirée', () => {
+    simulerStockage();
+    toucherPas('outil:outil-routine', 'diminue');
+    expect(lirePremiersPasStockes()).toEqual({ objectif: 'diminue', range: true, touches: ['outil:outil-routine'] });
+  });
+
+  it('lecture tolérante : touches illisibles ou d\'une autre forme → ignorées, le reste lu', () => {
+    for (const touches of ['x', 3, null, [1, '', null]]) {
+      simulerStockage({ [CLE_PREMIERS_PAS]: JSON.stringify({ objectif: 'arrete', range: true, touches }) });
+      expect(lirePremiersPasStockes()).toEqual({ objectif: 'arrete', range: true });
+    }
+    simulerStockage({ [CLE_PREMIERS_PAS]: JSON.stringify({ objectif: 'arrete', touches: ['a', 'a', 7, 'b'] }) });
+    expect(lirePremiersPasStockes()).toEqual({ objectif: 'arrete', range: false, touches: ['a', 'b'] });
+  });
+
+  it('stockage indisponible : toucher un pas ne lève pas, et il vaut pour la visite', () => {
+    simulerStockage({}, true);
+    expect(() => toucherPas('motivations', 'prepare')).not.toThrow();
+    expect(lireSourcesPas({}).touches).toEqual(['motivations']);
+  });
+
+  it('les sources, relues de l\'appareil : outils menés au bout, raisons, craintes, dossiers lus, pas touchés', () => {
+    simulerStockage({
+      [CLE_PROGRESSION]: JSON.stringify({ outils: { 'outil-routine': 1 } }),
+      [CLE_MOTIVATIONS]: JSON.stringify({ raisons: ['Pour ma fille'] }),
+      [CLE_CRAINTES]: JSON.stringify({ cochees: [], libres: ['Grossir'] }),
+      [CLE_DOSSIERS]: JSON.stringify({ lus: { 'pourquoi-si-dur': '2026-12-17' } }),
+      [CLE_PREMIERS_PAS]: JSON.stringify({ objectif: 'diminue', range: false, touches: ['comprendre:liste=protocole'] }),
+    });
+    const s = lireSourcesPas({ datePrevue: '2026-12-28' });
+    expect(s).toEqual({
+      datePrevue: '2026-12-28',
+      outilsTermines: { 'outil-routine': 1 },
+      raisons: 1,
+      craintes: 1,
+      dossiersLus: ['pourquoi-si-dur'],
+      touches: ['comprendre:liste=protocole'],
+    });
+    // « je diminue » : outil, Comprendre — le 3e pas est le prochain.
+    expect(prochainPas('diminue', s)?.rang).toBe(3);
+    // Rien d'illisible ne lève.
+    simulerStockage({ [CLE_PROGRESSION]: '{x', [CLE_MOTIVATIONS]: '[', [CLE_CRAINTES]: '1', [CLE_DOSSIERS]: 'null' });
+    expect(lireSourcesPas({})).toMatchObject({ outilsTermines: {}, raisons: 0, craintes: 0, dossiersLus: [], touches: [] });
+  });
+
+  it('les pas touchés partent dans la sauvegarde, reviennent à la restauration, et partent avec « Tout effacer »', () => {
+    simulerStockage();
+    toucherPas('outil:outil-si-alors', 'prepare');
+    const sauvegarde = exporterDonnees();
+    expect(JSON.parse(sauvegarde.donnees[CLE_PREMIERS_PAS] as string).touches).toEqual(['outil:outil-si-alors']);
+    simulerStockage();
+    oublierMemoirePremiersPas();
+    expect(importerDonnees(JSON.parse(JSON.stringify(sauvegarde)))).toEqual({ ok: true });
+    expect(lirePremiersPasStockes()?.touches).toEqual(['outil:outil-si-alors']);
+    const m = simulerStockage({ [CLE_PREMIERS_PAS]: JSON.stringify({ objectif: 'prepare', range: true, touches: ['x'] }) });
+    effacerDonneesPatient();
+    expect(m.has(CLE_PREMIERS_PAS)).toBe(false);
   });
 });

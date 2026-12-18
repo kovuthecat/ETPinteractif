@@ -16,6 +16,7 @@ import { carteSuiviAMontrer } from '../objectif/CartesSuivi';
 import type { EtatObjectif, Jour } from '../objectif/objectif';
 import { carteObjectifDue } from '../objectif/regles';
 import { carteAMontrer, type EtatPremiersPas } from '../ouverture/etat';
+import { pasFaitParUnGeste, prochainPas, type SourcesPasFaits } from '../ouverture/premiersPas';
 import type { EtatPointDuJour } from '../pointDuJour/etatPointDuJour';
 import { pointDuJourAMontrer } from '../pointDuJour/PointDuJour';
 import { annonceDue } from '../progression/Annonce';
@@ -51,6 +52,8 @@ export interface SourcesCarte {
   objectif: EtatObjectif;
   jour: Jour;
   premiersPas: EtatPremiersPas | null;
+  /** Ce que l'appareil sait des pas faits (`lireSourcesPas`) : la carte montre le premier non fait. */
+  sourcesPas: SourcesPasFaits;
   /** La vue du compagnon (`useVueCompagnon().vue`) : « Choisir un compagnon » est-il à proposer ? */
   vueCompagnon: Pick<VueCompagnon, 'choixAProposer'>;
   progression: EtatProgression;
@@ -92,20 +95,35 @@ export function revueDue(objectif: EtatObjectif, jour: Jour): boolean {
 }
 
 /**
+ * Un premier geste a-t-il eu lieu (P18, planche 3, « Compagnon le premier jour ») ? Un outil mené au
+ * bout, une envie traversée, ou un premier pas fait — la date choisie en répondant à « Où en
+ * êtes-vous ? » n'en est pas un. Avant, le choix du compagnon n'est pas proposé.
+ */
+export function premierGesteFait(s: Pick<SourcesCarte, 'objectif' | 'progression' | 'sourcesPas'>): boolean {
+  if (Object.keys(s.progression.outils).length > 0 || s.progression.enviesTraversees > 0) return true;
+  const objectif = s.objectif.objectif;
+  return objectif !== null && pasFaitParUnGeste(objectif, s.sourcesPas);
+}
+
+/**
  * La carte a-t-elle quelque chose à montrer ? Les cartes de l'objectif (2 à 4) gardent la règle de
  * placement de l'accueil : jamais tant que « Où en êtes-vous ? » est due (une proposition à la fois).
+ * « Mon prochain pas » : tant qu'il reste un pas à faire. Le choix du compagnon : après un premier geste.
  */
 export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
   const due = questionDue(s);
+  const objectif = s.objectif.objectif;
   switch (id) {
     case 'objectif':
       return due;
     case 'premiersPas':
-      return !due && carteAMontrer(s.premiersPas, s.objectif.objectif);
+      return (
+        !due && objectif !== null && carteAMontrer(s.premiersPas, objectif) && prochainPas(objectif, s.sourcesPas) !== null
+      );
     case 'suivi':
       return !due && carteSuiviAMontrer(s.objectif, s.jour);
     case 'choixCompagnon':
-      return !due && s.vueCompagnon.choixAProposer;
+      return !due && s.vueCompagnon.choixAProposer && premierGesteFait(s);
     case 'annonce':
       return annonceDue(s.progression, s.contexteVictoires) !== null;
     case 'pointDuJour':
@@ -120,7 +138,7 @@ export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
 // à revalider (Thibault) : noms courts des cartes, dans la sous-ligne d'« Ensuite »
 const NOMS_COURTS: Record<Exclude<IdCarte, 'annonce'>, string> = {
   objectif: 'votre objectif',
-  premiersPas: 'pour bien commencer',
+  premiersPas: 'mon prochain pas',
   suivi: 'le suivi de votre objectif',
   choixCompagnon: 'choisir un compagnon',
   pointDuJour: 'le point du jour',

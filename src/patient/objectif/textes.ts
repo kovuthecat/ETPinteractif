@@ -125,6 +125,17 @@ export function renvoiPour(objectif: Objectif): string | undefined {
   return objectif === 'diminue' ? RENVOI_DIMINUE : RENVOI_ARRET;
 }
 
+/**
+ * La phrase de renvoi dite sur Aujourd'hui après une réponse (P18, planche 3) : plus le bandeau de
+ * l'arrêt (`RENVOI_ARRET`) — le premier pas « Prévoir mes aides » dit la même chose, et le 39 89 ne
+ * s'y lit plus deux fois. Ce texte reste dans « Mon objectif » et dans les dossiers. « Je diminue »
+ * garde la sienne.
+ */
+export function renvoiSurAujourdhui(objectif: Objectif): string | undefined {
+  const renvoi = renvoiPour(objectif);
+  return renvoi === RENVOI_ARRET ? undefined : renvoi;
+}
+
 // ---------------------------------------------------------------------------------------
 // Le repère d'accueil (`L3-tenir-ajouts.md` §N, « objectif choisi, aucun indicateur choisi »)
 // ---------------------------------------------------------------------------------------

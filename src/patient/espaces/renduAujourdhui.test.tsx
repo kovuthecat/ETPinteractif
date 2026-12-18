@@ -12,10 +12,12 @@ import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { JOUR_CHOISI } from '../objectif/textesCartesSuivi';
 import { CLE_PREMIERS_PAS } from '../ouverture/etat';
-import { TITRE_CARTE_PREMIERS_PAS } from '../ouverture/premiersPas';
+import { RANGER, TITRE_CARTE_PREMIERS_PAS, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
 import { CLE_POINT_DU_JOUR, lirePointDuJour, repondreEtGarder } from '../pointDuJour/etatPointDuJour';
 import { CLE_PROGRESSION, etatVide as progressionVide } from '../progression/gestes';
-import { NOUVELLE_VICTOIRE } from '../progression/victoires';
+import { progression as progressionDe } from '../progression/points';
+import { contexteVictoires } from '../progression/useProgression';
+import { NOUVELLE_VICTOIRE, victoiresObtenues } from '../progression/victoires';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_REPONSES } from '../tests/reponses';
 import Aujourdhui, { dateDuJour, ENSUITE } from './Aujourdhui';
@@ -74,6 +76,20 @@ function baseRang7(): void {
   poser(CLE_MOTIVATIONS, { raisons: [], confiance: 2 });
 }
 
+/**
+ * Un outil mené au bout, ses victoires et son niveau déjà annoncés : le premier geste qui ouvre le
+ * choix du compagnon (P18/S2), sans allumer l'annonce.
+ */
+function outilTermine() {
+  const p = { ...progressionVide(), outils: { 'outil-respiration': 1 } };
+  const ctx = contexteVictoires(objectif({ silences: { carteObjectif: JOUR } }), JOUR);
+  return {
+    ...p,
+    victoiresAnnoncees: victoiresObtenues(p, ctx).map((v) => v.id),
+    dernierNiveauAnnonce: Math.max(1, progressionDe(p, 0).niveau),
+  };
+}
+
 /** Pour chaque rang : le stockage qui le met en tête (sur la base de rang 7), et ce que sa carte affiche. */
 const RANGS: Record<IdCarte, { preparer: () => void; affiche: string }> = {
   objectif: { preparer: () => poser(CLE_OBJECTIF, objectif()), affiche: 'Où en êtes-vous ?' },
@@ -85,7 +101,14 @@ const RANGS: Record<IdCarte, { preparer: () => void; affiche: string }> = {
     affiche: TITRE_CARTE_PREMIERS_PAS,
   },
   suivi: { preparer: () => poser(CLE_OBJECTIF, PREPARE_JOUR_CHOISI), affiche: JOUR_CHOISI },
-  choixCompagnon: { preparer: () => stockage.delete(CLE_COMPAGNON), affiche: TITRE_CARTE_COMPAGNON },
+  choixCompagnon: {
+    // Pas de choix fait, et un premier geste (P18/S2 : rien avant).
+    preparer: () => {
+      stockage.delete(CLE_COMPAGNON);
+      poser(CLE_PROGRESSION, outilTermine());
+    },
+    affiche: TITRE_CARTE_COMPAGNON,
+  },
   annonce: {
     preparer: () => poser(CLE_PROGRESSION, { ...progressionVide(), enviesTraversees: 1 }),
     affiche: `aria-label="${NOUVELLE_VICTOIRE}"`,
@@ -170,6 +193,50 @@ describe("Aujourd'hui — la carte du moment, rang par rang", () => {
   });
 });
 
+describe("Aujourd'hui — « Je prépare un arrêt », date choisie (P18/S2, planche 3)", () => {
+  /** Choisie le 1er décembre, arrêt prévu le 28 : premiers pas proposés, rien d'autre de fait. */
+  function prepareAvecDate(): string {
+    baseRang7();
+    poser(CLE_OBJECTIF, changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: '2026-12-28' }));
+    poser(CLE_PREMIERS_PAS, { objectif: 'prepare', range: false });
+    return accueil();
+  }
+
+  it('le compte à rebours en tête, avant la carte du pas ; un seul pas, « Prévoir mes aides », « 2 sur 5 »', () => {
+    const html = prepareAvecDate();
+    const t = texte(html);
+    expect(carteRendue(html)).toBe('premiersPas');
+    expect(t).toContain('Mon arrêt : le 28 décembre, dans 13 jours');
+    expect(t.indexOf('Mon arrêt')).toBeLessThan(t.indexOf(TITRE_CARTE_PREMIERS_PAS));
+    expect(t).toContain(`${TITRE_CARTE_PREMIERS_PAS} 2 sur 5`);
+    expect(t).toContain('Prévoir mes aides');
+    // Un pas à la fois : ni le pas fait, ni les suivants.
+    expect(t).not.toContain('Mes plans “SI… ALORS…”');
+    expect(t).not.toContain("Mon jour d'arrêt est choisi");
+    expect(t).toContain(VOIR_TOUS_MES_PREMIERS_PAS);
+    expect(t).toContain(RANGER);
+  });
+
+  it('« 39 89 » une seule fois à l\'écran ; ni « Ranger dans Mon parcours », ni « Choisir mes repères »', () => {
+    const t = texte(prepareAvecDate());
+    expect(t.match(/39 89/g)).toHaveLength(1);
+    expect(t).not.toContain('Ranger dans Mon parcours');
+    expect(t).not.toContain('Choisir mes repères');
+    // La phrase dite après une réponse n'est plus le bandeau de l'arrêt (`renvoiSurAujourdhui`).
+    expect(sourceAccueil).not.toMatch(/ConfirmationObjectif|renvoiPour\(/);
+    expect(sourceAccueil).toMatch(/renvoiSurAujourdhui\(objectif\)/);
+  });
+
+  it('un pas fait par une autre source que la date (un écran de Comprendre ouvert depuis la carte) : la carte passe au suivant, « 3 sur 5 »', () => {
+    baseRang7();
+    poser(CLE_OBJECTIF, changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: '2026-12-28' }));
+    poser(CLE_PREMIERS_PAS, { objectif: 'prepare', range: false, touches: ['comprendre:liste=protocole'] });
+    const t = texte(accueil());
+    expect(t).toContain(`${TITRE_CARTE_PREMIERS_PAS} 3 sur 5`);
+    expect(t).toContain('Mes plans “SI… ALORS…”');
+  });
+});
+
 describe("Aujourd'hui — la carte ne change pas pendant la visite", () => {
   it('répondre au point du jour : la visite suivante passe à la carte d\'après ; celle-ci ne recalcule pas', () => {
     baseRang7();
@@ -216,6 +283,7 @@ describe("Aujourd'hui — « Je n'y suis pas encore »", () => {
     reflexion();
     const html = accueil();
     const t = texte(html);
+    expect(t.indexOf("Prenez le temps qu'il faut.")).toBeLessThan(t.indexOf('Pour commencer à y voir clair'));
     expect(carteRendue(html)).toBe('premiersPas');
     expect(t).toContain('Pour commencer à y voir clair');
     for (const pas of ['Ce qui compte pour moi', "Ce qui m'inquiète", 'Comprendre ma dépendance']) expect(t).toContain(pas);

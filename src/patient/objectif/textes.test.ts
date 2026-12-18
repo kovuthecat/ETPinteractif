@@ -64,6 +64,7 @@ import {
   RENVOI_ARRET,
   RENVOI_DIMINUE,
   renvoiPour,
+  renvoiSurAujourdhui,
   REPERE_REFLEXION,
   CHANGER_DE_REPONSE,
   TITRE_REVUE,
@@ -141,6 +142,15 @@ describe('textes de la carte, mot pour mot (L3 §A)', () => {
     expect(renvoiPour('arrete')).toBe(g1n8);
     // « Je n'y suis pas encore » (P18) : aucune phrase de renvoi après la réponse.
     expect(renvoiPour('reflexion')).toBeUndefined();
+  });
+
+  it("sur Aujourd'hui (P18/S2, planche 3) : plus le bandeau de l'arrêt ; « je diminue » garde le sien", () => {
+    expect(renvoiSurAujourdhui('prepare')).toBeUndefined();
+    expect(renvoiSurAujourdhui('arrete')).toBeUndefined();
+    expect(renvoiSurAujourdhui('reflexion')).toBeUndefined();
+    expect(renvoiSurAujourdhui('diminue')).toBe(RENVOI_DIMINUE);
+    // Le texte de l'arrêt reste, ailleurs (« Mon objectif »).
+    expect(renvoiPour('prepare')).toBe(RENVOI_ARRET);
   });
 
   it("« je n'y suis pas encore » : son repère, son lien, la carte des quatorze jours (P18)", () => {

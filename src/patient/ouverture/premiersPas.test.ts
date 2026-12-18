@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import doc from '../../../docs/patient/premier-lancement.md?raw';
+import decision from '../../../docs/decisions/2026-12-18-app-patient-corrections-revue.md?raw';
 import { trouverDossier } from '../../content/tabac/dossiers';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
@@ -16,19 +17,30 @@ import { ACCUEIL, ouvrirComprendre, ouvrirDossier, ouvrirModule, ouvrirMonObject
 import { OBJECTIFS } from '../objectif/objectif';
 import {
   ACCUSE_RANGE,
+  clePas,
   JOUR_CHOISI_TITRE,
   jourChoisiTexte,
   MES_PREMIERS_PAS,
   nomCible,
   pasAMontrer,
+  pasFait,
+  pasFaitParUnGeste,
+  pasFaits,
   PREMIERS_PAS,
+  prochainPas,
   RANGER,
+  rangDuPas,
+  SOURCES_PAS_VIDES,
   TITRE_CARTE_PREMIERS_PAS,
   titreCartePremiersPas,
+  unPasALaFois,
+  VOIR_TOUS_MES_PREMIERS_PAS,
   type CiblePas,
+  type SourcesPasFaits,
 } from './premiersPas';
 
 const DOC = doc.replace(/\s+/g, ' ');
+const DECISION = decision.replace(/\s+/g, ' ');
 
 /** Les trois objectifs d'avant P18 : « je n'y suis pas encore » a ses propres tests, plus bas. */
 const TROIS = OBJECTIFS.filter((o) => o !== 'reflexion');
@@ -143,10 +155,8 @@ describe('Les premiers pas, pour chacun des trois objectifs (§B)', () => {
         ...(PREMIERS_PAS[o].entree === undefined ? [] : [PREMIERS_PAS[o].entree]),
         ...PREMIERS_PAS[o].pas.flatMap((p) => [p.titre, p.texte]),
       ]),
-      TITRE_CARTE_PREMIERS_PAS,
       titreCartePremiersPas('reflexion'),
       MES_PREMIERS_PAS,
-      RANGER,
       ACCUSE_RANGE,
       JOUR_CHOISI_TITRE,
       jourChoisiTexte('2026-12-20', '2026-12-13'),
@@ -190,7 +200,7 @@ describe("« Je n'y suis pas encore » (P18, planche 2)", () => {
       },
       { titre: 'Comprendre ma dépendance', texte: "Pourquoi c'est si dur, sans jugement.", cible: { type: 'dossier', id: 'pourquoi-si-dur' } },
     ]);
-    // Les trois autres objectifs gardent « Pour bien commencer ».
+    // Les trois autres objectifs : « Mon prochain pas » (P18/S2).
     for (const o of TROIS) expect(titreCartePremiersPas(o)).toBe(TITRE_CARTE_PREMIERS_PAS);
   });
 
@@ -220,5 +230,96 @@ describe('Le seul pas que l’app sait fait : la date d’arrêt (§C, tranché 
   it('sans date (« Je ne sais pas encore »), ou pour un autre objectif : rien de marqué', () => {
     expect(pasAMontrer('prepare', {}, '2026-12-13')).toEqual(PREMIERS_PAS.prepare.pas);
     expect(pasAMontrer('diminue', { datePrevue: '2026-12-20' })).toEqual(PREMIERS_PAS.diminue.pas);
+  });
+});
+
+describe('« Mon prochain pas » : les libellés de la décision du 2026-12-18 (P18/S2, planche 3)', () => {
+  it('titre, rang, dépli et retrait : ceux de la décision, mot pour mot, et passent `controlerTexte`', () => {
+    expect(TITRE_CARTE_PREMIERS_PAS).toBe('Mon prochain pas');
+    expect(VOIR_TOUS_MES_PREMIERS_PAS).toBe('Voir tous mes premiers pas');
+    expect(RANGER).toBe('Ne plus afficher ici');
+    expect(rangDuPas(2, 5)).toBe('2 sur 5');
+    for (const t of [TITRE_CARTE_PREMIERS_PAS, VOIR_TOUS_MES_PREMIERS_PAS, RANGER]) {
+      expect(DECISION, t).toContain(t);
+      expect(controlerTexte(t), t).toEqual([]);
+    }
+  });
+
+  it('un pas à la fois pour les trois objectifs d\'arrêt ; « je n\'y suis pas encore » garde sa liste', () => {
+    for (const o of TROIS) expect(unPasALaFois(o)).toBe(true);
+    expect(unPasALaFois('reflexion')).toBe(false);
+  });
+});
+
+describe('Les pas faits (P18/S2) : chaque source fait avancer le pas montré', () => {
+  const vide = (patch: Partial<SourcesPasFaits> = {}): SourcesPasFaits => ({ ...SOURCES_PAS_VIDES, ...patch });
+
+  it('rien de fait : le premier pas, « 1 sur 5 »', () => {
+    expect(prochainPas('prepare', vide())).toEqual({ index: 0, rang: 1, total: 5 });
+    expect(rangDuPas(1, 5)).toBe('1 sur 5');
+    expect(pasFaits('prepare', vide())).toEqual([false, false, false, false, false]);
+  });
+
+  it('« je diminue » : un outil mené au bout fait passer de « 1 sur 5 » à « 2 sur 5 » — sans aucune date', () => {
+    expect(prochainPas('diminue', vide())?.rang).toBe(1);
+    const apres = vide({ outilsTermines: { 'outil-routine': 1 } });
+    expect(apres.datePrevue).toBeUndefined();
+    expect(prochainPas('diminue', apres)).toEqual({ index: 1, rang: 2, total: 5 });
+    expect(rangDuPas(prochainPas('diminue', apres)!.rang, 5)).toBe('2 sur 5');
+  });
+
+  it('« j\'ai arrêté » : le dossier lu fait passer au 2e pas', () => {
+    expect(prochainPas('arrete', vide({ dossiersLus: ['pourquoi-si-dur'] }))).toEqual({ index: 1, rang: 2, total: 4 });
+    // Un autre dossier lu ne compte pas.
+    expect(prochainPas('arrete', vide({ dossiersLus: ['un-autre'] }))?.rang).toBe(1);
+  });
+
+  it('« je prépare » : la date choisie fait le 1er pas ; « Prévoir mes aides » vient ensuite', () => {
+    const p = prochainPas('prepare', vide({ datePrevue: '2026-12-28' }));
+    expect(p).toEqual({ index: 1, rang: 2, total: 5 });
+    expect(PREMIERS_PAS.prepare.pas[p!.index].titre).toBe('Prévoir mes aides');
+    expect(pasFait(PREMIERS_PAS.prepare.pas[0], vide({ datePrevue: '' }))).toBe(false);
+  });
+
+  it('chaque source, pas par pas : outil ouvert depuis la carte, raison écrite, crainte cochée, écran de Comprendre touché', () => {
+    const [, aides, siAlors, raisons, craintes] = PREMIERS_PAS.prepare.pas;
+    // Outil : mené au bout, ou ouvert depuis la carte (touché).
+    expect(pasFait(siAlors, vide())).toBe(false);
+    expect(pasFait(siAlors, vide({ outilsTermines: { 'outil-si-alors': 2 } }))).toBe(true);
+    expect(pasFait(siAlors, vide({ outilsTermines: { 'outil-si-alors': 0 } }))).toBe(false);
+    expect(pasFait(siAlors, vide({ touches: [clePas(siAlors.cible)] }))).toBe(true);
+    // Motivations : au moins une raison.
+    expect(pasFait(raisons, vide({ raisons: 1 }))).toBe(true);
+    // Craintes : au moins une cochée ou écrite.
+    expect(pasFait(craintes, vide({ craintes: 1 }))).toBe(true);
+    // Comprendre : seul le toucher le fait (aucune autre source).
+    expect(pasFait(aides, vide({ outilsTermines: { 'outil-si-alors': 1 }, raisons: 1 }))).toBe(false);
+    expect(pasFait(aides, vide({ touches: ['comprendre:liste=protocole'] }))).toBe(true);
+    // Ordre libre : le pas montré est le premier qui reste.
+    expect(prochainPas('prepare', vide({ datePrevue: '2026-12-28', raisons: 1, craintes: 1 }))?.rang).toBe(2);
+  });
+
+  it('un pas sans source reste à faire tant qu\'il n\'est pas touché ; tous faits : plus de prochain pas', () => {
+    const tous = vide({
+      datePrevue: '2026-12-28',
+      touches: PREMIERS_PAS.prepare.pas.map((p) => clePas(p.cible)),
+      raisons: 1,
+      craintes: 1,
+    });
+    expect(pasFaits('prepare', tous)).toEqual([true, true, true, true, true]);
+    expect(prochainPas('prepare', tous)).toBeNull();
+  });
+
+  it('les clés de pas touchés : une par écran, stables', () => {
+    expect(clePas({ type: 'outil', id: 'outil-routine' })).toBe('outil:outil-routine');
+    expect(clePas({ type: 'comprendre', cible: { section: 'dans-le-temps' } })).toBe('comprendre:section=dans-le-temps');
+    expect(clePas({ type: 'dossier', id: 'pourquoi-si-dur' })).toBe('dossier:pourquoi-si-dur');
+    expect(clePas({ type: 'motivations' })).toBe('motivations');
+  });
+
+  it('un pas fait par un geste (pour le compagnon) : la date seule n\'en est pas un', () => {
+    expect(pasFaitParUnGeste('prepare', vide({ datePrevue: '2026-12-28' }))).toBe(false);
+    expect(pasFaitParUnGeste('prepare', vide({ raisons: 1 }))).toBe(true);
+    expect(pasFaitParUnGeste('reflexion', vide({ dossiersLus: ['pourquoi-si-dur'] }))).toBe(true);
   });
 });

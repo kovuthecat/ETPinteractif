@@ -25,7 +25,16 @@ import sourceUseObjectif from '../objectif/useObjectif.ts?raw';
 import { choisirObjectif } from '../objectif/useObjectif';
 import { CartePremiersPas, LignePremiersPas, ouvrirCiblePas } from './CartePremiersPas';
 import { CLE_PREMIERS_PAS, CLE_PRESENTATION, lirePremiersPas, oublierMemoirePremiersPas, rangerPremiersPas } from './etat';
-import { ACCUSE_RANGE, MES_PREMIERS_PAS, PREMIERS_PAS, RANGER, TITRE_CARTE_PREMIERS_PAS } from './premiersPas';
+import {
+  ACCUSE_RANGE,
+  JOUR_CHOISI_TITRE,
+  MES_PREMIERS_PAS,
+  PAS_FAIT,
+  PREMIERS_PAS,
+  RANGER,
+  TITRE_CARTE_PREMIERS_PAS,
+  VOIR_TOUS_MES_PREMIERS_PAS,
+} from './premiersPas';
 import sourceEtat from './etat.ts?raw';
 import Presentation, { terminerPlusTard, terminerSurChoix } from './Presentation';
 import sourcePresentation from './Presentation.tsx?raw';
@@ -378,30 +387,28 @@ function parcours(): string {
   );
 }
 
-describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1-i))', () => {
-  it("premier choix → les premiers pas de cet objectif, sous la phrase de renvoi : l'entrée, puis chaque titre, son texte, son écran", () => {
+describe('« Mon prochain pas » sur Aujourd’hui (planche 3 A ; réponse (1-i) ; P18/S2, planche 3)', () => {
+  it("premier choix → le premier pas de cet objectif, un seul : son rang, son titre, son texte, son écran, puis « Voir tous… » et « Ne plus afficher ici »", () => {
     simulerStockage();
     choisirObjectif('prepare', { datePrevue: null });
     expect(lirePremiersPas()).toEqual({ objectif: 'prepare', range: false });
     const t = accueil({ objectif: 'prepare', de: null });
-    const { entree, pas } = PREMIERS_PAS.prepare;
+    const { pas } = PREMIERS_PAS.prepare;
     const ordre = [
-      renvoiPour('prepare')!,
       TITRE_CARTE_PREMIERS_PAS,
-      entree!,
+      '1 sur 5',
       pas[0].titre,
       pas[0].texte,
       'Mon objectif',
-      pas[1].titre,
-      pas[1].texte,
-      'Bien utiliser mes substituts',
-      pas[2].titre,
-      pas[2].texte,
-      'Mes plans “SI… ALORS…”',
+      VOIR_TOUS_MES_PREMIERS_PAS,
       RANGER,
     ].map((r) => t.indexOf(r));
     expect(ordre.every((i) => i >= 0), JSON.stringify(ordre)).toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    // Un pas à la fois : les suivants ne sont pas montrés ; plus le bandeau de l'arrêt sur Aujourd'hui.
+    expect(t).not.toContain(pas[1].titre);
+    expect(t).not.toContain(pas[2].titre);
+    expect(t).not.toContain(renvoiPour('prepare')!);
   });
 
   it('changement d’objectif → ceux du nouveau objectif, carte revenue même rangée', () => {
@@ -411,11 +418,13 @@ describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1
     expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
     choisirObjectif('diminue', { cigsParJour: 12 });
     const t = accueil();
-    expect(t).toContain(PREMIERS_PAS.diminue.entree);
-    expect(t).not.toContain(PREMIERS_PAS.prepare.entree);
-    for (const p of PREMIERS_PAS.diminue.pas) expect(t).toContain(p.texte);
+    expect(t).toContain(`${TITRE_CARTE_PREMIERS_PAS} 1 sur 5`);
+    expect(t).toContain(PREMIERS_PAS.diminue.pas[0].texte);
+    expect(t).not.toContain(PREMIERS_PAS.prepare.pas[0].titre);
     choisirObjectif('arrete', { dateArret: '2026-12-01' });
-    expect(accueil()).toContain(PREMIERS_PAS.arrete.entree);
+    const a = accueil();
+    expect(a).toContain(`${TITRE_CARTE_PREMIERS_PAS} 1 sur 4`);
+    expect(a).toContain(PREMIERS_PAS.arrete.pas[0].titre);
   });
 
   it('le même objectif rechoisi (date corrigée) → rien : la carte rangée reste rangée', () => {
@@ -427,12 +436,18 @@ describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1
     expect(accueil()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
   });
 
-  it('« je prépare », date choisie : le premier pas se montre fait (§C)', () => {
+  it('« je prépare », date choisie : le premier pas est fait (§C) — la carte montre le 2e ; la liste dépliée le coche', () => {
     simulerStockage();
     choisirObjectif('prepare', { datePrevue: '2027-01-10' });
     const t = accueil();
-    expect(t).toContain("Mon jour d'arrêt est choisi Le 10 janvier 2027. Vous pouvez le déplacer quand vous voulez, dans Mon objectif.");
+    expect(t).toContain(`${TITRE_CARTE_PREMIERS_PAS} 2 sur 5 2 ${PREMIERS_PAS.prepare.pas[1].titre}`);
     expect(t).not.toContain(PREMIERS_PAS.prepare.pas[0].titre);
+    expect(t).not.toContain(JOUR_CHOISI_TITRE);
+    const liste = renderToStaticMarkup(
+      <LignePremiersPas ouvertAuDepart objectif="prepare" etat={{ datePrevue: '2027-01-10' }} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} />,
+    );
+    expect(texte(liste)).toContain("Mon jour d'arrêt est choisi Le 10 janvier. Vous pouvez le déplacer quand vous voulez, dans Mon objectif.");
+    expect(liste.match(new RegExp(`aria-label="${PAS_FAIT}"`, 'g'))).toHaveLength(1);
   });
 
   it("utilisateur d'avant ce plan (objectif sans premiers pas proposés) : pas de carte sur Aujourd'hui", () => {
@@ -441,7 +456,7 @@ describe('« Pour bien commencer » sur Aujourd’hui (planche 3 A ; réponse (1
     expect(parcours()).toContain(MES_PREMIERS_PAS);
   });
 
-  it('« Ranger dans Mon parcours » : la carte part, l’accusé se dit (rendu de la carte, lien présent ; accusé au texte du doc)', () => {
+  it('« Ne plus afficher ici » : la carte part, l’accusé se dit (rendu de la carte, lien présent ; accusé au texte du doc)', () => {
     simulerStockage();
     choisirObjectif('arrete', { dateArret: '2026-12-01' });
     const appels: string[] = [];
@@ -473,8 +488,10 @@ describe('Le déclenchement, où que se fasse le choix', () => {
     terminerSurChoix('arrete', { dateArret: '2026-12-10' }, null);
     expect(lirePremiersPas()).toEqual({ objectif: 'arrete', range: false });
     const t = accueil({ objectif: 'arrete', de: null });
-    expect(t.indexOf(renvoiPour('arrete')!)).toBeLessThan(t.indexOf(TITRE_CARTE_PREMIERS_PAS));
-    expect(t).toContain(PREMIERS_PAS.arrete.entree);
+    expect(t).toContain(TITRE_CARTE_PREMIERS_PAS);
+    expect(t).toContain(PREMIERS_PAS.arrete.pas[0].titre);
+    // P18/S2 : le bandeau de l'arrêt n'est plus dit sur Aujourd'hui (le 39 89 est dans « Mon objectif »).
+    expect(t).not.toContain(renvoiPour('arrete')!);
   });
 
   it('« Plus tard » : aucun premier pas (il n’y a pas d’objectif)', () => {
@@ -560,13 +577,9 @@ describe('Un pas ouvre sa cible', () => {
 
   it('chaque pas est un bouton qui porte le nom de son écran ; PatientApp câble les cinq ouvertures', () => {
     const html = renderToStaticMarkup(<CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={rien} />);
-    expect(boutons(html)).toEqual([
-      "Pourquoi c'est si dur",
-      'Dans le temps',
-      "Si j'ai un écart — le plan de secours",
-      'Mes motivations',
-      RANGER,
-    ]);
+    // Un pas à la fois (P18/S2) : son écran, le dépli de la liste, le retrait.
+    expect(boutons(html)).toEqual(["Pourquoi c'est si dur", VOIR_TOUS_MES_PREMIERS_PAS, RANGER]);
+    expect(html).toContain('aria-expanded="false"');
     // P17/S7 : les deux modules s'ouvrent depuis Aujourd'hui et depuis Mon parcours.
     expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirModule=\{\(module\) => empiler\(ouvrirModule\(nav, module\)\)\}[\s\S]*?\/>/);
     expect(sourceApp).toMatch(/<MonParcours[\s\S]*?onOuvrirModule=\{\(module\) => empiler\(ouvrirModule\(nav, module\)\)\}[\s\S]*?\/>/);

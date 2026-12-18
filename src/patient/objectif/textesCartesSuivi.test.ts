@@ -322,12 +322,12 @@ function accueil(): string {
 describe("Aujourd'hui : les cartes de suivi, une seule à la fois", () => {
   const aujourdhui = jourLocal(new Date());
 
-  it('jour choisi : la carte du moment (P16/S1), au-dessus des repères et de « Noter une cigarette »', () => {
+  it('jour choisi : la carte du moment (P16/S1), sous le repère en tête (P18/S2) et au-dessus de « Noter une cigarette »', () => {
     simulerStockage(prepare(aujourdhui));
     const t = accueil();
     expect(t).toContain(JOUR_CHOISI);
-    expect(t.indexOf(JOUR_CHOISI)).toBeLessThan(t.indexOf('Mon arrêt'));
-    expect(t.indexOf('Mon arrêt')).toBeLessThan(t.indexOf('Noter une cigarette'));
+    expect(t.indexOf('Mon arrêt')).toBeLessThan(t.indexOf(JOUR_CHOISI));
+    expect(t.indexOf(JOUR_CHOISI)).toBeLessThan(t.indexOf('Noter une cigarette'));
     expect(t).not.toContain(QUESTION_SEMAINE);
   });
 

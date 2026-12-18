@@ -8,10 +8,13 @@ import { FICHES } from '../compagnon/fiches';
 import type { Proposition } from '../compagnon/regles';
 import { changerObjectif, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { etatVide as pointDuJourVide } from '../pointDuJour/etatPointDuJour';
-import { etatVide as progressionVide } from '../progression/gestes';
+import { pasFaitParUnGeste, SOURCES_PAS_VIDES } from '../ouverture/premiersPas';
+import { etatVide as progressionVide, type EtatProgression } from '../progression/gestes';
+import { progression as progressionDe } from '../progression/points';
 import { contexteVictoires } from '../progression/useProgression';
+import { victoiresObtenues } from '../progression/victoires';
 import { ORDRE_QUESTIONS } from '../tests/moteur';
-import { carteDuMoment, ORDRE_CARTES, sousLigne, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { carteDuMoment, ORDRE_CARTES, premierGesteFait, sousLigne, type IdCarte, type SourcesCarte } from './carteDuMoment';
 
 const JOUR = '2026-12-15';
 const FICHE = FICHES[0];
@@ -30,6 +33,7 @@ function rien(patch: Partial<SourcesCarte> = {}): SourcesCarte {
     objectif: obj,
     jour: JOUR,
     premiersPas: null,
+    sourcesPas: SOURCES_PAS_VIDES,
     vueCompagnon: { choixAProposer: false },
     progression: progressionVide(),
     contexteVictoires: contexteVictoires(obj, JOUR),
@@ -46,12 +50,26 @@ const ARRETE = changerObjectif(objectif(), 'arrete', '2026-12-05', { dateArret: 
 /** « Je prépare », date prévue aujourd'hui : la carte du jour choisi est due. */
 const JOUR_CHOISI = changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: JOUR });
 
+/**
+ * Un outil mené au bout (« J'ai terminé ») — le premier geste qui ouvre le choix du compagnon (P18,
+ * planche 3) —, ses victoires et son niveau déjà annoncés : il n'allume pas l'annonce.
+ */
+function outilTermine(obj: EtatObjectif = objectif({ silences: { carteObjectif: JOUR } })): EtatProgression {
+  const p = { ...progressionVide(), outils: { 'outil-respiration': 1 } };
+  const ctx = contexteVictoires(obj, JOUR);
+  return {
+    ...p,
+    victoiresAnnoncees: victoiresObtenues(p, ctx).map((v) => v.id),
+    dernierNiveauAnnonce: Math.max(1, progressionDe(p, ctx.journeesSansTabac).niveau),
+  };
+}
+
 /** Une source par carte, qui ne l'allume qu'elle (sur la base `rien`). */
 const ALLUMER: Record<IdCarte, Partial<SourcesCarte>> = {
   objectif: { objectif: objectif() },
   premiersPas: { objectif: ARRETE, premiersPas: { objectif: 'arrete', range: false } },
   suivi: { objectif: JOUR_CHOISI },
-  choixCompagnon: { vueCompagnon: { choixAProposer: true } },
+  choixCompagnon: { vueCompagnon: { choixAProposer: true }, progression: outilTermine() },
   annonce: { progression: { ...progressionVide(), enviesTraversees: 1 } },
   pointDuJour: { pointDuJour: pointDuJourVide() },
   aLire: { propositions: [PROPOSITION] },
@@ -112,7 +130,14 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
 
   it('premiers pas et suivi ensemble : premiers pas d\'abord, le suivi sous « Ensuite »', () => {
     const prepare = { ...JOUR_CHOISI };
-    const m = carteDuMoment(rien({ objectif: prepare, premiersPas: { objectif: 'prepare', range: false }, ...ALLUMER.choixCompagnon }));
+    const m = carteDuMoment(
+      rien({
+        objectif: prepare,
+        premiersPas: { objectif: 'prepare', range: false },
+        ...ALLUMER.choixCompagnon,
+        progression: outilTermine(prepare),
+      }),
+    );
     expect(m).toEqual({
       carte: 'premiersPas',
       ensuite: ['suivi', 'choixCompagnon'],
@@ -128,7 +153,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
 
   it('le nom de l\'annonce dit ce qu\'elle annonce : un nouveau niveau (points affichés), sinon une victoire', () => {
     const niveau = { ...progressionVide(), defisFaits: 5, victoiresAnnoncees: ['defis-1', 'defis-3', 'defis-5'] };
-    const avant = ALLUMER.choixCompagnon;
+    const avant = ALLUMER.objectif;
     expect(carteDuMoment(rien({ ...avant, progression: niveau })).noms).toEqual(['un nouveau niveau']);
     // Points masqués : pas d'annonce de niveau, et ici plus aucune victoire à annoncer.
     expect(carteDuMoment(rien({ ...avant, progression: { ...niveau, afficherPoints: false } })).ensuite).toEqual([]);
@@ -147,13 +172,65 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
   });
 });
 
+describe('« Mon prochain pas » et le choix du compagnon (P18/S2, planche 3)', () => {
+  const PREPARE = changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: '2026-12-28' });
+  const PROPOSES = { premiersPas: { objectif: 'prepare' as const, range: false } };
+
+  it('la carte « Mon prochain pas » reste tant qu\'un pas reste à faire ; tous faits, elle part', () => {
+    const avecPas = rien({ objectif: PREPARE, ...PROPOSES });
+    expect(carteDuMoment(avecPas).carte).toBe('premiersPas');
+    const tousFaits = {
+      ...SOURCES_PAS_VIDES,
+      datePrevue: '2026-12-28',
+      outilsTermines: { 'outil-si-alors': 1 },
+      raisons: 1,
+      craintes: 1,
+      touches: ['comprendre:liste=protocole'],
+    };
+    expect(carteDuMoment({ ...avecPas, sourcesPas: tousFaits }).carte).toBeNull();
+  });
+
+  it('sans geste, pas de carte du compagnon : ni carte du moment, ni sous « Ensuite »', () => {
+    const sansGeste = rien({ vueCompagnon: { choixAProposer: true } });
+    expect(premierGesteFait(sansGeste)).toBe(false);
+    expect(carteDuMoment(sansGeste)).toEqual({ carte: null, ensuite: [], noms: [], revue: false });
+    // La date choisie en répondant à « Où en êtes-vous ? » n'est pas un geste.
+    const dateSeule = rien({ objectif: PREPARE, ...PROPOSES, vueCompagnon: { choixAProposer: true } });
+    const avecDate = { ...dateSeule, sourcesPas: { ...SOURCES_PAS_VIDES, datePrevue: '2026-12-28' } };
+    expect(pasFaitParUnGeste('prepare', avecDate.sourcesPas)).toBe(false);
+    expect(carteDuMoment(avecDate)).toEqual({ carte: 'premiersPas', ensuite: [], noms: [], revue: false });
+  });
+
+  it('après un outil terminé : la carte du compagnon est là', () => {
+    const apres = rien({ vueCompagnon: { choixAProposer: true }, progression: outilTermine() });
+    expect(carteDuMoment(apres).carte).toBe('choixCompagnon');
+  });
+
+  it('après une envie traversée, ou un premier pas fait : aussi', () => {
+    const envie = rien({ vueCompagnon: { choixAProposer: true }, progression: { ...progressionVide(), enviesTraversees: 1 } });
+    expect(carteDuMoment(envie)).toMatchObject({ carte: 'choixCompagnon', ensuite: ['annonce'] });
+    const unPas = rien({
+      objectif: PREPARE,
+      ...PROPOSES,
+      vueCompagnon: { choixAProposer: true },
+      sourcesPas: { ...SOURCES_PAS_VIDES, raisons: 2 },
+    });
+    expect(carteDuMoment(unPas)).toMatchObject({ carte: 'premiersPas', ensuite: ['choixCompagnon'] });
+  });
+});
+
 describe("« Je n'y suis pas encore » : la carte des quatorze jours, après la carte du moment (P18/S1)", () => {
   /** Choisie le 1er décembre : la carte revient le 15 (quatorze jours), pas le 14. */
   const REFLEXION = changerObjectif(objectif(), 'reflexion', '2026-12-01');
 
   it('jamais la carte du moment, jamais sous « Ensuite » : un champ à part, qui ne bloque rien', () => {
     const m = carteDuMoment(
-      rien({ objectif: REFLEXION, premiersPas: { objectif: 'reflexion', range: false }, ...ALLUMER.choixCompagnon, ...ALLUMER.annonce }),
+      rien({
+        objectif: REFLEXION,
+        premiersPas: { objectif: 'reflexion', range: false },
+        ...ALLUMER.choixCompagnon,
+        ...ALLUMER.annonce,
+      }),
     );
     expect(m).toEqual({
       carte: 'premiersPas',

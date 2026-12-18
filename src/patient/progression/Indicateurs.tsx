@@ -11,8 +11,12 @@ interface IndicateursProps {
   jour: Jour;
   /** Un appui sur le repère par défaut mène à Mon parcours. */
   onOuvrirParcours: () => void;
-  /** « Choisir mes repères » : Mon parcours, ouvert sur la liste des repères. */
-  onChoisirReperes: () => void;
+  /**
+   * « Choisir mes repères » : Mon parcours, ouvert sur la liste des repères ; absent, pas de lien.
+   * Aujourd'hui n'en passe plus (P18, planche 3) : le choix vit dans Mon parcours, sous « Ce que je
+   * veux voir en ouvrant l'app ».
+   */
+  onChoisirReperes?: () => void;
 }
 
 /**
@@ -20,7 +24,7 @@ interface IndicateursProps {
  * variante C), sous les deux gestes : ceux que la personne a épinglés depuis Mon parcours, trois
  * au plus, que l'objectif courant propose et qui ont quelque chose à dire. Tant qu'aucun n'est
  * montrable (rien d'épinglé, ou plus rien que l'objectif propose), le seul repère par défaut de
- * l'objectif ; sans objectif, rien. Le lien « Choisir mes repères » accompagne les deux cas.
+ * l'objectif ; sans objectif, rien. Le lien « Choisir mes repères », s'il est passé, accompagne les deux cas.
  *
  * Le choix gardé n'est jamais modifié ici : un repère que l'objectif ne propose pas disparaît
  * sans un mot, et revient avec l'objectif d'avant.
@@ -48,10 +52,12 @@ export default function Indicateurs({ etat, jour, onOuvrirParcours, onChoisirRep
           </dl>
         </section>
       )}
-      <button type="button" className={`btn btn--tertiary ${styles.lienReperes}`} onClick={onChoisirReperes}>
-        {CHOISIR_MES_REPERES}
-        <ChevronRight size={16} aria-hidden="true" />
-      </button>
+      {onChoisirReperes && (
+        <button type="button" className={`btn btn--tertiary ${styles.lienReperes}`} onClick={onChoisirReperes}>
+          {CHOISIR_MES_REPERES}
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
