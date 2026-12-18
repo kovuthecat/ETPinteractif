@@ -51,6 +51,27 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 - T-P17-12 — Passe d'ensemble · → plans/P17/S8.md
 - T-P17-13 — Documents à jour, jugements consignés · → plans/P17/S8.md
 
+## Plan P18 — corrections de la revue critique de l'app patient (`plans/P18/index.md`)
+- T-P18-01 — 4e réponse « Je n'y suis pas encore », question tous les quatorze jours · → plans/P18/S1.md
+- T-P18-02 — Écrans de « Je n'y suis pas encore », présentation, 3114 · → plans/P18/S1.md
+- T-P18-03 — Aujourd'hui : compte à rebours en tête, un pas à la fois · → plans/P18/S2.md
+- T-P18-04 — Mon parcours aux titres exacts, un seul nom pour le carnet · → plans/P18/S2.md
+- T-P18-05 — « Qu'est-ce qui se passe ? » en un toucher, libellés patient · → plans/P18/S3.md
+- T-P18-06 — Rangement retouché, « Tous les outils », « Si j'ai un écart » · → plans/P18/S3.md
+- T-P18-07 — Barre cachée pendant l'envie, retour à l'exercice · → plans/P18/S3.md
+- T-P18-08 — Cinq textes atténués, un seul rythme de respiration · → plans/P18/S4.md
+- T-P18-09 — 4D sans compte à rebours, un geste par D · → plans/P18/S4.md
+- T-P18-10 — « J'ai terminé » compté après un geste · → plans/P18/S4.md
+- T-P18-11 — Fin d'envie : onze cases, noter la cigarette, plan de secours · → plans/P18/S5.md
+- T-P18-12 — Carnet à sept moments · → plans/P18/S5.md
+- T-P18-13 — Surfer, Bouger guidé, outils en plein écran · → plans/P18/S6.md
+- T-P18-14 — Listes à cocher et SI…ALORS · → plans/P18/S6.md
+- T-P18-15 — Tirelire réelle, consignes des jeux, forme rapide des substituts · → plans/P18/S6.md
+- T-P18-16 — Mes motivations : « Suivant » visible · → plans/P18/S7.md
+- T-P18-17 — Je dépasse mes craintes s'ouvre sur la liste · → plans/P18/S7.md
+- T-P18-18 — Passe d'ensemble · → plans/P18/S8.md
+- T-P18-19 — Documents à jour, jugements consignés · → plans/P18/S8.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
