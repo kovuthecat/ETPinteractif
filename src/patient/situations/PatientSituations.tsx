@@ -36,7 +36,8 @@ import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
-import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
+import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
+import { PHRASES, TITRE_RACINE_OUTILS, phraseDeSituation, sousTitrePhrase, trouverPhrase } from './phrases';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
 
@@ -58,10 +59,22 @@ interface PatientSituationsProps {
    * les substituts », fiche de lecture sans outil à démarrer. Absent : la carte reste sans bouton.
    */
   onOuvrirGuideSubstituts?: () => void;
-  /** Sous-état de navigation porté par PatientApp (historique du navigateur). */
-  situation: string | null;
+  /**
+   * Sous-état de navigation porté par PatientApp (historique du navigateur) : la phrase de « Qu'est-ce
+   * qui se passe ? » ouverte (identifiant de `PHRASES`, P18/S3), puis l'outil ouvert.
+   */
+  phrase?: string | null;
+  /**
+   * Une situation ouverte d'entrée : sa phrase s'ouvre, cette situation choisie comme nuance. Plus
+   * passée par `PatientApp` depuis P18/S3 (la phrase s'ouvre d'un toucher, `phrase`) ; gardée pour
+   * les rendus qui ouvrent l'écran sur une situation précise.
+   */
+  situation?: string | null;
   outil: string | null;
-  onOpenSituation: (id: string) => void;
+  /** Toucher une des sept phrases : son écran d'outils (P18/S3). */
+  onOpenPhrase?: (id: string) => void;
+  /** Plus lu depuis P18/S3 (une phrase ne déplie plus ses situations) ; gardé dans l'interface. */
+  onOpenSituation?: (id: string) => void;
   onOpenOutil: (id: string) => void;
   onCloseOutil: () => void;
   onOtherSituation: () => void;
@@ -262,59 +275,32 @@ export function CarteOutil({
 }
 
 interface ListePhrasesProps {
-  /** L'identifiant de la phrase dépliée, ou `null` : une seule à la fois. */
-  ouverte: string | null;
-  /** Toucher une phrase la déplie ; la toucher de nouveau (ou en toucher une autre) la replie. */
-  onBasculer: (id: string | null) => void;
-  /** Toucher une situation ouvre son écran. */
-  onOpenSituation: (id: string) => void;
+  /** Toucher une phrase ouvre son écran d'outils, par son identifiant (P18/S3). */
+  onOuvrir: (id: string) => void;
 }
 
 /**
  * Les sept phrases de la racine de Mes outils (P16/S5, T2 ; planche 4) : une ligne chacune, avec son
- * icône et, en petit, les libellés de ses situations. Toucher une phrase déplie ses situations sur
- * place (`aria-expanded`) ; toucher une situation ouvre son écran. Sans état : tout vient de l'écran.
+ * icône et, en petit, ses nuances en voix patient (`sousTitrePhrase`). Un seul toucher (P18/S3,
+ * planche 7) : la phrase ouvre directement ses outils — plus de dépliage de ses situations. Sans état.
  */
-export function ListePhrases({ ouverte, onBasculer, onOpenSituation }: ListePhrasesProps) {
+export function ListePhrases({ onOuvrir }: ListePhrasesProps) {
   return (
     <ul className={styles.phrases}>
       {PHRASES.map((p) => {
-        const estOuverte = ouverte === p.id;
         const Icone = p.icone;
-        const situationsDeLaPhrase = p.situations.flatMap((id) => {
-          const def = SITUATIONS.find((s) => s.id === id);
-          return def ? [def] : [];
-        });
         return (
           <li key={p.id} className={styles.phrase}>
-            <button
-              type="button"
-              className={styles.phraseBtn}
-              aria-expanded={estOuverte}
-              aria-controls={`phrase-${p.id}`}
-              onClick={() => onBasculer(estOuverte ? null : p.id)}
-            >
+            <button type="button" className={styles.phraseBtn} onClick={() => onOuvrir(p.id)}>
               <span className={`${styles.phraseIcone} ${styles[`ton_${p.ton}`]}`} aria-hidden="true">
                 <Icone size={22} />
               </span>
               <span className={styles.phraseTexte}>
                 <span className={styles.phraseTitre}>{p.phrase}</span>
-                <small className={styles.phraseSous}>{situationsDeLaPhrase.map((s) => s.label).join(', ')}</small>
+                <small className={styles.phraseSous}>{sousTitrePhrase(p)}</small>
               </span>
               <ChevronRight size={20} aria-hidden="true" className={styles.phraseChevron} />
             </button>
-            {estOuverte && (
-              <ul id={`phrase-${p.id}`} className={styles.phraseSituations}>
-                {situationsDeLaPhrase.map((s) => (
-                  <li key={s.id}>
-                    <button type="button" className={styles.situationLigne} onClick={() => onOpenSituation(s.id)}>
-                      <span>{s.label}</span>
-                      <ChevronRight size={18} aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
           </li>
         );
       })}
@@ -322,12 +308,51 @@ export function ListePhrases({ ouverte, onBasculer, onOpenSituation }: ListePhra
   );
 }
 
+// à revalider (Thibault) : la pastille qui garde tous les outils de la phrase (mot de la planche 7), et
+// le nom du groupe des pastilles, lu par le lecteur d'écran.
+export const TOUT = 'Tout';
+export const NOM_NUANCES = 'Préciser ce qui se passe';
+
+interface NuancesPhraseProps {
+  /** Les nuances de la phrase (identifiants de situations), dans son ordre. */
+  nuances: readonly string[];
+  /** La nuance choisie, ou `null` : « Tout ». */
+  choisie: string | null;
+  onChoisir: (id: string | null) => void;
+}
+
 /**
- * Écran patient de Mes outils (plans/aide-patient/S4.md, T4 ; refait en P16/S5) : sept phrases à la
- * première personne (`phrases.ts`) qui ouvrent chacune leurs situations (parmi les 20 de
- * `situations.ts`), puis, pour une situation, ses outils rangés en deux temps — « Maintenant », puis
- * « Pour la prochaine fois » (`../outils/tempsOutils.ts`). Les outils adaptés à une situation viennent
- * du mapping `Outil.situations` ∪ `Outil.transverse` (même règle que la
+ * Les nuances d'une phrase en pastilles facultatives (P18/S3, planche 7) : « Tout » choisi d'entrée,
+ * puis une pastille par situation, en voix patient. Une pastille touchée réduit la liste à sa
+ * situation ; « Tout » la rend entière. Boutons à bascule (`aria-pressed`) : une seule pressée.
+ */
+export function NuancesPhrase({ nuances: ids, choisie, onChoisir }: NuancesPhraseProps) {
+  return (
+    <div className={styles.nuances} role="group" aria-label={NOM_NUANCES}>
+      <button type="button" className={styles.nuance} aria-pressed={choisie === null} onClick={() => onChoisir(null)}>
+        {TOUT}
+      </button>
+      {ids.map((id) => (
+        <button
+          key={id}
+          type="button"
+          className={styles.nuance}
+          aria-pressed={choisie === id}
+          onClick={() => onChoisir(id)}
+        >
+          {libellePatient(id)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Écran patient de Mes outils (plans/aide-patient/S4.md, T4 ; refait en P16/S5, puis P18/S3) : sept
+ * phrases à la première personne (`phrases.ts`) ; une phrase touchée ouvre d'emblée les outils réunis
+ * de ses situations (parmi les 20 de `situations.ts`), avec ses nuances en pastilles facultatives,
+ * rangés en deux temps — « Maintenant », puis « Pour la prochaine fois » (`../outils/tempsOutils.ts`).
+ * Les outils adaptés aux situations viennent du mapping `Outil.situations` ∪ `Outil.transverse` (même règle que la
  * consultation — cf. `BoiteAOutilsModule.tsx`, non importé). v1 patient était « lecture
  * seule » sauf l'outil `outil-respiration` (E6, plans/revue-chrome-2026-07/S15.md).
  *
@@ -340,9 +365,10 @@ export function ListePhrases({ ouverte, onBasculer, onOpenSituation }: ListePhra
 export default function PatientSituations({
   onNavigate,
   onOuvrirGuideSubstituts,
-  situation: selectedSituation,
+  phrase: phraseId = null,
+  situation: situationDentree = null,
   outil: activeOutilId,
-  onOpenSituation,
+  onOpenPhrase,
   onOpenOutil,
   onCloseOutil,
   onOtherSituation,
@@ -365,8 +391,18 @@ export default function PatientSituations({
   // « Comment faire ⌄ » (planche 7-A) : replié à l'arrivée sur la carte d'un outil, pour que son
   // bouton « Démarrer » tienne dans le premier écran. Vaut pour l'outil dont l'identifiant est noté.
   const [commentOuvertPour, setCommentOuvertPour] = useState<string | null>(null);
-  // La phrase dépliée à la racine (P16/S5) : une seule à la fois ; état d'écran, jamais enregistré.
-  const [phraseOuverte, setPhraseOuverte] = useState<string | null>(null);
+  // La phrase ouverte (P18/S3) : par son identifiant (la navigation), sinon par une situation donnée
+  // d'entrée, qui devient alors la nuance choisie. Introuvable : la racine.
+  const phraseCourante =
+    (phraseId ? trouverPhrase(phraseId) : undefined) ??
+    (situationDentree ? phraseDeSituation(situationDentree) : undefined) ??
+    null;
+  // La nuance choisie dans la phrase (une pastille), ou `null` pour « Tout » ; `undefined` tant que
+  // personne n'a touché une pastille (la situation d'entrée, s'il y en a une). État d'écran, jamais
+  // enregistré ; une nuance qui n'est pas de la phrase ouverte vaut « Tout ».
+  const [nuanceTouchee, setNuanceTouchee] = useState<string | null | undefined>(undefined);
+  const nuanceVoulue = nuanceTouchee === undefined ? situationDentree : nuanceTouchee;
+  const nuance = phraseCourante && nuanceVoulue && phraseCourante.situations.includes(nuanceVoulue) ? nuanceVoulue : null;
   const patientStore = usePatientStore();
   // Mon objectif, en lecture seule : les chiffres de départ de la tirelire (planche 6-A). Elle ne
   // l'écrit jamais.
@@ -374,11 +410,12 @@ export default function PatientSituations({
 
   // Sortie d'un outil hors envie (planche 1-A) : arrivée en haut de l'écran d'arrivée, focus sur son
   // titre (D9), et après « J'ai terminé », une ligne « C'est noté » (D4) sur l'écran où l'on arrive
-  // (`ecran` : la situation, ou `null` pour la racine). `sorties` compte les sorties ; l'accusé vit
+  // (`ecran` : la phrase, ou `null` pour la racine). `sorties` compte les sorties ; l'accusé vit
   // le temps de l'écran, jamais enregistré, et tombe dès qu'on ouvre autre chose.
   const [sorties, setSorties] = useState(0);
   const [accuse, setAccuse] = useState<{ titre: string; ecran: string | null } | null>(null);
-  const accuseIci = accuse !== null && accuse.ecran === selectedSituation && activeOutilId === null ? accuse.titre : null;
+  const ecranCourant = phraseCourante?.id ?? null;
+  const accuseIci = accuse !== null && accuse.ecran === ecranCourant && activeOutilId === null ? accuse.titre : null;
   const titreArriveeRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (sorties === 0 || activeOutilId !== null) return;
@@ -392,11 +429,18 @@ export default function PatientSituations({
     setAccuse(null);
     onOpenOutil(id);
   };
-  const ouvrirSituation = (id: string) => {
+  const ouvrirPhrase = (id: string) => {
     setAccuse(null);
-    // Une autre situation repart de ses cartes de tête : le choix fait sur la précédente ne la suit pas.
+    // Une autre phrase repart de « Tout » et de ses cartes de tête : les choix faits sur la précédente
+    // ne la suivent pas.
     setSelectedOutilId(null);
-    onOpenSituation(id);
+    setNuanceTouchee(null);
+    onOpenPhrase?.(id);
+  };
+  const choisirNuance = (id: string | null) => {
+    setNuanceTouchee(id);
+    // La liste change : on repart de ses cartes de tête.
+    setSelectedOutilId(null);
   };
 
   // Mode envie (P7/S11) : raisons lues dans Mes motivations (lecture seule) ; chiffre de l'échelle
@@ -467,10 +511,10 @@ export default function PatientSituations({
     </>
   );
 
-  // Outil ouvert directement, sans situation choisie (lien depuis un autre écran). Un identifiant
+  // Outil ouvert directement, sans phrase choisie (lien depuis un autre écran). Un identifiant
   // inconnu n'ouvre rien : on retombe sur la racine de Mes outils, sans erreur.
   const outilDirect =
-    !selectedSituation && activeOutilId ? (OUTILS.find((o) => o.id === activeOutilId) ?? null) : null;
+    !phraseCourante && activeOutilId ? (OUTILS.find((o) => o.id === activeOutilId) ?? null) : null;
 
   // Fin d'une envie : remplace l'outil jusqu'au bout du parcours, puis ramène la personne d'où
   // elle est partie (PatientApp) — le mode envie s'arrête là.
@@ -488,13 +532,23 @@ export default function PatientSituations({
     );
   }
 
-  if (selectedSituation || outilDirect) {
-    const situation = selectedSituation ? (SITUATIONS.find((s) => s.id === selectedSituation) ?? null) : null;
+  if (phraseCourante || outilDirect) {
+    // Les situations de l'écran (P18/S3, planche 7) : celle de la nuance choisie, sinon toutes celles
+    // de la phrase — ses outils réunis, chacun une fois.
+    const defs = (ids: readonly string[]) =>
+      ids.flatMap((id) => {
+        const def = SITUATIONS.find((s) => s.id === id);
+        return def ? [def] : [];
+      });
+    const situationsEcran = phraseCourante ? defs(nuance ? [nuance] : phraseCourante.situations) : [];
+    // Ce que reçoit un outil ouvert d'ici (le « SI » des plans, par exemple) : la nuance choisie, sinon
+    // les nuances de la phrase — en voix patient.
+    const situationsOutil = phraseCourante
+      ? defs(nuance ? [nuance] : nuances(phraseCourante.situations)).map(enVoixPatient)
+      : [];
     // Pertinence par pilier (E4) : même fonction de sélection/tri que la consultation
-    // (BoiteAOutilsModule) — repli sur `OUTILS` en entier si la situation est introuvable.
-    const outilsAdaptes = outilDirect
-      ? [outilDirect]
-      : selectionnerOutilsPertinents(OUTILS, situation ? [situation] : []);
+    // (BoiteAOutilsModule), sur les situations de l'écran.
+    const outilsAdaptes = outilDirect ? [outilDirect] : selectionnerOutilsPertinents(OUTILS, situationsEcran);
     // Deux temps (P16/S5) : « Maintenant » d'abord, « Pour la prochaine fois » ensuite, chacun dans
     // l'ordre déjà calculé pour la situation. Le premier outil de « Maintenant » prend la carte avec
     // « Démarrer » ; si « Maintenant » est vide, c'est le premier de « Pour la prochaine fois ».
@@ -613,7 +667,7 @@ export default function PatientSituations({
       setAnimRegarder(null);
       setFinPour(null);
       if (pas.etat.etape === 'fini') {
-        setAccuse(termine ? { titre: activeOutil.titre, ecran: selectedSituation } : null);
+        setAccuse(termine ? { titre: activeOutil.titre, ecran: ecranCourant } : null);
         setSorties((n) => n + 1);
         onCloseOutil();
       } else setFin(pas.etat);
@@ -697,7 +751,7 @@ export default function PatientSituations({
         <GabaritJournal
           outil={activeOutil}
           store={patientStore}
-          contexte={{ situationsActives: situation ? [situation] : [] }}
+          contexte={{ situationsActives: situationsOutil }}
           onClose={fermer}
           onOuvrirCarnet={() => onNavigate('carnet')}
         />,
@@ -713,7 +767,7 @@ export default function PatientSituations({
         <PlanSecours
           outil={activeOutil}
           store={patientStore}
-          contexte={{ situationsActives: situation ? [situation] : [], raisons: lireMotivations().raisons }}
+          contexte={{ situationsActives: situationsOutil, raisons: lireMotivations().raisons }}
           onClose={fermer}
           formeApp
           onOuvrirMotivations={onOpenMotivations}
@@ -729,7 +783,7 @@ export default function PatientSituations({
         <Tirelire
           outil={activeOutil}
           store={patientStore}
-          contexte={{ situationsActives: situation ? [situation] : [] }}
+          contexte={{ situationsActives: situationsOutil }}
           onClose={fermer}
           formeApp
           valeursDepart={{
@@ -804,7 +858,7 @@ export default function PatientSituations({
         <MinuteurGuide
           outil={activeOutil}
           store={patientStore}
-          contexte={{ situationsActives: situation ? [situation] : [] }}
+          contexte={{ situationsActives: situationsOutil }}
           onClose={fermer}
           formeApp
           onFin={signalerFin}
@@ -835,7 +889,7 @@ export default function PatientSituations({
             <MinuteurGuide
               outil={activeOutil}
               store={patientStore}
-              contexte={{ situationsActives: situation ? [situation] : [] }}
+              contexte={{ situationsActives: situationsOutil }}
               onClose={fermer}
               formeApp
               onFin={signalerFin}
@@ -851,7 +905,7 @@ export default function PatientSituations({
         <ActiveOutilComponent
           outil={activeOutil}
           store={patientStore}
-          contexte={{ situationsActives: situation ? [situation] : [] }}
+          contexte={{ situationsActives: situationsOutil }}
           onClose={fermer}
           formeApp
         />,
@@ -862,16 +916,18 @@ export default function PatientSituations({
       <div className={`${styles.screen} ${styles.portee}`}>
         {backRow}
         {zoneFavoris}
-        {!outilDirect && (
+        {!outilDirect && phraseCourante && (
           <>
+            {/* La phrase touchée en titre (P18/S3, planche 7), ses nuances en pastilles facultatives. */}
             <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
-              {situation?.label ?? 'Situation'}
+              {phraseCourante.phrase}
             </h1>
             {accuseIci !== null && (
               <p className={styles.accuse} role="status">
                 {accuseOutil(accuseIci)}
               </p>
             )}
+            <NuancesPhrase nuances={nuances(phraseCourante.situations)} choisie={nuance} onChoisir={choisirNuance} />
           </>
         )}
 
@@ -922,7 +978,7 @@ export default function PatientSituations({
         <h1 className={styles.titre} ref={titreArriveeRef} tabIndex={-1}>
           {TITRE_RACINE_OUTILS}
         </h1>
-        <ListePhrases ouverte={phraseOuverte} onBasculer={setPhraseOuverte} onOpenSituation={ouvrirSituation} />
+        <ListePhrases onOuvrir={ouvrirPhrase} />
         {/* Sans raison notée : une ligne discrète, rien de plus (L3-tenir-ajouts.md §K). */}
         {raisons.length === 0 && (
           <p className={envieStyles.ligneBas}>
@@ -979,7 +1035,7 @@ export default function PatientSituations({
       {blocFavoris}
 
       {/* Les sept phrases (P16/S5, T2 ; planche 4). */}
-      <ListePhrases ouverte={phraseOuverte} onBasculer={setPhraseOuverte} onOpenSituation={ouvrirSituation} />
+      <ListePhrases onOuvrir={ouvrirPhrase} />
 
       {/* Questions sur les raisons de fumer, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
       <div className={styles.question}>

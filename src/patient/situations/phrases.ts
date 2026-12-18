@@ -1,4 +1,5 @@
 import { Activity, Coffee, Hourglass, Moon, Sparkle, Users, Wind, type LucideIcon } from 'lucide-react';
+import { libellePatient, nuances } from './libellesPatient';
 
 /**
  * Les sept phrases de la racine de Mes outils (P16/S5, T2 ; réponse (b) de Thibault, 2026-12-15,
@@ -79,3 +80,21 @@ export const PHRASES: readonly PhraseSituations[] = [
     ton: 'vigilance',
   },
 ];
+
+/** La phrase d'un identifiant de phrase, ou `undefined`. */
+export function trouverPhrase(id: string): PhraseSituations | undefined {
+  return PHRASES.find((p) => p.id === id);
+}
+
+/** La phrase qui range une situation (chacune est dans une et une seule), ou `undefined`. */
+export function phraseDeSituation(situationId: string): PhraseSituations | undefined {
+  return PHRASES.find((p) => p.situations.includes(situationId));
+}
+
+/**
+ * Le petit texte sous une phrase (P18/S3, planche 7) : ses nuances en voix patient, séparées par un
+ * point médian — « L'envie est très forte · Je suis irritable · Je suis nerveux ».
+ */
+export function sousTitrePhrase(phrase: PhraseSituations): string {
+  return nuances(phrase.situations).map(libellePatient).join(' · ');
+}

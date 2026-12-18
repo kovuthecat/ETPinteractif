@@ -25,9 +25,13 @@ import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
+import { LIBELLES_PATIENT, SANS_NUANCE, nuances } from './libellesPatient';
 import PatientSituations, {
   CarteOutil,
   ListePhrases,
+  NOM_NUANCES,
+  NuancesPhrase,
+  TOUT,
   PIED_OUTIL,
   RETOUR_OUTIL,
   SOUS_TITRE_CRAINTES,
@@ -871,10 +875,6 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
   const t = texte(html);
   const lignes = [...html.matchAll(/<li class="_phrase_[0-9a-f]+">([\s\S]*?)<\/li>/g)].map((m) => m[0]);
 
-  function phrases(ouverte: string | null): string {
-    return renderToStaticMarkup(createElement(ListePhrases, { ouverte, onBasculer: rien, onOpenSituation: rien }));
-  }
-
   it('sept lignes, dans l\'ordre, à la place des vingt pastilles rangées sous trois titres', () => {
     expect(lignes).toHaveLength(7);
     expect(lignes.map((l) => texte(l).trim().startsWith(PHRASES[lignes.indexOf(l)].phrase))).toEqual(Array(7).fill(true));
@@ -886,67 +886,39 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
     expect(html).toMatch(/<h1 class="_titre_[0-9a-f]+" tabindex="-1">Qu(?:'|&#x27;)est-ce qui se passe \?<\/h1>/);
   });
 
-  it('chaque ligne : un bouton replié (`aria-expanded`), une icône décorative, la phrase, puis en petit les libellés de ses situations', () => {
+  it('chaque ligne (P18/S3) : un bouton qui ouvre, sans dépliage, une icône décorative, la phrase, puis en petit ses nuances en voix patient', () => {
     for (const [i, p] of PHRASES.entries()) {
       const ligne = lignes[i];
-      expect(ligne, p.phrase).toMatch(/<button type="button" class="_phraseBtn_[0-9a-f]+" aria-expanded="false" aria-controls="phrase-/);
+      expect(ligne, p.phrase).toMatch(/<button type="button" class="_phraseBtn_[0-9a-f]+"><span class="_phraseIcone_/);
+      expect(ligne, p.phrase).not.toContain('aria-expanded');
       expect(ligne, p.phrase).toMatch(/<span class="_phraseIcone_[0-9a-f]+ _ton_(?:nav|confort|vigilance)_[0-9a-f]+" aria-hidden="true"><svg/);
-      const libelles = p.situations.map((id) => SITUATIONS.find((s) => s.id === id)!.label).join(', ');
+      // Les mots de la table de l'app, dans l'ordre de la phrase, séparés d'un point médian.
+      const attendus = nuances(p.situations).map((id) => LIBELLES_PATIENT[id]);
+      expect([...attendus].sort(), p.phrase).toEqual(p.situations.filter((id) => !SANS_NUANCE.includes(id)).map((id) => LIBELLES_PATIENT[id]).sort());
       const petit = ligne.match(/<small class="_phraseSous_[0-9a-f]+">([^<]*)<\/small>/)![1];
-      expect(decoder(petit)).toBe(libelles);
-      // Fermée : aucune situation dépliée.
-      expect(ligne, p.phrase).not.toContain('situationLigne');
+      expect(decoder(petit).split(' · '), p.phrase).toEqual(attendus);
+      // Une seule ligne par phrase : aucune situation dépliée dessous.
+      expect(ligne.match(/<button/g), p.phrase).toHaveLength(1);
     }
+    // Planche 7, mot pour mot, pour deux phrases.
+    expect(texte(lignes[0])).toContain("L'envie est très forte · Je suis irritable · Je suis nerveux");
+    expect(texte(lignes[3])).toContain('Le café · Après manger · La pause · En voiture · Sur mon téléphone');
   });
 
-  it('une phrase ouverte déplie ses situations sur place, les autres restent repliées', () => {
-    const ouverte = PHRASES[1]; // « Je stresse, je suis à cran » : Stress, Anxiété
-    const h = phrases(ouverte.id);
-    expect(h.match(/aria-expanded="true"/g)).toHaveLength(1);
-    expect(h.match(/aria-expanded="false"/g)).toHaveLength(6);
-    const liste = h.slice(h.indexOf(`<ul id="phrase-${ouverte.id}"`));
-    const rangees = [...liste.matchAll(/<button type="button" class="_situationLigne_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map((m) => m[1]);
-    expect(rangees).toEqual(['Stress', 'Anxiété']);
-    expect(h).toContain(`aria-controls="phrase-${ouverte.id}"`);
-    // Aucune autre liste dépliée.
-    expect(h.match(/<ul id="phrase-/g)).toHaveLength(1);
-  });
-
-  it('les vingt situations restent toutes atteignables, chacune dans une phrase et une seule', () => {
-    const vues: string[] = [];
-    for (const p of PHRASES) {
-      const h = phrases(p.id);
-      const liste = h.slice(h.indexOf(`<ul id="phrase-${p.id}"`));
-      vues.push(...[...liste.matchAll(/<button type="button" class="_situationLigne_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map((m) => decoder(m[1])));
-    }
-    expect([...vues].sort()).toEqual(SITUATIONS.map((s) => s.label).sort());
-  });
-
-  it('toucher une phrase la déplie, la toucher de nouveau la replie, une autre prend sa place', () => {
-    const basculees: Array<string | null> = [];
-    const bouton = (ouverte: string | null, phrase: string) => {
-      const arbre = ListePhrases({ ouverte, onBasculer: (id) => basculees.push(id), onOpenSituation: rien });
-      return elements(arbre).find((e) => e.type === 'button' && texteElement(e).includes(phrase))!;
-    };
-    bouton(null, PHRASES[0].phrase).props.onClick?.();
-    bouton(PHRASES[0].id, PHRASES[0].phrase).props.onClick?.();
-    bouton(PHRASES[0].id, PHRASES[2].phrase).props.onClick?.();
-    expect(basculees).toEqual([PHRASES[0].id, null, PHRASES[2].id]);
-  });
-
-  it('toucher une situation l\'ouvre, par son identifiant', () => {
+  it('toucher une phrase l\'ouvre, par son identifiant — un seul toucher, chacune des sept', () => {
     const ouvertes: string[] = [];
-    const arbre = ListePhrases({ ouverte: 'ennui', onBasculer: rien, onOpenSituation: (id) => ouvertes.push(id) });
-    const ligne = elements(arbre).find((e) => e.type === 'button' && texteElement(e) === '« Anti-déprime »');
-    expect(ligne).toBeDefined();
-    ligne!.props.onClick?.();
-    expect(ouvertes).toEqual(['deprime']);
+    const arbre = ListePhrases({ onOuvrir: (id) => ouvertes.push(id) });
+    for (const p of PHRASES) {
+      const bouton = elements(arbre).find((e) => e.type === 'button' && texteElement(e).includes(p.phrase));
+      expect(bouton, p.phrase).toBeDefined();
+      bouton!.props.onClick?.();
+    }
+    expect(ouvertes).toEqual(PHRASES.map((p) => p.id));
   });
 
-  it('la racine rend la liste repliée ; « Mes motivations », « Mes favoris » et la question gardent leur place relative', () => {
+  it('la racine : « Mes motivations », « Mes favoris » et la question gardent leur place relative', () => {
     expect(t.indexOf('Mes raisons de changer')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
     expect(t.indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(t.indexOf(PHRASES[0].phrase));
-    expect(html).not.toContain('situationLigne');
   });
 
   it('en mode envie (P16/S7) : les sept phrases, sous le même titre ; plus de curseur, ni « Mes motivations »', () => {
@@ -957,14 +929,160 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
     expect(e).not.toContain('Mes raisons de changer');
   });
 
-  it('classes : la ligne d\'une phrase fait 64 px de haut, son icône 44 px, une situation dépliée 48 px, le texte en petit 14 px', () => {
+  it('classes : la ligne d\'une phrase fait 64 px de haut, son icône 44 px, une pastille 44 px, le texte en petit 14 px', () => {
     const css = lireFichier('./PatientSituations.module.css').replace(/\r\n/g, '\n');
     const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
     expect(bloc('.phraseBtn')).toMatch(/min-height: 64px;/);
     expect(bloc('.phraseIcone')).toMatch(/width: 44px;\s*height: 44px;/);
-    expect(bloc('.situationLigne')).toMatch(/min-height: 48px;/);
+    expect(bloc('.nuance')).toMatch(/min-height: var\(--target-min\);/);
+    expect(bloc('.nuances')).toMatch(/flex-wrap: wrap;/);
     expect(bloc('.phraseSous')).toMatch(/font-size: 14px;/);
     expect(bloc('.phraseSous')).not.toMatch(/opacity/);
+    expect(css).not.toContain('.situationLigne');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P18/S3 · T1 — une phrase ouvre ses outils d'un toucher, les nuances en pastilles (planche 7)
+// ---------------------------------------------------------------------------------------
+
+describe('l\'écran d\'une phrase : ses outils d\'un toucher, ses nuances en pastilles (P18/S3, T1)', () => {
+  function ecranPhrase(phrase: string, plus: { situation?: string; envie?: boolean } = {}): string {
+    return renderToStaticMarkup(
+      createElement(PatientSituations, {
+        onBack: rien,
+        onNavigate: rien,
+        phrase,
+        situation: plus.situation ?? null,
+        outil: null,
+        onOpenPhrase: rien,
+        onOpenOutil: rien,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+        envie: plus.envie,
+        onFinEnvie: rien,
+      }),
+    );
+  }
+  /** Les titres d'outils de l'écran (cartes et lignes), dans l'ordre. */
+  const titresOutils = (h: string) =>
+    [...h.matchAll(/<h2 class="_cardTitre_[0-9a-f]+">([^<]+)<\/h2>|<li><button type="button" class="_autreIdee_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map(
+      (m) => decoder(m[1] ?? m[2]),
+    );
+  const defs = (ids: readonly string[]) => ids.map((id) => SITUATIONS.find((s) => s.id === id)!);
+  const MANQUE = PHRASES.find((p) => p.phrase === 'Le manque est là')!;
+
+  it('« Le manque est là » rend « Maintenant » et ses outils, sans écran intermédiaire : la phrase en titre, une carte avec « Démarrer »', () => {
+    for (const envie of [false, true]) {
+      const h = ecranPhrase(MANQUE.id, { envie });
+      const t = texte(h);
+      expect(h, `envie=${envie}`).toMatch(/<h1 class="[^"]*" tabindex="-1">Le manque est là<\/h1>/);
+      expect(t).toContain(TITRE_MAINTENANT);
+      expect(h).toMatch(/<h2 class="_cardTitre_/);
+      expect(t).toContain('Démarrer');
+      // Plus de liste de situations à choisir avant les outils : ni dépliage, ni noms de la consultation.
+      expect(h).not.toContain('situationLigne');
+      for (const ancien of ['Irritabilité', 'Nervosité', 'Envie irrépressible']) expect(t).not.toContain(ancien);
+    }
+  });
+
+  it('la phrase seule (« Tout ») : les outils réunis de toutes ses situations, chacun une fois', () => {
+    for (const p of PHRASES) {
+      const titres = titresOutils(ecranPhrase(p.id));
+      expect(new Set(titres).size, p.id).toBe(titres.length);
+      const attendus = selectionnerOutilsPertinents(OUTILS, defs(p.situations)).map((o) => o.titre);
+      expect([...titres].sort(), p.id).toEqual([...attendus].sort());
+      // Chaque outil propre à une des situations de la phrase y est.
+      for (const id of p.situations) {
+        for (const o of OUTILS.filter((x) => x.situations.includes(id))) expect(titres, `${p.id} / ${id}`).toContain(o.titre);
+      }
+    }
+  });
+
+  it('les pastilles : « Tout » d\'abord, choisi d\'entrée, puis une par nuance, en voix patient', () => {
+    const h = ecranPhrase(MANQUE.id);
+    const groupe = h.slice(h.indexOf(`aria-label="${NOM_NUANCES}"`), h.indexOf('</div>', h.indexOf(`aria-label="${NOM_NUANCES}"`)));
+    const pastilles = [...groupe.matchAll(/<button type="button" class="_nuance_[0-9a-f]+" aria-pressed="(true|false)">([^<]+)<\/button>/g)];
+    expect(pastilles.map((m) => decoder(m[2]))).toEqual([TOUT, "L'envie est très forte", 'Je suis irritable', 'Je suis nerveux']);
+    expect(pastilles.map((m) => m[1])).toEqual(['true', 'false', 'false', 'false']);
+    expect(h).toMatch(new RegExp(`role="group" aria-label="${NOM_NUANCES}"`));
+    // Les pastilles viennent après le titre, avant « Maintenant ».
+    expect(h.indexOf('</h1>')).toBeLessThan(h.indexOf(`aria-label="${NOM_NUANCES}"`));
+    expect(h.indexOf(`aria-label="${NOM_NUANCES}"`)).toBeLessThan(h.indexOf('id="temps-maintenant"'));
+  });
+
+  it('une pastille choisie réduit la liste à sa situation ; elle seule est pressée', () => {
+    for (const p of PHRASES) {
+      const tout = titresOutils(ecranPhrase(p.id));
+      for (const id of p.situations.filter((x) => !SANS_NUANCE.includes(x))) {
+        const h = ecranPhrase(p.id, { situation: id });
+        const reduite = titresOutils(h);
+        const attendus = selectionnerOutilsPertinents(OUTILS, defs([id])).map((o) => o.titre);
+        expect([...reduite].sort(), `${p.id} / ${id}`).toEqual([...attendus].sort());
+        for (const titre of reduite) expect(tout, `${p.id} / ${id}`).toContain(titre);
+        expect(h.match(/aria-pressed="true"/g), `${p.id} / ${id}`).toHaveLength(1);
+        expect(h, `${p.id} / ${id}`).toContain(`aria-pressed="true">${LIBELLES_PATIENT[id].replace(/'/g, '&#x27;')}</button>`);
+      }
+    }
+    // « Le manque est là » : « Je suis irritable » retire des outils de l'envie forte (Surfer, par exemple).
+    const surfer = OUTILS.find((o) => o.id === 'outil-surfer')!;
+    expect(titresOutils(ecranPhrase(MANQUE.id))).toContain(surfer.titre);
+    expect(titresOutils(ecranPhrase(MANQUE.id, { situation: 'irritabilite' }))).not.toContain(surfer.titre);
+  });
+
+  it('toucher une pastille rend son identifiant, « Tout » rend `null`', () => {
+    const vus: Array<string | null> = [];
+    const arbre = NuancesPhrase({ nuances: ['irritabilite', 'nervosite'], choisie: 'irritabilite', onChoisir: (id) => vus.push(id) });
+    const boutons = elements(arbre).filter((e) => e.type === 'button');
+    expect(boutons.map((b) => texteElement(b))).toEqual([TOUT, 'Je suis irritable', 'Je suis nerveux']);
+    for (const b of boutons) b.props.onClick?.();
+    expect(vus).toEqual([null, 'irritabilite', 'nervosite']);
+  });
+
+  it('aucune chaîne affichée ne contient les mots de soignant : racine, chaque phrase, chaque pastille, hors envie comme en envie', () => {
+    const interdits = ['Anti-déprime', 'Café-clope', 'Stimulation', 'Plaisir / récompense'];
+    const rendus = [ecran({}), ecran({ envie: true })];
+    for (const p of PHRASES) {
+      for (const envie of [false, true]) {
+        rendus.push(ecranPhrase(p.id, { envie }));
+        for (const id of p.situations) rendus.push(ecranPhrase(p.id, { situation: id, envie }));
+      }
+    }
+    expect(rendus.length).toBeGreaterThan(40);
+    for (const h of rendus) for (const mot of interdits) expect(texte(h)).not.toContain(mot);
+  });
+
+  it('la consultation garde ses noms : la table de l\'app ne réécrit pas `SITUATIONS`', () => {
+    expect(SITUATIONS.find((s) => s.id === 'cafe')!.label).toBe('Café-clope');
+    expect(SITUATIONS.find((s) => s.id === 'deprime')!.label).toBe('« Anti-déprime »');
+    expect(SITUATIONS.find((s) => s.id === 'stimulation')!.label).toBe('Stimulation');
+    expect(SITUATIONS.find((s) => s.id === 'plaisir')!.label).toBe('Plaisir / récompense');
+  });
+
+  it('un outil ouvert d\'ici reçoit les situations en voix patient (le « SI » des plans)', () => {
+    const plans = OUTILS.find((o) => o.id === 'outil-si-alors')!;
+    const html = renderToStaticMarkup(
+      createElement(PatientSituations, {
+        onBack: rien,
+        onNavigate: rien,
+        phrase: 'habitude',
+        situation: 'cafe',
+        outil: plans.id,
+        onOpenOutil: rien,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+      }),
+    );
+    expect(html).toMatch(/aria-checked="true"[^>]*>Le café<\/button>/);
+    expect(texte(html)).not.toContain('Café-clope');
+  });
+
+  it('PatientApp ouvre la phrase touchée par la navigation (`phrase`), et la passe à l\'écran', () => {
+    const app = lireFichier('../PatientApp.tsx');
+    expect(app).toMatch(/phrase=\{nav\.phrase \?\? null\}/);
+    expect(app).toMatch(/onOpenPhrase=\{\(phrase\) => ouvrir\(\{ phrase \}\)\}/);
   });
 });
 

@@ -63,7 +63,7 @@
 }
 
 .phraseBtn:focus-visible,
-.situationLigne:focus-visible {
+.nuance:focus-visible {
   outline: 3px solid var(--color-nav);
   outline-offset: 2px;
 }
@@ -118,50 +118,36 @@
 
 .phraseChevron {
   flex: none;
-  transition: transform 0.15s ease;
 }
 
-.phraseBtn[aria-expanded='true'] .phraseChevron {
-  transform: rotate(90deg);
-}
+/* --- L'écran d'une phrase (P18/S3, planche 7) : ses nuances en pastilles facultatives --- */
 
-@media (prefers-reduced-motion: reduce) {
-  .phraseChevron {
-    transition: none;
-  }
-}
-
-/* Les situations de la phrase ouverte, dépliées sur place sous sa ligne. */
-.phraseSituations {
+/* Les pastilles passent à la ligne plutôt que de défiler : toutes se lisent d'un coup d'œil. */
+.nuances {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0 14px 14px;
-  list-style: none;
-}
-
-.situationLigne {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-sm);
-  width: 100%;
-  min-height: 48px;
-  box-sizing: border-box;
-  padding: 10px 14px;
+}
+
+/* Une pastille : 44 px de haut au moins, texte 15 px foncé ; choisie, au trait et au fond de
+   navigation, doublé de `aria-pressed` (la couleur n'est jamais seule). */
+.nuance {
+  min-height: var(--target-min);
+  padding: 8px 14px;
   border: 1.5px solid var(--color-line);
-  border-radius: var(--radius);
-  background: var(--color-bg);
-  font: 600 16px 'Work Sans', sans-serif;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font: 600 15px 'Work Sans', sans-serif;
   color: var(--color-text);
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.situationLigne span {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.nuance[aria-pressed='true'] {
+  border-color: var(--color-nav);
+  background: var(--color-nav-soft);
+  color: var(--color-nav);
 }
 
 /* --- Étape 2 : outils adaptés --- */

@@ -12,6 +12,7 @@ import { pleinEcran, type EtatLecture, type Phase } from './dossiers/lecture';
 import { NOM_APP } from './identite';
 import { ECRANS_PRESENTATION } from './ouverture/textes';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
+import { phraseDeSituation, trouverPhrase } from './situations/phrases';
 import { TITRE_CARTE } from './objectif/textes';
 import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
@@ -52,8 +53,13 @@ export interface Nav {
   dossier?: string;
   phase?: Phase;
   ecran?: number;
-  /** Mes outils : situation ouverte, puis outil ouvert dans cette situation. */
-  situation?: string;
+  /**
+   * Mes outils : phrase de « Qu'est-ce qui se passe ? » ouverte (identifiant de `PHRASES`, P18/S3 :
+   * la phrase ouvre ses outils d'un toucher), puis outil ouvert depuis elle. La nuance choisie dans la
+   * phrase (une pastille) est un état d'écran, pas une entrée d'historique. Un état d'une version
+   * précédente, qui ouvrait une `situation`, se relit comme la phrase qui la range.
+   */
+  phrase?: string;
   outil?: string;
   /** Mes outils : écran « Mes motivations » ouvert. */
   motivations?: boolean;
@@ -115,7 +121,7 @@ export type SousEcran = Partial<
     | 'forme'
     | 'section'
     | 'fiche'
-    | 'situation'
+    | 'phrase'
     | 'outil'
     | 'motivations'
     | 'craintes'
@@ -163,6 +169,10 @@ function estPhase(x: unknown): x is Phase {
   return typeof x === 'string' && (PHASES as readonly string[]).includes(x);
 }
 
+function estPhrase(x: unknown): x is string {
+  return typeof x === 'string' && trouverPhrase(x) !== undefined;
+}
+
 function estIndex(x: unknown): x is number {
   return typeof x === 'number' && Number.isInteger(x) && x >= 0;
 }
@@ -205,11 +215,11 @@ function normaliser(nav: Nav): Nav {
       // exactement leur forme d'avant (aucun champ ajouté). Le compte des pas, seulement s'il est > 0.
       const pas = nav.envie === true && estIndex(nav.pasEnvie) && nav.pasEnvie > 0 ? { pasEnvie: nav.pasEnvie } : {};
       const envie = nav.envie === true ? { envie: true, ...pas } : {};
-      // `outil` seul est valide (ouverture directe d'un outil, sans situation choisie).
-      if (!nav.situation) return nav.outil ? { espace, idx, outil: nav.outil, ...envie } : { espace, idx, ...envie };
+      // `outil` seul est valide (ouverture directe d'un outil, sans phrase choisie).
+      if (!nav.phrase) return nav.outil ? { espace, idx, outil: nav.outil, ...envie } : { espace, idx, ...envie };
       return nav.outil
-        ? { espace, idx, situation: nav.situation, outil: nav.outil, ...envie }
-        : { espace, idx, situation: nav.situation, ...envie };
+        ? { espace, idx, phrase: nav.phrase, outil: nav.outil, ...envie }
+        : { espace, idx, phrase: nav.phrase, ...envie };
     }
     case 'parcours':
       // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur « Mes
@@ -258,7 +268,13 @@ export function lireEtat(state: unknown): Nav | null {
     dossier: estDossier(s.dossier) ? s.dossier : undefined,
     phase: estPhase(s.phase) ? s.phase : undefined,
     ecran: estIndex(s.ecran) ? s.ecran : undefined,
-    situation: typeof s.situation === 'string' && s.situation ? s.situation : undefined,
+    // Phrase inconnue : écartée, on retombe sur la racine de Mes outils. Une `situation` d'une version
+    // précédente (avant P18/S3) se relit comme la phrase qui la range.
+    phrase: estPhrase(s.phrase)
+      ? s.phrase
+      : typeof s.situation === 'string'
+        ? phraseDeSituation(s.situation)?.id
+        : undefined,
     outil: typeof s.outil === 'string' && s.outil ? s.outil : undefined,
     motivations: s.motivations === true ? true : undefined,
     craintes: s.craintes === true ? true : undefined,
@@ -296,7 +312,7 @@ export function estRacine(nav: Nav): boolean {
     nav.section === undefined &&
     nav.fiche === undefined &&
     nav.dossier === undefined &&
-    nav.situation === undefined &&
+    nav.phrase === undefined &&
     nav.outil === undefined &&
     !nav.motivations &&
     !nav.craintes &&

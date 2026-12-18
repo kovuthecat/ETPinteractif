@@ -322,19 +322,18 @@ function PatientApp() {
             onBack={() => choisirEspace('aujourdhui')}
             onNavigate={() => empiler(ouvrirCarnet(nav))}
             onOuvrirGuideSubstituts={() => empiler(ouvrirComprendre(nav, { liste: 'substituts' }))}
-            situation={nav.situation ?? null}
+            phrase={nav.phrase ?? null}
             outil={nav.outil ?? null}
-            onOpenSituation={(situation) => ouvrir({ situation })}
+            onOpenPhrase={(phrase) => ouvrir({ phrase })}
             onOpenOutil={(outil) => ouvrir({ outil })}
             onCloseOutil={() => back(1)}
             onOpenMotivations={() => ouvrir({ motivations: true })}
             onOpenCraintes={() => ouvrir({ craintes: true })}
-            // Outil ouvert sans situation : pas d'entrée « situation » à remonter, on empile la
-            // liste des situations (racine de Mes outils) ; « précédent » ramène à l'outil.
-            // En mode envie, un outil sans situation vient de la racine en mode envie (« Pour
-            // vous ») : on y remonte, le mode reste.
+            // Outil ouvert sans phrase : pas d'entrée « phrase » à remonter, on empile la racine de
+            // Mes outils (les sept phrases) ; « précédent » ramène à l'outil. En mode envie, un outil
+            // sans phrase vient de la racine en mode envie : on y remonte, le mode reste.
             onOtherSituation={() =>
-              nav.situation ? back(nav.outil ? 2 : 1) : nav.envie ? back(1) : aller('outils')
+              nav.phrase ? back(nav.outil ? 2 : 1) : nav.envie ? back(1) : aller('outils')
             }
           />
         )}

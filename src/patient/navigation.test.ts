@@ -56,9 +56,9 @@ vi.mock('../content/tabac/dossiers', async (importOriginal) => {
 
 describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () => {
   it('relit un état valide, sous-écran compris', () => {
-    expect(lireEtat({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toEqual({
+    expect(lireEtat({ espace: 'outils', phrase: 'manque', outil: 'o1', idx: 2 })).toEqual({
       espace: 'outils',
-      situation: 's1',
+      phrase: 'manque',
       outil: 'o1',
       idx: 2,
     });
@@ -95,7 +95,7 @@ describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () 
 
   it("ancien format (avant les quatre espaces) : view 'home' et autres → Aujourd'hui, sans erreur", () => {
     for (const view of ['home', 'substituts', 'situations', 'carnet']) {
-      const ancien = { view, idx: 1, situation: 's1', forme: 'patch' };
+      const ancien = { view, idx: 1, phrase: 'manque', forme: 'patch' };
       expect(() => lireEtat(ancien)).not.toThrow();
       expect(lireEtat(ancien)).toBeNull();
       expect(etatOuAccueil(ancien)).toEqual({ espace: 'aujourdhui', idx: 0 });
@@ -103,11 +103,11 @@ describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () 
   });
 
   it('écarte les champs de sous-écran incohérents avec l\'espace', () => {
-    expect(lireEtat({ espace: 'aujourdhui', forme: 'patch', situation: 's1', donnees: true, idx: 0 })).toEqual({
+    expect(lireEtat({ espace: 'aujourdhui', forme: 'patch', phrase: 'manque', donnees: true, idx: 0 })).toEqual({
       espace: 'aujourdhui',
       idx: 0,
     });
-    expect(lireEtat({ espace: 'comprendre', situation: 's1', idx: 0 })).toEqual({ espace: 'comprendre', idx: 0 });
+    expect(lireEtat({ espace: 'comprendre', phrase: 'manque', idx: 0 })).toEqual({ espace: 'comprendre', idx: 0 });
     // un outil seul est valide dans Mes outils (ouverture directe), mais pas ailleurs
     expect(lireEtat({ espace: 'outils', outil: 'o1', idx: 1 })).toEqual({ espace: 'outils', outil: 'o1', idx: 1 });
     expect(lireEtat({ espace: 'comprendre', outil: 'o1', idx: 1 })).toEqual({ espace: 'comprendre', idx: 1 });
@@ -116,6 +116,27 @@ describe('lireEtat / etatOuAccueil — lecture défensive de history.state', () 
     expect(lireEtat({ espace: 'outils', situation: 42, outil: {}, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
     expect(lireEtat({ espace: 'parcours', donnees: 'oui', idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
     expect(lireEtat({ espace: 'outils', situation: '', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+  });
+
+  it('une phrase inconnue est écartée ; une situation d\'une version précédente (avant P18/S3) se relit comme sa phrase', () => {
+    expect(lireEtat({ espace: 'outils', phrase: 'inconnue', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    expect(lireEtat({ espace: 'outils', phrase: 42, idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
+    // « Café-clope » était un écran à lui : il rouvre « C'est un moment où je fume d'habitude ».
+    expect(lireEtat({ espace: 'outils', situation: 'cafe', outil: 'o1', idx: 2 })).toEqual({
+      espace: 'outils',
+      phrase: 'habitude',
+      outil: 'o1',
+      idx: 2,
+    });
+    expect(lireEtat({ espace: 'outils', situation: 'deprime', envie: true, pasEnvie: 2, idx: 3 })).toEqual({
+      espace: 'outils',
+      phrase: 'ennui',
+      envie: true,
+      pasEnvie: 2,
+      idx: 3,
+    });
+    // Une situation inconnue n'ouvre rien : la racine de Mes outils.
+    expect(lireEtat({ espace: 'outils', situation: 's1', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
   });
 });
 
@@ -134,7 +155,7 @@ describe('Mes motivations — sous-écran de Mes outils', () => {
   });
 
   it('écarte les sous-écrans de situation quand motivations est ouvert', () => {
-    expect(lireEtat({ espace: 'outils', motivations: true, situation: 's1', outil: 'o1', idx: 1 })).toEqual({
+    expect(lireEtat({ espace: 'outils', motivations: true, phrase: 'manque', outil: 'o1', idx: 1 })).toEqual({
       espace: 'outils',
       motivations: true,
       idx: 1,
@@ -183,7 +204,7 @@ describe('Les deux modules ouverts par un premier pas (P17/S7) : « Mes motivati
   it('`craintes` n\'existe que dans Mes outils, seulement à `true` ; il écarte situation, outil et mode envie', () => {
     expect(lireEtat({ espace: 'parcours', craintes: true, idx: 1 })).toEqual({ espace: 'parcours', idx: 1 });
     expect(lireEtat({ espace: 'outils', craintes: 'oui', idx: 1 })).toEqual({ espace: 'outils', idx: 1 });
-    expect(lireEtat({ espace: 'outils', craintes: true, situation: 's1', outil: 'o1', envie: true, idx: 1 })).toEqual({
+    expect(lireEtat({ espace: 'outils', craintes: true, phrase: 'manque', outil: 'o1', envie: true, idx: 1 })).toEqual({
       espace: 'outils',
       craintes: true,
       idx: 1,
@@ -536,7 +557,7 @@ describe('« Mon objectif » — sous-écran de Mon parcours (P7/S8)', () => {
 
 describe('« Mon carnet de suivi » — sous-écran de Mon parcours (P12/S9, remplace l\'arrivée de D29)', () => {
   it('« Ouvrir mon carnet » (journal) ou « Voir mon carnet » : EMPILE l\'écran du carnet, d\'où que l\'on vienne', () => {
-    const depuisOutil = ouvrirCarnet({ espace: 'outils', situation: 's1', outil: 'outil-journal', idx: 2 });
+    const depuisOutil = ouvrirCarnet({ espace: 'outils', phrase: 'manque', outil: 'outil-journal', idx: 2 });
     expect(depuisOutil).toEqual({ espace: 'parcours', carnet: true, idx: 3 });
     expect(ouvrirCarnet(racine('parcours'))).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
     expect(ouvrirSousEcran(racine('parcours'), { carnet: true })).toEqual({ espace: 'parcours', carnet: true, idx: 1 });
@@ -748,9 +769,9 @@ describe('ouverture directe d\'un outil (sans situation)', () => {
   });
 
   it('outil avec situation : inchangé', () => {
-    expect(lireEtat({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toEqual({
+    expect(lireEtat({ espace: 'outils', phrase: 'manque', outil: 'o1', idx: 2 })).toEqual({
       espace: 'outils',
-      situation: 's1',
+      phrase: 'manque',
       outil: 'o1',
       idx: 2,
     });
@@ -823,7 +844,7 @@ describe('Sommaire de Comprendre — trois listes empilées', () => {
 describe('estRacine', () => {
   it('distingue la racine d\'un espace de ses sous-écrans', () => {
     expect(estRacine(racine('outils'))).toBe(true);
-    expect(estRacine({ espace: 'outils', situation: 's1', idx: 1 })).toBe(false);
+    expect(estRacine({ espace: 'outils', phrase: 'manque', idx: 1 })).toBe(false);
     expect(estRacine({ espace: 'comprendre', forme: 'patch', idx: 1 })).toBe(false);
     expect(estRacine({ espace: 'parcours', donnees: true, idx: 1 })).toBe(false);
   });
@@ -831,10 +852,10 @@ describe('estRacine', () => {
 
 describe('ouvrirSousEcran — EMPILE une entrée', () => {
   it('incrémente idx et ajoute le sous-écran', () => {
-    const situation = ouvrirSousEcran(racine('outils'), { situation: 's1' });
-    expect(situation).toEqual({ espace: 'outils', situation: 's1', idx: 1 });
+    const situation = ouvrirSousEcran(racine('outils'), { phrase: 'manque' });
+    expect(situation).toEqual({ espace: 'outils', phrase: 'manque', idx: 1 });
     const outil = ouvrirSousEcran(situation, { outil: 'o1' });
-    expect(outil).toEqual({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 });
+    expect(outil).toEqual({ espace: 'outils', phrase: 'manque', outil: 'o1', idx: 2 });
   });
 
   it('fiche d\'une forme et écran Mes données', () => {
@@ -852,7 +873,7 @@ describe('ouvrirSousEcran — EMPILE une entrée', () => {
 
   it('ne modifie pas l\'état d\'origine', () => {
     const avant = racine('outils');
-    ouvrirSousEcran(avant, { situation: 's1' });
+    ouvrirSousEcran(avant, { phrase: 'manque' });
     expect(avant).toEqual({ espace: 'outils', idx: 0 });
   });
 });
@@ -864,7 +885,7 @@ describe('ouvrirEspace — raccourci qui EMPILE la racine d\'un autre espace', (
   });
 
   it('depuis un sous-écran (ex. journal → carnet) : n\'emporte pas le sous-écran', () => {
-    const outil = { espace: 'outils' as const, situation: 's1', outil: 'journal', idx: 2 };
+    const outil = { espace: 'outils' as const, phrase: 'manque', outil: 'journal', idx: 2 };
     expect(ouvrirEspace(outil, 'parcours')).toEqual({ espace: 'parcours', idx: 3 });
   });
 });
@@ -878,7 +899,7 @@ describe('changerEspace — changement d\'onglet', () => {
   });
 
   it('depuis un sous-écran : remonte jusqu\'à l\'entrée de base puis remplace, à la racine de la cible', () => {
-    const outil = { espace: 'outils' as const, situation: 's1', outil: 'o1', idx: 2 };
+    const outil = { espace: 'outils' as const, phrase: 'manque', outil: 'o1', idx: 2 };
     expect(changerEspace(outil, 'parcours')).toEqual({
       retour: 2,
       cible: { espace: 'parcours', idx: 0 },
@@ -896,7 +917,7 @@ describe('changerEspace — changement d\'onglet', () => {
   });
 
   it('la cible est toujours une racine sans sous-écran', () => {
-    const { cible } = changerEspace({ espace: 'outils', situation: 's1', idx: 1 }, 'outils');
+    const { cible } = changerEspace({ espace: 'outils', phrase: 'manque', idx: 1 }, 'outils');
     expect(estRacine(cible)).toBe(true);
     expect(cible.idx).toBe(0);
   });
@@ -938,17 +959,17 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
     expect(phrases).toEqual({ espace: 'outils', envie: true, pasEnvie: 1, idx: 2 });
     expect(estRacine(phrases)).toBe(true);
     expect(titrePage(phrases)).toBe(`Mes outils — ${NOM_APP}`);
-    const situation = ouvrirSousEcran(phrases, { situation: 's1' });
-    expect(situation).toEqual({ espace: 'outils', situation: 's1', envie: true, pasEnvie: 2, idx: 3 });
+    const situation = ouvrirSousEcran(phrases, { phrase: 'manque' });
+    expect(situation).toEqual({ espace: 'outils', phrase: 'manque', envie: true, pasEnvie: 2, idx: 3 });
     const outil = ouvrirSousEcran(situation, { outil: 'o1' });
-    expect(outil).toEqual({ espace: 'outils', situation: 's1', outil: 'o1', envie: true, pasEnvie: 3, idx: 4 });
+    expect(outil).toEqual({ espace: 'outils', phrase: 'manque', outil: 'o1', envie: true, pasEnvie: 3, idx: 4 });
     expect(lireEtat(JSON.parse(JSON.stringify(outil)))).toEqual(outil);
     // Hors mode envie : rien.
     expect(direCeQuiSePasse(ACCUEIL)).toBe(ACCUEIL);
   });
 
   it("changer d'onglet met fin au mode : la cible est une racine sans mode envie", () => {
-    const outil = ouvrirSousEcran(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(ACCUEIL, R)), { situation: 's1' }), { outil: 'o1' });
+    const outil = ouvrirSousEcran(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(ACCUEIL, R)), { phrase: 'manque' }), { outil: 'o1' });
     expect(changerEspace(outil, 'outils')).toEqual({ retour: 4, cible: { espace: 'outils', idx: 0 } });
     expect(changerEspace(ouvrirEnvie(ACCUEIL, R), 'aujourdhui')).toEqual({ retour: 1, cible: ACCUEIL });
   });
@@ -973,10 +994,10 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
   });
 
   it('les états hors envie gardent leur forme (aucun champ ajouté)', () => {
-    expect(ouvrirSousEcran(racine('outils'), { situation: 's1' })).toEqual({ espace: 'outils', situation: 's1', idx: 1 });
-    expect(ouvrirSousEcran(ouvrirSousEcran(racine('outils'), { situation: 's1' }), { outil: 'o1' })).toEqual({
+    expect(ouvrirSousEcran(racine('outils'), { phrase: 'manque' })).toEqual({ espace: 'outils', phrase: 'manque', idx: 1 });
+    expect(ouvrirSousEcran(ouvrirSousEcran(racine('outils'), { phrase: 'manque' }), { outil: 'o1' })).toEqual({
       espace: 'outils',
-      situation: 's1',
+      phrase: 'manque',
       outil: 'o1',
       idx: 2,
     });
@@ -1007,7 +1028,7 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
 
   it('fin d\'envie : après « Dire ce qui se passe », une situation et un outil → retour 4', () => {
     const depart = ouvrirSousEcran(racine('comprendre'), { liste: 'fiches' });
-    const outil = ouvrirSousEcran(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(depart, R)), { situation: 's1' }), { outil: 'o1' });
+    const outil = ouvrirSousEcran(ouvrirSousEcran(direCeQuiSePasse(ouvrirEnvie(depart, R)), { phrase: 'manque' }), { outil: 'o1' });
     expect(retourFinEnvie(outil)).toBe(4);
     expect(outil.idx - retourFinEnvie(outil)).toBe(depart.idx);
     // Chaque écran intermédiaire de l'envie remonte lui aussi jusqu'au départ, jamais à un écran de l'envie.
@@ -1015,10 +1036,10 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
   });
 
   it('fin d\'envie : hors mode envie → 0 (retour par onglet) ; entrée de départ introuvable → 0', () => {
-    expect(retourFinEnvie({ espace: 'outils', situation: 's1', outil: 'o1', idx: 2 })).toBe(0);
+    expect(retourFinEnvie({ espace: 'outils', phrase: 'manque', outil: 'o1', idx: 2 })).toBe(0);
     expect(retourFinEnvie(ACCUEIL)).toBe(0);
     expect(retourFinEnvie({ espace: 'outils', envie: true, outil: R, idx: 0 })).toBe(0);
-    expect(retourFinEnvie({ espace: 'outils', situation: 's1', outil: 'o1', envie: true, pasEnvie: 3, idx: 2 })).toBe(0);
+    expect(retourFinEnvie({ espace: 'outils', phrase: 'manque', outil: 'o1', envie: true, pasEnvie: 3, idx: 2 })).toBe(0);
   });
 
   it('fin d\'envie : un état d\'une version précédente (mode envie sans outil) se relit comme la racine en mode envie, sans casser', () => {
@@ -1027,7 +1048,7 @@ describe('mode envie — « Envie » lance un exercice en un toucher (P16/S7)', 
     expect(estRacine(ancien!)).toBe(true);
     expect(retourFinEnvie(ancien!)).toBe(1);
     // Ancienne forme à deux entrées (envie, puis situation et outil) : un retour d'une entrée, jamais hors de l'app.
-    expect(retourFinEnvie(lireEtat({ espace: 'outils', envie: true, situation: 's1', outil: 'o1', idx: 3 })!)).toBe(1);
+    expect(retourFinEnvie(lireEtat({ espace: 'outils', envie: true, phrase: 'manque', outil: 'o1', idx: 3 })!)).toBe(1);
   });
 });
 
@@ -1060,21 +1081,21 @@ describe('barreVisible — la barre du bas à cinq cases (P16/S1)', () => {
   it('cachée quand un outil est ouvert : avec ou sans situation, avec ou sans mode envie', () => {
     const outils = racine('outils');
     expect(barreVisible(ouvrirOutil(ACCUEIL, 'o1'), false)).toBe(false);
-    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(outils, { situation: 's1' }), { outil: 'o1' }), false)).toBe(false);
+    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(outils, { phrase: 'manque' }), { outil: 'o1' }), false)).toBe(false);
     // Pendant une envie : pas de barre sur l'exercice lancé, ni après « Autre chose ? », ni sur un outil
     // ouvert depuis une situation.
     const envie = ouvrirEnvie(ACCUEIL, 'o1');
     expect(barreVisible(envie, false)).toBe(false);
     expect(barreVisible(changerExercice(envie, 'o2'), false)).toBe(false);
     const phrases = direCeQuiSePasse(envie);
-    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(phrases, { situation: 's1' }), { outil: 'o1' }), false)).toBe(false);
+    expect(barreVisible(ouvrirSousEcran(ouvrirSousEcran(phrases, { phrase: 'manque' }), { outil: 'o1' }), false)).toBe(false);
   });
 
   it('montrée sur les écrans de Mes outils sans outil ouvert : situation, sept phrases en mode envie, motivations', () => {
-    expect(barreVisible(ouvrirSousEcran(racine('outils'), { situation: 's1' }), false)).toBe(true);
+    expect(barreVisible(ouvrirSousEcran(racine('outils'), { phrase: 'manque' }), false)).toBe(true);
     const phrases = direCeQuiSePasse(ouvrirEnvie(ACCUEIL, 'o1'));
     expect(barreVisible(phrases, false)).toBe(true);
-    expect(barreVisible(ouvrirSousEcran(phrases, { situation: 's1' }), false)).toBe(true);
+    expect(barreVisible(ouvrirSousEcran(phrases, { phrase: 'manque' }), false)).toBe(true);
     expect(barreVisible(ouvrirSousEcran(racine('outils'), { motivations: true }), false)).toBe(true);
   });
 
