@@ -10,10 +10,10 @@ interface CompagnonEnTeteProps {
 }
 
 /**
- * Le compagnon en tête d'Aujourd'hui (planche 6, choix B) : sous les deux gestes, avant les repères,
- * centré, environ 96 px, animé (immobile si le système demande moins de mouvement). Aucun texte,
- * aucun chiffre : seulement son image et son libellé pour le lecteur d'écran. L'appelant ne le rend
- * que si un compagnon est choisi.
+ * Le compagnon à l'entrée du chemin : tout en haut à gauche de la bannière d'Aujourd'hui
+ * (`CheminDePierres`, prop `compagnon`), 64 px, animé (immobile si le système demande moins de
+ * mouvement). Aucun texte, aucun chiffre : seulement son image et son libellé pour le lecteur
+ * d'écran. L'appelant ne le rend que si un compagnon est choisi.
  */
 export default function CompagnonEnTete({ id, choisis, stade }: CompagnonEnTeteProps) {
   return (

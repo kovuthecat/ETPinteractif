@@ -19,6 +19,8 @@ interface CheminDePierresProps {
   sousTitre?: string;
   /** Posé en haut à droite, au-dessus du dessin (la roue de Mon parcours). */
   enfants?: ReactNode;
+  /** Le compagnon, tout en haut à gauche, à l'entrée du chemin ; le texte se décale pour lui laisser la place. */
+  compagnon?: ReactNode;
 }
 
 /**
@@ -38,7 +40,11 @@ function galet(cx: number, cy: number, rx: number, ry: number): { corps: string;
 /** Les trois pierres, de la plus proche (en bas, la plus grosse) à la plus lointaine. */
 const PIERRES = [galet(220, 100, 34, 11.5), galet(270, 79, 27, 9), galet(312, 60, 21, 7.5)];
 
-const STYLES: Record<'bandeau' | 'dessin' | 'texte' | 'titre' | 'enfants', CSSProperties> = {
+/** Largeur réservée au compagnon (64 px de dessin + 8 px de souffle). */
+const DECALAGE_COMPAGNON = 72;
+
+const STYLES: Record<'bandeau' | 'dessin' | 'texte' | 'titre' | 'enfants' | 'compagnon', CSSProperties> = {
+  compagnon: { position: 'absolute', top: 0, left: 0 },
   bandeau: {
     position: 'relative',
     display: 'flex',
@@ -53,7 +59,8 @@ const STYLES: Record<'bandeau' | 'dessin' | 'texte' | 'titre' | 'enfants', CSSPr
   enfants: { position: 'absolute', top: 0, right: 0 },
 };
 
-export default function CheminDePierres({ titre, sousTitre, enfants }: CheminDePierresProps) {
+export default function CheminDePierres({ titre, sousTitre, enfants, compagnon }: CheminDePierresProps) {
+  const decale: CSSProperties | undefined = compagnon ? { paddingLeft: DECALAGE_COMPAGNON } : undefined;
   return (
     <div style={STYLES.bandeau}>
       <svg
@@ -81,14 +88,15 @@ export default function CheminDePierres({ titre, sousTitre, enfants }: CheminDeP
           <path d="M6 -66Q44 -130 96 -114Q66 -58 6 -66Z" style={{ fill: 'var(--color-confort)' }} />
         </g>
       </svg>
+      {compagnon && <div style={STYLES.compagnon}>{compagnon}</div>}
       {sousTitre !== undefined ? (
-        <span className="eyebrow" style={STYLES.texte}>
+        <span className="eyebrow" style={{ ...STYLES.texte, ...decale }}>
           {sousTitre}
         </span>
       ) : (
         <span />
       )}
-      <h1 style={STYLES.titre}>{titre}</h1>
+      <h1 style={{ ...STYLES.titre, ...decale }}>{titre}</h1>
       {enfants !== undefined && <div style={STYLES.enfants}>{enfants}</div>}
     </div>
   );

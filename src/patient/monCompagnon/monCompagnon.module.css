@@ -170,12 +170,10 @@
 
 .enTete {
   display: flex;
-  justify-content: center;
-  margin-top: 12px;
 }
 
 .dessinEnTete {
-  width: 96px;
+  width: 64px;
 }
 
 /* --- Écran « Choisir mon compagnon » / « Changer de compagnon » (gabarit de « Mes victoires ») --- */

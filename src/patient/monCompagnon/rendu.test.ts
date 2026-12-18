@@ -226,13 +226,14 @@ describe('Aujourd\'hui — la carte « Choisir un compagnon »', () => {
   });
 });
 
-describe('Aujourd\'hui — le compagnon n\'est plus en tête (P16/S1, décision P10 défaite)', () => {
-  it('choisi au niveau 3 : absent d\'Aujourd\'hui, plus de carte de choix ; dans Mon parcours, au stade 3, animé', () => {
+describe('Aujourd\'hui — le compagnon à l\'entrée du chemin, en haut à gauche de la bannière', () => {
+  it('choisi au niveau 3 : dans la bannière d\'Aujourd\'hui, avant le texte, sans carte de choix ; dans Mon parcours, au stade 3, animé', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'plante-1' }));
     const html = accueil();
-    expect(html).not.toContain(IMAGE);
-    expect(html).not.toContain('data-id="plante-1"');
+    expect(html).toContain(IMAGE);
+    expect(html).toContain('data-id="plante-1"');
+    expect(html.indexOf(IMAGE)).toBeLessThan(html.indexOf('<h1'));
     expect(html).not.toContain('data-carte-compagnon');
     const p = parcours();
     expect(p).toContain(IMAGE);
@@ -283,9 +284,9 @@ describe('Points masqués — le compagnon reste, aucun chiffre de niveau', () =
       expect(html, nom).toContain('data-id="vivant-2" data-famille="vivant"');
       expect(html, nom).not.toMatch(CHIFFRE_NIVEAU);
     }
-    // Aujourd'hui ne le montre plus (P16/S1) ; aucun chiffre de niveau non plus.
+    // Aujourd'hui le montre dans sa bannière ; aucun chiffre de niveau non plus.
     const a = accueil();
-    expect(a).not.toContain(IMAGE);
+    expect(a).toContain(IMAGE);
     expect(a).not.toMatch(CHIFFRE_NIVEAU);
     expect(ecrans.parcours).toContain(IMAGE);
     expect(ecrans.parcours).toContain('Changer de compagnon');
@@ -332,12 +333,12 @@ describe('L\'écran « Choisir mon compagnon » / « Changer de compagnon »', (
 });
 
 describe('Un lieu — dans Mon parcours, et le choix d\'un détail', () => {
-  it('plus en tête d\'Aujourd\'hui (P16/S1) : le lieu choisi n\'y est pas, ni la carte de choix', () => {
+  it('dans la bannière d\'Aujourd\'hui : le lieu choisi y est, sans carte de choix', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE, compagnon({ choisi: 'lieu-1' }));
     const html = accueil();
-    expect(html).not.toContain('data-id="lieu-1"');
-    expect(html).not.toContain(IMAGE);
+    expect(html).toContain('data-id="lieu-1"');
+    expect(html).toContain(IMAGE);
     expect(html).not.toContain('data-carte-compagnon');
     expect(parcours()).toContain('aria-label="Votre compagnon, un phare"');
   });

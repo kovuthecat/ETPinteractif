@@ -4,6 +4,7 @@ import { ChevronRight, Plus } from 'lucide-react';
 import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
 import CarteChoixCompagnon from '../monCompagnon/CarteChoixCompagnon';
+import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
@@ -223,7 +224,15 @@ export default function Aujourdhui({
 
   return (
     <div className={styles.container}>
-      <CheminDePierres titre={NOM_APP} sousTitre={date} />
+      <CheminDePierres
+        titre={NOM_APP}
+        sousTitre={date}
+        compagnon={
+          memoire.choisi !== null && (
+            <CompagnonEnTete id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} />
+          )
+        }
+      />
       {/* La carte du moment, et ce qui se dit à sa place : la phrase de « Plus tard » (sortie de la
           présentation), la phrase de renvoi après une réponse sur l'objectif. Vide : pas de marge fantôme. */}
       <div className={styles.moment} data-carte={moment.carte ?? undefined}>
