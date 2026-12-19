@@ -248,3 +248,18 @@ describe('les sons de « Regarder » sont gardés hors ligne (P15/S8)', () => {
     for (const son of SONS) expect(liste, son).toContain(son)
   })
 })
+
+describe('les illustrations de l\'app patient sont gardées hors ligne (P20/S1)', () => {
+  const dossierPublic = fileURLToPath(new URL('../public', import.meta.url))
+
+  it('le dossier des illustrations est précaché', () => {
+    expect(DOSSIERS_PUBLICS_PRECACHE).toContain('patient/illustrations')
+  })
+
+  it('une image de dossier est listée depuis public/, et entre dans la liste du service worker', () => {
+    const image = '/patient/illustrations/dossiers/psd-a1.webp'
+    const publics = DOSSIERS_PUBLICS_PRECACHE.flatMap((dossier) => listerFichiers(dossierPublic, dossier))
+    expect(publics).toContain(image)
+    expect(listePrecache(bundleFactice(), publics)).toContain(image)
+  })
+})
