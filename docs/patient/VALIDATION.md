@@ -4,29 +4,36 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
-## P20/S2 — Pictos des outils et produits, étapes des substituts en carrousel (2026-12-19)
+## P20 — Les illustrations validées, dans l'app (2026-12-19)
 
-À juger **au téléphone**, dans Comprendre › Mes substituts (fiche de chaque forme) et dans Outils (18 cartes). Aucune vérification au navigateur n'a pu être faite dans cette session (copie isolée : le seul onglet du navigateur intégré était occupé, le serveur de prévisualisation sert le dépôt principal) : le défilement au doigt, le compteur, les boutons désactivés aux bouts, le débordement à 375 px et l'absence de 404 sont à constater en `/verif-visuelle`.
+À juger **au téléphone**, en largeur 360 à 375 px. Les 94 images validées le 2026-12-19 sont dans l'app (décision : `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`) ; la consultation n'a pas changé. Chemins : Outils (cartes des situations), Comprendre › Mes substituts (fiche de chaque forme), Bien utiliser mes substituts, Les fiches, les sept dossiers, et la présentation du premier lancement.
 
-- [ ] **Le carrousel aide-t-il à comprendre le geste ?** Une image et une légende par étape, six formes, 15 étapes.
-- [ ] **Les légendes sont-elles justes et lisibles au téléphone ?** Mot pour mot celles de la décision ; aucune ne contredit `substituts.ts`.
-- [ ] **Les pictos des 18 outils et des 6 produits** : nets à 64 et 72 px, harmonieux d'une carte à l'autre ? « Mes raisons » et « Mes pensées-pièges » ont désormais une image.
+**Clinique — relecture des images**
 
-## P20/S4 — Les images des écrans de dossier (2026-12-19)
+- [ ] **Anatomie** — `reb-d1` (buste, cœur, vaisseaux et poumons en transparence douce ; sert aussi `reb-d3`) et `nef-b1` (nicotine vers le cerveau, fumée vers poumons et cœur) : justes pour un tabacologue ? Si une image est refusée, son dessin vectoriel revient depuis l'historique git (avant le commit `refactor(patient): dessins de dossiers remplacés par une image retirés du code`).
+- [ ] **Les images de « Bien utiliser mes substituts » ne suggèrent-elles aucune dose ?** Le test qui gardait les anciens dessins (pas de patchs alignés évoquant une posologie) a été retiré avec eux : seule cette relecture le remplace.
 
-À juger **au téléphone**, dans Comprendre, puis chaque dossier : 32 écrans montrent maintenant une image validée au lieu du dessin animé (`src/patient/dossiers/illustrations/images.tsx`). Les 7 vignettes de la liste restent vectorielles.
+**Carrousel des substituts**
 
-- [ ] **Relecture médicale de l'anatomie** — `reb-d1` (buste, cœur et poumons en transparence douce ; sert aussi `reb-d3`) et `nef-b1` (nicotine vers le cerveau, fumée vers poumons et cœur). Si une image est refusée, son dessin vectoriel revient depuis l'historique git.
-- [ ] **Textes de remplacement (`alt`) à relire** — repris mot pour mot de l'ancien `aria-label`, sauf six écrans servis par l'image d'un autre, dont le texte décrit maintenant ce que l'image montre : `alt-m5` (chemin à rampes, sans la vague), `fpr-f0` (escalier sans porte), `alt-m4` (flacon sur une étagère haute, cadenas ; sans feuille ni croix verte), `pdp-p8` et `alt-m7` (téléphone et main tendue, sans cabinet ni ordonnance), `reb-d3` (silhouette, cœur et poumons en transparence, sans voile de gris).
-- [ ] **Alt qui décrit un mouvement que l'image fixe ne montre pas** — pour les 26 écrans qui gardent l'ancien texte, certains décrivent une animation (par exemple `reb-d1` : « se voilent de gris l'un après l'autre ; puis la couleur revient », `nef-b1` : « une cigarette se dédouble », `psd-a3` : « l'aiguille descend ») alors que l'image est fixe. Décision prise : mot pour mot, comme décidé ; à reprendre si ce décalage gêne.
+- [ ] **Le carrousel aide-t-il à comprendre le geste ?** Une image et une légende par étape, six formes, 15 étapes ; à faire défiler au doigt.
+- [ ] **Les légendes sont-elles justes et lisibles ?** Mot pour mot celles de la décision ; aucune ne contredit `substituts.ts`. Écart pris sans toi : pas de gestion propre des flèches du clavier (le test de la passe d'ensemble P18 l'interdit dans `src/patient/`) ; la piste défile aux flèches par le navigateur.
+
+**Netteté et harmonie**
+
+- [ ] **Netteté des images** : pictos des 18 outils (64 px) et des 6 produits (72 px), vignettes des fiches (44 px), scènes des fiches et du protocole, bandeaux de présentation, écrans de dossier : nets sur ton téléphone ? Harmonieux d'une carte à l'autre ?
+- [ ] **Hauteur des écrans de dossier** — mesure : à 335 px de large, une image faisait 224 px de haut, un dessin vectoriel 205 px, et `reb-d4` (bandeau de trois images, 768 × 257) 112 px, soit un saut de 50 % entre deux écrans du dossier « Ce que l'arrêt répare ». Choix pris sans toi, comme le plan le prévoyait : tous les écrans de dossier ont la même hauteur (cadre 3:2, 224 px), l'image ou le dessin y est contenu sans déformation. Conséquences à juger : environ 9 px de marge au-dessus et au-dessous des dessins vectoriels ; `reb-d4` posé au milieu d'un cadre plus haut que lui (56 px de crème de part et d'autre). Les cinq dessins non retouchés (`psd-a2`, `psd-a4`, `reb-d5`, `pdp-p2`, `alt-m2`) restent sur un cadre blanc, les images et les 13 schémas retouchés sur du crème : l'écart se voit-il d'un écran à l'autre ?
 - [ ] **« 39 89 »** — posé en HTML sur l'écran vierge du téléphone (`fpr-f7`, `pdp-p8`, `alt-m7`), à 8 % de la largeur de l'image, en gras, encre sombre : lisible à bout de bras, bien centré sur l'écran ?
-- Mesure pour P20/S6 : à 335 px de large (téléphone 375), le cadre image mesure 224 px contre 205 px pour le dessin vectoriel ; `reb-d4` fait exception (768 × 257, cadre plus bas).
 
-## P20/S5 — Les 13 schémas des dossiers au trait d'encre (2026-12-19)
+**Textes de remplacement des images de dossier (`alt`)**
 
-À juger **au téléphone**, dans Comprendre, puis le dossier : `psd-a5`, `psd-a6` (Pourquoi c'est si dur), `nef-b2`, `nef-b5`, `nef-b6`, `nef-b7` (Nicotine et fumée), `fpr-f1`, `fpr-f2`, `fpr-f6` (Un écart, et après ?), `pdp-p1`, `pdp-p5` (Et le poids ?), `vap-v2`, `vap-v5` (La vapoteuse). Dessins adoptés : `design/maquettes/schemas-vecteurs/` ; l'image fixe de chacun reproduit `build.py` forme par forme.
+- [ ] **Six textes ajustés** — repris de l'ancien dessin, sauf pour les six écrans servis par l'image d'un autre, où le texte décrit maintenant ce que l'image montre : `alt-m5` (chemin à rampes, sans la vague), `fpr-f0` (escalier sans porte), `alt-m4` (flacon sur une étagère haute, cadenas ; sans feuille ni croix verte), `pdp-p8` et `alt-m7` (téléphone et main tendue, sans cabinet ni ordonnance), `reb-d3` (silhouette, cœur et poumons en transparence, sans voile de gris).
+- [ ] **Alt qui décrit un mouvement que l'image fixe ne montre pas** — pour les 26 autres, repris mot pour mot : certains décrivent une animation (`reb-d1` : « se voilent de gris l'un après l'autre ; puis la couleur revient », `nef-b1` : « une cigarette se dédouble », `psd-a3` : « l'aiguille descend ») alors que l'image est fixe. Décision prise, comme décidé ; à reprendre si ce décalage gêne.
 
-- [ ] **Le mouvement garde-t-il son sens avec le nouveau dessin ?** Les 13, animés, l'un après l'autre : chaque mouvement d'avant est reposé sur l'objet équivalent du dessin retouché. Le navigateur intégré n'a pas pu les jouer dans cette session (copie isolée) : les regarder bouger est aussi la première vérification qu'ils bougent.
+**Les 13 schémas animés retouchés au trait d'encre**
+
+À regarder bouger, un par un : `psd-a5`, `psd-a6` (Pourquoi c'est si dur), `nef-b2`, `nef-b5`, `nef-b6`, `nef-b7` (Nicotine et fumée), `fpr-f1`, `fpr-f2`, `fpr-f6` (Un écart, et après ?), `pdp-p1`, `pdp-p5` (Et le poids ?), `vap-v2`, `vap-v5` (La vapoteuse). Dessins adoptés : `design/maquettes/schemas-vecteurs/` ; l'image fixe de chacun reproduit `build.py`. Personne ne les a encore vus jouer.
+
+- [ ] **Le mouvement garde-t-il son sens avec le nouveau dessin ?** Chaque mouvement d'avant est reposé sur l'objet équivalent du dessin retouché.
 - [ ] **Choix pris sans toi, là où le dessin retouché n'a pas le même nombre d'objets** :
   - `nef-b6` : la cigarette a cinq creux au lieu de quatre ; la cinquième flamme s'allume au même pas que les autres, à mesure que le tracé se dessine.
   - `fpr-f2` : cinq pas au lieu de quatre ; ils paraissent du bas vers le haut, les deux du haut, côte à côte, ensemble.
@@ -34,6 +41,7 @@
   - `nef-b7` : les trois traits verts arrivent avec la pastille ; `psd-a5` : avec le verre d'eau.
   - `pdp-p5` : le carnet de régime, absent de l'image fixe, est redessiné au trait pour le temps où il pèse sur le plateau.
   - `vap-v5` : la flamme est dessinée à sa petite taille finale ; elle grandit puis revient à elle (mêmes proportions qu'avant).
+  - `nef-b6` (test) : 7 flammes au lieu de 6 dans la règle « plus rares sous le patch, jamais absentes ».
 
 ## P19 — Mes pensées-pièges (S1 à S3, 2026-12-19)
 

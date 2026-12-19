@@ -31,8 +31,9 @@ Lot L4 « Apprendre » (P11, P12) : sept dossiers illustrés, lus un écran à l
   la fois, une entrée d'historique par écran), `QuizDossier.tsx` + `quiz.ts`, `FinDossier.tsx`,
   `lecture.ts` (position dans le dossier : écrans montrés selon l'objectif, proposition du quiz, fin), `etat.ts` / `useDossiersLus.ts` (clé
   `etp.patient.dossiers` : seuls les dossiers lus jusqu'au dernier écran, avec la date de première lecture ;
-  aucune réponse de quiz), `illustrations/` (un fichier de dessins par dossier + `illustrations.module.css`,
-  animations coupées par « réduire les animations »), `textes.ts`, `dossiers.module.css`.
+  aucune réponse de quiz), `illustrations/` (32 écrans servis par une image, `images.tsx` ; les dessins SVG animés
+  restants, un fichier par dossier + `illustrations.module.css`, animations coupées par « réduire les
+  animations » ; cadre à hauteur commune 3:2), `textes.ts`, `dossiers.module.css`.
 - Suggestions de dossiers : `src/patient/tests/moteur.ts` (table règles → dossiers) et
   `src/patient/compagnon/regles.ts` (carte « À lire aujourd'hui », bloc « Pour vous » de Comprendre).
 - Outils refaits pour l'app (cadre commun barre haute + pied « J'ai terminé », `.portee` / `.cadreOutil` dans
@@ -45,11 +46,21 @@ Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
 - `src/patient/ouverture/` : `Presentation.tsx` (première ouverture, six écrans ; rouverte en cinq depuis
   « À propos »), `etat.ts` (clés `etp.patient.presentation`, `.premiersPas`), `CartePremiersPas.tsx` +
   `premiersPas.ts` (« Pour bien commencer », « Mes premiers pas »). Textes : `docs/patient/premier-lancement.md` §G.
-- `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (dessins
-  animés des sept fiches et des six sections du protocole) · `src/patient/carnet/` : écrans « Noter une
+- `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (images
+  des sept fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
   cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
 Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
 jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
+Plan P20 (illustrations validées le 2026-12-19 ; décision `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`) :
+- `public/patient/illustrations/<famille>/<nom>.webp` : 94 images (`dossiers` 26, `outils` 18, `ouverture` 3,
+  `produits` 6, `scenes` 26, `substituts` 15), précachées hors ligne par `vite/pwaPatient.ts`, poids tenu par
+  `vite/poidsIllustrations.test.ts`. `src/patient/images/` : `ImagePatient.tsx` (fondu, coupé sous « réduire les
+  animations » ; rien si le fichier manque), `adresse.ts` (adresse et taille de chaque famille).
+- Branchements : `situations/PatientSituations.tsx` (outils, repli texte), `substituts/PatientSubstituts.tsx` (produits),
+  `substituts/EtapesSubstitut.tsx` + `etapesSubstitut.ts` (carrousel : une image et une légende par étape, 15 étapes),
+  `illustrations/index.tsx` (scènes des fiches et du protocole), `ouverture/Presentation.tsx` (bandeaux),
+  `dossiers/illustrations/images.tsx` (32 identifiants pour 26 fichiers ; « 39 89 » posé en HTML).
+- Restent en SVG animé dans les dossiers : les 13 schémas au trait d'encre (classe `.encre`) et les dessins sans image.
 Plan P15 (« En chemin », outil « Regarder ») :
 - `src/patient/identite.ts` : le nom « En chemin » (`NOM_APP`, `NOM_COURT`), écrit une seule fois.
 - `public/patient/icons/` : l'icône de l'app patient (pousse sur trois pierres). Sources SVG : `icone.svg`,

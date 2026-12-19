@@ -2,7 +2,9 @@
 
 Sous-projet autonome du dépôt (décision `docs/decisions/2026-12-09-app-patient-sevrage-sous-projet-et-feuille-de-route.md`).
 Elle partage avec la consultation les outils, fiches et illustrations du thème tabac
-(`src/content/tabac/`) : une correction médicale se fait une seule fois pour les deux.
+(`src/content/tabac/`) : une correction médicale se fait une seule fois pour les deux. Les illustrations de l'app
+patient sont, elles, les images validées le 2026-12-19, propres à l'app et servies hors ligne
+(`docs/decisions/2026-12-19-app-patient-integration-illustrations.md`).
 
 ## À qui elle sert
 

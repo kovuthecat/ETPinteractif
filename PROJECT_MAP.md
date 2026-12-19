@@ -125,7 +125,7 @@ unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détai
 `src/patient/craintes/` (« Je dépasse mes craintes », clé `etp.patient.craintes`) ; jamais de balance décisionnelle (R9).
 P19 : `src/patient/pensees/` (outil « Mes pensées-pièges », clé `etp.patient.pensees`, autorité `pensees-pieges.md`) ; entrée
 réservée `outil-pensees-pieges` du catalogue partagé (`src/content/tabac/outils.ts`, filtrée par la consultation) ; pastille
-« Mes réponses » de l'envie (`src/patient/outils/exerciceEnvie.ts`).
+« Mes réponses » de l'envie (`src/patient/outils/exerciceEnvie.ts`). P20 : images validées (2026-12-19) sous `public/patient/illustrations/<famille>/`, montées par `src/patient/images/` et `dossiers/illustrations/images.tsx` (détail : `docs/patient/CARTE.md`).
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`,
 `regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).

@@ -37,8 +37,9 @@ export interface Fiche {
   corps: string;
   /** Au plus deux. */
   renvois: Renvoi[];
-  /** Dessin de la fiche (`src/patient/illustrations/`), sur son écran et en vignette dans la liste ;
-   *  décoratif, le texte suffit. Absent : la fiche se rend sans dessin. */
+  /** Image de la fiche (`public/patient/illustrations/scenes/<id>.webp`, montée par
+   *  `src/patient/illustrations/`), sur son écran et en vignette dans la liste ; décorative, le texte
+   *  suffit. Absente : la fiche se rend sans image. */
   illustration?: IdIllustrationPatient;
 }
 
