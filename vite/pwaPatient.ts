@@ -35,10 +35,18 @@ export const URL_SW = `${CHEMIN_APP}sw.js`
 
 /**
  * Dossiers de public/ copiés tels quels dans le précache (ni cardio ni diabète : hors app patient).
+ * `illustrations/tabac` : les PNG de la consultation, que l'app patient affiche encore par endroits.
  * `patient/sons` : les cinq boucles de « Regarder » (P15/S8), jouées hors ligne ; leur poids est gardé
  * par `poidsSons.test.ts`.
+ * `patient/illustrations` : les 94 images WebP de l'app patient (P20/S1), affichées sans réseau ; leur
+ * poids est gardé par `poidsIllustrations.test.ts`.
  */
-export const DOSSIERS_PUBLICS_PRECACHE = ['fonts', 'illustrations/tabac', 'patient/sons'] as const
+export const DOSSIERS_PUBLICS_PRECACHE = [
+  'fonts',
+  'illustrations/tabac',
+  'patient/sons',
+  'patient/illustrations',
+] as const
 
 /** Nom de l'entrée Rollup de l'app patient (clé de `build.rollupOptions.input`). */
 export const ENTREE_PATIENT = 'patient'
