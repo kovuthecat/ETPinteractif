@@ -199,68 +199,117 @@ function A4() {
   );
 }
 
+// --- Au trait d'encre (P20/S5) : les helpers de `design/maquettes/schemas-vecteurs/build.py`, partagés
+//     par les schémas retouchés des autres dossiers. Le <svg> porte `styles.encre` (palette, trait).
+
+/** Cigarette grise, sans braise : jamais valorisée. Filtre à gauche ; `barree` : un trait fin la barre. */
+export function Cigarette({
+  x,
+  y,
+  l = 70,
+  h = 10,
+  barree = false,
+  clsBarre,
+}: {
+  x: number;
+  y: number;
+  l?: number;
+  h?: number;
+  barree?: boolean;
+  clsBarre?: string;
+}) {
+  return (
+    <>
+      <rect className={styles.cGrisClair} x={x} y={y} width={l} height={h} rx="3" />
+      <rect className={styles.cGris} x={x} y={y} width={Math.round(l * 0.28)} height={h} rx="3" />
+      {barree && <line className={clsBarre} x1={x + l * 0.2} y1={y + h + 12} x2={x + l * 0.8} y2={y - 12} strokeWidth="2.2" />}
+    </>
+  );
+}
+
+/** Les trois petits traits verts des images (« c'est bien »). */
+export function Eclat({ x, y }: { x: number; y: number }) {
+  return (
+    <g className={styles.tEclat}>
+      <line x1={x} y1={y} x2={x + 6} y2={y - 8} />
+      <line x1={x + 9} y1={y + 3} x2={x + 18} y2={y - 2} />
+      <line x1={x + 9} y1={y + 11} x2={x + 19} y2={y + 11} />
+    </g>
+  );
+}
+
+/** Le sol : un trait d'encre horizontal. */
+export function Sol({ y = 172, x0 = 16, x1 = 304 }: { y?: number; x0?: number; x1?: number }) {
+  return <line x1={x0} y1={y} x2={x1} y2={y} />;
+}
+
 // --- A5 : la tasse, le verre, la pause, chacun relié à la cigarette ; un lien se détourne vers l'eau
+//
+// Au trait d'encre (P20/S5) : objets dessinés comme les images, cigarette grise sans braise ; le
+// verre d'eau, où finit le lien de la pause, est souligné des trois traits verts.
 
 function A5() {
   return (
     <svg
       viewBox={VUE}
+      className={styles.encre}
       role="img"
       aria-label="Une tasse, un verre et une horloge de pause s'allument tour à tour, chacun relié à une cigarette par un pointillé ; à la fin, un pointillé se détourne vers un verre d'eau."
     >
       {/* halos : chaque moment « s'allume » à son tour */}
-      <circle className={`${styles.cHalo} ${styles.psdA5Halo1}`} cx="56" cy="42" r="28" />
-      <circle className={`${styles.cHalo} ${styles.psdA5Halo2}`} cx="56" cy="98" r="28" />
-      <circle className={`${styles.cHalo} ${styles.psdA5Halo3}`} cx="56" cy="154" r="28" />
-      {/* pointillés */}
-      <path className={`${styles.tTirets} ${styles.psdA5L1}`} d="M86 44 Q170 50 228 92" />
-      <path className={`${styles.tTirets} ${styles.psdA5L2}`} d="M86 98 H228" />
-      <path className={`${styles.tTirets} ${styles.psdA5L3}`} d="M86 152 Q170 146 228 104" />
-      <path className={`${styles.tTirets} ${styles.psdA5L4}`} d="M86 156 Q170 170 240 164" />
+      <circle className={`${styles.cHalo} ${styles.psdA5Halo1}`} cx="66" cy="50" r="28" />
+      <circle className={`${styles.cHalo} ${styles.psdA5Halo2}`} cx="66" cy="96" r="28" />
+      <circle className={`${styles.cHalo} ${styles.psdA5Halo3}`} cx="66" cy="148" r="28" />
+      {/* pointillés ; celui de la pause vers la cigarette (L3) n'est pas sur l'image fixe */}
+      <path className={`${styles.tTirets} ${styles.psdA5L1}`} d="M92 50 C150 50 170 88 200 91" />
+      <path className={`${styles.tTirets} ${styles.psdA5L2}`} d="M92 96 L200 96" />
+      <path className={`${styles.tTirets} ${styles.psdA5L3}`} d="M92 148 C150 148 170 104 200 101" />
+      <path className={`${styles.tTirets} ${styles.psdA5L4}`} d="M92 148 C150 148 190 150 236 150" />
       {/* tasse */}
-      <rect className={styles.cCig} x="40" y="30" width="30" height="26" rx="5" />
-      <path className={styles.tAnse} d="M70 36 h4 a6 6 0 0 1 0 12 h-4" />
-      {/* verre */}
-      <path className={styles.cRouge} d="M44 82 H68 C68 96 62 102 56 102 C50 102 44 96 44 82 Z" />
-      <rect className={styles.cEncre} x="54.5" y="102" width="3" height="10" />
-      <rect className={styles.cEncre} x="48" y="111" width="16" height="3" rx="1.5" />
+      <path className={styles.cCorailClair} d="M50 36 h32 v20 a10 10 0 0 1 -10 10 h-12 a10 10 0 0 1 -10 -10 Z" />
+      <path fill="none" d="M82 41 h4 a6 6 0 0 1 0 12 h-4" />
+      {/* verre à pied */}
+      <path className={styles.cVin} d="M54 82 h24 c0 12 -5 18 -12 18 c-7 0 -12 -6 -12 -18 Z" />
+      <line x1="66" y1="100" x2="66" y2="112" />
+      <line x1="58" y1="113" x2="74" y2="113" />
       {/* horloge de pause */}
-      <circle className={styles.cSol} cx="56" cy="154" r="16" />
-      <path className={styles.tAiguille} d="M56 154 V144 M56 154 L63 158" />
-      {/* cigarette */}
-      <rect className={styles.cSol} x="232" y="92" width="66" height="12" rx="3" />
-      <rect className={styles.cOr} x="232" y="92" width="18" height="12" rx="3" />
-      <rect className={styles.cFlamme} x="296" y="92" width="6" height="12" rx="2" />
-      {/* verre d'eau */}
+      <circle className={styles.cPapier} cx="66" cy="148" r="16" />
+      <path fill="none" d="M66 139 V148 L73 152" />
+      {/* cigarette (grise, sans braise) */}
+      <Cigarette x={204} y={86} l={80} h={11} />
+      {/* verre d'eau, mis en avant */}
       <g className={styles.psdA5Eau}>
-        <path className={styles.cSol} d="M244 146 H284 L280 184 H248 Z" />
-        <path className={styles.cEau} d="M246.4 160 H281.6 L280 184 H248 Z" />
+        <path className={styles.cPapier} d="M240 128 h34 l-4 40 h-26 Z" />
+        <path className={styles.cEau} d="M242 142 h30 l-2.6 26 h-24.8 Z" />
+        <Eclat x={282} y={128} />
       </g>
     </svg>
   );
 }
 
 // --- A6 : la tension en dents de scie entre deux cigarettes, puis, sans elles, une courbe qui s'aplatit
+//
+// Au trait d'encre (P20/S5) : la partie calme passe au vert ; les cigarettes sous chaque chute sont grises.
+
+const DENTS_A6 = 'M24 168 L24 142 C40 128 60 100 76 72 L80 142 C96 128 112 100 126 72 L130 142 C146 128 162 100 176 72 L180 142';
+const CALME_A6 = 'C200 132 214 112 236 114 C258 116 276 140 300 146 L300 168';
 
 function A6() {
   return (
     <svg
       viewBox={VUE}
+      className={styles.encre}
       role="img"
       aria-label="Une courbe de tension en dents de scie : elle monte entre deux cigarettes et retombe à chacune ; puis, sans cigarettes, elle s'aplatit doucement."
     >
-      <path
-        className={styles.cTension}
-        d="M16 172 L16 140 L64 66 L66 140 L114 66 L116 140 L162 66 L164 140 C176 128 186 118 200 122 C230 130 262 150 304 156 L304 172 Z"
-      />
-      <rect className={styles.cSol} x="14" y="172" width="292" height="3" rx="1.5" />
-      <Voile y={0} hauteur={171} />
+      <path className={styles.cCorailClair} stroke="none" d={`${DENTS_A6} L180 168 Z`} />
+      <path className={styles.cVertClair} stroke="none" d={`M180 168 L180 142 ${CALME_A6} Z`} />
+      <path fill="none" d={`${DENTS_A6} ${CALME_A6}`} />
+      <Voile y={0} hauteur={167} />
+      <Sol y={168} x0={20} x1={304} />
       {/* une petite cigarette sous chaque chute de la courbe */}
-      {[65, 115, 163].map((x) => (
-        <g key={x}>
-          <rect className={styles.cSol} x={x - 13} y="180" width="26" height="7" rx="2" />
-          <rect className={styles.cOr} x={x - 13} y="180" width="8" height="7" rx="2" />
-        </g>
+      {[66, 116, 166].map((x) => (
+        <Cigarette key={x} x={x} y={178} l={26} h={7} />
       ))}
     </svg>
   );

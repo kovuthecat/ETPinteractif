@@ -17,6 +17,7 @@ import { TITRE_FRISE } from '../objectif/textes';
 import { CLE_DOSSIERS } from './etat';
 import FinDossier from './FinDossier';
 import { Illustration, illustrationConnue } from './illustrations';
+import styles from './illustrations/illustrations.module.css';
 import LecteurDossier from './LecteurDossier';
 import type { EtatLecture, ObjectifLecture } from './lecture';
 import ListeDossiers from './ListeDossiers';
@@ -508,8 +509,9 @@ describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
     const html = dessin(b6.illustration);
     expect(texte(html)).not.toMatch(/récepteur|satur|serrure/i);
     expect(html).not.toMatch(/aria-label="[^"]*(?:récepteur|satur|serrure)/i);
-    // Quatre flammes sur la cigarette, deux sous le patch : plus rares, jamais absentes.
-    expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(6);
+    // Cinq flammes sur la cigarette (une par creux du dessin au trait d'encre, P20/S5 ; quatre avant),
+    // deux sous le patch : plus rares, jamais absentes.
+    expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(7);
   });
 
   it('le lien de sécurité part de B7, et de lui seul', () => {
@@ -1106,6 +1108,31 @@ describe('les animations des illustrations', () => {
     const animees = regles(cssIllustrations).filter(({ corps }) => /\banimation(?:-name)?\s*:\s*(?!none)/.test(corps));
     for (const { selecteur } of animees) {
       for (const partie of selecteur.split(',')) expect(partie.trim()).toMatch(/^\.anime\b/);
+    }
+  });
+});
+
+describe('la flamme d’envie cernée partout (P20/S5, T2)', () => {
+  const css = lireFichier('./illustrations/illustrations.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  it('la feuille cerne la flamme d’encre, jamais son cœur clair', () => {
+    expect(css).toMatch(/\.flamme \.cFlamme,\s*\.flamme \.cFlammeDouce \{[^}]*stroke: var\(--ill-trait\);/);
+    expect(css).toMatch(/\.flamme \.cFlammeInt \{ stroke: none; \}/);
+    expect(css).toMatch(/--ill-trait: #2b1f17;/);
+  });
+
+  it('le composant Flamme pose la classe visée, et chaque flamme d’envie des dessins gardés la porte', () => {
+    const source = lireFichier('./illustrations/nicotineEtFumee.tsx');
+    const composant = source.slice(source.indexOf('export function Flamme('), source.indexOf('export function Points('));
+    expect(composant).toMatch(/className=\{`\$\{styles\.flamme\} /);
+    expect(styles.flamme).toBeTruthy();
+    // Les flammes d'envie des dessins vectoriels qui restent (B6, B7, V5 ; F4 et P6 passent en image) :
+    // chacune est dans un groupe `.flamme`, avec l'épaisseur de son trait.
+    for (const [id, nombre] of [['nef-b6', 7], ['nef-b7', 1], ['vap-v5', 1]] as const) {
+      const html = dessin(id);
+      expect(html.match(/d="M0 -18 C5 -12/g), id).toHaveLength(nombre);
+      const cernees = html.match(new RegExp(`<g class="${styles.flamme} [^"]*" stroke-width="[\\d.]+"><path class="[^"]*" d="M0 -18 C5 -12`, 'g'));
+      expect(cernees, id).toHaveLength(nombre);
     }
   });
 });
