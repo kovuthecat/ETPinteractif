@@ -9,12 +9,14 @@ import { dossiersProposes } from '../compagnon/regles';
 import { Illustration } from '../dossiers/illustrations';
 import ListeDossiers from '../dossiers/ListeDossiers';
 import { useDossiersLus } from '../dossiers/useDossiersLus';
+import ImagePatient from '../images/ImagePatient';
 import { IllustrationPatient } from '../illustrations';
 import { lireMotivations } from '../motivations/motivations';
 import type { ListeComprendre } from '../navigation';
 import { useObjectif } from '../objectif/useObjectif';
 import QuestionRepartie from '../questions/QuestionRepartie';
 import { useReponses } from '../tests/useReponses';
+import EtapesSubstitut from './EtapesSubstitut.tsx';
 import { LIGNE_FORME_RAPIDE } from './formeRapide';
 import styles from './PatientSubstituts.module.css';
 
@@ -70,25 +72,15 @@ interface PatientSubstitutsProps {
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
 
 /**
- * Illustration locale, propre à l'app patient : `IllustrationSlot` (src/features/tabac/components/)
+ * Produit d'une forme, propre à l'app patient : `IllustrationSlot` (src/features/tabac/components/)
  * n'est pas importée ici pour ne jamais faire dépendre le bundle patient de l'arbre
  * `src/features/**` (contrainte dure du plan aide-patient, cf. index.md §Architecture cible).
- * Deux usages, deux images distinctes (E1) :
- * - `variant="produit"` → `public/illustrations/tabac/produit-<forme>.png` (visuel produit carré,
- *   lisible à 72 px, grille « Mes substituts »).
- * - `variant="schema"` → `public/illustrations/tabac/substitut-<forme>.png` (schéma multi-étapes,
- *   même convention que TechniqueIllustration côté consultation, écran de détail).
- * Fallback discret si l'image n'existe pas encore pour une forme.
+ * Visuel produit carré, lisible à 72 px (grille « Mes substituts »), cible
+ * `public/patient/illustrations/produits/produit-<forme>.webp` par `ImagePatient` (P20/S2).
+ * Les étapes d'une forme (écran de détail) vivent dans `EtapesSubstitut`. Fallback discret si
+ * l'image manque.
  */
-function FormeIllustration({
-  forme,
-  label,
-  variant,
-}: {
-  forme: FormeId;
-  label: string;
-  variant: 'produit' | 'schema';
-}) {
+function FormeIllustration({ forme, label }: { forme: FormeId; label: string }) {
   const [errored, setErrored] = useState(false);
 
   if (errored) {
@@ -99,14 +91,13 @@ function FormeIllustration({
     );
   }
 
-  const fichier = variant === 'produit' ? `produit-${forme}` : `substitut-${forme}`;
-
   return (
-    <img
-      src={`${import.meta.env.BASE_URL}illustrations/tabac/${fichier}.png`}
+    <ImagePatient
+      famille="produits"
+      nom={`produit-${forme}`}
       alt={label}
       className={styles.illustration}
-      onError={() => setErrored(true)}
+      onAbsente={() => setErrored(true)}
     />
   );
 }
@@ -214,9 +205,7 @@ export default function PatientSubstituts({
       <div className={styles.screen}>
         <Retour onBack={onBack} />
         <h1 className={styles.titre}>{forme.label}</h1>
-        <div className={styles.illustrationWrap}>
-          <FormeIllustration forme={selectedForme} label={forme.label} variant="schema" />
-        </div>
+        <EtapesSubstitut forme={selectedForme} nom={forme.label} />
         <section className={`${styles.panel} ${styles.panelBonnes}`}>
           <h2 className={styles.panelTitle}>À faire</h2>
           <ul className={styles.panelList}>
@@ -258,7 +247,7 @@ export default function PatientSubstituts({
           {FORME_IDS.map((forme) => (
             <button key={forme} type="button" className={styles.card} onClick={() => onOpenForme(forme)}>
               <span className={styles.cardIllustration}>
-                <FormeIllustration forme={forme} label={FORMES_DATA[forme].label} variant="produit" />
+                <FormeIllustration forme={forme} label={FORMES_DATA[forme].label} />
               </span>
               <span className={styles.cardLabel}>{FORMES_DATA[forme].label}</span>
             </button>

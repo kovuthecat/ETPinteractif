@@ -191,6 +191,12 @@
   background: var(--cartouche-dessin);
 }
 
+/* Doublé du sélecteur parent : `ImagePatient` pose `height: auto`, la taille du cadre l'emporte ici. */
+.cardIllustration .illustration {
+  width: 100%;
+  height: 100%;
+}
+
 .illustrationFallback {
   display: flex;
   align-items: center;

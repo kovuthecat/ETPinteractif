@@ -92,6 +92,12 @@
   background: var(--cartouche-dessin);
 }
 
+/* Doublé du sélecteur parent : `ImagePatient` pose `height: auto`, la taille du cadre l'emporte ici. */
+.cardIllustration .illustration {
+  width: 100%;
+  height: 100%;
+}
+
 .illustrationFallback {
   display: flex;
   align-items: center;
@@ -118,18 +124,86 @@
   line-height: 1.25;
 }
 
-.illustrationWrap {
+/* Carrousel des étapes d'un substitut (P20/S2) : une étape par largeur, aimantée ; l'image est décorative,
+   la légende est écrite dessous. Sans espace entre les étapes : l'index se déduit de scrollLeft / largeur. */
+.etapes {
   display: flex;
-  justify-content: center;
-  height: auto;
-  padding: var(--space-sm);
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
 }
 
-.illustrationWrap .illustration,
-.illustrationWrap .illustrationFallback {
+.piste {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+}
+
+.piste::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piste {
+    scroll-behavior: smooth;
+  }
+}
+
+.etape {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+/* Doublé du sélecteur parent : `ImagePatient` pose `height: auto`, le carré plein l'emporte ici. */
+.piste .etapeImage {
   width: 100%;
-  max-width: 328px;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.etapeLegende {
+  margin-top: var(--space-sm);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.etapesNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.etapesBouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.etapesBouton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.etapesCompteur {
+  font-size: 14px;
+  color: var(--color-text-soft);
 }
 
 .panel {

@@ -26,6 +26,7 @@ import {
 } from '../outils/tempsOutils';
 import NommerDabord from '../envie/NommerDabord';
 import { enregistrerGestes, sortirOutil, type EtatFin } from '../envie/parcours';
+import ImagePatient from '../images/ImagePatient';
 import { NOTER_MES_RAISONS, RAPPEL_MOT } from '../envie/textes';
 import { TITRE_MODULE as TITRE_CRAINTES } from '../craintes/textes';
 import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
@@ -201,13 +202,12 @@ export function accuseOutil(titre: string): string {
 }
 
 /**
- * Illustration locale, propre à l'app patient (même pattern que `FormeIllustration` dans
- * `PatientSubstituts.tsx`) : ne dépend jamais de `IllustrationSlot`
- * (src/features/tabac/components/) — ce composant précis reste évité même si, depuis
- * S1/OI3, le fichier importe désormais `OUTILS_INTERACTIFS` (registre partagé sous
- * `src/features/tabac/boite-a-outils/`) pour le câblage générique des outils interactifs
- * (G1). Cible `public/illustrations/tabac/<outil.id>.png` (l'id d'un `Outil` porte déjà
- * le préfixe `outil-`) ; fallback neutre si absente (cf. S4 « Si bloqué »).
+ * Picto d'un outil, propre à l'app patient : `IllustrationSlot` (src/features/tabac/components/)
+ * reste évité (même raison que `FormeIllustration` dans `PatientSubstituts.tsx`), même si le fichier
+ * importe `OUTILS_INTERACTIFS` (registre partagé sous `src/features/tabac/boite-a-outils/`) pour le
+ * câblage générique des outils interactifs (G1). Cible `public/patient/illustrations/outils/<outil.id>.webp`
+ * (l'id d'un `Outil` porte déjà le préfixe `outil-`), par `ImagePatient` : fondu, pas de réseau, adresse
+ * unique (P20/S1). Repli texte neutre si l'image manque (cf. S4 « Si bloqué »).
  */
 function OutilIllustration({ id, label }: { id: string; label: string }) {
   const [errored, setErrored] = useState(false);
@@ -222,11 +222,12 @@ function OutilIllustration({ id, label }: { id: string; label: string }) {
   }
 
   return (
-    <img
-      src={`${import.meta.env.BASE_URL}illustrations/tabac/${id}.png`}
+    <ImagePatient
+      famille="outils"
+      nom={id}
       alt=""
       className={styles.illustration}
-      onError={() => setErrored(true)}
+      onAbsente={() => setErrored(true)}
     />
   );
 }
