@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substituts : images par étape</title>
+<meta name="claude:search" content="Planche de jugement de quinze illustrations générées, une par étape d'utilisation de six substituts nicotiniques (patch, gomme, pastille, comprimé, spray, vapoteuse). Chaque substitut défile en carrousel comme dans une application patient, avec sa légende. Des cases permettent d'adopter, retoucher ou refaire chaque série, puis de copier ses choix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f9f3ea,#1d1814);--card:light-dark(#fff,#2a231e);--ink:light-dark(#2a1f19,#f3ebe1);
+  --muted:light-dark(#6b5a4e,#bfae9f);--line:light-dark(#e8dccd,#4a3e35);--nav:light-dark(#2f6b85,#8cc3db);
+  --ok:light-dark(#5b9461,#8cc492);--warn:light-dark(#d9a441,#e6bd6b);--bad:light-dark(#b94a3a,#e58a7b);
+  --shadow:0 2px 10px light-dark(rgba(80,50,20,.10),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+.intro p{margin:.6em 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fact{background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:var(--nav)}
+.fact span{font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero img{width:100%;aspect-ratio:1;border-radius:12px;box-shadow:var(--shadow);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.sub{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;border-radius:12px}
+.track::-webkit-scrollbar{display:none}
+.step{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.step img{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var(--bg)}
+.step figcaption{margin-top:8px;font-size:17px;font-weight:500}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.count{font-size:14px;color:var(--muted)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;margin-bottom:6px;width:100%}
+.opt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;font-size:15px}
+.opt:has(input:checked){border-color:var(--nav);background:light-dark(#eaf2f6,#23343d)}
+.reco{font-size:12px;color:var(--nav);font-weight:600}
+textarea{width:100%;min-height:64px;font:16px/1.4 inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+details{font-size:14px;color:var(--muted)}
+details .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+details figure{margin:0;width:120px}details img{width:120px;border-radius:8px;display:block}
+details figcaption{font-size:13px}
+.note{font-size:14px;color:var(--muted);margin:0}
+section.global{margin-top:28px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:grid;gap:18px}
+.copy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.copy button{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--nav);color:light-dark(#fff,#10202a);font:600 17px 'Work Sans',sans-serif;cursor:pointer}
+.copy output{font-size:14px;color:var(--ok)}
+pre#out{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font-size:13px;display:none}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Une image par étape, qui défile comme dans l'app</h1>
+      <p>Quinze illustrations générées par ChatGPT à partir du design de l'app patient : un seul personnage non genré, fond crème, vert pour le bon geste, ambre pour le temps, rouge pour ce qu'il faut éviter. La légende vient de l'app, pas de l'image.</p>
+      <p>Faites défiler chaque substitut, puis dites pour chacun s'il est à adopter, retoucher ou refaire.</p>
+      <div class="facts">
+        <div class="fact"><b>15</b><span>images, 6 substituts</span></div>
+        <div class="fact"><b>~45 Ko</b><span>par image en WebP 640 px</span></div>
+        <div class="fact"><b>4</b><span>reprises demandées en cours de route</span></div>
+      </div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <img src="img/substitut-patch-3.webp" alt=""><img src="img/substitut-gomme-3.webp" alt=""><img src="img/substitut-spray-3.webp" alt="">
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="global" aria-label="Questions d'ensemble">
+    <h2>Et ensuite</h2>
+    <fieldset>
+      <legend>Suite à donner si la série est adoptée</legend>
+      <label class="opt"><input type="radio" name="suite" id="suite-app" value="Intégrer le carrousel par étape dans l'app (substituts)" checked> Intégrer le carrousel dans l'app <span class="reco">recommandé</span></label>
+      <label class="opt"><input type="radio" name="suite" id="suite-etendre" value="Étendre d'abord la méthode aux autres images de l'app"> Étendre d'abord aux autres images</label>
+      <label class="opt"><input type="radio" name="suite" id="suite-deux" value="Les deux, en commençant par l'intégration"> Les deux</label>
+    </fieldset>
+    <p class="note">Recommandé parce qu'une seule série intégrée montre si le carrousel aide vraiment la compréhension, avant de produire des dizaines d'images. L'intégration est un plan à part : nouvelles images par étape, composant de défilement, légendes par étape tirées du contenu.</p>
+    <fieldset>
+      <legend>Format des fichiers dans l'app</legend>
+      <label class="opt"><input type="radio" name="format" id="format-webp" value="WebP 640 px (~45 Ko)" checked> WebP 640 px, ~45 Ko <span class="reco">recommandé</span></label>
+      <label class="opt"><input type="radio" name="format" id="format-png" value="PNG compressé 640 px (~400 Ko)"> PNG 640 px, ~400 Ko</label>
+    </fieldset>
+    <p class="note">Les PNG livrés par ChatGPT font 2,3 Mo chacun ; les images actuelles de l'app font 100 à 130 Ko. Le WebP est lu par tous les navigateurs récents, hors ligne compris.</p>
+    <label for="remarque-generale"><b>Remarque générale</b></label>
+    <textarea id="remarque-generale" placeholder="Style, personnage, couleurs, encarts…"></textarea>
+    <div class="copy"><button type="button" id="copier">Copier mes choix</button><output id="copie-ok"></output></div>
+    <pre id="out"></pre>
+  </section>
+</main>
+
+<script>
+{
+const SUBS = [
+  { id: 'patch', nom: 'Patch', steps: [
+      ['substitut-patch-1', "Le matin au réveil, posez un patch et lissez-le avec la paume."],
+      ['substitut-patch-2', "Gardez-le la nuit, pour ne pas manquer de nicotine au réveil."],
+      ['substitut-patch-3', "Le lendemain, changez de place : jamais deux jours au même endroit."]],
+    essais: [['substitut-patch-1-rejet-genre', "Premier essai : personnage genré, refusé"]] },
+  { id: 'gomme', nom: 'Gomme', steps: [
+      ['substitut-gomme-1', "Mâchez lentement, 5 à 6 fois."],
+      ['substitut-gomme-2', "Puis gardez la gomme contre la joue environ 2 minutes."],
+      ['substitut-gomme-3', "Recommencez ce cycle pendant environ 30 minutes."]],
+    essais: [['substitut-gomme-1-essai1', "Premier essai : on ne voyait pas la gomme"]] },
+  { id: 'pastille', nom: 'Pastille', steps: [
+      ['substitut-pastille-1', "Placez la pastille contre la joue (ou sous la langue)."],
+      ['substitut-pastille-2', "Laissez-la fondre en la déplaçant d'un côté à l'autre, sans la croquer."]],
+    essais: [] },
+  { id: 'sublingual', nom: 'Comprimé sublingual', steps: [
+      ['substitut-sublingual-1', "Placez le comprimé sous la langue."],
+      ['substitut-sublingual-2', "Laissez-le fondre quelques minutes, sans le croquer ni l'avaler."]],
+    essais: [] },
+  { id: 'spray', nom: 'Spray buccal', steps: [
+      ['substitut-spray-1', "Spray un peu de côté : pulvérisez sur l'intérieur de la joue."],
+      ['substitut-spray-2', "Répartissez avec la langue sur l'intérieur des joues."],
+      ['substitut-spray-3', "À éviter : viser le fond de la gorge ou inspirer en même temps."]],
+    essais: [['substitut-spray-1-essai1', "Premier essai : la brume partait vers la gorge"],
+             ['substitut-spray-3-essai1', "Premier essai : flèches vertes sur un geste à éviter"]] },
+  { id: 'vapoteuse', nom: 'Vapoteuse', steps: [
+      ['substitut-vapoteuse-1', "Tirez lentement, en bouffées longues."],
+      ['substitut-vapoteuse-2', "Espacez les bouffées de quelques minutes."]],
+    essais: [['substitut-vapoteuse-2-essai1', "Premier essai : décor trop chargé"]] },
+];
+const VERDICTS = [['adopter', 'Adopter', true], ['retoucher', 'Retoucher', false], ['refaire', 'Refaire', false]];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+document.getElementById('grid').innerHTML = SUBS.map((s) => `
+  <article class="sub" aria-label="${esc(s.nom)}">
+    <h2>${esc(s.nom)}</h2>
+    <div class="track" id="track-${s.id}" tabindex="0" aria-label="Étapes ${esc(s.nom)}">
+      ${s.steps.map(([f, cap], i) => `<figure class="step"><img src="img/${f}.webp" alt="${esc(s.nom)}, étape ${i + 1} : ${esc(cap)}" loading="lazy" width="640" height="640"><figcaption>${i + 1}. ${esc(cap)}</figcaption></figure>`).join('')}
+    </div>
+    <div class="nav">
+      <button type="button" data-dir="-1" data-sub="${s.id}" aria-label="Étape précédente">‹</button>
+      <span class="count" id="count-${s.id}">Étape 1 / ${s.steps.length}</span>
+      <button type="button" data-dir="1" data-sub="${s.id}" aria-label="Étape suivante">›</button>
+    </div>
+    <fieldset>
+      <legend>Verdict</legend>
+      ${VERDICTS.map(([v, l, d]) => `<label class="opt"><input type="radio" name="verdict-${s.id}" id="verdict-${s.id}-${v}" value="${l}"${d ? ' checked' : ''}> ${l}${d ? ' <span class="reco">recommandé</span>' : ''}</label>`).join('')}
+    </fieldset>
+    <label for="remarque-${s.id}" class="note">Quelle image, quoi changer ?</label>
+    <textarea id="remarque-${s.id}" placeholder="Ex. étape 2 : horloge trop grande"></textarea>
+    ${s.essais.length ? `<details><summary>Essais écartés (${s.essais.length})</summary><div class="thumbs">${s.essais.map(([f, c]) => `<figure><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></details>` : ''}
+  </article>`).join('');
+
+const index = (track) => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+function update(id) {
+  const s = SUBS.find((x) => x.id === id), t = document.getElementById(`track-${id}`), i = index(t);
+  document.getElementById(`count-${id}`).textContent = `Étape ${i + 1} / ${s.steps.length}`;
+  const [prev, next] = t.parentElement.querySelectorAll(`.nav button[data-sub="${id}"]`);
+  prev.disabled = i === 0; next.disabled = i >= s.steps.length - 1;
+}
+function go(id, dir) {
+  const t = document.getElementById(`track-${id}`), steps = t.children;
+  const i = Math.min(steps.length - 1, Math.max(0, index(t) + dir));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.scrollTo({ left: steps[i].offsetLeft - t.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+}
+for (const s of SUBS) {
+  const t = document.getElementById(`track-${s.id}`);
+  t.addEventListener('scroll', () => update(s.id), { passive: true });
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(s.id, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(s.id, -1); }
+  });
+  update(s.id);
+}
+document.getElementById('grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-dir]');
+  if (b) go(b.dataset.sub, Number(b.dataset.dir));
+});
+
+function rows() {
+  return SUBS.map((s) => ({
+    Substitut: s.nom,
+    Verdict: document.querySelector(`input[name="verdict-${s.id}"]:checked`)?.value ?? '',
+    Remarque: document.getElementById(`remarque-${s.id}`).value.trim(),
+  }));
+}
+function texte() {
+  const val = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value ?? '';
+  const lignes = rows().map((r) => `- ${r.Substitut} : ${r.Verdict}${r.Remarque ? ` — ${r.Remarque}` : ''}`);
+  const g = document.getElementById('remarque-generale').value.trim();
+  return ['Images des substituts (planche ChatGPT) :', ...lignes, `Suite : ${val('suite')}`, `Format : ${val('format')}`, ...(g ? [`Remarque générale : ${g}`] : [])].join('\n');
+}
+document.getElementById('copier').addEventListener('click', async () => {
+  const t = texte(), out = document.getElementById('out'), ok = document.getElementById('copie-ok');
+  try { await navigator.clipboard.writeText(t); ok.textContent = 'Copié : collez-le dans la conversation.'; }
+  catch { out.textContent = t; out.style.display = 'block'; ok.textContent = 'Copie refusée : sélectionnez le texte ci-dessous.'; }
+});
+addEventListener('claude:export', (e) => e.detail.setRows('#grid', rows()));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

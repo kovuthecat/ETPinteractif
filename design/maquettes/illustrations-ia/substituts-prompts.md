@@ -58,3 +58,16 @@ Style, calé sur l'application :
 Une seule conversation ChatGPT, pour que le personnage et le style restent les mêmes d'une image à
 l'autre. Le premier message porte le brief et la première image. Les suivants disent « même style,
 même personnage », puis l'étape.
+
+## Résultat (2026-12-19)
+
+- 15 images dans `images/` (PNG 1254 px, ~2,3 Mo, tels que livrés) ; essais écartés suffixés `-essai1`
+  ou `-rejet-genre`. Copies WebP 640 px (~45 Ko) dans `planche/img/`.
+- Planche de jugement (carrousel par substitut, choix dans la page) :
+  https://claude.ai/artifact/4UJhjGYjP4sLwe9L9eRWfH — source `planche/index.html`.
+- Reprises qui valent règle pour une prochaine série : montrer l'objet (la gomme invisible ne se
+  comprend pas) ; un encart rond en coupe pour tout ce qui se passe dans la bouche ; vert réservé au
+  bon geste, jamais sur un geste à éviter ; fond crème uni sans décor ; personnage non genré nommé
+  « la personne » dans chaque message.
+- Envoi : par l'extension Pilote (T-056, T-057 du dépôt `extension-firefox`), un seul accord pour la
+  série. Les messages réellement envoyés diffèrent un peu de `substituts-messages.md` (encarts ajoutés).
