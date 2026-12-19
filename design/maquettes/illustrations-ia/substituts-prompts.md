@@ -26,8 +26,9 @@ Style, calé sur l'application :
 - une palette limitée : fond papier crème chaud uni (#F9F3EA), peau naturelle, vêtements neutres
   (avoine, beige), bleu doux #2F6B85 pour les objets neutres, vert #5B9461 pour « le bon geste »,
   ambre #D9A441 pour l'attente ou le temps. Le rouge #B94A3A est réservé aux gestes à éviter ;
-- un seul personnage récurrent dans toute la série : une femme d'une cinquantaine d'années, cheveux
-  châtain grisonnant mi-courts, haut couleur avoine ;
+- un seul personnage récurrent dans toute la série, **non genré** : une personne adulte d'une
+  cinquantaine d'années, d'apparence androgyne, cheveux courts châtain grisonnant, traits neutres, ni
+  maquillage ni bijoux, haut ample couleur avoine ;
 - un format carré 1:1, le sujet centré avec une marge, car l'image sera recadrée dans une carte à
   coins arrondis ;
 - aucun texte, chiffre, lettre ni logo. Les produits sont génériques, sans marque.
@@ -36,21 +37,21 @@ Style, calé sur l'application :
 
 | # | Substitut | Étape (le message à faire comprendre) |
 |---|---|---|
-| patch-1 | Patch | Le matin au réveil, elle pose un patch sur le haut de son bras et le lisse avec la paume. Lumière douce du matin. |
-| patch-2 | Patch | Le patch reste en place jour et nuit : elle dort paisiblement, le patch visible sur le bras. |
-| patch-3 | Patch | Le lendemain matin, elle pose le nouveau patch à un autre endroit (l'autre bras). L'ancien emplacement est marqué en pointillé. |
-| gomme-1 | Gomme | Elle mâche lentement la gomme, quelques fois seulement, avec calme. |
-| gomme-2 | Gomme | Elle « gare » la gomme contre l'intérieur de la joue et attend environ deux minutes (une petite horloge ambre, sans chiffres). |
-| gomme-3 | Gomme | Elle recommence ce cycle « mâcher, puis garder contre la joue » pendant environ une demi-heure (deux flèches en boucle). |
-| pastille-1 | Pastille | Elle place la pastille sous la langue ou contre la joue. Vue en coupe ou en transparence de la bouche, très lisible. |
-| pastille-2 | Pastille | Elle laisse fondre la pastille en la déplaçant d'un côté à l'autre de la bouche, sans la croquer (flèche aller-retour). |
-| sublingual-1 | Comprimé sublingual | Elle place le petit comprimé sous la langue (vue de face, langue relevée). |
-| sublingual-2 | Comprimé sublingual | Bouche fermée et détendue, elle laisse fondre le comprimé quelques minutes, sans croquer ni avaler. |
-| spray-1 | Spray buccal | Elle tient le spray un peu de côté et pulvérise sur l'intérieur de la joue. |
-| spray-2 | Spray buccal | Elle répartit le produit sur l'intérieur des joues en bougeant la langue, la bouche fermée. |
+| patch-1 | Patch | Le matin au réveil, la personne pose un patch sur le haut de son bras et le lisse avec la paume. Lumière douce du matin. |
+| patch-2 | Patch | Le patch reste en place jour et nuit : la personne dort paisiblement, le patch visible sur le bras. |
+| patch-3 | Patch | Le lendemain matin, la personne pose le nouveau patch à un autre endroit (l'autre bras). L'ancien emplacement est marqué en pointillé. |
+| gomme-1 | Gomme | La personne mâche lentement la gomme, quelques fois seulement, avec calme. |
+| gomme-2 | Gomme | La personne « gare » la gomme contre l'intérieur de la joue et attend environ deux minutes (une petite horloge ambre, sans chiffres). |
+| gomme-3 | Gomme | La personne recommence ce cycle « mâcher, puis garder contre la joue » pendant environ une demi-heure (deux flèches en boucle). |
+| pastille-1 | Pastille | La personne place la pastille sous la langue ou contre la joue. Vue en coupe ou en transparence de la bouche, très lisible. |
+| pastille-2 | Pastille | La personne laisse fondre la pastille en la déplaçant d'un côté à l'autre de la bouche, sans la croquer (flèche aller-retour). |
+| sublingual-1 | Comprimé sublingual | La personne place le petit comprimé sous la langue (vue de face, langue relevée). |
+| sublingual-2 | Comprimé sublingual | Bouche fermée et détendue, la personne laisse fondre le comprimé quelques minutes, sans croquer ni avaler. |
+| spray-1 | Spray buccal | La personne tient le spray un peu de côté et pulvérise sur l'intérieur de la joue. |
+| spray-2 | Spray buccal | La personne répartit le produit sur l'intérieur des joues en bougeant la langue, la bouche fermée. |
 | spray-3 | Spray buccal | À ÉVITER : viser le fond de la gorge ou inhaler. Le même geste, marqué d'un symbole d'interdiction rouge #B94A3A. |
-| vapoteuse-1 | Vapoteuse | Elle tire lentement une longue bouffée, détendue. |
-| vapoteuse-2 | Vapoteuse | Elle espace ses bouffées, quelques minutes entre chacune (horloge ambre sans chiffres, posture calme). |
+| vapoteuse-1 | Vapoteuse | La personne tire lentement une longue bouffée, détendue. |
+| vapoteuse-2 | Vapoteuse | La personne espace ses bouffées, quelques minutes entre chacune (horloge ambre sans chiffres, posture calme). |
 
 ## Méthode
 
