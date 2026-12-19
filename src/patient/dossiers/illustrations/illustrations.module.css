@@ -48,7 +48,58 @@
   /* Dossier 4, F6 (P12/S15) : un sac de toile, son intérieur plus sombre. */
   --ill-sac: oklch(80% 0.05 75);
   --ill-sac-fonce: oklch(60% 0.05 65);
+  /* Trait d'encre (P20/S5) : la palette des images validées (`design/maquettes/schemas-vecteurs/build.py`,
+     dict P) pour les teintes qui n'avaient pas de jeton ; le trait lui-même, et la flamme d'envie cernée. */
+  --ill-trait: #2b1f17;
+  --ill-vert-clair: #d6e9b6;
+  --ill-ambre-clair: #fbdda0;
+  --ill-corail: #ee9b7e;
+  --ill-corail-clair: #f8cdbd;
+  --ill-gris-clair: #e2ddd6;
+  --ill-chemin: #f3d8a8;
+  --ill-papier: #fffaf1;
+  --ill-vin: #c98a98;
+  --ill-pastille: #e9dfcf;
+  --ill-fleche: #6f8fb0;
+  --ill-texte: #6b5a4e;
 }
+
+/* Trait d'encre (P20/S5) : les 13 schémas retouchés, posé sur leur <svg>. Il redéfinit, pour ses
+   formes, les teintes de la palette par celles des images (fond crème compris), et donne à toutes le
+   trait d'encre, par héritage : un `stroke="none"` posé sur une forme l'en retire, comme dans
+   build.py. Les formes gardent leurs classes de couleur. */
+.encre {
+  --ill-fond: #fbf4ea;
+  --ill-encre: #2b1f17;
+  --ill-vert: #a9cf6e;
+  --ill-vert-fonce: #5b9461;
+  --ill-or: #f2b84b;
+  --ill-gris: #bdb6ae;
+  --ill-co: #6f6760;
+  --ill-bleu: #4b87bf;
+  --ill-eau: #bfdcf0;
+  --ill-flamme: #ec7a2f;
+  --ill-flamme-int: #f8d66b;
+  --ill-flamme-douce: #eda15a;
+  --ill-sang: #fbe5dc;
+  --ill-sac: #d9b98a;
+  --ill-sac-fonce: #a8875e;
+  --ill-tirets: #6b5a4e;
+  background: var(--ill-fond);
+  stroke: var(--ill-trait);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.encre .mot {
+  fill: var(--ill-texte);
+  font-weight: 600;
+  stroke: none;
+}
+
+.encre .tTirets { stroke-width: 2.6; stroke-dasharray: 1 7; }
+.encre .pdpFleche { stroke: var(--ill-fleche); }
 
 .illustration svg {
   display: block;
@@ -111,6 +162,23 @@
 .cVertFonce { fill: var(--ill-vert-fonce); }
 .cSac { fill: var(--ill-sac); }
 .cSacFonce { fill: var(--ill-sac-fonce); }
+/* Teintes des schémas au trait d'encre (P20/S5). */
+.cVertClair { fill: var(--ill-vert-clair); }
+.cAmbreClair { fill: var(--ill-ambre-clair); }
+.cCorail { fill: var(--ill-corail); }
+.cCorailClair { fill: var(--ill-corail-clair); }
+.cGrisClair { fill: var(--ill-gris-clair); }
+.cChemin { fill: var(--ill-chemin); }
+.cPapier { fill: var(--ill-papier); }
+.cVin { fill: var(--ill-vin); }
+.cPastille { fill: var(--ill-pastille); }
+
+/* Les trois petits traits verts des images (« c'est bien ») : posés sur leur groupe, hérités par ses traits. */
+.tEclat {
+  fill: none;
+  stroke: var(--ill-vert);
+  stroke-width: 3;
+}
 
 /* B1 (P12/S15) : le voile gris que la fumée pose sur les poumons et le cœur ; visible sur l'image fixe. */
 .cVoileFumee {
@@ -135,6 +203,7 @@
 /* Lueur, halo : invisibles sur l'image fixe, ils ne s'allument que pendant le mouvement. */
 .cHalo {
   fill: var(--ill-or);
+  stroke: none;
   opacity: 0;
 }
 
@@ -213,6 +282,7 @@
 /* Rideau couleur du fond qui découvre une courbe : rangé hors du cadre sur l'image fixe. */
 .voile {
   fill: var(--ill-fond);
+  stroke: none;
   transform-box: fill-box;
   transform: translateX(100%);
 }
@@ -483,6 +553,8 @@
 @keyframes nefB6F2 { 0%, 23% { opacity: 0; transform: scale(0.2); } 27% { opacity: 1; transform: scale(1.15); } 30%, 100% { opacity: 1; transform: scale(1); } }
 @keyframes nefB6F3 { 0%, 29% { opacity: 0; transform: scale(0.2); } 33% { opacity: 1; transform: scale(1.15); } 36%, 100% { opacity: 1; transform: scale(1); } }
 @keyframes nefB6F4 { 0%, 36% { opacity: 0; transform: scale(0.2); } 40% { opacity: 1; transform: scale(1.15); } 43%, 100% { opacity: 1; transform: scale(1); } }
+/* Au trait d'encre (P20/S5), la cigarette a cinq creux : la cinquième flamme, au même pas que les autres. */
+@keyframes nefB6F5 { 0%, 38% { opacity: 0; transform: scale(0.2); } 42% { opacity: 1; transform: scale(1.15); } 45%, 100% { opacity: 1; transform: scale(1); } }
 @keyframes nefB6G1 { 0%, 30% { opacity: 0; transform: scale(0.2); } 35%, 100% { opacity: 1; transform: scale(1); } }
 @keyframes nefB6G2 { 0%, 42% { opacity: 0; transform: scale(0.2); } 47%, 100% { opacity: 1; transform: scale(1); } }
 
@@ -490,6 +562,7 @@
 .anime .nefB6F2 { animation: nefB6F2 9s ease-out infinite; }
 .anime .nefB6F3 { animation: nefB6F3 9s ease-out infinite; }
 .anime .nefB6F4 { animation: nefB6F4 9s ease-out infinite; }
+.anime .nefB6F5 { animation: nefB6F5 9s ease-out infinite; }
 .anime .nefB6G1 { animation: nefB6G1 9s ease-out infinite; }
 .anime .nefB6G2 { animation: nefB6G2 9s ease-out infinite; }
 
@@ -635,21 +708,23 @@
 .anime .fprF5Carte { animation: fprF5Carte 9s ease-out infinite; }
 
 /* F6 : au bout de chaque chemin, une pierre part dans le sac ; les trois chemins ont la même longueur.
-   Reprise P12/S15 : le galet part du bout de sa sente (x = 162) et gagne le sac par un bond (au
-   milieu du trajet, 30 px plus haut que la ligne droite) ; mêmes moments qu'avant. */
+   Reprise P12/S15 : le galet part du bout de sa sente et gagne le sac par un bond (au milieu du
+   trajet, 30 px plus haut que la ligne droite) ; mêmes moments qu'avant. Au trait d'encre (P20/S5) :
+   les sentiers finissent en x = 172 (y = 48, 98, 148), les galets se posent en (250, 104), (262, 110),
+   (244, 112). */
 @keyframes fprF6S1 {
-  0%, 10% { transform: translate(-92px, -64px); }
-  17% { transform: translate(-46px, -62px); }
+  0%, 10% { transform: translate(-78px, -56px); }
+  17% { transform: translate(-39px, -58px); }
   24%, 100% { transform: translate(0, 0); }
 }
 @keyframes fprF6S2 {
-  0%, 34% { transform: translate(-108px, -5px); }
-  41% { transform: translate(-54px, -32px); }
+  0%, 34% { transform: translate(-90px, -12px); }
+  41% { transform: translate(-45px, -36px); }
   48%, 100% { transform: translate(0, 0); }
 }
 @keyframes fprF6S3 {
-  0%, 58% { transform: translate(-123px, 43px); }
-  65% { transform: translate(-61px, -8px); }
+  0%, 58% { transform: translate(-72px, 36px); }
+  65% { transform: translate(-36px, -12px); }
   72%, 100% { transform: translate(0, 0); }
 }
 
@@ -682,6 +757,20 @@
 .pdpCourbe { stroke: var(--ill-bleu-fonce); stroke-width: 5; }
 .pdpAnse { stroke: var(--ill-encre); stroke-width: 4.5; }
 
+/* A1, au trait d'encre (P20/S5) : six personnes différentes, de même carrure — peau et cheveux de chacune. */
+.pdpPeau1 { fill: #f6c79c; }
+.pdpPeau2 { fill: #c98e62; }
+.pdpPeau3 { fill: #f3d2b3; }
+.pdpPeau4 { fill: #e8b48a; }
+.pdpPeau5 { fill: #8d5a3b; }
+.pdpPeau6 { fill: #f0c19a; }
+.pdpCheveux1 { fill: #5a3b28; }
+.pdpCheveux2 { fill: #1f1a17; }
+.pdpCheveux3 { fill: #e3c07a; }
+.pdpCheveux4 { fill: #b8b2ab; }
+.pdpCheveux5 { fill: #a5532f; }
+.pdpCheveux6 { fill: #2d2420; }
+
 /* A1 : une flèche qui monte grandit depuis son pied ; celle qui descend, depuis le haut. */
 .pdpP1Monte {
   transform-box: fill-box;
@@ -706,10 +795,10 @@
   transform-origin: center;
 }
 
-/* A5 : le plateau pivote sur le haut de son pied. */
+/* A5 : le plateau pivote sur le haut de son pied (au trait d'encre, P20/S5 : le pied est en x = 183). */
 .pdpP5Plateau {
   transform-box: view-box;
-  transform-origin: 130px 116px;
+  transform-origin: 183px 108px;
 }
 
 /* A8 : le battant pivote sur ses gonds (côté gauche) ; sur l'image fixe, il est entrouvert. */
@@ -852,11 +941,19 @@
   transform-origin: left center;
 }
 
-/* Images fixes : B1 allumée (halo doux) ; B4, la cigarette courte et sans fumée ; B5, la flamme basse. */
+/* Images fixes : B1 allumée (halo doux) ; B4, la cigarette courte et sans fumée. B5 : la flamme basse
+   est dessinée à sa taille finale (au trait d'encre, P20/S5), sans échelle de base. */
 .vapV1Halo { opacity: 0.4; }
 .vapV4Cigarette { transform: scaleX(0.22); }
 .vapV4Fumee { opacity: 0; }
-.vapV5Flamme { transform: scale(0.6); }
+
+/* B2, au trait d'encre (P20/S5) : le pointillé qui sépare la fumée de la vapeur. */
+.vapV2Separation {
+  fill: none;
+  stroke: var(--ill-tirets);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+}
 
 /* B1 : le halo de la vapoteuse s'allume devant celle qui fume ; l'autre personne n'a rien devant elle. */
 @keyframes vapV1Halo { 0%, 20% { opacity: 0; } 46%, 100% { opacity: 0.4; } }
@@ -883,11 +980,13 @@
 .anime .vapV4Cigarette { animation: vapV4Cigarette 9s ease-in-out infinite; }
 .anime .vapV4Fumee { animation: vapV4Fumee 9s ease-in-out infinite; }
 
-/* B5 : la flamme d'envie paraît ; la bouffée de vapeur l'enveloppe ; la flamme baisse. */
+/* B5 : la flamme d'envie paraît ; la bouffée de vapeur l'enveloppe ; la flamme baisse. Au trait
+   d'encre (P20/S5), la flamme est dessinée basse : les échelles d'avant (0,2 → 1,25 → 0,6) sont
+   rapportées à elle. */
 @keyframes vapV5Flamme {
-  0%, 4% { opacity: 0; transform: scale(0.2); }
-  16%, 34% { opacity: 1; transform: scale(1.25); }
-  70%, 100% { opacity: 1; transform: scale(0.6); }
+  0%, 4% { opacity: 0; transform: scale(0.33); }
+  16%, 34% { opacity: 1; transform: scale(2.1); }
+  70%, 100% { opacity: 1; transform: scale(1); }
 }
 @keyframes vapV5Bouffee { 0%, 32% { opacity: 0; transform: scaleX(0.2); } 56%, 100% { opacity: 1; transform: scaleX(1); } }
 

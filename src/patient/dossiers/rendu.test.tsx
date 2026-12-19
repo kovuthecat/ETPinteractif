@@ -508,8 +508,9 @@ describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
     const html = dessin(b6.illustration);
     expect(texte(html)).not.toMatch(/récepteur|satur|serrure/i);
     expect(html).not.toMatch(/aria-label="[^"]*(?:récepteur|satur|serrure)/i);
-    // Quatre flammes sur la cigarette, deux sous le patch : plus rares, jamais absentes.
-    expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(6);
+    // Cinq flammes sur la cigarette (une par creux du dessin au trait d'encre, P20/S5 ; quatre avant),
+    // deux sous le patch : plus rares, jamais absentes.
+    expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(7);
   });
 
   it('le lien de sécurité part de B7, et de lui seul', () => {

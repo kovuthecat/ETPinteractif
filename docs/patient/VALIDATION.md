@@ -4,6 +4,19 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P20/S5 — Les 13 schémas des dossiers au trait d'encre (2026-12-19)
+
+À juger **au téléphone**, dans Comprendre, puis le dossier : `psd-a5`, `psd-a6` (Pourquoi c'est si dur), `nef-b2`, `nef-b5`, `nef-b6`, `nef-b7` (Nicotine et fumée), `fpr-f1`, `fpr-f2`, `fpr-f6` (Un écart, et après ?), `pdp-p1`, `pdp-p5` (Et le poids ?), `vap-v2`, `vap-v5` (La vapoteuse). Dessins adoptés : `design/maquettes/schemas-vecteurs/` ; l'image fixe de chacun reproduit `build.py` forme par forme.
+
+- [ ] **Le mouvement garde-t-il son sens avec le nouveau dessin ?** Les 13, animés, l'un après l'autre : chaque mouvement d'avant est reposé sur l'objet équivalent du dessin retouché. Le navigateur intégré n'a pas pu les jouer dans cette session (copie isolée) : les regarder bouger est aussi la première vérification qu'ils bougent.
+- [ ] **Choix pris sans toi, là où le dessin retouché n'a pas le même nombre d'objets** :
+  - `nef-b6` : la cigarette a cinq creux au lieu de quatre ; la cinquième flamme s'allume au même pas que les autres, à mesure que le tracé se dessine.
+  - `fpr-f2` : cinq pas au lieu de quatre ; ils paraissent du bas vers le haut, les deux du haut, côte à côte, ensemble.
+  - `fpr-f6` : quatre galets dans le sac ; trois arrivent chacun du bout de son sentier, le quatrième y est déjà.
+  - `nef-b7` : les trois traits verts arrivent avec la pastille ; `psd-a5` : avec le verre d'eau.
+  - `pdp-p5` : le carnet de régime, absent de l'image fixe, est redessiné au trait pour le temps où il pèse sur le plateau.
+  - `vap-v5` : la flamme est dessinée à sa petite taille finale ; elle grandit puis revient à elle (mêmes proportions qu'avant).
+
 ## P19 — Mes pensées-pièges (S1 à S3, 2026-12-19)
 
 À juger **au téléphone, à 360 × 640**, sur des écrans que tu as choisis sur maquette (`design/maquettes/pensees-pieges.html`) : ici ne sont gardés que des jugements de lecture, de ton et de place. Décision : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` ; textes validés en G1 : `docs/patient/pensees-pieges.md`.

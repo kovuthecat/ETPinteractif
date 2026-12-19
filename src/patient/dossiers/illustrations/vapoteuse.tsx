@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
 import styles from './illustrations.module.css';
+import { Flamme, Points } from './nicotineEtFumee';
+import { Cigarette, Sol } from './pourquoiSiDur';
 
 /**
  * Illustrations du dossier 6, « La vapoteuse pour arrêter » (plan P12, S17). Une par écran, d'après
@@ -86,45 +88,97 @@ function V1() {
   );
 }
 
+// --- Au trait d'encre (P20/S5) : V2 et V5 sont les schémas retouchés de
+//     `design/maquettes/schemas-vecteurs/build.py` ; leur <svg> porte `styles.encre`.
+
+/** La vapoteuse du picto produit : corps bleu, fenêtre ambre, voyant clair, embout sombre ; son embout en (x, y). */
+function VapoteuseEncre({ x, y, h }: { x: number; y: number; h: number }) {
+  return (
+    <>
+      <rect className={styles.cBleu} x={x - 10} y={y} width="20" height={h} rx="8" />
+      <rect className={styles.cAmbreClair} x={x - 5.5} y={y + 10} width="11" height={Math.round(h * 0.3)} rx="3.5" />
+      <circle className={styles.cEau} cx={x} cy={Math.round(y + h * 0.66)} r="4" />
+      <rect className={styles.cEncre} x={x - 6} y={y - 13} width="12" height="14" rx="4" />
+    </>
+  );
+}
+
+/** Des cercles fondus en un seul nuage : contour d'encre dessous, aplat par-dessus. */
+function Nuage({ cercles, cls }: { cercles: Array<[number, number, number]>; cls: string }) {
+  return (
+    <>
+      {cercles.map(([cx, cy, r]) => (
+        <circle key={`d${cx}-${cy}`} className={styles.cEncre} stroke="none" cx={cx} cy={cy} r={r + 1.2} />
+      ))}
+      {cercles.map(([cx, cy, r]) => (
+        <circle key={`a${cx}-${cy}`} className={cls} stroke="none" cx={cx} cy={cy} r={r - 1.2} />
+      ))}
+    </>
+  );
+}
+
 // --- B2 : à gauche, une cigarette grise d'où sort une fumée chargée de points sombres ; à droite, une
 //     volute claire avec quelques points seulement — jamais aucun.
+//
+// Au trait d'encre : la vapoteuse est celle du picto produit ; la fumée et la volute sont des nuages au trait.
 
-const POINTS_FUMEE = [
-  [66, 108],
-  [84, 98],
-  [58, 84],
-  [78, 76],
-  [64, 62],
-  [90, 60],
-  [72, 46],
+const FUMEE_V2: Array<[number, number, number]> = [
+  [78, 112, 15],
+  [92, 92, 17],
+  [76, 72, 16],
+  [94, 52, 15],
+  [80, 36, 11],
+];
+
+const POINTS_FUMEE_V2: Array<[number, number]> = [
+  [70, 108],
+  [86, 96],
+  [96, 86],
+  [72, 74],
+  [82, 64],
+  [98, 52],
+  [88, 40],
+  [76, 118],
+  [100, 100],
+  [68, 88],
+];
+
+const VOLUTE_V2: Array<[number, number, number]> = [
+  [236, 82, 9],
+  [246, 64, 8],
+  [238, 48, 6.5],
+  [248, 34, 5],
 ];
 
 function V2() {
   return (
     <svg
       viewBox={VUE}
+      className={styles.encre}
       role="img"
       aria-label="À gauche, une cigarette grise d'où monte une fumée grise chargée de nombreux points sombres ; à droite, une vapoteuse d'où monte une volute claire, avec seulement quelques points."
     >
-      <rect className={styles.cSol} x="14" y="168" width="292" height="3" rx="1.5" />
-      {/* la cigarette, posée, sans braise ; sa fumée */}
-      <rect className={styles.cGris} x="34" y="150" width="68" height="12" rx="4" />
-      <rect className={styles.cOr} x="34" y="150" width="20" height="12" rx="4" />
+      {/* la cigarette, posée, sans braise ; sa fumée chargée */}
+      <Cigarette x={48} y={162} l={70} h={11} />
       <g className={styles.vapV2Fumee}>
-        <circle className={styles.cCoFumee} cx="72" cy="128" r="12" />
-        <circle className={styles.cCoFumee} cx="80" cy="104" r="18" />
-        <circle className={styles.cCoFumee} cx="68" cy="78" r="22" />
-        <circle className={styles.cCoFumee} cx="82" cy="52" r="20" />
-        {POINTS_FUMEE.map(([x, y]) => (
-          <circle key={`${x}-${y}`} className={styles.cEncre} cx={x} cy={y} r="2.6" />
-        ))}
+        <Nuage cercles={FUMEE_V2} cls={styles.cGris} />
+        <Points liste={POINTS_FUMEE_V2} cls={styles.cCo} r={2.6} />
       </g>
-      <rect className={styles.cSol} x="156" y="40" width="3" height="124" rx="1.5" />
-      {/* la vapoteuse et sa volute claire */}
-      <Vapoteuse x={236} y={168} />
+      <line className={styles.vapV2Separation} x1="160" y1="30" x2="160" y2="176" />
+      {/* la vapoteuse et sa volute claire, presque vide */}
+      <VapoteuseEncre x={240} y={100} h={72} />
       <g className={styles.vapV2Vapeur}>
-        <Volute x={236} y={86} points={2} />
+        <Nuage cercles={VOLUTE_V2} cls={styles.cEau} />
+        <Points
+          liste={[
+            [244, 66],
+            [236, 84],
+          ]}
+          cls={styles.cCo}
+          r={2}
+        />
       </g>
+      <Sol y={176} x0={20} x1={300} />
     </svg>
   );
 }
@@ -213,37 +267,37 @@ function V4() {
 
 // --- B5 : une flamme d'envie apparaît ; une bouffée de vapeur l'enveloppe et elle baisse ; entre deux
 //     envies, la vapoteuse reste posée.
+//
+// Au trait d'encre (P20/S5) : la vapoteuse de V2 ; la bouffée part de l'embout et enveloppe la
+// flamme d'envie, cernée, devenue petite et douce sur l'image fixe.
 
-const BOUFFEE = [
-  { x: 236, y: 94, r: 8 },
-  { x: 210, y: 104, r: 11 },
-  { x: 182, y: 116, r: 14 },
-  { x: 150, y: 128, r: 18 },
-  { x: 118, y: 134, r: 22 },
+const BOUFFEE_V5: Array<[number, number, number]> = [
+  [198, 70, 7],
+  [176, 84, 10],
+  [152, 104, 14],
+  [126, 140, 22],
+  [154, 154, 16],
+  [102, 158, 15],
 ];
 
 function V5() {
   return (
     <svg
       viewBox={VUE}
+      className={styles.encre}
       role="img"
       aria-label="Une flamme d'envie apparaît ; une bouffée de vapeur partie de la vapoteuse l'enveloppe, et la flamme baisse. La vapoteuse reste posée sur son support."
     >
-      <rect className={styles.cSol} x="14" y="168" width="292" height="3" rx="1.5" />
+      <Sol y={176} x0={20} x1={300} />
+      {/* la vapoteuse, posée sur son support */}
+      <ellipse className={styles.cGrisClair} cx="234" cy="176" rx="20" ry="5" />
+      <VapoteuseEncre x={234} y={86} h={86} />
       <g className={styles.vapV5Bouffee}>
-        {BOUFFEE.map(({ x, y, r }) => (
-          <circle key={x} className={styles.cEau} cx={x} cy={y} r={r} opacity="0.55" />
-        ))}
-      </g>
-      <g transform="translate(112 156)">
-        <g className={styles.vapV5Flamme}>
-          <path className={styles.cFlamme} d="M0 -22 C6 -14 12 -8 12 0 A12 12 0 0 1 -12 0 C-12 -8 -5 -13 0 -22 Z" />
-          <path className={styles.cFlammeInt} d="M0 -8 C3 -4 5 -2 5 1 A5 5 0 0 1 -5 1 C-5 -2 -2 -4 0 -8 Z" />
+        <g opacity="0.8">
+          <Nuage cercles={BOUFFEE_V5} cls={styles.cEau} />
         </g>
       </g>
-      {/* la vapoteuse, posée sur son support */}
-      <rect className={styles.cSol} x="222" y="164" width="30" height="6" rx="3" />
-      <Vapoteuse x={237} y={164} />
+      <Flamme x={124} y={170} echelle={1.15} cls={styles.vapV5Flamme} douce />
     </svg>
   );
 }
