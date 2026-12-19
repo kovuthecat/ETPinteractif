@@ -1,5 +1,7 @@
 # ROADMAP.md
 
+Dernière mise à jour : 2026-12-19 — `nouveau-plan P20`
+
 ## Vision
 
 Un **support d'ETP interactif et non-linéaire** pour la consultation, sobre et visuel, où le soignant
@@ -41,6 +43,12 @@ illustre ses explications module par module. Multi-thèmes à terme ; premier th
       implémenter les modules.
 - [ ] Mode plein écran / présentation
 - [ ] Accessibilité renforcée (gros contrastes, taille de police réglable)
+
+## App patient « En chemin » — version de test CPTS
+
+Jalon et ordre des lots : `PROJECT_BRIEF.md` (« Roadmap / jalons ») et les décisions qu'il cite.
+
+- [ ] Illustrations validées le 2026-12-19 intégrées dans l'app patient — planifié → P20
 
 ## Critères avant ajout de feature
 

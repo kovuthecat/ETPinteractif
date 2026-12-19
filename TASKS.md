@@ -45,6 +45,14 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P19 — l'outil « Mes pensées-pièges » de l'app patient (clos 2026-12-19 · `plans/P19/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P19) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P19
 
+## Plan P20 — les illustrations validées dans l'app patient (`plans/P20/index.md`)
+- T-P20-01 — Fichiers d'images, composant ImagePatient, hors-ligne (T1-T2) · → plans/P20/S1.md
+- T-P20-02 — Pictos des outils et produits, carrousel des étapes de substituts (T1-T2) · → plans/P20/S2.md
+- T-P20-03 — Scènes des fiches et du protocole, bandeaux de présentation (T1-T2) · → plans/P20/S3.md
+- T-P20-04 — Images des dossiers, 39 89 en surimpression (T1) · → plans/P20/S4.md
+- T-P20-05 — Les 13 schémas retouchés au trait d'encre, flamme cernée (T1-T2) · → plans/P20/S5.md
+- T-P20-06 — Ménage, parcours complet au navigateur, documents (T1-T3) · → plans/P20/S6.md
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
