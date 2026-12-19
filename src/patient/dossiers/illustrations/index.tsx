@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { IdIllustration } from '../../../content/tabac/dossiers';
 import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './fauxPasEtRechute';
+import { ILLUSTRATIONS_IMAGES } from './images';
 import styles from './illustrations.module.css';
 import { ILLUSTRATIONS_METHODES_ALTERNATIVES } from './methodesAlternatives';
 import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './nicotineEtFumee';
@@ -11,14 +12,15 @@ import { ILLUSTRATIONS_VAPOTEUSE } from './vapoteuse';
 
 /**
  * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
- * §2) : du SVG écrit dans le code, animé en CSS (`illustrations.module.css`), sans image, vidéo ni
- * réseau. Style B : aplats doux, sans contour ni dégradé, dans la veine du compagnon.
+ * §2) : du SVG écrit dans le code, animé en CSS (`illustrations.module.css`), ou, pour 32 écrans, une
+ * image validée (`images.tsx`, plan P20/S4) ; ni vidéo ni réseau. Style B : aplats doux, sans contour
+ * ni dégradé, dans la veine du compagnon.
  *
  * Le contenu (`src/content/tabac/dossiers/`) ne connaît qu'un identifiant ; cette table le relie à
  * son dessin. Chaque dessin :
  *  - dit, par son `aria-label`, ce qu'il montre (ou est `aria-hidden` s'il est décoratif, comme les
  *    vignettes, dont le titre est écrit à côté) — le texte de l'écran suffit toujours ;
- *  - a pour image fixe son état final : sous « réduire les animations », plus rien ne bouge et
+ *  - (SVG) a pour image fixe son état final : sous « réduire les animations », plus rien ne bouge et
  *    l'image reste parlante ;
  *  - ne dit rien que le texte ne dit pas : ni chiffre, ni légende médicale.
  */
@@ -33,6 +35,9 @@ export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_PRISE_DE_POIDS,
   ...ILLUSTRATIONS_VAPOTEUSE,
   ...ILLUSTRATIONS_METHODES_ALTERNATIVES,
+  // En dernier, voulu : une image l'emporte sur le dessin du même identifiant. Les dessins remplacés
+  // restent ici, intacts, le temps que P20/S5 redessine les mêmes fichiers ; P20/S6 les retirera.
+  ...ILLUSTRATIONS_IMAGES,
 };
 
 /** Le dessin existe dans la table. */

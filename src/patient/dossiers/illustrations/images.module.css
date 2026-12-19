@@ -1,0 +1,32 @@
+/*
+ * Un écran de dossier servi par une image validée (plan P20, S4). L'image prend la largeur du cadre
+ * (`illustrations.module.css`, `.cadre`) ; son rapport 768 × 512 vient des attributs de l'<img>.
+ */
+.image {
+  position: relative;
+  /* Mesure de référence de la surimpression : `cqw` = 1 % de la largeur de l'image. */
+  container-type: inline-size;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * « 39 89 » sur l'écran vierge du téléphone de `fpr-f7` : l'écran occupe x 35-63 %, y 13-88 % de
+ * l'image (mesuré à l'ouverture du fichier) et la main n'entre qu'à partir de 40 % de la hauteur :
+ * le numéro se pose sur le haut de l'écran, centré. Même taille relative que l'ancien dessin
+ * (26 sur 320 de large, soit 8 %), jamais moins que le texte de l'écran.
+ */
+.numero {
+  position: absolute;
+  left: 49%;
+  top: 24%;
+  transform: translate(-50%, -50%);
+  font-size: max(1.125rem, 8cqw);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ill-trait, #2b1f17);
+}

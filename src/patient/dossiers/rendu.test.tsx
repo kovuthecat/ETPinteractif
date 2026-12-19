@@ -16,7 +16,9 @@ import PatientSubstituts from '../substituts/PatientSubstituts';
 import { TITRE_FRISE } from '../objectif/textes';
 import { CLE_DOSSIERS } from './etat';
 import FinDossier from './FinDossier';
-import { Illustration, illustrationConnue } from './illustrations';
+import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './illustrations/fauxPasEtRechute';
+import { ILLUSTRATIONS, Illustration, illustrationConnue } from './illustrations';
+import { IMAGES_DOSSIERS } from './illustrations/images';
 import styles from './illustrations/illustrations.module.css';
 import LecteurDossier from './LecteurDossier';
 import type { EtatLecture, ObjectifLecture } from './lecture';
@@ -385,6 +387,12 @@ function lireFichier(cheminRelatif: string): string {
   return fs.readFileSync(new URL(cheminRelatif, import.meta.url), 'utf8');
 }
 
+/**
+ * Un dessin d'écran se décrit : un SVG `role="img"` + `aria-label`, ou, depuis P20/S4, une `<img>` et son
+ * `alt` (le texte de remplacement reprend l'aria-label du dessin qu'elle remplace). Vingt caractères au moins.
+ */
+const SE_DECRIT = /(?:<svg[^>]* role="img" aria-label|<img[^>]* alt)="[^"]{20,}"/;
+
 describe('les dossiers du registre (P11/S12, T2)', () => {
   it('chaque illustration et chaque vignette citée par un dossier existe dans la table', () => {
     const reels = DOSSIERS_REELS();
@@ -403,7 +411,7 @@ describe('les dossiers du registre (P11/S12, T2)', () => {
     for (const dossier of DOSSIERS_REELS()) {
       for (const ecran of dossier.ecrans) {
         const html = renderToStaticMarkup(createElement(Illustration, { id: ecran.illustration }));
-        expect(html, `${dossier.id}/${ecran.id}`).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+        expect(html, `${dossier.id}/${ecran.id}`).toMatch(SE_DECRIT);
       }
       expect(renderToStaticMarkup(createElement(Illustration, { id: dossier.vignette, cadre: false }))).toMatch(/<svg[^>]* aria-hidden="true"/);
     }
@@ -417,7 +425,7 @@ describe('les dossiers du registre (P11/S12, T2)', () => {
     expect(t).toContain('1 sur 7');
     expect(html).toMatch(/<h1[^>]*>Ce n&#x27;est pas une question de volonté<\/h1>/);
     expect(t).toContain("Si c'est difficile, ce n'est pas un manque de volonté : la nicotine crée une vraie dépendance.");
-    expect(html).toContain('role="img"');
+    expect(html).toMatch(/role="img"|<img /);
   });
 
   it('« Pourquoi c’est si dur » : la première question, avant tout choix', () => {
@@ -480,6 +488,63 @@ function verifierRecopie(
 
 /** Le dessin d'un écran, rendu seul. */
 const dessin = (id: string | undefined) => renderToStaticMarkup(createElement(Illustration, { id }));
+
+describe('les images des écrans de dossier (P20/S4, T1)', () => {
+  const entrees = Object.entries(IMAGES_DOSSIERS);
+
+  it('32 identifiants sont servis par 26 images', () => {
+    expect(entrees).toHaveLength(32);
+    expect(new Set(entrees.map(([, image]) => image.fichier)).size).toBe(26);
+  });
+
+  it('chaque entrée rend son fichier sous patient/illustrations/dossiers/, et le fichier existe sur le disque', () => {
+    const fs = (
+      globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+    ).process?.getBuiltinModule?.('node:fs') as { existsSync: (chemin: URL) => boolean };
+    for (const [id, image] of entrees) {
+      expect(dessin(id), id).toContain(`patient/illustrations/dossiers/${image.fichier}.webp`);
+      expect(
+        fs.existsSync(new URL(`../../../public/patient/illustrations/dossiers/${image.fichier}.webp`, import.meta.url)),
+        `${id} : ${image.fichier}.webp`,
+      ).toBe(true);
+    }
+  });
+
+  it('ces 32 identifiants rendent une <img> décrite (alt de 20 caractères ou plus) ; tous les autres, un <svg>', () => {
+    const images = new Set(entrees.map(([id]) => id));
+    for (const id of Object.keys(ILLUSTRATIONS)) {
+      const html = dessin(id);
+      if (images.has(id)) {
+        expect(html, id).toMatch(/<img[^>]* alt="[^"]{20,}"/);
+        expect(html, id).not.toContain('<svg');
+      } else {
+        expect(html, id).toContain('<svg');
+        expect(html, id).not.toContain('<img');
+      }
+    }
+  });
+
+  it('les écrans réels servis par une image la montrent : aucun écran réel n’est rendu sans image ni dessin', () => {
+    for (const dossier of DOSSIERS_REELS()) {
+      for (const ecran of dossier.ecrans) {
+        const html = dessin(ecran.illustration);
+        expect(html, `${dossier.id}/${ecran.id}`).toMatch(/<img |<svg /);
+        expect(html.includes('<img '), `${dossier.id}/${ecran.id}`).toBe(
+          ecran.illustration !== undefined && ecran.illustration in IMAGES_DOSSIERS,
+        );
+      }
+    }
+  });
+
+  it('« 39 89 » est dans le texte rendu de fpr-f7, pdp-p8 et alt-m7, et d’aucune autre image', () => {
+    for (const id of ['fpr-f7', 'pdp-p8', 'alt-m7']) expect(texte(dessin(id)), id).toContain('39 89');
+    for (const [id, image] of entrees) {
+      if (['fpr-f7', 'pdp-p8', 'alt-m7'].includes(id)) continue;
+      expect(image.numero, id).toBeUndefined();
+      expect(texte(dessin(id)), id).not.toMatch(/\d/);
+    }
+  });
+});
 
 describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
   it('vient après le dossier 1 dans le registre', () => {
@@ -703,9 +768,11 @@ describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
 
   it('F4 : la flamme d’envie se calme sans disparaître (le patch diminue l’envie, il ne la supprime pas)', () => {
     const f4 = trouverReel('faux-pas-et-rechute').ecrans.find((e) => e.id === 'f4')!;
-    // Sur l'image fixe, la flamme est là, petite.
-    expect(dessin(f4.illustration)).toContain('scale(0.6)');
-    expect(dessin(f4.illustration)).toContain('d="M0 -22 C6 -14');
+    // Sur l'image fixe, la flamme est là, petite. Règle du DESSIN vectoriel : l'écran f4 montre une
+    // image depuis P20/S4, on rend donc le dessin lui-même (retiré par P20/S6 avec les dessins remplacés).
+    const vecto = renderToStaticMarkup(createElement(ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE[f4.illustration!]!));
+    expect(vecto).toContain('scale(0.6)');
+    expect(vecto).toContain('d="M0 -22 C6 -14');
     const css = lireFichier('./illustrations/illustrations.module.css').replace(/\r\n/g, '\n');
     const bloc = css.split('@keyframes fprF4Flamme ')[1].split('\n\n')[0];
     expect(bloc).toContain('62%, 100% { opacity: 1; transform: scale(1); }');
@@ -796,7 +863,7 @@ describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
       expect(ecran.illustration, ecran.id).toBe(`pdp-${ecran.id}`);
       expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
       expect(autres.has(ecran.illustration), ecran.id).toBe(false);
-      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(SE_DECRIT);
     }
   });
 
@@ -906,7 +973,7 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
     for (const ecran of dossier.ecrans) {
       expect(ecran.illustration, ecran.id).toBeDefined();
       expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
-      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(SE_DECRIT);
       if (ecran.id === 'v8') expect(ecran.illustration).toBe('psd-a7');
       else {
         expect(ecran.illustration, ecran.id).toBe(`vap-${ecran.id}`);
@@ -936,7 +1003,7 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
     for (const ecran of vapoteuse().ecrans.filter((e) => e.id !== 'v8')) {
       const html = dessin(ecran.illustration);
       expect(html, ecran.id).not.toMatch(/paquet|marque|malade|danger|alerte|\bmg\b/i);
-      if (/cigarette/i.test(html)) expect(html, ecran.id).toMatch(/aria-label="[^"]*cigarette grise/);
+      if (/cigarette/i.test(html)) expect(html, ecran.id).toMatch(/(?:aria-label|alt)="[^"]*cigarette grise/);
     }
   });
 
@@ -1024,7 +1091,7 @@ describe('le dossier 7, « Hypnose, acupuncture et autres » (P12/S17, T1)', () 
       expect(ecran.illustration, ecran.id).toBe(`alt-${ecran.id}`);
       expect(illustrationConnue(ecran.illustration!), ecran.id).toBe(true);
       expect(autres.has(ecran.illustration), ecran.id).toBe(false);
-      expect(dessin(ecran.illustration), ecran.id).toMatch(/<svg[^>]* role="img" aria-label="[^"]{20,}"/);
+      expect(dessin(ecran.illustration), ecran.id).toMatch(SE_DECRIT);
     }
   });
 
@@ -1152,7 +1219,7 @@ describe('Passe d\'ensemble (P12/S18)', () => {
   it('B4 : la description du dessin ne parle plus de « salves rapides » (les salves ont été ralenties en S15)', () => {
     const b4 = trouverReel('nicotine-et-fumee').ecrans.find((e) => e.id === 'b4')!;
     const html = dessin(b4.illustration);
-    expect(html).toMatch(/aria-label="Des clés arrivent par salves sur une rangée de serrures/);
-    expect(html).not.toMatch(/aria-label="[^"]*rapides/);
+    expect(html).toMatch(/(?:aria-label|alt)="Des clés arrivent par salves sur une rangée de serrures/);
+    expect(html).not.toMatch(/(?:aria-label|alt)="[^"]*rapides/);
   });
 });
