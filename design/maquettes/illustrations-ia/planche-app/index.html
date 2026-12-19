@@ -146,7 +146,7 @@ pre#out{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12p
 
   <section class="lot" aria-labelledby="t-dossiers">
     <h2 id="t-dossiers">6. Les images des dossiers (nouveau)</h2>
-    <p class="lead">Les scènes figurées des dossiers, regroupées par familles : 21 images pour 26 dessins (une image sert parfois plusieurs pages, c'est indiqué). Le personnage avait dérivé pendant la génération (rajeuni, sac à dos) : toutes ont été <b>recalées sur le personnage de référence</b>, en joignant à ChatGPT l'image « Patch, étape 1 » à chaque demande. Restent à faire : vap-v3, vap-v4, alt-m1, alt-m3, alt-m6.</p>
+    <p class="lead">Les scènes figurées des dossiers, regroupées par familles : 26 images pour 31 dessins (une image sert parfois plusieurs pages, c'est indiqué). Le personnage avait dérivé pendant la génération (rajeuni, sac à dos) : toutes ont été <b>recalées sur le personnage de référence</b>, en joignant à ChatGPT l'image « Patch, étape 1 » à chaque demande.</p>
     <div class="scenes" id="dossiers"></div>
   </section>
 
@@ -194,7 +194,7 @@ const SCENES = [
   ['protocole-associer', 'Protocole « Associer »', 'Le patch en fond ; la pastille répond à l\'envie, la flamme rapetisse.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['protocole-observer', 'Protocole « Observer »', 'Signes du manque et de l\'excès, même poids ; la loupe sur le sommeil, commun aux deux.'],
   ['protocole-ajuster', 'Protocole « Ajuster »', 'La balance retrouve l\'équilibre : rien ne dit une dose.', 'adopter', 'Le patch ressemble un peu à un biscuit : à retoucher si cela gêne.'],
-  ['protocole-dans-le-temps', 'Protocole « Dans le temps »', 'Un sentier sans borne, on prend le temps.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
+  ['protocole-dans-le-temps', 'Protocole « Dans le temps »', 'Un sentier sans borne, on prend le temps.', 'adopter', 'Refaite de trois-quarts face : la boîte est tenue devant, plus aucun bras dans le dos.'],
   ['protocole-limites', 'Protocole « Les limites »', 'On demande conseil, sans alarme.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['protocole-idees-fausses', 'Protocole « Idées fausses »', 'La pelote se démêle en une pensée claire.'],
 ];
@@ -223,8 +223,13 @@ const DOSSIERS = [
   ['pdp-p0', 'Prise de poids · Et le poids ?', 'Le chemin vers la porte ; l\'assiette et la chaussure de marche.'],
   ['pdp-p3', 'Prise de poids · Quand l\'envie de grignoter vient', 'La main va vers le verre d\'eau ; le bol pâlit.', 'adopter', 'Sans visage.'],
   ['pdp-p6', 'Prise de poids · Bouger aide à passer les envies', 'Une marche régulière ; les flammes s\'éteindront derrière (en vecteur).'],
-  ['pdp-p7', 'Prise de poids · Quelques kilos, bien moins que le tabac', 'Un cœur calme, un tout petit poids.', 'refaire', 'Le cœur a un visage souriant : plus enfantin que le reste de la série.'],
+  ['pdp-p7', 'Prise de poids · Quelques kilos, bien moins que le tabac', 'Un cœur calme, un tout petit poids.', 'adopter', 'Refaite : le cœur n\'a plus de visage.'],
   ['vap-v1', 'Vapoteuse · Une aide pour qui fume', 'À qui fume, la vapoteuse ; à qui ne fume pas, rien.'],
+  ['vap-v3', 'Vapoteuse · Plusieurs chemins, on s\'entraide', 'Deux sentiers, l\'un bordé de patchs, l\'autre de vapoteuses ; une main sur l\'épaule, l\'autre qui montre le chemin.', 'adopter', 'Nouvelle.'],
+  ['vap-v4', 'Vapoteuse · La cigarette s\'efface', 'La cigarette grise rapetisse et pâlit ; la vapoteuse reste, avec sa volute claire.', 'adopter', 'Nouvelle. Sans personnage.'],
+  ['alt-m1', 'Méthodes alternatives · Ce qui est prouvé, ou non', 'Une loupe sur une aiguille, une goutte et une spirale.', 'adopter', 'Nouvelle. Les « ? » seront posés en vecteur autour de la loupe.'],
+  ['alt-m3', 'Méthodes alternatives · L\'auriculothérapie', 'Une oreille stylisée, quelques points dorés.', 'adopter', 'Nouvelle. Aucune aiguille, aucune étiquette.'],
+  ['alt-m6', 'Méthodes alternatives · Les chemins se rejoignent', 'Deux sentiers qui se rejoignent ; l\'étiquette vierge tombe du panneau.', 'adopter', 'Nouvelle.'],
 ];
 const SCHEMAS = [
   ['Pourquoi est-ce si dur', 'a1 nœud qui se desserre · a3 le manque (personne fatiguée) · a7 chemin à deux rampes (sert 3 pages)', 'a5 objets reliés à la cigarette · a6 dent de scie entre deux cigarettes', 'a2 tresse · a4 vagues · vignette'],
