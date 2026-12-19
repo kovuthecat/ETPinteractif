@@ -83,10 +83,20 @@
   height: auto;
 }
 
-/* Cadre d'un écran de dossier : la largeur de l'écran, hauteur bornée pour laisser la place au texte. */
+/* Dans le cadre, le dessin le remplit (viewBox contenu, centré) : le fond du <svg> peint les marges. */
+.cadre > svg {
+  height: 100%;
+}
+
+/* Cadre d'un écran de dossier : la largeur de l'écran, hauteur bornée pour laisser la place au texte.
+   Hauteur commune à tous les écrans (P20/S6) : image 3:2, dessin 320 × 196 et bandeau de reb-d4
+   (768 × 257) y sont contenus sans déformation ; sans elle, le cadre sautait de 224 à 205 px, et à
+   112 px devant reb-d4 (au-delà du seuil de 10 %). */
 .cadre {
   width: 100%;
   max-width: 420px;
+  aspect-ratio: 3 / 2;
+  display: grid;
   margin: 0 auto;
   background: var(--ill-fond);
   border-radius: var(--radius);

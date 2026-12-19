@@ -1,9 +1,16 @@
 /*
  * Un écran de dossier servi par une image validée (plan P20, S4). L'image prend la largeur du cadre
- * (`illustrations.module.css`, `.cadre`) ; son rapport 768 × 512 vient des attributs de l'<img>.
+ * (`illustrations.module.css`, `.cadre`, de hauteur commune) ; son rapport 768 × 512 vient des attributs
+ * de l'<img>.
  */
 .image {
   position: relative;
+  /* Remplit le cadre à hauteur commune ; une image moins haute (reb-d4) y est centrée, sur le fond
+     crème des images. */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: #fcf5ea;
   /* Mesure de référence de la surimpression : `cqw` = 1 % de la largeur de l'image. */
   container-type: inline-size;
 }
