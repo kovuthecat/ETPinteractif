@@ -123,6 +123,9 @@ unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détai
 `docs/patient/CARTE.md`. Autorités de contenu : `docs/patient/L1-se-comprendre.md`, `L2-agir.md`, `L4-apprendre.md`,
 `craintes.md`, `motivations-guidees.md`. P17 : `src/patient/motivations/` (parcours guidé, carte « Mes raisons »),
 `src/patient/craintes/` (« Je dépasse mes craintes », clé `etp.patient.craintes`) ; jamais de balance décisionnelle (R9).
+P19 : `src/patient/pensees/` (outil « Mes pensées-pièges », clé `etp.patient.pensees`, autorité `pensees-pieges.md`) ; entrée
+réservée `outil-pensees-pieges` du catalogue partagé (`src/content/tabac/outils.ts`, filtrée par la consultation) ; pastille
+« Mes réponses » de l'envie (`src/patient/outils/exerciceEnvie.ts`).
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`,
 `regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).

@@ -18,6 +18,8 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 > puces ci-dessous décrivent le contenu ; là où elles parlent d'une disposition d'avant, P16 fait foi.
 > Depuis le plan P17 (2026-12-15), « Mes motivations » est un parcours guidé et « Je dépasse mes craintes »
 > s'ajoute : voir leurs deux puces et « Codé par le plan P17 » plus bas.
+> Depuis le plan P19 (2026-12-19), l'outil « Mes pensées-pièges » s'ajoute aux outils (dix-huit rangés) : voir sa
+> puce et « Codé par le plan P19 » plus bas.
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
@@ -165,10 +167,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   2026-12-14) ; jugement « agréable au téléphone » : `docs/patient/VALIDATION.md`.
 - **Le « 4D » corrigé** : il ouvre sur l'exercice, dit « L'exercice dure 3 minutes. », et ne donne plus
   aucune durée de l'envie elle-même (le texte validé de L4 ; la carte à imprimer est corrigée de même).
-- **Dix-sept outils, dont « Regarder » et « Mes raisons »** (plan P15, 2026-12-14 ; « Mes raisons » :
-  plan P17, voir la puce « Mes motivations ») : les quatorze d'origine, plus « Jouer »
-  (plan P13, `docs/patient/L3-jouer.md`), « Regarder » et « Mes raisons », tous trois réservés à l'app (absents de la
-  consultation et du livret). « Regarder » est proposé sous toutes les situations et en pleine envie ;
+- **Dix-huit outils, dont « Regarder », « Mes raisons » et « Mes pensées-pièges »** (plan P15, 2026-12-14 ; « Mes raisons » :
+  plan P17, voir la puce « Mes motivations » ; « Mes pensées-pièges » : plan P19, voir sa puce) : les quatorze d'origine,
+  plus « Jouer » (plan P13, `docs/patient/L3-jouer.md`), « Regarder », « Mes raisons » et « Mes pensées-pièges », tous
+  quatre réservés à l'app (absents de la consultation et du livret). « Regarder » est proposé sous toutes les situations et en pleine envie ;
   il n'affiche aucune ligne de niveau de preuve. Texte, phrases et mots des écrans :
   `docs/patient/L3-regarder.md` (qui fait foi). Code : `src/patient/regarder/`.
   - **Ce qu'il fait, en trois lignes** : « Démarrer » ouvre un choix de cinq animations de trois minutes
@@ -238,6 +240,20 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   l'appareil (clé `etp.patient.craintes`), sauvegardé et effacé avec le reste de « Mes données ». Jamais de
   « ce que le tabac m'apporte », d'avantages ni d'inconvénients, de promesse (« vous ne grossirez pas »),
   de compte ni de note. Textes : `docs/patient/craintes.md`.
+- **Mes pensées-pièges** (plan P19, 2026-12-19) : un outil à froid, rangé dans « Pour la prochaine fois » juste après
+  « Mes plans “SI… ALORS…” ». Une introduction (une variante pour « Je n'y suis pas encore »), puis une seule liste de
+  neuf pensées en quatre groupes (« Ce que j'en attends », « Pour faire passer un malaise », « Juste cette fois », « Sur
+  l'envie elle-même »), plus « Une autre pensée : je l'écris avec mes mots. » ; on coche celles qu'on reconnaît, sans
+  limite à l'écran (seule la consigne dit « deux ou trois au plus »). Chaque pensée cochée a son écran : « Quand je me
+  dis : … je peux me répondre : », des réponses à cocher (une seule) ou ses propres mots ; deux réponses renvoient à
+  « Respirer pour redescendre » et à « Se récompenser — la tirelire », et « Je diminue » reçoit en plus « Est-ce celle que j'avais
+  prévue ? » sur « Juste une, ça ne compte pas. ». Le récapitulatif est une carte par pensée qui finit sur la réponse ;
+  une pensée sans réponse n'y figure pas. **En pleine envie**, « Autre chose ? » propose « Mes réponses » juste après
+  « Mes raisons » dès qu'une réponse est gardée, et l'ouvre en lecture ; l'outil n'est jamais lancé d'office. Construit
+  sur la défusion (on remarque la pensée), jamais sur la contestation ; jamais de balance décisionnelle (R9), de mot qui
+  juge la pensée, de chiffre ni de promesse. Gardé sur l'appareil (clé `etp.patient.pensees`), sauvegardé et effacé avec le
+  reste de « Mes données ». Décision : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` ; textes :
+  `docs/patient/pensees-pieges.md`.
 - Les données restent sur l'appareil ; elles portent un numéro de version, pour évoluer sans perte.
   « Mes données » permet d'enregistrer une sauvegarde dans un fichier, de la restaurer (elle
   **remplace** les données présentes, après confirmation) et de tout effacer.
@@ -247,7 +263,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - Pas d'IA conversationnelle (reportée, `PROJECT_BRIEF.md`, Version 2) : le compagnon est scripté.
 - Pas de vidéo : les dossiers sont des récits illustrés et animés intégrés, sans fichier ni lien externe.
 - Pas de réseau, pas de compte, rien ne quitte l'appareil.
-- Pas de balance décisionnelle (R9) : ni dans « Mes motivations » ni dans « Je dépasse mes craintes »
+- Pas de balance décisionnelle (R9) : ni dans « Mes motivations », « Je dépasse mes craintes » ni « Mes pensées-pièges »
   (jamais « ce que le tabac m'apporte », jamais avantages et inconvénients en regard, jamais un compte).
   Aucune promesse non plus (« vous ne grossirez pas », « vos raisons vous feront tenir ») ; les deux modules
   se disent une aide à la réflexion.
@@ -708,6 +724,15 @@ partout ; la fin d'envie à onze cases et la cigarette notée ; cinq textes méd
 `src/patient/passeEnsembleP18.test.ts`. **Reste ouvert** : aucun écran n'a été vu dans un navigateur (jugements au téléphone :
 `docs/patient/VALIDATION.md`, bloc « P18/S8 ») ; les cinq textes atténués et la ligne « forme rapide » des substituts à relire
 en clinique ; trois restes de « jeter » / « fait disparaître » hors de la planche 10 (listés dans ce bloc).
+
+**Codé par le plan P19 (2026-12-19).** Décision : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` ; maquette
+`design/maquettes/pensees-pieges.html`. Fait : l'outil « Mes pensées-pièges » (`src/patient/pensees/`), entrée `reserveApp` du
+catalogue partagé (la consultation la filtre, instantané inchangé) rangée après « Mes plans “SI… ALORS…” » ; la pastille « Mes
+réponses » en pleine envie. Une seule clé s'ajoute, `etp.patient.pensees`. Passe d'ensemble :
+`src/patient/passeEnsembleP19.test.ts`, et le parcours joué au navigateur in-app à 375 px (Outils → l'outil → « Mes réponses » en
+envie → « Tout effacer »). **Reste ouvert** : les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P19 — Mes
+pensées-pièges ») et les mots marqués `// à revalider (Thibault)` ; et **savoir si ça sert** — aucun essai ne porte sur un
+module « pensée → réponse préparée » seul (`docs/evidence-tabac/2026-12-18-*`), l'app ne collecte rien.
 
 ## Points ouverts
 

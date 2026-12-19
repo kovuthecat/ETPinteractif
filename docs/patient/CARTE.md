@@ -74,9 +74,10 @@ Plan P16 (refonte de l'enveloppe, 2026-12-15 ; décision `docs/decisions/2026-12
 - `src/patient/situations/` : `CadreOutil.tsx` (outil ouvert en plein écran, « J'ai terminé » discret puis plein),
   `phrases.ts` (les sept phrases des situations, mot pour mot ; `phrases.test.ts` les compare), `PatientSituations.tsx`
   (racine en sept phrases ; écran d'une situation en « Maintenant » puis « Pour la prochaine fois »).
-- `src/patient/outils/` : `tempsOutils.ts` (le rangement des dix-sept outils — seize avant P17 : huit lancés d'office
-  par « Envie » (« Mes raisons » en 2e), trois « Maintenant » jamais lancés, six « Pour la prochaine fois » ; le test
-  parcourt `OUTILS`), `exerciceEnvie.ts`
+- `src/patient/outils/` : `tempsOutils.ts` (le rangement des dix-huit outils — seize avant P17, dix-sept avant P19 : huit lancés
+  d'office par « Envie » (« Mes raisons » en 2e), des « Maintenant » jamais lancés, et « Pour la prochaine fois », qui compte
+  huit outils depuis P19 (« Mes pensées-pièges » juste après « Mes plans SI… ALORS… ») ; le test parcourt `OUTILS`),
+  `exerciceEnvie.ts`
   (le premier favori lancé d'office, sinon Respirer ; « Autre chose ? »).
 - `src/patient/respirer/` : `rythme.ts` (clé `etp.patient.respirer`, 5 s / 5 s par défaut), `textes.ts` (les deux
   bulles d'info, validées). Le composant partagé `src/components/RespirationGuidee.tsx` gagne des props facultatives
@@ -121,3 +122,21 @@ Plan P18 (corrections de la revue critique, 2026-12-18 ; décision `docs/decisio
   `src/patient/carnet/` + `lib/carnetSynthese.ts` (sept moments « C'était plutôt… », le plus fréquent de la semaine).
 - Passe d'ensemble : `src/patient/passeEnsembleP18.test.ts` (aucun ancien mot, aucun « ← », Aujourd'hui et Mon parcours pour
   les quatre objectifs, le premier lancement joué en rendu). Textes : `docs/patient/premier-lancement.md` §B4 et §B5.
+Plan P19 (« Mes pensées-pièges », 2026-12-19 ; décision `docs/decisions/2026-12-19-app-patient-pensees-pieges.md`) :
+- `src/patient/pensees/` : `contenu.ts` (neuf pensées en quatre groupes, réponses par groupe, la réponse réservée à « je diminue »,
+  renvois typés `outil-respiration` et `outil-recompense`), `pensees.ts` (clé `etp.patient.pensees` : `cochees`, `libres`,
+  `reponses` gardées par leur texte ; opérations pures ; `cartes(état)`, seule source du récapitulatif, de la lecture et de la
+  pastille de l'envie ; `aUneReponseGardee()`), `textes.ts` (les mots d'écran, `A_REVALIDER`), `ecrans.tsx` (écrans sans état :
+  choisir, répondre, récapitulatif, lecture), `MesPenseesPieges.tsx` (enchaînement et écriture ; props `mode: 'complet' |
+  'lecture'`, `etape` / `onEtape` ; `etapePrecedente` dit où ramène « ‹ »), `pensees.module.css`. Autorité :
+  `docs/patient/pensees-pieges.md` (recopié mot pour mot, `textes.test.ts` le vérifie).
+- Branchement (S2) : `content/tabac/outils.ts` (`outil-pensees-pieges`, `reserveApp`, inséré juste après `outil-si-alors` : l'écran
+  suit l'ordre de `OUTILS` ; la consultation le filtre par `outilsDeConsultation`), `outils/tempsOutils.ts` (huitième de « Pour la
+  prochaine fois »), `situations/depart.ts` (`OUTILS_CABLES_APP`), `situations/PatientSituations.tsx` (l'outil complet dans le cadre
+  commun ; l'étape est tenue ici pour que « ‹ » ramène pensée par pensée ; en envie, `LectureMesReponses` l'ouvre en lecture et
+  signale sa fin), `outils/exerciceEnvie.ts` (`avecMesReponses` : la pastille « Mes réponses » après « Mes raisons », seulement si
+  `cartes` n'est pas vide ; la liste de base ne bouge pas).
+- Passe d'ensemble : `src/patient/passeEnsembleP19.test.ts` (aucun écran sans issue, aucun mot interdit lu dans les modules, la clé
+  exportée et effacée, l'outil ouvert pour chaque objectif). Vigilance : une pensée cochée sans réponse n'apparaît jamais dans les
+  cartes ni ne fait apparaître la pastille ; aucune balance décisionnelle (R9) ; « Tout effacer » (`espaces/MesDonnees.tsx`) nomme
+  les pensées-pièges.
