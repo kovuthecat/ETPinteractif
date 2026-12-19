@@ -10,7 +10,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OUTILS, selectionnerOutilsPertinents } from '../../content/tabac/outils';
+import { OUTILS, outilsDeConsultation, selectionnerOutilsPertinents } from '../../content/tabac/outils';
 import { CLE_FAVORIS } from '../favoris/favoris';
 import { effacerDonneesPatient } from '../lib/storage';
 import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_AVANT, QUESTION_ECHELLE } from '../envie/textes';
@@ -72,6 +72,7 @@ import NommerDabord from '../envie/NommerDabord';
 import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
 import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
+import MesPenseesPieges, { type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
 
 // Banc d'essai des clics (P18/S4 ; même principe que `RespirationGuidee.test.tsx`) : aucun navigateur
 // ici. Tant que `harnais` est nul, les crochets sont ceux de React (tous les rendus en chaîne de ce
@@ -1645,8 +1646,10 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
     expect(JOUER.interactif).toBeUndefined();
     expect(aUnDepart(JOUER)).toBe(true);
     // Les autres outils gardent la règle d'avant : un départ s'ils ont un composant au registre
-    // (« Regarder », P15/S8, et « Mes raisons », P17/S7, sont eux aussi câblés par l'app : vérifiés plus bas).
-    for (const o of OUTILS.filter((x) => x.id !== JOUER.id && x.id !== 'outil-regarder' && x.id !== 'outil-mes-raisons')) {
+    // (« Regarder », P15/S8, « Mes raisons », P17/S7, et « Mes pensées-pièges », P19/S2, sont eux aussi
+    // câblés par l'app : vérifiés plus bas).
+    const cablesAilleurs = ['outil-regarder', 'outil-mes-raisons', 'outil-pensees-pieges'];
+    for (const o of OUTILS.filter((x) => x.id !== JOUER.id && !cablesAilleurs.includes(x.id))) {
       expect(aUnDepart(o), o.id).toBe(Boolean(o.interactif));
     }
   });
@@ -1879,12 +1882,12 @@ describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () 
   const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
   const QUATRE = [VAGUE, outilPar('bouger'), outilPar('surfer'), REGARDER];
 
-  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les douze autres (« Mes raisons » compris), non', () => {
+  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les treize autres (« Mes raisons » et « Mes pensées-pièges », P19/S2, compris), non', () => {
     expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(
       [...QUATRE, RESPIRER].map((o) => o.id).sort(),
     );
     const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER);
-    expect(autres).toHaveLength(12);
+    expect(autres).toHaveLength(13);
     for (const o of autres) {
       for (const envie of [false, true]) expect(signaleSaFin(o, envie), `${o.id} envie=${envie}`).toBe(false);
     }
@@ -2335,5 +2338,139 @@ describe('« J\'ai terminé » ne compte un outil qu\'après un geste (P18/S4, T
     // Sans geste, la sortie ne compte rien (aucun geste enregistré) ; en envie, elle mène quand même à la fin d'envie.
     expect(sortirOutil({ outilId: BOUGER.id, termine: false, envie: false, avant: null }).gestes).toEqual([]);
     expect(sortirOutil({ outilId: BOUGER.id, termine: false, envie: true, avant: 6 }).etat.etape).toBe('mesure');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P19/S2 · T1 — « Mes pensées-pièges » dans le catalogue et dans Outils (décision du 2026-12-19,
+// point 4) : rangé dans « Pour la prochaine fois » juste après « Mes plans “SI… ALORS…” », câblé hors
+// envie en outil complet, « ‹ » pas à pas.
+// ---------------------------------------------------------------------------------------
+
+describe('« Mes pensées-pièges » dans Outils (P19/S2, T1)', () => {
+  const PENSEES = OUTILS.find((o) => o.id === 'outil-pensees-pieges')!;
+  const SI_ALORS = OUTILS.find((o) => o.id === 'outil-si-alors')!;
+
+  it('« Tous les outils » rendu : dans « Pour la prochaine fois », juste après « Mes plans “SI… ALORS…” »', () => {
+    const h = renderToStaticMarkup(createElement(TousLesOutils, { ouvert: true, onBasculer: rien, onOuvrir: rien }));
+    // L'écran, pas la liste de rangement : les titres du temps « Pour la prochaine fois », dans l'ordre rendu.
+    const prochaine = h.slice(h.indexOf('id="tous-prochaine-fois"'));
+    const titres = [...prochaine.matchAll(/<li><button type="button" class="_autreIdee_[0-9a-f]+"><span>([^<]+)<\/span>/g)].map(
+      (x) => decoder(x[1]),
+    );
+    expect(titres).toContain(PENSEES.titre);
+    expect(titres.indexOf(PENSEES.titre)).toBe(titres.indexOf(SI_ALORS.titre) + 1);
+    // Il n'est pas dans « Maintenant ».
+    const maintenant = h.slice(h.indexOf('id="tous-maintenant"'), h.indexOf('id="tous-prochaine-fois"'));
+    expect(decoder(maintenant)).not.toContain(PENSEES.titre);
+  });
+
+  it('sa carte a « Démarrer » ; la consultation ne le voit pas', () => {
+    expect(aUnDepart(PENSEES)).toBe(true);
+    const html = renderToStaticMarkup(
+      createElement(CarteOutil, {
+        outil: PENSEES,
+        favori: false,
+        onBasculerFavori: rien,
+        onDemarrer: rien,
+        commentOuvert: false,
+        onBasculerComment: rien,
+      }),
+    );
+    expect(html).toContain(`>${PENSEES.titre}</h2>`);
+    expect(texte(html)).toContain('Démarrer');
+    expect(html).not.toMatch(classe('preuve'));
+    expect(outilsDeConsultation(OUTILS).map((o) => o.id)).not.toContain(PENSEES.id);
+  });
+
+  it('transverse : proposé sous toute situation, en « Pour la prochaine fois »', () => {
+    for (const s of SITUATIONS) {
+      const { maintenant, prochaineFois } = rangerPourSituations(OUTILS, [s]);
+      expect(prochaineFois.map((o) => o.id), s.id).toContain(PENSEES.id);
+      expect(maintenant.map((o) => o.id), s.id).not.toContain(PENSEES.id);
+    }
+  });
+
+  it('ouvert hors envie : l\'outil complet, dans le cadre commun, avec l\'objectif et le renvoi vers un autre outil', () => {
+    const h = ecran({ outil: PENSEES.id });
+    expect(h).toMatch(classe('cadreOutil'));
+    const t = texte(h);
+    expect(t).toContain('Cochez celles que vous reconnaissez');
+    expect(t).toContain(J_AI_TERMINE);
+    // Pas d'« Autre chose ? » ni d'échelle hors envie.
+    expect(t).not.toContain(AUTRE_CHOSE);
+  });
+
+  function monterPensees(envie = false) {
+    const fermetures: string[] = [];
+    const ouverts: string[] = [];
+    const rendu = monter(PatientSituations, {
+      onBack: rien,
+      onNavigate: rien,
+      phrase: null,
+      situation: null,
+      outil: PENSEES.id,
+      onOpenOutil: (id: string) => ouverts.push(id),
+      onCloseOutil: () => fermetures.push('ferme'),
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+      onFinEnvie: rien,
+      envie,
+    });
+    const outil = () => elements(rendu()).find((e) => e.type === MesPenseesPieges)!;
+    const cadreEl = () => elements(rendu()).find((e) => e.type === CadreOutil)!;
+    const retour = () => (cadreEl().props.onRetour as () => void)();
+    return { rendu, outil, cadreEl, retour, fermetures, ouverts };
+  }
+
+  it('l\'écran de l\'outil est tenu par Mes outils : « ‹ » sur la deuxième pensée ramène à la première, puis au choix, puis sort', () => {
+    const m = monterPensees();
+    expect(m.outil(), 'l\'outil est monté dans le cadre').toBeDefined();
+    expect(m.outil().props.mode).toBe('complet');
+    // Personne n'y a encore bougé : l'outil part de son écran de départ.
+    expect(m.outil().props.etape).toBeUndefined();
+    (m.outil().props.onEtape as (e: EtapePensees) => void)({ nom: 'repondre', rang: 2 });
+    expect(m.outil().props.etape).toEqual({ nom: 'repondre', rang: 2 });
+    m.retour();
+    expect(m.outil().props.etape).toEqual({ nom: 'repondre', rang: 1 });
+    expect(m.fermetures).toEqual([]);
+    m.retour();
+    expect(m.outil().props.etape).toEqual({ nom: 'choisir' });
+    expect(m.fermetures).toEqual([]);
+    m.retour();
+    expect(m.fermetures).toEqual(['ferme']);
+  });
+
+  it('« ‹ » sur l\'écran de départ (aucun pas fait) sort de l\'outil', () => {
+    const m = monterPensees();
+    m.retour();
+    expect(m.fermetures).toEqual(['ferme']);
+  });
+
+  it('un renvoi d\'une réponse ouvre l\'outil par Mes outils (il s\'empile, comme les gestes des 4D)', () => {
+    const m = monterPensees();
+    (m.outil().props.onOuvrirOutil as (id: string) => void)('outil-respiration');
+    expect(m.ouverts).toEqual(['outil-respiration']);
+  });
+
+  it('hors envie, « J\'ai terminé » sans geste ne compte pas : pas d\'exemption, pas de fin signalée', () => {
+    expect(EXEMPTES_GESTE).not.toContain(PENSEES.id);
+    expect(signaleSaFin(PENSEES, false)).toBe(false);
+    const m = monterPensees();
+    expect(m.cadreEl().props.finAtteinte).toBe(false);
+    const sorties: string[] = [];
+    const cadreSeul = monter(CadreOutil, {
+      outil: PENSEES,
+      favori: false,
+      onBasculerFavori: rien,
+      onRetour: rien,
+      onTerminer: () => sorties.push('compte'),
+      onFermer: () => sorties.push('ferme'),
+      finAtteinte: false,
+      zoneFavoris: null,
+      children: createElement('p', null, 'Contenu'),
+    });
+    boutonNomme(cadreSeul(), J_AI_TERMINE).props.onClick?.();
+    expect(sorties).toEqual(['ferme']);
   });
 });

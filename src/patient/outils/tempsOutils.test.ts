@@ -1,5 +1,6 @@
 /**
- * Le rangement des dix-sept outils en deux temps (P16/S5, T1 ; « Mes raisons » ajouté par P17/S7). Le
+ * Le rangement des dix-huit outils en deux temps (P16/S5, T1 ; « Mes raisons » ajouté par P17/S7,
+ * « Mes pensées-pièges » par P19/S2). Le
  * test parcourt `OUTILS` — jamais une liste recopiée — pour qu'un outil ajouté sans être rangé le fasse
  * échouer.
  */
@@ -37,11 +38,13 @@ describe('le rangement des outils en deux temps', () => {
     expect(OUTILS_RANGES).toHaveLength(OUTILS.length);
   });
 
-  it('dix « Maintenant » (« Mes raisons » compris, P17) et sept « Pour la prochaine fois » (« Occuper les mains » y passe, P18/S3)', () => {
+  // P19/S2 : « Mes pensées-pièges » fait passer « Pour la prochaine fois » de sept à huit.
+  it('dix « Maintenant » (« Mes raisons » compris, P17) et huit « Pour la prochaine fois » (« Occuper les mains » y passe, P18/S3 ; « Mes pensées-pièges » y entre, P19/S2)', () => {
     const { maintenant, prochaineFois } = rangerEnDeuxTemps(OUTILS);
     expect(maintenant).toHaveLength(10);
     expect(tempsDe('outil-mes-raisons')).toBe('maintenant');
-    expect(prochaineFois).toHaveLength(7);
+    expect(prochaineFois).toHaveLength(8);
+    expect(tempsDe('outil-pensees-pieges')).toBe('prochaine-fois');
     expect(tempsDe('outil-mains-bouche')).toBe('prochaine-fois');
     expect(maintenant.length + prochaineFois.length).toBe(OUTILS.length);
     for (const o of maintenant) expect(tempsDe(o.id), o.id).toBe('maintenant');
@@ -60,11 +63,22 @@ describe('le rangement des outils en deux temps', () => {
     ]);
     expect([...MAINTENANT_SANS_LANCEMENT].sort()).toEqual(['outil-anti-ennui', 'outil-refus', 'outil-substituts']);
     expect([...POUR_LA_PROCHAINE_FOIS].sort()).toEqual(
-      ['outil-si-alors', 'outil-place-nette', 'outil-routine', 'outil-mains-bouche', 'outil-journal', 'outil-recompense', 'outil-faux-pas'].sort(),
+      [
+        'outil-si-alors',
+        'outil-pensees-pieges',
+        'outil-place-nette',
+        'outil-routine',
+        'outil-mains-bouche',
+        'outil-journal',
+        'outil-recompense',
+        'outil-faux-pas',
+      ].sort(),
     );
+    // « Mes pensées-pièges » se fait à froid : jamais lancé d'office (P19/S2).
+    expect(lanceDoffice('outil-pensees-pieges')).toBe(false);
   });
 
-  it('sept outils sont lancés d\'office, les trois autres de « Maintenant » et les sept de la prochaine fois, non', () => {
+  it('sept outils sont lancés d\'office, les trois autres de « Maintenant » et les huit de la prochaine fois, non', () => {
     const lances = OUTILS.filter((o) => lanceDoffice(o.id)).map((o) => o.id);
     expect(lances).toHaveLength(7);
     expect(lanceDoffice('outil-mains-bouche')).toBe(false);

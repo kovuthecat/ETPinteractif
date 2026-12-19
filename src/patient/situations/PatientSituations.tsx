@@ -43,6 +43,7 @@ import { useReponses } from '../tests/useReponses';
 import Jouer from '../jouer/Jouer';
 import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
+import MesPenseesPieges, { etapePrecedente, type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
@@ -146,6 +147,9 @@ export function signaleSaFin(outil: Outil, envie: boolean): boolean {
 
 /** L'outil « Mes raisons » (P17/S7) : la carte de Mes motivations, en outil à part. */
 export const OUTIL_MES_RAISONS = 'outil-mes-raisons';
+
+/** L'outil « Mes pensées-pièges » (P19/S2) : complet hors envie, « Mes réponses » en lecture pendant une envie. */
+export const OUTIL_PENSEES_PIEGES = 'outil-pensees-pieges';
 
 // à revalider (Thibault) : la phrase sous « Je dépasse mes craintes », à la racine de Mes outils
 // (mots de la maquette P17/S4, planche 6).
@@ -583,6 +587,11 @@ export default function PatientSituations({
   // « Regarder » (P15/S8) : l'animation ouverte, ou `null` pour l'écran de choix — même raison, même
   // durée de vie que `jeuJouer` (L3-regarder, Forme arrêtée, planche 1).
   const [animRegarder, setAnimRegarder] = useState<string | null>(null);
+  // « Mes pensées-pièges » (P19/S2) : l'écran de l'outil (choisir, répondre à la pensée n, cartes), ou
+  // `null` tant que personne n'y a bougé (l'outil part alors de son écran de départ). Tenu ici, comme
+  // `jeuJouer` : le « ‹ » de la barre ramène à l'écran précédent (`etapePrecedente`) avant de sortir.
+  // En mémoire le temps de l'outil, jamais enregistré.
+  const [etapePensees, setEtapePensees] = useState<EtapePensees | null>(null);
   // Fin de l'exercice atteinte (P16/S2) : l'identifiant de l'outil dont l'exercice a signalé sa fin,
   // ou `null`. Vaut pour cet outil seul : un autre outil ouvert repart de la pastille. État d'écran,
   // jamais enregistré.
@@ -594,6 +603,7 @@ export default function PatientSituations({
       setNomme(null);
       setJeuJouer(null);
       setAnimRegarder(null);
+      setEtapePensees(null);
       setFinPour(null);
     }
   }, [activeOutilId]);
@@ -802,6 +812,9 @@ export default function PatientSituations({
       setNomme(null);
       setJeuJouer(null);
       setAnimRegarder(null);
+      // Seulement en quittant l'outil lui-même : un outil ouvert depuis une de ses réponses (Respirer, la
+      // tirelire) s'empile dessus, et « ‹ » doit ramener à l'écran de réponse laissé.
+      if (activeOutil.id === OUTIL_PENSEES_PIEGES) setEtapePensees(null);
       setFinPour(null);
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: ecranCourant } : null);
@@ -813,11 +826,15 @@ export default function PatientSituations({
     /**
      * « ‹ Retour » de la barre : sort sans compter ; dans « Jouer », un jeu ouvert ramène d'abord à
      * l'écran de choix, sans rien compter non plus (Forme arrêtée, planche 1) — de même, dans
-     * « Regarder », une animation ouverte (L3-regarder, Forme arrêtée, planche 1).
+     * « Regarder », une animation ouverte (L3-regarder, Forme arrêtée, planche 1). Dans « Mes
+     * pensées-pièges » (P19/S2), l'écran précédent de l'outil (deuxième pensée → première → choisir),
+     * puis la sortie.
      */
     const retour = () => {
+      const pensees = activeOutil?.id === OUTIL_PENSEES_PIEGES && etapePensees ? etapePrecedente(etapePensees) : null;
       if (activeOutil?.id === 'outil-jouer' && destinationRetour(jeuJouer) === 'choix') setJeuJouer(null);
       else if (activeOutil?.id === 'outil-regarder' && animRegarder !== null) setAnimRegarder(null);
+      else if (pensees) setEtapePensees(pensees);
       else sortir(false);
     };
 
@@ -837,6 +854,7 @@ export default function PatientSituations({
       setNomme(null);
       setJeuJouer(null);
       setAnimRegarder(null);
+      setEtapePensees(null);
       setFinPour(null);
     };
     const autres = envie ? autresExercices(activeOutilId ?? '', favoris, OUTILS) : [];
@@ -995,6 +1013,24 @@ export default function PatientSituations({
     // comme pendant une envie (lancé d'office s'il est en favori) : la carte, puis le cadre commun.
     if (activeOutil && activeOutil.id === OUTIL_MES_RAISONS) {
       return cadreOutil(activeOutil, <OutilMesRaisons onNoter={onOpenMotivations} />);
+    }
+
+    // « Mes pensées-pièges » (P19/S2) : réservé à l'app, absent du registre partagé — câblé ici, sur le
+    // patron de « Mes raisons » (cadre commun). Hors envie, l'outil complet, à froid : l'écran est tenu
+    // ici (`etapePensees`) pour que le « ‹ » ramène à l'écran précédent ; ses renvois (Respirer, la
+    // tirelire) s'empilent dessus, comme les gestes des 4D. « J'ai terminé » n'y compte qu'après un geste
+    // (pas d'entrée à `EXEMPTES_GESTE`).
+    if (activeOutil && activeOutil.id === OUTIL_PENSEES_PIEGES) {
+      return cadreOutil(
+        activeOutil,
+        <MesPenseesPieges
+          mode="complet"
+          objectif={objectif.objectif}
+          onOuvrirOutil={ouvrirOutil}
+          etape={etapePensees ?? undefined}
+          onEtape={setEtapePensees}
+        />,
+      );
     }
 
     // « Bouger » : le minuteur partagé, câblé ici (et non par le registre) pour lui passer `onFin`.

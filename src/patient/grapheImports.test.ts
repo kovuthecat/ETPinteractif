@@ -95,6 +95,14 @@ describe('graphe d\'imports du bundle patient', () => {
     expect(tous.has('/src/components/TitrationPatch.tsx')).toBe(true);
   });
 
+  it('« Mes pensées-pièges » est branché dans le bundle patient (P19/S2), sans rien atteindre de src/features/', () => {
+    const tous = atteints(ENTREE);
+    expect(tous.has('/src/patient/pensees/MesPenseesPieges.tsx')).toBe(true);
+    // Depuis le module seul, aucun fichier de src/features/ : le branchement n'allonge pas la liste figée.
+    const depuisOutil = [...atteints('/src/patient/pensees/MesPenseesPieges.tsx')];
+    expect(depuisOutil.filter((f) => f.startsWith('/src/features/') && f !== '/src/features/types.ts')).toEqual([]);
+  });
+
   it("aucun fichier de src/features/ hors de la liste figée n'est atteint (la liste ne grandit pas)", () => {
     const features = [...atteints(ENTREE)].filter((f) => f.startsWith('/src/features/'));
     const nouveaux = features.filter((f) => !FEATURES_ATTEINTES_ATTENDUES.includes(f)).sort();

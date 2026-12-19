@@ -4,6 +4,7 @@
  * ailleurs (`exclusionConsultation.test.tsx`, côté boîte à outils et livret).
  */
 import { describe, expect, it } from 'vitest';
+import { controlerTextes } from './controleTextes';
 import { OUTILS, outilsDeConsultation, selectionnerOutilsPertinents, type Outil } from './outils';
 import { SITUATIONS } from './situations';
 
@@ -45,8 +46,10 @@ describe('outilsDeConsultation', () => {
 });
 
 describe('état des données réelles', () => {
-  it('OUTILS contient exactement trois outils réservés à l\'app : « Jouer » (P13/S6), « Regarder » (P15/S8) et « Mes raisons » (P17/S7)', () => {
-    const reserves = ['outil-jouer', 'outil-regarder', 'outil-mes-raisons'];
+  // P19/S2 : « Mes pensées-pièges » s'ajoute ; dans l'ordre de OUTILS, il vient en premier (rangé juste
+  // après « Mes plans “SI… ALORS…” », bien avant les trois autres, rangés en fin de catalogue).
+  it('OUTILS contient exactement quatre outils réservés à l\'app : « Mes pensées-pièges » (P19/S2), « Jouer » (P13/S6), « Regarder » (P15/S8) et « Mes raisons » (P17/S7)', () => {
+    const reserves = ['outil-pensees-pieges', 'outil-jouer', 'outil-regarder', 'outil-mes-raisons'];
     expect(OUTILS.filter((o) => o.reserveApp).map((o) => o.id)).toEqual(reserves);
     // La consultation lit tous les autres, dans leur ordre ; la fiche imprimée part de cette liste.
     expect(outilsDeConsultation(OUTILS).map((o) => o.id)).toEqual(
@@ -54,7 +57,7 @@ describe('état des données réelles', () => {
     );
   });
 
-  it.each(['outil-jouer', 'outil-regarder', 'outil-mes-raisons'])(
+  it.each(['outil-pensees-pieges', 'outil-jouer', 'outil-regarder', 'outil-mes-raisons'])(
     'tout outil partagé porte un niveau de preuve ; %s n\'en porte aucun (arbitrage n° 1, d)',
     (id) => {
       for (const outil of OUTILS.filter((o) => !o.reserveApp)) {
@@ -76,6 +79,52 @@ describe('état des données réelles', () => {
       expect(reserve.interactif).toBeUndefined();
     },
   );
+
+  describe('« Mes pensées-pièges » (P19/S2)', () => {
+    const pensees = OUTILS.find((o) => o.id === 'outil-pensees-pieges')!;
+
+    it('juste après « Mes plans “SI… ALORS…” » dans OUTILS : l\'écran « Pour la prochaine fois » suit cet ordre', () => {
+      const ids = OUTILS.map((o) => o.id);
+      expect(ids.indexOf('outil-pensees-pieges')).toBe(ids.indexOf('outil-si-alors') + 1);
+    });
+
+    it('transverse, sans situation, ni `interactif`, avec les piliers de son voisin « SI… ALORS… »', () => {
+      const siAlors = OUTILS.find((o) => o.id === 'outil-si-alors')!;
+      expect(pensees.reserveApp).toBe(true);
+      expect(pensees.transverse).toBe(true);
+      expect(pensees.situations).toEqual([]);
+      expect(pensees.interactif).toBeUndefined();
+      expect(pensees.piliers).toEqual(siAlors.piliers);
+    });
+
+    it('titre et accroche du doc (docs/patient/pensees-pieges.md, « Titre et accroche »)', () => {
+      expect(pensees.titre).toBe('Mes pensées-pièges');
+      expect(pensees.accroche).toBe('Préparer à froid une réponse aux pensées qui poussent à fumer.');
+    });
+
+    it('ses textes passent `controlerTextes`, R9 et les mots bannis de l\'outil, sans aucun chiffre', () => {
+      const textes = [pensees.titre, pensees.accroche, pensees.principe, pensees.proposition, pensees.consigneFiche];
+      expect(controlerTextes(textes)).toEqual([]);
+      const bannis = [
+        /m['’]apporte/i,
+        /avantages?/i,
+        /inconvénients?/i,
+        /\bfaux\b/i,
+        /illusion/i,
+        /excus/i,
+        /chass(?:ez|er)/i,
+        /oubli(?:ez|er)/i,
+        /rechut/i,
+        /[ée]chec/i,
+        /\d/,
+      ];
+      for (const t of textes) for (const motif of bannis) expect(motif.test(t), `${motif} : ${t}`).toBe(false);
+    });
+
+    it('la consultation ne le voit pas', () => {
+      expect(outilsDeConsultation(OUTILS).map((o) => o.id)).not.toContain('outil-pensees-pieges');
+    });
+  });
 });
 
 describe('selectionnerOutilsPertinents ne filtre pas les outils réservés', () => {

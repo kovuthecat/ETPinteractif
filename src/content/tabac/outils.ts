@@ -112,6 +112,27 @@ export const OUTILS: Outil[] = [
     consigneFiche: "J'écris 3 à 5 plans “SI… ALORS…” et je les relis chaque matin.",
     interactif: 'si-alors',
   },
+  // P19/S2 — « Mes pensées-pièges » (docs/decisions/2026-12-19-app-patient-pensees-pieges.md, points 4
+  // et 5). Réservé à l'app (la consultation le filtre par `outilsDeConsultation`), sans niveau de preuve
+  // ni `interactif` : l'app le câble elle-même (src/patient/pensees/). Placé ICI, juste après « Mes plans
+  // “SI… ALORS…” », parce que « Pour la prochaine fois » suit l'ordre de `OUTILS` (`rangerEnDeuxTemps`).
+  // Titre et accroche : docs/patient/pensees-pieges.md, « Titre et accroche », mot pour mot.
+  {
+    id: 'outil-pensees-pieges',
+    titre: 'Mes pensées-pièges',
+    accroche: 'Préparer à froid une réponse aux pensées qui poussent à fumer.',
+    situations: [],
+    transverse: true,
+    reserveApp: true,
+    piliers: ['psychologique', 'comportementale'], // ceux de « Mes plans SI… ALORS… », son voisin
+    // à revalider (Thibault) : principe, proposition et consigne, repris de phrases de l'introduction
+    // du doc (« Introduction »), que le doc ne donne pas pour ces champs.
+    principe:
+      "Ces pensées sont normales. Le but n'est pas de les faire disparaître, mais de préparer une réponse à vous dire la prochaine fois qu'elles arrivent.",
+    proposition:
+      'Cochez les pensées que vous reconnaissez, deux ou trois au plus, puis choisissez ou écrivez une réponse à chacune.',
+    consigneFiche: 'Je prépare à froid une réponse aux pensées qui poussent à fumer.',
+  },
   {
     id: 'outil-bouger',
     titre: 'Bouger 10 minutes',

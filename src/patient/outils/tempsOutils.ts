@@ -1,5 +1,5 @@
 /**
- * Le rangement des dix-sept outils en deux temps (P16/S5, T1 ; réponse (a) de Thibault, 2026-12-15,
+ * Le rangement des dix-huit outils en deux temps (P16/S5, T1 ; réponse (a) de Thibault, 2026-12-15,
  * `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`) : ce qui aide MAINTENANT, en pleine
  * envie, et ce qui prépare LA PROCHAINE FOIS. Le rangement est une décision de contenu, donnée par
  * identifiant : il vit ici, sous `src/patient/`, jamais dans `src/content/tabac/` (partagé avec la
@@ -13,9 +13,11 @@
  *   en tête de « Autre chose ? » quand Respirer est lancé ;
  * - trois outils « Maintenant » jamais lancés d'office (un favori parmi eux n'est pas lancé : il
  *   demande un choix ou une lecture) ;
- * - sept outils « Pour la prochaine fois » — « Occuper les mains et la bouche » y est passé (P18/S3,
+ * - huit outils « Pour la prochaine fois » — « Occuper les mains et la bouche » y est passé (P18/S3,
  *   planche 8 : c'est une liste de ce qu'on garde sur soi ; il n'est plus lancé d'office ni proposé
- *   dans « Autre chose ? »).
+ *   dans « Autre chose ? ») ; « Mes pensées-pièges » (P19/S2) y entre juste après « Mes plans “SI…
+ *   ALORS…” » (il se fait à froid ; jamais lancé d'office). À l'écran, l'ordre est celui de `OUTILS`
+ *   (`rangerEnDeuxTemps`) : c'est sa place dans le catalogue qui le met là.
  *
  * Un identifiant que ces listes ne connaissent pas (un outil d'une version future) va dans « Pour la
  * prochaine fois » et n'est jamais lancé d'office : dans le doute, rien ne se lance à la place de la
@@ -49,9 +51,10 @@ export const MAINTENANT_SANS_LANCEMENT: readonly string[] = [
   'outil-substituts',
 ];
 
-/** Pour la prochaine fois : sept. */
+/** Pour la prochaine fois : huit. */
 export const POUR_LA_PROCHAINE_FOIS: readonly string[] = [
   'outil-si-alors',
+  'outil-pensees-pieges',
   'outil-place-nette',
   'outil-routine',
   'outil-mains-bouche',
@@ -60,7 +63,7 @@ export const POUR_LA_PROCHAINE_FOIS: readonly string[] = [
   'outil-faux-pas',
 ];
 
-/** Les dix-sept identifiants rangés : un outil de `OUTILS` absent d'ici n'a pas été rangé (le test le voit). */
+/** Les dix-huit identifiants rangés : un outil de `OUTILS` absent d'ici n'a pas été rangé (le test le voit). */
 export const OUTILS_RANGES: readonly string[] = [
   ...LANCES_D_OFFICE,
   ...MAINTENANT_SANS_LANCEMENT,
