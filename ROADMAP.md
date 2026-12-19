@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Dernière mise à jour : 2026-12-19 — `nouveau-plan P20`
+Dernière mise à jour : 2026-12-19 — `clôture P20`
 
 ## Vision
 
@@ -48,7 +48,7 @@ illustre ses explications module par module. Multi-thèmes à terme ; premier th
 
 Jalon et ordre des lots : `PROJECT_BRIEF.md` (« Roadmap / jalons ») et les décisions qu'il cite.
 
-- [ ] Illustrations validées le 2026-12-19 intégrées dans l'app patient — planifié → P20
+- [x] Illustrations validées le 2026-12-19 intégrées dans l'app patient — livré P20 (2026-12-19)
 
 ## Critères avant ajout de feature
 
