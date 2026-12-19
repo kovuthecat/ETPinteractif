@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 394" role="img" class="x-tabac-substitut-gomme-a">
+<title>Gomme : la mâcher lentement quelques fois, puis la garder contre la joue, et recommencer</title>
+<style>
+.x-tabac-substitut-gomme-t{fill:none;stroke:#3b2a1f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.x-tabac-substitut-gomme-v{fill:none;stroke:#8a9a5e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs>
+  <clipPath id="x-tabac-substitut-gomme-c1"><circle cx="239" cy="191" r="123"/></clipPath>
+  <clipPath id="x-tabac-substitut-gomme-c2"><circle cx="631" cy="193" r="125"/></clipPath>
+</defs>
+
+<!-- 1. Mâcher lentement, cinq ou six fois -->
+<g id="x-tabac-substitut-gomme-p1">
+  <path class="x-tabac-substitut-gomme-v" d="M154 281A124 124 0 1 1 324 281"/>
+  <g clip-path="url(#x-tabac-substitut-gomme-c1)">
+    <!-- visage de profil -->
+    <path class="x-tabac-substitut-gomme-t" d="M226 66C236 82 246 98 250 112C254 120 258 126 256 130C254 134 246 136 240 138C236 140 235 146 237 152C238 156 236 160 232 163"/>
+    <path class="x-tabac-substitut-gomme-t" d="M233 191C237 195 237 199 233 203C226 208 222 214 221 222C220 230 220 238 214 245C206 250 194 249 180 249C172 260 164 272 156 290"/>
+    <path class="x-tabac-substitut-gomme-t" d="M240 128C243 125 247 125 250 128" stroke-width="2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M225 104C228 101 233 101 236 104C233 106 228 106 225 104Z" stroke-width="2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M222 94C227 91 234 91 239 94" stroke-width="2"/>
+    <!-- le mouvement de la mâchoire -->
+    <g class="x-tabac-substitut-gomme-son">
+      <path class="x-tabac-substitut-gomme-v" d="M180 190C186 196 188 204 186 212"/>
+      <path class="x-tabac-substitut-gomme-v" d="M171 197C177 205 178 214 174 222"/>
+    </g>
+    <!-- la main tient la gomme entre pouce et index -->
+    <g class="x-tabac-substitut-gomme-main">
+      <path fill="#fbf5ec" d="M236 175C252 174 268 176 282 181C296 186 306 196 311 210C316 226 316 252 314 292L264 292C262 280 258 268 252 256C242 236 232 214 224 197C220 197 221 191 226 190C228 188 230 186 234 184C229 183 230 176 236 175Z"/>
+      <g transform="rotate(30 229 187)">
+        <rect x="216" y="178.5" width="26" height="17" rx="6" fill="#cfd4a8" stroke="#7e8c50" stroke-width="2"/>
+      </g>
+      <path class="x-tabac-substitut-gomme-t" d="M240 181C252 182 266 182 280 186C296 191 306 198 311 210C316 226 316 252 314 292"/>
+      <path class="x-tabac-substitut-gomme-t" d="M240 175C252 174 268 176 282 181"/>
+      <path class="x-tabac-substitut-gomme-t" d="M240 175C235 175 233 180 236 183C238 184 240 184 242 184C254 186 266 189 278 193"/>
+      <path class="x-tabac-substitut-gomme-t" d="M278 193C288 195 293 201 290 207C288 211 281 211 273 208"/>
+      <path class="x-tabac-substitut-gomme-t" d="M288 209C296 212 299 219 295 225C291 229 283 227 277 223"/>
+      <path class="x-tabac-substitut-gomme-t" d="M292 226C298 230 298 238 293 241C289 243 283 241 279 237"/>
+      <path class="x-tabac-substitut-gomme-t" d="M224 191C219 192 218 198 222 199C230 214 240 234 250 254C257 267 261 280 264 294"/>
+      <path class="x-tabac-substitut-gomme-t" d="M224 191C236 195 250 202 262 210C268 214 272 216 276 218"/>
+      <path class="x-tabac-substitut-gomme-t" d="M240 176.5C244 176 246 177.5 246 180" stroke-width="1.6"/>
+    </g>
+  </g>
+  <!-- pastille « 1 » -->
+  <circle cx="149" cy="98" r="22" fill="#7a8a4c"/>
+  <path d="M144 89l7-4v26M143 111h15" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- l'horloge : environ deux minutes -->
+  <g id="x-tabac-substitut-gomme-horloge">
+    <circle cx="351" cy="183" r="45" fill="#f3ecdf" stroke="#cbbf9f" stroke-width="2"/>
+    <circle cx="351" cy="183" r="33" fill="#fbf6ee" stroke="#3b2a1f" stroke-width="2.6"/>
+    <path class="x-tabac-substitut-gomme-quart" d="M351 183V150A33 33 0 0 1 379.6 166.5Z" fill="#b8c290"/>
+    <path d="M351 154v6M351 206v6M322 183h6M374 183h6M365.5 158l-2 4M336.5 158l2 4M365.5 208l-2-4M336.5 208l2-4" stroke="#3b2a1f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M351 183v-22M351 183h15" fill="none" stroke="#3b2a1f" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="351" cy="183" r="3" fill="#3b2a1f"/>
+  </g>
+  <!-- cinq mâchements, puis pause -->
+  <g stroke="#7e8c50" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M166 313h6M194 313h6M223 313h6M251 313h6" stroke-dasharray="2 4"/>
+    <path d="M142 304c-4 5-4 13 0 18M135 300c-6 7-6 19 0 26M281 304c4 5 4 13 0 18M288 300c6 7 6 19 0 26"/>
+  </g>
+  <g fill="#b6c086" stroke="#7e8c50" stroke-width="1.8">
+    <circle class="x-tabac-substitut-gomme-d1" cx="155" cy="313" r="8.5"/>
+    <circle class="x-tabac-substitut-gomme-d2" cx="183" cy="313" r="8.5"/>
+    <circle class="x-tabac-substitut-gomme-d3" cx="212" cy="313" r="8.5"/>
+    <circle class="x-tabac-substitut-gomme-d4" cx="240" cy="313" r="8.5"/>
+    <circle class="x-tabac-substitut-gomme-d5" cx="267" cy="313" r="8.5"/>
+  </g>
+  <g fill="#8b8a78"><circle cx="304" cy="313" r="2.3"/><circle cx="317" cy="313" r="2.3"/><circle cx="330" cy="313" r="2.3"/></g>
+  <circle cx="361" cy="313" r="15" fill="#f3f1ea" stroke="#5f87a6" stroke-width="2.4"/>
+  <path d="M356.5 306v14M365.5 306v14" stroke="#5f87a6" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+
+<path class="x-tabac-substitut-gomme-v x-tabac-substitut-gomme-fl" d="M430 193h44m-10-8 10 8-10 8" stroke-width="2.8"/>
+
+<!-- 2. Garder la gomme contre la joue, sans mâcher -->
+<g id="x-tabac-substitut-gomme-p2">
+  <circle cx="631" cy="193" r="126" fill="#f6efe3"/>
+  <g clip-path="url(#x-tabac-substitut-gomme-c2)">
+    <path class="x-tabac-substitut-gomme-t" d="M666 62C676 80 690 102 699 120C704 128 707 136 704 142C700 148 692 150 686 152C681 154 680 160 681 166C683 172 686 178 684 184C682 190 680 194 680 197C682 200 684 205 682 210C680 216 674 220 673 228C672 240 674 252 668 262C656 270 630 270 606 264C596 262 588 258 578 254"/>
+    <path class="x-tabac-substitut-gomme-t" d="M652 197h28"/>
+    <path class="x-tabac-substitut-gomme-t" d="M596 264C588 278 580 292 574 312"/>
+    <path class="x-tabac-substitut-gomme-t" d="M672 147C676 143 682 142 687 145" stroke-width="2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M664 110C668 106 676 106 680 110C676 113 668 113 664 110Z" stroke-width="2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M659 98C665 94 673 94 680 97" stroke-width="2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M590 134C580 134 575 148 578 160C581 170 589 174 596 169" stroke-width="2.2"/>
+    <path class="x-tabac-substitut-gomme-t" d="M586 146C584 150 585 156 589 158" stroke-width="1.8"/>
+  </g>
+  <circle cx="631" cy="193" r="126" fill="none" stroke="#8a9a5e" stroke-width="2.6"/>
+  <circle class="x-tabac-substitut-gomme-joue" cx="622" cy="199" r="31" fill="none" stroke="#aaa58a" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <g class="x-tabac-substitut-gomme-g2">
+    <g transform="rotate(20 620 200)">
+      <rect x="601" y="187" width="38" height="26" rx="9" fill="#cfd4a8" stroke="#7e8c50" stroke-width="2.2"/>
+      <path d="M609 194h14" stroke="#eef0da" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <circle cx="536" cy="98" r="22" fill="#7a8a4c"/>
+  <path d="M528 91c2-5 13-6 15 1 2 6-5 10-15 19h16" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="x-tabac-substitut-gomme-pause">
+    <circle cx="734" cy="281" r="35" fill="#f6efe3" stroke="#8a9a5e" stroke-width="2.6"/>
+    <rect x="722" y="265" width="8" height="33" rx="4" fill="#7a8a4c"/>
+    <rect x="739" y="265" width="8" height="33" rx="4" fill="#7a8a4c"/>
+  </g>
+</g>
+
+<style>
+/* 10 s : la main amène la gomme, cinq mâchements (points + mâchoire), l'horloge, puis la gomme passe dans la joue et se « parque ». Base = image complète. */
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-main{animation:x-tabac-substitut-gomme-k-main 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-son{animation:x-tabac-substitut-gomme-k-son 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-d1{animation:x-tabac-substitut-gomme-k-d1 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-d2{animation:x-tabac-substitut-gomme-k-d2 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-d3{animation:x-tabac-substitut-gomme-k-d3 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-d4{animation:x-tabac-substitut-gomme-k-d4 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-d5{animation:x-tabac-substitut-gomme-k-d5 10s infinite}
+.x-tabac-substitut-gomme-a #x-tabac-substitut-gomme-horloge{animation:x-tabac-substitut-gomme-k-hor 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-fl{animation:x-tabac-substitut-gomme-k-fl 10s infinite}
+.x-tabac-substitut-gomme-a #x-tabac-substitut-gomme-p2{animation:x-tabac-substitut-gomme-k-p2 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-g2{animation:x-tabac-substitut-gomme-k-g2 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-joue{animation:x-tabac-substitut-gomme-k-joue 10s infinite}
+.x-tabac-substitut-gomme-a .x-tabac-substitut-gomme-pause{animation:x-tabac-substitut-gomme-k-pause 10s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes x-tabac-substitut-gomme-k-main{0%{transform:translate(30px,20px);opacity:0}6%{opacity:1}12%,100%{transform:none;opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-son{0%,14%{opacity:0}16%{opacity:1}18%{opacity:0}22%{opacity:1}24%{opacity:0}28%{opacity:1}30%{opacity:0}34%{opacity:1}36%{opacity:0}40%{opacity:1}42%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-d1{0%,15%{opacity:.2}16%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-d2{0%,21%{opacity:.2}22%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-d3{0%,27%{opacity:.2}28%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-d4{0%,33%{opacity:.2}34%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-d5{0%,39%{opacity:.2}40%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-hor{0%,42%{opacity:.25}46%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-fl{0%,48%{opacity:0}52%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-p2{0%,50%{opacity:0}55%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-g2{0%,56%{transform:translate(48px,-2px)}68%,100%{transform:none}}
+@keyframes x-tabac-substitut-gomme-k-joue{0%,66%{opacity:0}72%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-k-pause{0%,74%{opacity:0;transform:scale(.4)}79%{opacity:1;transform:scale(1.1)}82%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-gomme-a,.x-tabac-substitut-gomme-a *{animation:none!important}}
+</style>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" class="x-tabac-substitut-vapoteuse-a">
+<title>Vapoteuse : des bouffées lentes et longues, étalées sur quelques minutes</title>
+<style>
+.x-tabac-substitut-vapoteuse-t{fill:none;stroke:#3b2a1f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.x-tabac-substitut-vapoteuse-fin{fill:none;stroke:#3b2a1f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<!-- la vapeur : deux volutes, puis le nuage -->
+<g class="x-tabac-substitut-vapoteuse-vapeur">
+  <path class="x-tabac-substitut-vapoteuse-v1 x-tabac-substitut-vapoteuse-fin" d="M432 268C450 252 470 244 500 242C520 240 536 234 542 220" stroke-dasharray="150"/>
+  <path class="x-tabac-substitut-vapoteuse-v2 x-tabac-substitut-vapoteuse-fin" d="M442 282C462 270 482 274 502 277C524 280 544 272 558 258" stroke-dasharray="150"/>
+  <g class="x-tabac-substitut-vapoteuse-nuage">
+    <path d="M524 232C502 232 494 204 514 194C508 168 534 154 552 164C560 138 596 132 610 152C630 140 662 152 658 178C678 188 672 218 650 222C652 244 622 254 606 238C594 254 564 254 556 238C544 248 526 246 524 232Z" fill="#fbf8f2" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M548 182c8-6 18-6 24 0M606 170c8-4 16-2 20 4" fill="none" stroke="#d9d0c0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- la main et la vapoteuse -->
+<g id="x-tabac-substitut-vapoteuse-main">
+  <!-- paume derrière la vapoteuse -->
+  <path fill="#faf3e8" d="M226 470C246 446 276 424 306 414L362 418L306 640L345 650L410 620C380 660 330 700 270 730L150 690C170 660 186 630 190 600C196 560 206 510 226 470Z"/>
+  <!-- la vapoteuse, inclinée de 14° -->
+  <g transform="translate(375 465) rotate(14)">
+    <rect x="-25" y="-58" width="50" height="243" rx="9" fill="#a9b7c6" stroke="#3b2a1f" stroke-width="4"/>
+    <path d="M-14-46V170" stroke="#c9d3de" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-25 168H25" stroke="#3b2a1f" stroke-width="3"/>
+    <circle class="x-tabac-substitut-vapoteuse-bouton" cx="0" cy="-6" r="11" fill="#eef2f5" stroke="#3b2a1f" stroke-width="3.4"/>
+    <rect x="-21" y="-72" width="42" height="15" rx="4" fill="#c9c0ae" stroke="#3b2a1f" stroke-width="3.4"/>
+    <rect x="-17" y="-140" width="34" height="68" rx="3" fill="#efe9de" stroke="#3b2a1f" stroke-width="3.4"/>
+    <rect x="-14" y="-108" width="28" height="34" fill="#d8c79c" opacity=".8"/>
+    <path d="M-5-138V-74M5-138V-74" stroke="#3b2a1f" stroke-width="2.4"/>
+    <rect x="-20" y="-160" width="40" height="22" rx="5" fill="#c9c0ae" stroke="#3b2a1f" stroke-width="3.4"/>
+    <path d="M-10-160V-178C-10-184 10-184 10-178V-160Z" fill="#a89c86" stroke="#3b2a1f" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+  <!-- les doigts, devant -->
+  <g fill="#faf3e8">
+    <path d="M394 433C420 420 452 422 460 436C466 450 452 460 430 461L392 464Z"/>
+    <path d="M386 472C414 466 446 470 452 484C456 498 440 507 420 508L380 512Z"/>
+    <path d="M374 521C404 518 438 522 444 536C448 552 430 560 410 560L370 564Z"/>
+    <path d="M362 573C390 572 418 578 420 592C421 606 404 612 388 613L356 616Z"/>
+  </g>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M396 432C420 420 452 422 460 436C466 450 452 460 430 461C420 462 410 463 402 465"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M388 471C414 466 446 470 452 484C456 498 440 507 420 508C410 509 400 510 392 512"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M376 520C404 518 438 522 444 536C448 552 430 560 410 560C400 561 392 562 384 564"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M364 572C390 572 418 578 420 592C421 606 404 612 388 613"/>
+  <path class="x-tabac-substitut-vapoteuse-fin" d="M450 440c3 3 4 8 2 12M444 488c3 3 4 8 2 12M436 540c3 3 4 8 2 12"/>
+  <!-- le pouce et le contour de la main -->
+  <path fill="#faf3e8" d="M226 470C246 446 276 424 306 414C322 408 336 410 338 420C340 428 334 434 324 438C310 444 296 452 288 462Z"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M226 470C246 446 276 424 306 414C322 408 336 410 338 420C340 428 334 434 324 438C310 444 296 452 288 462"/>
+  <path class="x-tabac-substitut-vapoteuse-fin" d="M322 414c5 1 8 4 8 8"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M226 470C206 510 196 560 190 600C186 630 170 660 150 690"/>
+  <path class="x-tabac-substitut-vapoteuse-t" d="M388 613C372 640 330 690 268 728"/>
+  <path class="x-tabac-substitut-vapoteuse-fin" d="M240 540c10 14 14 32 12 50M268 470c-6 10-8 20-6 30"/>
+  <!-- la manche -->
+  <path d="M150 640L262 750C266 754 266 760 262 764L232 794C228 798 222 798 218 794L106 684C102 680 102 674 106 670L136 640C140 636 146 636 150 640Z" fill="#c9c3a6" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 668L232 762" stroke="#b3ac8c" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- l'horloge : quelques minutes -->
+<g class="x-tabac-substitut-vapoteuse-horloge">
+  <circle cx="641" cy="472" r="106" fill="#c9c3a6" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="641" cy="472" r="88" fill="#fbf8f2" stroke="#3b2a1f" stroke-width="4"/>
+  <g stroke="#3b2a1f" stroke-width="4" stroke-linecap="round">
+    <path d="M641 396v12M641 536v12M565 472h12M705 472h12"/>
+    <path d="M679 406.2l-5 8.6M706.8 434l-8.6 5M706.8 510l-8.6-5M679 537.8l-5-8.6M603 537.8l5-8.6M575.2 510l8.6-5M575.2 434l8.6 5M603 406.2l5 8.6"/>
+  </g>
+  <g class="x-tabac-substitut-vapoteuse-points" fill="#b5ad93">
+    <circle class="x-tabac-substitut-vapoteuse-d1" cx="707" cy="493" r="4.5"/>
+    <circle class="x-tabac-substitut-vapoteuse-d2" cx="701" cy="509" r="4.5"/>
+    <circle class="x-tabac-substitut-vapoteuse-d3" cx="691" cy="523" r="4.5"/>
+    <circle class="x-tabac-substitut-vapoteuse-d4" cx="678" cy="533" r="4.5"/>
+    <circle class="x-tabac-substitut-vapoteuse-d5" cx="663" cy="539" r="4.5"/>
+  </g>
+  <path d="M641 472L670 426" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path class="x-tabac-substitut-vapoteuse-aiguille" d="M641 472L688 500" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="641" cy="472" r="8" fill="#fbf8f2" stroke="#3b2a1f" stroke-width="4"/>
+</g>
+
+<style>
+/* 9 s : une longue inspiration (bouton), la vapeur s'étire lentement, le nuage se forme ; l'aiguille et les points avancent. Base = image complète. */
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-bouton{animation:x-tabac-substitut-vapoteuse-k-bt 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-v1{animation:x-tabac-substitut-vapoteuse-k-v1 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-v2{animation:x-tabac-substitut-vapoteuse-k-v2 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-nuage{animation:x-tabac-substitut-vapoteuse-k-nu 9s infinite;transform-box:fill-box;transform-origin:20% 80%}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-aiguille{animation:x-tabac-substitut-vapoteuse-k-ai 9s infinite;transform-origin:641px 472px}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-d1{animation:x-tabac-substitut-vapoteuse-k-d1 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-d2{animation:x-tabac-substitut-vapoteuse-k-d2 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-d3{animation:x-tabac-substitut-vapoteuse-k-d3 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-d4{animation:x-tabac-substitut-vapoteuse-k-d4 9s infinite}
+.x-tabac-substitut-vapoteuse-a .x-tabac-substitut-vapoteuse-d5{animation:x-tabac-substitut-vapoteuse-k-d5 9s infinite}
+@keyframes x-tabac-substitut-vapoteuse-k-bt{0%,4%{fill:#eef2f5}6%,40%{fill:#b9d39a}44%,100%{fill:#eef2f5}}
+@keyframes x-tabac-substitut-vapoteuse-k-v1{0%,6%{stroke-dashoffset:150;opacity:1}36%{stroke-dashoffset:0}90%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes x-tabac-substitut-vapoteuse-k-v2{0%,12%{stroke-dashoffset:150}42%,100%{stroke-dashoffset:0}}
+@keyframes x-tabac-substitut-vapoteuse-k-nu{0%,30%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(.9)}62%,100%{opacity:1;transform:none}}
+@keyframes x-tabac-substitut-vapoteuse-k-ai{0%,10%{transform:rotate(-60deg)}90%,100%{transform:none}}
+@keyframes x-tabac-substitut-vapoteuse-k-d1{0%,26%{opacity:0}30%,100%{opacity:1}}
+@keyframes x-tabac-substitut-vapoteuse-k-d2{0%,40%{opacity:0}44%,100%{opacity:1}}
+@keyframes x-tabac-substitut-vapoteuse-k-d3{0%,54%{opacity:0}58%,100%{opacity:1}}
+@keyframes x-tabac-substitut-vapoteuse-k-d4{0%,68%{opacity:0}72%,100%{opacity:1}}
+@keyframes x-tabac-substitut-vapoteuse-k-d5{0%,82%{opacity:0}86%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-vapoteuse-a,.x-tabac-substitut-vapoteuse-a *{animation:none!important}}
+</style>
+</svg>

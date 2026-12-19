@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Atelier substituts v2</title>
+<style>
+body{margin:0;background:#e9e4dc;font:13px sans-serif}
+.p{display:grid;grid-template-columns:1fr;gap:6px;padding:6px}
+.c{position:relative;background:#fbf4ea}
+.c img,.c object{display:block;width:100%}
+.c .calque{position:absolute;inset:0;opacity:.35}
+.fixe object{pointer-events:none}
+</style></head><body>
+<div id="z"></div>
+<script>
+const ids=['vapoteuse'];
+const v=Date.now();
+document.getElementById('z').innerHTML=ids.map(n=>`<b id="${n}">${n}</b><div class="p">
+<div class="c"><img src="_fixe/substitut-${n}.jpg" style="opacity:.45"><img class="calque" style="opacity:1;mix-blend-mode:multiply" src="_fixe/substitut-${n}.svg?${v}"></div>
+<div class="c"><img src="_fixe/substitut-${n}.svg?${v}"></div></div>`).join('');
+</script></body></html>

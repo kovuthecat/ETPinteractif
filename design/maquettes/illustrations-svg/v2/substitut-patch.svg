@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 393" role="img" class="x-tabac-substitut-patch-a">
+<title>Patch : le poser le matin sur une peau sans poils, bien appuyer, changer d'endroit chaque jour</title>
+<style>
+.x-tabac-substitut-patch-t{fill:none;stroke:#3b2a1f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.x-tabac-substitut-patch-f{stroke:none}
+.x-tabac-substitut-patch-peau{fill:#fbf5ec}
+.x-tabac-substitut-patch-ombre{fill:#efe4d2}
+</style>
+
+<!-- 1. Le matin, poser le patch sur le haut du bras -->
+<g id="x-tabac-substitut-patch-soleil" fill="#ecc163">
+  <circle cx="72" cy="108" r="19"/>
+  <g stroke="#ecc163" stroke-width="3.2" stroke-linecap="round">
+    <path d="M72 75v-9M72 141v9M39 108h-9M105 108h9M49 85l-6-6M95 131l6 6M95 85l6-6M49 131l-6 6"/>
+  </g>
+</g>
+
+<g id="x-tabac-substitut-patch-p1">
+  <!-- buste -->
+  <path class="x-tabac-substitut-patch-f x-tabac-substitut-patch-ombre" d="M129 152c12 18 30 34 52 42-20-2-38-10-50-22z"/>
+  <path class="x-tabac-substitut-patch-t" d="M161 104c-3 20-13 36-31 46-28 8-50 18-58 40-10 30-8 72 0 116"/>
+  <path class="x-tabac-substitut-patch-t" d="M129 152c14 22 36 40 70 46"/>
+  <path class="x-tabac-substitut-patch-t" d="M126 157c4 12 10 22 18 30"/>
+  <!-- visage penché vers le bras -->
+  <path class="x-tabac-substitut-patch-t" d="M190 122C198 138 212 150 228 152C236 153 241 150 243 146"/>
+  <path class="x-tabac-substitut-patch-t" d="M268 96C267 104 265 110 262 114C259 119 256 123 253 127C252 129 254 130 257 130C256 132 253 133 252 135C253 137 253 139 250 141C248 144 246 146 243 146"/>
+  <path class="x-tabac-substitut-patch-t" d="M231 110C234 114 239 115 243 112" stroke-width="2.2"/>
+  <path class="x-tabac-substitut-patch-t" d="M230 102C234 100 239 100 244 102" stroke-width="2"/>
+  <!-- cou et épaule droite -->
+  <path class="x-tabac-substitut-patch-t" d="M216 152c-1 10-4 20-8 27"/>
+  <path class="x-tabac-substitut-patch-t" d="M212 167c22 2 44 8 58 20 14 13 20 34 24 54 5 22 11 44 18 64"/>
+  <path class="x-tabac-substitut-patch-t" d="M258 250c11-4 22-7 34-8"/>
+  <path class="x-tabac-substitut-patch-t" d="M256 228c2 20 4 40 6 62"/>
+  <!-- bras gauche (côté spectateur) : manche puis peau -->
+  <path class="x-tabac-substitut-patch-t" d="M78 258c-3-20 6-38 24-43 18-4 36-1 50 8"/>
+  <path class="x-tabac-substitut-patch-t" d="M72 246c10 22 20 42 28 62"/>
+  <path class="x-tabac-substitut-patch-t" d="M161 252c6 20 11 38 15 56"/>
+</g>
+
+<!-- le patch, glisse vers le bras -->
+<g id="x-tabac-substitut-patch-patch1" class="x-tabac-substitut-patch-g1">
+  <g transform="rotate(-10 126 262)">
+    <rect x="105" y="241" width="42" height="42" rx="8" fill="#ede1c6" stroke="#c4ae85" stroke-width="1.6"/>
+    <rect x="110" y="246" width="32" height="32" rx="5" fill="#dcc8a0"/>
+  </g>
+</g>
+
+<!-- la main qui pose : index sur le coin du patch, pouce dessous -->
+<g id="x-tabac-substitut-patch-main1" class="x-tabac-substitut-patch-g1">
+  <path class="x-tabac-substitut-patch-f x-tabac-substitut-patch-peau" d="M300 300C270 282 240 262 218 240C206 230 192 224 178 224C164 226 150 234 142 242C137 247 139 253 145 252C150 252 152 253 156 252C150 254 148 258 149 259C150 263 156 263 162 264C176 266 192 268 208 272C222 282 236 296 250 310Z"/>
+  <path class="x-tabac-substitut-patch-t" d="M300 300C270 282 240 262 218 240C206 230 192 224 178 224"/>
+  <path class="x-tabac-substitut-patch-t" d="M178 224C164 226 150 234 142 242C137 247 139 253 145 252C154 250 164 246 175 244"/>
+  <path class="x-tabac-substitut-patch-t" d="M175 244C184 242 192 245 192 251C192 255 186 256 180 255"/>
+  <path class="x-tabac-substitut-patch-t" d="M190 247C198 248 203 254 200 260C198 263 194 263 190 262"/>
+  <path class="x-tabac-substitut-patch-t" d="M250 310C236 296 222 282 208 272C192 268 176 266 162 264C154 263 148 262 149 257C150 253 156 252 164 253C172 254 180 256 186 256"/>
+  <path class="x-tabac-substitut-patch-t" d="M150 246C152 244 155 243 157 244" stroke-width="1.6"/>
+  <path class="x-tabac-substitut-patch-t" d="M196 229C202 232 206 236 208 240" stroke-width="1.8"/>
+</g>
+
+<!-- 2. Appuyer quelques secondes -->
+<clipPath id="x-tabac-substitut-patch-cl"><circle cx="442" cy="204" r="99"/></clipPath>
+<g id="x-tabac-substitut-patch-p2" class="x-tabac-substitut-patch-g2">
+  <circle cx="442" cy="204" r="100" fill="#f6efe3"/>
+  <g clip-path="url(#x-tabac-substitut-patch-cl)">
+  <path class="x-tabac-substitut-patch-t" d="M380 194c0-42 16-80 46-82 30-1 52 26 60 58 6 26 10 54 12 84"/>
+  <path class="x-tabac-substitut-patch-t" d="M449 107c5 4 9 9 12 15"/>
+  <g transform="rotate(-3 448 203)">
+    <rect x="420" y="174" width="57" height="57" rx="10" fill="#ede1c6" stroke="#c4ae85" stroke-width="1.8"/>
+    <rect x="427" y="181" width="43" height="43" rx="6" fill="#dcc8a0"/>
+  </g>
+  <g class="x-tabac-substitut-patch-appui">
+    <path class="x-tabac-substitut-patch-f x-tabac-substitut-patch-peau" d="M352 300c-8-30-10-60-6-80 12-12 26-22 38-30 4-6 6-12 10-10 4 3 2 10-2 16 14-4 28-8 40-10 6-1 10 4 6 8 6 0 10 4 6 9 6 1 8 6 2 10 4 2 4 8-2 10-14 6-28 14-40 22-14 10-26 30-34 64z"/>
+    <path class="x-tabac-substitut-patch-t" d="M346 222c12-12 26-22 38-30 4-6 6-12 10-10 4 3 2 11-3 17"/>
+    <path class="x-tabac-substitut-patch-t" d="M384 210c14-5 30-10 44-12 6-1 9 5 4 8-12 5-28 11-42 17"/>
+    <path class="x-tabac-substitut-patch-t" d="M388 226c16-7 34-14 48-17 6-1 9 5 3 8-14 7-30 14-46 21"/>
+    <path class="x-tabac-substitut-patch-t" d="M394 244c16-8 32-15 46-19 6-1 8 5 3 8-12 7-28 15-42 22"/>
+    <path class="x-tabac-substitut-patch-t" d="M402 262c12-6 24-12 34-15 5-1 7 4 3 7-10 6-22 13-32 20"/>
+    <path class="x-tabac-substitut-patch-t" d="M405 274c-6 6-10 14-12 26"/>
+    <g fill="#ead9c4" stroke="#3b2a1f" stroke-width="1.6">
+      <ellipse cx="430" cy="201" rx="4.5" ry="3.2" transform="rotate(-18 430 201)"/>
+      <ellipse cx="437" cy="212" rx="4.5" ry="3.2" transform="rotate(-20 437 212)"/>
+      <ellipse cx="438" cy="228" rx="4.5" ry="3.2" transform="rotate(-25 438 228)"/>
+      <ellipse cx="434" cy="248" rx="4" ry="3" transform="rotate(-30 434 248)"/>
+    </g>
+  </g>
+  </g>
+  <circle cx="442" cy="204" r="100" fill="none" stroke="#879659" stroke-width="2.6"/>
+  <g class="x-tabac-substitut-patch-rayons" stroke="#879659" stroke-width="2.6" stroke-linecap="round">
+    <path d="M503 181l9-8M505 204h14M503 227l9 8"/>
+  </g>
+  <g class="x-tabac-substitut-patch-coche">
+    <circle cx="499" cy="285" r="22" fill="#7a8a4c"/>
+    <path d="M488 285l8 8 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>
+
+<!-- flèche -->
+<path class="x-tabac-substitut-patch-g3" d="M560 168c14-16 32-18 46-10m-10-6 10 6-6 10" fill="none" stroke="#879659" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- 3. Chaque jour, un endroit différent -->
+<g id="x-tabac-substitut-patch-p3" class="x-tabac-substitut-patch-g3">
+  <path fill="#cdb895" d="M690 100c-6-32 6-70 39-72 33 2 45 40 39 72-10 6-26 9-39 9s-29-3-39-9z"/>
+  <path d="M712 40c-6 14-8 34-6 56M729 34c-2 20-2 44 0 66M746 40c6 14 8 34 6 56" fill="none" stroke="#a88f68" stroke-width="1.6" stroke-linecap="round"/>
+  <path class="x-tabac-substitut-patch-t" d="M690 100c-6-32 6-70 39-72 33 2 45 40 39 72"/>
+  <path class="x-tabac-substitut-patch-t" d="M691 76c-6-2-9 4-7 10 1 5 4 8 8 8M767 76c6-2 9 4 7 10-1 5-4 8-8 8"/>
+  <path class="x-tabac-substitut-patch-t" d="M697 104c-2 14-3 24-6 34M761 104c2 14 3 24 6 34"/>
+  <path class="x-tabac-substitut-patch-t" d="M600 322c3-40 6-80 14-110 6-24 18-42 38-54 18-10 40-16 62-18 22-2 50 0 72 8 22 8 42 20 54 40 10 18 16 40 18 66 3 24 7 46 11 68"/>
+  <path class="x-tabac-substitut-patch-t" d="M610 230c16 8 32 14 50 18M862 230c-16 8-32 14-50 18"/>
+  <path class="x-tabac-substitut-patch-t" d="M654 212c4 34 8 72 12 110M650 252c-2 22-4 46-4 70M818 214c-4 34-8 72-10 108M820 252c2 22 4 46 6 70"/>
+  <g class="x-tabac-substitut-patch-jour1" transform="rotate(8 632 264)">
+    <rect x="615" y="247" width="34" height="34" rx="5" fill="#d2d6aa" stroke="#6f7f45" stroke-width="2.2" stroke-dasharray="5 4"/>
+  </g>
+  <g class="x-tabac-substitut-patch-jour2" transform="rotate(-8 842 264)">
+    <rect x="825" y="247" width="34" height="34" rx="5" fill="#cbdae3" stroke="#3b2a1f" stroke-width="2.2" stroke-dasharray="5 4"/>
+  </g>
+</g>
+
+<style>
+/* Séquence de 9 s : soleil, pose, appui, coche, flèche, deux jours, deux endroits. Base = image complète. */
+.x-tabac-substitut-patch-a #x-tabac-substitut-patch-soleil{animation:x-tabac-substitut-patch-k-sol 9s infinite}
+.x-tabac-substitut-patch-a #x-tabac-substitut-patch-patch1{animation:x-tabac-substitut-patch-k-pose 9s infinite}
+.x-tabac-substitut-patch-a #x-tabac-substitut-patch-main1{animation:x-tabac-substitut-patch-k-main 9s infinite}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-g2{animation:x-tabac-substitut-patch-k-p2 9s infinite;transform-box:fill-box;transform-origin:center}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-appui{animation:x-tabac-substitut-patch-k-appui 9s infinite}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-rayons{animation:x-tabac-substitut-patch-k-ray 9s infinite}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-coche{animation:x-tabac-substitut-patch-k-coche 9s infinite;transform-box:fill-box;transform-origin:center}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-g3{animation:x-tabac-substitut-patch-k-p3 9s infinite}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-jour1{animation:x-tabac-substitut-patch-k-j1 9s infinite}
+.x-tabac-substitut-patch-a .x-tabac-substitut-patch-jour2{animation:x-tabac-substitut-patch-k-j2 9s infinite}
+@keyframes x-tabac-substitut-patch-k-sol{0%{opacity:0}6%,100%{opacity:1}}
+@keyframes x-tabac-substitut-patch-k-pose{0%,6%{opacity:0;transform:translate(44px,-22px)}10%{opacity:1;transform:translate(44px,-22px)}22%,100%{opacity:1;transform:none}}
+@keyframes x-tabac-substitut-patch-k-main{0%,6%{opacity:0;transform:translate(44px,-22px)}10%{opacity:1;transform:translate(44px,-22px)}22%,100%{opacity:1;transform:none}}
+@keyframes x-tabac-substitut-patch-k-p2{0%,26%{opacity:0;transform:scale(.85)}32%,100%{opacity:1;transform:none}}
+@keyframes x-tabac-substitut-patch-k-appui{0%,34%{transform:none}37%{transform:translate(3px,1px)}40%{transform:none}43%{transform:translate(3px,1px)}46%,100%{transform:none}}
+@keyframes x-tabac-substitut-patch-k-ray{0%,35%{opacity:0}38%{opacity:1}41%{opacity:.2}44%,100%{opacity:1}}
+@keyframes x-tabac-substitut-patch-k-coche{0%,48%{opacity:0;transform:scale(.3)}53%{opacity:1;transform:scale(1.12)}56%,100%{opacity:1;transform:none}}
+@keyframes x-tabac-substitut-patch-k-p3{0%,58%{opacity:0}63%,100%{opacity:1}}
+@keyframes x-tabac-substitut-patch-k-j1{0%,64%{opacity:0}68%,100%{opacity:1}}
+@keyframes x-tabac-substitut-patch-k-j2{0%,74%{opacity:0}78%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-patch-a,.x-tabac-substitut-patch-a *{animation:none!important}}
+</style>
+</svg>

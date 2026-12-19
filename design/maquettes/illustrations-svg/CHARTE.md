@@ -52,3 +52,11 @@ mie #f3dfb8, vert feuille #7fae5f, chair saumon #f0937a). Ajouter une teinte : l
 Artefact (privé) : https://claude.ai/artifact/61ifWBuiFJ5MCsconisZoq — 167 cartes PNG/SVG, choix par image,
 bouton « Copier mes choix ». Régénérer : `python design/maquettes/illustrations-svg/build.py`
 (recommandations pré-cochées : `reco.json` ; notes par image : `notes-*.tsv`).
+
+## v2 — trait d'encre (substituts)
+La v1 en aplats sans contour rend les personnages grossiers. La v2 (`v2/`) retrace chaque original
+au **trait d'encre** : encre #3b2a1f, épaisseur 2,5 environ, bouts ronds, fonds crème, cercles olive
+#8a9a5e. Méthode : relever les coordonnées sur l'original quadrillé, puis vérifier en superposition
+(`v2/atelier.html`, après `python v2/apercu.py`).
+Artefact de jugement (privé) : https://claude.ai/artifact/Ep6efxeQasRXtGLDVRvtDG. Il compare les
+six substituts (original, v2 animée, v1). Régénérer : `python design/maquettes/illustrations-svg/v2/comparer.py`.
