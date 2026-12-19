@@ -42,13 +42,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P18 — corrections de la revue critique de l’app patient (clos 2026-12-18 · `plans/P18/index.md`)
 - Relu, 0 bloquant (celui de S6 levé par un correctif) ; backlog et N1 à faire → `docs/backlog-revues.md` (section P18) ; jugements au téléphone → `docs/patient/VALIDATION.md`, blocs P18
 
-## Plan P19 — l'outil « Mes pensées-pièges » de l'app patient (`plans/P19/index.md`)
-- T-P19-01 — Contenu validé et réponses sur l'appareil · → plans/P19/S1.md
-- T-P19-02 — Écrans de l'outil · → plans/P19/S1.md
-- T-P19-03 — L'outil dans le catalogue et dans Outils · → plans/P19/S2.md
-- T-P19-04 — « Mes réponses » en pleine envie · → plans/P19/S2.md
-- T-P19-05 — Passe d'ensemble et parcours joué · → plans/P19/S3.md
-- T-P19-06 — Documents et jugements · → plans/P19/S3.md
+## Plan P19 — l'outil « Mes pensées-pièges » de l'app patient (clos 2026-12-19 · `plans/P19/index.md`)
+- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P19) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P19
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)

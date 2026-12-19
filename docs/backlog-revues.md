@@ -198,3 +198,18 @@ Relevé des revues de S1 à S8 (`plans/P18/S<k>.revue.md`), reprises ici avant l
   - S8 `passeEnsembleP18.test.ts` : pour les objectifs autres que « réflexion », l'étape Aujourd'hui / Mon parcours ne vérifie que la longueur du texte (> 100), assertion faible
   - Lancement des tests : vitest réécrit deux `.snap` en fins de ligne CRLF ; à restaurer avant de committer ; un incident a bloqué le push d'orchestration à trois reprises : `docs/workflow/incidents/2026-12-18-arbre-sale-bloque-push.md`
 - [x] Réglé pendant le plan : le câblage de la tirelire, de la ligne « forme rapide » des substituts et du mot de Surfer manquait dans l'écran réel (bloquant de la revue de S6) ; corrigé et relu à 0 bloquant (`e56f6c4`, repère `Plan: P18/S6/T3`).
+
+## Revue du plan P19 (S1 à S3, clos 2026-12-19) — 0 bloquant, backlog versé · jugements à rendre au téléphone : `docs/patient/VALIDATION.md`, bloc P19
+
+Relevé des revues de S1 à S3 (`plans/P19/S<k>.revue.md`), reprises ici avant leur suppression. Aucun bloquant.
+
+- [ ] **N1 partiel** : le parcours a été joué à 375 px par S3, sur sa copie de travail ; « Tout effacer » n'est vérifié que par test (`src/patient/passeEnsembleP19.test.ts`), la prévisualisation servait le dépôt principal. S1 et S2 n'ont pas eu de navigateur. À rejouer sur `main` à 360 × 640 · env: Desktop · modèle: Sonnet, effort: low
+- [ ] **Textes à trancher avant publication** (aussi dans `docs/patient/VALIDATION.md`, bloc P19) : `src/content/tabac/outils.ts`, le principe, la proposition et la consigne de la fiche de `outil-pensees-pieges`, marqués « à revalider (Thibault) ».
+- [ ] **Code, mineurs de S1 à S3** :
+  - `src/patient/pensees/pensees.ts:57` : `listeDeTextes` dédoublonne avant le `trim()` appliqué à `libres` ; deux pensées écrites qui ne diffèrent que par des espaces de bord donneraient deux entrées de même clé. Inoffensif en usage normal (`ajouterPenseeLibre` fait déjà le `trim`).
+  - `src/patient/pensees/ecrans.tsx:271` : la clé de carte `pensee\nreponse` entrerait en collision si une pensée écrite avait exactement le texte d'une pensée de la liste, avec la même réponse. Cas très marginal.
+  - `src/patient/pensees/MesPenseesPieges.tsx:~157` : « Modifier » et « Ajouter une pensée » font la même action (`choisir`) ; à distinguer ou à fusionner si le téléphone le justifie (jugement dans `docs/patient/VALIDATION.md`, bloc P19).
+  - `src/patient/pensees/ecrans.tsx:~188` : choisir une réponse proposée vide le champ libre (`value={choisie ? '' : reponse}`), si bien que taper ensuite remplace la proposition. Cohérent avec « une seule réponse » ; à confirmer au téléphone (jugement dans `docs/patient/VALIDATION.md`, bloc P19).
+  - `src/patient/situations/PatientSituations.tsx:~156` : `OUTIL_PENSEES_PIEGES` est défini dans `exerciceEnvie.ts`, puis ré-exporté ici ; `OUTIL_MES_RAISONS` est dupliqué (constante privée dans `exerciceEnvie.ts`, et ici). Une source unique suffirait.
+  - `src/patient/outils/exerciceEnvie.ts` : la pastille « Mes réponses » porte l'id de l'outil (`outil-pensees-pieges`) ; le couplage id / libellé est implicite, à garder en tête si l'on ajoute un autre point d'entrée en lecture.
+  - `src/patient/passeEnsembleP19.test.ts:281` : la regex du texte « Tout effacer » est couplée à l'apostrophe droite du JSX ; fragile si le texte passe en typographique (dette mineure).
