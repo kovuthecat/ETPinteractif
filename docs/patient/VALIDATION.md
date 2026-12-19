@@ -4,6 +4,14 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P20/S2 — Pictos des outils et produits, étapes des substituts en carrousel (2026-12-19)
+
+À juger **au téléphone**, dans Comprendre › Mes substituts (fiche de chaque forme) et dans Outils (18 cartes). Aucune vérification au navigateur n'a pu être faite dans cette session (copie isolée : le seul onglet du navigateur intégré était occupé, le serveur de prévisualisation sert le dépôt principal) : le défilement au doigt, le compteur, les boutons désactivés aux bouts, le débordement à 375 px et l'absence de 404 sont à constater en `/verif-visuelle`.
+
+- [ ] **Le carrousel aide-t-il à comprendre le geste ?** Une image et une légende par étape, six formes, 15 étapes.
+- [ ] **Les légendes sont-elles justes et lisibles au téléphone ?** Mot pour mot celles de la décision ; aucune ne contredit `substituts.ts`.
+- [ ] **Les pictos des 18 outils et des 6 produits** : nets à 64 et 72 px, harmonieux d'une carte à l'autre ? « Mes raisons » et « Mes pensées-pièges » ont désormais une image.
+
 ## P20/S5 — Les 13 schémas des dossiers au trait d'encre (2026-12-19)
 
 À juger **au téléphone**, dans Comprendre, puis le dossier : `psd-a5`, `psd-a6` (Pourquoi c'est si dur), `nef-b2`, `nef-b5`, `nef-b6`, `nef-b7` (Nicotine et fumée), `fpr-f1`, `fpr-f2`, `fpr-f6` (Un écart, et après ?), `pdp-p1`, `pdp-p5` (Et le poids ?), `vap-v2`, `vap-v5` (La vapoteuse). Dessins adoptés : `design/maquettes/schemas-vecteurs/` ; l'image fixe de chacun reproduit `build.py` forme par forme.
