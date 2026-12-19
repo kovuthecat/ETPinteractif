@@ -1,5 +1,8 @@
 # 2026-12-18 — App patient : corrections de la revue critique du 18 décembre
 
+Brief : inchangé — le brief de l'app patient, `docs/patient/BRIEF.md`, a été mis à jour par P18/S8 (commit 1924993)
+Règles : inchangées
+
 ## Contexte
 
 Revue critique de l'app patient (bundle `patient`, `/patient/`) menée le 2026-12-18 au navigateur
