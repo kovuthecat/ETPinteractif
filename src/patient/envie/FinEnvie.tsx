@@ -14,6 +14,7 @@ import {
   PHRASE_ENVIE,
   PHRASE_OUI,
   PHRASE_PAS_CETTE_FOIS,
+  PHRASE_PENSEES,
   QUESTION_APRES,
   QUESTION_TRAVERSEE,
   REMARQUE_SOUS_TITRE,
@@ -165,6 +166,8 @@ export default function FinEnvie({ depart, onFini, momentChoisi, onNoterCigarett
       )}
       {questionVisible(etat) && (
         <section className={`${styles.carte} card`} aria-labelledby={idQuestion}>
+          {/* Toujours là, curseurs remplis ou passés (`L3-tenir-ajouts.md` §J point 3, ajout du 2026-12-18). */}
+          <p className={styles.phrase}>{PHRASE_PENSEES}</p>
           <h2 id={idQuestion} className={styles.question}>
             {QUESTION_TRAVERSEE}
           </h2>

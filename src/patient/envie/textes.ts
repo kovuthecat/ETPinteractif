@@ -35,7 +35,10 @@ export const PHRASE_ENVIE = "Le but n'est pas que l'envie disparaisse : c'est de
 
 // --- §J point 3 : l'envie traversée ---------------------------------------------------------
 
-export const QUESTION_TRAVERSEE = "Cette envie, vous l'avez laissée passer sans fumer ?";
+/** Toujours visible, au-dessus de la question (ajout du 2026-12-18, G1 le même jour). */
+export const PHRASE_PENSEES =
+  'Penser à la cigarette est normal, même souvent : inutile de chercher à ne plus y penser, remarquez simplement la pensée, puis revenez à ce que vous faisiez.';
+export const QUESTION_TRAVERSEE ="Cette envie, vous l'avez laissée passer sans fumer ?";
 export const OUI = 'Oui';
 export const PAS_CETTE_FOIS = 'Pas cette fois';
 export const PHRASE_OUI = "C'est noté. Chaque fois, vous vous entraînez à laisser passer une envie sans y obéir.";

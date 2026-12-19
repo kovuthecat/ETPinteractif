@@ -91,8 +91,11 @@ export const QUESTION_DATE_PREVUE = 'Quelle date choisissez-vous ?';
 /** « J'ai arrêté → Je prépare un arrêt » (§E). */
 // à revalider (Thibault)
 export const QUESTION_NOUVELLE_DATE = 'Quelle nouvelle date choisissez-vous ?';
+/** Sous la question de la date de « je prépare » (`L3-tenir.md` §A point 5, ajout du 2026-12-18, G1 le même jour). */
+export const PRECISION_DATE_PREVUE =
+  "Inutile d'attendre une période sans souci pour arrêter : un jour proche convient, et les moments difficiles se préparent à l'avance.";
 // à revalider (Thibault)
-export const JE_NE_SAIS_PAS_ENCORE = 'Je ne sais pas encore';
+export const JE_NE_SAIS_PAS_ENCORE ='Je ne sais pas encore';
 // à revalider (Thibault)
 export const QUESTION_DATE_ARRET = 'Depuis quand ?';
 

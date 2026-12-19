@@ -17,6 +17,7 @@ import {
   passage,
   PHRASE_PLUS_TARD,
   PLUS_TARD,
+  PRECISION_DATE_PREVUE,
   PRECISION_ROULEES,
   QUESTION_CIGARETTES,
   QUESTION_DATE_ARRET,
@@ -136,15 +137,23 @@ export function QuestionSuite({ objectif, de, etat, jour, onValider }: QuestionS
           </div>
         </>
       ) : (
-        <input
-          id={`${id}-champ`}
-          className={`${styles.champ} ${styles.champDate}`}
-          type="date"
-          value={date}
-          min={objectif === 'prepare' ? jour : undefined}
-          max={objectif === 'arrete' ? jour : undefined}
-          onChange={(e) => setDate(e.target.value)}
-        />
+        <>
+          {objectif === 'prepare' && (
+            <p className={styles.precision} id={`${id}-precision`}>
+              {PRECISION_DATE_PREVUE}
+            </p>
+          )}
+          <input
+            id={`${id}-champ`}
+            className={`${styles.champ} ${styles.champDate}`}
+            type="date"
+            aria-describedby={objectif === 'prepare' ? `${id}-precision` : undefined}
+            value={date}
+            min={objectif === 'prepare' ? jour : undefined}
+            max={objectif === 'arrete' ? jour : undefined}
+            onChange={(e) => setDate(e.target.value)}
+          />
+        </>
       )}
       <div className={styles.actions}>
         <button type="submit" className="btn btn--primary" disabled={!valide}>

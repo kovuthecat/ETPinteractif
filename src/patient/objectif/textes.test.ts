@@ -52,6 +52,7 @@ import {
   MODIFIER_MES_CHIFFRES,
   NON_DEPENSES,
   PAS_ENCORE_DE_DATE,
+  PRECISION_DATE_PREVUE,
   PASSAGES,
   passage,
   PHRASE_PLUS_TARD,
@@ -333,6 +334,7 @@ function phrases(): Array<{ texte: string; pour: Destination }> {
     { texte: QUESTION_DATE_PREVUE, pour: 'prepare' },
     { texte: QUESTION_NOUVELLE_DATE, pour: 'prepare' },
     { texte: JE_NE_SAIS_PAS_ENCORE, pour: 'prepare' },
+    { texte: PRECISION_DATE_PREVUE, pour: 'prepare' },
     { texte: QUESTION_DATE_ARRET, pour: 'arrete' },
     { texte: RENVOI_DIMINUE, pour: 'diminue' },
     // Le renvoi de l'arrêt sert aussi à « je prépare » : vérifié contre les interdits de « je prépare ».

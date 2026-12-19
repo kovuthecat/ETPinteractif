@@ -25,6 +25,7 @@ import {
   NOTER_CETTE_CIGARETTE,
   NOTER_MES_RAISONS,
   PHRASE_ENVIE,
+  PHRASE_PENSEES,
   QUESTION_APRES,
   QUESTION_AVANT,
   QUESTION_ECHELLE,
@@ -247,6 +248,11 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
     expect(t).not.toContain('→');
     expect(t).not.toContain(PHRASE_ENVIE);
     expect(t).toContain(QUESTION_TRAVERSEE);
+  });
+
+  it('la phrase sur les pensées est là avec la question, curseurs remplis ou passés (ajout du 2026-12-18)', () => {
+    expect(fin(depart)).toContain(PHRASE_PENSEES);
+    expect(fin(avancer(depart, { type: 'regler', valeur: 3 }).etat)).toContain(PHRASE_PENSEES);
   });
 
   it('« Ce que j\'ai remarqué » : même écran après « Oui » et après « Pas cette fois »', () => {

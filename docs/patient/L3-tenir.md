@@ -137,7 +137,13 @@ Source : décision (§0 n° 1 et 2) ; rapport §7, §8 ; FR D1 p. 23 (AE).
    - « Je diminue » → une seule question : « En ce moment, combien de cigarettes par jour, à peu près ?
      Comptez les roulées comme les autres. » Ce chiffre devient le chiffre de départ (§B).
    - « Je prépare un arrêt » → « Quelle date choisissez-vous ? » avec « Je ne sais pas encore » comme
-     réponse possible (§C).
+     réponse possible (§C). **Ajout du 2026-12-18 (G1 de Thibault le même jour, hors plan)** : sous la
+     question, une ligne : « Inutile d'attendre une période sans souci pour arrêter : un jour proche
+     convient, et les moments difficiles se préparent à l'avance. » Appui :
+     `docs/evidence-tabac/2026-12-13-rapport-openevidence-app-patient-premiers-pas.md` l. 22 (date
+     proche ; arrêts non planifiés au moins aussi réussis, données observationnelles, transposition
+     depuis les États-Unis et l'Angleterre l. 122) ; « préparer à l'avance » reprend `craintes.md`.
+     Piste venue de la lecture d'Allen Carr (chapitres 4 et 28).
    - « J'ai arrêté » → « Depuis quand ? », aujourd'hui par défaut (décision).
 6. Aucune réponse n'est présentée comme meilleure qu'une autre, et aucune ne verrouille quoi que ce
    soit.

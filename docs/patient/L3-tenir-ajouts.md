@@ -166,6 +166,13 @@ de fumer » :
 - Si l'un des deux curseurs a été passé : pas de flèche, pas de phrase sur l'envie.
 
 **3. Ce qui compte comme une envie traversée** :
+- **Ajout du 2026-12-18 (G1 de Thibault le même jour, hors plan)** : juste au-dessus de la question,
+  toujours visible, que les curseurs aient été remplis ou passés, une phrase sur les pensées : « Penser
+  à la cigarette est normal, même souvent : inutile de chercher à ne plus y penser, remarquez
+  simplement la pensée, puis revenez à ce que vous faisiez. » Appui : chasser une pensée l'expose au
+  rebond, l'accepter est la transposition la moins fragile (`L3-regarder.md` points 10 et 11) ; geste
+  de l'observation des pensées de la pleine conscience, sans la nommer (pas de bénéfice net montré sur
+  l'arrêt, même doc point 10). Piste venue de la lecture d'Allen Carr (chapitres 33 et 42).
 - Juste après le curseur (ou à sa place s'il est passé), une question : « Cette envie, vous l'avez
   laissée passer sans fumer ? » Deux réponses : « Oui » · « Pas cette fois ».
 - « Oui » → le compteur gagne un, et la phrase : « C'est noté. Chaque fois, vous vous entraînez à

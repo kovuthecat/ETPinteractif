@@ -130,6 +130,9 @@ describe('les questions de suite', () => {
     expect(t).toContain('Quelle date choisissez-vous ?');
     expect(t).toContain('Je ne sais pas encore');
     expect(html).toContain(`min="${JOUR}"`);
+    // Ajout du 2026-12-18 (`L3-tenir.md` §A point 5) : la ligne sous la question, pour « je prépare » seulement.
+    expect(t).toContain("Inutile d'attendre une période sans souci pour arrêter");
+    expect(texte(carte(vide(), 'arrete'))).not.toContain("Inutile d'attendre");
   });
 
   it("« j'ai arrêté » : « Depuis quand ? », aujourd'hui par défaut, jamais une date à venir", () => {

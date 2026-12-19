@@ -372,3 +372,10 @@ Relecture clinique des cinq jalons réécrits (arbitrage n° 9), un par un, pour
 - [ ] (S14) La famille « Écologie » et ses deux cumuls : « D'après vos chiffres, environ N cigarettes en moins. », « Soit environ X litres d'eau, d'après l'estimation de l'OMS (3,7 litres par cigarette, sur tout son cycle de vie). », « Et environ Y kg de CO2, d'après l'estimation de l'OMS (14 grammes par cigarette, sur tout son cycle de vie). » ; puis l'information du ministère retenue : « Un mégot peut mettre plus de dix ans à se dégrader. » (l'autre, « jusqu'à 500 litres d'eau », écartée : elle se lirait comme un troisième chiffre en litres). Ton juste, ou trop de chiffres ?
 - [ ] (S14) Déclarer une somme depuis « Mes victoires » (rangée « Se récompenser », bouton « J'ai mis de l'argent de côté » → « Montant mis de côté » → « Garder » → « C'est noté. », puis « Mis de côté en tout : 5 € ») plutôt que depuis la tirelire : compréhensible ?
 - [ ] (S14) « Ma récompense est à portée » n'est jamais proposée : la tirelire ne garde aucune somme à atteindre (sa récompense est un texte libre), et le plan interdit toute valeur par défaut. À ajouter plus tard un champ « somme visée » dans la tirelire ?
+
+## Hors plan — deux phrases issues de la lecture d'Allen Carr (2026-12-18)
+
+Textes validés en G1 le 2026-12-18 ; emplacements tranchés le même jour. N1 joué au navigateur in-app (aucune erreur console). Docs : `L3-tenir-ajouts.md` §J point 3, `L3-tenir.md` §A point 5.
+
+- [ ] Fin d'envie : « Penser à la cigarette est normal, même souvent… » au-dessus de « Cette envie, vous l'avez laissée passer sans fumer ? », dans la même carte et au même corps que la question. Se distingue-t-elle assez de la question, ou la charge-t-elle ?
+- [ ] « Je prépare un arrêt », question de la date : « Inutile d'attendre une période sans souci… » sous « Quelle date choisissez-vous ? ». Sous les boutons reste « Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez. » : deux phrases voisines sur la date, est-ce une de trop ?
