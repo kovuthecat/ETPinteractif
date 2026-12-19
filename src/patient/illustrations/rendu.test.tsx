@@ -1,10 +1,10 @@
 /**
- * Rendus des illustrations des fiches (plan P12, S11) : l'écran d'une fiche avec son dessin, sans
- * dessin (rendu inchangé), avec un identifiant inconnu (rien, pas d'erreur) ; la vignette dans la
- * liste « Les fiches » ; les règles du CSS (image fixe sous « réduire les animations »). Le N1 au
- * navigateur est joué par S18 (copie isolée : le navigateur intégré ne montre pas ce code).
+ * Rendus des illustrations des fiches et du protocole (plans P12 puis P20/S3, images validées) :
+ * l'écran d'une fiche avec son image (`scenes/<id>.webp`), sans image (rendu inchangé), avec un
+ * identifiant inconnu (rien, pas d'erreur) ; la vignette dans la liste « Les fiches »
+ * (`scenes/<id>-vignette.webp`) ; les deux fichiers de chaque identifiant sur le disque.
  *
- * Les cas « sans dessin » et « identifiant inconnu » s'éprouvent sur des FICHES D'ESSAI ajoutées à
+ * Les cas « sans image » et « identifiant inconnu » s'éprouvent sur des FICHES D'ESSAI ajoutées à
  * la table le temps d'un test, puis retirées : le rendu ne doit rien savoir d'une fiche réelle.
  */
 import { createElement } from 'react';
@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { FICHES, type Fiche } from '../compagnon/fiches';
 import FicheEcran from '../compagnon/Fiche';
 import PatientSubstituts from '../substituts/PatientSubstituts';
-import { IllustrationPatient, ILLUSTRATIONS_PATIENT, illustrationPatientConnue } from '.';
+import { IDS_ILLUSTRATIONS_PATIENT, IllustrationPatient, illustrationPatientConnue } from '.';
 
 const rien = () => {};
 
@@ -26,6 +26,16 @@ function lireFichier(cheminRelatif: string): string {
 }
 
 const cssIllustrations = lireFichier('./illustrations.module.css');
+
+/** Le fichier existe-t-il sur le disque ? (chemin relatif à ce fichier de test) */
+function fichierExiste(cheminRelatif: string): boolean {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { existsSync: (chemin: URL) => boolean };
+  return fs.existsSync(new URL(cheminRelatif, import.meta.url));
+}
+
+const DOSSIER_SCENES = '../../../public/patient/illustrations/scenes/';
 
 const FICHES_MODIFIABLES = FICHES as Fiche[];
 const TAILLE_INITIALE = FICHES.length;
@@ -84,14 +94,16 @@ const ESSAI_INCONNU: Fiche = {
 };
 
 describe('l’écran d’une fiche', () => {
-  it('avec une illustration : le dessin, décoratif et animé, entre le titre et le corps', () => {
+  it('avec une illustration : l’image, décorative, entre le titre et le corps', () => {
     const fiche = FICHES.find((f) => f.illustration !== undefined);
     expect(fiche, 'au moins une fiche porte une illustration').toBeDefined();
     const html = ecranFiche(fiche!.id);
     const cadre = html.match(/<div[^>]*data-illustration="([^"]+)"[^>]*>/);
     expect(cadre?.[1]).toBe(fiche!.illustration);
     expect(cadre![0]).toMatch(/aria-hidden="true"/);
-    expect(html).toMatch(/data-illustration="[^"]+"[^>]*><svg[^>]* viewBox="0 0 320 196"[^>]* aria-hidden="true"/);
+    expect(html).toMatch(
+      new RegExp(`data-illustration="${fiche!.illustration}"[^>]*><img[^>]* src="[^"]*/patient/illustrations/scenes/${fiche!.illustration}\\.webp"[^>]* alt=""`),
+    );
     const titre = html.indexOf(`>${fiche!.titre}</h1>`);
     const dessin = html.indexOf('data-illustration=');
     const corps = html.indexOf(fiche!.corps.slice(0, 20));
@@ -100,16 +112,17 @@ describe('l’écran d’une fiche', () => {
     expect(corps).toBeGreaterThan(dessin);
   });
 
-  it('sans illustration : le rendu d’aujourd’hui, titre puis corps, aucun dessin', () => {
+  it('sans illustration : le rendu d’aujourd’hui, titre puis corps, aucune image', () => {
     ajouterFiche(ESSAI_SANS);
     const html = ecranFiche(ESSAI_SANS.id);
     expect(html).not.toContain('data-illustration');
+    expect(html).not.toContain('<img');
     expect(html).toMatch(/<h1[^>]*>Fiche d’essai sans dessin<\/h1><p[^>]*>Un corps d’essai\.<\/p>/);
     // La seule image de l'écran est la flèche du bouton Retour.
     expect(html.match(/<svg/g)).toHaveLength(1);
   });
 
-  it('identifiant inconnu : rien n’est dessiné, pas d’erreur, le même rendu que sans dessin', () => {
+  it('identifiant inconnu : rien n’est rendu, pas d’erreur, le même rendu que sans dessin', () => {
     ajouterFiche(ESSAI_SANS);
     ajouterFiche(ESSAI_INCONNU);
     expect(illustrationPatientConnue('dessin-qui-n-existe-pas')).toBe(false);
@@ -130,11 +143,14 @@ describe('la liste « Les fiches »', () => {
     const vignette = avec.match(/<span[^>]*data-illustration="([^"]+)"[^>]*>/);
     expect(vignette?.[1]).toBe(illustree.illustration);
     expect(vignette![0]).toMatch(/aria-hidden="true"/);
-    // Recadrage carré, propre à la vignette ; jamais la boîte entière de l'écran.
-    expect(avec).toMatch(/data-illustration="[^"]+"[^>]*><svg[^>]* viewBox="([\d.]+) ([\d.]+) ([\d.]+) \3"/);
+    // La vignette carrée, propre à la liste ; jamais l'image entière de l'écran.
+    expect(avec).toMatch(
+      new RegExp(`data-illustration="${illustree.illustration}"[^>]*><img[^>]* src="[^"]*/scenes/${illustree.illustration}-vignette\\.webp"[^>]* alt=""[^>]* width="256" height="256"`),
+    );
     expect(avec.indexOf('data-illustration')).toBeLessThan(avec.indexOf(`>${illustree.titre}<`));
     const sans = ligne(html, ESSAI_SANS.titre);
     expect(sans).not.toContain('data-illustration');
+    expect(sans).not.toContain('<img');
     expect(sans.match(/<svg/g)).toHaveLength(1); // le chevron seul
   });
 
@@ -146,22 +162,20 @@ describe('la liste « Les fiches »', () => {
 });
 
 describe('les sept fiches illustrées (R5)', () => {
-  it('chaque fiche de FICHES porte un identifiant présent au registre', () => {
+  it('chaque fiche de FICHES porte un identifiant présent à la liste', () => {
     expect(FICHES.length).toBeGreaterThan(0);
     for (const fiche of FICHES) {
       expect(fiche.illustration, `${fiche.id} : sans illustration`).toBeDefined();
-      expect(illustrationPatientConnue(fiche.illustration!), `${fiche.id} : ${fiche.illustration} absent du registre`).toBe(true);
+      expect(illustrationPatientConnue(fiche.illustration!), `${fiche.id} : ${fiche.illustration} absent de la liste`).toBe(true);
     }
   });
 
-  it('un dessin par fiche, jamais le même pour deux fiches', () => {
-    const dessins = FICHES.map((f) => ILLUSTRATIONS_PATIENT[f.illustration!].Dessin);
-    expect(new Set(dessins).size).toBe(FICHES.length);
+  it('une image par fiche, jamais la même pour deux fiches', () => {
     const rendus = FICHES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
     expect(new Set(rendus).size).toBe(FICHES.length);
   });
 
-  it('chaque écran de fiche montre son dessin, et chaque ligne de la liste sa vignette', () => {
+  it('chaque écran de fiche montre son image, et chaque ligne de la liste sa vignette', () => {
     const liste = listeFiches();
     for (const fiche of FICHES) {
       expect(ecranFiche(fiche.id), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
@@ -169,51 +183,46 @@ describe('les sept fiches illustrées (R5)', () => {
     }
   });
 
-  it('l’illustration d’essai de T1 a quitté le registre', () => {
+  it('l’illustration d’essai de T1 a quitté la liste', () => {
     expect(illustrationPatientConnue('essai')).toBe(false);
   });
 });
 
-describe('la table des illustrations', () => {
-  it('chaque entrée a un dessin et un recadrage carré dans la boîte de l’écran', () => {
-    for (const [id, { vignette }] of Object.entries(ILLUSTRATIONS_PATIENT)) {
-      const [x, y, l, h] = vignette.split(' ').map(Number);
-      expect(l, id).toBe(h);
-      expect(x, id).toBeGreaterThanOrEqual(0);
-      expect(y, id).toBeGreaterThanOrEqual(0);
-      expect(x + l, id).toBeLessThanOrEqual(320);
-      expect(y + h, id).toBeLessThanOrEqual(196);
+describe('la liste des illustrations', () => {
+  it('treize identifiants, sans doublon', () => {
+    expect(IDS_ILLUSTRATIONS_PATIENT).toHaveLength(13);
+    expect(new Set(IDS_ILLUSTRATIONS_PATIENT).size).toBe(13);
+  });
+
+  it('chaque identifiant a ses deux fichiers sur le disque (écran et vignette)', () => {
+    for (const id of IDS_ILLUSTRATIONS_PATIENT) {
+      expect(fichierExiste(`${DOSSIER_SCENES}${id}.webp`), `${id}.webp`).toBe(true);
+      expect(fichierExiste(`${DOSSIER_SCENES}${id}-vignette.webp`), `${id}-vignette.webp`).toBe(true);
     }
   });
 
-  it('aucun dessin n’écrit de texte, ni ne charge une image', () => {
-    for (const [id] of Object.entries(ILLUSTRATIONS_PATIENT)) {
-      for (const vignette of [false, true]) {
-        const html = renderToStaticMarkup(createElement(IllustrationPatient, { id, vignette }));
-        expect(html, id).toMatch(/<svg/);
-        expect(html, id).not.toMatch(/<text|<img|<image|href=/);
-      }
+  it('le cadre rend le bon src avec alt vide, la vignette rend <id>-vignette, décoratives toutes deux', () => {
+    for (const id of IDS_ILLUSTRATIONS_PATIENT) {
+      const ecran = renderToStaticMarkup(createElement(IllustrationPatient, { id }));
+      expect(ecran, id).toMatch(new RegExp(`<div[^>]*data-illustration="${id}"[^>]*aria-hidden="true"`));
+      expect(ecran, id).toMatch(new RegExp(`<img[^>]* src="[^"]*/patient/illustrations/scenes/${id}\\.webp"[^>]* alt=""`));
+      expect(ecran, id).not.toMatch(/<svg|<text/);
+      const vignette = renderToStaticMarkup(createElement(IllustrationPatient, { id, vignette: true }));
+      expect(vignette, id).toMatch(new RegExp(`<span[^>]*data-illustration="${id}"[^>]*aria-hidden="true"`));
+      expect(vignette, id).toMatch(new RegExp(`<img[^>]* src="[^"]*/scenes/${id}-vignette\\.webp"[^>]* alt=""`));
+    }
+  });
+
+  it('un identifiant inconnu ne rend rien', () => {
+    for (const id of ['inconnu', '', 'protocole-associer-vignette']) {
+      expect(renderToStaticMarkup(createElement(IllustrationPatient, { id })), id).toBe('');
+      expect(renderToStaticMarkup(createElement(IllustrationPatient, { id, vignette: true })), id).toBe('');
     }
   });
 });
 
-describe('les règles du CSS des illustrations', () => {
-  function regles(css: string): Array<{ selecteur: string; corps: string }> {
-    const sansCommentaires = css.replace(/\/\*[\s\S]*?\*\//g, '');
-    const sansKeyframes = sansCommentaires.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
-    return [...sansKeyframes.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map((m) => ({ selecteur: m[1].trim(), corps: m[2] }));
-  }
-
-  it('« réduire les animations » coupe tout, d’une seule règle', () => {
-    expect(cssIllustrations).toMatch(
-      /@media \(prefers-reduced-motion: reduce\) \{\s*\.anime,\s*\.anime \* \{\s*animation: none !important;\s*\}\s*\}/,
-    );
-  });
-
-  it('toute animation se pose sous `.anime` : rien ne bouge hors du cadre d’un écran (vignettes comprises)', () => {
-    const animees = regles(cssIllustrations).filter(({ corps }) => /\banimation(?:-name)?\s*:\s*(?!none)/.test(corps));
-    for (const { selecteur } of animees) {
-      for (const partie of selecteur.split(',')) expect(partie.trim()).toMatch(/^\.anime\b/);
-    }
+describe('le CSS des illustrations', () => {
+  it('ne porte plus de dessin SVG ni d’animation : les images sont des fichiers', () => {
+    expect(cssIllustrations).not.toMatch(/@keyframes|animation\s*:|\.anime|svg/);
   });
 });

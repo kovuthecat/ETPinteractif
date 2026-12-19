@@ -79,6 +79,14 @@
 
 /* --- un écran : esquisse, titre, texte --------------------------------------------------------- */
 
+/* Bandeau image (P20/S3) : la largeur du bloc, la hauteur suit le rapport du fichier. */
+.bandeau {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
 .esquisse {
   display: block;
   width: 100%;

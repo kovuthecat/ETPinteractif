@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Cigarette, Compass } from 'lucide-react';
 import { NOM_APP } from '../identite';
+import ImagePatient from '../images/ImagePatient';
 import ChoixObjectif from '../objectif/ChoixObjectif';
 import type { Objectif, SaisieObjectif } from '../objectif/objectif';
 import { PLUS_TARD, SOUS_TITRE_CARTE, TITRE_CARTE } from '../objectif/textes';
@@ -45,8 +46,9 @@ export function terminerPlusTard(): FinPresentation {
 }
 
 /**
- * Esquisses de la maquette (`design/maquettes/premier-lancement.html`), en aplats doux ; décoratives.
- * `p-app` reprend le logo de l'app (`public/patient/icons/icone.svg`, sans son fond).
+ * Illustrations de la présentation, décoratives. `p-app` reprend le logo de l'app
+ * (`public/patient/icons/icone.svg`, sans son fond) ; les trois bandeaux sont des images validées
+ * (`public/patient/illustrations/ouverture/`, décision du 2026-12-19).
  */
 function Esquisse({ id }: { id: IllustrationPresentation }) {
   const commun = { className: styles.esquisse, 'aria-hidden': true, focusable: false } as const;
@@ -71,45 +73,10 @@ function Esquisse({ id }: { id: IllustrationPresentation }) {
         </svg>
       );
     case 'p-espaces':
-      return (
-        <svg viewBox="0 0 320 96" {...commun}>
-          <g fill="oklch(48% 0.08 230 / 0.16)">
-            {[20, 94, 168, 242].map((x) => (
-              <rect key={x} x={x} y="22" width="62" height="52" rx="12" />
-            ))}
-          </g>
-          <g fill="oklch(48% 0.08 230)">
-            {[43, 117, 191, 265].map((x) => (
-              <rect key={x} x={x} y="40" width="16" height="16" rx="4" />
-            ))}
-          </g>
-        </svg>
-      );
     case 'p-tel':
-      return (
-        <svg viewBox="0 0 320 110" {...commun}>
-          <rect x="128" y="12" width="64" height="88" rx="12" fill="none" stroke="oklch(45% 0.02 240)" strokeWidth="4" />
-          <path
-            d="M160 36 L178 43 V56 C178 67 170 74 160 77 C150 74 142 67 142 56 V43 Z"
-            fill="oklch(58% 0.09 145 / 0.3)"
-            stroke="oklch(38% 0.09 145)"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
     case 'p-aide':
-      return (
-        <svg viewBox="0 0 320 96" {...commun}>
-          <path
-            d="M140 26 c-6 0 -10 6 -8 12 c6 22 22 38 44 44 c6 2 12 -2 12 -8 v-8 l-14 -6 l-6 6 c-8 -4 -16 -12 -20 -20 l6 -6 l-6 -14 Z"
-            fill="oklch(48% 0.08 230 / 0.25)"
-            stroke="oklch(48% 0.08 230)"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+      // Les trois bandeaux sont des images validées (P20/S3), décoratives : le texte sous l'image suffit.
+      return <ImagePatient famille="ouverture" nom={id} alt="" className={styles.bandeau} />;
   }
 }
 
