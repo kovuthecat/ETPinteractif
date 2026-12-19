@@ -4,27 +4,20 @@
   "portee": "complete",
   "resultat": "PASS",
   "empreinte": "a2717bc2ca396d02aad1c73a5bdc643729ffc99501e8f51a72d53cccec4a88a5",
-  "nonSuivis": [
-    "src/patient/pensees/MesPenseesPieges.tsx",
-    "src/patient/pensees/ecrans.tsx",
-    "src/patient/pensees/pensees.module.css",
-    "src/patient/pensees/rendu.test.tsx",
-    "src/patient/pensees/textes.test.ts",
-    "src/patient/pensees/textes.ts"
-  ],
-  "date": "2026-12-19T10:21:30.108Z",
+  "nonSuivis": [],
+  "date": "2026-12-19T10:23:35.707Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 16075
+      "dureeMs": 13884
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 15633
+      "dureeMs": 14220
     }
   ]
 }
