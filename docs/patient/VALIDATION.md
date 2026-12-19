@@ -12,6 +12,16 @@
 - [ ] **Les légendes sont-elles justes et lisibles au téléphone ?** Mot pour mot celles de la décision ; aucune ne contredit `substituts.ts`.
 - [ ] **Les pictos des 18 outils et des 6 produits** : nets à 64 et 72 px, harmonieux d'une carte à l'autre ? « Mes raisons » et « Mes pensées-pièges » ont désormais une image.
 
+## P20/S4 — Les images des écrans de dossier (2026-12-19)
+
+À juger **au téléphone**, dans Comprendre, puis chaque dossier : 32 écrans montrent maintenant une image validée au lieu du dessin animé (`src/patient/dossiers/illustrations/images.tsx`). Les 7 vignettes de la liste restent vectorielles.
+
+- [ ] **Relecture médicale de l'anatomie** — `reb-d1` (buste, cœur et poumons en transparence douce ; sert aussi `reb-d3`) et `nef-b1` (nicotine vers le cerveau, fumée vers poumons et cœur). Si une image est refusée, son dessin vectoriel revient depuis l'historique git.
+- [ ] **Textes de remplacement (`alt`) à relire** — repris mot pour mot de l'ancien `aria-label`, sauf six écrans servis par l'image d'un autre, dont le texte décrit maintenant ce que l'image montre : `alt-m5` (chemin à rampes, sans la vague), `fpr-f0` (escalier sans porte), `alt-m4` (flacon sur une étagère haute, cadenas ; sans feuille ni croix verte), `pdp-p8` et `alt-m7` (téléphone et main tendue, sans cabinet ni ordonnance), `reb-d3` (silhouette, cœur et poumons en transparence, sans voile de gris).
+- [ ] **Alt qui décrit un mouvement que l'image fixe ne montre pas** — pour les 26 écrans qui gardent l'ancien texte, certains décrivent une animation (par exemple `reb-d1` : « se voilent de gris l'un après l'autre ; puis la couleur revient », `nef-b1` : « une cigarette se dédouble », `psd-a3` : « l'aiguille descend ») alors que l'image est fixe. Décision prise : mot pour mot, comme décidé ; à reprendre si ce décalage gêne.
+- [ ] **« 39 89 »** — posé en HTML sur l'écran vierge du téléphone (`fpr-f7`, `pdp-p8`, `alt-m7`), à 8 % de la largeur de l'image, en gras, encre sombre : lisible à bout de bras, bien centré sur l'écran ?
+- Mesure pour P20/S6 : à 335 px de large (téléphone 375), le cadre image mesure 224 px contre 205 px pour le dessin vectoriel ; `reb-d4` fait exception (768 × 257, cadre plus bas).
+
 ## P20/S5 — Les 13 schémas des dossiers au trait d'encre (2026-12-19)
 
 À juger **au téléphone**, dans Comprendre, puis le dossier : `psd-a5`, `psd-a6` (Pourquoi c'est si dur), `nef-b2`, `nef-b5`, `nef-b6`, `nef-b7` (Nicotine et fumée), `fpr-f1`, `fpr-f2`, `fpr-f6` (Un écart, et après ?), `pdp-p1`, `pdp-p5` (Et le poids ?), `vap-v2`, `vap-v5` (La vapoteuse). Dessins adoptés : `design/maquettes/schemas-vecteurs/` ; l'image fixe de chacun reproduit `build.py` forme par forme.

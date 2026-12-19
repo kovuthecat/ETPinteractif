@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P20/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "d840385f91251b2551f86a85e4b559798c9d36eb599cb4deb15426dabf244187",
+  "nonSuivis": [
+    "src/patient/dossiers/illustrations/images.module.css",
+    "src/patient/dossiers/illustrations/images.tsx"
+  ],
+  "date": "2026-12-19T18:59:24.975Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 19143
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17547
+    }
+  ]
+}
