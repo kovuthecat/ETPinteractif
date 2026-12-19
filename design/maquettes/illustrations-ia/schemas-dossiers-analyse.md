@@ -30,3 +30,23 @@ médicale de l'anatomie générée (`nef-b1`, `reb-d1/d3`). La **flamme d'envie*
 récurrent : elle reste en vecteur, superposée, pour rester identique d'un écran à l'autre. Règles des
 dossiers à reprendre dans chaque message : aucun rouge d'alerte, rien qui retombe, aucune cigarette
 valorisée, aucune aiguille plantée dans un corps, aucun texte dans l'image.
+
+## Images générées (choix de Thibault, 2026-12-19 : « refaire les 32 scènes figurées par familles »)
+
+26 images pour 32 dessins ; le fichier porte l'identifiant du dessin principal (`images/app/dossiers/<id>.png`).
+
+| Image | Sert aussi | Sujet |
+|---|---|---|
+| psd-a7 | alt-m5 (et les pages reb-d7, vap-v8 qui l'emploient déjà) | chemin qui monte, deux rampes |
+| nef-b8 | fpr-f0 | escalier qui descend, main sur la rampe |
+| vap-v7 | — | même escalier, une vapoteuse sur la dernière marche |
+| fpr-f3 | — | une marche ratée, rattrapée à la rampe |
+| nef-b3 | — | boîte de substituts rangée haut, hors de portée d'un enfant |
+| vap-v6 | alt-m4 | flacon rangé haut dans un placard, cadenas, enfant |
+| fpr-f7 | pdp-p8, alt-m7 | téléphone à l'écran vierge, main tendue (« 39 89 » superposé en HTML) |
+| fpr-f4 | — | patch sur le bras, envie qui se calme, croix de pharmacie |
+| pdp-p4 | — | patch sur le bras, bulle de faim qui rapetisse |
+| reb-d1 | reb-d3 | buste, organes sains en transparence douce (relecture médicale) |
+| nef-b1 | — | nicotine vers le cerveau, fumée vers poumons et cœur (relecture médicale) |
+| reb-d4 | — | trois pictos : souffle, tirelire, air clair |
+| psd-a1, psd-a3, nef-b4, fpr-f5, pdp-p0, pdp-p3, pdp-p6, pdp-p7, vap-v1, vap-v3, vap-v4, alt-m1, alt-m3, alt-m6 | — | une image chacun |

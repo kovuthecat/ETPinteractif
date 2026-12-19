@@ -62,3 +62,19 @@ Analyse des schémas : `schemas-dossiers-analyse.md`.
   - **La conversation s'alourdit** : vers la 45e image, la page ChatGPT a planté puis rechargé tout
     l'historique. La dernière requête réseau n'est plus alors l'image neuve : la repérer par un
     identifiant de fichier jamais vu. Pour une prochaine série, ouvrir une nouvelle conversation.
+
+## Dérive du personnage et recalage (2026-12-19)
+
+- Constat (Thibault) : « plus ça va plus le personnage rajeunit ». Dans une longue conversation,
+  chaque image recopie la précédente plus que l'originale : le personnage est devenu collégien
+  (visage rond, grands yeux, cheveux orange vif, sac à dos apparu dans `apres-cigarette`). Une
+  correction par le texte seul a surcorrigé (homme barbu).
+- Remède : l'outil `upload` de l'extension pilote (T-058, dépôt extension-firefox) joint à CHAQUE
+  demande deux images : `images/reference-personnage.jpg` (« Patch, étape 1 » validé, 1024 px) et
+  l'image à refaire, avec « garde tout à l'identique, remplace seulement le personnage ». Résultat
+  fidèle dès le premier essai, composition conservée.
+- À refaire : 7 scènes de l'ancien personnage (mèches grises) et les 16 images de dossiers avec
+  personnage. Faites : `apres-cigarette`, `confiance`, `envies-matin`. Gardées : les 15 substituts,
+  `faire-le-point`, et les dossiers sans personnage (fpr-f7, psd-a1, nef-b4, pdp-p3, pdp-p7).
+- Quota ChatGPT : épuisé après une trentaine d'images dans la journée ; le script s'arrête désormais
+  avant de joindre quoi que ce soit si le message de quota est affiché.
