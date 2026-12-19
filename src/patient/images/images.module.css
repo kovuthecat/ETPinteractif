@@ -1,0 +1,18 @@
+/* Image de l'app patient : invisible jusqu'à son chargement, puis fondu. */
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}
