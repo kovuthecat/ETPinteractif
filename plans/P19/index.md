@@ -31,7 +31,7 @@ dans `docs/patient/VALIDATION.md` à la fin.
 ## Sessions
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [S1](S1.md) | T1-T2 | Données, textes et écrans de l'outil | Sonnet | high | — | — | `src/patient/pensees/` | [ ] |
+| [S1](S1.md) | T1-T2 | Données, textes et écrans de l'outil | Sonnet | high | — | — | `src/patient/pensees/` | [x] 2026-12-19 |
 | [S2](S2.md) | T1-T2 | Branchement : catalogue, Outils, « Mes réponses » en envie | Opus | high | — | S1 | `src/content/tabac/outils.ts` `src/content/tabac/outilsReserves.test.ts` `src/content/tabac/outils.test.ts` `src/patient/outils/` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/CadreOutil.tsx` `src/patient/situations/depart.ts` `src/patient/situations/renduOutils.test.tsx` `src/patient/envie/EcranEnvie.tsx` `src/patient/envie/rendu.test.ts` `src/patient/passeEnsembleP17.test.ts` `src/patient/passeEnsembleP18.test.ts` `src/patient/grapheImports.test.ts` | [ ] |
 | [S3](S3.md) | T1-T2 | Passe d'ensemble, documents à jour, jugements consignés | Sonnet | high | — | S2 | `src/patient/` `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` `PROJECT_MAP.md` | [ ] |
 
