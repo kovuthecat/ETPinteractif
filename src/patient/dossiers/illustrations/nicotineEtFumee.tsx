@@ -63,7 +63,7 @@ export function Flamme({
           className={douce ? styles.cFlammeDouce : styles.cFlamme}
           d="M0 -18 C5 -12 8 -7 7 -2 C6 2 -6 2 -7 -2 C-8 -7 -4 -10 0 -18 Z"
         />
-        <path className={styles.cFlammeInt} stroke="none" d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z" />
+        <path className={styles.cFlammeInt} d="M0 -10 C3 -7 4 -4 3 -1 C2 1 -2 1 -3 -1 C-4 -4 -2 -6 0 -10 Z" />
       </g>
     </g>
   );

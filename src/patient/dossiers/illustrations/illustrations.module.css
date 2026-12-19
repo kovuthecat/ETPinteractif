@@ -173,6 +173,19 @@
 .cVin { fill: var(--ill-vin); }
 .cPastille { fill: var(--ill-pastille); }
 
+/* La flamme d'envie, cernée partout où elle apparaît (P20/S5, choix de Thibault) : le contour d'encre
+   sur la flamme, jamais sur son cœur clair, dans tout dessin, au trait d'encre ou non. L'épaisseur est
+   posée par le groupe de la flamme (`Flamme`, nicotineEtFumee.tsx : 2 à l'écran quelle que soit son
+   échelle, comme le helper `flamme` de build.py). Une braise de cigarette n'est pas une flamme d'envie :
+   elle ne porte pas `.flamme`. */
+.flamme .cFlamme,
+.flamme .cFlammeDouce {
+  stroke: var(--ill-trait);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.flamme .cFlammeInt { stroke: none; }
+
 /* Les trois petits traits verts des images (« c'est bien ») : posés sur leur groupe, hérités par ses traits. */
 .tEclat {
   fill: none;
