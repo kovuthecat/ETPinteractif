@@ -599,6 +599,40 @@ function lireFichier(cheminRelatif: string, encodage: 'utf8' | 'latin1' = 'utf8'
   return fs.readFileSync(new URL(cheminRelatif, import.meta.url), encodage).replace(/\r\n/g, '\n');
 }
 
+/** Le fichier existe-t-il sur le disque ? (chemin relatif à ce fichier de test) */
+function fichierExiste(cheminRelatif: string): boolean {
+  const fs = (
+    globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+  ).process?.getBuiltinModule?.('node:fs') as { existsSync: (chemin: URL) => boolean };
+  return fs.existsSync(new URL(cheminRelatif, import.meta.url));
+}
+
+describe('Les illustrations de la présentation (P20/S3)', () => {
+  const BANDEAUX = [
+    { id: 'p-espaces', ecran: 2, largeur: 960, hauteur: 322 },
+    { id: 'p-tel', ecran: 3, largeur: 960, hauteur: 308 },
+    { id: 'p-aide', ecran: 4, largeur: 960, hauteur: 170 },
+  ] as const;
+
+  it.each(BANDEAUX)('$id : l\'écran rend l\'image du bon fichier, décorative, à la taille du fichier', ({ id, ecran, largeur, hauteur }) => {
+    const html = ecranPremiere(ecran);
+    expect(html).toMatch(
+      new RegExp(`<img[^>]* src="[^"]*/patient/illustrations/ouverture/${id}\\.webp"[^>]* alt=""[^>]* width="${largeur}" height="${hauteur}"`),
+    );
+    expect(fichierExiste(`../../../public/patient/illustrations/ouverture/${id}.webp`), `${id}.webp`).toBe(true);
+    // Plus de SVG de bandeau : l'écran n'a plus que l'image.
+    expect(html).not.toMatch(/<svg[^>]*esquisse/);
+    // La revue (rouverte depuis « À propos ») montre la même image.
+    expect(ecranRevue(ecran)).toContain(`/ouverture/${id}.webp`);
+  });
+
+  it('p-app reste le logo vectoriel : un <svg>, aucune image', () => {
+    const html = ecranPremiere(0);
+    expect(html).toMatch(/<svg[^>]*aria-hidden="true"[^>]*viewBox="110 80 290 340"|<svg[^>]*viewBox="110 80 290 340"[^>]*aria-hidden="true"/);
+    expect(html).not.toContain('<img');
+  });
+});
+
 describe('Passe d\'ensemble (P12/S18) : la présentation tient sans défiler à 360 × 640', () => {
   it('la place réservée aux deux boutons fixes n\'est pas comptée deux fois (32 px ici + 64 px de `<main>`)', () => {
     // Mesuré au navigateur : avec 96 px ici en plus des 64 px de `<main>`, l'écran 5 (« Où trouver de
