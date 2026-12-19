@@ -50,3 +50,9 @@ valorisée, aucune aiguille plantée dans un corps, aucun texte dans l'image.
 | nef-b1 | — | nicotine vers le cerveau, fumée vers poumons et cœur (relecture médicale) |
 | reb-d4 | — | trois pictos : souffle, tirelire, air clair |
 | psd-a1, psd-a3, nef-b4, fpr-f5, pdp-p0, pdp-p3, pdp-p6, pdp-p7, vap-v1, vap-v3, vap-v4, alt-m1, alt-m3, alt-m6 | — | une image chacun |
+
+**Validation (Thibault, 2026-12-19)** : les 26 images des dossiers sont **toutes validées**, après
+recalage du personnage sur `images/reference-personnage.jpg` ; pdp-p7 refaite (cœur sans visage) ;
+vap-v3, vap-v4, alt-m1, alt-m3, alt-m6 créées en joignant la référence et pdp-p6 comme exemple de
+style. Reste ouvert : la relecture médicale de reb-d1 et nef-b1 avant intégration. Suite : retoucher
+les 13 schémas vectoriels, puis le plan d'intégration (WebP, fondu d'apparition).

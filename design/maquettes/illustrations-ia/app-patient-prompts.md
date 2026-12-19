@@ -78,3 +78,9 @@ Analyse des schémas : `schemas-dossiers-analyse.md`.
   `faire-le-point`, et les dossiers sans personnage (fpr-f7, psd-a1, nef-b4, pdp-p3, pdp-p7).
 - Quota ChatGPT : épuisé après une trentaine d'images dans la journée ; le script s'arrête désormais
   avant de joindre quoi que ce soit si le message de quota est affiché.
+- Création d'une image sans original (2026-12-19) : joindre la référence du personnage ET une image
+  adoptée de la série comme « exemple de style, ne recopie pas sa composition ». Les cinq images
+  ainsi faites (vap-v3, vap-v4, alt-m1, alt-m3, alt-m6) ont été validées du premier coup.
+- Pose incohérente d'un personnage vu de dos (« Dans le temps ») : corriger le geste seul ne suffit
+  pas, changer l'angle (trois-quarts face) rend l'objet tenu lisible.
+- Toutes les illustrations de l'app patient sont validées par Thibault le 2026-12-19.
