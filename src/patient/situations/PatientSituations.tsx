@@ -15,7 +15,7 @@ import FinEnvie from '../envie/FinEnvie';
 import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
 import { favorisAffichables } from '../favoris/favoris';
 import { useFavoris } from '../favoris/useFavoris';
-import { autresExercices } from '../outils/exerciceEnvie';
+import { OUTIL_PENSEES_PIEGES, autresExercices, avecMesReponses } from '../outils/exerciceEnvie';
 import {
   TITRE_MAINTENANT,
   TITRE_PROCHAINE_FOIS,
@@ -44,6 +44,7 @@ import Jouer from '../jouer/Jouer';
 import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
 import MesPenseesPieges, { etapePrecedente, type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
+import { aUneReponseGardee } from '../pensees/pensees';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
@@ -132,11 +133,14 @@ export { PIED_OUTIL, RETOUR_OUTIL } from './CadreOutil';
  * Les outils dont l'exercice signale sa fin (P16/S2, liste fermée) : à cette fin, « J'ai terminé »
  * passe de la pastille au bouton plein. Les 4D et le minuteur de Bouger et de Surfer (`onFin`),
  * Respirer dans la page (`onFin`, P16/S7), Regarder hors envie (`surFin`) — pendant une envie, sa fin
- * vaut déjà « J'ai terminé ». Les autres outils n'ont pas de fin définie : la pastille reste discrète
+ * vaut déjà « J'ai terminé ». « Mes pensées-pièges » pendant une envie (P19/S2) : la lecture de « Mes
+ * réponses » vaut faite, elle signale sa fin à l'ouverture (hors envie, l'outil complet compte après un
+ * geste, comme les autres). Les autres outils n'ont pas de fin définie : la pastille reste discrète
  * jusqu'au bout.
  */
 export function signaleSaFin(outil: Outil, envie: boolean): boolean {
   if (outil.id === 'outil-regarder') return !envie;
+  if (outil.id === OUTIL_PENSEES_PIEGES) return envie;
   return (
     outil.interactif === 'vague4d' ||
     outil.interactif === 'bouger' ||
@@ -149,7 +153,22 @@ export function signaleSaFin(outil: Outil, envie: boolean): boolean {
 export const OUTIL_MES_RAISONS = 'outil-mes-raisons';
 
 /** L'outil « Mes pensées-pièges » (P19/S2) : complet hors envie, « Mes réponses » en lecture pendant une envie. */
-export const OUTIL_PENSEES_PIEGES = 'outil-pensees-pieges';
+export { OUTIL_PENSEES_PIEGES };
+
+/**
+ * « Mes réponses » (P19/S2 ; décision du 2026-12-19, point 5) : en pleine envie, les cartes de « Mes
+ * pensées-pièges » en lecture — rien à écrire, on les change dans Outils ; sans réponse gardée, l'état
+ * vide de l'outil. Les renvois (Respirer, la tirelire) n'existent pas en lecture. La lecture vaut faite :
+ * elle signale sa fin à l'ouverture (`onFin`), « J'ai terminé » compte sans geste.
+ */
+export function LectureMesReponses({ onFin }: { onFin?: () => void }) {
+  const finRef = useRef(onFin);
+  finRef.current = onFin;
+  useEffect(() => {
+    finRef.current?.();
+  }, []);
+  return <MesPenseesPieges mode="lecture" onOuvrirOutil={() => {}} />;
+}
 
 // à revalider (Thibault) : la phrase sous « Je dépasse mes craintes », à la racine de Mes outils
 // (mots de la maquette P17/S4, planche 6).
@@ -857,7 +876,11 @@ export default function PatientSituations({
       setEtapePensees(null);
       setFinPour(null);
     };
-    const autres = envie ? autresExercices(activeOutilId ?? '', favoris, OUTILS) : [];
+    // « Autre chose ? » : la liste de base, puis « Mes réponses » juste après « Mes raisons » dès qu'une
+    // réponse est gardée (P19/S2) — absente quand « Mes pensées-pièges » est l'outil ouvert.
+    const autres = envie
+      ? avecMesReponses(autresExercices(activeOutilId ?? '', favoris, OUTILS), activeOutilId ?? '', aUneReponseGardee())
+      : [];
     const cadreOutil = (outil: Outil, contenu: ReactNode) => (
       <CadreOutil
         outil={outil}
@@ -1019,7 +1042,11 @@ export default function PatientSituations({
     // patron de « Mes raisons » (cadre commun). Hors envie, l'outil complet, à froid : l'écran est tenu
     // ici (`etapePensees`) pour que le « ‹ » ramène à l'écran précédent ; ses renvois (Respirer, la
     // tirelire) s'empilent dessus, comme les gestes des 4D. « J'ai terminé » n'y compte qu'après un geste
-    // (pas d'entrée à `EXEMPTES_GESTE`).
+    // (pas d'entrée à `EXEMPTES_GESTE`). Pendant une envie — par « Mes réponses » dans « Autre chose ? »
+    // comme par l'écran d'une phrase (outil transverse) —, la lecture seule, qui signale sa fin.
+    if (activeOutil && activeOutil.id === OUTIL_PENSEES_PIEGES && envie) {
+      return cadreOutil(activeOutil, <LectureMesReponses onFin={signalerFin} />);
+    }
     if (activeOutil && activeOutil.id === OUTIL_PENSEES_PIEGES) {
       return cadreOutil(
         activeOutil,

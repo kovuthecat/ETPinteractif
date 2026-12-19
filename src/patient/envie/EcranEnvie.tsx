@@ -77,7 +77,11 @@ export function RevenirExercice({ onRevenir }: { onRevenir: () => void }) {
 }
 
 interface AutreChoseProps {
-  /** Les autres exercices lancés d'office, favoris en tête (`autresExercices`). */
+  /**
+   * Les autres exercices lancés d'office, favoris en tête (`autresExercices`) ; « Mes réponses »
+   * (P19/S2) y est inséré juste après « Mes raisons » quand une réponse est gardée (`avecMesReponses`),
+   * avec son propre libellé. Chaque pastille montre le `titre` reçu, tel quel.
+   */
   exercices: readonly { id: string; titre: string }[];
   /** Les identifiants en favori : leur pastille porte une étoile. */
   favoris: readonly string[];

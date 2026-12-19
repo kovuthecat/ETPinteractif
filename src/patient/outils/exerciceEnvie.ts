@@ -12,6 +12,7 @@
  * « Occuper les mains et la bouche » n'en est plus (P18/S3, planche 8 : rangé en « Pour la prochaine
  * fois ») : ni lancé d'office, ni proposé dans « Autre chose ? ».
  */
+import { TITRE_MES_REPONSES } from '../pensees/textes';
 import { LANCES_D_OFFICE, lanceDoffice } from './tempsOutils';
 
 /** L'exercice lancé quand aucun favori ne convient : Respirer. */
@@ -49,4 +50,27 @@ export function autresExercices<T extends { id: string }>(
     if (outil) sortie.push(outil);
   }
   return sortie;
+}
+
+/** « Mes pensées-pièges » (P19/S2) : jamais lancé d'office, mais relu en pleine envie par « Mes réponses ». */
+export const OUTIL_PENSEES_PIEGES = 'outil-pensees-pieges';
+const OUTIL_MES_RAISONS = 'outil-mes-raisons';
+
+/**
+ * Les pastilles de « Autre chose ? » (P19/S2 ; décision du 2026-12-19, point 5) : la liste de base
+ * (`autresExercices`, inchangée), plus « Mes réponses » juste après « Mes raisons » — seulement si au
+ * moins une réponse est gardée (`aDesReponses`, lu par `cartes`), et jamais quand « Mes pensées-pièges »
+ * est l'outil ouvert. La pastille porte son propre libellé, pas le titre de l'outil. « Mes raisons »
+ * absente de la liste (c'est l'exercice en cours) : « Mes réponses » vient en tête, juste après lui.
+ * Pure : la liste reçue n'est pas modifiée.
+ */
+export function avecMesReponses(
+  exercices: readonly { id: string; titre: string }[],
+  courant: string,
+  aDesReponses: boolean,
+): { id: string; titre: string }[] {
+  if (!aDesReponses || courant === OUTIL_PENSEES_PIEGES) return [...exercices];
+  const rang = exercices.findIndex((o) => o.id === OUTIL_MES_RAISONS);
+  const place = rang < 0 ? 0 : rang + 1;
+  return [...exercices.slice(0, place), { id: OUTIL_PENSEES_PIEGES, titre: TITRE_MES_REPONSES }, ...exercices.slice(place)];
 }

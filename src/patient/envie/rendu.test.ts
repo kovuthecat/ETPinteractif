@@ -389,6 +389,50 @@ describe('T2 (P16/S7) — Respirer lancé par « Envie » : l\'échelle et « Au
     expect(texte(bloc)).toContain('Jouer , en favori');
   });
 
+  // P19/S2 · T2 — « Mes réponses » (décision du 2026-12-19, point 5) : juste après « Mes raisons », dès
+  // qu'une réponse est gardée (`cartes`) ; la liste de base ne bouge pas.
+  const pastillesAutreChose = (html: string) =>
+    [...html.slice(html.indexOf(AUTRE_CHOSE)).matchAll(/<button type="button" class="[^"]*_puceExercice_[^"]*">([^<]+)/g)].map(
+      (m) => m[1].replace(/&#x27;/g, "'"),
+    );
+  const PENSEES = 'etp.patient.pensees';
+  const FAVORIS = { 'etp.patient.favoris': ['outil-journal', 'outil-jouer'] };
+  // La liste d'aujourd'hui, mesurée plus haut (favoris en tête, « Mes raisons » ensuite).
+  const AUJOURDHUI = ['Jouer', 'Mes raisons', 'Laisser passer la vague — les 4D', 'Bouger 10 minutes', "Surfer sur l'envie", 'Regarder'];
+
+  it('« Mes réponses » — sans réponse gardée : les pastilles d\'aujourd\'hui, même ordre, même nombre', () => {
+    simulerStockage(FAVORIS);
+    const sans = pastillesAutreChose(situations({ envie: true, outil: 'outil-respiration' }));
+    expect(sans).toEqual(AUJOURDHUI);
+    expect(sans).not.toContain('Mes réponses');
+  });
+
+  it('« Mes réponses » — une pensée cochée sans réponse ne fait pas apparaître la pastille', () => {
+    simulerStockage({ ...FAVORIS, [PENSEES]: { cochees: ['juste-une', 'me-ferait-du-bien'], libres: ['Je le mérite'], reponses: {} } });
+    expect(pastillesAutreChose(situations({ envie: true, outil: 'outil-respiration' }))).toEqual(AUJOURDHUI);
+    // Une réponse gardée pour une pensée décochée ne compte pas non plus (elle n'a pas de carte).
+    simulerStockage({ ...FAVORIS, [PENSEES]: { cochees: [], libres: [], reponses: { 'juste-une': 'Je respire.' } } });
+    expect(pastillesAutreChose(situations({ envie: true, outil: 'outil-respiration' }))).not.toContain('Mes réponses');
+  });
+
+  it('« Mes réponses » — avec une réponse : juste après « Mes raisons », la liste de base intacte autour', () => {
+    simulerStockage({ ...FAVORIS, [PENSEES]: { cochees: ['juste-une'], libres: [], reponses: { 'juste-une': 'Je peux attendre un peu.' } } });
+    const avec = pastillesAutreChose(situations({ envie: true, outil: 'outil-respiration' }));
+    expect(avec).toHaveLength(AUJOURDHUI.length + 1);
+    expect(avec.indexOf('Mes réponses')).toBe(avec.indexOf('Mes raisons') + 1);
+    expect(avec.filter((t) => t !== 'Mes réponses')).toEqual(AUJOURDHUI);
+    // Le titre de l'outil n'est pas la pastille.
+    expect(avec).not.toContain('Mes pensées-pièges');
+  });
+
+  it('« Mes réponses » — absente quand l\'outil est ouvert', () => {
+    simulerStockage({ [PENSEES]: { cochees: ['juste-une'], libres: [], reponses: { 'juste-une': 'Je peux attendre un peu.' } } });
+    const html = situations({ envie: true, outil: 'outil-pensees-pieges' });
+    expect(texte(html)).toContain(AUTRE_CHOSE);
+    expect(pastillesAutreChose(html)).not.toContain('Mes réponses');
+    expect(pastillesAutreChose(html)).toContain('Mes raisons');
+  });
+
   it('hors envie : ni échelle ni « Autre chose ? » ; Respirer est dans la page aussi', () => {
     simulerStockage();
     const html = situations({ outil: 'outil-respiration' });

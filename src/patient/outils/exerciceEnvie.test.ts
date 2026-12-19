@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OUTILS } from '../../content/tabac/outils';
-import { EXERCICE_PAR_DEFAUT, autresExercices, choisirExercice } from './exerciceEnvie';
+import { EXERCICE_PAR_DEFAUT, OUTIL_PENSEES_PIEGES, autresExercices, avecMesReponses, choisirExercice } from './exerciceEnvie';
 import { LANCES_D_OFFICE, lanceDoffice } from './tempsOutils';
 
 const RESPIRER = 'outil-respiration';
@@ -91,5 +91,53 @@ describe('autresExercices — « Autre chose ? » (P16/S7, T1)', () => {
   it('un outil que l\'app ne connaît pas n\'est pas proposé', () => {
     const sansJouer = OUTILS.filter((o) => o.id !== 'outil-jouer');
     expect(ids(autresExercices(RESPIRER, ['outil-jouer'], sansJouer))).not.toContain('outil-jouer');
+  });
+});
+
+// P19/S2 · T2 — « Mes réponses » : une pastille posée sur la liste de base, qui, elle, ne bouge pas.
+describe('avecMesReponses — « Mes réponses » dans « Autre chose ? » (P19/S2, T2)', () => {
+  const ids = (outils: readonly { id: string }[]) => outils.map((o) => o.id);
+
+  it('la liste de base ne connaît pas « Mes pensées-pièges » : jamais lancé d\'office, jamais proposé, même en favori', () => {
+    expect(lanceDoffice(OUTIL_PENSEES_PIEGES)).toBe(false);
+    expect(LANCES_D_OFFICE).not.toContain(OUTIL_PENSEES_PIEGES);
+    expect(choisirExercice([OUTIL_PENSEES_PIEGES], OUTILS)).toBe(RESPIRER);
+    for (const courant of [RESPIRER, VAGUE, 'outil-mes-raisons']) {
+      expect(ids(autresExercices(courant, [OUTIL_PENSEES_PIEGES], OUTILS)), courant).not.toContain(OUTIL_PENSEES_PIEGES);
+    }
+  });
+
+  it('sans réponse gardée : la liste reçue, telle quelle (même ordre, même nombre)', () => {
+    const base = autresExercices(RESPIRER, [], OUTILS);
+    expect(avecMesReponses(base, RESPIRER, false)).toEqual(base.map((o) => o));
+    expect(avecMesReponses(base, RESPIRER, false)).toHaveLength(6);
+  });
+
+  it('avec une réponse : « Mes réponses » juste après « Mes raisons », sous son propre libellé', () => {
+    const base = autresExercices(RESPIRER, ['outil-jouer'], OUTILS);
+    const liste = avecMesReponses(base, RESPIRER, true);
+    expect(liste).toHaveLength(base.length + 1);
+    const rangRaisons = liste.findIndex((o) => o.id === 'outil-mes-raisons');
+    expect(liste[rangRaisons + 1]).toEqual({ id: OUTIL_PENSEES_PIEGES, titre: 'Mes réponses' });
+    // Le reste garde son ordre.
+    expect(ids(liste.filter((o) => o.id !== OUTIL_PENSEES_PIEGES))).toEqual(ids(base));
+  });
+
+  it('« Mes raisons » en cours : « Mes réponses » vient en tête, juste après lui', () => {
+    const base = autresExercices('outil-mes-raisons', [], OUTILS);
+    expect(ids(base)).not.toContain('outil-mes-raisons');
+    expect(avecMesReponses(base, 'outil-mes-raisons', true)[0].id).toBe(OUTIL_PENSEES_PIEGES);
+  });
+
+  it('absente quand « Mes pensées-pièges » est l\'outil ouvert', () => {
+    const base = autresExercices(OUTIL_PENSEES_PIEGES, [], OUTILS);
+    expect(ids(avecMesReponses(base, OUTIL_PENSEES_PIEGES, true))).not.toContain(OUTIL_PENSEES_PIEGES);
+  });
+
+  it('ne modifie pas la liste reçue', () => {
+    const base = autresExercices(RESPIRER, [], OUTILS);
+    const copie = ids(base);
+    avecMesReponses(base, RESPIRER, true);
+    expect(ids(base)).toEqual(copie);
   });
 });

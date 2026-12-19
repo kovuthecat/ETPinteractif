@@ -31,6 +31,7 @@ import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
 import { LIBELLES_PATIENT, SANS_NUANCE, nuances } from './libellesPatient';
 import PatientSituations, {
   CarteOutil,
+  LectureMesReponses,
   ListePhrases,
   NOM_NUANCES,
   NuancesPhrase,
@@ -1882,12 +1883,16 @@ describe('« J\'ai terminé » plein à la fin de l\'exercice (P16/S2, T2)', () 
   const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
   const QUATRE = [VAGUE, outilPar('bouger'), outilPar('surfer'), REGARDER];
 
-  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin ; les treize autres (« Mes raisons » et « Mes pensées-pièges », P19/S2, compris), non', () => {
+  it('liste fermée : les 4D, Bouger, Surfer, Respirer (P16/S7) et Regarder hors envie signalent leur fin, « Mes pensées-pièges » en envie seulement (P19/S2) ; les douze autres (« Mes raisons » compris), non', () => {
     expect(OUTILS.filter((o) => signaleSaFin(o, false)).map((o) => o.id).sort()).toEqual(
       [...QUATRE, RESPIRER].map((o) => o.id).sort(),
     );
-    const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER);
-    expect(autres).toHaveLength(13);
+    // « Mes pensées-pièges » : sa lecture « Mes réponses » vaut faite pendant une envie ; hors envie, non.
+    const pensees = OUTILS.find((o) => o.id === 'outil-pensees-pieges')!;
+    expect(signaleSaFin(pensees, false)).toBe(false);
+    expect(signaleSaFin(pensees, true)).toBe(true);
+    const autres = OUTILS.filter((o) => !QUATRE.includes(o) && o !== RESPIRER && o !== pensees);
+    expect(autres).toHaveLength(12);
     for (const o of autres) {
       for (const envie of [false, true]) expect(signaleSaFin(o, envie), `${o.id} envie=${envie}`).toBe(false);
     }
@@ -2325,7 +2330,10 @@ describe('« J\'ai terminé » ne compte un outil qu\'après un geste (P18/S4, T
           .replace(/<button[^>]*data-sortie-outil=""[^>]*>[\s\S]*?<\/button>/g, '');
         const fin = envie ? zone.search(new RegExp(AUTRE_CHOSE)) : -1;
         const dedans = fin >= 0 ? zone.slice(0, fin) : zone;
-        if (!EXEMPTES_GESTE.includes(o.id)) expect(dedans, `${o.id} (envie=${envie})`).toMatch(interactif);
+        // « Mes pensées-pièges » pendant une envie (P19/S2) : sa lecture n'a rien à toucher, et signale sa
+        // fin à l'ouverture (`signaleSaFin`) — « J'ai terminé » y compte sans geste, sans exemption.
+        const lectureQuiFinit = envie && o.id === 'outil-pensees-pieges' && signaleSaFin(o, true);
+        if (!EXEMPTES_GESTE.includes(o.id) && !lectureQuiFinit) expect(dedans, `${o.id} (envie=${envie})`).toMatch(interactif);
       }
     }
     // Seuls les substituts restent hors du cadre : un nouvel outil ne s'y soustrait pas sans qu'on le voie.
@@ -2472,5 +2480,108 @@ describe('« Mes pensées-pièges » dans Outils (P19/S2, T1)', () => {
     });
     boutonNomme(cadreSeul(), J_AI_TERMINE).props.onClick?.();
     expect(sorties).toEqual(['ferme']);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P19/S2 · T2 — « Mes réponses » en pleine envie (décision du 2026-12-19, point 5) : l'outil en lecture,
+// qui compte comme fait.
+// ---------------------------------------------------------------------------------------
+
+describe('« Mes pensées-pièges » pendant une envie : « Mes réponses », en lecture (P19/S2, T2)', () => {
+  const PENSEES = OUTILS.find((o) => o.id === 'outil-pensees-pieges')!;
+  const garder = (etat: object) => localStorage.setItem('etp.patient.pensees', JSON.stringify(etat));
+
+  it('en envie : « Mes réponses » et ses cartes, finies sur la réponse, sans champ ni case ni renvoi', () => {
+    garder({ cochees: ['juste-une', 'me-ferait-du-bien'], libres: [], reponses: { 'juste-une': 'Je peux attendre un peu.' } });
+    const h = ecran({ outil: PENSEES.id, envie: true });
+    expect(h).toMatch(classe('cadreOutil'));
+    const zone = h.slice(h.search(classe('corpsOutil')), h.search(new RegExp(AUTRE_CHOSE)));
+    const t = texte(zone);
+    expect(t).toContain('Mes réponses');
+    expect(t).toContain('Juste une, ça ne compte pas.');
+    expect(t).toContain('Je peux attendre un peu.');
+    expect(t.indexOf('Juste une, ça ne compte pas.')).toBeLessThan(t.indexOf('Je peux attendre un peu.'));
+    // La pensée cochée sans réponse n'a pas de carte.
+    expect(t).not.toContain('Une cigarette me ferait du bien.');
+    // Rien à écrire, rien à cocher, aucun renvoi ; l'outil complet (le choix, l'introduction) n'est pas là.
+    expect(zone).not.toMatch(/<input\b|<textarea\b|<button\b/);
+    expect(t).not.toContain('Cochez celles que vous reconnaissez');
+    // Le cadre de l'envie l'entoure.
+    expect(texte(h)).toContain(QUESTION_ECHELLE);
+  });
+
+  it('en envie, sans réponse : l\'état vide de la lecture, sans carte', () => {
+    const t = texte(ecran({ outil: PENSEES.id, envie: true }));
+    expect(t).toContain('Mes réponses');
+    expect(t).toContain("Aucune réponse n'est encore gardée.");
+  });
+
+  it('la lecture signale sa fin à l\'ouverture : « J\'ai terminé » passe plein et compte, sans geste', () => {
+    garder({ cochees: ['juste-une'], libres: [], reponses: { 'juste-une': 'Je peux attendre un peu.' } });
+    const rendu = monter(PatientSituations, {
+      onBack: rien,
+      onNavigate: rien,
+      phrase: null,
+      situation: null,
+      outil: PENSEES.id,
+      onOpenOutil: rien,
+      onCloseOutil: rien,
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+      onFinEnvie: rien,
+      envie: true,
+    });
+    const lecture = elements(rendu()).find((e) => e.type === LectureMesReponses)!;
+    expect(lecture, 'la lecture est montée').toBeDefined();
+    expect(elements(rendu()).some((e) => e.type === MesPenseesPieges)).toBe(false);
+    expect(elements(rendu()).find((e) => e.type === CadreOutil)!.props.finAtteinte).toBe(false);
+    // L'effet de montage de la lecture appelle `onFin` (le banc n'exécute pas les effets : on le joue).
+    (lecture.props.onFin as () => void)();
+    expect(elements(rendu()).find((e) => e.type === CadreOutil)!.props.finAtteinte).toBe(true);
+    // Fin atteinte : le cadre compte « J'ai terminé » sans geste.
+    const sorties: string[] = [];
+    const cadreSeul = monter(CadreOutil, {
+      outil: PENSEES,
+      favori: false,
+      onBasculerFavori: rien,
+      onRetour: rien,
+      onTerminer: () => sorties.push('compte'),
+      onFermer: () => sorties.push('ferme'),
+      finAtteinte: true,
+      zoneFavoris: null,
+      children: createElement('p', null, 'Contenu'),
+    });
+    boutonNomme(cadreSeul(), J_AI_TERMINE).props.onClick?.();
+    expect(sorties).toEqual(['compte']);
+  });
+
+  // Sans navigateur, les effets ne tournent pas : l'appel de `onFin` au montage se lit dans la source.
+  it('`LectureMesReponses` rend l\'outil en mode lecture ; `onFin` est appelé par son effet de montage, une fois', () => {
+    const h = renderToStaticMarkup(createElement(LectureMesReponses, { onFin: rien }));
+    expect(texte(h)).toContain('Mes réponses');
+    expect(sourceSituations).toMatch(/<MesPenseesPieges mode="lecture"/);
+    expect(sourceSituations).toMatch(/useEffect\(\(\) => \{\s*finRef\.current\?\.\(\);\s*\}, \[\]\);/);
+  });
+
+  it('pendant une envie, l\'outil ouvert depuis une phrase (transverse) s\'ouvre lui aussi en lecture', () => {
+    const phrase = PHRASES[0];
+    const h = renderToStaticMarkup(
+      createElement(PatientSituations, {
+        onBack: rien,
+        onNavigate: rien,
+        phrase: phrase.id,
+        situation: null,
+        outil: PENSEES.id,
+        onOpenOutil: rien,
+        onCloseOutil: rien,
+        onOtherSituation: rien,
+        onOpenMotivations: rien,
+        onFinEnvie: rien,
+        envie: true,
+      }),
+    );
+    expect(texte(h)).toContain('Mes réponses');
+    expect(texte(h)).not.toContain('Cochez celles que vous reconnaissez');
   });
 });

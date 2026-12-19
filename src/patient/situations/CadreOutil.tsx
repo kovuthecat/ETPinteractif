@@ -26,7 +26,9 @@ export const SELECTEUR_GESTE = 'button, input, textarea, select, [role="button"]
 /**
  * Les outils sans geste possible, ou qui ont leur propre fin : « J'ai terminé » y compte comme avant.
  * Mes raisons et les substituts se lisent ; Regarder se termine de lui-même. Liste fermée, testée : un
- * outil sans élément interactif oublié ici ne compterait plus jamais.
+ * outil sans élément interactif oublié ici ne compterait plus jamais. « Mes pensées-pièges » (P19/S2)
+ * n'y est pas, à dessein : hors envie on y écrit (un geste compte) ; pendant une envie, sa lecture
+ * « Mes réponses » signale sa fin à l'ouverture (`finAtteinte`, `signaleSaFin`).
  */
 export const EXEMPTES_GESTE: readonly string[] = ['outil-mes-raisons', 'outil-substituts', 'outil-regarder'];
 
