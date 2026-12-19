@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-automesure-brassard-a">
+<title>Automesure de la tension, brassard au bras</title>
+<style>
+.x-cardio-automesure-brassard-cu{transform-box:fill-box;animation:x-cardio-automesure-brassard-cu 6s ease-in-out 0s infinite}
+@keyframes x-cardio-automesure-brassard-cu{0%{transform:scale(.94)}40%,100%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-automesure-brassard-a,.x-cardio-automesure-brassard-a *{animation:none !important}}
+</style>
+<path d="M232 86C262 74 290 68 312 64C322 94 380 106 410 66C446 78 478 104 488 142C482 176 470 196 458 206L452 306H184L206 190Z" fill="#f6ece0" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 305L486 305" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 278 L300 312 L190 336 L100 356" fill="none" stroke="#4c575f" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 278 L300 312 L190 336 L100 356" fill="none" stroke="#f4d9c8" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 334C88 332 60 340 40 360C48 376 72 384 96 394C112 402 132 400 144 384L150 340Z" fill="#f4d9c8" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 352C92 346 108 350 112 358" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 262C350 310 320 340 270 372C230 396 205 400 214 412C230 428 300 430 330 408" fill="none" stroke="#8d99a3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-cardio-automesure-brassard-cu" style="transform-box:fill-box;transform-origin:center">
+<path d="M330 258L378 186C402 184 432 190 456 204L452 300C432 312 410 316 388 308Z" fill="#9eaab4" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M380 192C372 230 376 270 388 308" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(-10 400 392)"><rect x="345" y="352" width="110" height="84" rx="10" fill="#f3e3d3" stroke="#4c575f" stroke-width="3"/><rect x="364" y="368" width="66" height="44" rx="6" fill="#c9d1bf" stroke="#4c575f" stroke-width="3"/><rect x="376" y="420" width="26" height="8" rx="4" fill="#f3e3d3" stroke="#4c575f" stroke-width="2"/></g>
+<path d="M291 222C276 210 274 196 284 192C289 190 291 194 291 197C291 194 293 190 298 192C308 196 306 210 291 222Z" fill="#c85d52"/>
+<path d="M254 208L275 208" fill="none" stroke="#c85d52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/><path d="M310 209L348 212" fill="none" stroke="#c85d52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+</svg>

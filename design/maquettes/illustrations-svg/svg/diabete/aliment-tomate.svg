@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Tomate entière et demi-tomate</title>
+<ellipse cx="190" cy="235" rx="130" ry="112" fill="#c53621"/>
+<ellipse cx="186" cy="229" rx="128" ry="108" fill="#e3452c"/>
+<ellipse cx="130" cy="190" rx="38" ry="24" transform="rotate(-35 130 190)" fill="#ee6a50"/>
+<path d="M190 140C160 128 120 138 95 152C130 150 165 160 190 150Z" fill="#7f9a55"/>
+<path d="M190 138C210 118 235 105 256 97C240 120 225 138 200 152Z" fill="#7f9a55"/>
+<path d="M186 135C170 118 145 105 130 95C150 125 165 140 188 150Z" fill="#7f9a55"/>
+<path d="M180 150C160 170 148 190 140 205C170 195 190 175 195 155Z" fill="#7f9a55"/>
+<path d="M195 152C215 165 235 185 242 200C215 192 195 175 190 158Z" fill="#7f9a55"/>
+<rect x="183" y="100" width="14" height="42" rx="6" fill="#5f7a3e"/>
+<ellipse cx="338" cy="314" rx="112" ry="100" fill="#c53621"/>
+<ellipse cx="338" cy="304" rx="108" ry="92" fill="#e3452c"/>
+<ellipse cx="338" cy="304" rx="92" ry="78" fill="#f39a82"/>
+<ellipse cx="371" cy="332" rx="32" ry="26" transform="rotate(45 371 332)" fill="#de5236"/>
+<ellipse cx="385" cy="344" rx="5" ry="8" transform="rotate(135 385 344)" fill="#f6dba5"/>
+<ellipse cx="385" cy="323" rx="4" ry="7" transform="rotate(115 385 323)" fill="#f6dba5"/>
+<ellipse cx="360" cy="344" rx="4" ry="7" transform="rotate(155 360 344)" fill="#f6dba5"/>
+<ellipse cx="305" cy="332" rx="32" ry="26" transform="rotate(135 305 332)" fill="#de5236"/>
+<ellipse cx="291" cy="344" rx="5" ry="8" transform="rotate(225 291 344)" fill="#f6dba5"/>
+<ellipse cx="316" cy="344" rx="4" ry="7" transform="rotate(205 316 344)" fill="#f6dba5"/>
+<ellipse cx="291" cy="323" rx="4" ry="7" transform="rotate(245 291 323)" fill="#f6dba5"/>
+<ellipse cx="305" cy="276" rx="32" ry="26" transform="rotate(225 305 276)" fill="#de5236"/>
+<ellipse cx="291" cy="264" rx="5" ry="8" transform="rotate(315 291 264)" fill="#f6dba5"/>
+<ellipse cx="291" cy="285" rx="4" ry="7" transform="rotate(295 291 285)" fill="#f6dba5"/>
+<ellipse cx="316" cy="264" rx="4" ry="7" transform="rotate(335 316 264)" fill="#f6dba5"/>
+<ellipse cx="371" cy="276" rx="32" ry="26" transform="rotate(315 371 276)" fill="#de5236"/>
+<ellipse cx="385" cy="264" rx="5" ry="8" transform="rotate(405 385 264)" fill="#f6dba5"/>
+<ellipse cx="360" cy="264" rx="4" ry="7" transform="rotate(385 360 264)" fill="#f6dba5"/>
+<ellipse cx="385" cy="285" rx="4" ry="7" transform="rotate(425 385 285)" fill="#f6dba5"/>
+<circle cx="338" cy="304" r="9" fill="#fbd5c6"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Poignée de haricots verts</title>
+<defs><g id="x-diabete-aliment-haricots-verts-h"><path d="M-200 0C-150 -12-60 -17 20 -17C100 -17 160 -14 195 -8L195 8C160 14 100 17 20 17C-60 17-150 12-200 0Z" fill="currentColor" stroke="#456b2c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-150 -2C-60 -8 60 -8 170 -2" fill="none" stroke="#a4c874" stroke-width="4" stroke-linecap="round"/>
+<path d="M192 -6L216 -14L222 -8L194 6Z" fill="#b7c26a" stroke="#8a9348" stroke-width="2"/></g></defs>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#5d8a3a" transform="translate(190 235) rotate(-27) scale(.88)"/>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#6f9a3f" transform="translate(212 292) rotate(-31) scale(.88)"/>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#7fa84b" transform="translate(258 247) rotate(-40) scale(.88)"/>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#6f9a3f" transform="translate(240 312) rotate(-42) scale(.88)"/>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#5d8a3a" transform="translate(305 262) rotate(-38) scale(.88)"/>
+<use href="#x-diabete-aliment-haricots-verts-h" color="#7fa84b" transform="translate(268 300) rotate(-36) scale(.88)"/>
+
+</svg>

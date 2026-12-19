@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Bol de houmous, filet d'huile et pois chiche</title>
+<ellipse cx="255" cy="388" rx="88" ry="17" fill="#e4d4b8"/>
+<path d="M62 220C62 335 150 362 255 362C360 362 448 335 448 220Z" fill="#f3e6d2"/>
+<path d="M75 270C110 335 180 360 255 360C340 360 410 330 440 255C415 320 350 340 255 340C170 340 105 320 75 270Z" fill="#e2d2b6"/>
+<ellipse cx="255" cy="215" rx="195" ry="105" fill="#f7eddb" stroke="#cdb996" stroke-width="3"/>
+<ellipse cx="255" cy="220" rx="172" ry="85" fill="#e9d79c"/>
+<ellipse cx="255" cy="215" rx="165" ry="76" fill="#f1e3b3"/>
+<path d="M150 188C190 168 240 183 258 205C222 215 170 258 143 236Z" fill="#e4c24f"/>
+<path d="M272 178C322 170 382 190 376 236C350 250 320 258 300 262C332 230 322 200 272 178Z" fill="#e4c24f"/>
+<ellipse cx="258" cy="218" rx="26" ry="23" fill="#dcab55" stroke="#a97a35" stroke-width="3"/>
+<path d="M246 210Q256 202 268 208" fill="none" stroke="#f0cf88" stroke-width="5" stroke-linecap="round"/>
+</svg>

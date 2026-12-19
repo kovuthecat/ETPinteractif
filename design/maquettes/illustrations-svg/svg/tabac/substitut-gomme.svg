@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 393" role="img" class="x-tabac-substitut-gomme-a">
+  <title>Gomme : mâcher lentement puis garder contre la joue</title>
+  <style>
+.x-tabac-substitut-gomme-a *{animation-duration:9s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.x-tabac-substitut-gomme-p1{animation-name:x-tabac-substitut-gomme-kp1}
+.x-tabac-substitut-gomme-hd{animation-name:x-tabac-substitut-gomme-khd}
+.x-tabac-substitut-gomme-gm{animation-name:x-tabac-substitut-gomme-kgm}
+.x-tabac-substitut-gomme-ar{animation-name:x-tabac-substitut-gomme-kar}
+.x-tabac-substitut-gomme-d0{animation-name:x-tabac-substitut-gomme-kd0}
+.x-tabac-substitut-gomme-d1{animation-name:x-tabac-substitut-gomme-kd1}
+.x-tabac-substitut-gomme-d2{animation-name:x-tabac-substitut-gomme-kd2}
+.x-tabac-substitut-gomme-d3{animation-name:x-tabac-substitut-gomme-kd3}
+.x-tabac-substitut-gomme-d4{animation-name:x-tabac-substitut-gomme-kd4}
+.x-tabac-substitut-gomme-ck{animation-name:x-tabac-substitut-gomme-kck;transform-origin:0 50%}
+.x-tabac-substitut-gomme-s1{animation-name:x-tabac-substitut-gomme-ks1}
+.x-tabac-substitut-gomme-f1{animation-name:x-tabac-substitut-gomme-kf1}
+.x-tabac-substitut-gomme-p2{animation-name:x-tabac-substitut-gomme-kp2}
+.x-tabac-substitut-gomme-g2{animation-name:x-tabac-substitut-gomme-kg2}
+.x-tabac-substitut-gomme-dz{animation-name:x-tabac-substitut-gomme-kdz}
+.x-tabac-substitut-gomme-s2{animation-name:x-tabac-substitut-gomme-ks2}
+@keyframes x-tabac-substitut-gomme-kp1{0%{opacity:0}5%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-gomme-khd{0%,6%{opacity:0;transform:translate(30px,26px)}13%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-gomme-kgm{0%,14%,17.5%,21.5%,25.5%,29.5%,33%,100%{transform:none}15.5%,19.5%,23.5%,27.5%,31.5%{transform:scale(1.2,.75)}}
+@keyframes x-tabac-substitut-gomme-kar{0%,14%,17.5%,21.5%,25.5%,29.5%{opacity:0}15.5%,19.5%,23.5%,27.5%,31.5%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-gomme-kd0{0%,14%{opacity:.2}16%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-kd1{0%,18%{opacity:.2}20%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-kd2{0%,22%{opacity:.2}24%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-kd3{0%,26%{opacity:.2}28%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-kd4{0%,30%{opacity:.2}32%,100%{opacity:1}}
+@keyframes x-tabac-substitut-gomme-kck{0%,13%{transform:rotate(-90deg)}34%,100%{transform:none}}
+@keyframes x-tabac-substitut-gomme-ks1{0%,35%{opacity:0;transform:scale(.5)}39%{opacity:1;transform:scale(1.15)}42%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-gomme-kf1{0%,42%{opacity:0;transform:translateX(-12px)}48%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-gomme-kp2{0%,48%{opacity:0}55%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-gomme-kg2{0%,56%{transform:translate(46px,2px)}66%,100%{transform:none}}
+@keyframes x-tabac-substitut-gomme-kdz{0%,62%{opacity:0}68%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-gomme-ks2{0%,68%{opacity:0;transform:scale(.5)}73%{opacity:1;transform:scale(1.15)}76%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-gomme-a,.x-tabac-substitut-gomme-a *{animation:none !important}}
+  </style>
+  <defs>
+    <clipPath id="x-tabac-substitut-gomme-c1"><circle cx="243" cy="190" r="125"/></clipPath>
+    <clipPath id="x-tabac-substitut-gomme-c2"><circle cx="630" cy="190" r="125"/></clipPath>
+    <g id="x-tabac-substitut-gomme-fc">
+      <path d="M-70 0H70Q72 40 80 62L108 100Q116 112 100 116L98 124Q108 128 100 134Q106 142 98 146Q108 156 96 162Q92 178 84 188Q78 198 60 204L10 214H-70Z" fill="#ecb69f"/>
+      <path d="M70 0Q72 40 80 62L108 100Q116 112 100 116L98 124Q108 128 100 134Q106 142 98 146Q108 156 96 162Q92 178 84 188Q78 198 60 204L10 214" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M98 142L80 144M56 72L70 70M52 60Q64 54 78 60" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g class="x-tabac-substitut-gomme-p1">
+    <circle cx="243" cy="190" r="125" fill="#f6ecd9" stroke="#5d8f5e" stroke-width="4"/>
+    <g clip-path="url(#x-tabac-substitut-gomme-c1)">
+      <use href="#x-tabac-substitut-gomme-fc" transform="translate(190 70)"/>
+      <g class="x-tabac-substitut-gomme-hd">
+        <path d="M292 214L336 246M286 222L330 270" stroke="#4c575f" stroke-width="20" stroke-linecap="round"/>
+        <path d="M292 214L336 246M286 222L330 270" stroke="#ecb69f" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="354" cy="278" rx="34" ry="26" fill="#ecb69f" stroke="#4c575f" stroke-width="4"/>
+        <path d="M372 296L396 340" stroke="#4c575f" stroke-width="40" stroke-linecap="round"/>
+        <path d="M372 296L396 340" stroke="#ecb69f" stroke-width="34" stroke-linecap="round"/>
+        <g transform="rotate(-20 284 207)"><rect class="x-tabac-substitut-gomme-gm" x="266" y="196" width="36" height="22" rx="8" fill="#afd7af" stroke="#5d8f5e" stroke-width="3"/></g>
+      </g>
+    </g>
+    <g class="x-tabac-substitut-gomme-ar" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round">
+      <path d="M236 200Q228 214 236 228M224 196Q212 214 224 232"/>
+    </g>
+    <circle cx="155" cy="100" r="24" fill="#5d8f5e"/>
+    <path d="M155 90V110" stroke="#fbf4ea" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="352" cy="150" r="40" fill="#fbf4ea" stroke="#acb2b7" stroke-width="4"/>
+    <path d="M352 150V118A32 32 0 0 1 384 150Z" fill="#afd7af"/>
+    <path d="M352 114V120M352 180V186M316 150H322M382 150H388" stroke="#4c575f" stroke-width="3" stroke-linecap="round"/>
+    <path class="x-tabac-substitut-gomme-ck" d="M352 150H378" stroke="#4c575f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="352" cy="150" r="3" fill="#4c575f"/>
+    <g stroke="#5d8f5e" stroke-width="2.5" fill="#afd7af">
+      <circle class="x-tabac-substitut-gomme-d0" cx="150" cy="336" r="8"/>
+      <circle class="x-tabac-substitut-gomme-d1" cx="182" cy="336" r="8"/>
+      <circle class="x-tabac-substitut-gomme-d2" cx="214" cy="336" r="8"/>
+      <circle class="x-tabac-substitut-gomme-d3" cx="246" cy="336" r="8"/>
+      <circle class="x-tabac-substitut-gomme-d4" cx="278" cy="336" r="8"/>
+    </g>
+    <g fill="#acb2b7"><circle cx="306" cy="336" r="2.5"/><circle cx="320" cy="336" r="2.5"/><circle cx="334" cy="336" r="2.5"/></g>
+    <g class="x-tabac-substitut-gomme-s1">
+      <circle cx="368" cy="336" r="17" fill="#fbf4ea" stroke="#63a8cf" stroke-width="3"/>
+      <path d="M362 328V344M374 328V344" stroke="#63a8cf" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <path class="x-tabac-substitut-gomme-f1" d="M395 190H465M451 178L465 190L451 202" fill="none" stroke="#5d8f5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g class="x-tabac-substitut-gomme-p2">
+    <circle cx="630" cy="190" r="125" fill="#f6ecd9" stroke="#5d8f5e" stroke-width="4"/>
+    <g clip-path="url(#x-tabac-substitut-gomme-c2)">
+      <use href="#x-tabac-substitut-gomme-fc" transform="translate(560 75)"/>
+    </g>
+    <ellipse class="x-tabac-substitut-gomme-dz" cx="606" cy="214" rx="34" ry="25" fill="none" stroke="#5d8f5e" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <g transform="rotate(12 606 213)"><rect class="x-tabac-substitut-gomme-g2" x="590" y="203" width="32" height="20" rx="8" fill="#afd7af" stroke="#5d8f5e" stroke-width="3"/></g>
+    <circle cx="542" cy="102" r="24" fill="#5d8f5e"/>
+    <path d="M533 94Q542 85 551 94Q551 101 533 112H552" fill="none" stroke="#fbf4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="x-tabac-substitut-gomme-s2">
+      <circle cx="738" cy="290" r="36" fill="#fbf4ea" stroke="#acb2b7" stroke-width="4"/>
+      <path d="M729 272V308M747 272V308" stroke="#5d8f5e" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

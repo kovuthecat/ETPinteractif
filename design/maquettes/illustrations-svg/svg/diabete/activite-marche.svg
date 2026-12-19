@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-marche-a">
+<title>Personne qui marche</title>
+<style>
+.x-diabete-activite-marche-p{transform-box:view-box;animation:x-diabete-activite-marche-p 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-marche-p{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(8deg)}45%{transform:rotate(-8deg)}}
+.x-diabete-activite-marche-q{transform-box:view-box;animation:x-diabete-activite-marche-q 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-marche-q{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-marche-a,.x-diabete-activite-marche-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="424" rx="120" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-marche-p" style="transform-origin:256px 176px">
+<path d="M260 176 L292 206 L326 228" fill="none" stroke="#347a9f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-marche-q" style="transform-origin:250px 270px">
+<path d="M250 272 L222 338 L184 392" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M256 170 L251 266" fill="none" stroke="#236682" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="110" r="29" fill="#236682"/>
+<g class="x-diabete-activite-marche-p" style="transform-origin:250px 270px">
+<path d="M252 272 L286 336 L304 392" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-marche-q" style="transform-origin:254px 178px">
+<path d="M254 178 L224 218 L208 258" fill="none" stroke="#236682" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

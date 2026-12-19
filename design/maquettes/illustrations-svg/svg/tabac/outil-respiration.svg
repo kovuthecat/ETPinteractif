@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-respiration-a">
+  <title>Respirer lentement : les cercles gonflent et se dégonflent</title>
+  <style>
+    .x-tabac-outil-respiration-cercle { transform-box: fill-box; transform-origin: 50% 50%; animation: x-tabac-outil-respiration-souffle 8s ease-in-out infinite; }
+    .x-tabac-outil-respiration-c2 { animation-delay: 0.15s; }
+    .x-tabac-outil-respiration-c3 { animation-delay: 0.3s; }
+    .x-tabac-outil-respiration-c4 { animation-delay: 0.45s; }
+    .x-tabac-outil-respiration-air { transform-box: fill-box; transform-origin: 0% 50%; animation: x-tabac-outil-respiration-expire 8s ease-in-out infinite; }
+    @keyframes x-tabac-outil-respiration-souffle {
+      0% { transform: scale(0.72); }
+      50%, 54% { transform: scale(1); }
+      100% { transform: scale(0.72); }
+    }
+    @keyframes x-tabac-outil-respiration-expire {
+      0%, 52% { opacity: 0; transform: scaleX(0.4); }
+      64%, 90% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0; transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-respiration-a, .x-tabac-outil-respiration-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="x-tabac-outil-respiration-cercle x-tabac-outil-respiration-c4" cx="365" cy="226" r="112" stroke="#bcc59a" stroke-width="3"/>
+    <circle class="x-tabac-outil-respiration-cercle x-tabac-outil-respiration-c3" cx="365" cy="226" r="80" stroke="#8fae8a" stroke-width="3"/>
+    <circle class="x-tabac-outil-respiration-cercle x-tabac-outil-respiration-c2" cx="365" cy="226" r="46" stroke="#8fa8b6" stroke-width="3"/>
+    <circle class="x-tabac-outil-respiration-cercle" cx="365" cy="226" r="22" fill="#f3e5d3" stroke="#bcc59a" stroke-width="3"/>
+    <g stroke="#4c575f" stroke-width="4">
+      <path d="M40 405Q46 336 112 318L160 340Q186 330 192 304L196 405Z" fill="#bcc59a"/>
+      <path d="M160 340Q166 318 170 290L196 290Q198 320 192 342Z" fill="#f6dccb" stroke="none"/>
+      <path d="M170 290Q168 270 176 262L208 254Q218 246 220 232L204 222Q214 214 218 200Q206 150 190 136L150 134L96 160L96 224L108 262L116 286Q150 296 170 290Z" fill="#f6dccb"/>
+      <path d="M96 160Q100 108 150 108Q190 98 190 134Q166 128 146 140Q126 150 120 172Q122 200 114 232Q102 262 96 276Q70 250 64 214Q60 172 96 160Z" fill="#bcc59a"/>
+      <path d="M118 212Q104 206 104 226Q106 244 124 240" fill="#f6dccb"/>
+      <path d="M172 190Q182 184 192 192M196 238Q204 242 212 236" stroke-width="3.5"/>
+    </g>
+    <g class="x-tabac-outil-respiration-air" stroke="#8fa8b6" stroke-width="4">
+      <path d="M232 236Q256 226 278 236Q296 244 314 232"/>
+      <path d="M236 246Q258 254 282 252Q300 252 296 260"/>
+    </g>
+  </g>
+</svg>

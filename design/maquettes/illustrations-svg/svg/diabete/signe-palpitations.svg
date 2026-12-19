@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-signe-palpitations-a">
+  <title>Palpitations : un cœur qui s'emballe, avec son tracé de pouls</title>
+  <style>
+    .x-diabete-signe-palpitations-h { transform-box: fill-box; transform-origin: 50% 55%; animation: x-diabete-signe-palpitations-bt 5s ease-in-out infinite; }
+    @keyframes x-diabete-signe-palpitations-bt { 0% { transform: scale(1); } 4% { transform: scale(1); } 6.5% { transform: scale(1.09); } 9% { transform: scale(1); } 14% { transform: scale(1); } 16.5% { transform: scale(1.09); } 19% { transform: scale(1); } 24% { transform: scale(1); } 26.5% { transform: scale(1.09); } 29% { transform: scale(1); } 34% { transform: scale(1); } 36.5% { transform: scale(1.09); } 39% { transform: scale(1); } 44% { transform: scale(1); } 46.5% { transform: scale(1.09); } 49% { transform: scale(1); } 54% { transform: scale(1); } 56.5% { transform: scale(1.09); } 59% { transform: scale(1); } 64% { transform: scale(1); } 66.5% { transform: scale(1.09); } 69% { transform: scale(1); } 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-signe-palpitations-a, .x-diabete-signe-palpitations-a * { animation: none !important; } }
+  </style>
+<g class="x-diabete-signe-palpitations-h"><path d="M257 150 C235 110 190 98 150 105 C105 112 85 150 87 190 C90 240 140 320 257 407 C374 320 424 240 427 190 C429 150 409 112 364 105 C324 98 279 110 257 150 Z" fill="#236682"/><path d="M104 262 L178 262 L193 235 L214 283 L241 178 L268 342 L315 218 L330 262 L410 262" fill="none" stroke="#fbf4ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

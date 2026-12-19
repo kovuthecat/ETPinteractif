@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-regarder-a">
+  <title>Paysage calme : soleil, collines, mare et cairn</title>
+  <style>
+    .x-tabac-outil-regarder-onde { transform-box: fill-box; transform-origin: 50% 50%; animation: x-tabac-outil-regarder-onde 7s ease-out infinite; }
+    .x-tabac-outil-regarder-onde2 { animation-delay: 2.3s; }
+    @keyframes x-tabac-outil-regarder-onde {
+      0% { transform: scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      70%, 100% { transform: scale(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-regarder-a, .x-tabac-outil-regarder-a * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="x-tabac-outil-regarder-clip"><circle cx="256" cy="256" r="196"/></clipPath>
+  </defs>
+  <g clip-path="url(#x-tabac-outil-regarder-clip)">
+    <rect x="60" y="60" width="392" height="392" fill="#eff3ee"/>
+    <path d="M60 290Q150 240 238 274Q290 254 340 252Q410 256 452 286V452H60Z" fill="#dcdfc2"/>
+    <path d="M60 340Q140 304 200 316Q290 332 352 346L452 350V452H60Z" fill="#c9cda5"/>
+    <path d="M60 384Q200 376 330 378L452 384V452H60Z" fill="#bcc59a"/>
+  </g>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="196"/>
+    <path d="M62 286Q150 238 238 274Q290 254 340 252Q410 256 450 284"/>
+    <path d="M76 332Q140 304 200 316Q290 332 352 346L430 350"/>
+    <path d="M106 380Q200 374 330 378L396 380"/>
+    <path d="M200 214A58 58 0 0 1 314 214Q314 248 276 272L238 274Q204 250 200 214Z" fill="#f0e0b8"/>
+    <path d="M256 124V138M192 152L202 162M320 152L310 162M166 214H180M346 214H332" stroke="#e1b75c" stroke-width="3.5"/>
+    <path d="M134 410Q200 380 270 392Q310 404 326 408Q260 436 200 428Q150 424 134 410Z" fill="#cfdce4"/>
+    <g stroke="#8fa8b6" stroke-width="3">
+      <ellipse class="x-tabac-outil-regarder-onde" cx="230" cy="406" rx="26" ry="5"/>
+      <ellipse class="x-tabac-outil-regarder-onde x-tabac-outil-regarder-onde2" cx="230" cy="406" rx="46" ry="9"/>
+    </g>
+    <ellipse cx="368" cy="386" rx="28" ry="14" fill="#cfdce4"/>
+    <ellipse cx="368" cy="368" rx="20" ry="10" fill="#fbf4ea"/>
+    <ellipse cx="369" cy="356" rx="12" ry="7" fill="#f0e0b8"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-menage-a">
+<title>Ménage : balayer</title>
+<style>
+.x-diabete-activite-menage-b{transform-box:view-box;animation:x-diabete-activite-menage-b 4s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-menage-b{0%,100%{transform:rotate(0deg)}25%{transform:rotate(8deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+.x-diabete-activite-menage-du{transform-box:fill-box;animation:x-diabete-activite-menage-du 4s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-menage-du{0%,100%{opacity:1}30%{opacity:.25}55%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-menage-a,.x-diabete-activite-menage-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="408" rx="160" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-menage-q" style="transform-origin:214px 274px">
+<path d="M214 274 L184 324 L150 376" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M250 174 L228 266" fill="none" stroke="#236682" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="268" cy="124" r="28" fill="#236682"/>
+<path d="M234 276 L238 330 L236 382" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M260 188 L280 214 L298 242" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-menage-b" style="transform-origin:298px 246px">
+<path d="M298 246 L330 350" fill="none" stroke="#e8721c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 352L356 352L374 392L306 392Z" fill="#236682"/><rect x="310" y="346" width="48" height="8" rx="3" fill="#63a8cf"/><path d="M322 362 L318 390" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 362 L334 390" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M346 362 L350 390" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-menage-du" style="transform-box:fill-box;transform-origin:center">
+<circle cx="396" cy="382" r="5" fill="#e8721c"/><path d="M378 404Q390 410 404 396" fill="none" stroke="#e8721c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

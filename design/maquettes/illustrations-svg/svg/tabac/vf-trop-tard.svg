@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Un homme âgé, vu de dos, ouvre grand une fenêtre sur le ciel</title>
+  <rect x="136" y="100" width="242" height="280" fill="#dde3e8"/>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 160 C145 145 165 138 180 142 C185 125 215 125 222 145 C232 145 236 155 234 160 Z" fill="#fbf4ea"/>
+    <path d="M310 160 C315 148 335 145 345 153 C355 148 368 155 366 162 Z" fill="#fbf4ea"/>
+    <path d="M290 186 q5 -5 10 0 M306 182 q5 -5 10 0" fill="none"/>
+  </g>
+  <g fill="none" stroke="#6f8566" stroke-width="2.5" stroke-linecap="round">
+    <path d="M152 380 C150 330 150 290 156 250 M350 380 C350 320 352 260 358 210 M356 250 L342 236 M358 280 L372 266 M354 320 L340 306 M154 300 L166 288 M153 340 L142 326"/>
+  </g>
+  <g fill="#9aa57a" stroke="#4c575f" stroke-width="1.5">
+    <ellipse cx="342" cy="232" rx="6" ry="11" transform="rotate(-50 342 232)"/><ellipse cx="374" cy="262" rx="6" ry="11" transform="rotate(50 374 262)"/>
+    <ellipse cx="340" cy="302" rx="6" ry="11" transform="rotate(-50 340 302)"/><ellipse cx="360" cy="200" rx="6" ry="11" transform="rotate(-5 360 200)"/>
+    <ellipse cx="166" cy="284" rx="6" ry="11" transform="rotate(45 166 284)"/><ellipse cx="141" cy="322" rx="6" ry="11" transform="rotate(-50 141 322)"/>
+    <ellipse cx="157" cy="238" rx="6" ry="11" transform="rotate(-10 157 238)"/>
+  </g>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136 100 L378 100 M122 108 L136 100 L136 380 L122 386 M378 100 L378 380 L392 386 M136 380 L378 380" fill="none"/>
+    <path d="M72 65 L135 95 L135 385 L72 388 Z" fill="#fbf1e0"/>
+    <path d="M92 92 L120 104 L120 362 L92 364 Z" fill="none" stroke-width="2.5"/>
+    <path d="M440 65 L378 95 L378 385 L440 388 Z" fill="#fbf1e0"/>
+    <path d="M420 92 L392 104 L392 362 L420 364 Z" fill="none" stroke-width="2.5"/>
+  </g>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M180 275 C150 285 175 330 180 418 L285 418 C285 370 300 320 292 275 C260 262 215 260 180 275 Z" fill="#c9cba5"/>
+    <path d="M190 270 C160 272 128 285 108 296 L116 312 C140 306 170 300 192 300 Z" fill="#c9cba5"/>
+    <path d="M280 270 C310 270 345 280 372 292 L363 308 C338 302 308 298 284 298 Z" fill="#c9cba5"/>
+    <path d="M108 296 L90 262 C84 250 78 244 76 238 L90 232 C96 245 104 252 118 286 Z" fill="#f3dfc8"/>
+    <path d="M372 292 L404 268 C416 256 422 246 426 238 L436 244 C432 258 424 268 413 280 L380 306 Z" fill="#f3dfc8"/>
+    <path d="M76 238 C70 230 76 224 82 226 L92 234 Z M426 238 C426 228 434 224 440 228 L438 240 Z" fill="#f3dfc8"/>
+    <path d="M182 412 L285 412 L283 458 L182 458 Z" fill="#ecd6b6"/>
+    <path d="M208 262 L262 262 L258 245 L212 245 Z" fill="#f3dfc8"/>
+    <circle cx="233" cy="218" r="28" fill="#cfcdc4"/>
+    <path d="M210 238 C215 250 250 250 256 238" fill="none" stroke-width="2.5"/>
+    <path d="M258 206 C268 208 268 228 258 230" fill="#e8d2bb"/>
+    <path d="M100 405 C100 388 108 382 118 385 C128 388 126 410 127 458" fill="none" stroke="#a07040" stroke-width="7"/>
+  </g>
+</svg>

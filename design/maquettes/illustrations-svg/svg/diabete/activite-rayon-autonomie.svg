@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-rayon-autonomie-a">
+<title>Équilibre sur une jambe</title>
+<style>
+.x-diabete-activite-rayon-autonomie-s{transform-box:view-box;animation:x-diabete-activite-rayon-autonomie-s 6s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-rayon-autonomie-s{0%,100%{transform:rotate(0deg)}25%{transform:rotate(2deg)}50%{transform:rotate(0deg)}75%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-rayon-autonomie-a,.x-diabete-activite-rayon-autonomie-a *{animation:none !important}}
+</style>
+<path d="M176 350A140 140 0 1 1 336 350" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 396Q256 366 354 396" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-rayon-autonomie-s" style="transform-origin:248px 376px">
+<path d="M257 205 L247 372" fill="none" stroke="#236682" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 203 L355 203" fill="none" stroke="#236682" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 292 L318 290 L268 320" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="257" cy="168" r="22" fill="#236682"/>
+</g>
+</svg>

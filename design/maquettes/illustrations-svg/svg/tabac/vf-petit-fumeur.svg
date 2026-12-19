@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-petit-fumeur-a">
+  <title>Trois cigarettes qui se consument, leur fumée montant vers un paysage</title>
+  <style>
+    .x-tabac-vf-petit-fumeur-s { animation: x-tabac-vf-petit-fumeur-rise 7s ease-in-out infinite; }
+    @keyframes x-tabac-vf-petit-fumeur-rise {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-8px); opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-petit-fumeur-a, .x-tabac-vf-petit-fumeur-a * { animation: none !important; } }
+  </style>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 278 C330 262 360 258 382 262 C402 252 440 262 478 276 Z" fill="#d8d9b8"/>
+    <path d="M395 270 C420 262 450 266 478 276 L395 276 Z" fill="#c3c6a0"/>
+    <path d="M292 278 L480 278 M360 286 L450 286 M385 294 L420 294" fill="none" stroke-width="2"/>
+    <path d="M398 158 C412 158 418 152 424 150 C430 144 440 144 445 150 C452 148 462 152 463 158 Z M395 222 C410 222 416 216 422 214 C428 208 438 208 443 214 C450 212 460 216 461 222 Z" fill="#fbf4ea"/>
+    <path d="M396 158 L400 158 M392 222 L398 222" fill="none"/>
+  </g>
+  <g class="x-tabac-vf-petit-fumeur-s" fill="none" stroke="#c0976a" stroke-width="2.5" stroke-linecap="round">
+    <path d="M212 345 C215 300 260 270 300 255 C345 238 400 238 395 212 C388 190 330 200 300 175 C285 158 320 125 408 105"/>
+    <path d="M190 360 C190 320 235 290 275 275 C320 258 380 260 372 235 C365 215 320 222 300 205 C285 190 320 165 400 150"/>
+    <path d="M170 372 C170 335 205 310 235 295 C275 275 330 285 320 262 C312 245 285 248 280 235"/>
+    <path d="M228 358 C232 345 240 340 238 330 M244 372 C250 362 258 360 256 350"/>
+  </g>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <g transform="translate(35 352) rotate(-9)"><rect x="0" y="0" width="170" height="18" rx="2" fill="#fbf4ea"/><rect x="0" y="0" width="62" height="18" rx="2" fill="#e0a060"/><circle cx="172" cy="9" r="11" fill="#8f8a82"/></g>
+    <g transform="translate(32 370) rotate(-9)"><rect x="0" y="0" width="150" height="18" rx="2" fill="#fbf4ea"/><rect x="0" y="0" width="62" height="18" rx="2" fill="#e0a060"/><circle cx="152" cy="9" r="11" fill="#8f8a82"/></g>
+    <g transform="translate(38 388) rotate(-9)"><rect x="0" y="0" width="132" height="18" rx="2" fill="#fbf4ea"/><rect x="0" y="0" width="62" height="18" rx="2" fill="#e0a060"/><circle cx="134" cy="9" r="11" fill="#8f8a82"/></g>
+  </g>
+  <g fill="#8f8a82"><circle cx="225" cy="372" r="1.5"/><circle cx="234" cy="380" r="1.5"/><circle cx="222" cy="388" r="1.5"/><circle cx="160" cy="410" r="1.5"/><circle cx="170" cy="403" r="1.5"/></g>
+</svg>

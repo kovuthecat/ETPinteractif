@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-sueurs-a">
+<title>Sueurs froides</title>
+<style>
+.x-cardio-infarctus-sueurs-dr{transform-box:fill-box;animation:x-cardio-infarctus-sueurs-dr 5s ease-out 0s infinite}
+@keyframes x-cardio-infarctus-sueurs-dr{0%{opacity:0;transform:translate(0px,-8px)}25%,85%{opacity:1;transform:translate(0px,0px)}100%{opacity:0;transform:translate(0px,6px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-sueurs-a,.x-cardio-infarctus-sueurs-a *{animation:none !important}}
+</style>
+<defs><path id="x-cardio-infarctus-sueurs-d" d="M0 -11C5 -4 7 0 7 4A7 7 0 1 1 -7 4C-7 0 -5 -4 0 -11Z"/></defs>
+<path d="M214 288C150 308 108 345 98 436L140 446L142 380" fill="#f9efe3" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 285C400 305 450 350 456 438L420 446L378 448" fill="#f9efe3" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 300C230 322 300 330 332 282L330 284C300 300 240 296 214 288Z" fill="#f9efe3" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 150C150 105 200 76 252 76C300 78 326 118 318 176C312 222 296 252 276 266C262 276 240 284 222 286C200 288 176 270 168 246C160 242 150 238 152 232C148 222 150 212 152 205C140 190 140 165 152 150Z" fill="#f7e6d5" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 140C152 96 205 66 262 70C305 74 326 110 320 150C300 120 250 110 205 122C185 130 170 150 162 170C156 160 152 150 148 140Z" fill="#e2d6c6" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="284" cy="186" rx="12" ry="20" fill="#f7e6d5" stroke="#4c575f" stroke-width="3"/>
+<path d="M180 206Q190 214 200 206" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 190L206 192" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 252Q186 256 194 250" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(154 168)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-0.0s" fill="#7c92a8"/></g>
+<g transform="translate(194 155)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-0.8s" fill="#7c92a8"/></g>
+<g transform="translate(211 168)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-1.6s" fill="#7c92a8"/></g>
+<g transform="translate(238 208)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-2.4000000000000004s" fill="#7c92a8"/></g>
+<g transform="translate(286 262)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-3.2s" fill="#7c92a8"/></g>
+<g transform="translate(297 358)"><use href="#x-cardio-infarctus-sueurs-d" class="x-cardio-infarctus-sueurs-dr" style="animation-delay:-4.0s" fill="#7c92a8"/></g>
+
+</svg>

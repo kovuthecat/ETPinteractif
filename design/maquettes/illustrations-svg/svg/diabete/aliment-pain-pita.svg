@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pain pita ouvert</title>
+<path id="x-diabete-aliment-pain-pita-b" d="M52 245C48 165 135 105 250 100C370 96 458 150 462 232C464 280 448 318 430 340C380 375 280 390 180 388C120 380 56 320 52 245Z" fill="#d9bc86"/>
+<use href="#x-diabete-aliment-pain-pita-b" transform="translate(-4 -9)" fill="#f2dfb6"/>
+<ellipse cx="170" cy="185" rx="26" ry="16" transform="rotate(-15 170 185)" fill="#e3be7c"/>
+<ellipse cx="260" cy="150" rx="18" ry="10" fill="#e3be7c"/>
+<ellipse cx="345" cy="170" rx="22" ry="12" transform="rotate(10 345 170)" fill="#e3be7c"/>
+<ellipse cx="120" cy="230" rx="14" ry="9" fill="#e3be7c"/>
+<ellipse cx="300" cy="215" rx="16" ry="10" transform="rotate(-10 300 215)" fill="#e3be7c"/>
+<ellipse cx="395" cy="215" rx="12" ry="8" transform="rotate(20 395 215)" fill="#e3be7c"/>
+<ellipse cx="215" cy="125" rx="12" ry="7" fill="#e3be7c"/>
+<path d="M178 372C215 290 310 245 440 238C462 250 455 282 440 300C400 345 300 378 190 385Z" fill="#fbf0d8"/>
+<path d="M196 366C232 300 320 262 435 254C440 266 435 280 425 292C388 330 300 360 200 372Z" fill="#d1ad75"/>
+<path d="M250 330C290 300 350 280 420 268L428 285C380 320 310 345 235 358Z" fill="#bf9a62"/>
+</svg>

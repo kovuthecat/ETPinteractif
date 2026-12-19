@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Jambes qui repartent : une personne marche sur un chemin</title>
+  <g fill="none" stroke="#8fa06a" stroke-width="3" stroke-linecap="round">
+    <path d="M36 358 C80 345 130 352 180 370 C230 385 300 385 350 370 C400 360 440 372 468 382"/>
+    <path d="M425 358 C440 355 452 352 460 345"/>
+  </g>
+  <path d="M458 342 C462 330 468 326 470 328 C472 336 466 342 458 342 Z M452 358 C458 352 468 354 470 358 C464 362 456 362 452 358 Z" fill="#8fae6f" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M133 288 L158 308 L148 318 L128 300 Z" fill="#f8e3d0"/>
+    <path d="M318 318 L345 322 L342 336 L320 332 Z" fill="#f8e3d0"/>
+    <path d="M103 322 C108 304 124 298 135 304 L158 318 C166 332 160 360 140 358 C120 352 105 338 103 322 Z" fill="#f3dfb8"/>
+    <path d="M110 330 C118 350 135 358 160 356" fill="none"/>
+    <path d="M325 352 C324 338 333 332 345 323 L372 324 C395 326 402 336 398 343 C380 362 345 368 325 358 Z" fill="#f3dfb8"/>
+    <path d="M327 352 C345 365 380 362 398 345" fill="none"/>
+    <path d="M208 96 L292 96 L290 124 L210 124 Z" fill="#c5c4a0"/>
+    <path d="M214 120 L292 120 C297 150 312 200 322 232 C330 265 338 295 344 320 L312 316 C300 270 285 232 270 205 C260 220 238 245 216 266 C192 290 168 300 160 307 L133 288 C150 260 175 226 195 206 C205 180 208 150 214 120 Z" fill="#c5c4a0"/>
+  </g>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round">
+    <path d="M222 130 C240 150 262 180 280 215"/>
+    <path d="M287 205 C294 215 298 222 300 228"/>
+    <path d="M140 296 L156 306 M318 322 L340 326"/>
+    <path d="M128 322 L140 326 M132 332 L144 336 M355 332 L362 336 M365 330 L372 334"/>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-surfer-a">
+  <title>Surfer sur la vague de l'envie</title>
+  <style>
+    .x-tabac-outil-surfer-surfeur { animation: x-tabac-outil-surfer-glisse 5s ease-in-out infinite; }
+    .x-tabac-outil-surfer-crete { transform-box: fill-box; transform-origin: 80% 100%; animation: x-tabac-outil-surfer-houle 5s ease-in-out infinite; }
+    .x-tabac-outil-surfer-gouttes { animation: x-tabac-outil-surfer-gouttes 5s ease-in-out infinite; }
+    @keyframes x-tabac-outil-surfer-glisse {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(-14px, -10px) rotate(-3deg); }
+      70% { transform: translate(8px, 4px) rotate(2deg); }
+    }
+    @keyframes x-tabac-outil-surfer-houle {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.04, 1.06); }
+    }
+    @keyframes x-tabac-outil-surfer-gouttes {
+      0%, 100% { opacity: 1; }
+      55% { opacity: 0.2; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-surfer-a, .x-tabac-outil-surfer-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 290C28 238 72 208 120 212C150 214 166 232 160 246C150 236 128 236 118 252C176 270 216 306 278 336C340 362 420 360 486 360C410 376 330 394 210 398C100 400 42 352 36 290Z" fill="#c4dcea"/>
+    <g class="x-tabac-outil-surfer-crete">
+      <path d="M36 290C28 238 72 208 120 212C150 214 166 232 160 246" stroke-width="4"/>
+      <path d="M94 240C100 226 120 224 130 236" stroke-width="3"/>
+    </g>
+    <path d="M62 300C60 262 88 244 112 254M82 320C76 282 100 264 124 270M106 344C96 310 120 284 150 296M138 368C128 334 152 312 190 326" stroke-width="3"/>
+    <path d="M418 380H472M354 396H420" stroke="#7ec9ed" stroke-width="3"/>
+    <g class="x-tabac-outil-surfer-gouttes" fill="#c4dcea" stroke-width="3">
+      <circle cx="177" cy="233" r="3"/><circle cx="173" cy="258" r="3.5"/><circle cx="188" cy="248" r="2.5"/>
+    </g>
+    <g class="x-tabac-outil-surfer-surfeur">
+      <ellipse cx="267" cy="317" rx="76" ry="13" fill="#9fb4c4" transform="rotate(14 267 317)"/>
+      <path d="M250 262L240 308" stroke-width="22"/>
+      <path d="M250 262L240 308" stroke="#f3dfb8" stroke-width="15"/>
+      <path d="M278 262L294 316" stroke-width="22"/>
+      <path d="M278 262L294 316" stroke="#f3dfb8" stroke-width="15"/>
+      <ellipse cx="238" cy="313" rx="8" ry="4" fill="#ecb69f" stroke-width="3"/>
+      <ellipse cx="297" cy="320" rx="8" ry="4" fill="#ecb69f" stroke-width="3"/>
+      <path d="M244 174L286 174L284 250L240 252Z" fill="#bcc59a"/>
+      <path d="M246 184L210 218" stroke-width="16"/>
+      <path d="M246 184L210 218" stroke="#bcc59a" stroke-width="9"/>
+      <path d="M282 184L328 226" stroke-width="16"/>
+      <path d="M282 184L328 226" stroke="#bcc59a" stroke-width="9"/>
+      <circle cx="207" cy="222" r="6" fill="#ecb69f" stroke-width="3"/>
+      <circle cx="331" cy="228" r="6" fill="#ecb69f" stroke-width="3"/>
+      <path d="M242 252H286L284 280L242 282Z" fill="#fbf4ea"/>
+      <circle cx="268" cy="148" r="16" fill="#ecb69f"/>
+      <path d="M252 146Q250 128 268 128Q286 128 284 144Q270 134 252 146Z" fill="#a6ad7c" stroke-width="3"/>
+      <path d="M276 152Q282 154 286 150" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

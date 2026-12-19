@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Une vapoteuse, un patch et une gomme à mâcher : des outils pour arrêter</title>
+  <g fill="none" stroke="#8f9d62" stroke-width="3" stroke-linecap="round">
+    <path d="M52 270 C72 285 90 310 102 340 M48 326 C65 332 90 345 102 365 M118 395 C200 435 320 435 400 400 M462 275 C445 295 430 315 414 330 M466 322 C450 324 438 332 428 342"/>
+  </g>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M108 245 C108 228 118 222 132 220 L228 208 C244 206 252 214 254 228 L272 335 C274 350 268 358 254 361 L140 382 C126 384 120 378 118 364 Z" fill="#f4d9b4"/>
+    <path d="M122 255 C122 244 128 238 140 236 L222 227 C234 226 240 232 241 242 L256 333 C257 344 252 348 242 350 L146 366 C136 368 132 362 130 352 Z" fill="#f8e4c8" stroke-width="2.5"/>
+    <path d="M285 330 L285 190 L326 190 L326 330 Z" fill="#7e97b3"/>
+    <rect x="283" y="130" width="44" height="46" fill="#c7d5dc"/>
+    <rect x="285" y="96" width="40" height="40" fill="#e8eef0" stroke-width="2.5"/>
+    <rect x="298" y="110" width="14" height="40" rx="2" fill="#d6c9b4" stroke-width="2.5"/>
+    <path d="M290 58 C290 52 296 52 305 52 L312 52 C320 52 322 56 322 62 L322 84 L290 84 Z" fill="#6b5a4c"/>
+    <rect x="282" y="86" width="46" height="12" rx="2" fill="#c7d5dc" stroke-width="2.5"/>
+    <rect x="283" y="172" width="44" height="18" rx="3" fill="#a9bccb" stroke-width="2.5"/>
+    <rect x="297" y="206" width="14" height="26" rx="7" fill="#b9c8d6" stroke-width="2.5"/>
+    <path d="M222 352 C222 338 232 338 244 340 L398 318 C410 316 416 322 414 332 C412 344 408 362 396 372 L262 408 C250 410 240 400 226 386 C220 378 222 360 222 352 Z" fill="#cfd8b4"/>
+    <ellipse cx="236" cy="368" rx="14" ry="26" transform="rotate(-12 236 368)" fill="#fbf4ea" stroke-width="2.5"/>
+    <path d="M250 374 L350 354" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

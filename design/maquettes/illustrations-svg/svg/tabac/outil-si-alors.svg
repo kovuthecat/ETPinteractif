@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-si-alors-a">
+  <title>SI une cigarette est proposée, ALORS un verre d'eau et un refus</title>
+  <style>
+    .x-tabac-outil-si-alors-fleche { animation: x-tabac-outil-si-alors-glisse 4s ease-in-out infinite; }
+    @keyframes x-tabac-outil-si-alors-glisse {
+      0%, 30%, 100% { transform: translateX(0); }
+      60% { transform: translateX(10px); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-si-alors-a, .x-tabac-outil-si-alors-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="35" y="155" width="173" height="202" rx="28" fill="#fbf4ea"/>
+    <rect x="303" y="155" width="173" height="202" rx="28" fill="#fbf4ea"/>
+    <!-- SI : main et cigarette -->
+    <path d="M38 262L66 256L68 306L38 308Z" fill="#bcc59a" stroke-width="3.5"/>
+    <path d="M66 262Q96 236 128 232L156 246Q144 254 134 252L140 262Q128 268 120 270Q104 286 68 292Z" fill="#f6dccb"/>
+    <path d="M116 262Q128 252 140 262M112 272Q126 264 134 270" stroke-width="3"/>
+    <path d="M128 262L184 276" stroke-width="12"/>
+    <path d="M128 262L184 276" stroke="#fbf4ea" stroke-width="6"/>
+    <path d="M128 262L142 266" stroke="#e1b75c" stroke-width="6"/>
+    <path d="M184 276L188 277" stroke="#e8721c" stroke-width="7"/>
+    <path d="M156 214Q148 200 158 190Q166 180 156 170" stroke="#acb2b7" stroke-width="3.5"/>
+    <path d="M174 252Q166 238 176 228Q184 218 174 208" stroke="#acb2b7" stroke-width="3.5"/>
+    <!-- flèche -->
+    <g class="x-tabac-outil-si-alors-fleche">
+      <path d="M222 244H254V232L290 258L254 284V272H222Z" fill="#bcc59a"/>
+    </g>
+    <!-- ALORS : verre et main stop -->
+    <path d="M322 262H376L370 330Q370 334 364 334H334Q328 334 328 330Z" fill="#fbf4ea"/>
+    <path d="M322 282H376L370 330Q369 334 364 334H334Q329 334 328 330Z" fill="#cfdde7" stroke-width="3"/>
+    <path d="M388 206L382 270" stroke="none"/>
+    <path d="M476 286L452 290L450 310L476 312Z" fill="#8fa8c0" stroke-width="3.5"/>
+    <path d="M452 290L446 300Q436 308 420 304L404 262L398 228Q396 200 400 196Q408 192 408 204L412 236L412 202Q412 190 420 190Q426 190 426 204L430 244L436 214Q440 204 446 208L440 250L452 270Z" fill="#f6dccb"/>
+    <path d="M408 204L412 236" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Silhouette du corps avec cœur, vaisseaux et reins</title>
+  <defs>
+    <path id="x-tabac-silhouette-corps-half" d="M258 76 L246 78 L246 98 C225 102 205 106 196 122 C186 150 176 205 162 262 L150 284 L160 289 L168 279 L174 289 L182 277 L186 262 C200 220 212 175 218 150 C220 180 224 205 226 228 C224 245 216 258 214 270 C214 320 218 360 222 410 C224 440 222 465 218 480 L210 492 L212 498 L250 498 L252 480 C254 440 254 380 256 300 L258 290 Z"/>
+    <g id="x-tabac-silhouette-corps-vl" fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M252 110 C230 112 212 130 200 165 C190 200 175 235 158 270" stroke="#d9553f"/>
+      <path d="M246 112 C226 120 210 140 196 180 C184 215 170 245 162 268" stroke="#347a9f"/>
+      <path d="M254 245 C240 275 226 320 224 380 C222 430 224 460 224 488" stroke="#d9553f"/>
+      <path d="M260 250 C248 290 240 340 238 400 C238 440 240 465 240 488" stroke="#347a9f"/>
+    </g>
+  </defs>
+  <g fill="#e7e0d7">
+    <ellipse cx="258" cy="42" rx="26" ry="34"/>
+    <use href="#x-tabac-silhouette-corps-half"/>
+    <use href="#x-tabac-silhouette-corps-half" transform="translate(516 0) scale(-1 1)"/>
+  </g>
+  <ellipse cx="258" cy="30" rx="17" ry="14" fill="#f3c7cd" stroke="#d9553f" stroke-width="2.5"/>
+  <use href="#x-tabac-silhouette-corps-vl"/>
+  <use href="#x-tabac-silhouette-corps-vl" transform="translate(516 0) scale(-1 1)"/>
+  <path d="M254 82 L254 160 M262 82 L262 160 M256 160 L256 245 M262 160 L262 245" fill="none" stroke="#d9553f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M244 90 L244 150 M246 160 L250 245" fill="none" stroke="#347a9f" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="236" cy="202" rx="11" ry="16" fill="#acb2b7"/>
+  <ellipse cx="282" cy="202" rx="11" ry="16" fill="#acb2b7"/>
+  <path d="M265 168 C252 160 245 148 247 134 C250 122 262 120 266 128 C270 120 284 122 284 136 C284 150 276 160 265 168 Z" fill="#d9553f" stroke="#b94739" stroke-width="2.5"/>
+</svg>

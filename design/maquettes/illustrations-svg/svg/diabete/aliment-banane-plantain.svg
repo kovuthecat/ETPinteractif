@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Banane plantain verte et rondelle frite</title>
+<path d="M35 325C80 250 200 190 330 160C380 145 420 110 440 80L470 85C470 130 440 215 390 265C320 330 150 360 60 350C40 348 30 338 35 325Z" fill="#9bb23f"/>
+<path d="M60 350C150 360 320 330 390 265C440 215 470 130 470 85C455 175 400 245 330 278C250 312 150 330 45 336Z" fill="#7f9a32"/>
+<path d="M60 325C140 270 250 215 360 170M80 340C170 300 300 250 420 140" fill="none" stroke="#6a8530" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="453" cy="84" rx="23" ry="10" fill="#e6c98f" stroke="#8a6a3a" stroke-width="3" transform="rotate(-15 453 84)"/>
+<ellipse cx="42" cy="333" rx="12" ry="15" fill="#6b4a2a" transform="rotate(30 42 333)"/>
+<path d="M222 332V366C222 402 272 426 330 426C395 426 436 402 436 362V326Z" fill="#d98f23"/>
+<ellipse cx="330" cy="330" rx="108" ry="58" fill="#f0b43f"/>
+<ellipse cx="330" cy="330" rx="90" ry="45" fill="#f6c75a"/>
+<path d="M330 330L300 316M330 330L360 312M330 330L372 338M330 330L350 355M330 330L300 352M330 330L292 334" stroke="#b97a1c" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-sol-a">
+<title>Se relever du sol</title>
+<style>
+.x-diabete-activite-sol-s{transform-box:view-box;animation:x-diabete-activite-sol-s 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-sol-s{0%{transform:rotate(-10deg)}45%{transform:rotate(5deg)}70%,100%{transform:rotate(0deg)}}
+.x-diabete-activite-sol-ar{transform-box:fill-box;animation:x-diabete-activite-sol-ar 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-sol-ar{0%{opacity:.3;transform:translate(0px,10px)}45%,100%{opacity:1;transform:translate(0px,0px)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-sol-a,.x-diabete-activite-sol-a *{animation:none !important}}
+</style>
+<ellipse cx="240" cy="376" rx="150" ry="9" fill="#e7e0d7"/>
+<path d="M270 272 L218 340 L150 352" fill="none" stroke="#347a9f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 272 L330 290 L330 352" fill="none" stroke="#236682" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-sol-s" style="transform-origin:272px 270px">
+<path d="M246 216 L270 268" fill="none" stroke="#236682" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="168" r="32" fill="#236682"/><path d="M238 230 L214 288 L216 334" fill="none" stroke="#347a9f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-sol-ar" style="transform-box:fill-box;transform-origin:center">
+<path d="M366 360C380 320 396 280 392 240" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M376 252L392 236L406 252" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

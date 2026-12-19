@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Beurre de cacahuète dans un bol, deux cacahuètes</title>
+<ellipse cx="245" cy="372" rx="70" ry="12" fill="#e4d2b8"/>
+<path d="M75 200C75 290 150 365 245 365C340 365 415 290 415 200Z" fill="#f3e6d2"/>
+<path d="M85 250C120 335 190 366 245 366C320 366 390 320 410 235C395 300 340 340 245 340C170 340 115 310 85 250Z" fill="#e4d2b8"/>
+<ellipse cx="245" cy="200" rx="170" ry="88" fill="#f7eddb" stroke="#d7c3a3" stroke-width="3"/>
+<ellipse cx="245" cy="208" rx="152" ry="80" fill="#c98f4a"/>
+<ellipse cx="245" cy="200" rx="148" ry="72" fill="#dba865"/>
+<path d="M130 180C150 160 190 150 215 160M170 255C215 275 290 270 330 245M320 150C350 160 370 185 375 215M215 195C235 170 275 165 270 180C262 195 235 205 215 195Z" fill="none" stroke="#f0cf9a" stroke-width="7" stroke-linecap="round"/>
+<g fill="#ecc986" stroke="#b98a45" stroke-width="3">
+<g transform="translate(310 378) rotate(-8)"><ellipse rx="52" ry="30"/><path d="M-50 0C-20 -8 20 -8 50 0M-6 -26C-2 -10-2 10-6 26" fill="none"/></g>
+<g transform="translate(375 330) rotate(-35)"><ellipse rx="48" ry="30"/><path d="M-46 0C-20 -6 20 -6 46 0" fill="none"/></g>
+</g>
+</svg>

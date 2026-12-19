@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-atypique-ventre-a">
+<title>Douleur dans le ventre</title>
+<style>
+.x-cardio-infarctus-atypique-ventre-g{transform-box:fill-box;animation:x-cardio-infarctus-atypique-ventre-g 3s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-atypique-ventre-g{0%,100%{transform:scale(1);opacity:1}35%{transform:scale(1.14);opacity:.8}70%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-atypique-ventre-a,.x-cardio-infarctus-atypique-ventre-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="110" rx="42" ry="56" fill="#f8ece0" stroke="#4c575f" stroke-width="3"/>
+<path d="M214 106C202 102 200 126 216 134" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 298 106C 310 102 312 126 296 134" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 164L226 190" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 288 164L 286 190" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 192C180 200 152 214 144 244C136 280 130 340 130 432" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 290 192C 332 200 360 214 368 244C 376 280 382 340 382 432" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 254C182 300 190 346 172 384C164 404 158 420 156 432" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 334 254C 330 300 322 346 340 384C 348 404 354 420 356 432" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 200L238 208" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 308 200L 274 208" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216 416L230 430" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 296 416L 282 430" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="205" cy="264" r="2.5" fill="#4c575f"/>
+<circle cx="307" cy="264" r="2.5" fill="#4c575f"/>
+<g class="x-cardio-infarctus-atypique-ventre-g" style="transform-box:fill-box;transform-origin:center">
+<circle cx="257" cy="346" r="34" fill="#e8a39a" opacity="0.22"/><circle cx="257" cy="346" r="25" fill="#e8a39a" opacity="0.3"/><circle cx="257" cy="346" r="16" fill="#e8a39a" opacity="0.45"/><path d="M297 346 L309 346" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 374 L294 383" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M257 386 L257 398" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M229 374 L220 383" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M217 346 L205 346" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M229 318 L220 309" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M257 306 L257 294" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 318 L294 309" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

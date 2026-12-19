@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-tabac-artere-fumeur-a">
+<title>Artère du fumeur : plaque et caillot</title>
+<style>
+.x-cardio-tabac-artere-fumeur-f{transform-box:fill-box;animation:x-cardio-tabac-artere-fumeur-f 5s linear 0s infinite}
+@keyframes x-cardio-tabac-artere-fumeur-f{0%{opacity:0;transform:translate(-26px,0px)}20%,80%{opacity:1;transform:translate(0px,0px)}100%{opacity:0;transform:translate(26px,0px)}}
+.x-cardio-tabac-artere-fumeur-sm{transform-box:fill-box;animation:x-cardio-tabac-artere-fumeur-sm 5s ease-in-out 0s infinite}
+@keyframes x-cardio-tabac-artere-fumeur-sm{0%{opacity:0;transform:translate(0px,6px)}30%,70%{opacity:1;transform:translate(0px,-4px)}100%{opacity:0;transform:translate(0px,-12px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-tabac-artere-fumeur-a,.x-cardio-tabac-artere-fumeur-a *{animation:none !important}}
+</style>
+<defs><g id="x-cardio-tabac-artere-fumeur-r"><ellipse rx="13" ry="9" fill="#d9625a" stroke="#8e3f38" stroke-width="2"/><ellipse rx="5" ry="3" fill="#b94739"/></g></defs>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="158"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#e9a08f" stroke-width="152"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="124"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#f6d2c4" stroke-width="118"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="98"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#ec9c8b" stroke-width="92"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="86"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#c8655a" stroke-width="80"/>
+<ellipse cx="85" cy="370" rx="22" ry="76" fill="#e9a08f" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="59" fill="#f6d2c4" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="46" fill="#ec9c8b" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="40" fill="#c8655a" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+
+<path d="M184 371 L199 363 L214 355 L229 346 L244 338 L259 329 L275 319 L291 309 L308 300 L325 289 L342 279 L359 268 L377 258 L396 247 L415 236 L415 236 L385 228 L360 228 L336 230 L315 234 L295 240 L276 247 L259 256 L244 267 L230 279 L217 293 L206 308 L197 325 L189 344 L184 371Z" fill="#f6e0a8" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="209" cy="345" r="10" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="238" cy="323" r="13" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="269" cy="301" r="14" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="304" cy="282" r="12" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="342" cy="266" r="11" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="246" cy="300" r="9" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="277" cy="277" r="10" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/><circle cx="316" cy="263" r="8" fill="#f9ecc4" stroke="#d9b866" stroke-width="2"/>
+<circle cx="276" cy="236" r="10" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="298" cy="232" r="12" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="311" cy="213" r="12" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="335" cy="212" r="11" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="349" cy="192" r="13" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="373" cy="187" r="12" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="388" cy="167" r="11" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="416" cy="167" r="10" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="432" cy="146" r="10" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="331" cy="226" r="8" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="370" cy="205" r="8" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/><circle cx="336" cy="191" r="9" fill="#8e3f38" stroke="#5b2a25" stroke-width="2"/>
+<g transform="translate(104 344) rotate(-26)"><use href="#x-cardio-tabac-artere-fumeur-r" class="x-cardio-tabac-artere-fumeur-f" style="animation-delay:-0.0s"/></g>
+<g transform="translate(124 374) rotate(-26)"><use href="#x-cardio-tabac-artere-fumeur-r" class="x-cardio-tabac-artere-fumeur-f" style="animation-delay:-0.45s"/></g>
+<g transform="translate(135 343) rotate(-26)"><use href="#x-cardio-tabac-artere-fumeur-r" class="x-cardio-tabac-artere-fumeur-f" style="animation-delay:-0.9s"/></g>
+<g transform="translate(141 322) rotate(-26)"><use href="#x-cardio-tabac-artere-fumeur-r" class="x-cardio-tabac-artere-fumeur-f" style="animation-delay:-1.35s"/></g>
+<g transform="translate(170 343) rotate(-26)"><use href="#x-cardio-tabac-artere-fumeur-r" class="x-cardio-tabac-artere-fumeur-f" style="animation-delay:-1.8s"/></g>
+
+<g transform="translate(82 211) rotate(-26)"><rect x="0" y="-14" width="160" height="28" rx="3" fill="#fbf4ea" stroke="#4c575f" stroke-width="3"/><rect x="160" y="-14" width="64" height="28" rx="3" fill="#dcae7d" stroke="#4c575f" stroke-width="3"/><rect x="-12" y="-14" width="14" height="28" rx="5" fill="#acb2b7" stroke="#4c575f" stroke-width="3"/><circle cx="-8" cy="0" r="6" fill="#c85d52"/></g>
+<g class="x-cardio-tabac-artere-fumeur-sm" style="transform-box:fill-box;transform-origin:center">
+<path d="M78 175C60 150 94 130 76 100C62 78 84 62 82 50" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 152C96 132 122 112 108 88" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

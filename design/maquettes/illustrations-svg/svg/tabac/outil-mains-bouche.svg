@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Main qui prend une balle anti-stress, chewing-gum et verre d'eau</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- verre -->
+    <path d="M330 175L346 372Q346 382 358 382H420Q432 382 434 372L446 175Z" fill="#fbf4ea"/>
+    <path d="M338 214Q392 222 440 212L434 368Q432 372 420 372H358Q347 372 345 366Z" fill="#cfdde7" stroke-width="3"/>
+    <ellipse cx="390" cy="214" rx="50" ry="6" fill="#fbf4ea" stroke-width="3"/>
+    <path d="M346 182Q392 192 436 182" stroke-width="3"/>
+    <!-- chewing-gum -->
+    <polygon points="82,350 106,333 160,346 142,380 98,372" fill="#fbf4ea"/>
+    <polygon points="140,368 160,356 192,366 186,382 152,382" fill="#afd7af" stroke-width="3"/>
+    <path d="M82,350L98,372" stroke-width="3"/>
+    <!-- balle -->
+    <circle cx="262" cy="328" r="48" fill="#b3c18f"/>
+    <path d="M216 322Q262 340 308 312M232 366Q262 300 304 296" stroke-width="3"/>
+    <!-- manche et main -->
+    <path d="M70 192L130 180L134 240L68 236Z" fill="#f3dfb8"/>
+    <path d="M130 190C176 190 226 196 258 220L292 264C298 278 282 284 272 272L262 260C264 288 248 290 242 266C240 256 236 252 232 252C236 278 222 282 214 264L206 242C206 274 196 304 182 300C172 294 176 270 184 256C150 256 128 248 130 238Z" fill="#f6dccb"/>
+    <path d="M196 292Q188 296 184 288" stroke-width="3"/>
+  </g>
+</svg>

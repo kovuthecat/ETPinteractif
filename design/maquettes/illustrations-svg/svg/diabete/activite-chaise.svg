@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-chaise-a">
+<title>Se lever d’une chaise</title>
+<style>
+.x-diabete-activite-chaise-s{transform-box:view-box;animation:x-diabete-activite-chaise-s 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-chaise-s{0%,60%,100%{transform:rotate(0deg)}25%{transform:rotate(-13deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-chaise-a,.x-diabete-activite-chaise-a *{animation:none !important}}
+</style>
+<ellipse cx="250" cy="392" rx="150" ry="9" fill="#e7e0d7"/>
+<path d="M128 188 L148 290" fill="none" stroke="#e8721c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 290 L242 290" fill="none" stroke="#e8721c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 300 L146 388" fill="none" stroke="#e8721c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 300 L246 388" fill="none" stroke="#e8721c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 198C196 156 224 132 252 119" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 112L253 118L246 139" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 262 L310 300 L296 382" fill="none" stroke="#347a9f" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 258 L326 296 L314 380" fill="none" stroke="#236682" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-chaise-s" style="transform-origin:278px 258px">
+<path d="M308 170 L278 258" fill="none" stroke="#236682" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="336" cy="124" r="28" fill="#236682"/><path d="M292 182 L236 200 L220 268" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

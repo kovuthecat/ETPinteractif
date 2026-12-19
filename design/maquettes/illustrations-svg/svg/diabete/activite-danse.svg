@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-danse-a">
+<title>Danser</title>
+<style>
+.x-diabete-activite-danse-s{transform-box:view-box;animation:x-diabete-activite-danse-s 4s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-danse-s{0%,100%{transform:rotate(0deg)}20%{transform:rotate(3deg)}40%{transform:rotate(-3deg)}60%{transform:rotate(0deg)}}
+.x-diabete-activite-danse-a{transform-box:view-box;animation:x-diabete-activite-danse-a 4s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-danse-a{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-danse-a,.x-diabete-activite-danse-a *{animation:none !important}}
+</style>
+<ellipse cx="300" cy="462" rx="130" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-danse-s" style="transform-origin:324px 450px">
+<path d="M262 296 L294 370 L324 450" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 292 L158 314 L186 402" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 172 L250 282" fill="none" stroke="#236682" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="116" r="34" fill="#236682"/>
+<g class="x-diabete-activite-danse-a" style="transform-origin:232px 168px">
+<path d="M232 168 L188 142 L172 96 L176 58" fill="none" stroke="#236682" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M282 174 L330 190 L372 190 L404 182" fill="none" stroke="#236682" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

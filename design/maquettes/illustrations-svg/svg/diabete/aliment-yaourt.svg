@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pot de yaourt nature</title>
+<path d="M130 245C130 330 135 380 152 395C175 420 220 422 255 420C300 422 345 418 362 395C378 375 385 320 385 245Z" fill="#f7f5ee" stroke="#d6cfbe" stroke-width="4" stroke-linejoin="round"/>
+<path d="M385 250C385 320 378 375 362 395C345 418 300 422 270 420C330 400 352 330 350 250Z" fill="#e9e6dc"/>
+<path d="M152 270Q160 350 172 395Q150 380 146 330Q142 290 152 270Z" fill="#ffffff"/>
+<path d="M130 250L385 250L385 268Q255 278 130 268Z" fill="#ebe7db"/>
+<path d="M100 205C100 120 120 85 255 85C390 85 412 125 412 205C412 230 395 248 380 250L130 250C110 245 100 225 100 205Z" fill="#f7f5ee" stroke="#d6cfbe" stroke-width="4" stroke-linejoin="round"/>
+<path d="M125 175C122 120 150 98 255 98C360 98 390 120 387 175C385 215 340 245 255 245C170 245 128 215 125 175Z" fill="#c8d8e8"/>
+<path d="M130 178C132 140 165 120 255 120C345 120 380 140 382 178C380 215 340 240 255 240C170 240 132 215 130 178Z" fill="#fbf0d6"/>
+<path d="M150 170C155 148 190 135 235 134C200 142 175 158 170 190Z" fill="#fffaf0"/>
+<path d="M245 160Q275 150 300 158M270 205Q320 200 355 178" fill="none" stroke="#eadcb4" stroke-width="5" stroke-linecap="round"/>
+</svg>

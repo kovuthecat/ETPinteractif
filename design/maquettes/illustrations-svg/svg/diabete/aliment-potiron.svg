@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Part de potiron avec ses graines</title>
+<path d="M113 132C68 197 55 287 100 347C140 404 220 404 295 397C360 390 400 362 420 317L430 237C380 222 345 214 345 214C300 227 250 202 165 152Z" fill="#e8692a"/>
+<path d="M113 100C68 165 58 255 98 315C135 372 220 372 295 365C360 358 400 330 420 285L430 205C380 190 345 182 345 182C300 195 250 170 165 120Z" fill="#f7a21c"/>
+<path d="M110 330C150 395 260 392 330 372" fill="none" stroke="#ef8420" stroke-width="4" stroke-linecap="round"/>
+<path d="M165 120C250 170 300 195 345 182C335 215 320 260 265 285C215 300 160 270 145 200C140 160 150 135 165 120Z" fill="#e08a1c"/>
+<ellipse cx="180" cy="165" rx="16" ry="10" transform="rotate(-30 180 165)" fill="#f6dfa6"/>
+<ellipse cx="162" cy="208" rx="16" ry="10" transform="rotate(-5 162 208)" fill="#f6dfa6"/>
+<ellipse cx="205" cy="198" rx="16" ry="10" transform="rotate(-55 205 198)" fill="#f6dfa6"/>
+<ellipse cx="190" cy="238" rx="16" ry="10" transform="rotate(-40 190 238)" fill="#f6dfa6"/>
+<ellipse cx="232" cy="222" rx="16" ry="10" transform="rotate(-65 232 222)" fill="#f6dfa6"/>
+<ellipse cx="222" cy="258" rx="16" ry="10" transform="rotate(-70 222 258)" fill="#f6dfa6"/>
+<ellipse cx="262" cy="255" rx="16" ry="10" transform="rotate(-75 262 255)" fill="#f6dfa6"/>
+<ellipse cx="255" cy="205" rx="16" ry="10" transform="rotate(-70 255 205)" fill="#f6dfa6"/>
+<ellipse cx="300" cy="215" rx="16" ry="10" transform="rotate(-70 300 215)" fill="#f6dfa6"/>
+<path d="M398 250C410 235 428 225 440 228L455 262C440 280 420 280 405 275Z" fill="#c9985a"/>
+<ellipse cx="446" cy="244" rx="7" ry="16" transform="rotate(-25 446 244)" fill="#a8743a"/>
+</svg>

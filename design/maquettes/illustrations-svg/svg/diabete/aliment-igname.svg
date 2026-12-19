@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Igname entière, coupe visible</title>
+<path d="M38 130C70 108 200 112 300 150C370 175 430 200 445 215L300 330C220 270 120 215 50 170C38 160 32 140 38 130Z" fill="#a9764a"/>
+<path d="M50 170C120 215 220 270 300 330L445 215C400 290 330 345 300 345C230 300 120 235 50 170Z" fill="#8a5a35"/>
+<path d="M70 125C120 120 200 125 250 140M120 150C170 170 230 200 260 220" fill="none" stroke="#c39060" stroke-width="5" stroke-linecap="round"/>
+<path d="M95 148h0M150 160h0M210 175h0M260 205h0M180 225h0M120 190h0M260 160h0M300 190h0M230 250h0" stroke="#6e4528" stroke-width="7" stroke-linecap="round"/>
+<path d="M60 112L50 98M150 205L128 218M205 252L195 272M335 178L350 160" stroke="#b8864f" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="380" cy="312" rx="88" ry="104" fill="#fdf0dc" stroke="#b8864f" stroke-width="7" transform="rotate(20 380 312)"/>
+<path d="M360 290h0M398 330h0M385 270h0M410 300h0M365 345h0" stroke="#efdcc0" stroke-width="7" stroke-linecap="round"/>
+</svg>

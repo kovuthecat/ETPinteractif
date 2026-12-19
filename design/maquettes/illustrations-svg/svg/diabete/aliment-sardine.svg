@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Deux sardines</title>
+<defs><g id="x-diabete-aliment-sardine-f">
+<path d="M402 172L445 124L432 168L462 208L402 198Z" fill="#9aa5ae"/>
+<path d="M225 168L255 140L277 165Z" fill="#9aa5ae"/><path d="M310 228L362 204L346 224Z" fill="#9aa5ae"/>
+<path d="M48 235C75 205 140 172 220 166C300 160 360 166 403 172L403 198C350 212 300 228 232 246C165 262 90 262 48 245C44 241 44 238 48 235Z" fill="#dde3e9"/>
+<path d="M48 235C80 205 140 175 220 168C300 162 360 168 402 172L402 185C340 182 270 185 215 195C150 205 90 220 48 235Z" fill="#5d7b98"/>
+<path d="M150 242L192 232L185 246L155 252Z" fill="#9aa5ae"/>
+<path d="M128 198C140 215 140 235 128 252M48 238L72 244" fill="none" stroke="#8d99a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M410 176L446 128M414 190L452 200" stroke="#7d8892" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="88" cy="222" r="13" fill="#fbeed0" stroke="#4c575f" stroke-width="3"/><circle cx="88" cy="223" r="6" fill="#2f3a42"/>
+<circle cx="160" cy="190" r="3.5" fill="#3f5670"/>
+<circle cx="190" cy="184" r="3.5" fill="#3f5670"/>
+<circle cx="220" cy="182" r="3.5" fill="#3f5670"/>
+<circle cx="250" cy="182" r="3.5" fill="#3f5670"/>
+<circle cx="280" cy="182" r="3.5" fill="#3f5670"/>
+<circle cx="310" cy="180" r="3.5" fill="#3f5670"/>
+<circle cx="340" cy="180" r="3.5" fill="#3f5670"/>
+<circle cx="370" cy="180" r="3.5" fill="#3f5670"/>
+</g></defs>
+<use href="#x-diabete-aliment-sardine-f" transform="translate(20 8) scale(.92)"/>
+<use href="#x-diabete-aliment-sardine-f" transform="translate(56 120) scale(.92)"/>
+</svg>

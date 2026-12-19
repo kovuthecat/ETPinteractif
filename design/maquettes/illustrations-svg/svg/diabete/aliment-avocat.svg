@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Avocat coupé en deux, noyau visible</title>
+<path d="M45 270C40 190 120 130 200 115C270 100 300 115 295 170C290 250 260 330 190 365C110 390 50 350 45 270Z" fill="#dfe08f" stroke="#55703a" stroke-width="14" stroke-linejoin="round"/>
+<path d="M45 270C40 190 120 130 200 115C270 100 300 115 295 170C290 250 260 330 190 365C110 390 50 350 45 270Z" transform="translate(11 16) scale(.93)" fill="none" stroke="#bcd16c" stroke-width="6"/>
+<ellipse cx="156" cy="243" rx="57" ry="52" fill="#a8612f" transform="rotate(-15 156 243)"/>
+<ellipse cx="140" cy="222" rx="20" ry="12" fill="#c27c44" transform="rotate(-25 140 222)"/>
+<path d="M240 290C240 220 300 175 375 168C440 165 470 190 468 235C462 310 420 375 350 395C280 405 240 360 240 290Z" fill="#dfe08f" stroke="#55703a" stroke-width="14" stroke-linejoin="round"/>
+<path d="M240 290C240 220 300 175 375 168C440 165 470 190 468 235C462 310 420 375 350 395C280 405 240 360 240 290Z" transform="translate(30 19) scale(.9)" fill="none" stroke="#bcd16c" stroke-width="6"/>
+<ellipse cx="344" cy="278" rx="56" ry="50" fill="#c5d278" transform="rotate(-10 344 278)"/>
+</svg>

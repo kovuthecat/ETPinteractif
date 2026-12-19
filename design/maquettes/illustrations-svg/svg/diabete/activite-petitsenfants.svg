@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-petitsenfants-a">
+<title>Jouer avec les petits-enfants</title>
+<style>
+.x-diabete-activite-petitsenfants-p{transform-box:view-box;animation:x-diabete-activite-petitsenfants-p 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-petitsenfants-p{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(8deg)}45%{transform:rotate(-8deg)}}
+.x-diabete-activite-petitsenfants-q{transform-box:view-box;animation:x-diabete-activite-petitsenfants-q 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-petitsenfants-q{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}}
+.x-diabete-activite-petitsenfants-bl{transform-box:fill-box;animation:x-diabete-activite-petitsenfants-bl 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-petitsenfants-bl{0%,100%{transform:translate(0px,0px)}30%{transform:translate(0px,-18px)}55%{transform:translate(0px,0px)}70%{transform:translate(0px,-6px)}85%{transform:translate(0px,0px)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-petitsenfants-a,.x-diabete-activite-petitsenfants-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="414" rx="190" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-petitsenfants-q" style="transform-origin:150px 292px">
+<path d="M150 292 L120 340 L100 386" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M190 178 L160 272" fill="none" stroke="#236682" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="206" cy="128" r="33" fill="#236682"/>
+<g class="x-diabete-activite-petitsenfants-p" style="transform-origin:196px 290px">
+<path d="M196 290 L212 340 L214 394" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M214 196 L250 214 L290 192" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 196 L120 226 L92 246" fill="none" stroke="#347a9f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 332 L352 392" fill="none" stroke="#236682" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 330 L404 356 L428 362" fill="none" stroke="#347a9f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 262 L362 326" fill="none" stroke="#236682" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="372" cy="222" r="22" fill="#236682"/>
+<path d="M352 258 L318 244 L306 228" fill="none" stroke="#236682" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 254 L350 226 L330 212" fill="none" stroke="#347a9f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-petitsenfants-bl" style="transform-box:fill-box;transform-origin:center">
+<circle cx="322" cy="146" r="30" fill="#e8721c"/><path d="M302 134C314 148 314 162 304 172" fill="none" stroke="#c25a15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

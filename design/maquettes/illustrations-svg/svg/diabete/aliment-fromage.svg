@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Part de fromage à pâte pressée</title>
+<path d="M80 168L455 246L443 392L82 335Z" fill="#f7d36e"/>
+<path d="M80 340L443 392L455 246C440 330 300 350 80 340Z" fill="#edc455"/>
+<path d="M80 160L185 103L455 243L95 175Z" fill="#fbe49a" stroke="#c7953a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 162C62 230 65 290 80 335L98 338C90 290 90 225 96 174Z" fill="#d99a45"/>
+<path d="M78 160L185 103C200 100 215 118 218 125L95 176Z" fill="#d99a45"/>
+<path d="M128 208h0M180 238h0M230 262h0M292 275h0M350 313h0M405 270h0M240 320h0M130 290h0M330 230h0M285 175h0M350 200h0" stroke="#e8b955" stroke-width="8" stroke-linecap="round"/>
+<path d="M80 168L455 246L443 392L82 335Z" fill="none" stroke="#c7953a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

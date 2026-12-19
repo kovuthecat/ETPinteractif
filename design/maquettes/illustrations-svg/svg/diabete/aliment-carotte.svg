@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Carotte entière et rondelle</title>
+<path d="M326 172C320 120 300 90 302 78M338 175C350 120 380 85 405 62M345 180C380 160 420 145 445 140" fill="none" stroke="#6d8f3e" stroke-width="8" stroke-linecap="round"/>
+<path d="M302 78C290 95 300 125 328 130C335 110 320 90 302 78ZM405 62C380 60 365 85 380 110C400 100 410 80 405 62ZM445 98C425 85 400 90 392 115C415 125 440 118 445 98ZM444 138C420 125 395 130 385 150C405 168 435 160 444 138Z" fill="#7fae5f"/>
+<path d="M96 412C90 400 100 385 125 350L255 190C285 160 330 160 342 195C348 230 320 260 290 290L135 402C115 420 100 422 96 412Z" fill="#ee8a2f"/>
+<path d="M96 412C100 422 115 420 135 402L290 290C320 260 348 230 342 195C340 250 300 290 255 320L130 395C115 405 100 412 96 412Z" fill="#d9701f"/>
+<path d="M205 245l-26 15M245 215l-26 18M290 195l-24 20M170 305l-22 18M215 290l-20 18M135 340l-16 14" stroke="#c4601a" stroke-width="5" stroke-linecap="round"/>
+<path d="M273 345V362C273 385 300 394 320 394C345 394 372 385 372 362V338Z" fill="#d9701f"/>
+<ellipse cx="320" cy="338" rx="53" ry="36" fill="#ee8a2f"/>
+<ellipse cx="320" cy="338" rx="38" ry="24" fill="#f6a64f"/>
+<ellipse cx="320" cy="338" rx="12" ry="8" fill="#e98a3a"/>
+</svg>

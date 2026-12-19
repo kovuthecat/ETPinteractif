@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Bol d'olives vertes et noires</title>
+<ellipse cx="255" cy="205" rx="187" ry="68" fill="#cfc4ae"/>
+<ellipse cx="218" cy="145" rx="45" ry="40" transform="rotate(-20 218 145)" fill="#767c33"/>
+<ellipse cx="213" cy="138" rx="43" ry="38" transform="rotate(-20 213 138)" fill="#9aa04a"/>
+<ellipse cx="201.5" cy="122.0" rx="13.5" ry="6.4" transform="rotate(-40 201.5 122.0)" fill="#bcc271"/>
+<ellipse cx="303" cy="155" rx="40" ry="42" fill="#2c2b2f"/>
+<ellipse cx="298" cy="148" rx="38" ry="40" fill="#3d3c41"/>
+<ellipse cx="288.0" cy="131.1" rx="12.0" ry="6.72" transform="rotate(-20 288.0 131.1)" fill="#6e6d76"/>
+<ellipse cx="161" cy="183" rx="40" ry="35" transform="rotate(-15 161 183)" fill="#2c2b2f"/>
+<ellipse cx="156" cy="176" rx="38" ry="33" transform="rotate(-15 156 176)" fill="#3d3c41"/>
+<ellipse cx="146.0" cy="162.25" rx="12.0" ry="5.6000000000000005" transform="rotate(-35 146.0 162.25)" fill="#6e6d76"/>
+<ellipse cx="251" cy="193" rx="48" ry="40" transform="rotate(-10 251 193)" fill="#767c33"/>
+<ellipse cx="246" cy="186" rx="46" ry="38" transform="rotate(-10 246 186)" fill="#9aa04a"/>
+<ellipse cx="233.6" cy="170.0" rx="14.399999999999999" ry="6.4" transform="rotate(-30 233.6 170.0)" fill="#bcc271"/>
+<ellipse cx="262.4" cy="190.0" rx="9" ry="12" transform="rotate(-10 262.4 190.0)" fill="#4a3d22"/>
+<ellipse cx="368" cy="190" rx="38" ry="35" transform="rotate(10 368 190)" fill="#2c2b2f"/>
+<ellipse cx="363" cy="183" rx="36" ry="33" transform="rotate(10 363 183)" fill="#3d3c41"/>
+<ellipse cx="353.6" cy="169.25" rx="11.4" ry="5.6000000000000005" transform="rotate(-10 353.6 169.25)" fill="#6e6d76"/>
+<ellipse cx="376.4" cy="186.75" rx="9" ry="12" transform="rotate(10 376.4 186.75)" fill="#4a3d22"/>
+<ellipse cx="121" cy="233" rx="40" ry="38" fill="#767c33"/>
+<ellipse cx="116" cy="226" rx="38" ry="36" fill="#9aa04a"/>
+<ellipse cx="106.0" cy="210.9" rx="12.0" ry="6.08" transform="rotate(-20 106.0 210.9)" fill="#bcc271"/>
+<ellipse cx="130.0" cy="229.9" rx="9" ry="12" fill="#4a3d22"/>
+<ellipse cx="193" cy="233" rx="48" ry="40" transform="rotate(-8 193 233)" fill="#2c2b2f"/>
+<ellipse cx="188" cy="226" rx="46" ry="38" transform="rotate(-8 188 226)" fill="#3d3c41"/>
+<ellipse cx="175.6" cy="210.0" rx="14.399999999999999" ry="6.4" transform="rotate(-28 175.6 210.0)" fill="#6e6d76"/>
+<ellipse cx="204.4" cy="230.0" rx="9" ry="12" transform="rotate(-8 204.4 230.0)" fill="#4a3d22"/>
+<ellipse cx="328" cy="233" rx="45" ry="40" transform="rotate(10 328 233)" fill="#767c33"/>
+<ellipse cx="323" cy="226" rx="43" ry="38" transform="rotate(10 323 226)" fill="#9aa04a"/>
+<ellipse cx="311.5" cy="210.0" rx="13.5" ry="6.4" transform="rotate(-10 311.5 210.0)" fill="#bcc271"/>
+<ellipse cx="398" cy="243" rx="28" ry="30" fill="#767c33"/>
+<ellipse cx="393" cy="236" rx="26" ry="28" fill="#9aa04a"/>
+<ellipse cx="386.6" cy="224.5" rx="8.4" ry="4.8" transform="rotate(-20 386.6 224.5)" fill="#bcc271"/>
+<path d="M68 205A187 68 0 0 0 442 205C440 300 370 375 255 375C140 375 70 300 68 205Z" fill="#ece3d3"/>
+<path d="M442 205C440 300 370 375 255 375C330 360 395 300 400 230Z" fill="#d9cdb7"/>
+<path d="M68 205A187 68 0 0 0 442 205" fill="none" stroke="#f8f2e6" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="255" cy="205" rx="187" ry="68" fill="none" stroke="#d9cdb7" stroke-width="3"/>
+<ellipse cx="160" cy="320" rx="10" ry="26" transform="rotate(20 160 320)" fill="#f8f2e6"/>
+</svg>

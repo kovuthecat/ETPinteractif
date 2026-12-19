@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-pied-auto-examen-a">
+  <title>Plantes des deux pieds avec les points à examiner</title>
+  <style>
+    .x-diabete-pied-auto-examen-sp { fill: #cf5a35; transform-box: fill-box; transform-origin: 50% 50%; animation: x-diabete-pied-auto-examen-ex 8s ease-in-out infinite; }
+    .x-diabete-pied-auto-examen-d0 { animation-delay: 0.0s; }
+    .x-diabete-pied-auto-examen-d1 { animation-delay: 0.5s; }
+    .x-diabete-pied-auto-examen-d2 { animation-delay: 1.0s; }
+    .x-diabete-pied-auto-examen-d3 { animation-delay: 1.5s; }
+    .x-diabete-pied-auto-examen-d4 { animation-delay: 2.0s; }
+    .x-diabete-pied-auto-examen-d5 { animation-delay: 2.5s; }
+    .x-diabete-pied-auto-examen-d6 { animation-delay: 3.0s; }
+    .x-diabete-pied-auto-examen-d7 { animation-delay: 3.5s; }
+    @keyframes x-diabete-pied-auto-examen-ex { 0%, 14%, 100% { transform: scale(1); } 6% { transform: scale(1.7); } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-pied-auto-examen-a, .x-diabete-pied-auto-examen-a * { animation: none !important; } }
+  </style>
+<defs><g id="x-diabete-pied-auto-examen-sh"><ellipse cx="206" cy="100" rx="22" ry="30"/><ellipse cx="170" cy="112" rx="14" ry="22"/><ellipse cx="142" cy="122" rx="12" ry="19"/><ellipse cx="122" cy="135" rx="11" ry="17"/><ellipse cx="105" cy="152" rx="10" ry="14"/><path d="M112 160 C100 190 105 215 115 250 C125 290 128 330 127 370 C127 405 150 420 175 420 C205 420 217 395 216 360 C214 320 213 290 222 255 C232 215 235 175 228 135 C215 125 190 125 165 140 C140 135 120 145 112 160 Z"/></g></defs><g id="x-diabete-pied-auto-examen-ft"><use href="#x-diabete-pied-auto-examen-sh" fill="#236682" stroke="#236682" stroke-width="10" stroke-linejoin="round"/><use href="#x-diabete-pied-auto-examen-sh" fill="#fafafa" stroke="none"/><g fill="none" stroke="#236682" stroke-width="3" stroke-linejoin="round"><rect x="193" y="78" width="26" height="24" rx="7"/><rect x="163" y="95" width="14" height="14" rx="4"/><rect x="136" y="108" width="12" height="12" rx="4"/><rect x="117" y="122" width="10" height="10" rx="3"/><rect x="100" y="139" width="9" height="9" rx="3"/></g><path d="M212 225 C205 250 205 280 210 305" fill="none" stroke="#b5b5b5" stroke-width="3.5" stroke-linecap="round"/><path d="M136 128 L136 144 M156 118 L156 136 M184 108 L184 128" fill="none" stroke="#cf6040" stroke-width="3.5" stroke-linecap="round" stroke-dasharray=".1 6"/></g><use href="#x-diabete-pied-auto-examen-ft" transform="matrix(-1 0 0 1 515 0)"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d0" cx="114" cy="204" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d1" cx="207" cy="173" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d2" cx="163" cy="270" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d3" cx="168" cy="381" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d4" cx="315" cy="168" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d5" cx="399" cy="205" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d6" cx="351" cy="262" r="7"/><circle class="x-diabete-pied-auto-examen-sp x-diabete-pied-auto-examen-d7" cx="344" cy="381" r="7"/>
+</svg>

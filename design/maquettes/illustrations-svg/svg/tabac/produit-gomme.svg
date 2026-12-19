@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
+  <title>Gomme à mâcher nicotinique</title>
+  <rect width="256" height="256" fill="#fbf4ea"/>
+  <path d="M34 140 Q30 118 52 108 L120 70 Q142 58 170 66 L206 80 Q228 90 222 112 L204 150 Q196 168 172 176 L100 202 Q70 210 52 190 Z" fill="#e7e0d7"/>
+  <path d="M30 130 L30 152 Q34 176 66 190 L128 208 Q166 214 188 196 L222 134 L222 112 Q196 150 150 158 L80 150 Z" fill="#afd7af"/>
+  <path d="M30 130 Q36 104 70 92 L148 62 Q186 52 214 80 Q230 100 214 128 Q196 164 148 172 L80 178 Q40 176 30 130 Z" fill="#f3dfb8" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 112 Q90 92 130 82 Q160 76 186 82" fill="none" stroke="#fbf4ea" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#c98d4f" opacity=".7"><circle cx="76" cy="134" r="2"/><circle cx="108" cy="118" r="2"/><circle cx="140" cy="108" r="2"/><circle cx="170" cy="116" r="2"/><circle cx="130" cy="140" r="2"/><circle cx="96" cy="152" r="2"/><circle cx="172" cy="140" r="2"/><circle cx="196" cy="104" r="2"/></g>
+</svg>

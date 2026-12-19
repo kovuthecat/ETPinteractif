@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Tas de pâtes complètes (penne)</title>
+<defs><g id="x-diabete-aliment-pates-completes-p">
+<rect x="-75" y="-23" width="150" height="46" rx="14" fill="#a76b3a"/>
+<rect x="-75" y="-23" width="150" height="37" rx="14" fill="#c98a52"/>
+<path d="M-62 -12H58M-62 -1H58M-62 10H58" stroke="#a9703d" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="70" cy="-1" rx="12" ry="22" fill="#dcaa72"/><ellipse cx="71" cy="-1" rx="7" ry="15" fill="#7f5230"/>
+</g></defs>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(255 140) rotate(-28) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(135 215) rotate(-165) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(365 195) rotate(20) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(262 238) rotate(170) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(108 312) rotate(-40) scale(0.9)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(212 308) rotate(50) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(340 305) rotate(-15) scale(1)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(430 255) rotate(35) scale(0.85)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(272 372) rotate(-110) scale(0.9)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(180 382) rotate(60) scale(0.85)"/>
+<use href="#x-diabete-aliment-pates-completes-p" transform="translate(395 350) rotate(-30) scale(0.8)"/>
+</svg>

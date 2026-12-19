@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Banane jaune</title>
+<path d="M120 95L152 92L150 148C190 220 230 275 300 285C350 292 390 285 420 290C440 295 440 315 430 320C400 365 340 388 280 388C180 388 95 320 87 215C85 180 100 150 118 142Z" fill="#f7c93a"/>
+<path d="M95 250C120 330 190 375 285 380C340 380 395 362 428 320C395 345 340 362 285 362C190 360 120 310 95 250Z" fill="#eeb21f"/>
+<path d="M120 170C125 250 190 320 285 340M335 332C370 332 400 322 418 308" fill="none" stroke="#d9a521" stroke-width="4" stroke-linecap="round"/>
+<path d="M118 148L117 98L152 96L150 148Z" fill="#bfa522"/>
+<path d="M115 92L150 84L158 94L120 100Z" fill="#8a5a2b"/>
+<ellipse cx="431" cy="304" rx="9" ry="15" fill="#8a5a2b" transform="rotate(20 431 304)"/>
+</svg>

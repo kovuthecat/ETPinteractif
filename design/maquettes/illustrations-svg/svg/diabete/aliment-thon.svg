@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Boîte de thon ouverte et miettes</title>
+<path d="M172 125C190 100 240 80 262 92C300 120 330 185 325 205C290 215 215 190 185 170C170 155 165 140 172 125Z" fill="#c6c1b3"/>
+<path d="M185 135C200 115 240 100 256 108C285 130 308 180 308 195C280 195 225 175 200 160C190 152 182 144 185 135Z" fill="#dcd7c9"/>
+<ellipse cx="285" cy="80" rx="38" ry="22" transform="rotate(-30 285 80)" fill="none" stroke="#b3ad9d" stroke-width="10"/>
+<path d="M65 250C65 330 110 375 200 378C290 380 335 330 335 250Z" fill="#a9bccb"/>
+<path d="M335 250C335 330 290 380 200 378C265 372 308 320 310 262Z" fill="#8aa2b4"/>
+<ellipse cx="200" cy="248" rx="135" ry="70" fill="#c6c1b3"/>
+<ellipse cx="200" cy="244" rx="118" ry="58" fill="#e8a58e"/>
+<path d="M186 244L198 219" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M195 295L206 269" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M206 268L217 242" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M166 274L184 253" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M240 223L254 199" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M106 251L131 238" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M211 281L227 259" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M244 217L259 194" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M228 277L245 255" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M107 234L120 209" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M147 286L161 261" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M97 243L116 222" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M88 244L112 230" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M113 266L125 241" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M210 294L223 270" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M203 210L214 185" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M191 295L208 274" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M173 270L184 245" stroke="#e09478" stroke-width="11" stroke-linecap="round"/>
+<path d="M206 222L227 203" stroke="#d58a72" stroke-width="11" stroke-linecap="round"/>
+<path d="M205 267L218 242" stroke="#f3bfa8" stroke-width="11" stroke-linecap="round"/>
+<path d="M295 385C310 345 350 320 385 322C430 330 450 360 452 385C440 410 380 420 335 418C305 415 292 400 295 385Z" fill="#eeb199"/>
+<path d="M322 390L338 370" stroke="#d58a72" stroke-width="9" stroke-linecap="round"/>
+<path d="M354 362L376 348" stroke="#d58a72" stroke-width="9" stroke-linecap="round"/>
+<path d="M394 383L406 361" stroke="#d58a72" stroke-width="9" stroke-linecap="round"/>
+<path d="M413 389L437 381" stroke="#d58a72" stroke-width="9" stroke-linecap="round"/>
+<path d="M341 409L359 391" stroke="#d58a72" stroke-width="9" stroke-linecap="round"/>
+<circle cx="285" cy="405" r="6" fill="#eeb199"/>
+<circle cx="455" cy="408" r="6" fill="#eeb199"/>
+<circle cx="268" cy="395" r="6" fill="#eeb199"/>
+</svg>

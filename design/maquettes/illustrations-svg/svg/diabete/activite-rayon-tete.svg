@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-rayon-tete-a">
+<title>Tête apaisée, lotus</title>
+<style>
+.x-diabete-activite-rayon-tete-l{transform-box:fill-box;animation:x-diabete-activite-rayon-tete-l 6s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-rayon-tete-l{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-rayon-tete-a,.x-diabete-activite-rayon-tete-a *{animation:none !important}}
+</style>
+<path d="M324 392L322 350C322 320 360 290 372 250C390 190 360 133 268 133C190 133 160 180 160 240L140 284C146 290 150 292 152 298C152 308 158 312 162 318C160 332 166 344 172 352C190 356 206 352 216 356L218 392Z" fill="#fbf4ea" stroke="#236682" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-rayon-tete-l" style="transform-box:fill-box;transform-origin:center">
+<path d="M266 170C250 190 250 232 266 248C282 232 282 190 266 170Z" fill="none" stroke="#236682" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 206C232 206 258 220 262 244C236 246 214 236 212 206Z" fill="none" stroke="#236682" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M322 206C300 206 274 220 270 244C296 246 320 236 322 206Z" fill="none" stroke="#236682" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M200 262C220 250 240 276 264 262C288 250 308 276 334 262" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 282C250 296 282 296 312 282" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="203" cy="131" r="5" fill="#e8721c"/>
+<circle cx="225" cy="118" r="5" fill="#e8721c"/>
+<circle cx="248" cy="109" r="5" fill="#e8721c"/>
+<circle cx="273" cy="106" r="5" fill="#e8721c"/>
+<circle cx="298" cy="107" r="5" fill="#e8721c"/>
+<circle cx="323" cy="115" r="5" fill="#e8721c"/>
+<circle cx="346" cy="127" r="5" fill="#e8721c"/>
+<circle cx="366" cy="143" r="5" fill="#e8721c"/>
+<circle cx="380" cy="162" r="5" fill="#e8721c"/>
+<circle cx="389" cy="186" r="5" fill="#e8721c"/>
+<circle cx="393" cy="210" r="5" fill="#e8721c"/>
+<circle cx="392" cy="235" r="5" fill="#e8721c"/>
+<circle cx="386" cy="259" r="5" fill="#e8721c"/>
+</svg>

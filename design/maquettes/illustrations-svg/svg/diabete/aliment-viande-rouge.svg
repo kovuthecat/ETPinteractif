@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Morceaux de viande rouge</title>
+<path d="M205 140L268 112L450 182L462 205L405 235L197 150Z" fill="#8f4a3a" stroke="#8f4a3a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M197 150L405 235L398 305L206 232Z" fill="#c4695a" stroke="#c4695a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M405 235L462 205L460 255L398 305Z" fill="#7a3a2e" stroke="#7a3a2e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M72 250L115 210L225 205L238 240L142 295L72 282Z" fill="#8f4a3a" stroke="#8f4a3a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M72 282L142 295L140 345L68 318Z" fill="#c4695a" stroke="#c4695a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M142 295L238 240L232 290L140 345Z" fill="#7a3a2e" stroke="#7a3a2e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M195 300L250 262L340 262L356 290L262 338Z" fill="#8f4a3a" stroke="#8f4a3a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M195 300L262 338L250 388L195 358Z" fill="#c4695a" stroke="#c4695a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M262 338L356 290L352 350L250 388Z" fill="#7a3a2e" stroke="#7a3a2e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M230 175l40 14M300 200l40 14M235 205l30 12M95 298l22 6M100 322l18 8M215 335l18 12M222 360l16 8" fill="none" stroke="#a85446" stroke-width="4" stroke-linecap="round"/>
+</svg>

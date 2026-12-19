@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Après un écart, le chemin continue : jeter, appeler, relire</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- collines et soleil -->
+    <path d="M68 178Q150 138 232 160M232 160Q250 170 270 172M354 178Q420 160 466 182"/>
+    <path d="M320 164A24 24 0 0 1 368 164Z" fill="#f8cf68" stroke-width="3"/>
+    <path d="M344 126V136M322 132L328 140M366 132L360 140M308 150L316 152M380 150L372 152" stroke="#e1b75c" stroke-width="3"/>
+    <path d="M222 172V158Q222 142 234 142Q246 142 246 158V172Z" fill="#bcc59a"/>
+    <path d="M233 172V182" />
+    <path d="M186 192Q186 178 200 178Q214 178 216 192Z" fill="#bcc59a"/>
+    <path d="M358 206Q362 188 384 190Q396 178 414 190Q430 188 438 208Z" fill="#bcc59a"/>
+    <path d="M52 392Q38 316 92 280Q160 244 182 236"/>
+    <path d="M44 304Q44 280 66 280Q78 270 90 284Q108 286 108 306Z" fill="#bcc59a"/>
+    <!-- chemin -->
+    <path d="M152 362C182 300 280 304 248 248C226 214 322 216 322 184C322 176 346 176 356 178" stroke-width="40"/>
+    <path d="M152 362C182 300 280 304 248 248C226 214 322 216 322 184C322 176 346 176 356 178" stroke="#f3dfb8" stroke-width="33"/>
+    <path d="M248 248C226 214 322 216 322 184C322 176 346 176 356 178" stroke-width="22"/>
+    <path d="M248 248C226 214 322 216 322 184C322 176 346 176 356 178" stroke="#f3dfb8" stroke-width="15"/>
+    <!-- marcheur -->
+    <path d="M132 262L122 318" stroke-width="22"/>
+    <path d="M132 262L122 318" stroke="#f3dfb8" stroke-width="15"/>
+    <path d="M144 262L152 310" stroke-width="22"/>
+    <path d="M144 262L152 310" stroke="#f3dfb8" stroke-width="15"/>
+    <ellipse cx="124" cy="322" rx="9" ry="5" fill="#9fb4c4"/>
+    <ellipse cx="156" cy="314" rx="9" ry="5" fill="#9fb4c4"/>
+    <path d="M122 218H158L156 264H126Z" fill="#bcc59a"/>
+    <path d="M124 224L116 256M156 224L160 254" stroke-width="12"/>
+    <path d="M124 224L116 256M156 224L160 254" stroke="#bcc59a" stroke-width="6"/>
+    <circle cx="140" cy="202" r="14" fill="#ecb69f"/>
+    <path d="M128 198Q132 186 146 188Q152 190 152 198Q142 192 128 198Z" fill="#f3dfb8"/>
+    <!-- trois gestes -->
+    <path d="M172 330Q220 330 276 290" stroke-dasharray="8 8" stroke-width="3"/>
+    <path d="M268 286L282 288L276 300" stroke-width="3"/>
+    <circle cx="309" cy="267" r="28" fill="#e6e8c8"/>
+    <path d="M296 256H322M303 256V252H315V256M299 259L302 280H316L319 259" fill="#ffffff" stroke-width="3"/>
+    <circle cx="370" cy="265" r="28" fill="#cfe3ee"/>
+    <rect x="360" y="248" width="20" height="34" rx="4" fill="#ffffff" stroke-width="3"/>
+    <circle cx="432" cy="265" r="28" fill="#f3dfb8"/>
+    <rect x="420" y="250" width="24" height="30" rx="3" fill="#ffffff" stroke-width="3"/>
+    <path d="M425 258L428 261L433 255M425 268L428 271L433 265M437 258H441M437 268H441" stroke-width="2.5"/>
+    <!-- grande flèche -->
+    <path d="M192 376C300 398 360 340 432 308" stroke-width="20"/>
+    <path d="M192 376C300 398 360 340 432 308" stroke="#bcc59a" stroke-width="13"/>
+    <polygon points="448,300 424,298 436,322" fill="#bcc59a"/>
+  </g>
+</svg>

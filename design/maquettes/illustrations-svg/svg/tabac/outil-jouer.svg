@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-jouer-a">
+  <title>Puzzle : une tuile glisse à sa place</title>
+  <style>
+    .x-tabac-outil-jouer-tuile { transform-box: fill-box; transform-origin: 50% 50%; animation: x-tabac-outil-jouer-glisse 6s ease-in-out infinite; }
+    @keyframes x-tabac-outil-jouer-glisse {
+      0%, 14% { transform: translate(136px, -139px) rotate(8deg); }
+      46%, 88% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(136px, -139px) rotate(8deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-jouer-a, .x-tabac-outil-jouer-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="100" y="174" width="108" height="108" rx="22" fill="#bcc59a"/>
+    <rect x="216" y="174" width="108" height="108" rx="22" fill="#cfdce4"/>
+    <rect x="100" y="290" width="108" height="108" rx="22" fill="#fbf4ea"/>
+    <rect x="216" y="290" width="108" height="108" rx="22" stroke-dasharray="3 10" stroke-width="4"/>
+    <path d="M100 343C140 343 154 325 154 290" stroke="#bcc59a" stroke-width="10"/>
+    <path d="M154 290C154 250 175 232 216 228" stroke="#fbf4ea" stroke-width="10"/>
+    <path d="M216 228C255 228 270 250 270 282" stroke="#8fa8b6" stroke-width="10"/>
+    <g class="x-tabac-outil-jouer-tuile">
+      <rect x="216" y="290" width="108" height="108" rx="22" fill="#e1c98e"/>
+      <path d="M270 296C270 330 290 343 318 343" stroke="#fbf4ea" stroke-width="10"/>
+    </g>
+  </g>
+</svg>

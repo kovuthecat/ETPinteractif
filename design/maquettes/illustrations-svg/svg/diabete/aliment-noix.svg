@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Noix entière et cerneaux</title>
+<circle cx="110" cy="309" r="34" fill="#c28f48"/>
+<circle cx="150" cy="281" r="36" fill="#c28f48"/>
+<circle cx="188" cy="295" r="30" fill="#c28f48"/>
+<circle cx="135" cy="339" r="30" fill="#c28f48"/>
+<circle cx="100" cy="275" r="22" fill="#c28f48"/>
+<circle cx="175" cy="331" r="26" fill="#c28f48"/>
+<circle cx="110" cy="300" r="34" fill="#e3b76d"/>
+<circle cx="150" cy="272" r="36" fill="#e3b76d"/>
+<circle cx="188" cy="286" r="30" fill="#e3b76d"/>
+<circle cx="135" cy="330" r="30" fill="#e3b76d"/>
+<circle cx="100" cy="266" r="22" fill="#e3b76d"/>
+<circle cx="175" cy="322" r="26" fill="#e3b76d"/>
+<path d="M95 300Q120 270 150 285T185 300M130 255Q150 300 170 320" fill="none" stroke="#b9833d" stroke-width="5" stroke-linecap="round"/>
+<circle cx="275" cy="359" r="30" fill="#c28f48"/>
+<circle cx="318" cy="341" r="32" fill="#c28f48"/>
+<circle cx="360" cy="365" r="30" fill="#c28f48"/>
+<circle cx="312" cy="389" r="27" fill="#c28f48"/>
+<circle cx="275" cy="350" r="30" fill="#e3b76d"/>
+<circle cx="318" cy="332" r="32" fill="#e3b76d"/>
+<circle cx="360" cy="356" r="30" fill="#e3b76d"/>
+<circle cx="312" cy="380" r="27" fill="#e3b76d"/>
+<path d="M262 352Q290 330 320 350T370 360M305 320Q315 360 310 385" fill="none" stroke="#b9833d" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="322" cy="192" rx="122" ry="108" transform="rotate(25 322 192)" fill="#a8703a"/>
+<ellipse cx="316" cy="186" rx="118" ry="103" transform="rotate(25 316 186)" fill="#cf9858"/>
+<ellipse cx="262" cy="138" rx="50" ry="24" transform="rotate(-30 262 138)" fill="#dcb07a"/>
+<path d="M226 140Q266 190 304 168T372 222T418 262" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+<path d="M246 110Q300 80 350 96" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+</svg>

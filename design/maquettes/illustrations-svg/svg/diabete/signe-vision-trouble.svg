@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-signe-vision-trouble-a">
+  <title>Vision trouble : un œil dont l'image se brouille</title>
+  <style>
+    .x-diabete-signe-vision-trouble-s { animation: x-diabete-signe-vision-trouble-dr 6s ease-in-out infinite; }
+    .x-diabete-signe-vision-trouble-g { animation: x-diabete-signe-vision-trouble-gh 6s ease-in-out infinite; }
+    @keyframes x-diabete-signe-vision-trouble-dr { 0%, 100% { transform: translateX(0); opacity: 1; } 40% { transform: translateX(14px); opacity: .45; } 70% { transform: translateX(-8px); opacity: .85; } }
+    @keyframes x-diabete-signe-vision-trouble-gh { 0%, 100% { opacity: 0; transform: translateX(0); } 30%, 60% { opacity: .4; transform: translateX(16px); } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-signe-vision-trouble-a, .x-diabete-signe-vision-trouble-a * { animation: none !important; } }
+  </style>
+<path d="M135 245 C190 185 255 158 300 158 C360 158 410 200 445 245 C410 290 355 340 295 340 C235 340 175 300 135 245 Z" fill="#236682"/><path d="M170 246 C215 195 255 178 295 178 C345 178 385 205 410 246 C385 290 345 322 295 322 C250 322 210 295 170 246 Z" fill="#fbf4ea"/><g class="x-diabete-signe-vision-trouble-g"><circle cx="280" cy="250" r="62" fill="#236682"/></g><circle cx="280" cy="250" r="62" fill="#236682"/><circle cx="307" cy="228" r="14" fill="#fbf4ea"/><g class="x-diabete-signe-vision-trouble-s" fill="none" stroke-linecap="round"><g stroke="#acb2b7" stroke-width="10" opacity=".55"><path d="M72 222 C110 215 130 232 160 226 C190 220 215 230 248 226"/><path d="M70 250 C108 243 130 258 165 252 C195 247 220 256 252 252"/><path d="M72 278 C108 272 132 286 165 280 C195 274 220 284 250 280"/><path d="M74 305 C110 298 135 312 168 306 C195 301 220 310 245 306"/></g><g stroke="#acb2b7" stroke-width="4" opacity=".9"><path d="M72 222 C110 215 130 232 160 226 C190 220 215 230 248 226"/><path d="M70 250 C108 243 130 258 165 252 C195 247 220 256 252 252"/><path d="M72 278 C108 272 132 286 165 280 C195 274 220 284 250 280"/><path d="M74 305 C110 298 135 312 168 306 C195 301 220 310 245 306"/></g></g>
+</svg>

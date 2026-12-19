@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-vite-parole-a">
+<title>Trouble de la parole</title>
+<style>
+.x-cardio-vite-parole-s{transform-box:view-box;animation:x-cardio-vite-parole-s 3s ease-in-out 0s infinite}
+@keyframes x-cardio-vite-parole-s{0%,100%{transform:translate(0px,0px)}25%{transform:translate(0px,-4px)}50%{transform:translate(0px,3px)}75%{transform:translate(0px,-2px)}}
+.x-cardio-vite-parole-d{transform-box:fill-box;animation:x-cardio-vite-parole-d 3s ease-in-out 0s infinite}
+@keyframes x-cardio-vite-parole-d{0%,100%{transform:translate(0px,0px)}20%{transform:translate(4px,-4px)}40%{transform:translate(-3px,4px)}60%{transform:translate(5px,2px)}80%{transform:translate(-2px,-3px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-vite-parole-a,.x-cardio-vite-parole-a *{animation:none !important}}
+</style>
+<path d="M105 170C125 120 200 105 250 118C262 130 262 160 230 175C210 190 212 215 200 240C190 270 150 280 125 262C100 240 95 200 105 170Z" fill="#a9b6bf"/>
+<path d="M112 400C90 330 60 280 80 200C95 130 170 92 240 96C280 98 290 140 292 178C294 200 324 232 324 244C318 250 300 252 298 256C304 262 302 270 296 272C280 276 282 288 298 296C296 312 290 336 262 344L236 346C228 360 225 380 226 398" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 208Q260 214 275 208" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-cardio-vite-parole-s" style="transform-origin:360px 300px">
+<path d="M312 292C335 276 360 262 380 262" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M318 320C340 330 360 340 380 344" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M334 300C350 290 364 312 380 302C396 292 410 312 446 306" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-cardio-vite-parole-d" style="transform-box:fill-box;transform-origin:center">
+<circle cx="400" cy="262" r="6" fill="none" stroke="#4c575f" stroke-width="2"/><circle cx="383" cy="284" r="5" fill="#7a8a50"/><circle cx="424" cy="280" r="5" fill="#7a8a50"/><circle cx="428" cy="246" r="3" fill="#c85d52"/><circle cx="409" cy="331" r="4" fill="#b94739"/><circle cx="376" cy="348" r="5" fill="#b94739"/><circle cx="432" cy="357" r="6" fill="none" stroke="#4c575f" stroke-width="2"/><circle cx="357" cy="322" r="3" fill="#acb2b7"/>
+</g>
+</svg>

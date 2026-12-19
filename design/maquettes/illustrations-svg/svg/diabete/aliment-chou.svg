@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Chou vert coupé en deux</title>
+<ellipse cx="258" cy="255" rx="212" ry="190" fill="#8dbb5f"/>
+<path d="M60 255C60 160 130 85 240 70C170 120 150 190 160 270C170 350 230 410 300 428C170 440 60 380 60 255Z" fill="#6fa14f"/>
+<path d="M75 270C110 230 150 190 210 120M70 330C130 320 200 360 270 420M95 205C130 215 150 240 175 265" stroke="#cfe39a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="335" cy="260" rx="158" ry="172" fill="#d6e48a" stroke="#73a64f" stroke-width="9"/>
+<ellipse cx="335" cy="262" rx="128" ry="142" fill="none" stroke="#b5d067" stroke-width="9"/>
+<ellipse cx="335" cy="262" rx="96" ry="108" fill="none" stroke="#c9dd7e" stroke-width="9"/>
+<ellipse cx="335" cy="255" rx="56" ry="68" fill="#eef0b8"/>
+<path d="M312 250C310 330 305 380 300 425L372 422C358 380 352 320 358 250Z" fill="#f5efcf"/>
+<ellipse cx="336" cy="425" rx="40" ry="9" fill="#e3d09c"/>
+</svg>

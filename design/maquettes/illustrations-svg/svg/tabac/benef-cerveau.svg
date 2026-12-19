@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Cerveau apaisé, entouré d'un cercle et de feuilles</title>
+  <g fill="none" stroke="#7fae5f" stroke-width="3" stroke-linecap="round">
+    <path d="M90 180 C115 100 185 70 256 70 C330 70 395 110 425 190"/>
+    <path d="M78 262 C80 330 125 400 215 412"/>
+    <path d="M270 422 C340 415 410 380 428 300"/>
+  </g>
+  <g fill="#b0bb8a"><circle cx="79" cy="212" r="3"/><circle cx="75" cy="230" r="3"/><circle cx="74" cy="244" r="3"/><circle cx="431" cy="208" r="3"/><circle cx="433" cy="223" r="3"/><circle cx="432" cy="240" r="3"/></g>
+  <path d="M92 328 C112 325 140 342 143 377 C108 378 92 355 92 328 Z" fill="#b0bb8a" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 336 L138 372" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M415 325 C392 325 368 342 365 379 C400 380 416 355 415 325 Z" fill="#b0bb8a" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M410 335 L372 374" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M278 332 C285 360 292 380 300 400 L308 400 C302 370 300 350 300 335 Z" fill="#f1d3c4" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M115 250 C100 210 120 170 150 160 C150 135 185 118 210 125 C225 108 262 105 290 120 C320 115 350 135 360 160 C390 170 405 210 392 245 C398 275 375 300 345 300 C335 318 305 335 270 325 C240 330 215 320 195 318 C175 318 160 300 165 285 C130 285 110 270 115 250 Z" fill="#f8ebe0" stroke="#4c575f" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="335" cy="316" rx="42" ry="22" fill="#f1d3c4" stroke="#4c575f" stroke-width="3"/>
+  <path d="M300 310 C320 304 350 304 372 312 M298 320 C322 314 352 314 374 322 M310 329 C330 324 352 324 366 329" fill="none" stroke="#c0725a" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round">
+    <path d="M150 160 C170 170 185 165 200 175 M210 125 C215 145 235 150 245 142 M290 120 C285 140 305 150 325 140 M360 160 C345 170 340 190 355 200 M135 215 C160 212 175 225 190 215 M365 235 C345 225 330 235 320 250 M250 160 C265 175 285 172 295 185"/>
+  </g>
+  <g fill="none" stroke="#c0725a" stroke-width="3" stroke-linecap="round">
+    <path d="M238 415 C255 385 250 345 232 310 C212 275 198 245 195 205 C193 175 190 160 188 150"/>
+    <path d="M232 310 C260 295 285 262 300 225 C312 195 330 175 340 160"/>
+    <path d="M215 250 C235 240 250 215 262 190 C272 170 280 150 285 135"/>
+    <path d="M160 245 C180 248 195 250 205 262 M300 225 C320 225 340 215 355 225 M262 190 C280 190 300 180 315 185 M195 205 C175 200 165 190 150 192"/>
+  </g>
+</svg>

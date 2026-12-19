@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-irradiation-a">
+<title>Douleur qui irradie vers la mâchoire et le bras</title>
+<style>
+.x-cardio-infarctus-irradiation-j{transform-box:fill-box;animation:x-cardio-infarctus-irradiation-j 6s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-irradiation-j{0%,10%{opacity:0}30%,88%{opacity:1}100%{opacity:0}}
+.x-cardio-infarctus-irradiation-a{transform-box:fill-box;animation:x-cardio-infarctus-irradiation-a 6s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-irradiation-a{0%,35%{opacity:0}60%,88%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-irradiation-a,.x-cardio-infarctus-irradiation-a *{animation:none !important}}
+</style>
+<path d="M216 200C170 214 140 234 126 276C112 322 106 372 106 430L392 430C390 340 388 250 340 212C326 204 310 200 296 200Z" fill="#f9efe3"/>
+<path d="M216 200C170 214 140 234 126 276C112 322 106 372 106 430" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296 200C340 212 376 244 384 300C388 340 390 390 392 430" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 236C346 290 350 380 352 430" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="240" cy="106" rx="52" ry="62" fill="#f9efe3" stroke="#4c575f" stroke-width="4"/>
+<path d="M192 112L178 132L190 138" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198 112Q206 117 214 111" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="266" cy="122" rx="9" ry="16" fill="#f9efe3" stroke="#4c575f" stroke-width="3"/>
+<path d="M206 164L216 200" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 162C286 180 288 190 296 200" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="292" cy="270" r="52" fill="#e8a39a" opacity=".25"/><circle cx="292" cy="270" r="38" fill="#e8a39a" opacity=".3"/><circle cx="292" cy="270" r="24" fill="#e8a39a" opacity=".4"/>
+<g class="x-cardio-infarctus-irradiation-j" style="transform-box:fill-box;transform-origin:center">
+<ellipse cx="228" cy="170" rx="34" ry="24" fill="#e8a39a" opacity=".4"/>
+</g>
+<g class="x-cardio-infarctus-irradiation-a" style="transform-box:fill-box;transform-origin:center">
+<path d="M232 176C258 204 292 226 330 240C358 252 372 320 376 428" fill="none" stroke="#e8a39a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/><path d="M240 176C262 200 296 220 336 232C364 246 370 316 372 428" fill="none" stroke="#c85d52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/>
+</g>
+<path d="M122 394 L190 352 L262 310" fill="none" stroke="#4c575f" stroke-width="39.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 394 L190 352 L262 310" fill="none" stroke="#f9efe3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="282" cy="298" rx="30" ry="16" fill="#f9efe3" stroke="#4c575f" stroke-width="3" transform="rotate(-25 282 298)"/>
+<path d="M268 290L306 280" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 300L310 292" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

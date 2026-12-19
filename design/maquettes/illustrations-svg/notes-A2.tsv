@@ -1,0 +1,16 @@
+tabac/outil-anti-ennui	fixe	Liste sur le frigo avec 4 pastilles (téléphone, plante, casque, étirement) ; icônes très simplifiées.
+tabac/outil-bouger	fixe	Marcheur, horloge au quart, escalier, colline ; fixe volontairement (marche déjà suggérée par les traits de vitesse).
+tabac/outil-faux-pas	fixe	Chemin sinueux vers le soleil, poubelle/téléphone/liste, grande flèche ; marcheur simplifié.
+tabac/outil-jouer	anime	La tuile dorée glisse dans la case vide du puzzle puis repart ; l'état final montre le puzzle complet (l'original la laisse dehors).
+tabac/outil-journal	fixe	Carnet ouvert, 3 cases cochées, crayon, marque-page ; simplifié (feuilles, nuage).
+tabac/outil-mains-bouche	fixe	Main prenant la balle, chewing-gum, verre d'eau ; main au doigté simplifié, à vérifier de près.
+tabac/outil-place-nette	fixe	Boîte ouverte avec cendrier, briquet, paquet ; plante, cactus, cadre. Boîte tracée sans perspective fine.
+tabac/outil-recompense	fixe	Bocal de pièces, tasse, livre, billet (fauteuil de cinéma réduit à une croix) ; branche.
+tabac/outil-refus	anime	La main « stop » de la femme balance doucement (non) ; deux personnages sans visage, simplifiés, à vérifier.
+tabac/outil-regarder	anime	Paysage rond calme ; seules les ondes de la mare s'élargissent doucement (scène voulue très calme).
+tabac/outil-respiration	anime	Cercles qui gonflent à l'inspiration et se rétractent, souffle qui sort à l'expiration (cycle 8 s, pas 5 s/5 s) ; visage de profil simplifié.
+tabac/outil-routine	fixe	Tasse sur la table puis sur l'appui de fenêtre, flèche pointillée ; fenêtre en perspective simplifiée.
+tabac/outil-si-alors	anime	La flèche SI→ALORS glisse vers la droite ; mains (cigarette / stop) simplifiées, à vérifier de près.
+tabac/outil-substituts	fixe	Patch et pastille sur une ligne ondulée avec brin végétal ; points du patch réduits.
+tabac/outil-surfer	anime	Le surfeur flotte sur la vague, la crête se soulève et les gouttes s'estompent ; position corps/planche approximative.
+tabac/outil-vague-4d	anime	Les 4 pastilles D s'illuminent l'une après l'autre pendant que la vague monte, culmine puis retombe (cycle 8 s).

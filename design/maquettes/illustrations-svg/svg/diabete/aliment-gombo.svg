@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Trois gombos</title>
+<defs><g id="x-diabete-aliment-gombo-g"><path d="M-155 12C-80 -5-10 -38 85 -42L110 -40L112 32L85 36C-10 40-90 28-155 12Z" fill="currentColor" stroke="#4f7a30" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-130 10C-50 -5 20 -20 90 -22M-120 20C-50 22 20 14 90 16" fill="none" stroke="#5f8a38" stroke-width="4" stroke-linecap="round"/>
+<path d="M-100 0C-40 -12 20 -28 80 -32" fill="none" stroke="#a4c874" stroke-width="4" stroke-linecap="round"/>
+<path d="M104 -42C122 -40 128 -20 128 -4C128 18 122 34 104 34Z" fill="#6a963b" stroke="#4f7a30" stroke-width="3"/>
+<path d="M126 -12C142 -20 160 -22 170 -14C172 -4 162 6 150 6C140 8 132 8 126 10Z" fill="#86b04e" stroke="#4f7a30" stroke-width="3"/></g></defs>
+<use href="#x-diabete-aliment-gombo-g" color="#7ea94a" transform="translate(225 215) rotate(-27) scale(1.1)"/>
+<use href="#x-diabete-aliment-gombo-g" color="#74a043" transform="translate(268 268) rotate(-22) scale(1.1)"/>
+<use href="#x-diabete-aliment-gombo-g" color="#7aa546" transform="translate(292 322) rotate(-20) scale(1.05)"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-vite-bras-a">
+<title>Test VITE : un bras ne se lève plus et retombe</title>
+<style>
+.x-cardio-vite-bras-w{transform-box:view-box;animation:x-cardio-vite-bras-w 6s ease-in 0s infinite}
+@keyframes x-cardio-vite-bras-w{0%,25%{transform:rotate(-50deg)}45%,100%{transform:rotate(0deg)}}
+.x-cardio-vite-bras-ar{transform-box:fill-box;animation:x-cardio-vite-bras-ar 6s ease-in-out 0s infinite}
+@keyframes x-cardio-vite-bras-ar{0%,40%{opacity:0}55%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.x-cardio-vite-bras-a,.x-cardio-vite-bras-a *{animation:none !important}}
+</style>
+<path d="M186 424H316V484H186Z" fill="#e3d2ba" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252 424L252 484" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 196L232 218C244 226 262 226 274 218L274 196Z" fill="#f4d9c4" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 198C200 216 226 216 252 216C280 216 304 216 330 198L360 296L316 306V424H186L184 262L152 230Z" fill="#acb7c0" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="252" cy="150" rx="36" ry="48" fill="#f4d9c4" stroke="#4c575f" stroke-width="3"/>
+<path d="M214 150C210 108 232 92 258 92C290 92 298 118 292 150C286 128 268 118 250 120C236 124 222 134 214 150Z" fill="#cbb9a0" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="215" cy="160" rx="6" ry="12" fill="#f4d9c4" stroke="#4c575f" stroke-width="3"/>
+<ellipse cx="289" cy="160" rx="6" ry="12" fill="#f4d9c4" stroke="#4c575f" stroke-width="3"/>
+<circle cx="240" cy="158" r="3" fill="#4c575f"/>
+<circle cx="266" cy="158" r="3" fill="#4c575f"/>
+<path d="M242 182L262 182" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M252 162L250 174" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 214 L132 64" fill="none" stroke="#4c575f" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 214 L132 64" fill="none" stroke="#f4d9c4" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="138" cy="40" rx="19" ry="27" fill="#f4d9c4" stroke="#4c575f" stroke-width="3"/>
+<path d="M130 22L131 38" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 16L140 36" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 22L148 38" fill="none" stroke="#4c575f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-cardio-vite-bras-w" style="transform-origin:332px 206px">
+<path d="M342 298 L356 402" fill="none" stroke="#4c575f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M342 298 L356 402" fill="none" stroke="#f4d9c4" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="360" cy="430" rx="13" ry="22" fill="#f4d9c4" stroke="#4c575f" stroke-width="3"/>
+</g>
+<g class="x-cardio-vite-bras-ar" style="transform-box:fill-box;transform-origin:center">
+<path d="M384 322C396 350 402 380 400 410" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M392 398L400 414L410 400" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M354 236C366 250 370 262 370 276" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Cendrier, briquet et paquet rangés dans une boîte fermée à portée</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- cadre au mur -->
+    <path d="M392 0V146H512" fill="#f3e5d3" stroke-width="4"/>
+    <path d="M404 0V134H512V0Z" fill="#fbf4ea" stroke-width="3"/>
+    <path d="M404 88Q430 62 456 72Q480 60 512 80V134H404Z" fill="#cfd9e2" stroke-width="3"/>
+    <path d="M404 118Q424 100 444 112Q452 100 470 116V134H404Z" fill="#bcc59a" stroke-width="3"/>
+    <!-- table -->
+    <path d="M0 292H512V480H0Z" fill="#f1e3d1"/>
+    <path d="M0 472H512" stroke-width="3"/>
+    <!-- plante gauche -->
+    <path d="M44 218V160Q38 110 32 88M44 190Q70 170 92 118Q72 126 44 168M44 200Q80 190 96 168Q70 172 44 196M42 170Q24 140 24 96Q44 120 42 170" fill="#bcc59a" stroke-width="3"/>
+    <path d="M0 220H46Q64 240 54 270Q48 300 20 308H0Z" fill="#fbf4ea"/>
+    <!-- cactus droite -->
+    <path d="M438 258H498L492 306Q490 312 480 312H456Q446 312 444 306Z" fill="#f3dfb8"/>
+    <path d="M468 258L468 226M468 258Q450 240 440 226M468 258Q486 240 496 222M468 258Q462 236 456 218M468 258Q478 238 480 216" fill="#bcc59a" stroke-width="4"/>
+    <!-- boîte -->
+    <path d="M136 118H376L384 208H128Z" fill="#cdb299"/>
+    <path d="M240 118Q256 130 272 118" fill="#fbf4ea" stroke-width="3"/>
+    <path d="M168 204H190V212H168ZM320 204H342V212H320Z" fill="#bcc59a" stroke-width="3"/>
+    <path d="M128 208H386L392 288H116Z" fill="#e2d3bd"/>
+    <path d="M140 214H378L382 280H126Z" fill="#d9c8ae" stroke-width="3"/>
+    <path d="M116 288H392L390 332Q390 336 384 336H124Q118 336 116 332Z" fill="#bcc59a"/>
+    <path d="M240 288V300Q240 304 244 304H262V288" fill="#e2d3bd" stroke-width="3"/>
+    <!-- contenu -->
+    <ellipse cx="196" cy="260" rx="42" ry="26" fill="#9fb4c4"/>
+    <ellipse cx="196" cy="256" rx="30" ry="17" fill="#d9e3ea" stroke-width="3"/>
+    <path d="M160 238L172 246M232 238L220 246" stroke-width="3"/>
+    <rect x="249" y="228" width="30" height="62" rx="7" fill="#acb2b7"/>
+    <rect x="253" y="222" width="22" height="12" rx="3" fill="#8f979d" stroke-width="3"/>
+    <rect x="296" y="230" width="58" height="60" rx="3" fill="#fbf4ea"/>
+    <path d="M296 262L325 276L354 262" stroke-width="3"/>
+    <path d="M306 232V244M314 232V244M322 232V244M330 232V244M338 232V244" stroke="#ecb69f" stroke-width="5"/>
+  </g>
+</svg>

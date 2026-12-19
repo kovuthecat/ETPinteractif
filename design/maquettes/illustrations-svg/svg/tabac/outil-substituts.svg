@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Un patch et une pastille : substituts nicotiniques</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 266Q80 250 130 210Q180 180 240 206Q290 244 330 248Q390 236 470 268" stroke="#bcc59a" stroke-width="7"/>
+    <path d="M436 262Q436 226 428 192M428 192Q414 176 420 168Q440 170 428 192M438 244Q450 230 474 208Q470 232 438 244" fill="#bcc59a" stroke-width="3"/>
+    <path d="M428 196Q408 184 416 170Q432 176 428 196" fill="#bcc59a" stroke="none"/>
+    <path d="M122 344Q150 380 238 352Q290 340 294 320Q250 350 200 354Q150 366 122 344Z" fill="#e7e0d7" stroke="none"/>
+    <path d="M316 346Q330 370 372 362Q392 356 398 346Q370 360 316 346Z" fill="#e7e0d7" stroke="none"/>
+    <g transform="rotate(-9 200 285)">
+      <rect x="116" y="204" width="168" height="168" rx="30" fill="#ecc7a8"/>
+      <rect x="150" y="238" width="100" height="100" rx="22" fill="#f1d2b6" stroke-width="3"/>
+      <path d="M134 220H142M158 214H166M184 214H192M210 214H218M238 214H246M262 220H270M134 354H142M170 362H178M210 362H218M246 358H254M270 346H276M126 250H130M126 290H130M126 330H130M270 270H274M270 310H274" stroke="#d9a98a" stroke-width="3"/>
+    </g>
+    <g transform="rotate(22 352 328)">
+      <rect x="312" y="292" width="88" height="68" rx="30" fill="#bcd5e6"/>
+      <path d="M326 308Q344 300 372 304" stroke="#e8f1f7" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

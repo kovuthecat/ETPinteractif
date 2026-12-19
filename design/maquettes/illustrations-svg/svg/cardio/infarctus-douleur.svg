@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-douleur-a">
+<title>Douleur qui serre la poitrine</title>
+<style>
+.x-cardio-infarctus-douleur-h{transform-box:fill-box;animation:x-cardio-infarctus-douleur-h 3s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-douleur-h{0%,100%{transform:scale(1)}15%{transform:scale(.9)}35%{transform:scale(1)}50%{transform:scale(.92)}65%{transform:scale(1)}}
+.x-cardio-infarctus-douleur-r{transform-box:fill-box;animation:x-cardio-infarctus-douleur-r 3s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-douleur-r{0%,100%{opacity:1}15%{opacity:.35}35%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-douleur-a,.x-cardio-infarctus-douleur-a *{animation:none !important}}
+</style>
+<path d="M218 178C170 196 128 210 112 262C98 312 96 372 100 430L412 430C416 372 414 312 400 262C384 210 342 196 294 178Z" fill="#f9efe3"/>
+<path d="M218 178C170 196 128 210 112 262C98 312 96 372 100 430" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 294 178C 342 196 384 210 400 262C 414 312 416 372 412 430" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="256" cy="112" rx="48" ry="60" fill="#f9efe3" stroke="#4c575f" stroke-width="4"/>
+<path d="M226 164L222 184" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 286 164L 290 184" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256" cy="268" r="74" fill="#f6e3cf"/>
+<g class="x-cardio-infarctus-douleur-r" style="transform-box:fill-box;transform-origin:center">
+<path d="M256 186 L256 168" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M309 205 L320 191" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M203 205 L192 191" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M338 268 L356 268" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M174 268 L156 268" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M321 318 L335 330" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 318 L177 330" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-cardio-infarctus-douleur-h" style="transform-box:fill-box;transform-origin:center">
+<path d="M256 292C226 270 226 246 244 246C252 246 256 252 256 256C256 252 260 246 268 246C286 246 286 270 256 292Z" fill="#b9503f"/>
+</g>
+<path d="M112 400 L190 352 L262 312" fill="none" stroke="#4c575f" stroke-width="41.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 400 L190 352 L262 312" fill="none" stroke="#f9efe3" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 396 L340 356 L250 318" fill="none" stroke="#4c575f" stroke-width="41.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M404 396 L340 356 L250 318" fill="none" stroke="#f9efe3" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="250" cy="314" rx="34" ry="17" fill="#f9efe3" stroke="#4c575f" stroke-width="3" transform="rotate(-20 250 314)"/>
+<path d="M232 304L268 314" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 314L262 324" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

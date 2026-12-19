@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-velo-a">
+<title>Faire du vélo</title>
+<style>
+.x-diabete-activite-velo-w{transform-box:view-box;animation:x-diabete-activite-velo-w 4s linear 0s infinite}
+@keyframes x-diabete-activite-velo-w{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.x-diabete-activite-velo-k{transform-box:view-box;animation:x-diabete-activite-velo-k 2s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-velo-k{0%,100%{transform:rotate(0deg)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-velo-a,.x-diabete-activite-velo-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="392" rx="190" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-velo-w" style="transform-origin:152px 332px">
+<path d="M152 280 L152 384" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 332 L204 332" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 295 L189 369" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 369 L189 295" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g><circle cx="152" cy="332" r="56" fill="none" stroke="#236682" stroke-width="8"/><circle cx="152" cy="332" r="7" fill="#236682"/>
+<g class="x-diabete-activite-velo-w" style="transform-origin:358px 332px">
+<path d="M358 280 L358 384" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M306 332 L410 332" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M321 295 L395 369" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M321 369 L395 295" fill="none" stroke="#acb2b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g><circle cx="358" cy="332" r="56" fill="none" stroke="#236682" stroke-width="8"/><circle cx="358" cy="332" r="7" fill="#236682"/>
+<path d="M152 332 L202 268" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 268 L240 338" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 332 L240 338" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 268 L322 258" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 338 L322 258" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M322 258 L358 332" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M318 232C330 218 346 222 346 238" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 254 L206 254" fill="none" stroke="#236682" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 190 L292 208 L322 224" fill="none" stroke="#347a9f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244 172 L198 226" fill="none" stroke="#236682" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="266" cy="132" r="26" fill="#236682"/>
+<g class="x-diabete-activite-velo-k" style="transform-origin:198px 226px">
+<path d="M198 226 L262 268 L244 336" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="240" cy="338" r="9" fill="#fbf4ea" stroke="#236682" stroke-width="5"/>
+</svg>

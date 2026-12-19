@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Une personne qui monte un escalier marche après marche vers le sommet</title>
+  <defs>
+    <g id="x-tabac-vf-tentatives-fp" fill="#b9b88f"><ellipse cx="0" cy="0" rx="5" ry="8"/><ellipse cx="12" cy="-3" rx="5" ry="8"/><circle cx="-3" cy="-12" r="2"/><circle cx="4" cy="-14" r="2"/><circle cx="11" cy="-15" r="2"/></g>
+  </defs>
+  <circle cx="338" cy="140" r="68" fill="#d3dde2"/>
+  <path d="M270 152 C268 138 285 130 298 137 C302 120 330 112 342 128 C355 122 368 135 364 152 Z" fill="#fbf4ea" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round"><path d="M392 214 C400 192 410 172 416 156"/></g>
+  <g fill="#b9b88f" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M414 160 C400 160 390 148 396 142 C408 144 416 150 414 160 Z"/><path d="M416 158 C420 144 430 136 436 140 C436 152 428 160 416 158 Z"/>
+    <path d="M410 178 C396 178 384 168 388 162 C402 162 412 168 410 178 Z"/><path d="M406 196 C412 186 424 182 428 188 C424 198 414 200 406 196 Z"/>
+    <path d="M358 190 C366 182 380 184 380 190 C374 198 362 198 358 190 Z"/>
+  </g>
+  <path d="M78 405 L112 405 L112 372 L150 372 L150 344 L188 344 L188 316 L236 316 L236 290 L272 290 L272 262 L312 262 L312 235 L347 235 L347 214 L428 214" fill="none" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="309" y="236" width="38" height="24" fill="#f3dfc8" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <use href="#x-tabac-vf-tentatives-fp" transform="translate(128 398)"/><use href="#x-tabac-vf-tentatives-fp" transform="translate(166 366)"/>
+  <use href="#x-tabac-vf-tentatives-fp" transform="translate(208 338)"/><use href="#x-tabac-vf-tentatives-fp" transform="translate(252 310)"/>
+  <use href="#x-tabac-vf-tentatives-fp" transform="translate(288 282)"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 236 L228 244 L205 312 L180 306 Z" fill="#ecd2b6"/>
+    <path d="M222 238 L248 262 L248 286 L232 289 L226 268 L206 256 Z" fill="#ecd2b6"/>
+    <path d="M178 303 L202 312 L196 318 L180 316 Z" fill="#efe4d0"/>
+    <path d="M230 288 L250 286 L252 292 L232 294 Z" fill="#efe4d0"/>
+    <path d="M196 176 C208 168 226 172 230 188 L250 214 L242 224 L224 202 L222 240 L190 234 C186 215 188 192 196 176 Z" fill="#c5c9a0"/>
+    <path d="M196 182 L188 232 L196 236 L202 200 Z" fill="#b3b88c"/>
+    <path d="M240 208 L254 226 L250 232 L238 218 Z" fill="#c5c9a0"/>
+    <circle cx="217" cy="155" r="12" fill="#f3dfc8"/>
+    <path d="M206 152 C208 142 222 140 228 148" fill="none"/>
+  </g>
+</svg>

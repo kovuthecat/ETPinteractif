@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Des baskets, une assiette équilibrée et un verre d'eau : bouger, bien manger, boire</title>
+  <defs>
+    <g id="x-tabac-vf-poids-regime-shoe" stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M20 70 C22 42 28 22 46 16 L72 12 C82 30 108 40 130 42 C170 55 205 75 226 95 L40 82 Z" fill="#9db08a"/>
+      <path d="M170 58 C195 68 215 84 228 98 L190 92 Z" fill="#d9d4bd"/>
+      <path d="M10 95 C0 80 15 70 40 72 L190 95 C225 100 240 105 232 120 C220 135 150 140 100 135 C50 130 20 115 10 95 Z" fill="#efe4d0"/>
+      <path d="M18 108 C60 124 150 128 228 112" fill="none"/>
+      <path d="M62 24 C70 14 82 20 78 30 Z" fill="#6f8566"/>
+      <path d="M84 36 L124 54 M94 28 L138 48 M106 22 L150 44" fill="none" stroke="#fbf4ea" stroke-width="5"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round"><path d="M385 150 C410 160 440 180 470 192 M410 160 L402 132 M432 174 L440 148 M452 184 L480 178"/></g>
+  <g fill="#b5bf9c" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <ellipse cx="402" cy="130" rx="8" ry="16" transform="rotate(15 402 130)"/><ellipse cx="442" cy="143" rx="8" ry="16" transform="rotate(-10 442 143)"/>
+    <ellipse cx="486" cy="180" rx="16" ry="8"/><ellipse cx="392" cy="146" rx="8" ry="15" transform="rotate(-40 392 146)"/>
+  </g>
+  <path d="M162 200 C160 178 220 152 310 152 C400 152 450 178 455 200 C450 225 390 250 310 250 C230 250 165 225 162 200 Z" fill="#f6f0e4" stroke="#4c575f" stroke-width="3"/>
+  <ellipse cx="310" cy="198" rx="120" ry="34" fill="#fbf4ea" stroke="#4c575f" stroke-width="2.5"/>
+  <g stroke="#4c575f" stroke-width="2" stroke-linejoin="round">
+    <path d="M205 200 C195 175 215 155 240 152 C245 168 262 165 280 158 L292 192 C262 205 235 215 205 200 Z" fill="#7a9a6a"/>
+    <path d="M250 175 C268 170 285 175 295 188 C280 198 258 196 250 175 Z" fill="#9db08a"/>
+    <path d="M218 205 C225 198 240 196 250 200 C245 214 228 216 218 205 Z M255 208 C262 200 278 200 285 205 C282 217 264 218 255 208 Z" fill="#d9553f"/>
+    <circle cx="335" cy="178" r="26" fill="#e8d49a"/>
+    <path d="M375 203 L420 196 L424 206 L380 214 Z" fill="#e98a3a"/>
+    <path d="M330 220 C345 214 365 216 372 224 C360 232 340 232 330 220 Z" fill="#9db08a"/>
+  </g>
+  <g fill="#d6b86a"><circle cx="262" cy="224" r="7"/><circle cx="280" cy="226" r="7"/><circle cx="298" cy="224" r="7"/><circle cx="316" cy="222" r="7"/><circle cx="326" cy="196" r="1.8"/><circle cx="340" cy="172" r="1.8"/><circle cx="348" cy="190" r="1.8"/></g>
+  <use href="#x-tabac-vf-poids-regime-shoe" transform="translate(46 222) rotate(10) scale(.95)"/>
+  <use href="#x-tabac-vf-poids-regime-shoe" transform="translate(70 268) rotate(8) scale(1.05)"/>
+  <path d="M333 240 L443 240 L433 392 C430 402 350 402 345 392 Z" fill="#eef3f5" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M338 282 L438 282 L433 388 C430 398 350 398 345 388 Z" fill="#bcd4e0"/>
+  <path d="M338 282 L438 282" stroke="#4c575f" stroke-width="2.5"/>
+  <path d="M352 300 L350 370" stroke="#fbf4ea" stroke-width="5" stroke-linecap="round"/>
+</svg>

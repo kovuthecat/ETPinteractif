@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Une vapoteuse à côté d'une cigarette dont la fumée est bien plus épaisse</title>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 255 C280 235 295 215 310 210 C285 205 262 185 262 160 C260 130 285 112 305 118 C300 85 330 55 355 68 C375 35 405 55 405 85 C425 100 420 135 400 148 C415 170 395 195 375 195 C370 220 340 235 320 230 C315 245 310 255 300 255 Z" fill="#bbb09e"/>
+    <path d="M303 138 C318 128 330 140 322 152 M335 175 C350 160 372 168 366 182 M322 205 C330 190 318 185 312 190 M345 112 C360 100 376 112 370 124" fill="none" stroke-width="2.5"/>
+    <path d="M300 268 C285 250 290 240 304 236 C300 228 306 224 312 230" fill="none"/>
+    <path d="M200 215 C188 200 205 194 196 182 C190 170 206 164 214 172 C224 160 238 172 230 182 C240 190 228 206 216 202 C210 212 206 214 200 215 Z" fill="none" stroke="#acb2b7" stroke-width="2.5"/>
+    <path d="M190 222 C188 214 192 210 196 208" fill="none" stroke="#acb2b7" stroke-width="2.5"/>
+    <rect x="183" y="228" width="20" height="28" rx="2" fill="#4c575f"/>
+    <rect x="174" y="256" width="38" height="14" fill="#e6e2d4"/>
+    <rect x="174" y="270" width="38" height="52" fill="#e8e0c8"/>
+    <rect x="189" y="282" width="10" height="28" rx="2" fill="#bfb89a" stroke-width="2.5"/>
+    <rect x="171" y="322" width="44" height="10" fill="#d8d2b8" stroke-width="2.5"/>
+    <rect x="171" y="332" width="44" height="133" rx="6" fill="#b8c4c4"/>
+    <circle cx="193" cy="358" r="9" fill="#fbf4ea" stroke-width="2.5"/>
+    <rect x="292" y="270" width="22" height="135" fill="#f3e8d6"/>
+    <rect x="292" y="405" width="22" height="62" rx="2" fill="#e0a060"/>
+    <path d="M292 405 L314 405" fill="none" stroke-width="2.5"/>
+    <path d="M291 272 L315 272 L313 258 L293 258 Z" fill="#e6b9a0" stroke-width="2.5"/>
+    <path d="M292 270 C298 262 308 262 314 270" fill="none" stroke="#c0705c" stroke-width="2.5"/>
+    <rect x="291" y="270" width="24" height="12" fill="#6e665c" stroke-width="2.5"/>
+  </g>
+</svg>

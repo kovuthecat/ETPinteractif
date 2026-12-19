@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pot de ghee doré</title>
+<path d="M85 215L98 300C100 350 170 376 255 376C340 376 410 350 412 300L428 215Z" fill="#f0cc4a"/>
+<path d="M98 300C100 350 170 376 255 376C340 376 410 350 412 300C380 345 320 352 255 352C190 352 130 345 98 300Z" fill="#dcae2b"/>
+<ellipse cx="255" cy="208" rx="172" ry="82" fill="#f8edd2" stroke="#c9a85c" stroke-width="3"/>
+<ellipse cx="255" cy="214" rx="150" ry="62" fill="#f4c93f"/>
+<ellipse cx="255" cy="208" rx="150" ry="56" fill="#f9d95e"/>
+<path d="M160 200C175 180 215 172 245 176" fill="none" stroke="#fdf0b0" stroke-width="7" stroke-linecap="round"/>
+<path d="M110 262C140 280 190 290 255 290" fill="none" stroke="#fbe27a" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-atypique-fatigue-a">
+<title>Fatigue intense, tête dans la main</title>
+<style>
+.x-cardio-infarctus-atypique-fatigue-h{transform-box:view-box;animation:x-cardio-infarctus-atypique-fatigue-h 6s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-atypique-fatigue-h{0%,100%{transform:rotate(0deg)}40%{transform:rotate(3deg)}70%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-atypique-fatigue-a,.x-cardio-infarctus-atypique-fatigue-a *{animation:none !important}}
+</style>
+<circle cx="270" cy="270" r="130" fill="#dfe3e6"/>
+<rect x="110" y="165" width="70" height="130" rx="30" fill="#f3e9dc" stroke="#4c575f" stroke-width="3"/>
+<path d="M138 292 L258 296" fill="none" stroke="#4c575f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 292 L258 296" fill="none" stroke="#f3e9dc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 304L128 408" fill="none" stroke="#4c575f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 304L212 420" fill="none" stroke="#4c575f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 304L190 396" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 290 L270 392" fill="none" stroke="#4c575f" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 290 L270 392" fill="none" stroke="#f3e9dc" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="288" cy="406" rx="34" ry="13" fill="#f3e9dc" stroke="#4c575f" stroke-width="3"/>
+<path d="M238 128 L190 205 L172 250" fill="none" stroke="#4c575f" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 128 L190 205 L172 250" fill="none" stroke="#f3e9dc" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 264 L346 272" fill="none" stroke="#4c575f" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 264 L346 272" fill="none" stroke="#f3e9dc" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346 274 L340 376" fill="none" stroke="#4c575f" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path d="M346 274 L340 376" fill="none" stroke="#f3e9dc" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="366" cy="398" rx="38" ry="14" fill="#f3e9dc" stroke="#4c575f" stroke-width="3"/>
+<path d="M292 190 L335 250" fill="none" stroke="#4c575f" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M292 190 L335 250" fill="none" stroke="#f3e9dc" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-cardio-infarctus-atypique-fatigue-h" style="transform-origin:296px 150px">
+<path d="M335 250 L362 140" fill="none" stroke="#4c575f" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path d="M335 250 L362 140" fill="none" stroke="#f6e3d3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="362" cy="126" rx="20" ry="26" fill="#f6e3d3" stroke="#4c575f" stroke-width="3"/><path d="M352 120L366 112" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="332" cy="106" rx="40" ry="44" fill="#f7e6d5" stroke="#4c575f" stroke-width="3"/><path d="M294 98C298 62 356 54 374 98C352 84 320 82 294 98Z" fill="#e2d6c6" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="300" cy="110" rx="8" ry="13" fill="#f2d9c3" stroke="#4c575f" stroke-width="3"/><path d="M338 124Q347 130 357 122" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 100Q345 96 356 100" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

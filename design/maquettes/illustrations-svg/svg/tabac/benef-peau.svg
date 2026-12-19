@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-benef-peau-a">
+  <title>Peau qui s'éclaircit : visage lumineux entouré de rayons</title>
+  <style>
+    .x-tabac-benef-peau-r { animation: x-tabac-benef-peau-glow 5s ease-in-out infinite; }
+    .x-tabac-benef-peau-r2 { animation-delay: -2.5s; }
+    @keyframes x-tabac-benef-peau-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-benef-peau-a, .x-tabac-benef-peau-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#acb9a0" stroke-width="4" stroke-linecap="round">
+    <path class="x-tabac-benef-peau-r" d="M125 72 L147 102 M87 127 L121 152 M54 197 L105 203 M62 272 L103 260 M87 333 L121 309"/>
+    <path class="x-tabac-benef-peau-r x-tabac-benef-peau-r2" d="M391 72 L372 102 M441 127 L397 152 M464 197 L414 203 M457 271 L416 260 M431 333 L398 309"/>
+  </g>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="172" cy="277" r="36" fill="#e8d5b9"/>
+    <path d="M205 305 C205 340 200 360 190 375 M303 343 C305 370 303 395 300 410" fill="none"/>
+    <path d="M258 125 C300 120 345 140 362 190 C368 230 362 265 345 300 C330 330 300 340 280 335 C250 330 225 300 210 270 L212 160 C225 135 240 127 258 125 Z" fill="#f8e8d4"/>
+    <path d="M213 270 C150 262 135 200 148 160 C165 95 235 80 290 90 C340 95 360 130 358 160 C335 125 290 118 258 125 C235 130 222 150 215 175 C215 200 212 240 213 270 Z" fill="#e8d5b9"/>
+    <path d="M215 215 C190 210 165 225 170 255 C175 275 195 285 212 278" fill="#f8e8d4"/>
+  </g>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round">
+    <path d="M182 240 C182 255 190 262 198 262"/>
+    <path d="M120 415 C170 400 190 385 195 375 M150 415 L235 432 M300 392 C330 395 350 405 362 412"/>
+    <path d="M335 215 C340 240 345 250 330 258 C326 258 318 257 314 255"/>
+    <path d="M270 215 C280 208 292 210 297 219 M335 214 C345 207 356 209 361 217"/>
+  </g>
+  <g fill="#4c3a2c"><circle cx="286" cy="218" r="6"/><circle cx="350" cy="216" r="6"/></g>
+  <g fill="none" stroke="#a98c68" stroke-width="5" stroke-linecap="round">
+    <path d="M250 192 C262 181 290 180 304 188"/><path d="M333 188 C345 181 355 183 362 189"/>
+  </g>
+  <path d="M298 291 C310 283 328 281 342 285 C332 296 312 298 298 291 Z" fill="#e3c4a8" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

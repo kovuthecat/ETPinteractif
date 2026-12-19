@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-vague-a">
+  <title>Une vague qui monte puis retombe, pendant qu'une personne assise sur la plage la regarde passer</title>
+  <style>
+    .x-tabac-vf-vague-w { transform-box: fill-box; transform-origin: 50% 100%; animation: x-tabac-vf-vague-swell 8s ease-in-out infinite; }
+    .x-tabac-vf-vague-sp { animation: x-tabac-vf-vague-spray 8s ease-in-out infinite; }
+    @keyframes x-tabac-vf-vague-swell {
+      0% { transform: scale(1, .55); }
+      40%, 55% { transform: scale(1, 1); }
+      90%, 100% { transform: scale(1, .55); }
+    }
+    @keyframes x-tabac-vf-vague-spray {
+      0%, 100% { opacity: 0; }
+      40%, 55% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-vague-a, .x-tabac-vf-vague-a * { animation: none !important; } }
+  </style>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M356 190 C360 180 372 176 380 180 C386 172 400 172 406 182 C412 182 410 192 406 194 Z" fill="#fbf4ea"/>
+    <path d="M410 232 C414 224 424 222 430 226 C436 220 448 222 452 230 C458 232 456 234 452 234 Z" fill="#fbf4ea"/>
+    <path d="M326 262 q5 -5 10 0 M338 258 q5 -5 10 0 M306 270 q4 -4 8 0" fill="none"/>
+  </g>
+  <path d="M20 378 L20 292 C60 288 100 270 140 222 L330 322 L180 380 Z" fill="#d5dcde" stroke="none"/>
+  <g class="x-tabac-vf-vague-w">
+    <path d="M20 292 C70 285 105 250 140 205 C175 165 225 150 262 165 C282 172 284 190 270 200 C260 195 248 198 244 210 C235 230 245 262 280 288 C300 300 325 312 345 320 L345 380 L28 380 Q20 380 20 372 Z" fill="#d5dcde" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round">
+      <path d="M145 238 C130 262 125 285 132 300 M172 215 C160 245 158 270 168 292 M205 200 C195 225 195 250 205 272 M232 205 C225 225 230 250 245 268"/>
+      <path d="M45 318 C70 312 100 322 130 316 M60 345 C95 338 130 350 165 342 M110 365 C150 358 190 368 225 360 M200 330 C225 325 250 332 275 326"/>
+    </g>
+    <g class="x-tabac-vf-vague-sp" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="276" cy="181" r="2.5"/><circle cx="262" cy="208" r="2.5"/><circle cx="272" cy="214" r="2.5"/><circle cx="250" cy="196" r="2.5"/>
+    </g>
+  </g>
+  <path d="M175 380 C210 350 260 340 330 336 C380 336 420 334 492 326 L492 372 Q492 380 484 380 Z" fill="#eed9b8" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M360 330 C352 300 368 286 382 286 C396 290 400 312 398 326 L362 336 Z" fill="#c9cba5"/>
+    <path d="M345 336 L364 316 C370 322 372 330 366 338 Z" fill="#cfcdc0"/>
+    <circle cx="377" cy="273" r="9" fill="#f8e8d4"/>
+  </g>
+  <g fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round"><path d="M345 362 L375 362 M390 352 L420 352"/></g>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M458 322 C456 306 460 296 466 290" fill="none"/>
+    <path d="M462 312 C452 312 448 302 452 298 C460 298 464 304 462 312 Z M462 298 C466 288 474 284 476 288 C476 296 470 302 462 298 Z" fill="#9aa57a"/>
+    <path d="M414 328 C414 318 422 314 430 318 C438 314 444 322 442 330 Z" fill="#c3c6a0"/>
+  </g>
+</svg>

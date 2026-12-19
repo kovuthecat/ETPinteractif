@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pain naan avec taches de cuisson</title>
+<path d="M35 300C30 250 80 220 130 190C190 150 260 130 330 112C400 100 460 118 478 170C485 215 450 250 395 290C340 330 260 380 190 397C120 405 45 375 35 300Z" fill="#fbe6bd" stroke="#b88a4d" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#f0c677"><ellipse cx="175" cy="202" rx="48" ry="26" transform="rotate(-18 175 202)"/><ellipse cx="258" cy="224" rx="34" ry="19" transform="rotate(-20 258 224)"/><ellipse cx="280" cy="285" rx="50" ry="28" transform="rotate(-20 280 285)"/><ellipse cx="98" cy="258" rx="34" ry="22" transform="rotate(-15 98 258)"/><ellipse cx="352" cy="132" rx="38" ry="22" transform="rotate(-10 352 132)"/><ellipse cx="422" cy="172" rx="34" ry="42" transform="rotate(10 422 172)"/><ellipse cx="205" cy="345" rx="30" ry="16"/></g>
+<g fill="#d9963f"><ellipse cx="177" cy="202" rx="30" ry="14" transform="rotate(-18 177 202)"/><ellipse cx="258" cy="224" rx="18" ry="10" transform="rotate(-20 258 224)"/><ellipse cx="285" cy="286" rx="34" ry="16" transform="rotate(-20 285 286)"/><ellipse cx="98" cy="258" rx="18" ry="11" transform="rotate(-15 98 258)"/><ellipse cx="352" cy="132" rx="22" ry="12" transform="rotate(-10 352 132)"/><ellipse cx="424" cy="175" rx="20" ry="28" transform="rotate(10 424 175)"/></g>
+<path d="M330 300h0M130 320h0M400 235h0M225 168h0M320 215h0M150 245h0" stroke="#e5b261" stroke-width="10" stroke-linecap="round"/>
+</svg>

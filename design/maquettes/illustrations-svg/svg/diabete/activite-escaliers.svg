@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-escaliers-a">
+<title>Monter les escaliers</title>
+<style>
+.x-diabete-activite-escaliers-b{transform-box:view-box;animation:x-diabete-activite-escaliers-b 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-escaliers-b{0%,100%{transform:translate(0px,0px)}25%{transform:translate(0px,-5px)}50%{transform:translate(0px,0px)}}
+.x-diabete-activite-escaliers-l{transform-box:view-box;animation:x-diabete-activite-escaliers-l 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-escaliers-l{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-10deg)}50%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-escaliers-a,.x-diabete-activite-escaliers-a *{animation:none !important}}
+</style>
+<path d="M122 406H188V370H240V332H304V296H356V262H432" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-escaliers-b" style="transform-origin:226px 300px">
+<path d="M216 170 L184 196 L170 226" fill="none" stroke="#347a9f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 256 L196 312 L196 358" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 152 L206 252" fill="none" stroke="#236682" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><circle cx="232" cy="102" r="27" fill="#236682"/><path d="M238 170 L264 196 L286 206" fill="none" stroke="#347a9f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><g class="x-diabete-activite-escaliers-l" style="transform-origin:212px 258px">
+<path d="M212 258 L262 262 L268 318" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

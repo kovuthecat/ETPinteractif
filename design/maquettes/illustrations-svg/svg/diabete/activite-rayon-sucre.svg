@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Goutte de sucre qui baisse</title>
+<path d="M140 170C150 195 190 225 190 262C190 295 168 318 140 318C112 318 90 295 90 262C90 225 130 195 140 170Z" fill="#236682"/>
+<path d="M112 262Q112 288 130 296" fill="none" stroke="#fbf4ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 162V325H416" fill="none" stroke="#236682" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 200C260 240 330 290 402 308" fill="none" stroke="#236682" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384 294L404 308L386 318" fill="none" stroke="#236682" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="228" cy="181" r="6" fill="#e8721c"/>
+<circle cx="255" cy="200" r="6" fill="#e8721c"/>
+<circle cx="281" cy="218" r="6" fill="#e8721c"/>
+<circle cx="305" cy="235" r="6" fill="#e8721c"/>
+<circle cx="329" cy="249" r="6" fill="#e8721c"/>
+<circle cx="354" cy="261" r="6" fill="#e8721c"/>
+<circle cx="378" cy="271" r="6" fill="#e8721c"/>
+<circle cx="403" cy="281" r="6" fill="#e8721c"/>
+</svg>

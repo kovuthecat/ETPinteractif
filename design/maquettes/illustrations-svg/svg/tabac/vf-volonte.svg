@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-volonte-a">
+  <title>Une clé tenue par une main s'approche d'une zone du cerveau fermée par des cadenas</title>
+  <style>
+    .x-tabac-vf-volonte-k { transform-box: fill-box; transform-origin: 100% 50%; animation: x-tabac-vf-volonte-turn 6s ease-in-out infinite; }
+    @keyframes x-tabac-vf-volonte-turn {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      40%, 60% { transform: translateX(-12px) rotate(-14deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-volonte-a, .x-tabac-vf-volonte-a * { animation: none !important; } }
+  </style>
+  <defs>
+    <g id="x-tabac-vf-volonte-lock" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-6 -4 L-6 -9 C-6 -17 6 -17 6 -9 L6 -4" fill="none"/>
+      <rect x="-9" y="-4" width="18" height="15" rx="2.5" fill="#f1ede4"/>
+      <circle cx="0" cy="3" r="2" fill="#4c575f"/><path d="M0 4 L0 8" fill="none"/>
+    </g>
+  </defs>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 318 C200 340 215 350 225 362 L235 358 C225 340 210 330 205 316 Z" fill="#e8c9b3"/>
+    <ellipse cx="240" cy="310" rx="46" ry="28" fill="#f0d8c4"/>
+    <path d="M205 306 C228 298 255 298 282 306 M203 316 C228 308 258 308 284 316 M210 325 C232 319 256 319 272 324" fill="none" stroke="#c0a088" stroke-width="2"/>
+    <path d="M60 215 C40 195 65 160 100 160 C105 135 140 125 165 135 C190 120 230 125 245 142 C275 138 305 160 310 195 C318 225 310 260 295 280 C270 300 240 295 215 292 C190 315 140 322 105 302 C70 292 45 270 60 215 Z" fill="#f8e3d6"/>
+    <path d="M100 160 C115 170 125 165 140 170 M165 135 C170 150 185 155 200 150 M245 142 C230 150 225 165 205 170 M60 215 C80 215 95 225 110 218 M75 262 C100 255 120 262 140 250 M110 300 C120 285 140 280 160 285 M150 190 C180 185 200 195 215 230 C205 250 190 262 170 255" fill="none" stroke="#c0a088" stroke-width="2.5"/>
+  </g>
+  <path d="M205 190 C205 170 225 160 250 165 C282 168 290 190 292 215 C295 245 285 270 260 280 C235 285 208 275 205 250 Z" fill="#dde0e0" stroke="#8a9298" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <use href="#x-tabac-vf-volonte-lock" transform="translate(222 192)"/><use href="#x-tabac-vf-volonte-lock" transform="translate(244 180)"/>
+  <use href="#x-tabac-vf-volonte-lock" transform="translate(271 204)"/><use href="#x-tabac-vf-volonte-lock" transform="translate(240 230)"/>
+  <use href="#x-tabac-vf-volonte-lock" transform="translate(270 242)"/><use href="#x-tabac-vf-volonte-lock" transform="translate(220 264)"/>
+  <use href="#x-tabac-vf-volonte-lock" transform="translate(248 268)"/>
+  <path d="M296 266 C310 268 325 272 335 280" fill="none" stroke="#8a9298" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M352 262 C375 250 400 250 420 258 C450 262 470 300 485 355 C490 375 478 385 465 385 L450 385 C440 355 425 335 410 322 L385 312 Z" fill="#f8e3d6"/>
+    <path d="M452 346 L505 346 L478 408 L452 392 Z" fill="#cfd2ac"/>
+  </g>
+  <g class="x-tabac-vf-volonte-k" fill="none" stroke="#a89a5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="355" cy="288" r="12" stroke="#4c575f" stroke-width="3" fill="#e1d6a0"/>
+    <path d="M343 288 L300 288 M308 288 L308 300 M319 288 L319 298 M300 288 L300 296" stroke="#4c575f" stroke-width="3" fill="none"/>
+  </g>
+  <path d="M368 292 C375 300 372 312 362 316 C356 306 358 298 368 292 Z" fill="#f8e3d6" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

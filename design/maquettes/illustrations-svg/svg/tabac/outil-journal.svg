@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Carnet ouvert avec cases cochées et crayon</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 172L90 398Q176 372 268 382Q350 360 456 352L414 128Z" fill="#bcc59a"/>
+    <path d="M66 164Q150 140 236 148L270 368Q172 354 92 384Z" fill="#fbf4ea"/>
+    <path d="M236 148Q326 120 412 128L432 340Q352 344 270 368Z" fill="#fffaf2"/>
+    <path d="M236 148L270 368" stroke-width="5"/>
+    <path d="M92 384Q172 358 270 372Q352 350 436 344" stroke-width="3" stroke="#acb2b7"/>
+    <path d="M142 192Q180 184 216 186M138 214Q178 204 220 208M134 238Q176 226 224 230M118 262Q172 250 228 254M120 286Q176 274 232 278M122 312Q176 300 236 304M124 338Q180 324 238 328" stroke-width="3"/>
+    <path d="M292 180L384 174M298 210L392 204M300 240L388 235M308 272L368 268M314 302L350 300" stroke-width="3"/>
+    <circle cx="273" cy="185" r="9" fill="#fbf4ea" stroke-width="3"/>
+    <circle cx="277" cy="214" r="9" fill="#fbf4ea" stroke-width="3"/>
+    <circle cx="281" cy="243" r="9" fill="#fbf4ea" stroke-width="3"/>
+    <circle cx="288" cy="274" r="9" stroke-width="3"/>
+    <circle cx="292" cy="304" r="9" stroke-width="3"/>
+    <path d="M269 185L272 188L278 181M273 214L276 217L282 210M277 243L280 246L286 239" stroke="#5d8f5e" stroke-width="3"/>
+    <path d="M101 244Q92 222 104 202Q114 222 101 244M100 232Q86 224 88 208Q104 212 100 232M102 226Q116 220 118 206Q104 208 102 226" fill="#bcc59a" stroke-width="3"/>
+    <path d="M402 316Q396 304 404 294Q410 308 402 316M402 314Q420 314 424 302Q410 300 402 314" fill="#bcc59a" stroke-width="3"/>
+    <path d="M358 156Q358 148 366 148Q370 142 380 146Q394 146 396 158H360Z" fill="#cfd9e2" stroke="#acb2b7" stroke-width="3"/>
+    <path d="M236 372L262 372L262 404L249 392L236 404Z" fill="#bcc59a"/>
+    <path d="M312 388L412 230" stroke-width="24"/>
+    <path d="M312 388L412 230" stroke="#bcc59a" stroke-width="17"/>
+    <path d="M408 240L420 224L418 238Z" fill="#f3dfb8" stroke-width="3"/>
+    <path d="M304 372L318 382L310 394L300 386Z" fill="#f3c7cd" stroke-width="3"/>
+    <path d="M312 366L320 374M318 358L326 366" stroke="#e1b75c" stroke-width="3"/>
+  </g>
+</svg>

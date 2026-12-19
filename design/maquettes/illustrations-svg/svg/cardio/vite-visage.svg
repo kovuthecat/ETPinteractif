@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-vite-visage-a">
+<title>Test VITE : visage qui tombe d’un côté</title>
+<style>
+.x-cardio-vite-visage-dr{transform-box:fill-box;animation:x-cardio-vite-visage-dr 6s ease-in-out 0s infinite}
+@keyframes x-cardio-vite-visage-dr{0%,12%{transform:translate(0px,-7px)}35%,88%{transform:translate(0px,0px)}100%{transform:translate(0px,-7px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-vite-visage-a,.x-cardio-vite-visage-a *{animation:none !important}}
+</style>
+<path d="M190 320L188 394C214 426 298 426 324 394L322 320" fill="#f2d9c3" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 420C150 400 175 392 188 394C214 426 298 426 324 394C340 392 366 400 394 420L392 478H120Z" fill="#e3cdb4" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 220C152 130 196 94 256 94C316 94 364 130 364 220C364 290 330 350 256 366C190 350 152 290 152 220Z" fill="#f7e6d2" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 366C300 362 330 344 340 322C346 346 322 372 270 372Z" fill="#e9d2ba"/>
+<path d="M142 230C126 140 170 60 262 52C330 48 382 110 372 208C366 170 340 148 306 138C260 120 190 130 158 196C150 208 144 222 142 230Z" fill="#c9b8a0" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="148" cy="228" rx="12" ry="28" fill="#f2d9c3" stroke="#4c575f" stroke-width="3"/>
+<ellipse cx="364" cy="228" rx="12" ry="28" fill="#f2d9c3" stroke="#4c575f" stroke-width="3"/>
+<path d="M258 96L258 470" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M176 192Q204 178 234 188" fill="none" stroke="#8c7a64" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="206" cy="216" rx="14" ry="8" fill="#f9efe3"/>
+<circle cx="206" cy="216" r="6" fill="#5b4636"/>
+<path d="M256 232C254 256 244 270 240 280C250 288 262 286 272 278" fill="none" stroke="#b79b84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 324C238 316 252 316 260 322C252 332 236 332 222 324Z" fill="#e8b7a5" stroke="#b9807c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-cardio-vite-visage-dr" style="transform-box:fill-box;transform-origin:center">
+<path d="M286 192Q312 190 336 202" fill="none" stroke="#8c7a64" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="304" cy="222" rx="14" ry="8" fill="#f9efe3"/><circle cx="304" cy="223" r="6" fill="#5b4636"/><path d="M288 215Q304 210 320 222" fill="none" stroke="#7a6652" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 290C306 308 312 326 310 346" fill="none" stroke="#c9a98c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 322C282 318 304 326 316 344C296 340 278 336 260 332Z" fill="#e8b7a5" stroke="#b9807c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

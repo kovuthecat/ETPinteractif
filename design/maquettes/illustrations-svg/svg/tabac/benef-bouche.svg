@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-benef-bouche-a">
+  <title>Goût et odorat retrouvés : un visage de profil respire les parfums d'un bol de fruits</title>
+  <style>
+    .x-tabac-benef-bouche-s { animation: x-tabac-benef-bouche-float 6s ease-in-out infinite; }
+    .x-tabac-benef-bouche-s2 { animation-delay: -2s; }
+    @keyframes x-tabac-benef-bouche-float {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-7px); opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-benef-bouche-a, .x-tabac-benef-bouche-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M350 82 C330 125 310 155 304 175 C302 188 316 192 332 198 L334 232"/>
+    <path d="M325 186 C340 180 358 184 368 192"/>
+    <path d="M340 276 C350 292 350 305 352 322 C354 340 380 345 410 350 C440 365 460 385 473 396"/>
+  </g>
+  <path d="M334 234 C350 230 372 238 386 250 C372 262 352 276 338 274 C334 262 334 248 334 234 Z" fill="#ecb69f" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M338 250 C355 248 372 250 386 250" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round"/>
+  <g class="x-tabac-benef-bouche-s" fill="none" stroke-width="3.5" stroke-linecap="round">
+    <path d="M252 232 C222 205 232 172 262 176 C280 182 274 206 256 200" stroke="#7fae5f"/>
+    <path d="M200 255 C210 245 215 240 205 236 C195 236 190 248 200 255" stroke="#7fae5f"/>
+    <path d="M168 280 C190 275 215 285 225 262 C235 240 255 235 270 255" stroke="#7fae5f"/>
+  </g>
+  <g class="x-tabac-benef-bouche-s x-tabac-benef-bouche-s2" fill="none" stroke="#63a8cf" stroke-width="3.5" stroke-linecap="round">
+    <path d="M240 330 C255 295 275 270 300 285 C315 295 312 262 280 250"/>
+    <path d="M260 262 C300 245 310 215 322 212"/>
+  </g>
+  <g fill="#63a8cf"><circle cx="150" cy="268" r="3"/><circle cx="270" cy="252" r="3"/><circle cx="305" cy="278" r="3"/><circle cx="268" cy="338" r="3"/></g>
+  <path d="M64 380 C64 410 100 436 140 436 C175 436 195 420 200 382 Z" fill="#f3dfb8" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 320 L100 362 M68 336 L96 346 M72 304 L92 335 M96 296 L108 335" fill="none" stroke="#7fae5f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="150" cy="342" r="42" fill="#afd7af" stroke="#4c575f" stroke-width="3"/>
+  <path d="M143 300 C146 312 146 318 148 324" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M148 306 C158 294 176 292 188 298 C180 312 160 314 148 306 Z" fill="#7fae5f" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="105" cy="388" r="30" fill="#e0a93f" stroke="#4c575f" stroke-width="3"/>
+  <g fill="#5f6f98" stroke="#4c575f" stroke-width="2.5"><circle cx="130" cy="402" r="9"/><circle cx="153" cy="392" r="9"/><circle cx="146" cy="406" r="9"/><circle cx="143" cy="378" r="9"/></g>
+  <path d="M165 395 C168 430 195 448 225 448 C255 448 272 425 272 392 Z" fill="#9dc4da" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="220" cy="396" rx="55" ry="12" fill="#d9714f" stroke="#4c575f" stroke-width="3"/>
+  <path d="M205 392 C208 378 222 372 238 372 C240 386 225 394 205 392 Z" fill="#7fae5f" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 393" role="img" class="x-tabac-substitut-patch-a">
+  <title>Patch : le poser le matin, appuyer, changer de site chaque jour</title>
+  <style>
+.x-tabac-substitut-patch-a *{animation-duration:9s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.x-tabac-substitut-patch-k0{animation-name:x-tabac-substitut-patch-a0}
+.x-tabac-substitut-patch-k1{animation-name:x-tabac-substitut-patch-a1}
+.x-tabac-substitut-patch-k2{animation-name:x-tabac-substitut-patch-a2}
+.x-tabac-substitut-patch-k3{animation-name:x-tabac-substitut-patch-a3}
+.x-tabac-substitut-patch-k4{animation-name:x-tabac-substitut-patch-a4}
+.x-tabac-substitut-patch-k5{animation-name:x-tabac-substitut-patch-a5}
+.x-tabac-substitut-patch-k6{animation-name:x-tabac-substitut-patch-a6}
+.x-tabac-substitut-patch-k7{animation-name:x-tabac-substitut-patch-a7}
+.x-tabac-substitut-patch-k8{animation-name:x-tabac-substitut-patch-a8}
+.x-tabac-substitut-patch-k9{animation-name:x-tabac-substitut-patch-a9}
+@keyframes x-tabac-substitut-patch-a0{0%{opacity:0}5%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-patch-a1{0%,7%{opacity:0;transform:translateY(-16px)}14%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-patch-a2{0%,10%{opacity:0;transform:translate(46px,-26px)}22%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-patch-a3{0%,30%{opacity:0}38%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-patch-a4{0%,34%{opacity:0;transform:translate(-30px,20px)}42%{opacity:1;transform:none}46%{transform:translate(-12px,-8px)}50%{transform:translate(8px,6px)}54%{transform:translate(-10px,-6px)}58%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-patch-a5{0%,56%{opacity:0}60%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-patch-a6{0%,58%{opacity:0;transform:scale(.4)}64%{opacity:1;transform:scale(1.15)}68%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-patch-a7{0%,68%{opacity:0}74%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-patch-a8{0%,74%{opacity:0;transform:scale(.6)}80%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-patch-a9{0%,80%{opacity:0;transform:scale(.6)}86%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-patch-a,.x-tabac-substitut-patch-a *{animation:none !important}}
+  </style>
+  <defs>
+    <clipPath id="x-tabac-substitut-patch-c"><circle cx="442" cy="190" r="96"/></clipPath>
+    <path id="x-tabac-substitut-patch-f" d="M428 226L468 198M434 238L478 214M436 250L480 232M432 262L474 252"/>
+  </defs>
+
+  <!-- 1 : la pose, le matin -->
+  <g class="x-tabac-substitut-patch-k0">
+    <path d="M62 340V215Q66 160 120 140L165 125L230 150Q290 170 300 240L318 340Z" fill="#e7e0d7" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 218Q100 206 152 222L146 340H66Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M196 118V150Q215 160 236 146L232 112Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="230" cy="82" r="34" fill="#ecb69f" stroke="#4c575f" stroke-width="4"/>
+    <path d="M262 80L274 90L262 94M222 78L234 76" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="100" r="20" fill="#e1b75c"/>
+    <path d="M72 62V72M72 128V138M34 100H44M100 100H110M45 73L52 80M99 127L92 120M99 73L92 80M45 127L52 120" stroke="#e1b75c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <rect class="x-tabac-substitut-patch-k1" x="90" y="244" width="46" height="46" rx="8" fill="#f3dfb8" stroke="#b88513" stroke-width="3"/>
+  <g class="x-tabac-substitut-patch-k2">
+    <path d="M300 252Q250 236 196 240L192 278Q250 292 302 282Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="190" cy="258" rx="26" ry="20" fill="#ecb69f" stroke="#4c575f" stroke-width="4"/>
+    <path d="M176 250L124 264" stroke="#4c575f" stroke-width="19" stroke-linecap="round"/>
+    <path d="M176 250L124 264" stroke="#ecb69f" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <!-- 2 : appuyer et lisser -->
+  <g class="x-tabac-substitut-patch-k3">
+    <circle cx="442" cy="190" r="98" fill="#f6ecd9" stroke="#5d8f5e" stroke-width="4"/>
+    <g clip-path="url(#x-tabac-substitut-patch-c)">
+      <path d="M380 80Q372 200 380 300H520L506 90Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="420" y="160" width="66" height="66" rx="10" fill="#f3dfb8" stroke="#b88513" stroke-width="3"/>
+      <rect x="428" y="168" width="50" height="50" rx="6" fill="none" stroke="#e1b75c" stroke-width="2"/>
+      <g class="x-tabac-substitut-patch-k4">
+        <path d="M352 300L390 250" stroke="#4c575f" stroke-width="32" stroke-linecap="round"/>
+        <path d="M352 300L390 250" stroke="#ecb69f" stroke-width="26" stroke-linecap="round"/>
+        <ellipse cx="410" cy="240" rx="34" ry="24" transform="rotate(-35 410 240)" fill="#ecb69f" stroke="#4c575f" stroke-width="4"/>
+        <use href="#x-tabac-substitut-patch-f" stroke="#4c575f" stroke-width="15" stroke-linecap="round"/>
+        <use href="#x-tabac-substitut-patch-f" stroke="#ecb69f" stroke-width="9" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path class="x-tabac-substitut-patch-k5" d="M512 172L522 168M514 192H526M512 212L522 216" stroke="#4c575f" stroke-width="3.5" stroke-linecap="round"/>
+    <g class="x-tabac-substitut-patch-k6">
+      <circle cx="500" cy="282" r="24" fill="#5d8f5e"/>
+      <path d="M489 282L497 290L512 274" fill="none" stroke="#fbf4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 3 : alterner les sites (dos) -->
+  <g class="x-tabac-substitut-patch-k7">
+    <path d="M562 168Q590 140 610 152M598 140L612 152L596 162" fill="none" stroke="#5d8f5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M618 340L626 210Q630 160 690 140H780Q845 160 850 210L862 340Z" fill="#e7e0d7" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M626 226L616 340H664L668 226ZM822 226L826 340H872L864 226Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M722 118V146H762V118Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="742" cy="92" r="32" fill="#ecb69f" stroke="#4c575f" stroke-width="4"/>
+  </g>
+  <rect class="x-tabac-substitut-patch-k8" x="626" y="262" width="34" height="34" rx="6" fill="#afd7af" stroke="#5d8f5e" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect class="x-tabac-substitut-patch-k9" x="828" y="262" width="34" height="34" rx="6" fill="#bcdcee" stroke="#347a9f" stroke-width="3" stroke-dasharray="6 4"/>
+</svg>

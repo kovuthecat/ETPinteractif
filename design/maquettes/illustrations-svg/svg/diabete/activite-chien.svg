@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-chien-a">
+<title>Promener le chien</title>
+<style>
+.x-diabete-activite-chien-p{transform-box:view-box;animation:x-diabete-activite-chien-p 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-chien-p{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(8deg)}45%{transform:rotate(-8deg)}}
+.x-diabete-activite-chien-q{transform-box:view-box;animation:x-diabete-activite-chien-q 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-chien-q{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}}
+.x-diabete-activite-chien-t{transform-box:view-box;animation:x-diabete-activite-chien-t 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-chien-t{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(10deg)}45%{transform:rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-chien-a,.x-diabete-activite-chien-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="420" rx="190" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-chien-q" style="transform-origin:160px 272px">
+<path d="M160 272 L128 332 L98 388" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M170 172 L162 268" fill="none" stroke="#236682" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="112" r="33" fill="#236682"/>
+<g class="x-diabete-activite-chien-p" style="transform-origin:168px 272px">
+<path d="M168 272 L202 332 L226 388" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-chien-q" style="transform-origin:186px 184px">
+<path d="M186 184 L222 214 L248 240" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-chien-p" style="transform-origin:150px 186px">
+<path d="M150 186 L118 232 L108 262" fill="none" stroke="#347a9f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M248 240C290 290 350 300 392 322" fill="none" stroke="#e8721c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-chien-t" style="transform-origin:292px 330px">
+<path d="M292 330 L280 314 L284 298" fill="none" stroke="#236682" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-chien-p" style="transform-origin:312px 350px">
+<path d="M312 350 L300 402" fill="none" stroke="#236682" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-chien-q" style="transform-origin:326px 352px">
+<path d="M326 352 L338 400" fill="none" stroke="#347a9f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<ellipse cx="336" cy="338" rx="50" ry="25" fill="#236682"/>
+<path d="M380 322 L406 292" fill="none" stroke="#236682" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="414" cy="294" r="22" fill="#236682"/>
+<ellipse cx="436" cy="303" rx="16" ry="10" fill="#236682"/>
+<path d="M402 280L398 262L418 272Z" fill="#347a9f"/>
+<g class="x-diabete-activite-chien-q" style="transform-origin:366px 352px">
+<path d="M366 352 L368 404" fill="none" stroke="#236682" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-chien-p" style="transform-origin:384px 348px">
+<path d="M384 348 L410 392" fill="none" stroke="#347a9f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M388 320 L404 330" fill="none" stroke="#e8721c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

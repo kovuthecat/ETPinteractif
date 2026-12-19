@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-light-roule-a">
+  <title>Une cigarette industrielle « light » et une cigarette roulée, avec leur fumée</title>
+  <style>
+    .x-tabac-vf-light-roule-s { animation: x-tabac-vf-light-roule-rise 6s ease-in-out infinite; }
+    .x-tabac-vf-light-roule-s2 { animation-delay: -3s; }
+    @keyframes x-tabac-vf-light-roule-rise {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-8px); opacity: .5; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-light-roule-a, .x-tabac-vf-light-roule-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#c0976a" stroke-width="3" stroke-linecap="round">
+    <path class="x-tabac-vf-light-roule-s" d="M200 52 C238 80 232 112 208 132 C185 152 200 178 212 195 M180 130 C170 110 192 90 218 80 M212 195 C200 205 205 215 210 220"/>
+    <path class="x-tabac-vf-light-roule-s x-tabac-vf-light-roule-s2" d="M312 52 C350 80 344 112 320 132 C297 152 312 178 324 195 M292 130 C282 110 304 90 330 80 M305 195 C298 205 302 214 308 220"/>
+  </g>
+  <g stroke="#7a5a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="190" y="236" width="32" height="204" rx="3" fill="#f8f0e4"/>
+    <rect x="190" y="358" width="32" height="82" fill="#e0a060"/>
+    <path d="M190 358 L222 358" fill="none"/>
+    <path d="M190 220 L222 220 L222 238 L190 238 Z" fill="#a8a39a"/>
+    <path d="M290 236 L325 236 L325 440 L290 440 Z" fill="#f3e6d2"/>
+    <path d="M290 420 C300 414 316 414 325 420 L325 440 L290 440 Z" fill="#a86f3a"/>
+    <path d="M288 222 L326 222 L324 242 L290 242 Z" fill="#a8a39a"/>
+  </g>
+  <g fill="none" stroke="#c0a888" stroke-width="2" stroke-linecap="round"><path d="M298 250 C302 280 296 300 300 330 M312 260 C310 290 316 320 312 360 M302 350 C306 380 300 400 304 416"/></g>
+  <g fill="#c98d4f"><circle cx="200" cy="372" r="1.5"/><circle cx="212" cy="384" r="1.5"/><circle cx="198" cy="400" r="1.5"/><circle cx="210" cy="418" r="1.5"/><circle cx="300" cy="428" r="1.5"/><circle cx="314" cy="430" r="1.5"/></g>
+</svg>

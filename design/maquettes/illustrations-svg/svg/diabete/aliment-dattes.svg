@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Trois dattes</title>
+<defs><g id="x-diabete-aliment-dattes-d"><ellipse rx="112" ry="60" fill="#8a4125"/><ellipse cx="-6" cy="-9" rx="92" ry="40" fill="#a5572f"/>
+<path d="M-70 -30Q-20 -46 45 -34" fill="none" stroke="#cf8a5c" stroke-width="6" stroke-linecap="round"/>
+<path d="M-62 -4q20 -14 40 0t40 0t40 0M-40 20q20 -10 40 0t50 0" fill="none" stroke="#6b3019" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="-100" cy="5" rx="10" ry="14" fill="#e6a95b"/><ellipse cx="-100" cy="5" rx="5" ry="8" fill="#b57a3a"/></g></defs>
+<use href="#x-diabete-aliment-dattes-d" transform="translate(160 205) rotate(-58)"/>
+<use href="#x-diabete-aliment-dattes-d" transform="translate(340 232) rotate(24) scale(.95)"/>
+<use href="#x-diabete-aliment-dattes-d" transform="translate(246 315) rotate(-10) scale(1.08)"/>
+</svg>

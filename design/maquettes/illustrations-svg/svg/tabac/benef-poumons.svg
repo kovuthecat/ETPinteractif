@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-benef-poumons-a">
+  <title>Poumons qui respirent : l'air entre dans les poumons</title>
+  <style>
+    .x-tabac-benef-poumons-l { transform-box: fill-box; transform-origin: 50% 30%; animation: x-tabac-benef-poumons-breathe 6s ease-in-out infinite; }
+    .x-tabac-benef-poumons-w { animation: x-tabac-benef-poumons-wind 6s ease-in-out infinite; }
+    @keyframes x-tabac-benef-poumons-breathe {
+      0%, 100% { transform: scale(1); }
+      40%, 55% { transform: scale(1.035); }
+    }
+    @keyframes x-tabac-benef-poumons-wind {
+      0%, 100% { opacity: 1; }
+      55%, 85% { opacity: .35; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-benef-poumons-a, .x-tabac-benef-poumons-a * { animation: none !important; } }
+  </style>
+  <defs>
+    <g id="x-tabac-benef-poumons-lung">
+      <path d="M215 140 C190 142 160 175 138 235 C120 290 112 345 135 388 C150 402 175 398 215 380 C238 372 245 365 244 330 C243 290 240 255 244 232 L232 215 C218 195 222 160 215 140 Z" fill="#f9efe6" stroke="#4c575f" stroke-width="3.5" stroke-linejoin="round"/>
+      <g fill="none" stroke="#8f9d62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M256 212 L226 232 L204 240" stroke-width="5"/>
+        <path d="M226 232 C218 270 205 300 192 345 M204 240 C180 242 162 250 142 260 M214 262 L168 284 M205 300 L160 318 M196 330 L168 350 M215 300 L216 330 M200 195 C204 210 204 222 200 232 M212 250 L190 236"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="none" stroke="#4c575f" stroke-width="3">
+    <path d="M240 96 L240 212 M272 96 L272 212" stroke-linecap="round"/>
+    <path d="M241 112 L271 112 M241 126 L271 126 M241 140 L271 140 M241 154 L271 154 M241 168 L271 168 M241 182 L271 182" stroke-width="2"/>
+    <path d="M240 212 L256 218 L272 212"/>
+  </g>
+  <g class="x-tabac-benef-poumons-l">
+    <use href="#x-tabac-benef-poumons-lung"/>
+    <use href="#x-tabac-benef-poumons-lung" transform="translate(512 0) scale(-1 1)"/>
+  </g>
+  <g class="x-tabac-benef-poumons-w" fill="none" stroke="#8fb4c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 148 C90 150 120 165 172 188 M158 180 L173 189 L157 192"/>
+    <path d="M72 302 C95 288 120 282 143 280 M133 273 L145 280 L133 288"/>
+    <path d="M470 258 C440 245 410 250 372 270 M385 262 L371 270 L385 276"/>
+    <path d="M105 140 C95 118 132 114 136 134 C138 150 118 152 115 141"/>
+    <path d="M412 206 C395 195 420 180 428 200 C432 216 415 222 410 212"/>
+    <path d="M365 240 C400 245 430 235 455 228"/>
+  </g>
+  <g fill="#d4d6b0" stroke="#8f9d62" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M148 368 C150 352 162 344 172 340 C174 356 164 366 148 368 Z"/>
+    <path d="M378 170 C380 156 392 150 400 150 C400 162 392 170 378 170 Z"/>
+    <path d="M414 310 C428 308 434 320 432 332 C420 330 414 322 414 310 Z"/>
+    <path d="M73 205 C85 198 100 200 112 212 C98 216 82 214 73 205 Z"/>
+  </g>
+  <g fill="#8fb4c4"><circle cx="94" cy="246" r="3.5"/><circle cx="424" cy="180" r="3.5"/></g>
+</svg>

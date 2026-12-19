@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-signe-irritabilite-a">
+  <title>Irritabilité : un visage crispé entouré d'éclairs</title>
+  <style>
+    .x-diabete-signe-irritabilite-h { transform-box: fill-box; transform-origin: 50% 100%; animation: x-diabete-signe-irritabilite-sh 4s ease-in-out infinite; }
+    .x-diabete-signe-irritabilite-b { animation: x-diabete-signe-irritabilite-bl 4s ease-in-out infinite; }
+    @keyframes x-diabete-signe-irritabilite-sh { 0%, 45%, 100% { transform: translateX(0); } 5%, 15%, 25%, 35% { transform: translateX(-3px) rotate(-1.2deg); } 10%, 20%, 30%, 40% { transform: translateX(3px) rotate(1.2deg); } }
+    @keyframes x-diabete-signe-irritabilite-bl { 0%, 45%, 100% { opacity: 1; } 5%, 15%, 25%, 35% { opacity: .2; } 10%, 20%, 30%, 40% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-signe-irritabilite-a, .x-diabete-signe-irritabilite-a * { animation: none !important; } }
+  </style>
+<g class="x-diabete-signe-irritabilite-h"><ellipse cx="143" cy="275" rx="15" ry="35" fill="#236682"/><ellipse cx="371" cy="275" rx="15" ry="35" fill="#236682"/><path d="M257 103 C320 103 360 150 365 215 C368 260 362 300 355 335 C345 380 305 415 257 415 C209 415 169 380 159 335 C152 300 146 260 149 215 C154 150 194 103 257 103 Z" fill="#236682"/><g fill="none" stroke="#fbf4ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M183 262 Q205 252 226 262 M287 262 Q308 252 330 260 M252 270 L245 322 L262 326 M233 356 L280 356"/></g></g><g class="x-diabete-signe-irritabilite-b" fill="none" stroke="#d9553f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M128 97 L148 112 L132 122 L150 138"/><path d="M96 128 L118 140 L108 148 L136 163"/><path d="M386 97 L366 112 L380 122 L364 138"/><path d="M418 128 L396 140 L406 148 L378 163"/></g>
+</svg>

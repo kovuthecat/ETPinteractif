@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Tas de pois chiches</title>
+<defs><g id="x-diabete-aliment-pois-chiches-c">
+<path d="M2 -44C16 -42 22 -30 38 -26C50 -18 48 10 40 28C30 48 10 50 -8 48C-30 44 -44 26 -42 4C-40 -18 -24 -26 -12 -32C-6 -38 -4 -44 2 -44Z" fill="#c68d44"/>
+<path d="M0 -48C14 -46 20 -34 36 -30C48 -22 46 6 38 24C28 44 8 46 -10 44C-32 40 -46 22 -44 0C-42 -22 -26 -30 -14 -36C-8 -42 -6 -48 0 -48Z" fill="#e8bb70"/>
+<ellipse cx="-14" cy="-12" rx="14" ry="9" fill="#f3d390"/>
+<path d="M-26 6Q-8 -6 12 10" fill="none" stroke="#b97f3b" stroke-width="3" stroke-linecap="round"/>
+</g></defs>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(225 155) rotate(-15) scale(0.95)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(315 160) rotate(10) scale(0.95)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(150 200) rotate(-10) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(238 225) rotate(20) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(325 232) rotate(-5) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(400 215) rotate(15) scale(0.95)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(92 262) rotate(-20) scale(0.95)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(172 282) rotate(10) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(265 292) rotate(-10) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(352 302) rotate(15) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(425 270) rotate(5) scale(0.9)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(210 335) rotate(-15) scale(1)"/>
+<use href="#x-diabete-aliment-pois-chiches-c" transform="translate(300 338) rotate(25) scale(1)"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-signe-tremblements-a">
+  <title>Tremblements : une main qui tremble</title>
+  <style>
+    .x-diabete-signe-tremblements-h { transform-box: view-box; transform-origin: 180px 420px; animation: x-diabete-signe-tremblements-sk 5s linear infinite; }
+    .x-diabete-signe-tremblements-q { animation: x-diabete-signe-tremblements-fl 5s ease-in-out infinite; }
+    @keyframes x-diabete-signe-tremblements-sk { 0% { transform: rotate(0); } 2% { transform: rotate(-2.5deg); } 7% { transform: rotate(2.5deg); } 12% { transform: rotate(-2.5deg); } 17% { transform: rotate(2.5deg); } 22% { transform: rotate(-2.5deg); } 27% { transform: rotate(2.5deg); } 32% { transform: rotate(-2.5deg); } 37% { transform: rotate(2.5deg); } 42% { transform: rotate(-2.5deg); } 47% { transform: rotate(2.5deg); } 52% { transform: rotate(-2.5deg); } 57% { transform: rotate(2.5deg); } 66%, 100% { transform: rotate(0); } }
+    @keyframes x-diabete-signe-tremblements-fl { 0%, 66%, 100% { opacity: 1; } 10%, 30%, 50% { opacity: .35; } 20%, 40%, 60% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-signe-tremblements-a, .x-diabete-signe-tremblements-a * { animation: none !important; } }
+  </style>
+<g class="x-diabete-signe-tremblements-h"><g fill="#236682" stroke="#236682" stroke-width="6" stroke-linejoin="round"><path d="M128 388 L160 300 C157 255 160 215 188 200 L262 185 L360 215 L372 240 C372 280 360 300 335 325 C300 350 270 380 228 440 Z"/></g><g fill="none" stroke="#236682" stroke-linecap="round"><path d="M262 190 L292 92" stroke-width="31"/><path d="M300 205 L347 108" stroke-width="31"/><path d="M335 235 L378 150" stroke-width="31"/><path d="M355 270 L388 195" stroke-width="29"/><path d="M188 215 L200 135" stroke-width="27"/></g></g><g class="x-diabete-signe-tremblements-q" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round"><path d="M186 100 q-18 0 -28 12 t-10 22 t-4 20"/><path d="M136 276 q-14 12 -6 24 t-8 24 t-12 22"/><path d="M312 362 q-22 4 -28 20 t-10 20 t-4 16"/><path d="M400 243 q-10 20 -22 26 t-8 20 t-12 14"/></g>
+</svg>

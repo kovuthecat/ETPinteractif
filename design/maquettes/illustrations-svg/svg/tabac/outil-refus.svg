@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-refus-a">
+  <title>Refuser poliment une cigarette, un verre à la main</title>
+  <style>
+    .x-tabac-outil-refus-main { transform-box: fill-box; transform-origin: 50% 100%; animation: x-tabac-outil-refus-non 5s ease-in-out infinite; }
+    @keyframes x-tabac-outil-refus-non {
+      0%, 55%, 100% { transform: rotate(0deg); }
+      62% { transform: rotate(-9deg); }
+      72% { transform: rotate(8deg); }
+      82% { transform: rotate(-7deg); }
+      92% { transform: rotate(0deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-refus-a, .x-tabac-outil-refus-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- plante -->
+    <path d="M70 410Q66 350 52 290M66 380Q40 372 30 350Q54 350 66 380M64 348Q40 336 38 312Q60 320 64 348M62 322Q64 300 80 290Q84 310 62 322M68 366Q90 350 92 332Q74 338 68 366" fill="#bcc59a" stroke-width="3"/>
+    <!-- tabourets -->
+    <path d="M136 395V418M222 392V418M316 395V418M446 392V418" stroke-width="4"/>
+    <path d="M300 372Q330 360 366 372" stroke="none"/>
+    <!-- homme -->
+    <path d="M100 300L92 346L196 336L192 290Z" fill="#bcc59a" stroke="none"/>
+    <path d="M118 346Q150 372 240 356Q244 332 226 330L118 338Z" fill="#f3dfb8"/>
+    <path d="M176 344L180 394H212V344" fill="#f3dfb8" stroke="none"/>
+    <path d="M70 326Q62 280 100 232Q112 202 140 196L178 204Q200 214 196 262L204 330Q150 336 70 326Z" fill="#bcc59a"/>
+    <path d="M148 236L136 252L96 270" stroke="none"/>
+    <path d="M100 258L132 322Q160 300 194 266" stroke-width="30"/>
+    <path d="M100 258L132 322Q160 300 194 266" stroke="#bcc59a" stroke-width="22"/>
+    <path d="M194 266L226 250" stroke-width="22"/>
+    <path d="M194 266L226 250" stroke="#bcc59a" stroke-width="15"/>
+    <path d="M130 188L118 196Q116 182 128 160Q120 124 150 104Q190 94 182 142L186 154L188 168Q172 164 168 184Q150 200 130 188Z" fill="#f3dfb8" stroke="none"/>
+    <circle cx="152" cy="156" r="34" fill="#f6dccb"/>
+    <path d="M118 150Q112 118 150 112Q182 106 186 134Q176 124 150 130Q130 134 118 150Z" fill="#f3dfb8"/>
+    <path d="M186 146L192 158L184 164Z" fill="#f6dccb"/>
+    <rect x="224" y="204" width="28" height="52" rx="4" fill="#acb2b7" transform="rotate(14 238 230)"/>
+    <path d="M236 200L240 188M246 202L250 192" stroke="#ecb69f" stroke-width="6"/>
+    <circle cx="230" cy="250" r="9" fill="#f6dccb"/>
+    <!-- femme -->
+    <path d="M298 410Q304 360 332 350L456 340Q462 380 444 412Z" fill="#fbf4ea"/>
+    <path d="M296 270Q300 232 352 212L420 212Q470 226 472 290L468 336Q420 330 396 334L374 304Z" fill="#bcd5e6"/>
+    <path d="M396 330Q420 334 456 336" stroke-width="3"/>
+    <path d="M380 150Q372 110 416 110Q452 112 446 160Q448 190 424 210L408 216Q392 190 380 150Z" fill="#f6dccb"/>
+    <path d="M360 160Q352 112 396 104Q420 100 444 120Q432 140 420 148Q398 132 380 150Q372 170 380 178Q362 180 360 160Z" fill="#e4dccc"/>
+    <circle cx="432" cy="106" r="17" fill="#e4dccc"/>
+    <!-- verre -->
+    <path d="M376 260H410L406 314H382Z" fill="#fbf4ea"/>
+    <path d="M378 274H408L406 312H382Z" fill="#e6e1b0" stroke-width="3"/>
+    <circle cx="398" cy="276" r="8" fill="#f8cf68" stroke-width="3"/>
+    <path d="M440 296L412 308" stroke-width="22"/>
+    <path d="M440 296L412 308" stroke="#bcd5e6" stroke-width="15"/>
+    <circle cx="408" cy="300" r="10" fill="#f6dccb"/>
+    <!-- main stop -->
+    <path d="M330 288L360 224" stroke-width="30"/>
+    <path d="M330 288L360 224" stroke="#bcd5e6" stroke-width="22"/>
+    <g class="x-tabac-outil-refus-main">
+      <path d="M296 222L290 194Q290 188 296 190L304 212L304 190Q304 184 310 186L314 214L316 190Q316 184 322 186L322 218L326 200Q328 196 332 198L332 232Q334 252 320 258Q304 254 298 240Z" fill="#f6dccb"/>
+    </g>
+  </g>
+</svg>

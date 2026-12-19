@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-jardinage-a">
+<title>Jardinage : arroser à genoux</title>
+<style>
+.x-diabete-activite-jardinage-c{transform-box:view-box;animation:x-diabete-activite-jardinage-c 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-jardinage-c{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-5deg)}70%{transform:rotate(0deg)}}
+.x-diabete-activite-jardinage-dr{transform-box:fill-box;animation:x-diabete-activite-jardinage-dr 3s linear 0s infinite}
+@keyframes x-diabete-activite-jardinage-dr{0%{opacity:0;transform:translate(0px,-8px)}20%{opacity:1;transform:translate(0px,0px)}70%{opacity:1;transform:translate(0px,10px)}100%{opacity:0;transform:translate(0px,14px)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-jardinage-a,.x-diabete-activite-jardinage-a *{animation:none !important}}
+</style>
+<ellipse cx="250" cy="388" rx="190" ry="9" fill="#e7e0d7"/>
+<path d="M168 284 L170 352 L98 354" fill="none" stroke="#347a9f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198 190 L170 282" fill="none" stroke="#236682" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 284 L214 288 L210 360" fill="none" stroke="#236682" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="214" cy="136" r="31" fill="#236682"/>
+<path d="M214 198 L250 232" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-jardinage-c" style="transform-origin:250px 238px">
+<path d="M238 246L244 298L292 298L298 252Z" fill="#63a8cf"/><path d="M296 270 L326 270" fill="none" stroke="#63a8cf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 254C232 232 268 222 276 244" fill="none" stroke="#63a8cf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle class="x-diabete-activite-jardinage-dr" style="animation-delay:0s" cx="336" cy="286" r="4.5" fill="#7ec9ed"/><circle class="x-diabete-activite-jardinage-dr" style="animation-delay:-0.9s" cx="341" cy="302" r="4.5" fill="#7ec9ed"/><circle class="x-diabete-activite-jardinage-dr" style="animation-delay:-1.8s" cx="346" cy="320" r="4.5" fill="#7ec9ed"/><circle class="x-diabete-activite-jardinage-dr" style="animation-delay:-2.7s" cx="350" cy="338" r="3.5" fill="#7ec9ed"/>
+<path d="M344 376C350 360 368 352 386 352C408 352 424 362 428 376Z" fill="#e8721c"/>
+<path d="M386 354 L386 300" fill="none" stroke="#5d8f5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 336C370 340 356 332 354 316C372 314 384 322 386 336Z" fill="#5d8f5e"/>
+<path d="M386 322C400 310 414 308 430 312C424 330 402 336 386 322Z" fill="#5d8f5e"/>
+<path d="M386 300C372 286 378 270 396 262C404 280 400 294 386 300Z" fill="#5d8f5e"/>
+</svg>

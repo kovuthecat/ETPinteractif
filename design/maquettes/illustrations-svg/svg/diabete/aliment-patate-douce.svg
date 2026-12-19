@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Patate douce entière et coupée</title>
+<path d="M40 365C55 300 110 215 190 140C280 80 400 70 440 100C455 120 430 160 400 200C360 280 300 340 230 358C160 375 80 380 40 365Z" fill="#9f4c38"/>
+<path d="M42 355C60 295 115 212 195 142C280 86 395 76 436 102C440 115 420 150 392 190C352 268 295 328 228 346C160 362 85 366 42 355Z" fill="#bc6045"/>
+<path d="M120 190C170 135 250 100 330 92C290 110 220 150 160 230Z" fill="#cb765a"/>
+<path d="M130 250l14 -8M200 190l10 -12M260 135l12 -8M170 300l14 -6M300 110l12 6M90 330l10 -8M225 255l8 -10" fill="none" stroke="#8e4231" stroke-width="5" stroke-linecap="round"/>
+<circle cx="438" cy="106" r="9" fill="#9f4c38"/>
+<path d="M198 362C188 292 260 215 360 205C430 200 470 235 478 270C470 330 410 410 320 425C250 430 205 410 198 362Z" fill="#a65240"/>
+<ellipse cx="296" cy="314" rx="102" ry="108" transform="rotate(12 296 314)" fill="#f7a640"/>
+<ellipse cx="292" cy="310" rx="80" ry="86" transform="rotate(12 292 310)" fill="#f9b95e"/>
+<path d="M250 260l22 20M300 230l6 30M340 290l-26 12M255 345l24 -10M310 370l10 -26M350 340l-12 -2" fill="none" stroke="#ec8d2f" stroke-width="4" stroke-linecap="round"/>
+</svg>

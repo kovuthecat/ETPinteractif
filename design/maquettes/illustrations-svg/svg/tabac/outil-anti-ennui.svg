@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Liste d'activités anti-ennui affichée sur le frigo</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 445V112Q62 48 126 48H384Q448 48 448 112V440Z" fill="#fbf4ea"/>
+    <path d="M62 445V112Q62 48 126 48H132Q90 52 88 112V440Z" fill="#e7e0d7"/>
+    <path d="M76 440H448V500H76Z" fill="#fbf4ea"/>
+    <rect x="98" y="195" width="24" height="225" rx="11" fill="#bcc59a"/>
+    <polygon points="156,98 388,84 400,376 172,384" fill="#e7e0d7" stroke="none"/>
+    <polygon points="150,90 380,78 392,368 166,374" fill="#ffffff"/>
+    <circle cx="270" cy="80" r="16" fill="#bcc59a"/>
+    <circle cx="203" cy="134" r="28" fill="#cfe3ee"/>
+    <circle cx="208" cy="196" r="28" fill="#e6e8c8"/>
+    <circle cx="210" cy="260" r="28" fill="#cfe3ee"/>
+    <circle cx="213" cy="324" r="28" fill="#e6e8c8"/>
+    <path d="M246 135H350M250 198H354M252 260H358M256 324H358" stroke-width="3"/>
+    <!-- téléphone -->
+    <rect x="193" y="116" width="20" height="36" rx="4" fill="#ffffff"/>
+    <path d="M200 146H206" stroke-width="3"/>
+    <!-- plante -->
+    <path d="M196 206H220L216 220H200Z" fill="#e1b75c"/>
+    <path d="M208 206V186M208 192Q196 190 195 180Q206 180 208 192M208 190Q220 188 221 178Q210 178 208 190" fill="#afd7af"/>
+    <path d="M224 186L232 178L238 184L230 192Z" fill="#7ec9ed" stroke-width="3"/>
+    <!-- casque -->
+    <path d="M192 264A18 18 0 0 1 228 264" stroke-width="5"/>
+    <rect x="188" y="260" width="9" height="16" rx="4" fill="#4c575f"/>
+    <rect x="223" y="260" width="9" height="16" rx="4" fill="#4c575f"/>
+    <path d="M208 270V282M208 270L216 268" stroke-width="3"/>
+    <!-- étirement -->
+    <circle cx="211" cy="304" r="4" fill="#4c575f"/>
+    <path d="M211 312V332M211 332L204 346M211 332L220 346M211 318L198 328M211 318L224 312" stroke-width="3"/>
+    <path d="M362 296Q374 304 370 340M370 312L382 306M369 324L381 322M368 335L378 340" stroke-width="3"/>
+    <circle cx="346" cy="394" r="10" fill="#bcd5e6"/>
+    <path d="M398 410L382 396Q374 384 386 380Q394 380 398 388Q404 380 412 384Q420 392 410 402Z" fill="#e1b75c"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
+  <title>Patch nicotinique</title>
+  <rect width="256" height="256" fill="#fbf4ea"/>
+  <rect x="34" y="36" width="192" height="192" rx="40" fill="#e7e0d7"/>
+  <rect x="30" y="30" width="196" height="196" rx="40" fill="#f3d3b4" stroke="#4c575f" stroke-width="3"/>
+  <rect x="52" y="52" width="152" height="152" rx="26" fill="#ecb69f"/>
+  <rect x="52" y="52" width="152" height="152" rx="26" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <path d="M70 90 Q74 70 96 66" fill="none" stroke="#fbf4ea" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-bricolage-a">
+<title>Bricolage : perçage à genoux</title>
+<style>
+.x-diabete-activite-bricolage-d{transform-box:fill-box;animation:x-diabete-activite-bricolage-d 4s linear 0s infinite}
+@keyframes x-diabete-activite-bricolage-d{0%{transform:translate(0px,0px)}4%{transform:translate(2px,0px)}8%{transform:translate(-1px,0px)}12%{transform:translate(2px,0px)}16%{transform:translate(-1px,0px)}20%{transform:translate(2px,0px)}24%,100%{transform:translate(0px,0px)}}
+.x-diabete-activite-bricolage-e{transform-box:fill-box;animation:x-diabete-activite-bricolage-e 4s linear 0s infinite}
+@keyframes x-diabete-activite-bricolage-e{0%,24%,100%{opacity:1}6%{opacity:.2}12%{opacity:1}18%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-bricolage-a,.x-diabete-activite-bricolage-a *{animation:none !important}}
+</style>
+<ellipse cx="232" cy="384" rx="150" ry="9" fill="#e7e0d7"/>
+<path d="M385 138 L385 376" fill="none" stroke="#236682" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 164 L404 376" fill="none" stroke="#e8721c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 290 L192 354 L126 358" fill="none" stroke="#347a9f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216 190 L190 284" fill="none" stroke="#236682" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 288 L262 288 L262 360" fill="none" stroke="#236682" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="238" cy="136" r="30" fill="#236682"/>
+<path d="M222 196 L256 226 L292 226" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-bricolage-d" style="transform-box:fill-box;transform-origin:center">
+<rect x="286" y="198" width="50" height="38" rx="10" fill="#63a8cf"/>
+<rect x="298" y="230" width="22" height="42" rx="6" fill="#63a8cf"/>
+<rect x="296" y="264" width="26" height="8" rx="3" fill="#e8721c"/>
+<rect x="336" y="204" width="16" height="26" rx="4" fill="#e8721c"/>
+</g>
+<g class="x-diabete-activite-bricolage-e" style="transform-box:fill-box;transform-origin:center">
+<path d="M356 217 L380 217" fill="none" stroke="#e8721c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/>
+</g>
+</svg>

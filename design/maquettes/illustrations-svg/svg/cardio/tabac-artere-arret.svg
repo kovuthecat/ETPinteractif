@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-tabac-artere-arret-a">
+<title>Artère après l’arrêt du tabac : le sang circule librement</title>
+<style>
+.x-cardio-tabac-artere-arret-f{transform-box:fill-box;animation:x-cardio-tabac-artere-arret-f 5s linear 0s infinite}
+@keyframes x-cardio-tabac-artere-arret-f{0%{opacity:0;transform:translate(-26px,0px)}20%,80%{opacity:1;transform:translate(0px,0px)}100%{opacity:0;transform:translate(26px,0px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-tabac-artere-arret-a,.x-cardio-tabac-artere-arret-a *{animation:none !important}}
+</style>
+<defs><g id="x-cardio-tabac-artere-arret-r"><ellipse rx="13" ry="9" fill="#d9625a" stroke="#8e3f38" stroke-width="2"/><ellipse rx="5" ry="3" fill="#b94739"/></g></defs>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="158"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#e9a08f" stroke-width="152"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="124"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#f6d2c4" stroke-width="118"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="98"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#ec9c8b" stroke-width="92"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#4c575f" stroke-width="86"/>
+<path d="M85 370C190 335 320 235 512 135" fill="none" stroke="#c8655a" stroke-width="80"/>
+<ellipse cx="85" cy="370" rx="22" ry="76" fill="#e9a08f" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="59" fill="#f6d2c4" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="46" fill="#ec9c8b" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+<ellipse cx="85" cy="370" rx="22" ry="40" fill="#c8655a" stroke="#4c575f" stroke-width="3" transform="rotate(-18 85 370)"/>
+
+<path d="M199 363 L209 358 L218 352 L227 347 L237 342 L247 336 L256 330 L266 324 L276 318 L286 312 L297 306 L307 300 L318 294 L328 287 L339 281 L339 281 L327 285 L315 289 L304 294 L292 299 L281 304 L271 309 L261 315 L251 321 L242 327 L233 334 L224 341 L216 348 L208 356 L199 363Z" fill="#f6e0a8" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(110 341) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-0.0s"/></g>
+<g transform="translate(132 373) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-0.45s"/></g>
+<g transform="translate(141 322) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-0.9s"/></g>
+<g transform="translate(160 342) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-1.35s"/></g>
+<g transform="translate(177 303) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-1.8s"/></g>
+<g transform="translate(211 303) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-2.25s"/></g>
+<g transform="translate(237 266) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-2.7s"/></g>
+<g transform="translate(282 256) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-3.15s"/></g>
+<g transform="translate(315 219) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-3.6s"/></g>
+<g transform="translate(356 204) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-4.05s"/></g>
+<g transform="translate(403 193) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-4.5s"/></g>
+<g transform="translate(446 146) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-4.95s"/></g>
+<g transform="translate(451 181) rotate(-26)"><use href="#x-cardio-tabac-artere-arret-r" class="x-cardio-tabac-artere-arret-f" style="animation-delay:-5.4s"/></g>
+
+<path d="M165 187A78 78 0 1 1 204 84" fill="none" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127 158C98 138 84 118 84 100C84 86 94 80 104 80C114 80 123 86 127 94C131 86 140 80 150 80C160 80 170 86 170 100C170 118 156 138 127 158Z" fill="#f7ece0" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 112H112L120 96L131 130L139 106H172" fill="none" stroke="#c85d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 172C176 150 190 122 224 112C230 142 214 168 186 172Z" fill="#b9cfa6" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 174L218 124" fill="none" stroke="#5d8f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

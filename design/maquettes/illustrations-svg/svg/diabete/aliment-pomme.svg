@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pomme rouge avec sa feuille</title>
+<path d="M98 250C95 170 150 128 215 138C235 142 245 150 255 150C265 150 280 140 300 138C365 130 415 175 413 250C412 340 360 430 300 430C280 430 270 425 255 428C240 425 230 430 210 430C150 428 100 340 98 250Z" fill="#dd5a3c"/>
+<path d="M375 180C405 220 412 300 385 360C360 410 320 425 295 428C340 405 380 330 375 180Z" fill="#c64a30"/>
+<ellipse cx="150" cy="195" rx="12" ry="28" transform="rotate(25 150 195)" fill="#ef7f66"/>
+<path d="M222 155Q255 175 290 155" fill="none" stroke="#a8372a" stroke-width="4" stroke-linecap="round"/>
+<path d="M245 150C240 125 230 105 225 95L235 90C248 105 258 130 262 152Z" fill="#8a5a2e"/>
+<path d="M262 130C275 90 330 60 385 66C375 110 320 135 262 130Z" fill="#86a85a"/>
+<path d="M270 126Q320 95 372 72" fill="none" stroke="#5d7e3a" stroke-width="3" stroke-linecap="round"/>
+</svg>

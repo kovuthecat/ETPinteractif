@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Marcher d'un bon pas dix minutes</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- décor -->
+    <path d="M82 148H134A12 12 0 0 0 134 130Q126 122 112 124Q102 118 92 126Q80 128 82 148Z" fill="#fbf4ea" stroke="#acb2b7" stroke-width="3"/>
+    <path d="M32 316V290H52M100 316V246H124V298H146V300M122 246V268" stroke="#e1b75c" stroke-width="3"/>
+    <ellipse cx="74" cy="248" rx="26" ry="44" fill="#bcc59a"/>
+    <path d="M74 292V332M74 300L62 284M74 288L88 272"/>
+    <path d="M30 358Q40 338 60 342Q70 326 92 332Q108 338 112 352Z" fill="#bcc59a"/>
+    <path d="M18 366Q110 330 196 352Q290 372 362 300" fill="none"/>
+    <path d="M70 380Q150 394 250 372Q330 354 362 330" stroke="#acb2b7" stroke-width="3" stroke-dasharray="9 9"/>
+    <!-- horloge -->
+    <circle cx="358" cy="162" r="44" fill="#fffaf2"/>
+    <path d="M358 162V126A36 36 0 0 1 394 162Z" fill="#acb2b7" stroke="none"/>
+    <path d="M358 162V132M358 162H388" stroke-width="3"/>
+    <path d="M358 122V127M358 197V202M318 162H323M393 162H398" stroke-width="3"/>
+    <path d="M268 154H302M268 166H298M268 178H298" stroke="#bcc59a" stroke-width="3"/>
+    <!-- escalier -->
+    <path d="M318 374V356H342V336H366V316H390V296H414V276H438V256H488V374Z" fill="#f3dfb8"/>
+    <path d="M368 258L470 206M424 228V286"/>
+    <path d="M416 376Q420 358 440 358Q448 340 470 356Q484 356 480 376Z" fill="#bcc59a"/>
+    <path d="M448 356V316M448 336Q432 330 434 312Q448 314 448 336M448 328Q466 322 468 300Q452 304 448 328" fill="#bcc59a"/>
+    <!-- marcheur -->
+    <path d="M206 252L164 328" stroke-width="27"/>
+    <path d="M206 252L164 328" stroke="#f3dfb8" stroke-width="19"/>
+    <path d="M182 220L168 244" stroke-width="16"/>
+    <path d="M182 220L168 244" stroke="#bcc59a" stroke-width="9"/>
+    <ellipse cx="158" cy="338" rx="13" ry="7" fill="#9fb4c4" transform="rotate(30 158 338)"/>
+    <path d="M214 196L232 196L230 250L192 252L200 210Z" fill="#bcc59a"/>
+    <path d="M214 252Q234 295 264 334" stroke-width="27"/>
+    <path d="M214 252Q234 295 264 334" stroke="#f3dfb8" stroke-width="19"/>
+    <ellipse cx="268" cy="338" rx="14" ry="7" fill="#9fb4c4" transform="rotate(-12 268 338)"/>
+    <path d="M228 214L266 220" stroke-width="16"/>
+    <path d="M228 214L266 220" stroke="#bcc59a" stroke-width="9"/>
+    <circle cx="268" cy="219" r="6" fill="#ecb69f"/>
+    <circle cx="166" cy="246" r="6" fill="#ecb69f"/>
+    <circle cx="222" cy="172" r="15" fill="#ecb69f"/>
+  </g>
+</svg>

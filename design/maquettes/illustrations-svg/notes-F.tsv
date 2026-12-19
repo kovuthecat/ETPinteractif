@@ -1,0 +1,32 @@
+diabete/activite-marche	anime	Marche : jambes et bras se balancent en alternance, puis pause. Silhouette redessinée en aplats.
+diabete/activite-centre	anime	Cadre identique à l’original (cercle r132 centré 256,246, 8 rayons) ; seul le marcheur bouge, légèrement. Relecture : marcheur décalé de quelques px sur l'original, à vérifier dans l'app.
+diabete/activite-rayon-sucre	fixe	Goutte, courbe qui descend et cible en pointillés : même composition que l’original.
+diabete/activite-rayon-coeur	anime	Cœur et tracé de pouls qui battent (deux battements par cycle) : l’effort entraîne le cœur et les vaisseaux.
+diabete/activite-rayon-tete	anime	Le lotus « respire » lentement (calme, bien-être) ; profil et points orange conservés.
+diabete/activite-rayon-autonomie	anime	Léger balancement de la posture en arbre : l’équilibre, base de l’autonomie.
+diabete/activite-bricolage	anime	La perceuse vibre en rafales (geste de perçage), puis pause. Gabarit de personnage commun.
+diabete/activite-chaise	anime	Le buste se penche puis se redresse en s’appuyant sur la chaise : le geste du lever de chaise.
+diabete/activite-chien	anime	Marche à deux : jambes de la personne et du chien en alternance, queue qui frétille. Laisse orange conservée.
+diabete/activite-courses	anime	Marche chargée : jambes en alternance, sacs qui se balancent aux mains. Sacs bleu et orange comme l’original.
+diabete/activite-danse	anime	Corps qui se balance et bras levé qui ondule au rythme de la danse, puis pause.
+diabete/activite-escaliers	anime	La jambe avant se lève vers la marche et le corps monte d’un cran, puis pause.
+diabete/activite-jardinage	anime	L’arrosoir s’incline et l’eau tombe goutte à goutte sur la pousse : mouvement du geste. Plante en vert naturel.
+diabete/activite-menage	anime	Le balai va et vient au bout du bras, la poussière scintille : geste de balayage. Le bras reste fixe, le balai pivote.
+diabete/activite-petitsenfants	anime	Le ballon rebondit entre l’adulte et l’enfant ; jambes de l’adulte en léger balancement. Deux personnages, même gabarit.
+diabete/activite-sol	anime	Le buste se redresse en poussant sur le genou, la flèche monte : geste de se relever. Cadrage proche de l’original, pose simplifiée.
+diabete/activite-velo	anime	Roues à rayons qui tournent et jambe qui pédale (boucle continue, sans pause : mouvement périodique).
+diabete/activite-voiture	anime	L’éponge frotte le pare-brise en va-et-vient, bulles incluses. Voiture vue de face, seau en bas.
+cardio/infarctus-atypique-dos	anime	Silhouette de dos, zone de douleur entre les omoplates qui pulse. Dégradé radial de l’original remplacé par 4 disques translucides.
+cardio/infarctus-atypique-ventre	anime	Buste de face, zone de douleur au ventre qui pulse. Pas de douleur de poitrine montrée, comme l’original.
+cardio/infarctus-atypique-fatigue	anime	Homme assis, tête appuyée dans la main : la tête s’affaisse très lentement, comme un épuisement. Chaise et cercle gris repris.
+cardio/infarctus-atypique-nausees	anime	Main sur la bouche, cercle vert sur l’estomac : les vagues ondulent (nausée). Visage simplifié.
+cardio/infarctus-douleur	anime	Mains croisées sur la poitrine, cœur qui se serre en battant, rayons de douleur qui clignotent. Oreilles et mains simplifiées.
+cardio/infarctus-irradiation	anime	La douleur part de la poitrine, gagne mâchoire/cou puis le bras (fondu séquentiel). Bras choisi : celui du côté droit du dessin, comme l’original.
+cardio/infarctus-sueurs	anime	Les gouttes perlent puis glissent, décalées : sueurs froides. Visage et col simplifiés, 6 gouttes comme l’original.
+cardio/automesure-brassard	anime	Le brassard gonfle (gonflement puis pause) pendant la mesure ; bras à hauteur du cœur (pointillés rouges). Appareil simplifié.
+cardio/tabac-artere-arret	anime	Artère coupée, plaque fine, globules qui circulent librement ; badge cœur + feuille en haut à gauche. Les globules défilent (flux libre).
+cardio/tabac-artere-fumeur	anime	Plaque jaune, caillot rouge, cigarette : la fumée monte, le flux ne passe presque plus (peu de globules). Texture simplifiée en disques.
+cardio/vite-bras	anime	Un bras levé, l’autre tente de se lever puis retombe (flèche en pointillés). Gabarit simplifié, vêtements en aplats.
+cardio/vite-parole	anime	Sons qui sortent brouillés (ligne qui ondule, points qui s’agitent) : trouble de la parole. Zone cérébrale en gris repris de l’original.
+cardio/vite-urgence	anime	Le téléphone sonne : il vibre, les ondes et rayons clignotent. Texte « 15 » conservé (présent dans l’original). Main simplifiée.
+cardio/vite-visage	anime	Un côté du visage (sourcil, œil, bouche) s’affaisse depuis la position normale, puis pause ; ligne médiane en pointillés comme l’original.

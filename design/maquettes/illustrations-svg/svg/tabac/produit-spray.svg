@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
+  <title>Spray buccal nicotinique</title>
+  <rect width="256" height="256" fill="#fbf4ea"/>
+  <path d="M104 40 Q104 28 116 28 L136 28 L136 44 L122 44 L122 62 L104 62 Z" fill="#f3dfb8" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="112" y="60" width="32" height="28" rx="4" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+  <rect x="104" y="88" width="48" height="26" rx="6" fill="#afd7af" stroke="#4c575f" stroke-width="3"/>
+  <path d="M110 114 L146 114 Q156 120 156 140 L156 218 Q156 230 144 230 L112 230 Q100 230 100 218 L100 140 Q100 120 110 114 Z" fill="#f8ebd0" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="100" y="148" width="56" height="52" fill="#afd7af"/>
+  <path d="M128 190 Q128 172 144 166 Q140 184 128 190 Z M128 190 L128 176" fill="#5d8f5e" stroke="#5d8f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 122 L110 224" stroke="#fbf4ea" stroke-width="4" stroke-linecap="round"/>
+</svg>

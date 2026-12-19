@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-outil-vague-4d-a">
+  <title>Les 4 D en séquence, pendant que la vague monte puis retombe</title>
+  <style>
+    .x-tabac-outil-vague-4d-d { transform-box: fill-box; transform-origin: 50% 50%; animation: x-tabac-outil-vague-4d-tour 8s ease-in-out infinite; }
+    .x-tabac-outil-vague-4d-d2 { animation-delay: 2s; }
+    .x-tabac-outil-vague-4d-d3 { animation-delay: 4s; }
+    .x-tabac-outil-vague-4d-d4 { animation-delay: 6s; }
+    .x-tabac-outil-vague-4d-vague { transform-box: fill-box; transform-origin: 50% 100%; animation: x-tabac-outil-vague-4d-monte 8s ease-in-out infinite; }
+    @keyframes x-tabac-outil-vague-4d-tour {
+      0%, 22%, 100% { transform: scale(1); }
+      10% { transform: scale(1.12); }
+    }
+    @keyframes x-tabac-outil-vague-4d-monte {
+      0%, 100% { transform: scaleY(1); }
+      12% { transform: scaleY(0.55); }
+      50% { transform: scaleY(1.12); }
+      80% { transform: scaleY(0.7); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-outil-vague-4d-a, .x-tabac-outil-vague-4d-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- les 4 D -->
+    <g class="x-tabac-outil-vague-4d-d">
+      <circle cx="93" cy="136" r="48" fill="#fbf4ea"/>
+      <path d="M76 107H110M76 165H110" stroke-width="5"/>
+      <path d="M80 110Q80 128 93 136Q106 128 106 110Z" fill="#f3dfb8" stroke-width="3"/>
+      <path d="M80 162Q80 150 93 144Q106 150 106 162Z" fill="#e1b75c" stroke-width="3"/>
+    </g>
+    <g class="x-tabac-outil-vague-4d-d x-tabac-outil-vague-4d-d2">
+      <circle cx="203" cy="136" r="48" fill="#fbf4ea"/>
+      <path d="M203 168V140Q203 128 192 120L178 112M203 140Q203 126 216 118L232 108" stroke="#8fae8a" stroke-width="8"/>
+      <path d="M170 124L176 108L192 112M222 106L236 104L232 120" stroke="#4c575f" stroke-width="3.5"/>
+    </g>
+    <g class="x-tabac-outil-vague-4d-d x-tabac-outil-vague-4d-d3">
+      <circle cx="313" cy="136" r="48" fill="#fbf4ea"/>
+      <circle cx="313" cy="136" r="20" stroke-dasharray="2 5" stroke-width="3"/>
+      <path d="M288 128A28 28 0 0 1 332 112" stroke="#8fae8a" stroke-width="5"/>
+      <path d="M338 110L338 128L322 124" stroke="#8fae8a" stroke-width="3.5"/>
+      <path d="M338 144A28 28 0 0 1 294 160" stroke="#8fa8b6" stroke-width="5"/>
+      <path d="M288 162L288 144L304 148" stroke="#8fa8b6" stroke-width="3.5"/>
+    </g>
+    <g class="x-tabac-outil-vague-4d-d x-tabac-outil-vague-4d-d4">
+      <circle cx="423" cy="136" r="48" fill="#fbf4ea"/>
+      <path d="M402 108H444L440 162Q440 166 434 166H412Q406 166 406 162Z" fill="#fbf4ea"/>
+      <path d="M405 124Q423 130 442 124L439 162Q438 165 434 165H412Q408 165 407 161Z" fill="#cfdde7" stroke-width="3"/>
+    </g>
+    <!-- vague -->
+    <g class="x-tabac-outil-vague-4d-vague">
+      <path d="M30 346C100 346 150 316 190 270C220 236 258 216 296 226C316 214 332 222 330 246C346 262 372 328 420 350C446 356 470 356 484 360C430 366 380 376 300 380C220 384 120 396 60 392C100 376 160 372 180 366C130 366 70 372 30 346Z" fill="#cfd8dc" stroke="none"/>
+      <path d="M30 346C100 346 150 316 190 270C220 236 258 216 296 226C316 214 332 222 330 246"/>
+      <path d="M32 366C104 360 190 350 260 346C340 340 420 354 484 360"/>
+      <path d="M110 394C190 380 280 394 346 396"/>
+      <path d="M202 322Q206 276 238 256M240 340Q232 292 262 262M276 350Q268 308 292 278"/>
+      <path d="M308 244Q320 254 328 246Q338 262 326 266" stroke-width="3"/>
+      <circle cx="328" cy="244" r="3" fill="#4c575f" stroke="none"/>
+      <circle cx="340" cy="266" r="3" fill="#4c575f" stroke="none"/>
+      <circle cx="322" cy="276" r="3" fill="#4c575f" stroke="none"/>
+    </g>
+  </g>
+</svg>

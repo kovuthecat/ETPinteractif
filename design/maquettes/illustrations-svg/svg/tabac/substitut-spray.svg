@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 393" role="img" class="x-tabac-substitut-spray-a">
+  <title>Spray : viser l'intérieur de la joue, pas le fond de la gorge</title>
+  <style>
+.x-tabac-substitut-spray-a *{animation-duration:9s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.x-tabac-substitut-spray-k0{animation-name:x-tabac-substitut-spray-a0}
+.x-tabac-substitut-spray-k1{animation-name:x-tabac-substitut-spray-a1}
+.x-tabac-substitut-spray-k2{animation-name:x-tabac-substitut-spray-a2}
+.x-tabac-substitut-spray-k3{animation-name:x-tabac-substitut-spray-a3}
+.x-tabac-substitut-spray-k4{animation-name:x-tabac-substitut-spray-a4}
+.x-tabac-substitut-spray-k5{animation-name:x-tabac-substitut-spray-a5}
+.x-tabac-substitut-spray-k6{animation-name:x-tabac-substitut-spray-a6}
+.x-tabac-substitut-spray-k7{animation-name:x-tabac-substitut-spray-a7}
+.x-tabac-substitut-spray-k8{animation-name:x-tabac-substitut-spray-a8}
+.x-tabac-substitut-spray-k9{animation-name:x-tabac-substitut-spray-a9}
+.x-tabac-substitut-spray-ka{animation-name:x-tabac-substitut-spray-aa}
+.x-tabac-substitut-spray-kb{animation-name:x-tabac-substitut-spray-ab}
+.x-tabac-substitut-spray-kc{animation-name:x-tabac-substitut-spray-ac}
+.x-tabac-substitut-spray-m1{animation-name:x-tabac-substitut-spray-am1;transform-origin:0 0}
+.x-tabac-substitut-spray-m2{animation-name:x-tabac-substitut-spray-am2;transform-origin:0 0}
+@keyframes x-tabac-substitut-spray-a0{0%{opacity:0}5%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-spray-a1{0%,8%,14%{transform:none}10.5%{transform:translateY(6px)}}
+@keyframes x-tabac-substitut-spray-a2{0%,8%{opacity:0}10.5%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-spray-a3{0%,14%{opacity:0;transform:translateX(-12px)}19%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-a4{0%,19%{opacity:0}26%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-spray-a5{0%,24%{opacity:0;transform:translate(-30px,10px)}32%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-a6{0%,33%,38%,46%,100%{transform:none}35.5%,42.5%{transform:translateY(6px)}}
+@keyframes x-tabac-substitut-spray-a7{0%,40%{opacity:0}45%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-spray-a8{0%,46%{opacity:0;transform:scale(.5)}51%{opacity:1;transform:scale(1.12)}54%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-a9{0%,54%{opacity:0}62%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes x-tabac-substitut-spray-aa{0%,60%{opacity:0;transform:translate(-30px,0)}66%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-ab{0%,70%{opacity:0;transform:scale(.3)}76%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-ac{0%,78%{opacity:0;transform:scale(.5)}83%{opacity:1;transform:scale(1.12)}86%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-am1{0%,33%{opacity:0;transform:scale(.2)}37%{opacity:1;transform:none}42%{opacity:.3;transform:scale(.9)}45%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes x-tabac-substitut-spray-am2{0%,66%{opacity:0;transform:scale(.2)}71%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion: reduce){.x-tabac-substitut-spray-a,.x-tabac-substitut-spray-a *{animation:none !important}}
+  </style>
+  <defs>
+    <clipPath id="x-tabac-substitut-spray-c1"><circle cx="440" cy="195" r="135"/></clipPath>
+    <clipPath id="x-tabac-substitut-spray-c2"><circle cx="726" cy="195" r="124"/></clipPath>
+    <g id="x-tabac-substitut-spray-mo">
+      <ellipse rx="60" ry="50" fill="#f3c7cd" stroke="#4c575f" stroke-width="3.5"/>
+      <ellipse rx="46" ry="36" fill="#d98f80"/>
+      <path d="M-40 -20Q0 -44 40 -20V-12Q0 -28 -40 -12Z" fill="#fbf4ea" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cy="18" rx="34" ry="14" fill="#f3c7cd" stroke="#4c575f" stroke-width="2.5"/>
+    </g>
+    <g id="x-tabac-substitut-spray-fl">
+      <rect x="-4" y="-10" width="8" height="12" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+      <rect x="-8" y="34" width="16" height="16" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+      <rect x="-17" y="50" width="34" height="76" rx="6" fill="#8fb3c8" stroke="#4c575f" stroke-width="3"/>
+      <rect x="-12" y="58" width="5" height="56" rx="2" fill="#bcdcee"/>
+    </g>
+    <g id="x-tabac-substitut-spray-mi" fill="#7ec9ed">
+      <circle cx="0" cy="0" r="2.5"/><circle cx="12" cy="4" r="2.5"/><circle cx="20" cy="-4" r="2"/><circle cx="26" cy="9" r="2.5"/><circle cx="34" cy="2" r="2"/><circle cx="40" cy="12" r="2.5"/><circle cx="44" cy="-2" r="2"/><circle cx="8" cy="-6" r="2"/>
+    </g>
+  </defs>
+
+  <!-- à gauche : le flacon en main -->
+  <g class="x-tabac-substitut-spray-k0">
+    <path d="M50 320Q56 252 96 218Q130 192 168 206L170 272Q140 292 98 304Z" fill="#ecb69f" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="170" y="206" width="34" height="76" rx="6" fill="#8fb3c8" stroke="#4c575f" stroke-width="3.5"/>
+    <rect x="177" y="184" width="20" height="22" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+    <rect x="178" y="152" width="18" height="12" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+    <path d="M118 214H186M112 238H188M118 262H184" stroke="#4c575f" stroke-width="27" stroke-linecap="round"/>
+    <path d="M118 214H186M112 238H188M118 262H184" stroke="#ecb69f" stroke-width="21" stroke-linecap="round"/>
+    <rect class="x-tabac-substitut-spray-k1" x="176" y="162" width="22" height="22" rx="3" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+    <path d="M122 190L178 166" stroke="#4c575f" stroke-width="19" stroke-linecap="round"/>
+    <path d="M122 190L178 166" stroke="#ecb69f" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <path class="x-tabac-substitut-spray-k2" d="M214 158L226 152M216 170H230M214 182L226 188" stroke="#5d8f5e" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="x-tabac-substitut-spray-k3" d="M246 187H286M273 175L286 187L273 199" fill="none" stroke="#5d8f5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- bon geste : viser la joue -->
+  <g class="x-tabac-substitut-spray-k4">
+    <circle cx="440" cy="195" r="137" fill="#f6ecd9" stroke="#5d8f5e" stroke-width="4"/>
+    <g clip-path="url(#x-tabac-substitut-spray-c1)">
+      <path d="M470 92Q455 130 450 150L466 152M462 246Q474 282 524 292" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#x-tabac-substitut-spray-mo" transform="translate(512 195)"/>
+      <ellipse class="x-tabac-substitut-spray-k7" cx="480" cy="196" rx="16" ry="22" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-dasharray="4 5"/>
+      <g class="x-tabac-substitut-spray-k5">
+        <g transform="translate(436 178) rotate(65)">
+          <use href="#x-tabac-substitut-spray-fl"/>
+          <rect class="x-tabac-substitut-spray-k6" x="-10" y="20" width="20" height="14" rx="2" fill="#f3dfb8" stroke="#4c575f" stroke-width="3"/>
+          <path d="M-24 58H22M-24 80H24M-22 102H20" stroke="#4c575f" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-24 58H22M-24 80H24M-22 102H20" stroke="#ecb69f" stroke-width="16" stroke-linecap="round"/>
+          <ellipse cx="-30" cy="92" rx="30" ry="34" fill="#ecb69f" stroke="#4c575f" stroke-width="3.5"/>
+          <path d="M-30 46L-2 28" stroke="#4c575f" stroke-width="19" stroke-linecap="round"/>
+          <path d="M-30 46L-2 28" stroke="#ecb69f" stroke-width="13" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g transform="translate(446 176) rotate(28)"><use class="x-tabac-substitut-spray-m1" href="#x-tabac-substitut-spray-mi"/></g>
+    </g>
+  </g>
+  <g class="x-tabac-substitut-spray-k8">
+    <circle cx="440" cy="360" r="22" fill="#f6ecd9" stroke="#5d8f5e" stroke-width="4"/>
+    <path d="M430 360L438 368L452 352" fill="none" stroke="#5d8f5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- à éviter : viser la gorge -->
+  <g class="x-tabac-substitut-spray-k9">
+    <circle cx="726" cy="195" r="126" fill="#f6ecd9" stroke="#b94739" stroke-width="4"/>
+    <g clip-path="url(#x-tabac-substitut-spray-c2)">
+      <path d="M752 98Q742 135 740 150L752 152M750 248Q760 280 800 290" fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#x-tabac-substitut-spray-mo" transform="translate(796 192) scale(1.05)"/>
+      <circle cx="796" cy="190" r="15" fill="#a85a50"/>
+      <ellipse cx="782" cy="186" rx="7" ry="10" fill="#e29a8c"/><ellipse cx="810" cy="186" rx="7" ry="10" fill="#e29a8c"/>
+      <path d="M796 178V198" stroke="#e29a8c" stroke-width="7" stroke-linecap="round"/>
+      <g class="x-tabac-substitut-spray-ka">
+        <g transform="translate(742 190) rotate(90)">
+          <use href="#x-tabac-substitut-spray-fl"/>
+          <path d="M-24 58H22M-24 80H24M-22 102H20" stroke="#4c575f" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-24 58H22M-24 80H24M-22 102H20" stroke="#ecb69f" stroke-width="16" stroke-linecap="round"/>
+          <ellipse cx="-30" cy="92" rx="30" ry="34" fill="#ecb69f" stroke="#4c575f" stroke-width="3.5"/>
+        </g>
+      </g>
+      <g transform="translate(748 190)"><use class="x-tabac-substitut-spray-m2" href="#x-tabac-substitut-spray-mi"/></g>
+    </g>
+    <path class="x-tabac-substitut-spray-kb" d="M640 106L812 284" stroke="#b94739" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g class="x-tabac-substitut-spray-kc">
+    <circle cx="726" cy="360" r="22" fill="#f6ecd9" stroke="#b94739" stroke-width="4"/>
+    <path d="M711 345L741 375" stroke="#b94739" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

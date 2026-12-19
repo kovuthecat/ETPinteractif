@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Oignon entier et demi-oignon</title>
+<path id="x-diabete-aliment-oignon-b" d="M182 100C190 140 245 150 285 190C318 228 314 300 276 342C240 382 125 388 90 342C55 296 62 212 108 168C148 132 172 128 182 100Z" fill="#d48f3a"/>
+<use href="#x-diabete-aliment-oignon-b" transform="translate(-9 -4)" fill="#ebab55"/>
+<path d="M165 150C130 210 125 300 165 375M185 140C180 220 180 300 190 380M205 160C235 220 245 300 225 372" fill="none" stroke="#c98230" stroke-width="3" stroke-linecap="round"/>
+<path d="M178 106C176 85 182 70 190 60C196 72 206 74 222 80C210 86 204 96 208 118C196 112 186 110 178 106Z" fill="#c98336"/>
+<path d="M150 380l-8 8M165 383l-2 10M180 384l2 9M195 382l8 8" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+<path d="M236 330C230 270 280 225 350 218C400 212 446 220 452 290C456 352 405 414 332 414C270 414 240 380 236 330Z" fill="#e8a64f"/>
+<path d="M246 332C242 280 288 236 352 228C396 222 432 228 438 266C440 305 410 350 352 380C300 394 254 372 246 332Z" fill="#fff4d9"/>
+<path d="M262 326C262 290 300 255 350 248C390 244 415 252 418 272M285 320C288 295 315 275 350 270" fill="none" stroke="#e2c07a" stroke-width="3" stroke-linecap="round"/>
+<path d="M405 220C410 200 418 190 425 190C428 200 438 200 440 205C432 208 428 214 430 230Z" fill="#c98336"/>
+<circle cx="272" cy="380" r="8" fill="#a8743a"/>
+</svg>

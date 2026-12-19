@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Courgette et rondelle</title>
+<path d="M60 340C50 270 110 200 200 150C270 110 330 90 355 90C390 92 410 120 405 150C395 220 320 310 235 365C170 405 75 410 60 340Z" fill="#5c7d4d"/>
+<path d="M60 340C75 410 170 405 235 365C320 310 395 220 405 150C390 230 330 290 250 330C190 360 100 375 60 340Z" fill="#43603a"/>
+<path d="M80 330C85 270 150 210 230 165C280 135 330 112 365 100M95 345C140 300 230 250 310 190C350 160 385 130 398 118" fill="none" stroke="#8fae5e" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="80" cy="368" rx="14" ry="11" fill="#ecd9a2" transform="rotate(-40 80 368)"/>
+<path d="M355 90L372 58L398 66L424 76L436 100L412 140L405 150C410 120 390 92 355 90Z" fill="#96ad5f"/>
+<path d="M375 62L385 110M400 70L398 120M424 78L410 125" stroke="#6f8a40" stroke-width="4" stroke-linecap="round"/>
+<path d="M272 338V372C272 402 310 420 355 420C400 420 438 402 438 372V338Z" fill="#43603a"/>
+<ellipse cx="355" cy="332" rx="83" ry="65" fill="#fcf2d6" stroke="#8fae5e" stroke-width="7"/>
+<path d="M355 285h0M392 300h0M410 332h0M392 365h0M355 380h0M318 365h0M300 332h0M318 300h0" stroke="#e8cf8e" stroke-width="13" stroke-linecap="round"/>
+</svg>

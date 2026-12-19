@@ -1,0 +1,24 @@
+diabete/cell-closed	fixe	Cellule avec grande serrure fermée ; cadrage identique à l'original. Fixe : l'état fermé de base, sans animation.
+diabete/cell-open	anime	La porte de la serrure s'ouvre (charnière à gauche) puis le glucose hexagonal entre dans la cellule, pause, reprise. Base = porte ouverte, sucre dedans.
+diabete/cell-rusty	anime	La clé force et revient (la serrure rouillée résiste) avec des étincelles qui clignotent, puis pause. Base = clé posée droite.
+diabete/pancreas	fixe	Pancréas orange avec canal clair et deux vaisseaux bleus, viewBox 512x266 comme l'original ; lobulation de la surface simplifiée en contour lisse.
+diabete/key	fixe	Clé diagonale à anneau contenant la goutte rouge, panneton rouge ; même angle et cadrage que l'original. Fixe, le module l'anime déjà.
+diabete/sugar	fixe	Hexagone orange cerclé de bleu avec liseré clair, centré comme l'original. Fixe, le module le déplace.
+diabete/artere-saine	anime	Flux sanguin : des globules clairs glissent le long de la lumière (boucle continue). Parois et cadrage identiques ; base = globules figés. Relecture : paroi un peu plus épaisse et décalée de quelques px, à vérifier sous la plaque.
+diabete/plaque	fixe	Dépôt jaune bosselé aux bulles claires, liseré saumon et bord ombré. Posé comme l'original ; fixe (le module le fait grossir).
+diabete/silhouette	fixe	Corps gris clair, cœur, aorte, vaisseaux bleus/rouges, reins, cerveau ; cadrage et ancres de l'original gardés. Vaisseaux simplifiés.
+diabete/organe-nerfs	fixe	Neurone bleu à noyau rouge, gaine de myéline grise, nerf ramifié vers la main et le pied. Contours main/pied et dendrites simplifiés.
+diabete/organe-reins	fixe	Rein bleu avec artère rouge, veine bleue, uretère gris et néphron en filet clair. Réseau de vaisseaux et tubules simplifié.
+diabete/organe-yeux	fixe	Œil à iris bleu et petits vaisseaux rouges ramifiés (rétinopathie). Arborescence des vaisseaux simplifiée.
+diabete/pied-auto-examen	anime	Les 8 points à contrôler grossissent l'un après l'autre (gestes de l'auto-examen). Base = points fixes. Pieds en miroir : détail des orteils simplifié.
+diabete/signe-difficulte-a-se-concentrer	anime	Les pensées en pointillés dérivent et s'estompent, désordonnées, au-dessus de la tête de profil. Base = tracés posés comme l'original.
+diabete/signe-faim-soudaine	anime	L'estomac gargouille (petites pulsations) et les éclairs clignotent, puis pause. Base = estomac au repos, éclairs visibles.
+diabete/signe-irritabilite	anime	La tête tremble légèrement et les éclairs clignotent (colère qui monte), puis pause. Base = visage immobile, éclairs allumés.
+diabete/signe-palpitations	anime	Le cœur bat en s'accélérant (7 battements), puis repos ; le tracé de pouls bat avec lui. Base = cœur au repos.
+diabete/signe-sueurs	anime	Les gouttes se forment sur le front puis coulent et disparaissent, décalées l'une de l'autre. Base = trois gouttes à leur place d'origine.
+diabete/signe-tremblements	anime	La main tremble par à-coups (rotation vive autour du poignet) et les petites ondes clignotent, puis repos. Base = main immobile.
+diabete/signe-vision-trouble	anime	Les traînées floues glissent vers l'œil et un iris fantôme apparaît en double, puis tout se rétablit. Flou rendu par traits translucides, sans filtre.
+diabete/resucrage-comprimes	fixe	Tube bleu à étiquette claire et goutte rouge, deux comprimés au sol (même quantité que l'original). Fixe.
+diabete/resucrage-jus	fixe	Verre de jus devant un carton à l'orange (un verre, un carton, comme l'original). Fixe.
+diabete/resucrage-soda	fixe	Verre de soda à bulles à côté d'une canette (un verre, une canette, comme l'original). Fixe.
+diabete/resucrage-sucre	fixe	Trois morceaux de sucre bleus aux arêtes claires (trois, comme l'original) ; perspective et teintes simplifiées. Fixe.

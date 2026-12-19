@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-signe-sueurs-a">
+  <title>Sueurs : des gouttes qui perlent sur le front</title>
+  <style>
+    .x-diabete-signe-sueurs-d0, .x-diabete-signe-sueurs-d1, .x-diabete-signe-sueurs-d2 { fill: #fbf4ea; transform-box: fill-box; transform-origin: 50% 0%; animation: x-diabete-signe-sueurs-per 5s ease-in infinite; }
+    .x-diabete-signe-sueurs-d1 { animation-delay: -1.7s; } .x-diabete-signe-sueurs-d2 { animation-delay: -3.4s; }
+    @keyframes x-diabete-signe-sueurs-per { 0% { transform: scale(.2); opacity: 0; } 18% { transform: scale(1); opacity: 1; } 55% { transform: translateY(0) scale(1); opacity: 1; } 90% { transform: translateY(70px) scale(1); opacity: 0; } 100% { transform: translateY(70px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce){ .x-diabete-signe-sueurs-a, .x-diabete-signe-sueurs-a * { animation: none !important; } }
+  </style>
+<path d="M257 76 C310 70 340 98 356 105 C372 112 385 140 384 185 L383 242 C396 244 396 292 372 312 C360 345 340 390 312 408 C295 420 275 427 257 427 C239 427 219 420 202 408 C174 390 154 345 143 312 C118 292 118 244 132 242 L130 185 C130 120 180 80 257 76 Z" fill="#236682"/><path d="M163 205 C178 175 220 165 260 168 C290 170 305 160 312 150 C330 160 350 180 352 198" fill="none" stroke="#fbf4ea" stroke-width="4" stroke-linecap="round"/><g transform="translate(232 213) scale(0.55)"><path class="x-diabete-signe-sueurs-d0" d="M0 -22 C10 -8 14 0 14 8 A14 14 0 0 1 -14 8 C-14 0 -10 -8 0 -22 Z"/></g><g transform="translate(289 196) scale(0.8)"><path class="x-diabete-signe-sueurs-d1" d="M0 -22 C10 -8 14 0 14 8 A14 14 0 0 1 -14 8 C-14 0 -10 -8 0 -22 Z"/></g><g transform="translate(325 226) scale(0.5)"><path class="x-diabete-signe-sueurs-d2" d="M0 -22 C10 -8 14 0 14 8 A14 14 0 0 1 -14 8 C-14 0 -10 -8 0 -22 Z"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Feta en cubes</title>
+<g stroke="#bdb287" stroke-width="3" stroke-linejoin="round">
+<path d="M298 250L378 198L448 300L362 340Z" fill="#fffdf4"/><path d="M298 250L362 340L364 368L302 282Z" fill="#efe9d2"/><path d="M362 340L448 300L440 332L366 368Z" fill="#ddd5b8"/>
+<path d="M80 140L222 180L218 350L85 300Z" fill="#f6f2e0"/><path d="M222 180L355 138L350 250L218 350Z" fill="#e5dec4"/><path d="M80 140L192 92L355 138L222 180Z" fill="#fffdf4"/>
+<path d="M198 340L298 298L360 338L265 376Z" fill="#fffdf4"/><path d="M198 340L265 376L268 414L203 374Z" fill="#ede7cf"/><path d="M265 376L360 338L358 376L268 414Z" fill="#ddd5b8"/>
+</g>
+<path d="M140 165h0M120 230h0M170 280h0M150 140h0M255 130h0M300 150h0M310 195h0M250 340h0M300 332h0M400 250h0M330 290h0M180 215h0" stroke="#d6cca3" stroke-width="9" stroke-linecap="round"/>
+</svg>

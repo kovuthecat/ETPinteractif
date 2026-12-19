@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Part de pastèque</title>
+<path d="M258 66L440 342Q258 505 78 345Z" fill="#5f8f46" stroke="#5f8f46" stroke-width="8" stroke-linejoin="round"/>
+<path d="M110 372q10 10 20 0t20 0 20 0 20 0M240 408q10 10 20 0t20 0 20 0 20 0" fill="none" stroke="#486f34" stroke-width="5" stroke-linecap="round"/>
+<path d="M258 70L432 336Q258 470 84 338Z" fill="#f1edc7"/>
+<path d="M258 76L420 322Q258 440 96 324Z" fill="#f0604f"/>
+<path d="M258 76L420 322Q380 350 330 366Q410 250 258 76Z" fill="#dc4b40"/>
+<path d="M258 90L150 255Q140 290 118 310L96 324L258 76Z" fill="#f57b69"/>
+<ellipse cx="232" cy="188" rx="10" ry="17" transform="rotate(-20 232 188)" fill="#4a2f2a"/>
+<ellipse cx="307" cy="222" rx="10" ry="17" transform="rotate(-25 307 222)" fill="#4a2f2a"/>
+<ellipse cx="176" cy="245" rx="10" ry="17" transform="rotate(-45 176 245)" fill="#4a2f2a"/>
+<ellipse cx="263" cy="273" rx="10" ry="17" fill="#4a2f2a"/>
+<ellipse cx="343" cy="285" rx="10" ry="17" transform="rotate(-60 343 285)" fill="#4a2f2a"/>
+<ellipse cx="198" cy="300" rx="10" ry="17" transform="rotate(30 198 300)" fill="#4a2f2a"/>
+</svg>

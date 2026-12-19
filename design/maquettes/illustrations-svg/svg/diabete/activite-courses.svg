@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-courses-a">
+<title>Faire les courses, deux sacs</title>
+<style>
+.x-diabete-activite-courses-p{transform-box:view-box;animation:x-diabete-activite-courses-p 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-courses-p{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(8deg)}45%{transform:rotate(-8deg)}}
+.x-diabete-activite-courses-q{transform-box:view-box;animation:x-diabete-activite-courses-q 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-courses-q{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}}
+.x-diabete-activite-courses-b{transform-box:view-box;animation:x-diabete-activite-courses-b 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-courses-b{0%,70%,100%{transform:rotate(0deg)}25%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.x-diabete-activite-courses-c{transform-box:view-box;animation:x-diabete-activite-courses-c 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-courses-c{0%,70%,100%{transform:rotate(0deg)}25%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-courses-a,.x-diabete-activite-courses-a *{animation:none !important}}
+</style>
+<ellipse cx="256" cy="424" rx="150" ry="9" fill="#e7e0d7"/>
+<g class="x-diabete-activite-courses-q" style="transform-origin:250px 274px">
+<path d="M250 276 L220 340 L196 398" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M254 170 L248 270" fill="none" stroke="#236682" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="254" cy="106" r="29" fill="#236682"/>
+<g class="x-diabete-activite-courses-p" style="transform-origin:256px 274px">
+<path d="M262 278 L282 340 L298 402" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-courses-b" style="transform-origin:181px 264px">
+<path d="M232 184 L196 222 L180 262" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 288L194 292L184 362L126 352Z" fill="#347a9f"/><path d="M150 290C150 262 186 258 188 292" fill="none" stroke="#347a9f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-courses-c" style="transform-origin:322px 258px">
+<path d="M278 184 L312 222 L324 256" fill="none" stroke="#236682" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 272L364 284L382 350L328 360Z" fill="#e8721c"/><path d="M322 276C322 250 350 252 356 284" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

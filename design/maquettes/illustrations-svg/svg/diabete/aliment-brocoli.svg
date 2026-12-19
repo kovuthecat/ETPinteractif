@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Brocoli</title>
+<path d="M200 245L176 405C205 440 255 440 276 405L300 270Z" fill="#b3c75d"/>
+<path d="M262 250L300 270L276 405C262 428 240 436 225 436C250 420 262 380 262 250Z" fill="#99b04a"/>
+<ellipse cx="226" cy="408" rx="48" ry="16" fill="#d3df8c"/>
+<path d="M150 322C165 320 190 335 195 360C170 362 150 345 150 322ZM348 332C335 328 312 340 305 362C330 366 348 352 348 332Z" fill="#6f9a45"/>
+<g fill="#3f6b30"><circle cx="110" cy="210" r="42"/><circle cx="160" cy="128" r="46"/><circle cx="265" cy="98" r="58"/><circle cx="365" cy="148" r="48"/><circle cx="385" cy="230" r="42"/></g>
+<g fill="#55883f"><circle cx="128" cy="235" r="40"/><circle cx="335" cy="220" r="54"/><circle cx="380" cy="262" r="38"/></g>
+<g fill="#62914a"><circle cx="225" cy="180" r="58"/><circle cx="270" cy="150" r="30"/></g>
+<path d="M95 205h0M125 238h0M160 112h0M205 170h0M240 200h0M265 85h0M300 130h0M345 190h0M375 245h0M335 140h0M385 210h0M225 150h0" stroke="#7fae5f" stroke-width="9" stroke-linecap="round"/>
+</svg>

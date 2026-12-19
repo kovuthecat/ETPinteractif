@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-centre-a">
+<title>Personne active, rayonnante</title>
+<style>
+.x-diabete-activite-centre-p{transform-box:view-box;animation:x-diabete-activite-centre-p 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-centre-p{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(8deg)}45%{transform:rotate(-8deg)}}
+.x-diabete-activite-centre-q{transform-box:view-box;animation:x-diabete-activite-centre-q 5s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-centre-q{0%,70%,100%{transform:rotate(0deg)}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-centre-a,.x-diabete-activite-centre-a *{animation:none !important}}
+</style>
+<circle cx="256" cy="246" r="132" fill="#fbf4ea" stroke="#236682" stroke-width="8"/>
+<path d="M256 38V98" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 404V464" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 241H100" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412 241H472" fill="none" stroke="#236682" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 90L154 132" fill="none" stroke="#acb2b7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 90L358 132" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 396L136 354" fill="none" stroke="#e8721c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M418 396L376 354" fill="none" stroke="#acb2b7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(256 246) scale(.6) translate(-250 -250)">
+<g class="x-diabete-activite-centre-p" style="transform-origin:256px 176px">
+<path d="M260 176 L292 206 L326 228" fill="none" stroke="#347a9f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-centre-q" style="transform-origin:250px 270px">
+<path d="M250 272 L222 338 L184 392" fill="none" stroke="#347a9f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M256 170 L251 266" fill="none" stroke="#236682" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="110" r="29" fill="#236682"/>
+<g class="x-diabete-activite-centre-p" style="transform-origin:250px 270px">
+<path d="M252 272 L286 336 L304 392" fill="none" stroke="#236682" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="x-diabete-activite-centre-q" style="transform-origin:254px 178px">
+<path d="M254 178 L224 218 L208 258" fill="none" stroke="#236682" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

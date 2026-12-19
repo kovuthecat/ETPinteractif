@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-benef-coeur-a">
+  <title>Cœur soulagé qui bat, avec le tracé d'un électrocardiogramme</title>
+  <style>
+    .x-tabac-benef-coeur-h { transform-box: fill-box; transform-origin: 50% 55%; animation: x-tabac-benef-coeur-beat 5s ease-in-out infinite; }
+    @keyframes x-tabac-benef-coeur-beat {
+      0%, 30%, 100% { transform: scale(1); }
+      6% { transform: scale(1.05); }
+      12% { transform: scale(1); }
+      18% { transform: scale(1.035); }
+      24% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-benef-coeur-a, .x-tabac-benef-coeur-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 266 L55 266 C62 261 68 261 72 266 L86 268 L97 222 L108 298 L118 262 C125 257 135 262 160 266"/>
+    <path d="M335 266 L372 266 C378 260 386 262 390 266 L402 268 L412 222 L424 298 L434 262 C440 257 450 262 484 266"/>
+  </g>
+  <g class="x-tabac-benef-coeur-h" stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M200 100 L212 98 L228 130 L216 138 Z" fill="#cfd2ac"/>
+    <path d="M240 98 L254 98 L254 145 L240 145 Z" fill="#cfd2ac"/>
+    <path d="M266 105 L278 100 L292 140 L280 143 Z" fill="#cfd2ac"/>
+    <path d="M178 188 C180 160 195 150 215 150 L215 195 L205 207 Z" fill="#b8cbd4"/>
+    <path d="M160 250 C158 215 185 190 210 205 L225 235 C260 225 290 230 310 250 C330 268 335 300 320 340 C300 385 270 395 245 398 C215 380 170 330 160 250 Z" fill="#f8ece0"/>
+    <path d="M215 210 C210 170 225 145 260 145 C290 148 305 165 305 190 L290 205 C285 180 275 172 262 172 C250 172 243 185 243 215 Z" fill="#cfd2ac"/>
+    <path d="M245 178 C270 170 305 166 330 168 L332 205 L300 212 C280 225 265 245 245 245 Z" fill="#b8cbd4"/>
+    <path d="M332 180 L345 186 L338 196 L332 196 Z" fill="#b8cbd4"/>
+    <ellipse cx="302" cy="245" rx="24" ry="30" fill="#f8ece0"/>
+    <g fill="none" stroke="#8f9d62" stroke-width="2.5">
+      <path d="M270 240 C275 280 268 320 245 385 M270 280 C250 290 235 300 228 295 M265 305 C245 315 235 335 232 350 M200 240 C190 270 185 290 190 300 M192 260 C205 270 208 280 205 290"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-reduire-a">
+  <title>Trois cendriers : plein de mégots, presque vide avec un patch, puis vide près d'une plante</title>
+  <style>
+    .x-tabac-vf-reduire-s { animation: x-tabac-vf-reduire-rise 6s ease-in-out infinite; }
+    .x-tabac-vf-reduire-s2 { animation-delay: -3s; }
+    @keyframes x-tabac-vf-reduire-rise {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-6px); opacity: .5; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-reduire-a, .x-tabac-vf-reduire-a * { animation: none !important; } }
+  </style>
+  <defs>
+    <g id="x-tabac-vf-reduire-ash" stroke="#4c575f" stroke-width="3" stroke-linejoin="round">
+      <path d="M-76 2 L-76 20 C-76 48 76 48 76 20 L76 2 Z" fill="#cfd5d6"/>
+      <ellipse cx="0" cy="0" rx="76" ry="26" fill="#e6eaea"/>
+      <ellipse cx="0" cy="2" rx="60" ry="17" fill="#d9dede" stroke-width="2"/>
+      <path d="M-14 -25 L-14 -20 M14 -25 L14 -20" fill="none" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 290 L170 290 M164 284 L171 290 L164 296"/>
+    <path d="M306 290 L330 290 M324 284 L331 290 L324 296"/>
+  </g>
+  <use href="#x-tabac-vf-reduire-ash" transform="translate(75 292)"/>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <g transform="translate(42 288) rotate(-25)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+    <g transform="translate(64 276) rotate(20)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+    <g transform="translate(58 292) rotate(-8)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+    <g transform="translate(86 288) rotate(35)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+    <g transform="translate(50 300) rotate(10)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+  </g>
+  <g class="x-tabac-vf-reduire-s" fill="none" stroke="#b5a58a" stroke-width="3" stroke-linecap="round">
+    <path d="M62 262 C50 248 72 238 62 222 C54 208 70 200 66 190"/><path d="M92 258 C80 246 98 238 92 224"/>
+  </g>
+  <use href="#x-tabac-vf-reduire-ash" transform="translate(235 306)"/>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <g transform="translate(206 304) rotate(-12)"><rect width="30" height="9" rx="2" fill="#fbf4ea"/><rect width="12" height="9" rx="2" fill="#e0a060"/></g>
+    <path d="M248 306 L262 302 L266 312 L252 316 Z" fill="#e0a060"/>
+  </g>
+  <g class="x-tabac-vf-reduire-s x-tabac-vf-reduire-s2" fill="none" stroke="#b5a58a" stroke-width="3" stroke-linecap="round"><path d="M222 280 C210 270 230 262 220 250 C212 240 226 232 222 224"/></g>
+  <circle cx="276" cy="232" r="42" fill="#f1ecd2" stroke="#4c575f" stroke-width="3"/>
+  <path d="M254 210 L292 210 C300 210 304 214 304 222 L304 240 L280 256 L258 256 C252 256 248 252 248 246 L248 216 C248 212 250 210 254 210 Z" fill="#f0cfae" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M304 240 L280 256 L282 242 C290 244 298 242 304 240 Z" fill="#f8e3d0" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <use href="#x-tabac-vf-reduire-ash" transform="translate(395 306)"/>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round"><path d="M452 296 C456 270 458 245 456 218"/></g>
+  <g fill="#b9b88f" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M456 222 C440 212 430 192 434 190 C448 190 458 204 456 222 Z"/><path d="M456 238 C470 230 486 222 488 232 C486 246 470 248 456 238 Z"/>
+    <path d="M455 258 C440 252 430 238 438 232 C450 234 458 246 455 258 Z"/><path d="M458 210 C462 196 470 184 478 184 C482 198 472 210 458 210 Z"/>
+  </g>
+</svg>

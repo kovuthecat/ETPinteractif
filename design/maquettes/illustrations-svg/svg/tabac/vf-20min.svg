@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-20min-a">
+  <title>Une horloge reliée à un cœur : la réparation commence vite</title>
+  <style>
+    .x-tabac-vf-20min-h { transform-box: fill-box; transform-origin: 50% 60%; animation: x-tabac-vf-20min-beat 4.5s ease-in-out infinite; }
+    @keyframes x-tabac-vf-20min-beat {
+      0%, 34%, 100% { transform: scale(1); }
+      7% { transform: scale(1.06); }
+      14% { transform: scale(1); }
+      21% { transform: scale(1.04); }
+      28% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-20min-a, .x-tabac-vf-20min-a * { animation: none !important; } }
+  </style>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94 165 L100 175 M118 157 L118 172 M142 165 L136 175"/>
+    <path d="M365 165 L372 175 M390 156 L390 172 M415 165 L408 175"/>
+    <path d="M190 262 C215 275 235 278 250 270 C262 262 255 250 247 254 C238 258 242 275 262 276 C285 275 300 262 322 265"/>
+  </g>
+  <circle cx="118" cy="260" r="72" fill="#cfd2ac" stroke="#4c575f" stroke-width="3"/>
+  <circle cx="118" cy="260" r="62" fill="#fbf4ea" stroke="#4c575f" stroke-width="2.5"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linecap="round"><path d="M118 204 L118 214 M118 306 L118 316 M62 260 L72 260 M164 260 L174 260"/></g>
+  <g fill="#d8cfb4"><circle cx="92" cy="214" r="2.5"/><circle cx="144" cy="214" r="2.5"/><circle cx="74" cy="236" r="2.5"/><circle cx="162" cy="236" r="2.5"/><circle cx="74" cy="288" r="2.5"/><circle cx="162" cy="288" r="2.5"/><circle cx="92" cy="308" r="2.5"/><circle cx="144" cy="308" r="2.5"/></g>
+  <path d="M118 260 L90 246 M118 260 L150 230" fill="none" stroke="#4c575f" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="118" cy="260" r="6" fill="#cfd2ac" stroke="#4c575f" stroke-width="3"/>
+  <g class="x-tabac-vf-20min-h">
+    <path d="M388 330 C340 295 316 262 318 232 C320 200 355 190 388 210 C420 190 460 202 462 232 C460 262 436 295 388 330 Z" fill="#afd7af" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M343 263 L368 263 L374 233 L386 285 L396 250 L404 263 L432 263" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

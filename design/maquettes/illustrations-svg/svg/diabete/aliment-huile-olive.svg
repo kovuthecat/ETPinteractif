@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Huilier d'huile d'olive qui coule</title>
+<path d="M285 112C330 80 372 100 372 140C372 165 360 180 350 192" fill="none" stroke="#cdbd9c" stroke-width="11" stroke-linecap="round"/>
+<path d="M285 112C330 80 372 100 372 140C372 165 360 180 350 192" fill="none" stroke="#f6eed9" stroke-width="4" stroke-linecap="round"/>
+<path d="M205 128L268 118C268 150 270 170 290 182C330 170 395 190 405 250C412 300 375 330 320 328C275 326 240 305 225 268C195 262 160 254 146 246C165 238 190 230 205 205C215 185 210 150 205 128Z" fill="#f6eed9"/>
+<path d="M222 218C270 208 340 205 392 210C408 240 405 290 380 318C360 335 330 330 320 328C275 326 240 305 225 268C220 255 220 235 222 218Z" fill="#dcab1c"/>
+<path d="M225 214C280 204 340 204 392 207L395 220C340 216 280 218 225 228Z" fill="#eec84a"/>
+<ellipse cx="262" cy="268" rx="9" ry="22" fill="#f4dd7c" transform="rotate(-20 262 268)"/>
+<path d="M205 128L268 118C268 150 270 170 290 182C330 170 395 190 405 250C412 300 375 330 320 328C275 326 240 305 225 268C195 262 160 254 146 246C165 238 190 230 205 205C215 185 210 150 205 128Z" fill="none" stroke="#4c575f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190 106L245 84C262 94 270 110 270 120L215 138C200 130 192 118 190 106Z" fill="#c9954f" stroke="#9a6a30" stroke-width="3" stroke-linejoin="round"/>
+<path d="M190 106L245 84C250 90 252 96 252 100L198 120C194 116 192 110 190 106Z" fill="#dcaa68"/>
+<path d="M143 247C134 300 132 360 134 395" fill="none" stroke="#dcab1c" stroke-width="9" stroke-linecap="round"/>
+<path d="M134 392C120 410 118 428 134 430C148 430 148 410 134 392Z" fill="#dcab1c"/>
+</svg>

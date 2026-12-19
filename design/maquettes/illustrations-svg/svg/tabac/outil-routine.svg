@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Le café change de place : de la table à la fenêtre</title>
+  <g fill="none" stroke="#4c575f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- fenêtre -->
+    <path d="M316 0V262L512 332V0Z" fill="#fbf4ea"/>
+    <path d="M334 0V250L512 306V0Z" fill="#fffaf2" stroke="none"/>
+    <path d="M350 0V240L512 292V0Z" fill="#fbf4ea" stroke-width="3"/>
+    <path d="M350 190Q356 150 376 168Q392 140 418 176Q430 190 448 200L478 238L350 240Z" fill="#bcc59a" stroke-width="3"/>
+    <path d="M312 0V268M336 0V250" stroke-width="4"/>
+    <path d="M264 270L312 262L512 340V384L316 316L264 292Z" fill="#f3e5d3"/>
+    <path d="M264 270L316 288L512 360" stroke="none"/>
+    <!-- soleil -->
+    <circle cx="406" cy="62" r="20" fill="#f8cf68" stroke-width="3"/>
+    <path d="M406 26V34M406 90V98M370 62H378M434 62H442M380 36L386 42M426 82L432 88M432 36L426 42M386 82L380 88" stroke="#e1b75c" stroke-width="3"/>
+    <!-- plante et vase -->
+    <path d="M436 308Q430 262 466 264Q480 270 484 310Z" fill="#f3dfb8"/>
+    <path d="M462 266V152M462 230Q440 220 438 184Q456 192 462 230M462 206Q484 196 488 164Q468 170 462 206M462 250Q442 244 440 222Q458 226 462 250M462 188Q480 182 484 156" fill="#bcc59a" stroke-width="3"/>
+    <path d="M488 314Q484 286 492 268V252Q486 244 494 236M492 268Q504 250 500 240" stroke-width="3"/>
+    <path d="M484 330Q486 288 490 272H504Q508 290 510 328Z" fill="#8fa8c0"/>
+    <!-- tasse sur l'appui -->
+    <path d="M350 264H404V298Q404 316 388 318H366Q350 316 350 298Z" fill="#bcc59a"/>
+    <path d="M404 274Q424 272 420 288Q416 300 404 300" stroke-width="6"/>
+    <ellipse cx="377" cy="264" rx="27" ry="6" fill="#7a4a30"/>
+    <path d="M376 244Q370 234 376 226Q382 218 376 210" stroke-width="3"/>
+    <!-- table -->
+    <path d="M0 334H196L186 392H0Z" fill="#f3dfb8"/>
+    <path d="M126 392V472H156V392" fill="#f3e5d3"/>
+    <path d="M10 336Q8 372 60 376H110Q162 372 160 336Z" fill="#e8cfa6"/>
+    <ellipse cx="85" cy="336" rx="76" ry="14" fill="#f3e5d3"/>
+    <!-- tasse sur la table -->
+    <path d="M66 302H118V326Q118 354 100 356H84Q66 354 66 326Z" fill="#bcc59a"/>
+    <path d="M118 310Q140 308 136 330Q130 342 116 342" stroke-width="6"/>
+    <ellipse cx="92" cy="302" rx="26" ry="6" fill="#7a4a30"/>
+    <path d="M84 280Q78 268 86 258Q92 248 86 240M100 282Q106 272 100 262" stroke-width="3"/>
+    <!-- flèche pointillée -->
+    <path d="M176 348Q250 358 300 318" stroke-dasharray="8 8" stroke-width="3.5"/>
+    <path d="M292 304L312 306L304 324" stroke-width="3.5"/>
+  </g>
+</svg>

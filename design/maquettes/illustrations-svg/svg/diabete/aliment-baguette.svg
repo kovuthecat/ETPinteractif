@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Baguette de pain, entaillée</title>
+<g transform="translate(262 262) rotate(-31) scale(1.1)">
+<path d="M-205 -42C-216 -20-216 20-205 42C-190 56 190 54 205 38C226 20 226 -20 205 -38C190 -54-190 -52-205 -42Z" fill="#d98a3a"/>
+<path d="M-205 42C-190 56 190 54 205 38C226 20 226 -10 215 -22C190 20-100 44-205 42Z" fill="#c4742a"/>
+<g fill="#f3dfb8" stroke="#e8a34f" stroke-width="4" stroke-linejoin="round">
+<path d="M-160 -12C-130 -34-95 -42-60 -36C-80 -20-120 -8-160 -12Z"/>
+<path d="M-70 -14C-40 -36-5 -44 30 -38C10 -22-30 -10-70 -14Z"/>
+<path d="M20 -14C50 -36 85 -44 120 -38C100 -22 60 -10 20 -14Z"/>
+<path d="M105 -12C128 -30 155 -38 182 -34C165 -20 135 -10 105 -12Z"/>
+</g>
+<ellipse cx="-206" cy="0" rx="17" ry="41" fill="#f3dfb8" stroke="#d98a3a" stroke-width="5"/>
+<path d="M-212 -14h0M-204 8h0M-210 22h0M-200 -22h0M-212 0h0" stroke="#e0c28f" stroke-width="8" stroke-linecap="round"/>
+</g>
+</svg>

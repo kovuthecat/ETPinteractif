@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Pomme de terre entière et purée</title>
+<ellipse cx="195" cy="205" rx="160" ry="110" transform="rotate(-18 195 205)" fill="#cf9e45"/>
+<ellipse cx="190" cy="198" rx="155" ry="104" transform="rotate(-18 190 198)" fill="#e6b95f"/>
+<ellipse cx="150" cy="160" rx="70" ry="34" transform="rotate(-25 150 160)" fill="#efca7c"/>
+<ellipse cx="110" cy="215" rx="8" ry="5" transform="rotate(-20 110 215)" fill="#b98534"/>
+<ellipse cx="190" cy="170" rx="8" ry="5" transform="rotate(-20 190 170)" fill="#b98534"/>
+<ellipse cx="250" cy="215" rx="8" ry="5" transform="rotate(-20 250 215)" fill="#b98534"/>
+<ellipse cx="305" cy="160" rx="8" ry="5" transform="rotate(-20 305 160)" fill="#b98534"/>
+<ellipse cx="150" cy="275" rx="8" ry="5" transform="rotate(-20 150 275)" fill="#b98534"/>
+<ellipse cx="270" cy="120" rx="8" ry="5" transform="rotate(-20 270 120)" fill="#b98534"/>
+<ellipse cx="225" cy="265" rx="8" ry="5" transform="rotate(-20 225 265)" fill="#b98534"/>
+<ellipse cx="80" cy="250" rx="8" ry="5" transform="rotate(-20 80 250)" fill="#b98534"/>
+<path d="M180 365C175 330 215 285 270 262C320 235 400 225 440 255C480 285 470 340 420 375C370 405 280 410 220 395C195 390 182 380 180 365Z" fill="#efd37f"/>
+<path d="M186 360C184 330 220 290 272 268C322 244 396 234 434 260C470 288 462 330 416 362C370 392 282 396 226 384C200 380 187 372 186 360Z" fill="#fbe9a5"/>
+<path d="M232 340Q300 300 420 300M250 318Q320 276 410 280M240 365Q320 345 400 335" fill="none" stroke="#fff6cf" stroke-width="7" stroke-linecap="round"/>
+</svg>

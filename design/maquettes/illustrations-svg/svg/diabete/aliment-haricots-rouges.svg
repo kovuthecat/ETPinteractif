@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Tas de haricots rouges</title>
+<defs><g id="x-diabete-aliment-haricots-rouges-b"><path d="M-36 0C-36 -16-14 -24 6 -22C30 -20 42 -8 40 5C38 20 16 22 2 15C-8 11-14 17-24 15C-32 13-36 9-36 0Z" fill="currentColor" stroke="#6d1f2c" stroke-width="3"/>
+<path d="M-22 -8Q0 -17 22 -11" fill="none" stroke="#d27a86" stroke-width="5" stroke-linecap="round"/></g></defs>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(90 250) rotate(-10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(130 200) rotate(-30)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8a2c3b" transform="translate(205 165) rotate(-5)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(285 150) rotate(15)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(350 175) rotate(35)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8a2c3b" transform="translate(405 205) rotate(50)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(440 270) rotate(10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(430 320) rotate(-10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8a2c3b" transform="translate(360 345) rotate(10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(285 345) rotate(-20)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(225 330) rotate(10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8a2c3b" transform="translate(165 305) rotate(-20)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(70 295) rotate(15)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(255 215) rotate(-10)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8a2c3b" transform="translate(340 262) rotate(15)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#8f2f3f" transform="translate(170 250) rotate(-20)"/>
+<use href="#x-diabete-aliment-haricots-rouges-b" color="#9a3345" transform="translate(405 265) rotate(40)"/>
+
+</svg>

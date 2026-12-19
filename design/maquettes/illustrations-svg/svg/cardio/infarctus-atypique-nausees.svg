@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-cardio-infarctus-atypique-nausees-a">
+<title>Nausées, main devant la bouche</title>
+<style>
+.x-cardio-infarctus-atypique-nausees-wv{transform-box:view-box;animation:x-cardio-infarctus-atypique-nausees-wv 3s ease-in-out 0s infinite}
+@keyframes x-cardio-infarctus-atypique-nausees-wv{0%,100%{transform:translate(0px,0px)}20%{transform:translate(4px,0px)}40%{transform:translate(-4px,1px)}60%{transform:translate(3px,0px)}80%{transform:translate(0px,0px)}}
+@media (prefers-reduced-motion:reduce){.x-cardio-infarctus-atypique-nausees-a,.x-cardio-infarctus-atypique-nausees-a *{animation:none !important}}
+</style>
+<path d="M215 218C250 238 290 228 312 214C362 232 392 262 398 300L406 446H186L182 300C184 270 190 240 215 218Z" fill="#f3e9dc" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="398" r="37" fill="#cfd8c4"/>
+<g class="x-cardio-infarctus-atypique-nausees-wv" style="transform-origin:258px 398px">
+<path d="M232 384Q242 376 252 384T272 384T290 384" fill="none" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 398Q240 390 250 398T270 398T290 398" fill="none" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 412Q242 404 252 412T272 412T288 412" fill="none" stroke="#5d8f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M130 392 L146 332 L204 258" fill="none" stroke="#4c575f" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 392 L146 332 L204 258" fill="none" stroke="#f3e9dc" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 150C174 100 206 66 250 66C286 68 302 94 302 130C302 190 272 238 232 244C200 240 178 200 176 150Z" fill="#f6e3d3" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 140C166 86 204 56 256 58C292 60 306 84 304 122C290 100 262 96 230 104C204 112 190 124 184 144Z" fill="#efe1d1" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="298" cy="156" rx="10" ry="18" fill="#f6e3d3" stroke="#4c575f" stroke-width="3"/>
+<path d="M196 172Q208 180 220 172" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 170Q256 178 268 170" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 154Q206 144 222 150" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 150Q258 142 274 150" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 180L240 200Q248 206 254 202" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="220" cy="226" rx="38" ry="24" fill="#f6e3d3" stroke="#4c575f" stroke-width="3" transform="rotate(-35 220 226)"/>
+<path d="M200 238L240 206" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 248L252 216" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Patch sur le bras et pastille à sucer : l'association patch et forme orale</title>
+  <defs><clipPath id="x-tabac-vf-combinaison-c"><circle cx="256" cy="246" r="185"/></clipPath></defs>
+  <circle cx="256" cy="246" r="185" fill="none" stroke="#4c575f" stroke-width="3"/>
+  <g clip-path="url(#x-tabac-vf-combinaison-c)" stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M98 245 C100 300 102 360 110 410 L172 420 C178 350 180 280 196 212 Z" fill="#f8e3d0"/>
+    <path d="M92 222 C70 160 95 118 150 112 C186 110 196 150 196 196 L100 240 Z" fill="#cfd2ac"/>
+    <path d="M92 222 L196 196" fill="none"/>
+    <path d="M385 125 C372 150 362 165 368 180 L385 190 L420 212 C405 222 395 232 395 245 C400 265 425 268 442 262 L470 300 L470 80 Z" fill="#fbf4ea" stroke="none"/>
+    <path d="M385 125 C372 150 362 165 368 180 L385 190 L420 212 C405 222 395 232 395 245 C400 265 425 268 442 262" fill="none"/>
+    <path d="M388 200 C400 196 415 202 420 212 C408 214 395 212 388 200 Z" fill="#ecb69f"/>
+    <path d="M322 420 C310 380 298 335 312 305 C325 285 345 262 352 248 L363 252 C361 272 353 288 346 302 C366 288 388 300 388 322 C398 334 392 358 384 366 C376 398 366 412 346 420 Z" fill="#f8e3d0"/>
+    <path d="M352 290 C362 300 372 312 378 326 M346 302 C355 312 366 325 370 340" fill="none"/>
+  </g>
+  <rect x="122" y="240" width="52" height="52" rx="9" fill="#f0d4bc" stroke="#4c575f" stroke-width="3"/>
+  <g fill="#d9b89c"><circle cx="134" cy="252" r="1.5"/><circle cx="148" cy="260" r="1.5"/><circle cx="160" cy="252" r="1.5"/><circle cx="134" cy="274" r="1.5"/><circle cx="150" cy="280" r="1.5"/><circle cx="162" cy="272" r="1.5"/></g>
+  <path d="M182 266 L206 266 M306 266 L330 266" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <circle cx="256" cy="268" r="40" fill="#cfd2ac" stroke="#4c575f" stroke-width="3"/>
+  <g fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 296 L256 250"/>
+    <path d="M256 262 C244 262 240 248 242 242 C254 242 258 252 256 262 Z M256 262 C268 262 272 248 270 242 C258 242 254 252 256 262 Z M256 276 C246 278 238 272 236 266 C246 262 254 268 256 276 Z M256 276 C266 278 274 272 276 266 C266 262 258 268 256 276 Z"/>
+  </g>
+  <circle cx="354" cy="227" r="17" fill="#c9dae4" stroke="#4c575f" stroke-width="3"/>
+  <path d="M342 224 C346 216 356 214 362 218" fill="none" stroke="#fbf4ea" stroke-width="3" stroke-linecap="round"/>
+</svg>

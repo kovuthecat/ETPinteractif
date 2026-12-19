@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-benef-sang-a">
+  <title>Sang mieux oxygéné : globules rouges et bulles d'oxygène dans un vaisseau</title>
+  <style>
+    .x-tabac-benef-sang-f { animation: x-tabac-benef-sang-flow 6s ease-in-out infinite; }
+    @keyframes x-tabac-benef-sang-flow {
+      0% { transform: translate(-34px, 9px); opacity: 0; }
+      18% { opacity: 1; }
+      72% { transform: translate(0, 0); opacity: 1; }
+      90%, 100% { transform: translate(0, 0); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-benef-sang-a, .x-tabac-benef-sang-a * { animation: none !important; } }
+  </style>
+  <path d="M62 215 C220 195 390 150 488 108 L495 290 C400 320 230 362 72 366 C35 350 20 300 30 262 C35 235 48 220 62 215 Z" fill="#ecb69f" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 238 C230 220 400 176 490 136 L492 268 C400 300 230 340 90 344 C66 330 56 292 62 264 C65 248 74 240 84 238 Z" fill="#f8e6d8" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="66" cy="292" rx="30" ry="62" fill="#f8e6d8" stroke="#4c575f" stroke-width="3"/>
+  <path d="M72 238 C54 255 48 330 70 348" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="x-tabac-benef-sang-f">
+    <g fill="#b5654f" stroke="#4c575f" stroke-width="2.5">
+      <ellipse cx="110" cy="268" rx="24" ry="18" transform="rotate(-12 110 268)"/>
+      <ellipse cx="164" cy="296" rx="21" ry="14" transform="rotate(-18 164 296)"/>
+      <ellipse cx="222" cy="264" rx="24" ry="17" transform="rotate(-12 222 264)"/>
+      <ellipse cx="278" cy="290" rx="22" ry="18" transform="rotate(-16 278 290)"/>
+      <ellipse cx="328" cy="262" rx="20" ry="14" transform="rotate(-20 328 262)"/>
+      <ellipse cx="366" cy="226" rx="20" ry="18" transform="rotate(-24 366 226)"/>
+      <ellipse cx="437" cy="248" rx="20" ry="19" transform="rotate(-20 437 248)"/>
+      <ellipse cx="456" cy="192" rx="22" ry="20" transform="rotate(-20 456 192)"/>
+    </g>
+    <g fill="#8f4a3c">
+      <ellipse cx="110" cy="268" rx="12" ry="8" transform="rotate(-12 110 268)"/>
+      <ellipse cx="222" cy="264" rx="12" ry="8" transform="rotate(-12 222 264)"/>
+      <ellipse cx="278" cy="290" rx="11" ry="8" transform="rotate(-16 278 290)"/>
+      <ellipse cx="366" cy="226" rx="10" ry="8" transform="rotate(-24 366 226)"/>
+      <ellipse cx="456" cy="192" rx="11" ry="9" transform="rotate(-20 456 192)"/>
+    </g>
+    <g fill="#f3f6f8" stroke="#8fb4c4" stroke-width="2.5">
+      <circle cx="176" cy="256" r="12"/><circle cx="283" cy="242" r="12"/><circle cx="410" cy="220" r="12"/>
+      <circle cx="118" cy="316" r="9"/><circle cx="224" cy="302" r="6"/><circle cx="254" cy="234" r="5"/><circle cx="316" cy="296" r="5"/><circle cx="390" cy="256" r="5"/><circle cx="412" cy="188" r="5"/>
+    </g>
+    <g fill="none" stroke="#8fb4c4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 324 C190 324 225 322 250 314 M242 308 L251 314 L241 319"/>
+      <path d="M300 232 C312 230 322 226 332 222 M324 220 L333 222 L326 228"/>
+      <path d="M335 296 C365 292 392 285 408 274 M400 272 L409 274 L402 281"/>
+    </g>
+  </g>
+</svg>

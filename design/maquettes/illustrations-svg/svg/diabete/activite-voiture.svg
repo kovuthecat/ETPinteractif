@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-diabete-activite-voiture-a">
+<title>Laver la voiture</title>
+<style>
+.x-diabete-activite-voiture-sp{transform-box:fill-box;animation:x-diabete-activite-voiture-sp 3s ease-in-out 0s infinite}
+@keyframes x-diabete-activite-voiture-sp{0%,100%{transform:translate(0px,0px)}25%{transform:translate(8px,-5px)}50%{transform:translate(-2px,4px)}75%{transform:translate(7px,2px)}}
+@media (prefers-reduced-motion:reduce){.x-diabete-activite-voiture-a,.x-diabete-activite-voiture-a *{animation:none !important}}
+</style>
+<path d="M176 262Q176 232 200 222L228 214H396L424 222Q448 232 448 262V350Q448 366 432 366H192Q176 366 176 350Z" fill="#236682"/>
+<path d="M226 214L250 170Q254 160 270 160H356Q372 160 376 170L398 214Z" fill="#347a9f" stroke="#fbf4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="438" y="206" width="26" height="16" rx="6" fill="#236682"/>
+<ellipse cx="424" cy="268" rx="28" ry="11" fill="#d8e8ee"/>
+<ellipse cx="196" cy="268" rx="22" ry="10" fill="#d8e8ee"/>
+<rect x="258" y="288" width="112" height="9" rx="4" fill="#fbf4ea"/>
+<rect x="266" y="306" width="96" height="9" rx="4" fill="#fbf4ea"/>
+<path d="M162 342L230 342L222 398L170 398Z" fill="#347a9f"/><circle cx="170" cy="338" r="9" fill="#fbf4ea"/><circle cx="188" cy="338" r="9" fill="#fbf4ea"/><circle cx="206" cy="338" r="9" fill="#fbf4ea"/><circle cx="224" cy="338" r="9" fill="#fbf4ea"/>
+<path d="M108 268 L76 376" fill="none" stroke="#236682" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 268 L128 380" fill="none" stroke="#236682" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 180 L112 250" fill="none" stroke="#236682" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="128" r="31" fill="#236682"/>
+<path d="M146 192 L178 230 L204 242" fill="none" stroke="#fbf4ea" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 192 L178 230 L204 242" fill="none" stroke="#236682" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="x-diabete-activite-voiture-sp" style="transform-box:fill-box;transform-origin:center">
+<rect x="192" y="206" width="56" height="56" rx="16" fill="#e8721c" transform="rotate(-20 220 234)"/><circle cx="258" cy="238" r="9" fill="#fbf4ea"/><circle cx="270" cy="252" r="7" fill="#fbf4ea"/><circle cx="250" cy="268" r="6" fill="#fbf4ea"/><circle cx="268" cy="232" r="4" fill="#fbf4ea"/>
+</g>
+</svg>

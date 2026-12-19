@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Un chemin sinueux vers l'horizon, avec un petit détour en pointillés</title>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 135 C150 120 190 118 238 118 L246 135 Z" fill="#d8d9b8"/>
+    <path d="M290 118 C330 108 370 120 396 135 L282 135 Z" fill="#d8d9b8"/>
+    <ellipse cx="180" cy="114" rx="5" ry="18" fill="#b9b88f"/><ellipse cx="192" cy="116" rx="5" ry="15" fill="#b9b88f"/>
+    <circle cx="264" cy="96" r="13" fill="#f3e0b0"/>
+    <path d="M264 70 L264 76 M238 96 L244 96 M284 96 L290 96 M246 78 L250 82 M282 78 L278 82" fill="none"/>
+    <path d="M236 118 C180 150 195 190 240 212 C298 238 290 258 238 282 C185 310 210 350 205 395 C200 425 192 445 188 455 L320 455 C300 440 268 385 262 345 C256 310 272 288 300 265 C335 238 330 205 305 190 C290 175 305 150 285 118 Z" fill="#f6ead8" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#a88a60" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 14">
+    <path d="M262 150 C240 170 250 190 270 205 C320 225 320 240 270 262 C230 285 240 320 240 345 C238 385 245 420 250 450"/>
+  </g>
+  <path d="M286 430 C318 420 330 392 320 366 C306 355 292 352 282 356" fill="none" stroke="#4c575f" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+  <path d="M268 355 L284 346 L284 364 Z" fill="#cfd2ac" stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#4c575f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M322 298 C322 280 335 268 350 270 C358 258 380 260 384 275 C395 278 396 295 394 300 Z" fill="#9ea57a"/>
+    <path d="M140 250 C138 238 146 232 152 230 C158 236 160 246 156 252 Z" fill="#b9b88f"/>
+    <path d="M150 255 C148 262 152 268 160 268 M145 255 L146 268" fill="none"/>
+    <ellipse cx="140" cy="408" rx="12" ry="8" fill="#dcdad0"/><ellipse cx="156" cy="413" rx="8" ry="5" fill="#dcdad0"/>
+    <ellipse cx="350" cy="375" rx="14" ry="9" fill="#dcdad0"/><ellipse cx="366" cy="381" rx="8" ry="5" fill="#dcdad0"/>
+    <path d="M152 395 C152 385 158 378 164 372 M164 395 C164 388 168 382 172 378 M345 395 L350 385 M355 396 L360 386" fill="none"/>
+  </g>
+</svg>

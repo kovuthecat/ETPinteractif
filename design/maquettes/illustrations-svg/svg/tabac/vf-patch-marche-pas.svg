@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" class="x-tabac-vf-patch-marche-pas-a">
+  <title>Une boîte de patchs, une main qui en retire un, et un cadran de dose que l'on ajuste</title>
+  <style>
+    .x-tabac-vf-patch-marche-pas-n { transform-box: view-box; transform-origin: 248px 405px; animation: x-tabac-vf-patch-marche-pas-dose 7s ease-in-out infinite; }
+    @keyframes x-tabac-vf-patch-marche-pas-dose {
+      0% { transform: rotate(-60deg); }
+      45%, 90% { transform: rotate(0deg); }
+      100% { transform: rotate(-60deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .x-tabac-vf-patch-marche-pas-a, .x-tabac-vf-patch-marche-pas-a * { animation: none !important; } }
+  </style>
+  <rect x="105" y="160" width="145" height="145" rx="22" fill="#fbf4ea" stroke="#4c575f" stroke-width="3"/>
+  <g fill="#f0d2b6" stroke="#4c575f" stroke-width="2.5">
+    <rect x="113" y="168" width="62" height="62" rx="14"/><rect x="181" y="168" width="62" height="62" rx="14"/>
+    <rect x="113" y="236" width="62" height="62" rx="14"/><rect x="181" y="236" width="62" height="62" rx="14"/>
+  </g>
+  <path d="M252 262 C265 258 285 248 300 226 M292 224 L301 225 L297 234" fill="none" stroke="#4c575f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M272 148 L328 150 L336 210 L270 208 Z" fill="#ecc9ac" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M322 185 C350 160 400 130 430 128 C470 140 480 175 490 230 C492 270 500 300 505 303 L455 348 C440 320 420 300 400 270 C385 242 370 232 345 228 C335 232 325 238 318 226 Z" fill="#f8e4d0" stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M322 188 L346 180 C358 188 352 204 336 208 Z M345 228 C360 236 375 240 385 250 M350 222 C358 214 370 212 380 210" fill="#f8e4d0" stroke="#4c575f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g stroke="#4c575f" stroke-width="3" stroke-linejoin="round">
+    <path d="M162 404 L162 396 C162 358 190 335 206 332 L216 358 C200 364 190 380 190 404 Z" fill="#8fa4c0"/>
+    <path d="M208 332 C226 326 244 326 248 326 L248 352 C238 354 230 356 220 360 Z" fill="#a4b8c8"/>
+    <path d="M250 326 C275 328 300 340 310 358 L284 370 C278 362 266 356 252 352 Z" fill="#bfc2a0"/>
+    <path d="M300 342 C318 352 334 372 340 390 L340 404 L300 404 L310 360 Z" fill="#cfd2ac"/>
+    <path d="M308 358 C320 360 332 372 340 392 L340 404 L316 404 Z" fill="#fbf4ea"/>
+  </g>
+  <path d="M157 405 C157 360 195 333 248 333 C301 333 339 360 340 405 Z" fill="none" stroke="#4c575f" stroke-width="3" stroke-linejoin="round"/>
+  <g class="x-tabac-vf-patch-marche-pas-n">
+    <path d="M248 405 L308 372" stroke="#5a4630" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <circle cx="248" cy="405" r="10" fill="#5a4630"/>
+</svg>

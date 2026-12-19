@@ -1,0 +1,29 @@
+tabac/benef-bouche	anime	Les volutes de parfum flottent doucement (translation + opacité) ; le reste fixe. Fruits simplifiés (romarin, myrtilles réduits).
+tabac/benef-cerveau	fixe	Cerveau de profil, vaisseaux simplifiés, cercle et deux feuilles ; organe statique.
+tabac/benef-coeur	anime	Le cœur bat (deux pulsations puis pause) ; tracé ECG fixe de chaque côté.
+tabac/benef-jambes	fixe	Jambes en marche sur le chemin, plis du pantalon simplifiés ; rien d'animé.
+tabac/benef-peau	anime	Les rayons autour du visage scintillent en alternance (opacité) ; visage 3/4 simplifié.
+tabac/benef-poumons	anime	Les poumons se gonflent légèrement et les flèches d'air pâlissent à l'expiration ; arbre bronchique simplifié.
+tabac/benef-sang	anime	Globules et bulles d'O2 avancent dans le vaisseau (translation + fondu) ; globules simplifiés en ellipses.
+tabac/silhouette-corps	fixe	Cadrage et organes (cœur ~265,142 ; reins ~236/282,202) conservés ; réseau vasculaire simplifié. Doute : gris sol au lieu du gris bleuté.
+tabac/vf-20min	anime	Le cœur bat ; l'horloge reste fixe (aiguilles figées sur l'original).
+tabac/vf-combinaison	fixe	Patch sur le bras, pastille à sucer et feuille centrale ; visage réduit au profil, main simplifiée. Doute : main un peu schématique.
+tabac/vf-detente	anime	La vapeur de la tasse et la fumée de la cigarette montent doucement ; collines et plante simplifiées.
+tabac/vf-double-usage	fixe	Nuage sombre unique, cigarette et vapoteuse ; nuage fait de cercles sans contour.
+tabac/vf-faux-pas	fixe	Chemin sinueux vers le soleil, empreintes en pointillés et détour en flèche ; décor simplifié.
+tabac/vf-fumer-mince	fixe	Balance penchée côté cigarette+fumée, poids empilés côté droit ; pas de mouvement.
+tabac/vf-light-roule	anime	La fumée des deux cigarettes monte doucement ; la roulée est dessinée froissée, filtre absent.
+tabac/vf-patch-marche-pas	anime	L'aiguille du cadran passe d'une dose faible à la dose réglée : le bon réglage compte ; main simplifiée.
+tabac/vf-petit-fumeur	anime	Les volutes de fumée montent doucement ; trois cigarettes, paysage et nuages simplifiés.
+tabac/vf-poids-coeur	fixe	Balance : j'ai penché le côté cœur vers le bas (message « le cœur gagne »). CORRECTION DE SENS : l'original penchait côté poids, contre le texte de la carte (« le cœur gagne toujours au change »). À valider.
+tabac/vf-poids-regime	fixe	Baskets, assiette (salade, pois chiches, carottes) et verre d'eau ; baskets stylisées en deux exemplaires.
+tabac/vf-poids	fixe	Balance en équilibre pomme / baskets ; baskets réduites.
+tabac/vf-reduire	anime	La fumée des deux premiers cendriers ondule ; suite plein / presque vide + patch / vide + plante.
+tabac/vf-substituts-coeur	fixe	Patch sur fond vert, fil en boucle, cœur anatomique allégé et branche ; cœur plus schématique que l'original.
+tabac/vf-tentatives	fixe	Personne qui monte l'escalier, empreintes, marche manquante, nuage et plante ; personnage simplifié.
+tabac/vf-trop-tard	fixe	Homme âgé de dos ouvrant la fenêtre, canne en bas à gauche ; plantes et ciel simplifiés.
+tabac/vf-vague	anime	La vague monte, culmine avec ses gouttes puis retombe (échelle verticale) ; la personne assise reste fixe.
+tabac/vf-vape-aide	fixe	Vapoteuse, patch et gomme/pastille avec traits de mouvement ; vapoteuse simplifiée.
+tabac/vf-vapeur-eau	fixe	Vapoteuse couchée, nuage chargé de particules, goutte d'eau à droite ; particules en formes simples.
+tabac/vf-vapoteuse	fixe	Vapoteuse à gauche (fine vapeur), cigarette à droite (gros nuage sombre) ; détails réduits.
+tabac/vf-volonte	anime	La clé s'approche et pivote vers la zone de cadenas, puis revient ; main et cerveau simplifiés.
