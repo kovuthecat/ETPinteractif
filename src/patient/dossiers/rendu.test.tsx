@@ -20,6 +20,12 @@ import { ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE } from './illustrations/fauxPasEtRech
 import { ILLUSTRATIONS, Illustration, illustrationConnue } from './illustrations';
 import { IMAGES_DOSSIERS } from './illustrations/images';
 import styles from './illustrations/illustrations.module.css';
+import { ILLUSTRATIONS_METHODES_ALTERNATIVES } from './illustrations/methodesAlternatives';
+import { ILLUSTRATIONS_NICOTINE_ET_FUMEE } from './illustrations/nicotineEtFumee';
+import { ILLUSTRATIONS_POURQUOI_SI_DUR } from './illustrations/pourquoiSiDur';
+import { ILLUSTRATIONS_PRISE_DE_POIDS } from './illustrations/priseDePoids';
+import { ILLUSTRATIONS_RISQUES_ET_BENEFICES } from './illustrations/risquesEtBenefices';
+import { ILLUSTRATIONS_VAPOTEUSE } from './illustrations/vapoteuse';
 import LecteurDossier from './LecteurDossier';
 import type { EtatLecture, ObjectifLecture } from './lecture';
 import ListeDossiers from './ListeDossiers';
@@ -510,6 +516,21 @@ describe('les images des écrans de dossier (P20/S4, T1)', () => {
     }
   });
 
+  it('aucun de ces 32 identifiants ne figure encore dans une table de dessins vectoriels (P20/S6)', () => {
+    const tables = {
+      fauxPasEtRechute: ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE,
+      methodesAlternatives: ILLUSTRATIONS_METHODES_ALTERNATIVES,
+      nicotineEtFumee: ILLUSTRATIONS_NICOTINE_ET_FUMEE,
+      pourquoiSiDur: ILLUSTRATIONS_POURQUOI_SI_DUR,
+      priseDePoids: ILLUSTRATIONS_PRISE_DE_POIDS,
+      risquesEtBenefices: ILLUSTRATIONS_RISQUES_ET_BENEFICES,
+      vapoteuse: ILLUSTRATIONS_VAPOTEUSE,
+    };
+    for (const [nom, table] of Object.entries(tables)) {
+      expect(Object.keys(table).filter((id) => id in IMAGES_DOSSIERS), nom).toEqual([]);
+    }
+  });
+
   it('ces 32 identifiants rendent une <img> décrite (alt de 20 caractères ou plus) ; tous les autres, un <svg>', () => {
     const images = new Set(entrees.map(([id]) => id));
     for (const id of Object.keys(ILLUSTRATIONS)) {
@@ -759,7 +780,9 @@ describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
     // Ce qui apparaît ou se déplace finit à son état de base et y reste : aucune image clé du dossier
     // ne fait repasser une opacité de 1 à 0 en fin de cycle, sauf la flamme d'envie qui se calme (reste > 0).
     const blocs = css.split('@keyframes ').slice(1).filter((b) => b.startsWith('fpr')).map((b) => b.split('\n\n')[0]);
-    expect(blocs.length).toBeGreaterThanOrEqual(15);
+    // Seuil recalculé sur les dessins restants (P20/S6) : 16 blocs `fpr*` avant le retrait des dessins
+    // remplacés par une image (F0, F3, F4, F5, F7), 9 après (six apparitions, trois galets).
+    expect(blocs.length).toBeGreaterThanOrEqual(9);
     for (const bloc of blocs) {
       const fin = /100%\s*\{([^}]*)\}/.exec(bloc)?.[1] ?? '';
       expect(fin, bloc.slice(0, 20)).not.toMatch(/opacity:\s*0\b/);
@@ -768,14 +791,11 @@ describe('le dossier 4, « Un écart, et après ? » (P11/S14, T1)', () => {
 
   it('F4 : la flamme d’envie se calme sans disparaître (le patch diminue l’envie, il ne la supprime pas)', () => {
     const f4 = trouverReel('faux-pas-et-rechute').ecrans.find((e) => e.id === 'f4')!;
-    // Sur l'image fixe, la flamme est là, petite. Règle du DESSIN vectoriel : l'écran f4 montre une
-    // image depuis P20/S4, on rend donc le dessin lui-même (retiré par P20/S6 avec les dessins remplacés).
-    const vecto = renderToStaticMarkup(createElement(ILLUSTRATIONS_FAUX_PAS_ET_RECHUTE[f4.illustration!]!));
-    expect(vecto).toContain('scale(0.6)');
-    expect(vecto).toContain('d="M0 -22 C6 -14');
-    const css = lireFichier('./illustrations/illustrations.module.css').replace(/\r\n/g, '\n');
-    const bloc = css.split('@keyframes fprF4Flamme ')[1].split('\n\n')[0];
-    expect(bloc).toContain('62%, 100% { opacity: 1; transform: scale(1); }');
+    // L'écran f4 est servi par une image depuis P20/S4 ; son dessin vectoriel est retiré (P20/S6). La
+    // règle se lit sur le texte de remplacement de l'image : la flamme se calme, elle ne disparaît pas.
+    const { alt } = IMAGES_DOSSIERS[f4.illustration!];
+    expect(alt).toMatch(/flamme d'envie se calme/);
+    expect(alt).not.toMatch(/disparaît|s'éteint|éteinte/);
   });
 
   it('le premier écran et la première question rendus', () => {

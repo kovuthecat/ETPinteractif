@@ -80,106 +80,6 @@ export function Points({ liste, cls, r = 2.2 }: { liste: Array<[number, number]>
   );
 }
 
-/** Une petite clé (la nicotine) : l'anneau à gauche, la tige vers la droite. */
-function Cle({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <circle className={styles.cOr} cx={x} cy={y} r="7" />
-      <circle className={styles.cFond} cx={x} cy={y} r="2.5" />
-      <rect className={styles.cOr} x={x + 5} y={y - 3} width="20" height="6" rx="2" />
-      <rect className={styles.cOr} x={x + 18} y={y + 2} width="4" height="6" rx="1" />
-    </g>
-  );
-}
-
-/** Un nuage gris (la fumée). */
-function Nuage({ x, y }: { x: number; y: number }) {
-  return (
-    <g className={styles.cGris}>
-      <circle cx={x} cy={y} r="10" />
-      <circle cx={x + 14} cy={y - 8} r="12" />
-      <circle cx={x + 28} cy={y + 2} r="9" />
-    </g>
-  );
-}
-
-/** Un cœur, centré en (x, y), de demi-largeur `t`. */
-function cheminCoeur(x: number, y: number, t: number): string {
-  const k = t / 31;
-  const p = (dx: number, dy: number) => `${(x + dx * k).toFixed(1)} ${(y + dy * k).toFixed(1)}`;
-  return `M${p(0, 37)} C${p(-42, 7)} ${p(-52, -23)} ${p(-31, -38)} C${p(-14, -49)} ${p(0, -36)} ${p(0, -25)} C${p(0, -36)} ${p(14, -49)} ${p(31, -38)} C${p(52, -23)} ${p(42, 7)} ${p(0, 37)} Z`;
-}
-
-// --- B1 : la cigarette se dédouble ; une clé file vers le cerveau, un nuage gris vers les poumons et le cœur, qu'il voile de gris
-//
-// Reprise P12/S15 (remarque de Thibault : « le cerveau ne ressemble pas à un cerveau ; effet délétère
-// de la fumée sur le cœur pas compris ») : le cerveau, vu de profil, a ses lobes, ses sillons, son
-// cervelet et son tronc ; les poumons ont leur trachée et le cœur se lit entre eux. Arrivée la fumée,
-// un voile gris se pose sur les poumons et le cœur, et y reste (le code du gris est celui du dossier
-// 3) ; le cerveau, lui, reste rose : la nicotine rend dépendant, c'est la fumée qui rend malade.
-
-/** Les lobes du cerveau, de profil (l'avant à gauche). */
-const LOBES: Array<[number, number, number]> = [
-  [50, 54, 17],
-  [70, 40, 20],
-  [94, 44, 18],
-  [108, 60, 14],
-  [88, 64, 18],
-  [62, 68, 16],
-  [42, 66, 13],
-];
-
-const POUMON_G = { cx: 226, cy: 70, rx: 16, ry: 26 };
-const POUMON_D = { cx: 268, cy: 70, rx: 16, ry: 26 };
-const COEUR_B1 = cheminCoeur(247, 88, 13);
-
-function B1() {
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="Une cigarette se dédouble : une petite clé, la nicotine, file vers le cerveau ; un nuage gris, la fumée, descend vers les poumons et le cœur, et les voile de gris."
-    >
-      {/* cerveau : lobes, cervelet, tronc, sillons */}
-      <rect className={styles.cTirelireFonce} x="88" y="76" width="9" height="16" rx="4.5" />
-      <ellipse className={styles.cTirelireFonce} cx="104" cy="78" rx="12" ry="8" />
-      {LOBES.map(([cx, cy, r]) => (
-        <circle key={`${cx}-${cy}`} className={styles.cRose} cx={cx} cy={cy} r={r} />
-      ))}
-      <path className={styles.tSillon} d="M44 58 q6 -8 14 -2 t14 -4" />
-      <path className={styles.tSillon} d="M66 30 q8 6 2 16 t6 14" />
-      <path className={styles.tSillon} d="M88 34 q-4 10 6 14 t2 14" />
-      <path className={styles.tSillon} d="M54 72 q8 -6 16 0 t14 0" />
-      <path className={styles.tSillon} d="M100 56 q6 2 8 10" />
-      {/* poumons, trachée, cœur */}
-      <path className={styles.tTrachee} d="M247 34 V50 M247 50 L236 58 M247 50 L258 58" />
-      <ellipse className={styles.cRose} {...POUMON_G} />
-      <ellipse className={styles.cRose} {...POUMON_D} />
-      <path className={styles.cCoeur} d={COEUR_B1} />
-      {/* le voile gris de la fumée, posé sur l'image fixe */}
-      <g className={`${styles.cVoileFumee} ${styles.nefB1Voile}`}>
-        <ellipse {...POUMON_G} />
-        <ellipse {...POUMON_D} />
-        <path d={COEUR_B1} />
-      </g>
-      {/* chemins */}
-      <path className={styles.tTirets} d="M146 148 Q128 122 118 116" />
-      <path className={styles.tTirets} d="M190 148 Q205 128 212 118" />
-      {/* la clé et le nuage, partis de la cigarette */}
-      <g className={styles.nefB1Cle}>
-        <Cle x={96} y={108} />
-      </g>
-      <g className={styles.nefB1Nuage}>
-        <Nuage x={206} y={114} />
-      </g>
-      {/* cigarette */}
-      <rect className={styles.cSol} x="112" y="152" width="88" height="15" rx="3" />
-      <rect className={styles.cOr} x="112" y="152" width="26" height="15" rx="3" />
-      <rect className={styles.cFlamme} x="198" y="152" width="7" height="15" rx="2" />
-    </svg>
-  );
-}
-
 // --- B2 : dans un vaisseau, des globules portent de l'oxygène ; la fumée arrive, des points gris prennent la place de bulles
 //
 // Au trait d'encre (P20/S5) : globules au trait, corail doux plutôt que rouge ; parois du vaisseau à l'encre.
@@ -226,87 +126,6 @@ function B2() {
       <g className={styles.nefB2Fumee}>
         <Points liste={FUMEE} cls={styles.cCo} r={2.6} />
       </g>
-    </svg>
-  );
-}
-
-// --- B3 : le cœur bat un peu plus vite à l'arrivée d'une clé ; puis la boîte des patchs et des gommes se ferme et monte hors de portée d'un enfant
-//
-// Reprise P12/S15 (remarque de Thibault : « boîte qui se ferme et se range pas comprise ») : la boîte
-// porte sur sa face un patch et une gomme, et un enfant, sous l'étagère, lève le bras sans l'atteindre
-// — la dernière phrase de l'écran (« hors de portée des enfants »). La boîte part de sa hauteur, se
-// ferme, puis monte ; l'enfant est là dès le début.
-
-function B3() {
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="Un cœur bat un peu plus vite à l'arrivée d'une clé de nicotine ; puis une boîte de patchs et de gommes se ferme et monte sur une étagère haute, hors de portée d'un enfant qui lève le bras."
-    >
-      <g className={styles.nefB3Cle}>
-        <Cle x={26} y={56} />
-      </g>
-      <path className={`${styles.cCoeur} ${styles.nefB3Coeur}`} d={cheminCoeur(110, 112, 31)} />
-      {/* battements */}
-      <g className={styles.nefB3Battements}>
-        <path className={styles.tBattement} d="M162 98 q10 10 0 20" />
-        <path className={styles.tBattement} d="M174 90 q16 18 0 36" />
-      </g>
-      {/* le sol, l'étagère haute, le chemin de la boîte */}
-      <rect className={styles.cSol} x="196" y="176" width="112" height="3" rx="1.5" />
-      <rect className={styles.cEncre} x="232" y="72" width="76" height="6" rx="3" />
-      <path className={styles.tTirets} d="M276 144 V90" />
-      {/* l'enfant, sous l'étagère, le bras levé : sa main reste loin de la boîte */}
-      <circle className={styles.cEncre} cx="220" cy="134" r="7" />
-      <rect className={styles.cEncre} x="213" y="143" width="14" height="33" rx="6" />
-      <path className={styles.tBras} d="M224 148 L238 118" />
-      {/* la boîte rangée : un patch et une gomme sur sa face */}
-      <g className={styles.nefB3Boite}>
-        <rect className={styles.cBleu} x="248" y="42" width="56" height="30" rx="5" />
-        <rect className={styles.cEau} x="256" y="49" width="16" height="16" rx="3" />
-        <path className={styles.cFond} d="M267 49 H269 a3 3 0 0 1 3 3 V54 Z" />
-        <rect className={styles.cFond} x="279" y="52" width="18" height="10" rx="5" />
-        <rect className={`${styles.cBleuFonce} ${styles.nefB3Couvercle}`} x="245" y="36" width="62" height="9" rx="3" />
-      </g>
-    </svg>
-  );
-}
-
-// --- B4 : des clés arrivent par salves sur une rangée de serrures ; de nouvelles serrures apparaissent
-
-const SERRURES = [36, 92, 148, 204];
-
-function Serrure({ x, neuve = false }: { x: number; neuve?: boolean }) {
-  return (
-    <g className={neuve ? styles.nefB4Neuve : undefined}>
-      <path className={neuve ? styles.tAnseNeuve : styles.tAnseSerrure} d={`M${x + 6} 128 v-10 a12 12 0 0 1 24 0 v10`} />
-      <rect className={neuve ? styles.cSol : styles.cGris} x={x} y="126" width="36" height="30" rx="6" />
-      {!neuve && <circle className={styles.cEncre} cx={x + 18} cy="139" r="3.5" />}
-    </g>
-  );
-}
-
-function B4() {
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="Des clés arrivent par salves sur une rangée de serrures ; au fil des salves, une nouvelle serrure apparaît au bout de la rangée."
-    >
-      {[
-        { x: 46, y: 62, delai: '0s' },
-        { x: 110, y: 52, delai: '0.2s' },
-        { x: 174, y: 64, delai: '0.4s' },
-      ].map(({ x, y, delai }) => (
-        <g key={x} className={styles.nefB4Cle} style={{ animationDelay: delai }}>
-          <Cle x={x} y={y} />
-        </g>
-      ))}
-      {SERRURES.map((x) => (
-        <Serrure key={x} x={x} />
-      ))}
-      <Serrure x={260} neuve />
     </svg>
   );
 }
@@ -423,34 +242,6 @@ function B7() {
   );
 }
 
-// --- B8 : un escalier qui descend marche par marche, à son rythme, une main posée sur la rampe
-
-/** Hauteur de la rampe à l'abscisse `x` : parallèle aux nez des marches. */
-function rampe(x: number): number {
-  return 50 + 0.4375 * (x - 52);
-}
-
-function B8() {
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="Un escalier qui descend marche par marche ; une silhouette le descend à son rythme, une main posée sur la rampe."
-    >
-      <path className={styles.cVert} d="M20 64 H84 V92 H148 V120 H212 V148 H304 V176 H20 Z" />
-      <path className={styles.tRampeEscalier} d={`M28 ${rampe(28).toFixed(1)} L276 ${rampe(276).toFixed(1)}`} />
-      {[60, 124, 188].map((x) => (
-        <path key={x} className={styles.tPoteauEscalier} d={`M${x} ${64 + 28 * Math.floor((x - 20) / 64)} V${rampe(x).toFixed(1)}`} />
-      ))}
-      <g className={styles.nefB8Marcheur}>
-        <circle className={styles.cEncre} cx="244" cy="118" r="8" />
-        <rect className={styles.cEncre} x="237" y="127" width="14" height="21" rx="6" />
-        <path className={styles.tBras} d={`M247 133 L256 ${rampe(256).toFixed(1)}`} />
-      </g>
-    </svg>
-  );
-}
-
 // --- Vignette de la tuile : une clé et un nuage gris (piste de la maquette, planche 5) ----------------
 
 function Vignette() {
@@ -466,13 +257,9 @@ function Vignette() {
 }
 
 export const ILLUSTRATIONS_NICOTINE_ET_FUMEE: Readonly<Record<IdIllustration, () => ReactElement>> = {
-  'nef-b1': B1,
   'nef-b2': B2,
-  'nef-b3': B3,
-  'nef-b4': B4,
   'nef-b5': B5,
   'nef-b6': B6,
   'nef-b7': B7,
-  'nef-b8': B8,
   'nef-vignette': Vignette,
 };

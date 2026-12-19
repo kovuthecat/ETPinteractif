@@ -19,26 +19,6 @@ function Voile({ y, hauteur }: { y: number; hauteur: number }) {
   return <rect className={styles.voile} x="0" y={y} width="320" height={hauteur} />;
 }
 
-// --- A1 : un nœud serré se desserre, boucle après boucle, sans jamais se rompre ---------------------
-
-function A1() {
-  return (
-    <svg viewBox={VUE} role="img" aria-label="Un nœud serré se desserre lentement, boucle après boucle, sans jamais se rompre.">
-      <g>
-        <path className={styles.tCorde} d="M20 104 H300" />
-        {[
-          { cx: 100, cls: styles.psdA1B1 },
-          { cx: 160, cls: styles.psdA1B2 },
-          { cx: 220, cls: styles.psdA1B3 },
-        ].map(({ cx, cls }) => (
-          // Une boucle posée sur la corde : serrée, elle se ramasse sur son point d'attache.
-          <circle key={cx} className={`${styles.tCorde} ${styles.boucle} ${cls}`} cx={cx} cy="78" r="26" vectorEffect="non-scaling-stroke" />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 // --- A2 : trois fils se tressent en une corde ; une lueur passe d'un fil à l'autre aux croisements --
 
 const TRESSE = { depart: 20, fin: 300, debutTresse: 84, centre: 98, amplitude: 24, periode: 104, ecart: 46 };
@@ -99,68 +79,6 @@ function A2() {
           style={{ animationDelay: `${(4.2 + (k * 4.2) / CROISEMENTS.length).toFixed(2)}s` }}
         />
       ))}
-    </svg>
-  );
-}
-
-// --- A3 : l'aiguille de la jauge de nicotine descend ; de petits signes s'allument ; l'aide arrive en dernier
-//
-// Reprise P12/S15 (remarque de Thibault : « la jauge ressemble à une cigarette, icône rose en dernier
-// pas clair ») : la jauge devient un cadran à aiguille, qui ne se lit plus comme un bâton ; la main
-// rose, illisible, devient une bulle de conseil marquée d'une croix de pharmacie (le motif de F4),
-// ce que dit la dernière phrase de l'écran (« un pharmacien ou un médecin peut vous conseiller »).
-
-/** Pivot de l'aiguille du cadran. */
-const CADRAN = { x: 48, y: 98, r: 34 };
-
-function A3() {
-  const { x, y, r } = CADRAN;
-  // Sur l'image fixe, l'aiguille est basse, couchée vers la gauche (le taux a baissé).
-  const angle = (200 * Math.PI) / 180;
-  const pointe = { x: x + (r - 8) * Math.cos(angle), y: y + (r - 8) * Math.sin(angle) };
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="L'aiguille d'une jauge de nicotine descend ; autour d'une silhouette s'allument un à un de petits signes : un éclair, un nuage, une lune barrée, une assiette ; en dernier, une bulle de conseil marquée d'une croix de pharmacie apparaît."
-    >
-      {/* le cadran : un demi-disque, la zone haute à droite plus foncée */}
-      <path className={styles.cSol} d={`M${x - r} ${y} A${r} ${r} 0 0 1 ${x + r} ${y} Z`} />
-      <path className={styles.cOr} d={`M${x} ${y} L${x + r * Math.cos(-Math.PI / 4)} ${y + r * Math.sin(-Math.PI / 4)} A${r} ${r} 0 0 1 ${x + r} ${y} Z`} />
-      <path className={styles.cFond} d={`M${x - r + 12} ${y} A${r - 12} ${r - 12} 0 0 1 ${x + r - 12} ${y} Z`} />
-      <rect className={styles.cSol} x={x - r - 4} y={y} width={2 * r + 8} height="4" rx="2" />
-      {/* l'aiguille : le cercle invisible centre sa boîte sur le pivot, autour duquel elle tourne */}
-      <g className={styles.psdA3Aiguille}>
-        <circle cx={x} cy={y} r={r - 6} fill="none" />
-        <path className={styles.tAiguilleCadran} d={`M${x} ${y} L${pointe.x.toFixed(1)} ${pointe.y.toFixed(1)}`} />
-        <circle className={styles.cEncre} cx={x} cy={y} r="5" />
-      </g>
-      <circle className={styles.cEncre} cx="160" cy="76" r="20" />
-      <path className={styles.cEncre} d="M126 166 C126 118 194 118 194 166 Z" />
-      {/* éclair */}
-      <path className={`${styles.cOr} ${styles.psdA3P1}`} d="M104 46 L94 66 H103 L97 84 L114 60 H105 L111 46 Z" />
-      {/* nuage */}
-      <g className={`${styles.cGris} ${styles.psdA3P2}`}>
-        <circle cx="212" cy="50" r="9" />
-        <circle cx="224" cy="44" r="11" />
-        <circle cx="236" cy="52" r="8" />
-      </g>
-      {/* lune barrée */}
-      <g className={styles.psdA3P3}>
-        <path className={styles.cBleu} d="M226 104 a16 16 0 1 0 0 24 a12 12 0 1 1 0 -24 Z" />
-        <path className={styles.tBarre} d="M208 132 L238 100" />
-      </g>
-      {/* assiette */}
-      <g className={styles.psdA3P4}>
-        <ellipse className={styles.cSol} cx="98" cy="122" rx="18" ry="7" />
-        <ellipse className={styles.cGris} cx="98" cy="120" rx="9" ry="3" />
-      </g>
-      {/* en dernier, l'aide : une bulle de conseil, une croix de pharmacie ; sa pointe vers la silhouette */}
-      <g className={styles.psdA3Aide}>
-        <path className={styles.cSol} d="M260 138 H294 a10 10 0 0 1 10 10 V170 a10 10 0 0 1 -10 10 H252 L234 188 L240 176 V148 a10 10 0 0 1 10 -10 Z" />
-        <rect className={styles.cVertFonce} x="266" y="144" width="12" height="32" rx="2.5" />
-        <rect className={styles.cVertFonce} x="256" y="154" width="32" height="12" rx="2.5" />
-      </g>
     </svg>
   );
 }
@@ -315,43 +233,6 @@ function A6() {
   );
 }
 
-// --- A7 : un chemin en montée ; deux rampes apparaissent ; la silhouette avance d'un pas plus sûr ---
-
-/** Hauteur de la pente à l'abscisse `x` (du bas à gauche vers le haut à droite). */
-function pente(x: number): number {
-  return 180 - 0.375 * (x - 16);
-}
-
-function Rampe({ ecart, cls }: { ecart: number; cls: string }) {
-  const y = (x: number) => (pente(x) - ecart).toFixed(1);
-  return (
-    <g className={cls}>
-      <path className={styles.tRampe} d={`M28 ${y(28)} L300 ${y(300)}`} />
-      {[60, 150, 240].map((x) => (
-        <path key={x} className={styles.tPoteau} d={`M${x} ${pente(x).toFixed(1)} V${y(x)}`} />
-      ))}
-    </g>
-  );
-}
-
-function A7() {
-  return (
-    <svg
-      viewBox={VUE}
-      role="img"
-      aria-label="Un chemin en montée ; deux rampes apparaissent le long du chemin, et la silhouette avance d'un pas plus sûr."
-    >
-      <path className={styles.cVert} d={`M16 ${pente(16)} L304 ${pente(304)} L304 196 L16 196 Z`} />
-      <Rampe ecart={50} cls={`${styles.tRampeAccompagnement} ${styles.psdA7R1}`} />
-      <Rampe ecart={28} cls={`${styles.tRampeManque} ${styles.psdA7R2}`} />
-      <g className={styles.psdA7Marcheur}>
-        <circle className={styles.cEncre} cx="220" cy="64" r="9" />
-        <rect className={styles.cEncre} x="213" y="74" width="14" height={(pente(220) - 74).toFixed(1)} rx="6" />
-      </g>
-    </svg>
-  );
-}
-
 // --- Vignette de la tuile : un fil qui boucle (piste de la maquette, planche 5) --------------------
 
 function Vignette() {
@@ -364,12 +245,9 @@ function Vignette() {
 }
 
 export const ILLUSTRATIONS_POURQUOI_SI_DUR: Readonly<Record<IdIllustration, () => ReactElement>> = {
-  'psd-a1': A1,
   'psd-a2': A2,
-  'psd-a3': A3,
   'psd-a4': A4,
   'psd-a5': A5,
   'psd-a6': A6,
-  'psd-a7': A7,
   'psd-vignette': Vignette,
 };

@@ -12,9 +12,10 @@ import { ILLUSTRATIONS_VAPOTEUSE } from './vapoteuse';
 
 /**
  * Les illustrations des dossiers (plan P11, S12 ; `docs/patient/L4-apprendre.md`, « Forme arrêtée »
- * §2) : du SVG écrit dans le code, animé en CSS (`illustrations.module.css`), ou, pour 32 écrans, une
- * image validée (`images.tsx`, plan P20/S4) ; ni vidéo ni réseau. Style B : aplats doux, sans contour
- * ni dégradé, dans la veine du compagnon.
+ * §2) : une image validée (`images.tsx`, plan P20/S4) pour 32 écrans ; pour les autres, du SVG écrit
+ * dans le code, animé en CSS (`illustrations.module.css`) ; ni vidéo ni réseau. Les 13 schémas
+ * retouchés (P20/S5) portent le trait d'encre et la palette des images ; les autres dessins restent
+ * en aplats doux, sans contour ni dégradé, dans la veine du compagnon.
  *
  * Le contenu (`src/content/tabac/dossiers/`) ne connaît qu'un identifiant ; cette table le relie à
  * son dessin. Chaque dessin :
@@ -35,8 +36,8 @@ export const ILLUSTRATIONS: Readonly<Record<IdIllustration, DessinDossier>> = {
   ...ILLUSTRATIONS_PRISE_DE_POIDS,
   ...ILLUSTRATIONS_VAPOTEUSE,
   ...ILLUSTRATIONS_METHODES_ALTERNATIVES,
-  // En dernier, voulu : une image l'emporte sur le dessin du même identifiant. Les dessins remplacés
-  // restent ici, intacts, le temps que P20/S5 redessine les mêmes fichiers ; P20/S6 les retirera.
+  // Les identifiants servis par une image n'ont plus de dessin : les deux tables sont disjointes
+  // (gardé par `rendu.test.tsx`), l'ordre n'est plus porteur.
   ...ILLUSTRATIONS_IMAGES,
 };
 
