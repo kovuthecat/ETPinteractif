@@ -2585,3 +2585,38 @@ describe('« Mes pensées-pièges » pendant une envie : « Mes réponses », en
     expect(texte(h)).not.toContain('Cochez celles que vous reconnaissez');
   });
 });
+
+describe('les pictos des outils : les images validées (P20/S2, T1)', () => {
+  /** Existence d'un fichier sur le disque : `getBuiltinModule`, comme les autres tests de lecture de fichiers voisins. */
+  function existe(cheminRelatif: string): boolean {
+    const fs = (
+      globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }
+    ).process?.getBuiltinModule?.('node:fs') as { existsSync: (chemin: URL) => boolean };
+    return fs.existsSync(new URL(cheminRelatif, import.meta.url));
+  }
+
+  it('chacun des outils a son image sur le disque', () => {
+    expect(OUTILS).toHaveLength(18);
+    for (const o of OUTILS) {
+      expect(existe(`../../../public/patient/illustrations/outils/${o.id}.webp`), o.id).toBe(true);
+    }
+  });
+
+  it('la carte rendue porte ce fichier, aussi pour « Mes raisons » et « Mes pensées-pièges », jamais l\'ancien PNG', () => {
+    for (const id of ['outil-vague-4d', 'outil-mes-raisons', 'outil-pensees-pieges']) {
+      const outil = OUTILS.find((o) => o.id === id)!;
+      const html = renderToStaticMarkup(
+        createElement(CarteOutil, {
+          outil,
+          favori: false,
+          onBasculerFavori: rien,
+          onDemarrer: rien,
+          commentOuvert: false,
+          onBasculerComment: rien,
+        }),
+      );
+      expect(html, id).toContain(`src="${import.meta.env.BASE_URL}patient/illustrations/outils/${id}.webp"`);
+      expect(html, id).not.toContain('illustrations/tabac/');
+    }
+  });
+});
