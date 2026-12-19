@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "session": "P19/S1",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "f8683d6f4c2e3823036b7dd49eeff2628ea93b49984b641da520a771765f4137",
+  "nonSuivis": [
+    "src/patient/pensees/contenu.ts",
+    "src/patient/pensees/pensees.test.ts",
+    "src/patient/pensees/pensees.ts"
+  ],
+  "date": "2026-12-19T10:15:35.487Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16791
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15688
+    }
+  ]
+}
