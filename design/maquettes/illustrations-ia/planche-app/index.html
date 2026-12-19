@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App patient : toutes les illustrations refaites</title>
+<meta name="claude:search" content="Planche de jugement des illustrations de l'app patient refaites par ChatGPT : 18 pictogrammes d'outils, 6 produits de substitution, 13 scènes des fiches et du protocole, 3 bandeaux d'ouverture, et l'analyse un par un des 57 schémas des dossiers avec une proposition de refonte. Cases à cocher, recommandations pré-cochées, remarques et bouton de copie des choix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f9f3ea,#1d1814);--card:light-dark(#fff,#2a231e);--ink:light-dark(#2a1f19,#f3ebe1);
+  --muted:light-dark(#6b5a4e,#bfae9f);--line:light-dark(#e8dccd,#4a3e35);--nav:light-dark(#2f6b85,#8cc3db);
+  --ok:light-dark(#5b9461,#8cc492);--warn:light-dark(#d9a441,#e6bd6b);--bad:light-dark(#b94a3a,#e58a7b);
+  --cartouche:#f9f3ea;
+  --shadow:0 2px 10px light-dark(rgba(80,50,20,.10),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px}h3{font-size:19px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:36px}
+p{margin:.5em 0 0;max-width:70ch}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fact{background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:var(--nav)}
+.fact span{font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero img{width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow);display:block;background:var(--cartouche)}
+.hero img.wide{grid-column:span 3;aspect-ratio:3/2;object-fit:cover}
+section.lot{display:grid;gap:14px}
+.lead{color:var(--muted);font-size:15px}
+.reco-box{background:var(--card);border-left:4px solid var(--nav);border-radius:10px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow)}
+.pictos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.picto{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px;display:grid;gap:8px;justify-items:center;text-align:center}
+.picto .big{width:112px;height:112px;border-radius:12px;background:var(--cartouche);display:block}
+.picto .real{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.picto .real img{width:64px;height:64px;border-radius:8px;background:var(--cartouche);padding:2px}
+.picto.produit .real img{width:72px;height:72px}
+.picto b{font-size:14px;line-height:1.25}
+.picto label{font-size:13px;display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.picto:has(input:checked){outline:2px solid var(--bad)}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.scene{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px}
+.scene .imgs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px;align-items:end}
+.scene img{width:100%;height:auto;display:block;border-radius:10px;background:var(--cartouche)}
+.scene .vign figcaption{font-size:11px;color:var(--muted);text-align:center}
+.scene figure{margin:0}
+.scene .avant{font-size:14px;color:var(--muted)}
+.bandeaux{display:grid;gap:16px}
+.bandeau{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:grid;gap:10px}
+.bandeau img{width:100%;max-width:520px;height:auto;display:block;border-radius:10px;background:var(--cartouche)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;margin-bottom:6px;width:100%}
+.opt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;font-size:15px}
+.opt:has(input:checked){border-color:var(--nav);background:light-dark(#eaf2f6,#23343d)}
+.reco{font-size:12px;color:var(--nav);font-weight:600}
+.alerte{font-size:14px;color:var(--bad);margin:0}
+textarea{width:100%;min-height:56px;font:16px/1.4 inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:'Source Serif 4',Georgia,serif;font-size:15px;position:sticky;top:0;background:var(--card)}
+td.v-ia{color:var(--ok)}td.v-ret{color:var(--warn)}td.v-tq{color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.pill.ia{background:light-dark(#e3efe4,#223326);color:var(--ok)}
+.pill.ret{background:light-dark(#f7ecd6,#3a2f1c);color:var(--warn)}
+.pill.tq{background:light-dark(#eee6dc,#3a3029);color:var(--muted)}
+section.global{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:grid;gap:18px}
+.copy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.copy button{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--nav);color:light-dark(#fff,#10202a);font:600 17px 'Work Sans',sans-serif;cursor:pointer}
+.copy output{font-size:14px;color:var(--ok)}
+pre#out{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font-size:13px;display:none}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Toutes les illustrations de l'app patient, refaites</h1>
+      <p>Même méthode que les substituts : ChatGPT, une seule conversation, le personnage non genré, la palette de l'app, aucun texte dans l'image. Pictogrammes et produits sont nés en planches, découpées ensuite une à une.</p>
+      <p>Par défaut tout est à adopter : cochez seulement ce qui ne va pas, et dites pourquoi.</p>
+      <div class="facts">
+        <div class="fact"><b>40</b><span>images générées</span></div>
+        <div class="fact"><b>~8 Ko</b><span>par pictogramme (WebP)</span></div>
+        <div class="fact"><b>~41 Ko</b><span>par scène (WebP 768 px)</span></div>
+        <div class="fact"><b>57</b><span>schémas des dossiers analysés</span></div>
+      </div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <img class="wide" src="img/envies-soir.webp" alt="">
+      <img src="img/outil-surfer.webp" alt=""><img src="img/produit-spray.webp" alt=""><img src="img/outil-recompense.webp" alt="">
+    </div>
+  </div>
+
+  <section class="lot" aria-labelledby="t-outils">
+    <h2 id="t-outils">1. Les pictogrammes des outils</h2>
+    <p class="lead">En tête des cartes d'outil, à 64 px. Chaque vignette montre la taille réelle à côté du dessin agrandi. Deux nouveaux : « Mes pensées-pièges » et « Mes raisons », qui n'avaient pas d'image.</p>
+    <div class="pictos" id="pictos-outils"></div>
+    <label for="remarque-outils"><b>Remarque sur les pictogrammes</b></label>
+    <textarea id="remarque-outils" placeholder="Ex. refus : la main ressemble à un « stop » ; préférer…"></textarea>
+  </section>
+
+  <section class="lot" aria-labelledby="t-produits">
+    <h2 id="t-produits">2. Les produits</h2>
+    <p class="lead">Sur les cartes de « Mes substituts », à 72 px. Génériques, sans marque ni texte. Le patch a sa pellicule décollée pour ne pas passer pour un pansement.</p>
+    <div class="pictos" id="pictos-produits"></div>
+    <label for="remarque-produits"><b>Remarque sur les produits</b></label>
+    <textarea id="remarque-produits" placeholder="Ex. comprimés : trop proches de la pastille"></textarea>
+  </section>
+
+  <section class="lot" aria-labelledby="t-scenes">
+    <h2 id="t-scenes">3. Les scènes des fiches et du protocole</h2>
+    <p class="lead">Aujourd'hui des dessins SVG animés (boîte 320 × 196 sur l'écran, recadrés en carré dans les listes). À droite de chaque image, le recadrage carré tel qu'il apparaîtrait en vignette.</p>
+    <div class="scenes" id="scenes"></div>
+  </section>
+
+  <section class="lot" aria-labelledby="t-bandeaux">
+    <h2 id="t-bandeaux">4. Les bandeaux de la présentation</h2>
+    <p class="lead">Les trois esquisses du premier lancement (le logo de l'app, sur le premier écran, ne change pas). Bande large et basse, recadrée sur le dessin.</p>
+    <div class="bandeaux" id="bandeaux"></div>
+  </section>
+
+  <section class="lot" aria-labelledby="t-schemas">
+    <h2 id="t-schemas">5. Les schémas des dossiers : lesquels refaire</h2>
+    <p class="lead">57 dessins, lus un par un avec le texte de leur page. Critère : un générateur invente les courbes, les chiffres et les repères, et ne sait pas écrire. Un schéma dont <b>la forme est le message</b> reste en vecteur ; une scène figurée, aujourd'hui grossière, gagne à être refaite.</p>
+    <div class="reco-box"><b>Proposition :</b> 32 à refaire en image (une vingtaine d'images suffisent, plusieurs pages partagent la même scène : escalier, « hors de portée des enfants », chemin à rampes, téléphone, patch sur le bras, buste), 13 à garder en vecteur en reprenant le dessin, 12 à garder tels quels. Le « 39 89 », les mots « Patch / Cigarette » et la flamme d'envie restent superposés en vecteur, jamais dessinés par l'IA.</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dossier</th><th><span class="pill ia">Refaire en image</span></th><th><span class="pill ret">Vecteur, retoucher</span></th><th><span class="pill tq">Tel quel</span></th></tr></thead>
+      <tbody id="schemas"></tbody>
+    </table></div>
+    <fieldset>
+      <legend>Que faire des schémas ?</legend>
+      <label class="opt"><input type="radio" name="schemas" id="schemas-familles" value="Refaire les 32 scènes figurées par familles (~20 images), retoucher les 13 vecteurs ensuite" checked> Refaire les scènes figurées, par familles <span class="reco">recommandé</span></label>
+      <label class="opt"><input type="radio" name="schemas" id="schemas-test" value="D'abord un dossier test (Faux pas et rechute), puis décider"> D'abord un seul dossier test</label>
+      <label class="opt"><input type="radio" name="schemas" id="schemas-rien" value="Ne pas toucher aux schémas pour l'instant"> Ne pas y toucher pour l'instant</label>
+    </fieldset>
+    <p class="note">Recommandé parce que les familles réutilisables divisent le travail par moitié et gardent la même scène d'une page à l'autre. Revers : une relecture médicale des organes générés (nicotine et fumée b1, risques d1/d3) est indispensable. Si vous doutez du rendu sur des sujets anatomiques, préférez le dossier test.</p>
+    <label for="remarque-schemas"><b>Remarque sur les schémas</b></label>
+    <textarea id="remarque-schemas" placeholder="Ex. garder la tresse ; refaire aussi la courbe des à-coups…"></textarea>
+  </section>
+
+  <section class="global" aria-label="Questions d'ensemble">
+    <h2>Avant l'intégration</h2>
+    <fieldset>
+      <legend>Les dessins animés des fiches et du protocole (13 scènes, et les schémas refaits)</legend>
+      <label class="opt"><input type="radio" name="anim" id="anim-fixe" value="Images fixes, avec un simple fondu d'apparition" checked> Images fixes, fondu d'apparition <span class="reco">recommandé</span></label>
+      <label class="opt"><input type="radio" name="anim" id="anim-svg" value="Garder les SVG animés, n'utiliser les images qu'en vignette"> Garder les SVG animés à l'écran</label>
+      <label class="opt"><input type="radio" name="anim" id="anim-diptyque" value="Diptyques avant/après là où le mouvement porte le sens"> Diptyques avant / après</label>
+    </fieldset>
+    <p class="note">Recommandé parce que vous avez jugé les silhouettes SVG trop grossières pour rester, et que chaque image a été composée pour dire son message à l'arrêt (flamme qui rapetisse, vague qui redescend). Revers : le brief patient avait choisi le mouvement ; une histoire en deux temps (trébucher puis repartir) se lit moins bien. Si un écran perd son sens sans mouvement, le diptyque le rattrape au cas par cas.</p>
+    <fieldset>
+      <legend>Format des fichiers dans l'app</legend>
+      <label class="opt"><input type="radio" name="format" id="format-webp" value="WebP : pictos 256 px (~8 Ko), scènes 768 px (~41 Ko)" checked> WebP, pictos 256 px et scènes 768 px <span class="reco">recommandé</span></label>
+      <label class="opt"><input type="radio" name="format" id="format-png" value="PNG compressé"> PNG compressé (3 à 8 fois plus lourd)</label>
+    </fieldset>
+    <p class="note">Une quarantaine d'images ajoutent environ 0,8 Mo à l'app en WebP, toutes servies hors ligne comme le reste. L'intégration est un plan à part (images dans <code>public/</code>, repli si une image manque), aucune dépendance ajoutée.</p>
+    <label for="remarque-generale"><b>Remarque générale</b></label>
+    <textarea id="remarque-generale" placeholder="Style, personnage, couleurs…"></textarea>
+    <div class="copy"><button type="button" id="copier">Copier mes choix</button><output id="copie-ok"></output></div>
+    <pre id="out"></pre>
+  </section>
+</main>
+
+<script>
+{
+const OUTILS = [
+  ['vague-4d', 'Laisser passer la vague'], ['si-alors', 'Mes plans « si… alors… »'], ['pensees-pieges', 'Mes pensées-pièges', 'nouveau'],
+  ['bouger', 'Bouger 10 minutes'], ['respiration', 'Respirer pour redescendre'], ['surfer', "Surfer sur l'envie"],
+  ['place-nette', 'Faire place nette'], ['routine', 'Casser la routine'], ['mains-bouche', 'Occuper les mains et la bouche'],
+  ['journal', "Une semaine d'observation"], ['refus', 'Ma phrase de refus'], ['recompense', 'Se récompenser'],
+  ['anti-ennui', 'La liste anti-ennui'], ['faux-pas', "Si j'ai un écart"], ['substituts', 'Traiter le manque'],
+  ['jouer', 'Jouer'], ['regarder', 'Regarder'], ['mes-raisons', 'Mes raisons', 'nouveau'],
+];
+const PRODUITS = [['patch', 'Patch'], ['gomme', 'Gomme'], ['pastille', 'Pastille'], ['sublingual', 'Comprimé sublingual'], ['spray', 'Spray buccal'], ['vapoteuse', 'Vapoteuse']];
+const SCENES = [
+  ['envies-matin', 'Fiche « Les envies du matin »', 'Au réveil, la flamme d\'envie près de la tête, le patch au bras, le jour qui se lève.'],
+  ['envies-soir', 'Fiche « Les envies de fin de journée »', 'La vague d\'envie monte et redescend d\'elle-même ; la personne la regarde passer.'],
+  ['situations', 'Fiche « Les envies liées à un moment »', 'La tasse mène au verre d\'eau ; le paquet reste à l\'écart, pâli.'],
+  ['sommeil', 'Fiche « Un sommeil perturbé »', 'Plusieurs nuits sous une même loupe : c\'est l\'ensemble qui compte.'],
+  ['apres-cigarette', 'Fiche « Un écart après l\'arrêt »', 'Un caillou derrière, on repart, le patch toujours au bras.'],
+  ['faire-le-point', 'Fiche « Faire le point avec un soignant »', 'On règle ensemble, autour de la boîte.', 'refaire', 'Le soignant paraît féminin (chignon, cils) : à refaire avec le soignant neutre de la scène « Les limites ».'],
+  ['confiance', 'Fiche « Quand la confiance manque »', 'La main sur une rampe verte, au pied de l\'escalier.'],
+  ['protocole-associer', 'Protocole « Associer »', 'Le patch en fond ; la pastille répond à l\'envie, la flamme rapetisse.'],
+  ['protocole-observer', 'Protocole « Observer »', 'Signes du manque et de l\'excès, même poids ; la loupe sur le sommeil, commun aux deux.'],
+  ['protocole-ajuster', 'Protocole « Ajuster »', 'La balance retrouve l\'équilibre : rien ne dit une dose.', 'adopter', 'Le patch ressemble un peu à un biscuit : à retoucher si cela gêne.'],
+  ['protocole-dans-le-temps', 'Protocole « Dans le temps »', 'Un sentier sans borne, on prend le temps.'],
+  ['protocole-limites', 'Protocole « Les limites »', 'On demande conseil, sans alarme.'],
+  ['protocole-idees-fausses', 'Protocole « Idées fausses »', 'La pelote se démêle en une pensée claire.'],
+];
+const BANDEAUX = [
+  ['p-espaces', 'Écran « Comprendre, et suivre son chemin »', 'Le livre et l\'ampoule pour « Comprendre », le sentier et le drapeau pour « Mon parcours ».'],
+  ['p-tel', 'Écran « Rien ne quitte votre téléphone »', 'Le carnet dans le téléphone, le bouclier, les données groupées autour : rien ne part.'],
+  ['p-aide', 'Écran « Où trouver de l\'aide »', 'Le combiné, une main tendue, un cœur : chaleureux, jamais l\'urgence.'],
+];
+const SCHEMAS = [
+  ['Pourquoi est-ce si dur', 'a1 nœud qui se desserre · a3 le manque (personne fatiguée) · a7 chemin à deux rampes (sert 3 pages)', 'a5 objets reliés à la cigarette · a6 dent de scie entre deux cigarettes', 'a2 tresse · a4 vagues · vignette'],
+  ['Nicotine et fumée', 'b1 nicotine vers le cerveau, fumée vers poumons et cœur · b3 boîte rangée haut · b4 cadenas et clés · b8 escalier descendant', 'b2 globules et monoxyde · b5 courbes cigarette / substitut · b6 à-coups contre continu · b7 patch et pastille', 'vignette'],
+  ['Risques et bénéfices', 'd1 buste et organes · d3 même base · d4 souffle, tirelire, air clair', '—', 'd5 chemin à repères · vignette'],
+  ['Faux pas et rechute', 'f0 escalier vers une porte · f3 marche ratée, rattrapée · f4 patch sur le bras · f5 soirée et loupe · f7 téléphone, main tendue (« 39 89 » superposé)', 'f1 sept pas, un gris · f2 deux plateaux · f6 trois sentiers et galets', 'vignette'],
+  ['Prise de poids', 'p0 sentier vers une porte · p3 main vers un verre d\'eau · p4 patch, bulle de faim · p6 marche, envies qui s\'éteignent · p7 cœur calme · p8 cabinet, téléphone (« 39 89 » superposé)', 'p1 six silhouettes et flèches · p5 plateau qui bascule', 'p2 courbe · vignette'],
+  ['La vapoteuse', 'v1 deux personnes · v3 deux chemins, entraide · v4 mégot éteint et vapoteuse · v6 flacon rangé haut · v7 escalier', 'v2 fumée chargée contre volute · v5 flamme et bouffée', 'vignette'],
+  ['Méthodes alternatives', 'm1 aiguille, goutte, spirale, loupe · m3 oreille et points · m4 flacon hors de portée · m5 chemin à rampes et vague · m6 sentiers qui convergent · m7 téléphone, ordonnance (« 39 89 » superposé)', '—', 'm2 pendule · vignette'],
+];
+const VERDICTS = [['adopter', 'Adopter'], ['retoucher', 'Retoucher'], ['refaire', 'Refaire']];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const picto = (kind, id, nom, badge) => `
+  <div class="picto${kind === 'produit' ? ' produit' : ''}">
+    <img class="big" src="img/${kind}-${id}.webp" alt="${esc(nom)}" loading="lazy">
+    <span class="real"><img src="img/${kind}-${id}.webp" alt="" loading="lazy"> taille réelle</span>
+    <b>${esc(nom)}${badge ? ` <span class="reco">${badge}</span>` : ''}</b>
+    <label><input type="checkbox" id="refaire-${kind}-${id}" data-nom="${esc(nom)}"> à refaire</label>
+  </div>`;
+document.getElementById('pictos-outils').innerHTML = OUTILS.map(([id, n, b]) => picto('outil', id, n, b)).join('');
+document.getElementById('pictos-produits').innerHTML = PRODUITS.map(([id, n]) => picto('produit', id, n)).join('');
+
+const verdicts = (id, reco) => `<fieldset><legend>Verdict</legend>${VERDICTS.map(([v, l]) => `<label class="opt"><input type="radio" name="verdict-${id}" id="verdict-${id}-${v}" value="${l}"${v === reco ? ' checked' : ''}> ${l}${v === reco ? ' <span class="reco">recommandé</span>' : ''}</label>`).join('')}</fieldset>`;
+document.getElementById('scenes').innerHTML = SCENES.map(([id, titre, sens, reco = 'adopter', alerte]) => `
+  <article class="scene" aria-label="${esc(titre)}">
+    <h3>${esc(titre)}</h3>
+    <div class="imgs">
+      <figure><img src="img/${id}.webp" alt="${esc(sens)}" loading="lazy" width="768" height="512"></figure>
+      <figure class="vign"><img src="img/${id}-vignette.webp" alt="" loading="lazy" width="256" height="256"><figcaption>vignette</figcaption></figure>
+    </div>
+    <p class="avant">${esc(sens)}</p>
+    ${alerte ? `<p class="alerte">${esc(alerte)}</p>` : ''}
+    ${verdicts(id, reco)}
+    <textarea id="remarque-${id}" aria-label="Remarque : ${esc(titre)}" placeholder="Quoi changer ?"></textarea>
+  </article>`).join('');
+document.getElementById('bandeaux').innerHTML = BANDEAUX.map(([id, titre, sens]) => `
+  <article class="bandeau" aria-label="${esc(titre)}">
+    <h3>${esc(titre)}</h3>
+    <img src="img/${id}.webp" alt="${esc(sens)}" loading="lazy">
+    <p class="avant note">${esc(sens)}</p>
+    ${verdicts(id, 'adopter')}
+    <textarea id="remarque-${id}" aria-label="Remarque : ${esc(titre)}" placeholder="Quoi changer ?"></textarea>
+  </article>`).join('');
+document.getElementById('schemas').innerHTML = SCHEMAS.map(([d, ia, ret, tq]) => `<tr><td><b>${esc(d)}</b></td><td class="v-ia">${esc(ia)}</td><td class="v-ret">${esc(ret)}</td><td class="v-tq">${esc(tq)}</td></tr>`).join('');
+
+const val = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value ?? '';
+const txt = (id) => document.getElementById(id)?.value.trim() ?? '';
+function rows() {
+  const r = [];
+  for (const [kind, list] of [['outil', OUTILS], ['produit', PRODUITS]])
+    for (const [id, nom] of list) r.push({ Lot: kind === 'outil' ? 'Pictogramme' : 'Produit', Image: nom, Verdict: document.getElementById(`refaire-${kind}-${id}`).checked ? 'Refaire' : 'Adopter', Remarque: '' });
+  for (const [id, titre] of [...SCENES, ...BANDEAUX]) r.push({ Lot: id.startsWith('p-') ? 'Bandeau' : 'Scène', Image: titre, Verdict: val(`verdict-${id}`), Remarque: txt(`remarque-${id}`) });
+  return r;
+}
+function texte() {
+  const aRefaire = (kind, list) => list.filter(([id]) => document.getElementById(`refaire-${kind}-${id}`).checked).map(([, n]) => n);
+  const ro = aRefaire('outil', OUTILS), rp = aRefaire('produit', PRODUITS);
+  const sc = [...SCENES, ...BANDEAUX].map(([id, titre]) => `- ${titre} : ${val(`verdict-${id}`)}${txt(`remarque-${id}`) ? ` — ${txt(`remarque-${id}`)}` : ''}`);
+  return [
+    'Illustrations de l\'app patient (planche ChatGPT) :',
+    `Pictogrammes : ${ro.length ? `à refaire — ${ro.join(', ')}` : 'tous adoptés'}${txt('remarque-outils') ? ` — ${txt('remarque-outils')}` : ''}`,
+    `Produits : ${rp.length ? `à refaire — ${rp.join(', ')}` : 'tous adoptés'}${txt('remarque-produits') ? ` — ${txt('remarque-produits')}` : ''}`,
+    'Scènes et bandeaux :', ...sc,
+    `Schémas des dossiers : ${val('schemas')}${txt('remarque-schemas') ? ` — ${txt('remarque-schemas')}` : ''}`,
+    `Animation : ${val('anim')}`, `Format : ${val('format')}`,
+    ...(txt('remarque-generale') ? [`Remarque générale : ${txt('remarque-generale')}`] : []),
+  ].join('\n');
+}
+document.getElementById('copier').addEventListener('click', async () => {
+  const t = texte(), out = document.getElementById('out'), ok = document.getElementById('copie-ok');
+  try { await navigator.clipboard.writeText(t); ok.textContent = 'Copié : collez-le dans la conversation.'; }
+  catch { out.textContent = t; out.style.display = 'block'; ok.textContent = 'Copie refusée : sélectionnez le texte ci-dessous.'; }
+});
+addEventListener('claude:export', (e) => e.detail.setRows('#scenes', rows()));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

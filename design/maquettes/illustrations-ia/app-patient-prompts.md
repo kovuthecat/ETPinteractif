@@ -1,0 +1,64 @@
+# Illustrations de l'app patient — série ChatGPT (2026-12-19)
+
+Suite validée de la série des substituts (`substituts-prompts.md`). Même conversation ChatGPT, même
+style, même personnage non genré. Périmètre arrêté avec Thibault : les illustrations ; les schémas des
+dossiers sont analysés un par un à part (refonte seulement où elle sert, jamais sur une donnée exacte).
+
+## Ce qui est refait
+
+| Lot | Où dans l'app | Taille d'affichage | Forme demandée |
+|---|---|---|---|
+| 18 pictos d'outils (`outil-<id>`, dont `pensees-pieges` et `mes-raisons` qui n'avaient pas d'image) | carte d'outil, `PatientSituations` | 64 px | 2 planches 3×3, découpées |
+| 6 produits (`produit-<forme>`) | carte de forme, `PatientSubstituts` | 72 px (et jusqu'à 328 px) | 1 planche 3×2, découpée |
+| 13 dessins d'écran (`src/patient/illustrations/`) | fiches du compagnon, sections du protocole | boîte 320×196 + vignette carrée | 1 image 3:2 chacune, sujet centré |
+| 3 esquisses d'ouverture (`p-espaces`, `p-tel`, `p-aide`) | présentation au premier lancement | bandeau 320×96 à 110 | 1 image 3:2, sujet dans la bande centrale |
+
+Non refait : `p-app` (le logo de l'app), les jeux, le compagnon dessiné, les badges, le chemin de pierres
+(dessins fonctionnels, animés ou interactifs).
+
+**Revers à arbitrer à l'intégration** : les 13 dessins d'écran sont animés en CSS aujourd'hui (choix du
+brief patient). Une image générée est fixe.
+
+## Pictos — règle de style
+
+Un seul objet ou geste par case, sans personnage ni visage, trait brun foncé un peu plus épais que les
+scènes, aplats doux de la palette, fond crème uni ; lisible à 64 px : silhouette simple, peu de détails.
+
+| # | Outil | Sujet |
+|---|---|---|
+| 1 | vague-4d | une vague qui monte, culmine et redescend |
+| 2 | si-alors | deux cartes reliées par une flèche verte |
+| 3 | pensees-pieges | une bulle de pensée avec un petit hameçon |
+| 4 | bouger | une chaussure de marche en mouvement |
+| 5 | respiration | un souffle lent en volutes douces |
+| 6 | surfer | une planche de surf sur une vague |
+| 7 | place-nette | une table rangée, nette, avec un vase |
+| 8 | routine | une tasse avec une flèche courbe qui change de direction |
+| 9 | mains-bouche | une main qui tient une balle antistress |
+| 10 | journal | un carnet ouvert et un crayon |
+| 11 | refus | une main ouverte levée, paume en avant, calme |
+| 12 | recompense | une tirelire avec une pièce |
+| 13 | anti-ennui | une pièce de puzzle et une petite liste cochée sans mots |
+| 14 | faux-pas | un pied qui enjambe un petit caillou sur un chemin |
+| 15 | substituts | un patch et une gomme côte à côte |
+| 16 | jouer | trois petites formes de jeu colorées |
+| 17 | regarder | une fenêtre ouverte sur un paysage calme |
+| 18 | mes-raisons | une carte pliée avec un cœur |
+
+## Résultat (2026-12-19)
+
+40 images générées : 18 pictos (2 planches 3 × 3), 6 produits (1 planche 3 × 2), 13 scènes, 3 bandeaux.
+Planche de jugement : artifact https://claude.ai/artifact/FccFsraDRnv6qJqnjPvvAZ (source `planche-app/`).
+Analyse des schémas : `schemas-dossiers-analyse.md`.
+
+- Fichiers : `images/app/outils|produits` (PNG 512 + WebP 256 découpés par `decouper.py`, planche de contrôle
+  `_controle-*.png`), `images/app/scenes|ouverture` (PNG d'origine 1536 × 1024).
+- À juger en priorité : `faire-le-point` (soignant d'allure féminine → refaire avec le soignant neutre de
+  `protocole-limites`), `protocole-ajuster` (le patch ressemble un peu à un biscuit).
+- Leçons :
+  - **Les planches marchent** pour les pictos : un seul envoi pour neuf images de style homogène.
+    Le découpage se fait dans les vides réels, pas sur la grille théorique (les dessins débordent).
+  - **Soignant** : préciser « cheveux courts, traits non marqués », sinon il est genré.
+  - **La conversation s'alourdit** : vers la 45e image, la page ChatGPT a planté puis rechargé tout
+    l'historique. La dernière requête réseau n'est plus alors l'image neuve : la repérer par un
+    identifiant de fichier jamais vu. Pour une prochaine série, ouvrir une nouvelle conversation.
