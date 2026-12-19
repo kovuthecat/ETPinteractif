@@ -144,6 +144,12 @@ pre#out{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12p
     <textarea id="remarque-schemas" placeholder="Ex. garder la tresse ; refaire aussi la courbe des à-coups…"></textarea>
   </section>
 
+  <section class="lot" aria-labelledby="t-dossiers">
+    <h2 id="t-dossiers">6. Les images des dossiers (nouveau)</h2>
+    <p class="lead">Les scènes figurées des dossiers, regroupées par familles : 21 images pour 26 dessins (une image sert parfois plusieurs pages, c'est indiqué). Le personnage avait dérivé pendant la génération (rajeuni, sac à dos) : toutes ont été <b>recalées sur le personnage de référence</b>, en joignant à ChatGPT l'image « Patch, étape 1 » à chaque demande. Restent à faire : vap-v3, vap-v4, alt-m1, alt-m3, alt-m6.</p>
+    <div class="scenes" id="dossiers"></div>
+  </section>
+
   <section class="global" aria-label="Questions d'ensemble">
     <h2>Avant l'intégration</h2>
     <fieldset>
@@ -178,24 +184,47 @@ const OUTILS = [
 ];
 const PRODUITS = [['patch', 'Patch'], ['gomme', 'Gomme'], ['pastille', 'Pastille'], ['sublingual', 'Comprimé sublingual'], ['spray', 'Spray buccal'], ['vapoteuse', 'Vapoteuse']];
 const SCENES = [
-  ['envies-matin', 'Fiche « Les envies du matin »', 'Au réveil, la flamme d\'envie près de la tête, le patch au bras, le jour qui se lève.'],
-  ['envies-soir', 'Fiche « Les envies de fin de journée »', 'La vague d\'envie monte et redescend d\'elle-même ; la personne la regarde passer.'],
+  ['envies-matin', 'Fiche « Les envies du matin »', 'Au réveil, la flamme d\'envie près de la tête, le patch au bras, le jour qui se lève.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
+  ['envies-soir', 'Fiche « Les envies de fin de journée »', 'La vague d\'envie monte et redescend d\'elle-même ; la personne la regarde passer.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['situations', 'Fiche « Les envies liées à un moment »', 'La tasse mène au verre d\'eau ; le paquet reste à l\'écart, pâli.'],
   ['sommeil', 'Fiche « Un sommeil perturbé »', 'Plusieurs nuits sous une même loupe : c\'est l\'ensemble qui compte.'],
-  ['apres-cigarette', 'Fiche « Un écart après l\'arrêt »', 'Un caillou derrière, on repart, le patch toujours au bras.'],
+  ['apres-cigarette', 'Fiche « Un écart après l\'arrêt »', 'Un caillou derrière, on repart, le patch toujours au bras.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['faire-le-point', 'Fiche « Faire le point avec un soignant »', 'On règle ensemble, autour de la boîte.', 'adopter', 'Refaite : le soignant est celui, neutre, de la scène « Les limites ».'],
-  ['confiance', 'Fiche « Quand la confiance manque »', 'La main sur une rampe verte, au pied de l\'escalier.'],
-  ['protocole-associer', 'Protocole « Associer »', 'Le patch en fond ; la pastille répond à l\'envie, la flamme rapetisse.'],
+  ['confiance', 'Fiche « Quand la confiance manque »', 'La main sur une rampe verte, au pied de l\'escalier.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
+  ['protocole-associer', 'Protocole « Associer »', 'Le patch en fond ; la pastille répond à l\'envie, la flamme rapetisse.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['protocole-observer', 'Protocole « Observer »', 'Signes du manque et de l\'excès, même poids ; la loupe sur le sommeil, commun aux deux.'],
   ['protocole-ajuster', 'Protocole « Ajuster »', 'La balance retrouve l\'équilibre : rien ne dit une dose.', 'adopter', 'Le patch ressemble un peu à un biscuit : à retoucher si cela gêne.'],
-  ['protocole-dans-le-temps', 'Protocole « Dans le temps »', 'Un sentier sans borne, on prend le temps.'],
-  ['protocole-limites', 'Protocole « Les limites »', 'On demande conseil, sans alarme.'],
+  ['protocole-dans-le-temps', 'Protocole « Dans le temps »', 'Un sentier sans borne, on prend le temps.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
+  ['protocole-limites', 'Protocole « Les limites »', 'On demande conseil, sans alarme.', 'adopter', 'Recalée sur le personnage de référence (l\'ancien avait des mèches grises, et le sac à dos est parti).'],
   ['protocole-idees-fausses', 'Protocole « Idées fausses »', 'La pelote se démêle en une pensée claire.'],
 ];
 const BANDEAUX = [
   ['p-espaces', 'Écran « Comprendre, et suivre son chemin »', 'Refait dans l\'esthétique du bandeau d\'accueil : aplats sans contour, le livre posé sur un galet, les pierres qui montent, la pousse sur la dernière.'],
   ['p-tel', 'Écran « Rien ne quitte votre téléphone »', 'Le carnet dans le téléphone, le bouclier, les données groupées autour : rien ne part.'],
   ['p-aide', 'Écran « Où trouver de l\'aide »', 'Le combiné, une main tendue, un cœur : chaleureux, jamais l\'urgence.'],
+];
+const DOSSIERS = [
+  ['psd-a7', 'Pourquoi c\'est dur · « L\'aide aide »', 'Un chemin qui monte entre deux rampes vertes ; on avance d\'un pas sûr.', 'adopter', 'Sert aussi alt-m5, et les pages reb-d7 et vap-v8.'],
+  ['nef-b8', 'Nicotine et fumée · Réduire marche par marche', 'L\'escalier qui descend, la main sur la rampe.', 'adopter', 'Sert aussi l\'ouverture de « Faux pas et rechute » (fpr-f0).'],
+  ['fpr-f3', 'Faux pas · Un faux pas n\'efface pas le chemin', 'Une marche ratée, rattrapée à la rampe : on continue.'],
+  ['vap-v7', 'Vapoteuse · Réduire marche par marche', 'Le même escalier ; la vapoteuse reste sur la dernière marche.'],
+  ['nef-b3', 'Nicotine et fumée · Hors de portée des enfants', 'La boîte rangée en haut, l\'enfant ne l\'atteint pas.', 'adopter', 'La boîte est générique (on ne lit pas « patchs ») ; le texte de la page le dit.'],
+  ['vap-v6', 'Vapoteuse · Le flacon hors de portée', 'Le flacon dans le placard haut, le cadenas prêt.', 'adopter', 'Sert aussi alt-m4.'],
+  ['fpr-f7', 'Faux pas · Une ligne d\'aide', 'Le téléphone à l\'écran vierge, une main tendue.', 'adopter', 'Le « 39 89 » sera posé en HTML sur l\'écran. Sert aussi pdp-p8 et alt-m7. Sans personnage.'],
+  ['fpr-f4', 'Faux pas · Le patch tient, on en parle au pharmacien', 'Le patch au bras, une bulle vers la croix de pharmacie.', 'adopter', 'La petite flamme d\'envie sera superposée en vecteur (espace laissé au-dessus de l\'épaule).'],
+  ['pdp-p4', 'Prise de poids · Le patch aide aussi contre la faim', 'Le patch au bras, la bulle de faim toute petite.'],
+  ['reb-d1', 'Risques et bénéfices · Le corps se répare', 'Cœur et poumons sains en transparence douce.', 'adopter', 'Relecture médicale nécessaire : le cœur est dessiné au centre du thorax. Sert aussi reb-d3.'],
+  ['nef-b1', 'Nicotine et fumée · La nicotine accroche, la fumée abîme', 'La clé file au cerveau ; un voile gris descend sur poumons et cœur.', 'adopter', 'Relecture médicale nécessaire. Le cerveau s\'éclaire : c\'est le message (la nicotine accroche), à valider.'],
+  ['reb-d4', 'Risques et bénéfices · Ce qu\'on gagne tout de suite', 'Respirer, économiser, un air plus clair.', 'adopter', 'Format triptyque (3:1), plus large que les autres.'],
+  ['psd-a1', 'Pourquoi c\'est dur · La dépendance se desserre', 'Deux mains dénouent un nœud, sans le rompre.', 'adopter', 'Sans visage.'],
+  ['psd-a3', 'Pourquoi c\'est dur · Le manque se reconnaît', 'Les signes du manque en pastilles, une bulle de pharmacie.', 'adopter', 'La jauge garde une petite zone rouge et la lune barrée un trait rouge : à retoucher si cela gêne.'],
+  ['nef-b4', 'Nicotine et fumée · Le cerveau s\'habitue', 'Des clés de plus en plus nombreuses ; une serrure de plus apparaît.', 'adopter', 'Lecture moins immédiate que le schéma vectoriel actuel : le garder en vecteur est une option.'],
+  ['fpr-f5', 'Faux pas · Repérer la situation, préparer sa parade', 'La loupe sur le moment à risque ; la carte « si… alors ».'],
+  ['pdp-p0', 'Prise de poids · Et le poids ?', 'Le chemin vers la porte ; l\'assiette et la chaussure de marche.'],
+  ['pdp-p3', 'Prise de poids · Quand l\'envie de grignoter vient', 'La main va vers le verre d\'eau ; le bol pâlit.', 'adopter', 'Sans visage.'],
+  ['pdp-p6', 'Prise de poids · Bouger aide à passer les envies', 'Une marche régulière ; les flammes s\'éteindront derrière (en vecteur).'],
+  ['pdp-p7', 'Prise de poids · Quelques kilos, bien moins que le tabac', 'Un cœur calme, un tout petit poids.', 'refaire', 'Le cœur a un visage souriant : plus enfantin que le reste de la série.'],
+  ['vap-v1', 'Vapoteuse · Une aide pour qui fume', 'À qui fume, la vapoteuse ; à qui ne fume pas, rien.'],
 ];
 const SCHEMAS = [
   ['Pourquoi est-ce si dur', 'a1 nœud qui se desserre · a3 le manque (personne fatiguée) · a7 chemin à deux rampes (sert 3 pages)', 'a5 objets reliés à la cigarette · a6 dent de scie entre deux cigarettes', 'a2 tresse · a4 vagues · vignette'],
@@ -232,6 +261,18 @@ document.getElementById('scenes').innerHTML = SCENES.map(([id, titre, sens, reco
     ${verdicts(id, reco)}
     <textarea id="remarque-${id}" aria-label="Remarque : ${esc(titre)}" placeholder="Quoi changer ?"></textarea>
   </article>`).join('');
+document.getElementById('dossiers').innerHTML = DOSSIERS.map(([id, titre, sens, reco = 'adopter', alerte]) => `
+  <article class="scene" aria-label="${esc(titre)}">
+    <h3>${esc(titre)}</h3>
+    <div class="imgs">
+      <figure><img src="img/d-${id}.webp" alt="${esc(sens)}" loading="lazy"></figure>
+      <figure class="vign"><img src="img/d-${id}-vignette.webp" alt="" loading="lazy" width="256" height="256"><figcaption>vignette</figcaption></figure>
+    </div>
+    <p class="avant">${esc(sens)}</p>
+    ${alerte ? `<p class="alerte">${esc(alerte)}</p>` : ''}
+    ${verdicts(id, reco)}
+    <textarea id="remarque-${id}" aria-label="Remarque : ${esc(titre)}" placeholder="Quoi changer ?"></textarea>
+  </article>`).join('');
 document.getElementById('bandeaux').innerHTML = BANDEAUX.map(([id, titre, sens]) => `
   <article class="bandeau" aria-label="${esc(titre)}">
     <h3>${esc(titre)}</h3>
@@ -249,6 +290,7 @@ function rows() {
   for (const [kind, list] of [['outil', OUTILS], ['produit', PRODUITS]])
     for (const [id, nom] of list) r.push({ Lot: kind === 'outil' ? 'Pictogramme' : 'Produit', Image: nom, Verdict: document.getElementById(`refaire-${kind}-${id}`).checked ? 'Refaire' : 'Adopter', Remarque: '' });
   for (const [id, titre] of [...SCENES, ...BANDEAUX]) r.push({ Lot: id.startsWith('p-') ? 'Bandeau' : 'Scène', Image: titre, Verdict: val(`verdict-${id}`), Remarque: txt(`remarque-${id}`) });
+  for (const [id, titre] of DOSSIERS) r.push({ Lot: 'Dossier', Image: `${id} — ${titre}`, Verdict: val(`verdict-${id}`), Remarque: txt(`remarque-${id}`) });
   return r;
 }
 function texte() {
@@ -260,6 +302,7 @@ function texte() {
     `Pictogrammes : ${ro.length ? `à refaire — ${ro.join(', ')}` : 'tous adoptés'}${txt('remarque-outils') ? ` — ${txt('remarque-outils')}` : ''}`,
     `Produits : ${rp.length ? `à refaire — ${rp.join(', ')}` : 'tous adoptés'}${txt('remarque-produits') ? ` — ${txt('remarque-produits')}` : ''}`,
     'Scènes et bandeaux :', ...sc,
+    'Images des dossiers :', ...DOSSIERS.map(([id, titre]) => `- ${id} ${titre} : ${val(`verdict-${id}`)}${txt(`remarque-${id}`) ? ` — ${txt(`remarque-${id}`)}` : ''}`),
     `Schémas des dossiers : ${val('schemas')}${txt('remarque-schemas') ? ` — ${txt('remarque-schemas')}` : ''}`,
     `Animation : ${val('anim')}`, `Format : ${val('format')}`,
     ...(txt('remarque-generale') ? [`Remarque générale : ${txt('remarque-generale')}`] : []),
