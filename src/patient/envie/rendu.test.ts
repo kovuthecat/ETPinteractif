@@ -15,6 +15,10 @@ import { CLE_OBJECTIF } from '../objectif/objectif';
 import { CLE_PROGRESSION, lireProgression } from '../progression/gestes';
 import { AutreChose, EchelleEnvie, REVENIR_EXERCICE, RevenirExercice } from './EcranEnvie';
 import FinEnvie from './FinEnvie';
+import NoterPensee, { FenetrePensee } from './NoterPensee';
+import Regarder from '../regarder/Regarder';
+import { lirePensees } from '../pensees/pensees';
+import { CONSIGNE_NOTER_PENSEE, FERMER, INVITE_NOTER_PENSEE, NOTER_UNE_PENSEE, PENSEE_NOTEE } from '../pensees/textes';
 import { avancer, enregistrerGestes, sortirOutil, type EtatFin } from './parcours';
 import {
   AUTRE_CHOSE,
@@ -54,6 +58,20 @@ vi.mock('react', async (importOriginal) => {
     useCallback: <T,>(fn: T, deps: readonly unknown[]) => (harnais ? fn : reel.useCallback(fn as never, deps)),
     useMemo: <T,>(fabrique: () => T, deps: readonly unknown[]) => (harnais ? fabrique() : reel.useMemo(fabrique, deps)),
     useId: () => (harnais ? ':banc:' : reel.useId()),
+  };
+});
+
+// La fenêtre modale (P21/S2) : le crochet partagé est appelé tel quel ; on garde ses dernières options
+// pour jouer Échap comme le crochet le fait (`onClose`), les effets ne tournant pas sur le banc.
+const modale = vi.hoisted(() => ({ derniere: null as null | { open: boolean; onClose: () => void } }));
+vi.mock('../../components/useModalFocus', async (importOriginal) => {
+  const reel = await importOriginal<typeof import('../../components/useModalFocus')>();
+  return {
+    ...reel,
+    useModalFocus: (...args: Parameters<typeof reel.useModalFocus>) => {
+      modale.derniere = args[1];
+      return reel.useModalFocus(...args);
+    },
   };
 });
 
@@ -712,5 +730,269 @@ describe('T2 (P16/S7) — la valeur de l\'échelle arrive à la fin d\'envie, ja
     (cases.find((e) => e.props['aria-label'] === '6 sur 10')?.props.onClick as () => void)();
     (cases.find((e) => e.props['aria-label'] === '3 sur 10')?.props.onClick as () => void)();
     expect(vus).toEqual([null, 3]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// P21/S2 · T2 — « Noter une pensée-piège » en pleine envie : le bouton, la fenêtre, la ligne
+// ---------------------------------------------------------------------------------------------
+
+/** Un composant rejoué comme une fonction (banc d'essai), état gardé : chaque appel rend son arbre. */
+function monterComposant<P>(Composant: (props: P) => unknown, props: () => P): () => ReactElement {
+  const casiers = new Map<number, unknown>();
+  let rang = 0;
+  const banc: Harnais = {
+    useState: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, typeof initial === 'function' ? (initial as () => unknown)() : initial);
+      return [
+        casiers.get(k),
+        (valeur) => {
+          casiers.set(k, typeof valeur === 'function' ? (valeur as (v: unknown) => unknown)(casiers.get(k)) : valeur);
+        },
+      ];
+    },
+    useRef: (initial) => {
+      const k = rang++;
+      if (!casiers.has(k)) casiers.set(k, { current: initial });
+      return casiers.get(k) as { current: unknown };
+    },
+  };
+  return () => {
+    rang = 0;
+    harnais = banc;
+    try {
+      return Composant(props()) as ReactElement;
+    } finally {
+      harnais = null;
+    }
+  };
+}
+
+type PropsNoter = Parameters<typeof NoterPensee>[0];
+type PropsFenetre = Parameters<typeof FenetrePensee>[0];
+type PropsRegarder = Parameters<typeof Regarder>[0];
+
+/** Texte des enfants d'un élément, en profondeur (chaînes seules). */
+function texteDe(noeud: unknown): string {
+  if (typeof noeud === 'string' || typeof noeud === 'number') return String(noeud);
+  if (Array.isArray(noeud)) return noeud.map(texteDe).join('');
+  if (isValidElement<{ children?: unknown }>(noeud)) return texteDe(noeud.props.children);
+  return '';
+}
+
+/**
+ * La fenêtre ouverte, telle que la rend `NoterPensee` à partir des props que l'écran lui donne : on y
+ * écrit, puis on agit (« Garder », « Fermer », Échap). Le texte part par les rappels réels de l'écran.
+ */
+function fenetreDe(noter: PropsNoter) {
+  const rendreNoter = monterComposant(NoterPensee, () => noter);
+  const el = [...elements(rendreNoter())].find((e) => e.type === FenetrePensee);
+  expect(el, 'la fenêtre est rendue').toBeTruthy();
+  const rendre = monterComposant(FenetrePensee, () => el!.props as unknown as PropsFenetre);
+  const champ = () => [...elements(rendre())].find((e) => e.type === 'textarea')!;
+  const bouton = (nom: string) => [...elements(rendre())].find((e) => e.type === 'button' && texteDe(e) === nom)!;
+  return {
+    arbre: rendre,
+    ecrire: (texte: string) => (champ().props.onChange as (e: { target: { value: string } }) => void)({ target: { value: texte } }),
+    champ,
+    bouton,
+    garder: () => {
+      const form = [...elements(rendre())].find((e) => e.type === 'form')!;
+      (form.props.onSubmit as (e: { preventDefault: () => void }) => void)({ preventDefault: rien });
+    },
+    fermer: () => (bouton(FERMER).props.onClick as () => void)(),
+    echap: () => modale.derniere!.onClose(),
+  };
+}
+
+describe('P21/S2 — « Noter une pensée-piège » en pleine envie', () => {
+  it('le bouton est sous l\'échelle, dans l\'en-tête du cadre — hors de la zone de l\'outil — fermé à l\'ouverture', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const cadre = trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil);
+    const enTete = [...elements(cadre.enTete)];
+    const iEchelle = enTete.findIndex((e) => e.type === EchelleEnvie);
+    const iNoter = enTete.findIndex((e) => e.type === NoterPensee);
+    expect(iEchelle).toBeGreaterThanOrEqual(0);
+    expect(iNoter).toBeGreaterThan(iEchelle);
+    // Ni dans l'outil (`children`), ni dans « Autre chose ? » (`pied`).
+    expect([...elements(cadre.children)].some((e) => e.type === NoterPensee)).toBe(false);
+    expect([...elements(cadre.pied)].some((e) => e.type === NoterPensee)).toBe(false);
+    const noter = enTete[iNoter].props as unknown as PropsNoter;
+    expect(noter.notee).toBe(false);
+    expect(noter.ouvert).toBe(false);
+  });
+
+  it('la fenêtre : dialogue modal titré, la consigne, un champ seul limité à 120, « Garder » · « Fermer »', () => {
+    const html = renderToStaticMarkup(createElement(FenetrePensee, { onFermer: rien, onGarder: rien }));
+    expect(html).toMatch(/role="dialog" aria-modal="true" aria-labelledby="([^"]+)"/);
+    const idTitre = /aria-labelledby="([^"]+)"/.exec(html)![1];
+    expect(html).toContain(`<h2 id="${idTitre}"`);
+    const t = texte(html);
+    expect(t).toContain(NOTER_UNE_PENSEE);
+    expect(t).toContain(CONSIGNE_NOTER_PENSEE);
+    expect(html.match(/<textarea/g)).toHaveLength(1);
+    expect(html).not.toMatch(/<input/);
+    expect(html).toContain('maxLength="120"');
+    expect(html).toContain(`placeholder="${INVITE_NOTER_PENSEE}"`);
+    expect(t).toContain('Garder');
+    expect(t).toContain(FERMER);
+    // À vide, « Garder » est grisé ; on n'y écrit que la pensée : aucune réponse, aucune liste de pensées.
+    expect(html).toMatch(/<button type="submit" class="btn btn--primary" disabled="">Garder<\/button>/);
+    expect(t).not.toContain('je peux me répondre');
+    expect(t).not.toContain('Juste une, ça ne compte pas.');
+    // La fenêtre est modale par le crochet partagé : ouverte, et fermée par Échap sur « Fermer ».
+    expect(modale.derniere?.open).toBe(true);
+  });
+
+  it('ouvrir, écrire, « Garder » : la pensée est sur le disque, la fenêtre fermée, la ligne remplace le bouton', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-respiration'), NoterPensee);
+    noter().onOuvrir();
+    expect(noter().ouvert).toBe(true);
+    const f = fenetreDe(noter());
+    f.ecrire('  Juste une, pour me calmer.  ');
+    f.garder();
+    expect(lirePensees().libres).toEqual(['Juste une, pour me calmer.']);
+    expect(noter().ouvert).toBe(false);
+    expect(noter().notee).toBe(true);
+    // La ligne, à la place du bouton ; annoncée, et focalisable par le script (pas par Tab).
+    const html = renderToStaticMarkup(createElement(NoterPensee, { ...noter() }));
+    expect(texte(html)).toContain(PENSEE_NOTEE);
+    expect(texte(html)).not.toContain(NOTER_UNE_PENSEE);
+    expect(html).toMatch(/<p class="[^"]*_penseeNotee_[^"]*" role="status" tabindex="-1">/);
+    expect(html).not.toContain('role="dialog"');
+  });
+
+  it('« Fermer », Échap, « Garder » à vide : rien n\'est écrit ; à vide, la fenêtre reste ouverte', () => {
+    const disque = simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-respiration'), NoterPensee);
+
+    noter().onOuvrir();
+    let f = fenetreDe(noter());
+    f.ecrire('   ');
+    expect(f.bouton('Garder').props.disabled).toBe(true);
+    f.garder();
+    expect(noter().ouvert).toBe(true);
+
+    f.ecrire('Je ne vais pas tenir');
+    f.fermer();
+    expect(noter().ouvert).toBe(false);
+    expect(noter().notee).toBe(false);
+
+    noter().onOuvrir();
+    f = fenetreDe(noter());
+    // Rouverte, la fenêtre repart vide : le brouillon d'avant n'a pas été gardé.
+    expect(f.champ().props.value).toBe('');
+    f.ecrire('Je ne vais pas tenir');
+    f.echap();
+    expect(noter().ouvert).toBe(false);
+    expect(noter().notee).toBe(false);
+
+    expect(disque.has('etp.patient.pensees')).toBe(false);
+    expect(lirePensees().libres).toEqual([]);
+  });
+
+  it('écrire dans la fenêtre puis « J\'ai terminé » sans autre geste : la sortie ne compte pas', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-bouger'), NoterPensee);
+    noter().onOuvrir();
+    const f = fenetreDe(noter());
+    f.ecrire('Je le mérite');
+    f.garder();
+    // Le cadre réel, rejoué avec ce que l'écran lui donne : la fenêtre et le bouton sont dans l'en-tête,
+    // hors de la zone qui écoute les gestes ; « J'ai terminé » choisit donc la sortie qui ne compte pas.
+    const cadreProps = trouver<PropsCadre>(rendu('outil-bouger'), CadreOutil);
+    const termine = vi.fn();
+    const ferme = vi.fn();
+    const cadre = monterComposant(CadreOutil, () => ({ ...cadreProps, onTerminer: termine, onFermer: ferme }));
+    const zone = [...elements(cadre())].find((e) => e.type === 'div' && typeof e.props.onInputCapture === 'function')!;
+    expect(zone, 'zone de l\'outil').toBeTruthy();
+    expect([...elements(zone)].some((e) => e.type === NoterPensee || e.type === FenetrePensee)).toBe(false);
+    expect([...elements(cadre())].some((e) => e.type === NoterPensee)).toBe(true);
+    const pastille = [...elements(cadre())].find((e) => e.type === 'button' && texteDe(e).includes(J_AI_TERMINE))!;
+    (pastille.props.onClick as () => void)();
+    expect(ferme).toHaveBeenCalledTimes(1);
+    expect(termine).not.toHaveBeenCalled();
+  });
+
+  it('fenêtre ouverte, « Regarder » arrive au bout de sa séquence : la fin attend ; après « Fermer », la fin d\'envie vient', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-regarder'), NoterPensee);
+    noter().onOuvrir();
+    const f = fenetreDe(noter());
+    f.ecrire('Cette envie ne passera pas');
+    // Le rappel que « Regarder » appelle à la fin de sa séquence en envie (`CadreSequence`).
+    trouver<PropsRegarder>(rendu('outil-regarder'), Regarder).surTermine();
+    const pendant = rendu('outil-regarder');
+    expect([...elements(pendant)].some((e) => e.type === FinEnvie)).toBe(false);
+    expect(trouver<PropsNoter>(pendant, NoterPensee).ouvert).toBe(true);
+    f.fermer();
+    expect([...elements(rendu('outil-regarder'))].some((e) => e.type === FinEnvie)).toBe(true);
+    expect(lirePensees().libres).toEqual([]);
+  });
+
+  it('la fin retenue est jouée aussi après « Garder » : la pensée gardée, puis la fin d\'envie', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-regarder'), NoterPensee);
+    noter().onOuvrir();
+    const f = fenetreDe(noter());
+    f.ecrire('Cette envie ne passera pas');
+    trouver<PropsRegarder>(rendu('outil-regarder'), Regarder).surTermine();
+    expect([...elements(rendu('outil-regarder'))].some((e) => e.type === FinEnvie)).toBe(false);
+    f.garder();
+    expect(lirePensees().libres).toEqual(['Cette envie ne passera pas']);
+    expect([...elements(rendu('outil-regarder'))].some((e) => e.type === FinEnvie)).toBe(true);
+  });
+
+  it('sans fenêtre ouverte, la fin de « Regarder » mène à la fin d\'envie comme avant', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    trouver<PropsRegarder>(rendu('outil-regarder'), Regarder).surTermine();
+    expect([...elements(rendu('outil-regarder'))].some((e) => e.type === FinEnvie)).toBe(true);
+  });
+
+  it('la ligne est attachée à l\'exercice : « Dire ce qui se passe » puis retour la retrouve ; une pastille ramène le bouton', () => {
+    simulerStockage();
+    const rendu = monterEnvie({ onChangerExercice: rien });
+    const noter = (outil: string) => trouver<PropsNoter>(rendu(outil), NoterPensee);
+    noter('outil-respiration').onOuvrir();
+    const f = fenetreDe(noter('outil-respiration'));
+    f.ecrire('Une seule, ce soir');
+    f.garder();
+    expect(noter('outil-respiration').notee).toBe(true);
+    // « Dire ce qui se passe » : les sept phrases (l'écran reste monté), puis « Revenir à mon exercice ».
+    trouver<PropsAutre>(rendu('outil-respiration'), AutreChose).onDire();
+    expect([...elements(rendu(null))].some((e) => e.type === ListePhrases)).toBe(true);
+    expect(noter('outil-respiration').notee).toBe(true);
+    // Une pastille : un autre exercice, le bouton ; et revenu à Respirer par une pastille, le bouton aussi.
+    trouver<PropsAutre>(rendu('outil-respiration'), AutreChose).onChanger('outil-bouger');
+    expect(noter('outil-bouger').notee).toBe(false);
+    trouver<PropsAutre>(rendu('outil-bouger'), AutreChose).onChanger('outil-respiration');
+    expect(noter('outil-respiration').notee).toBe(false);
+    // La pensée, elle, reste dans l'outil.
+    expect(lirePensees().libres).toEqual(['Une seule, ce soir']);
+  });
+
+  it('la fin de l\'envie efface la ligne (l\'écran se remonte pour une nouvelle envie)', () => {
+    simulerStockage();
+    const rendu = monterEnvie();
+    const noter = () => trouver<PropsNoter>(rendu('outil-respiration'), NoterPensee);
+    noter().onOuvrir();
+    const f = fenetreDe(noter());
+    f.ecrire('Juste une');
+    f.garder();
+    expect(noter().notee).toBe(true);
+    trouver<PropsCadre>(rendu('outil-respiration'), CadreOutil).onTerminer();
+    // La fin d'envie menée au bout : l'écran (encore monté ici) n'a plus de pensée attachée à Respirer.
+    trouver<PropsFin>(rendu('outil-respiration'), FinEnvie).onFini();
+    expect(noter().notee).toBe(false);
+    expect(noter().ouvert).toBe(false);
   });
 });

@@ -12,6 +12,7 @@ import Tirelire from '../../features/tabac/boite-a-outils/outils-interactifs/Tir
 import { AutreChose, EchelleEnvie, RevenirExercice } from '../envie/EcranEnvie';
 import EnteteEnvie from '../envie/EnteteEnvie';
 import FinEnvie from '../envie/FinEnvie';
+import NoterPensee from '../envie/NoterPensee';
 import { BlocFavoris, EtoileFavori, FAVORI_NON_GARDE, annonceFavori } from '../favoris/AffichageFavoris';
 import { favorisAffichables } from '../favoris/favoris';
 import { useFavoris } from '../favoris/useFavoris';
@@ -45,7 +46,7 @@ import Jouer from '../jouer/Jouer';
 import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
 import MesPenseesPieges, { etapePrecedente, type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
-import { aUneReponseGardee } from '../pensees/pensees';
+import { aUneReponseGardee, noterPensee } from '../pensees/pensees';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
@@ -616,8 +617,21 @@ export default function PatientSituations({
   // ou `null`. Vaut pour cet outil seul : un autre outil ouvert repart de la pastille. État d'écran,
   // jamais enregistré.
   const [finPour, setFinPour] = useState<string | null>(null);
-  // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu, l'animation ouverts
-  // et la fin atteinte partent avec lui.
+  // « Noter une pensée-piège » en pleine envie (P21/S2) — états d'écran, jamais écrits :
+  //  - `penseeNoteePour` : l'outil pendant lequel une pensée a été gardée ; la ligne « Pensée notée… »
+  //    remplace le bouton quand l'outil ouvert a cet identifiant. Attachée à l'exercice (décision du
+  //    2026-12-20) : « Dire ce qui se passe » puis « Revenir à mon exercice » la retrouve ; un autre
+  //    exercice montre le bouton. Remise à zéro à la fin de l'envie (`sortir`) ; une nouvelle envie
+  //    remonte l'écran.
+  //  - `fenetrePensee` : l'outil dont la fenêtre est ouverte, ou `null`.
+  //  - `finRetenue` : une fin automatique de l'exercice (« Regarder » au bout de sa séquence) arrivée
+  //    fenêtre ouverte — jouée tout de suite, elle démonterait la fenêtre et son brouillon. Elle est jouée
+  //    à « Garder » ou « Fermer ». Une référence, pas un état : la fermeture lit toujours la dernière valeur.
+  const [penseeNoteePour, setPenseeNoteePour] = useState<string | null>(null);
+  const [fenetrePensee, setFenetrePensee] = useState<string | null>(null);
+  const finRetenue = useRef(false);
+  // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu, l'animation ouverts,
+  // la fin atteinte et la fenêtre de la pensée partent avec lui.
   useEffect(() => {
     if (activeOutilId === null) {
       setNomme(null);
@@ -625,6 +639,8 @@ export default function PatientSituations({
       setAnimRegarder(null);
       setEtapePensees(null);
       setFinPour(null);
+      setFenetrePensee(null);
+      finRetenue.current = false;
     }
   }, [activeOutilId]);
 
@@ -836,6 +852,10 @@ export default function PatientSituations({
       // tirelire) s'empile dessus, et « ‹ » doit ramener à l'écran de réponse laissé.
       if (activeOutil.id === OUTIL_PENSEES_PIEGES) setEtapePensees(null);
       setFinPour(null);
+      // La pensée notée et sa fenêtre ne survivent pas à l'exercice (P21/S2).
+      setPenseeNoteePour(null);
+      setFenetrePensee(null);
+      finRetenue.current = false;
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: ecranCourant } : null);
         setSorties((n) => n + 1);
@@ -882,6 +902,35 @@ export default function PatientSituations({
     const autres = envie
       ? avecMesReponses(autresExercices(activeOutilId ?? '', favoris, OUTILS), activeOutilId ?? '', aUneReponseGardee())
       : [];
+    // « Noter une pensée-piège » (P21/S2) : la fenêtre de l'outil ouvert, et une fin automatique de
+    // l'exercice retenue tant qu'elle est ouverte, jouée à sa fermeture (« Garder » ou « Fermer »).
+    const fenetreIci = fenetrePensee !== null && fenetrePensee === activeOutil?.id;
+    const finAutomatique = () => {
+      if (fenetreIci) finRetenue.current = true;
+      else sortir(true);
+    };
+    const fermerFenetrePensee = () => {
+      const jouerLaFin = finRetenue.current;
+      finRetenue.current = false;
+      setFenetrePensee(null);
+      if (jouerLaFin) sortir(true);
+    };
+    const noterPenseeIci = (outil: Outil) => (
+      <NoterPensee
+        notee={penseeNoteePour === outil.id}
+        ouvert={fenetreIci}
+        onOuvrir={() => {
+          finRetenue.current = false;
+          setFenetrePensee(outil.id);
+        }}
+        onFermer={fermerFenetrePensee}
+        onGarder={(texte) => {
+          noterPensee(texte);
+          setPenseeNoteePour(outil.id);
+          fermerFenetrePensee();
+        }}
+      />
+    );
     const cadreOutil = (outil: Outil, contenu: ReactNode) => (
       <CadreOutil
         outil={outil}
@@ -893,7 +942,16 @@ export default function PatientSituations({
         finAtteinte={finPour === outil.id}
         zoneFavoris={zoneFavoris}
         // Pendant une envie (P16/S7, planche 3) : l'échelle facultative en haut, « Autre chose ? » en bas.
-        enTete={envie ? <EchelleEnvie valeur={avant} onChoisir={setAvant} /> : undefined}
+        // Sous l'échelle (P21/S2, planche 1-A), « Noter une pensée-piège » : hors de la zone de l'outil,
+        // il ne compte pas un geste de l'exercice.
+        enTete={
+          envie ? (
+            <>
+              <EchelleEnvie valeur={avant} onChoisir={setAvant} />
+              {noterPenseeIci(outil)}
+            </>
+          ) : undefined
+        }
         pied={
           envie ? (
             <AutreChose
@@ -901,6 +959,8 @@ export default function PatientSituations({
               favoris={favoris}
               onChanger={(id) => {
                 quitterSansFin();
+                // Changer d'exercice finit celui-ci : le suivant (et celui-ci, s'il revient) montre le bouton.
+                setPenseeNoteePour(null);
                 onChangerExercice?.(id);
               }}
               onDire={() => {
@@ -1027,7 +1087,8 @@ export default function PatientSituations({
           animation={animRegarder}
           onAnimation={setAnimRegarder}
           enEnvie={envie}
-          surTermine={() => sortir(true)}
+          // Fin de séquence en envie : retenue tant que la fenêtre de la pensée est ouverte (P21/S2).
+          surTermine={finAutomatique}
           surFin={signalerFin}
         />,
       );

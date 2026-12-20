@@ -242,6 +242,101 @@
   white-space: nowrap;
 }
 
+/* --- « Noter une pensée-piège » (P21/S2 ; maquette pensee-sur-le-moment, planches 1-A et 2-A) --- */
+
+/* Sous l'échelle, à gauche : un bouton secondaire, comme les autres gestes discrets de l'envie. */
+.noterPensee {
+  align-self: flex-start;
+  margin-top: var(--space-sm);
+  color: var(--color-nav);
+}
+
+/* Après « Garder » : la ligne qui remplace le bouton, sobre (aucune alerte). */
+.penseeNotee {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--space-sm) 0 0;
+  min-height: 44px;
+  padding-top: 11px;
+  box-sizing: border-box;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-confort-strong);
+}
+
+.penseeNotee:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.penseeNoteeIcone {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Le voile : l'exercice reste visible dessous, assombri ; au-dessus de la barre et du pied du cadre. */
+.voilePensee {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(40, 30, 20, 0.42);
+}
+
+/* La feuille, posée en bas (au-dessus du clavier : `bottom` suit `visualViewport`). */
+.feuillePensee {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 560px;
+  max-height: calc(100dvh - 16px);
+  margin: 0 auto;
+  padding: 20px 24px calc(20px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--color-bg);
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--shadow-3);
+}
+
+.feuillePenseeTitre {
+  margin: 0;
+  font-family: 'Source Serif 4', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.feuillePenseeConsigne {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.feuillePenseeForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.feuillePenseeForm .champ {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  .feuillePensee {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
 /* « Autre chose ? » (emplacement `pied`) : le titre et le lien sur une ligne, les pastilles sur une
    autre, qui défile de côté — l'exercice garde la hauteur de l'écran. */
 .autreChose {

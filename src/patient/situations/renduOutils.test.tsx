@@ -383,6 +383,30 @@ describe('le cadre pendant une envie (P16/S7, planche 3)', () => {
     }
   });
 
+  it('P21/S2 — en envie, « Noter une pensée-piège » sous l\'échelle, avant l\'outil, sur chaque exercice ; fenêtre fermée', () => {
+    const REGARDER = OUTILS.find((o) => o.id === 'outil-regarder')!;
+    for (const o of [RESPIRER, VAGUE, outilPar('bouger'), PLACE_NETTE, REGARDER]) {
+      const h = ecran({ outil: o.id, envie: true });
+      const bouton = h.indexOf('Noter une pensée-piège</button>');
+      expect(bouton, o.id).toBeGreaterThan(0);
+      expect(h.match(/Noter une pensée-piège/g), o.id).toHaveLength(1);
+      expect(h.search(classe('echelleReperes')), o.id).toBeLessThan(bouton);
+      expect(bouton, o.id).toBeLessThan(h.search(classe('corpsOutil')));
+      expect(h, o.id).toMatch(/<button type="button" class="btn btn--ghost [^"]*_noterPensee_[^"]*" aria-haspopup="dialog">/);
+      // Fermée à l'ouverture de l'exercice ; aucune ligne « notée ».
+      expect(h, o.id).not.toContain('role="dialog"');
+      expect(texte(h), o.id).not.toContain('Pensée notée dans');
+    }
+  });
+
+  it('P21/S2 — hors envie : pas de bouton « Noter une pensée-piège »', () => {
+    for (const o of [RESPIRER, VAGUE, outilPar('bouger'), PLACE_NETTE]) {
+      expect(texte(ecran({ outil: o.id })), o.id).not.toContain('Noter une pensée-piège');
+    }
+    // Ni sur la racine en envie (les sept phrases) : il vit sur un exercice.
+    expect(texte(ecran({ envie: true }))).not.toContain('Noter une pensée-piège');
+  });
+
   it('l\'échelle : 44 px de haut par case, onze cases sur une ligne ; les pastilles sur une ligne qui défile', () => {
     const css = lireFichier('../envie/envie.module.css').replace(/\r\n/g, '\n');
     const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
