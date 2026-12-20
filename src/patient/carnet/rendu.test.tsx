@@ -19,8 +19,10 @@ import { notifierChangementDonnees } from '../lib/storage';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { rangerPourSituations } from '../outils/tempsOutils';
 import sourceApp from '../PatientApp.tsx?raw';
+import { lirePensees, MAX_PENSEE_LIBRE } from '../pensees/pensees';
+import { PREFIXE_PENSEE_CARNET } from '../pensees/textes';
 import { PHRASES } from '../situations/phrases';
-import { ecrireEntrees, lireEntrees, modifierCigarette, noterCigarette } from './entreesCarnet';
+import { ecrireEntrees, lireEntrees, modifierCigarette, modifierEtCopier, noterCigarette, saisieDepuisEntree } from './entreesCarnet';
 import { CLE_CARNET } from './lireCarnet';
 import NoterCigarette, { ACCUSE_NOTE, AccuseNote } from './NoterCigarette';
 import { outilDuMoment } from './outilDuMoment';
@@ -169,7 +171,7 @@ describe('L\'écran « Noter une cigarette » (planche 5)', () => {
     aujourdhui();
     const avant = [entree('ancienne', '2026-12-12T18:00', 'Apéro')];
     const m = simulerStockage(avant, DIMINUE);
-    const { entree: notee, ok } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '  Pause café ', ressenti: ' stress  ' }, DIMINUE);
+    const { entree: notee, ok } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '  Pause café ', ressenti: ' stress  ', pensee: '' }, DIMINUE);
     expect(ok).toBe(true);
     const garde = carnetGarde(m);
     expect(garde).toHaveLength(2);
@@ -190,7 +192,7 @@ describe('La phrase après un écart, après « Ajouter » (planche 5-A : sur l\
   it("« j'ai arrêté » : due à la première cigarette du jour, et montrée avec le lien vers la fiche", () => {
     aujourdhui();
     simulerStockage([entree('hier', '2026-12-12T18:00')], ARRETE);
-    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' }, ARRETE);
+    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
     expect(ecart).toBe(true);
     const appels: string[] = [];
     const html = renderToStaticMarkup(<AccuseNote accuse={{ ecart }} onOuvrirFiche={(id) => appels.push(id)} />);
@@ -205,14 +207,14 @@ describe('La phrase après un écart, après « Ajouter » (planche 5-A : sur l\
   it('une deuxième cigarette notée le même jour : plus de phrase, la ligne « C\'est noté » seule', () => {
     aujourdhui();
     simulerStockage([entree('matin', '2026-12-13T07:00')], ARRETE);
-    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' }, ARRETE);
+    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
     expect(ecart).toBe(false);
   });
 
   it('« je diminue » : jamais de phrase, la ligne « C\'est noté : la cigarette est dans votre carnet. »', () => {
     aujourdhui();
     simulerStockage([], DIMINUE);
-    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' }, DIMINUE);
+    const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, DIMINUE);
     expect(ecart).toBe(false);
     const t = texte(renderToStaticMarkup(<AccuseNote accuse={{ ecart }} onOuvrirFiche={rien} />));
     expect(t).toContain("C'est noté : la cigarette est dans votre carnet.");
@@ -232,7 +234,7 @@ describe('« Modifier » sur place, dans le carnet (planche 6, acquis)', () => {
       <ul>
         <EntreeCarnet
           entree={entree('a', '2026-12-12T18:00', 'Apéro')}
-          edition={{ dateHeure: '2026-12-12T18:00', contexte: 'Apéro', ressenti: '' }}
+          edition={{ dateHeure: '2026-12-12T18:00', contexte: 'Apéro', ressenti: '', pensee: '' }}
           onModifier={rien}
           onSupprimer={rien}
           onChangeEdition={rien}
@@ -273,7 +275,7 @@ describe('« Modifier » sur place, dans le carnet (planche 6, acquis)', () => {
     aujourdhui();
     const avant = [entree('a', '2026-12-13T09:00', 'Café'), entree('b', '2026-12-12T18:00', 'Apéro')];
     const m = simulerStockage(avant, ARRETE);
-    ecrireEntrees(modifierCigarette(lireEntrees(), 'b', { dateHeure: '2026-12-13T08:15', contexte: ' Trajet ', ressenti: 'fatigue' }));
+    ecrireEntrees(modifierCigarette(lireEntrees(), 'b', { dateHeure: '2026-12-13T08:15', contexte: ' Trajet ', ressenti: 'fatigue', pensee: '' }));
     expect(carnetGarde(m)).toEqual([avant[0], { id: 'b', dateHeure: '2026-12-13T08:15', contexte: 'Trajet', ressenti: 'fatigue' }]);
     // L'écran du carnet après la modification : l'entrée à jour, pas de phrase après un écart.
     const t = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
@@ -325,7 +327,7 @@ describe('Stockage indisponible (invariant n° 1, repli)', () => {
   it("l'écriture refusée est dite (`ok: false`), la cigarette vit en mémoire pour la session, puis s'oublie à l'effacement", () => {
     aujourdhui();
     const m = simulerStockage([entree('a', '2026-12-12T18:00')], ARRETE, true);
-    const { ok, entree: notee, ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' }, ARRETE);
+    const { ok, entree: notee, ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
     expect(ok).toBe(false);
     expect(ecart).toBe(true);
     // Rien n'a été écrit sur l'appareil…
@@ -341,7 +343,7 @@ describe('Stockage indisponible (invariant n° 1, repli)', () => {
   it("sans `localStorage` du tout : rien ne lève, l'écriture est dite refusée", () => {
     aujourdhui();
     delete (globalThis as { localStorage?: unknown }).localStorage;
-    const resultat = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' }, DIMINUE);
+    const resultat = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, DIMINUE);
     expect(resultat.ok).toBe(false);
     expect(lireEntrees()).toHaveLength(1);
   });
@@ -418,7 +420,7 @@ describe('« Noter une cigarette » : sept moments à toucher, le texte libre en
     const ordre = ['Date et heure', "C'était plutôt", 'Contexte', 'Ressenti', 'Ajouter'].map((r) => t.indexOf(r));
     expect(ordre.every((i) => i >= 0)).toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
-    expect(html.match(/type="text"/g)).toHaveLength(2);
+    expect(html.match(/type="text"/g)).toHaveLength(3); // contexte, ressenti, et la pensée (P21/S3)
   });
 
   it('un seul « ‹ Retour » : le chevron de l\'app, jamais la flèche « ← » (Noter comme le carnet)', () => {
@@ -456,22 +458,22 @@ describe('« Noter une cigarette » : sept moments à toucher, le texte libre en
   it('« Ajouter » avec un moment le range dans l\'entrée, relu dans le stockage ; sans moment, l\'entrée garde ses quatre champs', () => {
     aujourdhui();
     const m = simulerStockage([], DIMINUE);
-    const avec = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', moment: 'stress' }, DIMINUE);
+    const avec = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '', moment: 'stress' }, DIMINUE);
     expect(carnetGarde(m)[0]).toEqual({ id: avec.entree.id, dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', moment: 'stress' });
-    const sans = noterCigarette({ dateHeure: '2026-12-13T11:00', contexte: '', ressenti: '' }, DIMINUE);
+    const sans = noterCigarette({ dateHeure: '2026-12-13T11:00', contexte: '', ressenti: '', pensee: '' }, DIMINUE);
     expect(Object.keys(carnetGarde(m)[0]).sort()).toEqual(['contexte', 'dateHeure', 'id', 'ressenti']);
     expect(carnetGarde(m)[0].id).toBe(sans.entree.id);
     // Un moment inconnu n'est pas rangé.
-    const inconnu = noterCigarette({ dateHeure: '2026-12-13T11:30', contexte: '', ressenti: '', moment: 'inconnu' }, DIMINUE);
+    const inconnu = noterCigarette({ dateHeure: '2026-12-13T11:30', contexte: '', ressenti: '', pensee: '', moment: 'inconnu' }, DIMINUE);
     expect('moment' in inconnu.entree).toBe(false);
   });
 
   it('« Modifier » : le moment se change ou se retire, le reste de l\'entrée suit', () => {
     const avant = [entree('a', '2026-12-13T09:00', 'Café')];
     avant[0].moment = 'habitude';
-    const apres = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '', moment: 'ennui' });
+    const apres = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '', pensee: '', moment: 'ennui' });
     expect(apres[0].moment).toBe('ennui');
-    const retire = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '' });
+    const retire = modifierCigarette(avant, 'a', { dateHeure: '2026-12-13T09:00', contexte: 'Café', ressenti: '', pensee: '' });
     expect('moment' in retire[0]).toBe(false);
   });
 });
@@ -550,7 +552,7 @@ describe('Mon carnet : le moment le plus fréquent de la semaine, et l\'outil qu
       <ul>
         <EntreeCarnet
           entree={avecMoment('a', '2026-12-13T08:00', 'ennui')}
-          edition={{ dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', moment: 'ennui' }}
+          edition={{ dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', pensee: '', moment: 'ennui' }}
           onModifier={rien}
           onSupprimer={rien}
           onChangeEdition={rien}
@@ -560,5 +562,144 @@ describe('Mon carnet : le moment le plus fréquent de la semaine, et l\'outil qu
       </ul>,
     );
     expect(pastilles(html).filter((p) => p.touchee).map((p) => p.libelle)).toEqual(["l'ennui"]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Une pensée juste avant la cigarette, gardée sur elle et copiée dans l'outil (P21/S3, planche 3)
+// ---------------------------------------------------------------------------------------
+
+describe('« Noter une cigarette » : une pensée juste avant (P21/S3)', () => {
+  const PENSEE = "Sans cigarette, le café n'a pas de goût.";
+  const SAISIE = { dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '' };
+
+  it('le champ vient en dernier, facultatif, limité à 120 caractères, avec son exemple et sa ligne d\'aide reliée', () => {
+    aujourdhui();
+    simulerStockage([]);
+    const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} />);
+    const t = texte(html);
+    expect(MAX_PENSEE_LIBRE).toBe(120);
+    expect(html).toContain('maxLength="120"');
+    expect(t).toContain('Une pensée juste avant ? (facultatif)');
+    expect(html).toContain('placeholder="Ex. juste une, ça ne compte pas…"');
+    expect(t).toContain('Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse.');
+    const ordre = ['Ressenti', 'Une pensée juste avant', 'Elle sera aussi ajoutée', 'Ajouter'].map((r) => t.indexOf(r));
+    expect(ordre.every((i) => i >= 0)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    // La ligne d'aide est reliée au champ.
+    const id = html.match(/aria-describedby="([^"]+)"/)?.[1];
+    expect(id).toBeTruthy();
+    expect(html).toContain(`id="${id}"`);
+  });
+
+  it('ajout avec pensée : l\'entrée la porte (relue sur disque) et l\'outil la reçoit', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const { entree: notee } = noterCigarette({ ...SAISIE, pensee: `  ${PENSEE} ` }, DIMINUE);
+    expect(notee.pensee).toBe(PENSEE);
+    expect(carnetGarde(m)[0].pensee).toBe(PENSEE);
+    expect(lirePensees().libres).toEqual([PENSEE]);
+  });
+
+  it('ajout sans pensée : pas de clé `pensee` sur l\'entrée, et l\'outil n\'a rien reçu', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    for (const pensee of ['', '   ']) {
+      const { entree: notee } = noterCigarette({ ...SAISIE, pensee }, DIMINUE);
+      expect('pensee' in notee).toBe(false);
+    }
+    expect(Object.keys(carnetGarde(m)[0]).sort()).toEqual(['contexte', 'dateHeure', 'id', 'ressenti']);
+    expect(lirePensees().libres).toEqual([]);
+    expect([...m.keys()].some((k) => k.includes('pensees'))).toBe(false);
+  });
+
+  it('la copie se fait même si l\'écriture du carnet est refusée (deux rangements distincts)', () => {
+    aujourdhui();
+    // Le carnet refuse l'écriture ; l'outil, lui, passe par le même stockage : il la refuse aussi (rien de plus
+    // que dans l'outil), mais l'appel ne lève pas et la cigarette vit en mémoire avec sa pensée.
+    simulerStockage([], DIMINUE, true);
+    const { ok, entree: notee } = noterCigarette({ ...SAISIE, pensee: PENSEE }, DIMINUE);
+    expect(ok).toBe(false);
+    expect(notee.pensee).toBe(PENSEE);
+    expect(lireEntrees()[0].pensee).toBe(PENSEE);
+  });
+
+  it('une entrée ancienne sans pensée se lit, s\'affiche et se modifie sans erreur', () => {
+    aujourdhui();
+    const avant = [entree('a', '2026-12-13T09:00', 'Café')];
+    simulerStockage(avant, DIMINUE);
+    const t = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
+    expect(t).toContain('Contexte — Café');
+    expect(t).not.toContain(PREFIXE_PENSEE_CARNET);
+    const saisie = saisieDepuisEntree(lireEntrees()[0]);
+    expect(saisie.pensee).toBe('');
+    const apres = modifierEtCopier(lireEntrees(), 'a', { ...saisie, contexte: 'Café noir' });
+    expect(apres[0]).toEqual({ id: 'a', dateHeure: '2026-12-13T09:00', contexte: 'Café noir', ressenti: '' });
+    expect(lirePensees().libres).toEqual([]);
+  });
+
+  it('« Pensée — » s\'affiche sur l\'entrée qui en porte une, pas sur les autres', () => {
+    const avec: CarnetEntry = { ...entree('a', '2026-12-13T08:00'), pensee: PENSEE };
+    const html = renderToStaticMarkup(
+      <ul>
+        <EntreeCarnet entree={avec} edition={null} onModifier={rien} onSupprimer={rien} onChangeEdition={rien} onEnregistrer={rien} onAnnulerEdition={rien} />
+        <EntreeCarnet entree={entree('b', '2026-12-13T09:00')} edition={null} onModifier={rien} onSupprimer={rien} onChangeEdition={rien} onEnregistrer={rien} onAnnulerEdition={rien} />
+      </ul>,
+    );
+    const t = texte(html);
+    expect(t.match(/Pensée —/g)).toHaveLength(1);
+    expect(t).toContain(`Pensée — ${PENSEE}`);
+  });
+
+  it('modifier : le formulaire rouvre avec la pensée de l\'entrée', () => {
+    const avec: CarnetEntry = { ...entree('a', '2026-12-13T08:00'), pensee: PENSEE };
+    const html = renderToStaticMarkup(
+      <ul>
+        <EntreeCarnet entree={avec} edition={saisieDepuisEntree(avec)} onModifier={rien} onSupprimer={rien} onChangeEdition={rien} onEnregistrer={rien} onAnnulerEdition={rien} />
+      </ul>,
+    );
+    expect(html).toContain(`value="${PENSEE.replace("'", '&#x27;')}"`);
+  });
+
+  it('ouvrir puis enregistrer sans toucher à la pensée (seule l\'heure change) : la pensée reste sur l\'entrée, rien de neuf dans l\'outil', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const { entree: notee } = noterCigarette({ ...SAISIE, pensee: PENSEE }, DIMINUE);
+    // Le patient a retiré la pensée de l'outil entre-temps : elle ne doit pas y revenir.
+    m.delete('etp.patient.pensees');
+    const saisie = saisieDepuisEntree(lireEntrees()[0]);
+    expect(saisie.pensee).toBe(PENSEE);
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...saisie, dateHeure: '2026-12-13T11:45' }));
+    expect(carnetGarde(m)[0]).toMatchObject({ id: notee.id, dateHeure: '2026-12-13T11:45', pensee: PENSEE });
+    expect(lirePensees().libres).toEqual([]);
+  });
+
+  it('modifier la pensée : l\'entrée porte la nouvelle, l\'outil la reçoit, l\'ancienne y reste', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const { entree: notee } = noterCigarette({ ...SAISIE, pensee: 'Juste une.' }, DIMINUE);
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...saisieDepuisEntree(lireEntrees()[0]), pensee: 'Juste une, ça ne compte pas.' }));
+    expect(carnetGarde(m)[0].pensee).toBe('Juste une, ça ne compte pas.');
+    expect(lirePensees().libres).toEqual(['Juste une.', 'Juste une, ça ne compte pas.']);
+  });
+
+  it('retirer la pensée d\'une entrée la retire de l\'entrée, pas de l\'outil ; ajouter une pensée après coup la copie', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const { entree: notee } = noterCigarette({ ...SAISIE, pensee: 'Juste une.' }, DIMINUE);
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...saisieDepuisEntree(lireEntrees()[0]), pensee: '' }));
+    expect('pensee' in carnetGarde(m)[0]).toBe(false);
+    expect(lirePensees().libres).toEqual(['Juste une.']);
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...saisieDepuisEntree(lireEntrees()[0]), pensee: 'Après coup.' }));
+    expect(lirePensees().libres).toEqual(['Juste une.', 'Après coup.']);
+  });
+
+  it('supprimer la cigarette ne touche pas l\'outil', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    noterCigarette({ ...SAISIE, pensee: PENSEE }, DIMINUE);
+    ecrireEntrees(lireEntrees().filter(() => false));
+    expect(carnetGarde(m)).toEqual([]);
+    expect(lirePensees().libres).toEqual([PENSEE]);
   });
 });

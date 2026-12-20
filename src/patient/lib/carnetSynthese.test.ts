@@ -3,6 +3,7 @@ import {
   syntheseCarnet,
   entreesSur7Jours,
   momentFrequent,
+  penseeACopier,
   VOLUME_MIN_SYNTHESE,
   type CarnetEntry,
 } from './carnetSynthese';
@@ -142,5 +143,27 @@ describe('momentFrequent — le moment le plus fréquent de la semaine (P18/S5)'
   it('un moment l\'emporte sur un autre d\'une entrée', () => {
     const entrees = [avec('1', '2026-08-05T08:00', 'ennui'), avec('2', '2026-08-05T09:00', 'ennui'), avec('3', '2026-08-05T10:00', 'stress')];
     expect(momentFrequent(entrees, MAINTENANT)).toMatchObject({ id: 'ennui', count: 2 });
+  });
+});
+
+describe('penseeACopier (P21/S3)', () => {
+  it('ajout : une pensée non vide est à copier, rognée', () => {
+    expect(penseeACopier(undefined, "Juste une, ça ne compte pas.")).toBe("Juste une, ça ne compte pas.");
+    expect(penseeACopier(undefined, '  une  ')).toBe('une');
+  });
+
+  it('vide ou absente : rien à copier', () => {
+    expect(penseeACopier(undefined, undefined)).toBeNull();
+    expect(penseeACopier(undefined, '')).toBeNull();
+    expect(penseeACopier('avant', '   ')).toBeNull();
+  });
+
+  it('identique à l\'ancienne (espaces de bord près) : rien à copier', () => {
+    expect(penseeACopier('Pause', 'Pause')).toBeNull();
+    expect(penseeACopier(' Pause ', 'Pause')).toBeNull();
+  });
+
+  it('différente de l\'ancienne : le nouveau texte', () => {
+    expect(penseeACopier('Pause', 'Pause café')).toBe('Pause café');
   });
 });

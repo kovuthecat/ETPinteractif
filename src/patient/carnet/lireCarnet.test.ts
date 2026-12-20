@@ -130,3 +130,28 @@ describe('lireCarnet — le moment (P18/S5)', () => {
     }
   });
 });
+
+describe('lireCarnet — la pensée (P21/S3)', () => {
+  it("une entrée d'avant (sans pensée) est relue telle quelle, sans champ en plus", () => {
+    const ancienne = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: 'Café', ressenti: 'Envie' };
+    fake.setItem(CLE_CARNET, JSON.stringify([ancienne]));
+    const lu = lireCarnet();
+    expect(lu).toEqual([ancienne]);
+    expect('pensee' in lu[0]).toBe(false);
+  });
+
+  it("une pensée (chaîne non vide) est lue, avec le reste de l'entrée", () => {
+    const avec = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', pensee: "Juste une, ça ne compte pas." };
+    fake.setItem(CLE_CARNET, JSON.stringify([avec]));
+    expect(lireCarnet()).toEqual([avec]);
+  });
+
+  it("une pensée vide ou mal typée est ignorée, l'entrée reste", () => {
+    for (const pensee of ['', '   ', 42, null, ['x'], { a: 1 }]) {
+      fake.setItem(CLE_CARNET, JSON.stringify([{ id: 'a', dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '', pensee }]));
+      const lu = lireCarnet();
+      expect(lu, JSON.stringify(pensee)).toHaveLength(1);
+      expect('pensee' in lu[0], JSON.stringify(pensee)).toBe(false);
+    }
+  });
+});

@@ -23,6 +23,25 @@ export interface CarnetEntry {
    * identifiant inconnu est écarté à la lecture (`lireCarnet`).
    */
   moment?: string;
+  /**
+   * La pensée juste avant la cigarette (P21/S3) : facultative, absente si vide. Gardée sur la cigarette
+   * pour la relire avec le soignant ; une copie part dans « Mes pensées-pièges » (`penseeACopier`), les
+   * deux vivent ensuite séparément.
+   */
+  pensee?: string;
+}
+
+/**
+ * Ce qu'il faut copier dans « Mes pensées-pièges » quand une cigarette est notée ou modifiée : le texte
+ * de la pensée si elle n'est pas vide et diffère de l'ancienne, sinon `null`. À l'ajout, `avant` est absent.
+ * Ne rien copier quand la pensée n'a pas changé évite qu'une pensée retirée de l'outil y revienne à chaque
+ * enregistrement de la cigarette.
+ */
+export function penseeACopier(avant: string | undefined, apres: string | undefined): string | null {
+  const nouvelle = (apres ?? '').trim();
+  if (nouvelle === '') return null;
+  if (nouvelle === (avant ?? '').trim()) return null;
+  return nouvelle;
 }
 
 /**

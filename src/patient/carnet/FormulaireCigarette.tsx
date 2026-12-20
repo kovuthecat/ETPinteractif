@@ -1,6 +1,8 @@
 import { useId, type FormEvent, type Ref } from 'react';
 import { Plus, ShieldCheck, X } from 'lucide-react';
 import { estMoment, MOMENTS } from '../lib/carnetSynthese';
+import { MAX_PENSEE_LIBRE } from '../pensees/pensees';
+import { AIDE_PENSEE_CARNET, EXEMPLE_PENSEE_CARNET, TITRE_PENSEE_CARNET } from '../pensees/textes';
 import styles from './PatientCarnet.module.css';
 
 /** La mention de confidentialité du carnet, sur l'écran du carnet et sur l'écran « Noter ». */
@@ -22,6 +24,12 @@ export interface SaisieCigarette {
   ressenti: string;
   /** Le moment touché (identifiant de `MOMENTS`), ou absent : facultatif (P18/S5). */
   moment?: string;
+  /**
+   * La pensée juste avant (P21/S3), vide si rien. **Obligatoire** à dessein : chaque endroit qui construit
+   * une saisie (`saisieVide`, la modification d'une entrée) doit la fournir, sinon changer l'heure d'une
+   * cigarette effacerait sa pensée.
+   */
+  pensee: string;
 }
 
 // Mots de la planche 5 : le titre du groupe de pastilles (le « (facultatif) » est écrit à côté).
@@ -45,6 +53,7 @@ export function saisieVide(moment?: string): SaisieCigarette {
     dateHeure: maintenantLocal(),
     contexte: '',
     ressenti: '',
+    pensee: '',
     ...(estMoment(moment) ? { moment } : {}),
   };
 }
@@ -79,6 +88,8 @@ export default function FormulaireCigarette({
   premierChampRef,
 }: FormulaireCigaretteProps) {
   const idMoments = useId();
+  const idPensee = useId();
+  const idAidePensee = useId();
   function soumettre(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!valeur.dateHeure) return;
@@ -142,6 +153,26 @@ export default function FormulaireCigarette({
           onChange={(e) => onChange({ ...valeur, ressenti: e.target.value })}
         />
       </label>
+      {/* La pensée d'avant (P21/S3, planche 3, A) : en dernier, facultative ; sa ligne d'aide dit qu'une copie
+          part dans « Mes pensées-pièges ». */}
+      <div className={styles.field}>
+        <label htmlFor={idPensee} className={styles.fieldLabel}>
+          {TITRE_PENSEE_CARNET} <span className={styles.facultatif}>({FACULTATIF})</span>
+        </label>
+        <input
+          id={idPensee}
+          type="text"
+          className={styles.input}
+          placeholder={EXEMPLE_PENSEE_CARNET}
+          maxLength={MAX_PENSEE_LIBRE}
+          aria-describedby={idAidePensee}
+          value={valeur.pensee}
+          onChange={(e) => onChange({ ...valeur, pensee: e.target.value })}
+        />
+        <span id={idAidePensee} className={styles.aidePensee}>
+          {AIDE_PENSEE_CARNET}
+        </span>
+      </div>
       <div className={styles.formActions}>
         <button type="submit" className="btn btn--primary">
           <Plus size={16} aria-hidden="true" />

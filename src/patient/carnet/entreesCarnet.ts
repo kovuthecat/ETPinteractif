@@ -10,7 +10,8 @@
  * mémoire est oubliée, le disque fait foi.
  */
 import { phraseApresEcartDue } from '../compagnon/regles';
-import { estMoment, type CarnetEntry } from '../lib/carnetSynthese';
+import { estMoment, penseeACopier, type CarnetEntry } from '../lib/carnetSynthese';
+import { noterPensee } from '../pensees/pensees';
 import { lireBrut, readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
 import type { EtatObjectif } from '../objectif/objectif';
 import type { SaisieCigarette } from './FormulaireCigarette';
@@ -55,7 +56,8 @@ export function ecrireEntrees(entrees: CarnetEntry[]): { ok: boolean } {
 
 /**
  * Ce qu'une saisie donne une fois rangée : date telle quelle, contexte et ressenti sans espaces autour,
- * et le moment seulement s'il est connu (P18/S5) — sans moment, l'entrée garde la forme d'avant.
+ * le moment seulement s'il est connu (P18/S5) et la pensée seulement si elle n'est pas vide (P21/S3) —
+ * sans moment ni pensée, l'entrée garde la forme d'avant.
  */
 function ranger(saisie: SaisieCigarette): Omit<CarnetEntry, 'id'> {
   return {
@@ -63,7 +65,18 @@ function ranger(saisie: SaisieCigarette): Omit<CarnetEntry, 'id'> {
     contexte: saisie.contexte.trim(),
     ressenti: saisie.ressenti.trim(),
     ...(estMoment(saisie.moment) ? { moment: saisie.moment } : {}),
+    ...(saisie.pensee.trim() !== '' ? { pensee: saisie.pensee.trim() } : {}),
   };
+}
+
+/**
+ * Copie dans « Mes pensées-pièges » la pensée d'une cigarette notée ou modifiée, si elle est neuve
+ * (`penseeACopier`) ; `noterPensee` dédoublonne. Indépendante de l'écriture du carnet : une écriture
+ * refusée pour le carnet ne prive pas l'outil de la pensée.
+ */
+function copierPenseeVersOutil(avant: string | undefined, apres: string | undefined): void {
+  const texte = penseeACopier(avant, apres);
+  if (texte !== null) noterPensee(texte);
 }
 
 /** Résultat d'une cigarette neuve notée. */
@@ -84,6 +97,7 @@ export function noterCigarette(saisie: SaisieCigarette, objectif: Pick<EtatObjec
   const entree: CarnetEntry = { id: genId(), ...ranger(saisie) };
   const ecart = phraseApresEcartDue({ objectif: objectif.objectif, dateArret: objectif.dateArret, autres, saisie: entree });
   const { ok } = ecrireEntrees([entree, ...autres]);
+  copierPenseeVersOutil(undefined, entree.pensee);
   return { entree, ecart, ok };
 }
 
@@ -93,4 +107,29 @@ export function noterCigarette(saisie: SaisieCigarette, objectif: Pick<EtatObjec
  */
 export function modifierCigarette(entrees: CarnetEntry[], id: string, saisie: SaisieCigarette): CarnetEntry[] {
   return entrees.map((entree) => (entree.id === id ? { id: entree.id, ...ranger(saisie) } : entree));
+}
+
+/**
+ * La saisie que le formulaire rouvre pour modifier une entrée : tous ses champs, la pensée comprise
+ * (sans elle, changer l'heure d'une cigarette effacerait sa pensée, `modifierCigarette` reconstruisant l'entrée).
+ */
+export function saisieDepuisEntree(entree: CarnetEntry): SaisieCigarette {
+  return {
+    dateHeure: entree.dateHeure,
+    contexte: entree.contexte,
+    ressenti: entree.ressenti,
+    moment: entree.moment,
+    pensee: entree.pensee ?? '',
+  };
+}
+
+/**
+ * « Enregistrer » une modification : les entrées à jour, et la pensée copiée dans l'outil seulement si son
+ * texte a changé par rapport à celle de l'entrée (P21/S3) — re-enregistrer sans y toucher ne copie rien.
+ */
+export function modifierEtCopier(entrees: CarnetEntry[], id: string, saisie: SaisieCigarette): CarnetEntry[] {
+  const ancienne = entrees.find((entree) => entree.id === id)?.pensee;
+  const suivantes = modifierCigarette(entrees, id, saisie);
+  copierPenseeVersOutil(ancienne, saisie.pensee);
+  return suivantes;
 }

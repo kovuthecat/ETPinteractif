@@ -10,8 +10,9 @@ import {
   TRANCHE_LABELS,
   type CarnetEntry,
 } from '../lib/carnetSynthese';
-import { ecrireEntrees, lireEntrees, modifierCigarette } from './entreesCarnet';
+import { ecrireEntrees, lireEntrees, modifierEtCopier, saisieDepuisEntree } from './entreesCarnet';
 import FormulaireCigarette, { MentionConfidentialite, type SaisieCigarette } from './FormulaireCigarette';
+import { PREFIXE_PENSEE_CARNET } from '../pensees/textes';
 import { outilDuMoment } from './outilDuMoment';
 import styles from './PatientCarnet.module.css';
 
@@ -100,11 +101,11 @@ export default function PatientCarnet({ onBack, onNoter, accuse, onOuvrirOutil }
   function startEdit(entry: CarnetEntry) {
     setConfirmClear(false);
     setEditingId(entry.id);
-    setForm({ dateHeure: entry.dateHeure, contexte: entry.contexte, ressenti: entry.ressenti, moment: entry.moment });
+    setForm(saisieDepuisEntree(entry));
   }
 
   function enregistrer(saisie: SaisieCigarette) {
-    if (editingId) persist(modifierCigarette(entries, editingId, saisie));
+    if (editingId) persist(modifierEtCopier(entries, editingId, saisie));
     fermerEdition();
   }
 
@@ -312,6 +313,11 @@ export function EntreeCarnet({
         {libelleMomentEntree !== undefined && (
           <p className={styles.entryLine}>
             <span className={styles.entryLabel}>C'était plutôt —</span> {libelleMomentEntree}
+          </p>
+        )}
+        {entree.pensee && (
+          <p className={styles.entryLine}>
+            <span className={styles.entryLabel}>{PREFIXE_PENSEE_CARNET}</span> {entree.pensee}
           </p>
         )}
       </div>

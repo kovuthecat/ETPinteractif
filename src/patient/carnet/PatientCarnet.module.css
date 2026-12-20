@@ -102,6 +102,13 @@
   letter-spacing: 0;
 }
 
+/* La ligne d'aide sous le champ de la pensée (P21/S3) : en minuscules, plus discrète que le libellé. */
+.aidePensee {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+}
+
 .moments {
   display: flex;
   flex-wrap: wrap;
