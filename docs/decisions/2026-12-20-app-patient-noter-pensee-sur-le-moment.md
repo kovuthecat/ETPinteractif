@@ -4,7 +4,7 @@ Brief : inchangé
 Règles : inchangées
 
 - Date : 2026-12-20
-- Statut : décidée (Thibault, options recommandées, le 2026-12-20) — textes neufs et rendu à trancher sur maquette puis G1
+- Statut : décidée (Thibault, options recommandées, le 2026-12-20) ; rendu tranché sur maquette et textes validés en G1 le même jour (voir « Maquette — retour »)
 - Amende : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` (ajoute deux entrées de saisie, ne défait rien)
 
 ## Ce que ça change
@@ -60,15 +60,33 @@ Rien ne change pour la consultation. Les données restent sur l'appareil.
   précédée.
 - « Quelle est la force de votre envie de fumer ? » : plus long, sans gain de clarté.
 
+## Maquette — retour (Thibault, 2026-12-20)
+
+Maquette : `design/maquettes/pensee-sur-le-moment.html` (Artifact
+https://claude.ai/artifact/3WSjiKzbdvDDt1QmM3bQop). Toutes les recommandations retenues, sans remarque :
+
+1. **Bouton** « Noter une pensée-piège » en haut de l'exercice, sous l'échelle d'envie (pas dans
+   « Autre chose ? », dont les pastilles changent d'exercice).
+2. **Fenêtre** : le champ seul, sans les neuf pensées. Après « Garder », une ligne « Pensée notée dans
+   « Mes pensées-pièges ». » remplace le bouton jusqu'à la fin de l'exercice (une pensée par exercice).
+   Précisé le même jour (question du plan) : la ligne est **attachée à l'exercice**. Aller lire « Dire
+   ce qui se passe » puis revenir au même exercice la retrouve ; un autre exercice (pastille, outil
+   ouvert depuis les 4D) montre de nouveau le bouton.
+3. **Carnet** : le champ en dernier, après « Ressenti ». Écrire ou changer la pensée en **modifiant**
+   une cigarette la copie aussi dans l'outil (le dédoublonnage évite les doubles).
+4. **Repère** : un compteur en tête du récapitulatif (« 2 pensées à préparer »), qui ouvre la première
+   pensée sans réponse puis la suivante. Il compte toutes les pensées choisies sans réponse (l'app ne
+   sait pas d'où vient une pensée). Aucune pensée affichée sur le récapitulatif.
+5. **Échelle** : « aucune » sous le 0, « très forte » sous le 10 ; les mêmes mots sous l'échelle de
+   fin (« Et maintenant ? », libellé inchangé).
+
+**G1** : les textes neufs (planche 6) sont validés sans reformulation. Ils font foi dans
+`docs/patient/pensees-pieges.md` § « Noter une pensée sur le moment » et
+`docs/patient/L3-tenir-ajouts.md` §J point 1 (amendement du 2026-12-20).
+
 ## Suite
 
-1. Maquette en Artifact (`design/maquettes/`) : le bouton et la fenêtre en envie (texte libre seul
-   ou pastilles des neuf pensées + texte libre), le champ du carnet, le repère « à préparer » de
-   l'outil, l'échelle et ses repères.
-2. G1 des textes neufs (bouton, consigne de la fenêtre, champ du carnet, repère, libellé de
-   l'échelle). Les ajouter au doc d'autorité `docs/patient/pensees-pieges.md`, et
-   `docs/patient/L3-tenir-ajouts.md` pour l'échelle.
-3. `/nouveau-plan`.
+`/nouveau-plan` (P21).
 
 ## État final de la grille
 
@@ -78,4 +96,4 @@ Rien ne change pour la consultation. Les données restent sur l'appareil.
 | résultat visé | READY | les quatre points de « Ce que ça change » |
 | vérification | READY | tests unitaires des transitions (`pensees.ts`, carnet) + N1 + N2 au téléphone |
 | périmètre | READY | app patient seule ; `pensees/`, `envie/`, `carnet/` |
-| cohérence | OPEN | forme de la fenêtre (texte libre seul ou pastilles) et textes → **décision** sur maquette, puis G1 (Thibault) |
+| cohérence | READY | maquette tranchée et G1 des textes, Thibault, 2026-12-20 (« Maquette — retour ») |

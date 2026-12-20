@@ -154,6 +154,13 @@ de fumer » :
 - Question : « Votre envie, en ce moment ? »
 - Échelle de 0 à 10, bornes écrites : « 0 · pas d'envie » et « 10 · très forte ». Aucun réglage par
   défaut (comme les échelles de Mes motivations).
+- **Amendé le 2026-12-20 (G1 de Thibault le même jour, sur la maquette
+  `design/maquettes/pensee-sur-le-moment.html`, planche 5 ; décision
+  `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`)** : la question devient
+  « Votre envie de fumer, en ce moment ? (facultatif) » ; elle remplace aussi le libellé affiché
+  jusque-là sur l'exercice (« Votre envie, là ? (si vous voulez) »). Sous les cases des deux bouts,
+  deux mots : « aucune » sous le 0, « très forte » sous le 10 (le chiffre est déjà écrit dans la
+  case). Les mêmes deux mots reviennent sous l'échelle de fin, « Et maintenant ? ».
 - Sous le curseur, un lien : « Passer ». Passer ne change rien à la suite : l'outil s'ouvre, l'envie
   traversée compte de la même façon.
 

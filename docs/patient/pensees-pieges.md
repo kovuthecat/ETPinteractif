@@ -53,6 +53,47 @@ Relevés sur `design/maquettes/pensees-pieges.html`, sans remarque :
   2 sur 2 », « Ajouter une pensée », le titre de groupe « Et » devant « Une autre pensée ». Ils
   passeront au code marqués `// à revalider (Thibault)`, comme ailleurs dans l'app.
 
+## Noter une pensée sur le moment (ajout du 2026-12-20)
+
+> **Validé en G1 par Thibault le 2026-12-20**, à la relecture de la maquette
+> `design/maquettes/pensee-sur-le-moment.html` (Artifact https://claude.ai/artifact/3WSjiKzbdvDDt1QmM3bQop,
+> planche 6) : aucun texte à reformuler. Décision : `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`.
+
+Deux entrées de plus vers l'outil, qui ne changent pas son cadre : la pensée se **note** sur le moment
+(on la remarque sans la discuter), la réponse se **prépare** toujours à froid, dans l'outil. Aucune
+réponse ne s'écrit en pleine envie. Une pensée notée arrive dans l'outil comme une pensée écrite par
+la personne, sans réponse ; elle ne garde ni date ni origine.
+
+### En pleine envie : le bouton et la fenêtre
+
+- Bouton, en haut de l'exercice, sous l'échelle d'envie : « Noter une pensée-piège »
+- Fenêtre par-dessus l'exercice (l'exercice continue derrière), titre « Noter une pensée-piège », puis
+  la consigne : « Notez la pensée qui vous pousse à fumer, telle qu'elle vient. Vous y répondrez plus
+  tard, à tête reposée. »
+- Un champ seul (pas de liste des neuf pensées : ne pas les faire relire en pleine envie, Q1 l. 78).
+  Invite du champ : « La pensée, avec vos mots… »
+- Boutons : « Garder » · « Fermer »
+- Après « Garder », la fenêtre se ferme et une ligne remplace le bouton jusqu'à la fin de l'exercice :
+  « Pensée notée dans « Mes pensées-pièges ». »
+
+### Dans le carnet : « Noter une cigarette »
+
+- Un champ facultatif, en dernier (après « Ressenti ») : « Une pensée juste avant ? » suivi de
+  « (facultatif) », avec l'exemple « Ex. juste une, ça ne compte pas… »
+- Sous le champ : « Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse. »
+- Sur la cigarette notée, la pensée s'affiche comme le contexte, après « Pensée — ».
+- Elle est copiée dans l'outil à l'ajout, et aussi quand on l'écrit ou la change en modifiant la
+  cigarette (une pensée déjà présente n'est pas copiée deux fois). Les deux copies vivent ensuite
+  séparément : effacer l'une n'efface pas l'autre.
+
+### Dans l'outil : le repère « à préparer »
+
+- En tête du récapitulatif, une ligne qui compte les pensées choisies sans réponse, d'où qu'elles
+  viennent : « 1 pensée à préparer », « 2 pensées à préparer ». La toucher ouvre la première, puis la
+  suivante. Le récapitulatif reste fini sur des réponses : le repère ne montre aucune pensée.
+- Sans aucune réponse gardée, rien ne change : l'outil s'ouvre sur le choix, où les pensées notées
+  figurent déjà, sous « Et ». « Mes réponses », en pleine envie, ne montre toujours que les réponses.
+
 ## Le cadre : défusion, jamais contestation
 
 - **Un seul cadre** (REG point 12 ; Q2 l. 47) : l'app a choisi l'acceptation pour l'envie (« Surfer

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noter une pensée sur le moment : maquette</title>
+<meta name="claude:search" content="Planche de maquettes pour une app patient d'aide à l'arrêt du tabac. Des cadres de téléphone montrent une fenêtre pour noter une pensée qui pousse à fumer pendant un exercice, un champ ajouté au carnet des cigarettes, un repère « à préparer » dans un outil, et une échelle d'envie de 0 à 10 avec ses repères. On coche ses choix près de chaque planche, on signale les textes à reformuler, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page reprise de design/maquettes/pensees-pieges.html (P19/P20, validée) : planches, variantes à
+   cocher, sous-questions, « Mes choix ». Cadres de téléphone de 360 × 640 dans l'esthétique actuelle de
+   l'app (jetons de src/styles/tokens.css). Police : pile système, rien n'est chargé depuis le réseau.
+   Les écrans sont fixes ; seuls les choix redessinent ce qui en dépend. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+  --shadow-3: 0 8px 28px rgba(40, 30, 20, 0.18);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1400px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 78ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: oklch(38% 0.03 240); }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+.cadre li { margin-top: 4px; }
+.cadre code { font-size: 13.5px; }
+
+.planche { background: #fff; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 78ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: oklch(38% 0.03 240); }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.variante { flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid oklch(88% 0.012 230); border-radius: 14px; cursor: pointer; }
+.variante.texte { flex: 1 1 280px; }
+.variante:has(input:checked) { border-color: var(--nav); background: oklch(97% 0.012 230); }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 48ch; }
+.note b { color: var(--ink); }
+.note.large { max-width: 78ch; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid oklch(80% 0.015 230); border-radius: 10px; background: #fff; resize: vertical; }
+textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.ecrans { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.paire { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+.legende { font-size: 12.5px; font-weight: 700; color: oklch(40% 0.03 240); text-align: center; max-width: 372px; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: oklch(98% 0.01 80); border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.sous-question > p { font-size: 14.5px; color: oklch(34% 0.03 240); max-width: 78ch; }
+#copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--nav); border: 0; border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+#sortie { min-height: 300px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+#etat { font-size: 14.5px; font-weight: 600; color: var(--confort-strong); min-height: 22px; }
+/* Repères de maquette (pas dans l'app) */
+.neuf-txt { text-decoration: underline dotted var(--vigilance); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cle-neuf { text-decoration: underline dotted var(--vigilance); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+.neuf { box-shadow: -10px 0 0 -6px var(--vigilance); }
+
+/* --- cadre de téléphone : 360 × 640 --- */
+.tel { position: relative; width: 372px; max-width: 100%; height: 652px; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.45; cursor: auto; }
+.tel.extrait { height: auto; border-radius: 18px; }
+.ecran { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ecran.coupe::after { content: 'la suite défile ↓'; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--soft); background: linear-gradient(to bottom, transparent, var(--bg) 62%); }
+.onglets { flex: none; height: 62px; display: flex; background: var(--surface); border-top: 1px solid var(--line); }
+.onglets span { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.onglets span::before { content: ''; width: 20px; height: 20px; border-radius: 6px; background: currentColor; opacity: 0.22; }
+.onglets span.actif { color: var(--nav); font-weight: 700; }
+.onglets span.actif::before { opacity: 0.85; }
+
+/* éléments de l'app */
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.t1 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.t2 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.doux { color: var(--soft); font-size: 14.5px; line-height: 1.4; }
+.carte { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.gras { font-weight: 700; }
+.lien { color: var(--nav); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--nav); color: #fff; font-weight: 700; }
+.btn.contour { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px; background: var(--nav-soft); color: var(--nav); }
+.puce.choisie { background: var(--nav); color: #fff; }
+.puces.defile { flex-wrap: nowrap; overflow: hidden; }
+.puces.defile .puce { flex: none; }
+.ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; line-height: 1.3; }
+.chev { color: var(--nav); flex: none; }
+.retour { color: var(--nav); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.citation { font-family: var(--font-serif); font-size: 18px; font-weight: 600; }
+.reponse { gap: 4px; }
+.reponse .citation { font-size: 17px; line-height: 1.3; }
+.champ { min-height: 46px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--soft); font-size: 15.5px; line-height: 1.35; }
+.champ.rempli { color: var(--text); }
+.champ.haut { min-height: 76px; }
+.champ.actif { border-color: var(--nav); }
+.souffle { width: 190px; height: 190px; align-self: center; margin: 6px 0; border-radius: 50%; display: grid; place-items: center; background: var(--nav-soft); border: 2px solid var(--nav); font-family: var(--font-serif); font-size: 22px; }
+
+/* cadre d'un outil en mode envie */
+.barre-outil { display: flex; align-items: center; gap: 10px; margin: -16px -16px 0; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); font-weight: 700; flex: none; }
+.barre-outil .t { flex: 1 1 auto; font-family: var(--font-serif); font-size: 17px; }
+.barre-outil .ic { color: var(--nav); font-size: 18px; }
+.ech { display: flex; flex-direction: column; gap: 6px; }
+.ech-q { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.fac { font-weight: 400; color: var(--soft); }
+.cases { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+.cases i { height: 30px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-style: normal; font-size: 12px; font-weight: 700; color: var(--soft); display: grid; place-items: center; }
+.cases i.choisie { border: 2.5px solid var(--text); color: var(--text); }
+.reperes { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--soft); line-height: 1.2; }
+.noter { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); color: var(--nav); font-weight: 700; font-size: 14.5px; }
+.ok { font-size: 14px; font-weight: 600; color: var(--confort-strong); }
+.ac-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+
+/* la fenêtre par-dessus l'exercice */
+.voile-fond { position: absolute; inset: 0; background: rgba(40, 30, 20, 0.42); z-index: 3; }
+.feuille { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--bg); border-radius: 20px 20px 0 0; padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-3); max-height: 94%; overflow: hidden; }
+.poignee { width: 40px; height: 4px; border-radius: 2px; background: var(--line); align-self: center; }
+.feuille-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fermer-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-weight: 700; color: var(--text); flex: none; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* formulaire du carnet */
+.champ-f { display: flex; flex-direction: column; gap: 6px; }
+.f-label { font-weight: 700; font-size: 14.5px; }
+.entree { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.entree .quand { font-weight: 700; }
+.entree .lab { color: var(--soft); }
+.moments { display: flex; flex-wrap: wrap; gap: 6px; }
+.moments span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; }
+.moments span.choisi { background: var(--nav-soft); border-color: var(--nav); color: var(--nav); }
+.confid { font-size: 13.5px; color: var(--soft); display: flex; gap: 8px; }
+
+/* repère « à préparer » */
+.ligne.preparer { background: var(--nav-soft); border-color: transparent; color: var(--nav); }
+
+/* textes à relire */
+.textes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.textes li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; border: 1px solid oklch(88% 0.012 230); border-radius: 12px; }
+.textes .ou { font-size: 13px; font-weight: 700; color: oklch(40% 0.03 240); flex: 1 1 100%; }
+.textes q { font-family: var(--font-serif); font-size: 17px; flex: 1 1 320px; quotes: '« ' ' »'; }
+.textes label { display: inline-flex; gap: 8px; align-items: center; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.textes input { width: 20px; height: 20px; accent-color: var(--nav); }
+@media (max-width: 460px) { .planche { padding: 20px 12px; } .variante { padding: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Noter une pensée-piège sur le moment : la maquette</h1>
+    <p class="lede">Cinq planches à trancher avant le plan, puis les textes neufs à relire. Rien n'est encore dans l'app : ces écrans montrent ce que la personne verra en pleine envie, dans son carnet, dans l'outil et sur l'échelle d'envie.</p>
+    <div class="cadre">
+      <ul>
+        <li><b>Déjà décidé</b> (décision du 20 décembre) : une fenêtre par-dessus l'exercice, où l'on n'écrit que la pensée ; un champ facultatif dans « Noter une cigarette », gardé sur la cigarette et copié dans l'outil ; un repère « à préparer » dans l'outil ; le nouveau libellé de l'échelle.</li>
+        <li><b>Ce que vous tranchez</b> : où se place le bouton (planche 1), la forme de la fenêtre (planche 2), la place du champ dans le carnet (planche 3), la forme du repère (planche 4), l'écriture des repères de l'échelle (planche 5).</li>
+        <li><b>Textes</b> : tous les mots neufs sont <span class="cle-neuf">soulignés en pointillés</span>. La planche 6 les reprend un par un : cochez ceux à reformuler. Vos réponses servent de première lecture pour la G1 ; je les reporte ensuite dans les docs d'autorité.</li>
+        <li><b>Exemple</b> : la personne a déjà deux réponses gardées dans « Mes pensées-pièges ». Elle note une pensée pendant la respiration (« J'en ai besoin, là, tout de suite. ») et une autre dans son carnet (« Sans cigarette, le café n'a pas de goût. »).</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Planche 1 -->
+  <section class="planche" data-planche="1">
+    <div class="planche-tete">
+      <span class="num">Planche 1</span>
+      <h2>En pleine envie : où placer le bouton ?</h2>
+      <p class="contrainte">Le bouton apparaît sur tous les exercices lancés depuis « Envie ». Le toucher ouvre la fenêtre (planche 2) sans quitter l'exercice : la respiration continue derrière.</p>
+    </div>
+    <div class="variantes" data-question="Place du bouton">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="A. En haut, sous l'échelle d'envie" checked>A. En haut, sous l'échelle d'envie</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-exo="haut"></div>
+        <p class="note"><b>Pour</b> : visible sans faire défiler. Il rejoint l'échelle : ce sont les deux gestes « à côté » de l'exercice, qui ne le quittent pas. <b>Contre</b> : le haut de l'écran se charge un peu plus.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="B. En bas, dans « Autre chose ? »">B. En bas, dans « Autre chose ? »</span>
+        <div class="tel" data-exo="bas"></div>
+        <p class="note"><b>Pour</b> : le haut reste calme ; il voisine avec « Dire ce qui se passe ». <b>Contre</b> : il faut faire défiler sous l'exercice, et il se mêle aux pastilles qui, elles, <b>changent</b> d'exercice.</p>
+      </label>
+    </div>
+    <label class="remarque">Remarques sur la planche 1<textarea class="rem" id="rem1"></textarea></label>
+  </section>
+
+  <!-- Planche 2 -->
+  <section class="planche" data-planche="2">
+    <div class="planche-tete">
+      <span class="num">Planche 2</span>
+      <h2>La fenêtre : un champ seul, ou les neuf pensées en plus ?</h2>
+      <p class="contrainte">On n'y écrit que la pensée, jamais la réponse. Le texte part dans « Mes pensées-pièges », sans réponse. L'exercice reste ouvert derrière, assombri.</p>
+    </div>
+    <div class="variantes" data-question="Forme de la fenêtre">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. Le champ seul" checked>A. Le champ seul</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-exo="fenetre-a"></div>
+        <p class="note"><b>Pour</b> : court ; la personne note <b>sa</b> pensée, avec ses mots. Elle ne lit pas neuf pensées qui poussent à fumer au pire moment. <b>Contre</b> : écrire au clavier demande plus qu'un toucher.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. Les neuf pensées en pastilles, puis le champ">B. Les neuf pensées en pastilles, puis le champ</span>
+        <div class="tel" data-exo="fenetre-b"></div>
+        <p class="note"><b>Pour</b> : un toucher suffit si la pensée est dans la liste (elle est alors cochée dans l'outil). <b>Contre</b> : la fenêtre s'allonge et fait relire toutes les pensées-pièges en pleine envie.</p>
+      </label>
+    </div>
+    <div class="sous-question">
+      <h3>Après « Garder »</h3>
+      <p>La fenêtre se ferme et l'exercice est là, tel qu'il était. Faut-il un mot pour dire que la pensée est gardée ?</p>
+      <div class="variantes" data-question="Après « Garder »">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p2b" value="Une ligne « Pensée notée… » remplace le bouton, jusqu'à la fin de l'exercice" checked>Une ligne remplace le bouton, jusqu'à la fin de l'exercice : <span class="ok">✓ <span class="neuf-txt">Pensée notée dans « Mes pensées-pièges ».</span></span></span><span class="reco">Recommandé</span></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p2b" value="Rien : le bouton reste, la fenêtre se ferme">Rien : la fenêtre se ferme, le bouton reste tel quel</span></label>
+      </div>
+      <p>Avec la ligne, on ne note qu'une pensée par exercice ; sans elle, on peut en noter plusieurs, mais sans savoir si la première est partie.</p>
+    </div>
+    <div class="ecrans">
+      <div class="paire">
+        <div class="tel" data-exo="apres"></div>
+        <p class="legende">Après « Garder » : retour à l'exercice</p>
+      </div>
+    </div>
+    <label class="remarque">Remarques sur la planche 2<textarea class="rem" id="rem2"></textarea></label>
+  </section>
+
+  <!-- Planche 3 -->
+  <section class="planche" data-planche="3">
+    <div class="planche-tete">
+      <span class="num">Planche 3</span>
+      <h2>Dans le carnet : le champ de la pensée</h2>
+      <p class="contrainte">Facultatif. La pensée reste sur la cigarette (pour la relire avec le soignant) et une copie part dans « Mes pensées-pièges ». Les deux vivent ensuite séparément : effacer l'une n'efface pas l'autre.</p>
+    </div>
+    <div class="variantes" data-question="Place du champ">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="A. En dernier, après « Ressenti »" checked>A. En dernier, après « Ressenti »</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-carnet="fin"></div>
+        <p class="note"><b>Pour</b> : le formulaire connu ne bouge pas, le champ neuf s'ajoute en bas. <b>Contre</b> : il est loin de « C'était plutôt… », qui dit le même moment.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="B. Juste après « C'était plutôt… »">B. Juste après « C'était plutôt… »</span>
+        <div class="tel" data-carnet="milieu"></div>
+        <p class="note"><b>Pour</b> : le moment et la pensée se suivent. <b>Contre</b> : « Contexte » et « Ressenti » descendent, et le bouton « Ajouter » sort du premier écran.</p>
+      </label>
+    </div>
+    <div class="ecrans">
+      <div class="paire">
+        <div class="tel">
+          <div class="ecran coupe">
+            <span class="t1">Mon carnet</span>
+            <div class="carte entree">
+              <span class="quand">Aujourd'hui, 8 h 10</span>
+              <span><span class="lab">C'était plutôt —</span> un moment d'habitude</span>
+              <span><span class="lab">Contexte —</span> café du matin</span>
+              <span class="neuf" style="padding-left:2px"><span class="lab neuf-txt">Pensée —</span> Sans cigarette, le café n'a pas de goût.</span>
+              <span class="lien" style="font-size:14.5px">Modifier · Supprimer</span>
+            </div>
+            <div class="carte entree">
+              <span class="quand">Hier, 18 h 40</span>
+              <span><span class="lab">Contexte —</span> pause au travail</span>
+              <span class="lien" style="font-size:14.5px">Modifier · Supprimer</span>
+            </div>
+          </div>
+          <div class="onglets"><span>Aujourd'hui</span><span>Comprendre</span><span>Envie</span><span class="actif">Outils</span><span>Parcours</span></div>
+        </div>
+        <p class="legende">La cigarette notée, dans le carnet : la pensée s'affiche comme le contexte (trait ambre : le neuf)</p>
+      </div>
+    </div>
+    <div class="sous-question">
+      <h3>En modifiant une cigarette</h3>
+      <p>La personne rouvre une cigarette notée hier et y écrit une pensée, ou change celle qu'elle avait écrite. Que reçoit l'outil ?</p>
+      <div class="variantes" data-question="Pensée écrite en modifiant">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p3b" value="Copiée aussi dans l'outil, comme à l'ajout" checked>Elle est copiée aussi dans l'outil, comme à l'ajout (une pensée déjà présente n'est pas copiée deux fois)</span><span class="reco">Recommandé</span><span class="note">Revers : corriger une faute de frappe laisse l'ancienne version dans l'outil, à retirer à la main.</span></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p3b" value="Seule la cigarette change">Seule la cigarette change ; l'outil ne reçoit que les pensées écrites à l'ajout</span><span class="note">Revers : une pensée ajoutée après coup n'arrive jamais dans l'outil.</span></label>
+      </div>
+    </div>
+    <label class="remarque">Remarques sur la planche 3<textarea class="rem" id="rem3"></textarea></label>
+  </section>
+
+  <!-- Planche 4 -->
+  <section class="planche" data-planche="4">
+    <div class="planche-tete">
+      <span class="num">Planche 4</span>
+      <h2>Dans « Mes pensées-pièges » : le repère « à préparer »</h2>
+      <p class="contrainte">Le récapitulatif ne montre que les pensées qui ont une réponse, et finit toujours sur la réponse. Le repère compte toutes les pensées choisies sans réponse, d'où qu'elles viennent : l'app ne garde pas d'où vient une pensée (décidé : pas de date ni d'origine).</p>
+    </div>
+    <div class="variantes" data-question="Forme du repère">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. Un compteur en tête, qui ouvre la première pensée à préparer" checked>A. Un compteur en tête</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-recap="compteur"></div>
+        <p class="note"><b>Pour</b> : une ligne, et l'écran finit toujours sur des réponses, jamais sur une pensée seule. Le toucher ouvre la première pensée à préparer, puis la suivante. <b>Contre</b> : on ne voit pas lesquelles avant d'entrer.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. La liste des pensées à préparer, en tête">B. La liste des pensées, en tête</span>
+        <div class="tel" data-recap="liste"></div>
+        <p class="note"><b>Pour</b> : on voit chaque pensée et on choisit par laquelle commencer. <b>Contre</b> : le récapitulatif montre des pensées sans réponse, ce que la règle « finir sur la réponse » écartait.</p>
+      </label>
+    </div>
+    <div class="ecrans">
+      <div class="paire">
+        <div class="tel">
+          <div class="ecran">
+            <span class="retour">‹ Retour</span>
+            <span class="doux">Pensée 1 sur 2</span>
+            <p class="gras">Quand je me dis :</p>
+            <p class="citation">« J'en ai besoin, là, tout de suite. »</p>
+            <p class="gras">je peux me répondre :</p>
+            <p class="doux">Avec vos mots : quand je me dis… je peux me répondre…</p>
+            <div class="champ haut"></div>
+            <p class="doux">Une réponse courte et bienveillante, que vous pourriez vous dire sur le moment.</p>
+            <span class="btn" style="align-self:flex-start">Garder</span>
+          </div>
+          <div class="onglets"><span>Aujourd'hui</span><span>Comprendre</span><span>Envie</span><span class="actif">Outils</span><span>Parcours</span></div>
+        </div>
+        <p class="legende">En entrant : l'écran de réponse existant. Une pensée écrite n'a que le champ libre (déjà le cas aujourd'hui)</p>
+      </div>
+    </div>
+    <p class="note large">Sans aucune réponse gardée, l'outil s'ouvre comme aujourd'hui sur le choix des pensées : les pensées notées y sont déjà, cochées, sous « Et ». « Mes réponses », en pleine envie, ne change pas : il ne montre que les réponses.</p>
+    <label class="remarque">Remarques sur la planche 4<textarea class="rem" id="rem4"></textarea></label>
+  </section>
+
+  <!-- Planche 5 -->
+  <section class="planche" data-planche="5">
+    <div class="planche-tete">
+      <span class="num">Planche 5</span>
+      <h2>L'échelle d'envie : son libellé et ses deux bouts</h2>
+      <p class="contrainte">Décidé : « Votre envie de fumer, en ce moment ? (facultatif) ». Rien d'autre ne change : onze cases, aucune choisie à l'ouverture, 0, 5 et 10 écrits dans leur case, aucune couleur, rien n'est enregistré.</p>
+    </div>
+    <div class="variantes" data-question="Repères des deux bouts">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="A. « aucune » et « très forte » (le chiffre est déjà dans la case)" checked>A. Les mots seuls</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel extrait"><div class="ecran" data-echelle="mots"></div></div>
+        <p class="note"><b>Pour</b> : le 0 et le 10 sont déjà écrits juste au-dessus ; deux mots courts suffisent. <b>Contre</b> : il faut relier le mot à la case du dessus.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p5" value="B. « 0 = aucune » et « 10 = très forte »">B. Avec le chiffre</span>
+        <div class="tel extrait"><div class="ecran" data-echelle="chiffres"></div></div>
+        <p class="note"><b>Pour</b> : se lit sans regarder les cases. <b>Contre</b> : le chiffre est dit deux fois.</p>
+      </label>
+    </div>
+    <div class="sous-question">
+      <h3>À la fin de l'envie</h3>
+      <p>La même échelle revient après l'exercice, sous « Et maintenant ? », pour comparer d'un coup d'œil. Elle garde ce libellé.</p>
+      <div class="variantes" data-question="Échelle de fin">
+        <label class="variante texte"><span class="choix"><input type="radio" name="p5b" value="Mêmes repères sous « Et maintenant ? »" checked>Les mêmes repères sous « Et maintenant ? »</span><span class="reco">Recommandé</span><span class="note">Les deux échelles restent identiques, ce qui sert la comparaison.</span></label>
+        <label class="variante texte"><span class="choix"><input type="radio" name="p5b" value="Sans repères à la fin">Sans repères à la fin : on vient de les lire</span></label>
+      </div>
+      <div class="ecrans"><div class="tel extrait"><div class="ecran" data-echelle="fin"></div></div></div>
+    </div>
+    <label class="remarque">Remarques sur la planche 5<textarea class="rem" id="rem5"></textarea></label>
+  </section>
+
+  <!-- Planche 6 -->
+  <section class="planche" data-planche="6" data-textes>
+    <div class="planche-tete">
+      <span class="num">Planche 6</span>
+      <h2>Les textes neufs : première lecture pour la G1</h2>
+      <p class="contrainte">Voix de l'app : « vous » ; la pensée reste dans les mots de la personne. Aucun jugement de la pensée, aucune promesse. Cochez ce qui est à reformuler et dites comment en remarque. Ce qui n'est pas coché est reporté tel quel dans <code>docs/patient/pensees-pieges.md</code> (et l'échelle dans <code>docs/patient/L3-tenir-ajouts.md</code>).</p>
+    </div>
+    <ul class="textes" id="liste-textes"></ul>
+    <label class="remarque">Reformulations proposées<textarea class="rem" id="rem6"></textarea></label>
+  </section>
+
+  <section class="planche">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)<textarea id="rg"></textarea></label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller<textarea id="sortie" readonly></textarea></label>
+  </section>
+</main>
+<script>
+{
+  const TEXTES = [
+    ['t1', 'Bouton, pendant un exercice de l\'envie', 'Noter une pensée-piège'],
+    ['t2', 'Fenêtre : la consigne, sous le titre (le titre reprend le bouton)', 'Notez la pensée qui vous pousse à fumer, telle qu\'elle vient. Vous y répondrez plus tard, à tête reposée.'],
+    ['t3', 'Fenêtre : l\'invite du champ', 'La pensée, avec vos mots…'],
+    ['t4', 'Fenêtre : les deux boutons', 'Garder · Fermer'],
+    ['t5', 'Fenêtre (variante B seulement) : le titre des pastilles', 'Vous la reconnaissez ?'],
+    ['t6', 'Après « Garder » (si retenu)', 'Pensée notée dans « Mes pensées-pièges ».'],
+    ['t7', 'Carnet : le titre du champ, et son exemple', 'Une pensée juste avant ? (facultatif) — Ex. juste une, ça ne compte pas…'],
+    ['t8', 'Carnet : la ligne sous le champ', 'Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse.'],
+    ['t9', 'Carnet : devant la pensée, sur la cigarette notée', 'Pensée —'],
+    ['t10', 'Outil : le repère (singulier, pluriel)', '1 pensée à préparer · 2 pensées à préparer'],
+    ['t11', 'Échelle d\'envie (remplace « Votre envie, là ? (si vous voulez) » et « Votre envie, en ce moment ? »)', 'Votre envie de fumer, en ce moment ? (facultatif)'],
+    ['t12', 'Échelle : sous les deux bouts', 'aucune · très forte']
+  ];
+  const A_PREPARER = ['J\'en ai besoin, là, tout de suite.', 'Sans cigarette, le café n\'a pas de goût.'];
+  const PENSEES = ['Une cigarette me ferait du bien.', 'Avec une cigarette, ce moment sera meilleur.', 'Quand je suis stressé·e, il faut que je fume.', 'Je n\'arriverai pas à me calmer sans fumer.', 'Juste une, ça ne compte pas.', 'Celle-là, je l\'ai bien méritée.', 'Aujourd\'hui, ce n\'est pas le bon jour pour tenir.', 'Je ne vais pas tenir.', 'Cette envie ne passera pas.'];
+  const AUTRES = ['Mes raisons', 'Mes réponses', 'Bouger 10 minutes', 'Surfer sur l\'envie'];
+
+  const val = (nom) => { const r = document.querySelector('input[name="' + nom + '"]:checked'); return r ? r.value : ''; };
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const n = (s) => '<span class="neuf-txt">' + s + '</span>';
+
+  function echelle(question, choisie, repereForce) {
+    const mode = repereForce || (val('p5').indexOf('A.') === 0 ? 'mots' : 'chiffres');
+    let cases = '';
+    for (let i = 0; i <= 10; i++) {
+      const vu = i === choisie || i === 0 || i === 5 || i === 10;
+      cases += '<i' + (i === choisie ? ' class="choisie"' : '') + '>' + (vu ? i : '') + '</i>';
+    }
+    const rep = mode === 'aucun' ? '' : '<div class="reperes"><span>' + n(mode === 'mots' ? 'aucune' : '0 = aucune') + '</span><span>' + n(mode === 'mots' ? 'très forte' : '10 = très forte') + '</span></div>';
+    return '<div class="ech"><p class="ech-q">' + question + '</p><div class="cases">' + cases + '</div>' + rep + '</div>';
+  }
+  const QUESTION = n('Votre envie de fumer, en ce moment ? <span class="fac">(facultatif)</span>');
+  const BOUTON = '<span class="noter">✎ ' + n('Noter une pensée-piège') + '</span>';
+  const NOTEE = '<span class="ok">✓ ' + n('Pensée notée dans « Mes pensées-pièges ».') + '</span>';
+
+  function exercice(o) {
+    const enHaut = o.bouton === 'haut';
+    const marque = o.apres && val('p2b').indexOf('Une ligne') === 0 ? NOTEE : BOUTON;
+    const ac = '<div class="carte"><div class="ac-tete"><span class="t2">Autre chose ?</span><span class="lien">Dire ce qui se passe ›</span></div>' +
+      (!enHaut ? marque : '') +
+      '<div class="puces defile">' + AUTRES.map((t) => '<span class="puce">' + esc(t) + '</span>').join('') + '</div></div>';
+    let h = '<div class="ecran">' +
+      '<div class="barre-outil"><span class="ic">‹</span><span class="t">Respirer pour redescendre</span><span class="ic">☆</span><span class="ic">✕</span></div>' +
+      echelle(QUESTION, 7) + (enHaut ? marque : '') +
+      '<div class="souffle">Inspirez…</div>' +
+      '<p class="doux" style="text-align:center">Suivez le cercle : il grandit, puis il revient.</p>' +
+      ac + '</div>';
+    if (o.fenetre) h += fenetre(o.fenetre);
+    return h;
+  }
+  function fenetre(forme) {
+    let corps = '<div class="poignee"></div>' +
+      '<div class="feuille-tete"><span class="t2">' + n('Noter une pensée-piège') + '</span><span class="fermer-x" aria-hidden="true">✕</span></div>' +
+      '<p style="font-size:15px">' + n('Notez la pensée qui vous pousse à fumer, telle qu\'elle vient. Vous y répondrez plus tard, à tête reposée.') + '</p>';
+    if (forme === 'b') {
+      corps += '<p class="gras" style="font-size:15px">' + n('Vous la reconnaissez ?') + '</p><div class="puces">' +
+        PENSEES.map((p) => '<span class="puce" style="font-size:13.5px;padding:6px 11px">' + esc(p) + '</span>').join('') + '</div>';
+    }
+    corps += '<div class="champ actif rempli">J\'en ai besoin, là, tout de suite.</div>' +
+      (forme === 'a' ? '<p class="doux">Invite du champ vide : ' + n('La pensée, avec vos mots…') + '</p>' : '') +
+      '<div class="actions"><span class="btn">Garder</span><span class="btn contour">' + n('Fermer') + '</span></div>';
+    return '<div class="voile-fond"></div><div class="feuille">' + corps + '</div>';
+  }
+
+  const MOMENTS = ['le manque', 'un moment d\'habitude', 'le stress', 'l\'ennui', 'avec d\'autres', 'un plaisir', 'fatigue, faim'];
+  function carnet(place) {
+    const pensee = '<div class="champ-f neuf"><span class="f-label">' + n('Une pensée juste avant ?') + ' <span class="fac">(facultatif)</span></span>' +
+      '<div class="champ rempli">Sans cigarette, le café n\'a pas de goût.</div>' +
+      '<p class="doux">' + n('Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse.') + '</p></div>';
+    const moments = '<div class="champ-f"><span class="f-label">C\'était plutôt… <span class="fac">(facultatif)</span></span><div class="moments">' +
+      MOMENTS.map((m) => '<span' + (m === 'un moment d\'habitude' ? ' class="choisi"' : '') + '>' + esc(m) + '</span>').join('') + '</div></div>';
+    const reste = '<div class="champ-f"><span class="f-label">Contexte</span><div class="champ rempli">café du matin</div></div>' +
+      '<div class="champ-f"><span class="f-label">Ressenti</span><div class="champ">Ex. envie forte, soulagement…</div></div>';
+    return '<div class="ecran coupe"><span class="retour">‹ Retour</span><span class="t1">Noter une cigarette</span>' +
+      '<div class="carte" style="gap:12px"><div class="champ-f"><span class="f-label">Date et heure</span><div class="champ rempli">20/12/2026 08:10</div></div>' +
+      moments + (place === 'milieu' ? pensee + reste : reste + pensee) +
+      '<div class="actions"><span class="btn">+ Ajouter</span><span class="btn contour">✕ Annuler</span></div></div></div>' +
+      '<div class="onglets"><span>Aujourd\'hui</span><span>Comprendre</span><span>Envie</span><span class="actif">Outils</span><span>Parcours</span></div>';
+  }
+
+  function recap(forme) {
+    const repere = forme === 'compteur'
+      ? '<div class="ligne preparer neuf"><span>' + n('2 pensées à préparer') + '</span><span class="chev">›</span></div>'
+      : '<p class="eyebrow neuf">' + n('À préparer') + '</p>' + A_PREPARER.map((p) => '<div class="ligne preparer"><span class="citation" style="font-size:16px">« ' + esc(p) + ' »</span><span class="chev">›</span></div>').join('');
+    const carte = (p, r) => '<div class="carte reponse"><p class="doux">Quand je me dis : « ' + p + ' »</p><p class="doux">je peux me répondre :</p><p class="citation">« ' + r + ' »</p></div>';
+    return '<div class="ecran coupe"><span class="retour">‹ Retour</span>' +
+      '<div class="ac-tete"><span class="t1">Mes pensées-pièges</span><span class="lien">Modifier</span></div>' + repere +
+      carte('Juste une, ça ne compte pas.', 'Je connais la pensée « juste une ». Je peux attendre un peu avant de décider.') +
+      carte('Quand je suis stressé·e, il faut que je fume.', 'Le stress et l\'envie arrivent ensemble, mais l\'un n\'oblige pas l\'autre.') +
+      '<span class="lien">Ajouter une pensée ›</span></div>' +
+      '<div class="onglets"><span>Aujourd\'hui</span><span>Comprendre</span><span>Envie</span><span class="actif">Outils</span><span>Parcours</span></div>';
+  }
+
+  function dessiner() {
+    const place = val('p1').indexOf('A.') === 0 ? 'haut' : 'bas';
+    document.querySelectorAll('[data-exo]').forEach(function (el) {
+      const k = el.dataset.exo;
+      if (k === 'haut' || k === 'bas') el.innerHTML = exercice({ bouton: k });
+      else if (k === 'fenetre-a') el.innerHTML = exercice({ bouton: place, fenetre: 'a' });
+      else if (k === 'fenetre-b') el.innerHTML = exercice({ bouton: place, fenetre: 'b' });
+      else if (k === 'apres') el.innerHTML = exercice({ bouton: place, apres: true });
+    });
+    document.querySelectorAll('[data-carnet]').forEach((el) => { el.innerHTML = carnet(el.dataset.carnet); });
+    document.querySelectorAll('[data-recap]').forEach((el) => { el.innerHTML = recap(el.dataset.recap); });
+    document.querySelectorAll('[data-echelle]').forEach(function (el) {
+      const k = el.dataset.echelle;
+      if (k === 'fin') {
+        const sans = val('p5b').indexOf('Sans') === 0;
+        el.innerHTML = '<p class="t2">Et maintenant ?</p>' + echelle('<span class="doux">L\'échelle de fin, même réglette</span>', 4, sans ? 'aucun' : null);
+      } else {
+        el.innerHTML = echelle(QUESTION, null, k);
+      }
+    });
+  }
+
+  document.getElementById('liste-textes').innerHTML = TEXTES.map((t) =>
+    '<li><span class="ou">' + esc(t[1]) + '</span><q>' + esc(t[2]) + '</q><label><input type="checkbox" id="' + t[0] + '" data-texte="' + esc(t[2]) + '">À reformuler</label></li>').join('');
+
+  const sortie = document.getElementById('sortie');
+  const etat = document.getElementById('etat');
+  function texte() {
+    const lignes = ['Maquette « Noter une pensée sur le moment » : mes choix', ''];
+    document.querySelectorAll('.planche[data-planche]').forEach(function (p) {
+      lignes.push('Planche ' + p.dataset.planche);
+      const noms = [];
+      p.querySelectorAll('input[type=radio]').forEach((r) => { if (noms.indexOf(r.name) < 0) noms.push(r.name); });
+      noms.forEach(function (nom) {
+        const coche = p.querySelector('input[name="' + nom + '"]:checked');
+        const q = p.querySelector('input[name="' + nom + '"]').closest('[data-question]');
+        lignes.push('  ' + (q ? q.dataset.question : 'Choix') + ' : ' + (coche ? coche.value : 'aucun'));
+      });
+      if (p.hasAttribute('data-textes')) {
+        const aRevoir = [...p.querySelectorAll('input[type=checkbox]:checked')].map((c) => c.dataset.texte);
+        lignes.push('  Textes à reformuler : ' + (aRevoir.length ? '' : 'aucun (tous bons pour la G1)'));
+        aRevoir.forEach((t) => lignes.push('    - « ' + t + ' »'));
+      }
+      const rem = p.querySelector('textarea.rem').value.trim();
+      lignes.push('  Remarques : ' + (rem || 'aucune'));
+      lignes.push('');
+    });
+    const rg = document.getElementById('rg').value.trim();
+    if (rg) lignes.push('Remarque générale : ' + rg);
+    return lignes.join('\n').trim();
+  }
+  function tout() { dessiner(); sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) { sortie.value = texte(); etat.textContent = ''; } });
+  document.addEventListener('change', tout);
+  document.getElementById('copier').addEventListener('click', function () {
+    sortie.value = texte();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  tout();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
