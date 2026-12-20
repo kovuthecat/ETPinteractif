@@ -397,6 +397,142 @@ describe('le récapitulatif : une carte par pensée, qui finit sur la réponse',
   });
 });
 
+describe('le repère « à préparer » : en tête du récapitulatif, puis les pensées sans réponse une à une', () => {
+  const NE_VAIS_PAS = 'ne-vais-pas-tenir';
+  const PAS_ME_CALMER = 'pas-me-calmer';
+  const texteDe = (id: string) => PENSEES.find((p) => p.id === id)!.texte;
+  /** Deux cartes, puis deux pensées sans réponse (cochées, dans cet ordre). */
+  const deuxAPreparer = () =>
+    ecrirePensees(etat([JUSTE_UNE, REPONSE_JUSTE_UNE], [STRESSE, REPONSE_STRESS], [NE_VAIS_PAS], [PAS_ME_CALMER]));
+  const CLES = [NE_VAIS_PAS, PAS_ME_CALMER];
+
+  it('« 2 pensées à préparer » est rendu avant la première carte, et aucune pensée sans réponse n’est affichée', () => {
+    deuxAPreparer();
+    const t = lu(rendre({ nom: 'recap' }));
+    const repere = t.indexOf(textes.penseesAPreparer(2));
+    expect(repere, t).toBeGreaterThan(-1);
+    expect(t.indexOf(textes.penseesAPreparer(2))).toBe(t.indexOf('2 pensées à préparer'));
+    // Avant la première carte (la position, pas la seule présence), mais après le titre.
+    expect(repere).toBeLessThan(t.indexOf(textes.QUAND_JE_ME_DIS));
+    expect(repere).toBeGreaterThan(t.indexOf(textes.TITRE_MODULE));
+    expect(t).not.toContain(texteDe(NE_VAIS_PAS));
+    expect(t).not.toContain(texteDe(PAS_ME_CALMER));
+    // Le repère est le dernier mot de l'écran avant les cartes : une seule fois, jamais en bas.
+    expect(t.match(/à préparer/g)).toHaveLength(1);
+    expect(dernier<Props<'Recapitulatif'>>(vus.recap).cartes).toHaveLength(2);
+  });
+
+  it('une seule : « 1 pensée à préparer » ; aucune : pas de ligne', () => {
+    ecrirePensees(etat([JUSTE_UNE, REPONSE_JUSTE_UNE], [NE_VAIS_PAS]));
+    const t = lu(rendre({ nom: 'recap' }));
+    expect(t).toContain('1 pensée à préparer');
+    expect(t).not.toContain('1 pensées');
+    ecrirePensees(etat([JUSTE_UNE, REPONSE_JUSTE_UNE]));
+    const sans = lu(rendre({ nom: 'recap' }));
+    expect(sans).not.toContain('à préparer');
+    expect(dernier<Props<'Recapitulatif'>>(vus.recap).nbAPreparer).toBe(0);
+  });
+
+  it('une pensée écrite ou notée de l’extérieur, sans réponse, est comptée comme une pensée cochée', () => {
+    ecrirePensees(ajouterPenseeLibre(etat([JUSTE_UNE, REPONSE_JUSTE_UNE], [NE_VAIS_PAS]), 'Mes mains'));
+    const t = lu(rendre({ nom: 'recap' }));
+    expect(t).toContain('2 pensées à préparer');
+    expect(t).not.toContain('Mes mains');
+  });
+
+  it('toucher la ligne ouvre la première pensée, avec la liste des pensées figée', () => {
+    deuxAPreparer();
+    const onEtape = vi.fn();
+    rendre({ nom: 'recap' }, { onEtape });
+    dernier<Props<'Recapitulatif'>>(vus.recap).onPreparer();
+    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'preparer', cles: CLES, rang: 1 });
+
+    const html = rendre({ nom: 'preparer', cles: CLES, rang: 1 });
+    const t = lu(html);
+    expect(t).toContain('Pensée 1 sur 2');
+    expect(t).toContain(`« ${texteDe(NE_VAIS_PAS)} »`);
+    expect(t).not.toContain(texteDe(PAS_ME_CALMER));
+    expect(t).toContain(textes.GARDER);
+  });
+
+  it('« Garder » à vide : la deuxième (pas de boucle) ; « Garder » sur la dernière : le récapitulatif', () => {
+    deuxAPreparer();
+    const onEtape = vi.fn();
+    rendre({ nom: 'preparer', cles: CLES, rang: 1 }, { onEtape });
+    dernier<Props<'Repondre'>>(vus.repondre).onGarder();
+    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'preparer', cles: CLES, rang: 2 });
+    // Rien n'a été écrit : la liste figée évite de retomber sur la même pensée.
+    expect(lirePensees().reponses[NE_VAIS_PAS]).toBeUndefined();
+
+    const t = lu(rendre({ nom: 'preparer', cles: CLES, rang: 2 }, { onEtape }));
+    expect(t).toContain('Pensée 2 sur 2');
+    expect(t).toContain(`« ${texteDe(PAS_ME_CALMER)} »`);
+    dernier<Props<'Repondre'>>(vus.repondre).onGarder();
+    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'recap' });
+  });
+
+  it('une réponse écrite à l’écran est gardée sur l’appareil, et la pensée sort du compte', () => {
+    deuxAPreparer();
+    rendre({ nom: 'preparer', cles: CLES, rang: 1 });
+    dernier<Props<'Repondre'>>(vus.repondre).onReponse('Je respire trois fois.');
+    expect(lirePensees().reponses[NE_VAIS_PAS]).toBe('Je respire trois fois.');
+    const t = lu(rendre({ nom: 'recap' }));
+    expect(t).toContain('1 pensée à préparer');
+    expect(t).toContain('« Je respire trois fois. »');
+  });
+
+  it('« ‹ » depuis la deuxième : la première ; depuis la première : le récapitulatif', () => {
+    deuxAPreparer();
+    const onEtape = vi.fn();
+    const onBack = vi.fn();
+    rendre({ nom: 'preparer', cles: CLES, rang: 2 }, { onEtape, onBack });
+    dernier<Props<'Repondre'>>(vus.repondre).onRetour?.();
+    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'preparer', cles: CLES, rang: 1 });
+    rendre({ nom: 'preparer', cles: CLES, rang: 1 }, { onEtape, onBack });
+    dernier<Props<'Repondre'>>(vus.repondre).onRetour?.();
+    expect(onEtape).toHaveBeenLastCalledWith({ nom: 'recap' });
+    expect(onBack).not.toHaveBeenCalled();
+  });
+
+  it('etapePrecedente : préparer 2 → préparer 1 → récapitulatif', () => {
+    expect(etapePrecedente({ nom: 'preparer', cles: CLES, rang: 2 })).toEqual({ nom: 'preparer', cles: CLES, rang: 1 });
+    expect(etapePrecedente({ nom: 'preparer', cles: CLES, rang: 1 })).toEqual({ nom: 'recap' });
+  });
+
+  it('une pensée retirée depuis le toucher est sautée ; plus aucune : le récapitulatif', () => {
+    deuxAPreparer();
+    const retiree = ['disparue', PAS_ME_CALMER];
+    const t = lu(rendre({ nom: 'preparer', cles: retiree, rang: 1 }));
+    expect(t).toContain(`« ${texteDe(PAS_ME_CALMER)} »`);
+    expect(t).toContain('Pensée 2 sur 2');
+    const rien = lu(rendre({ nom: 'preparer', cles: ['disparue', 'autre'], rang: 1 }));
+    expect(rien).toContain(textes.MODIFIER);
+    expect(rien).toContain('2 pensées à préparer');
+    expect(rien).not.toContain('Pensée 1 sur');
+    expect(rien).not.toContain(textes.GARDER);
+  });
+
+  it('étape à rang hors liste : retombe sur le récapitulatif sans erreur', () => {
+    deuxAPreparer();
+    expect(lu(rendre({ nom: 'preparer', cles: CLES, rang: 9 }))).toContain(textes.MODIFIER);
+    expect(lu(rendre({ nom: 'preparer', cles: [], rang: 1 }))).toContain(textes.MODIFIER);
+  });
+
+  it('« Mes réponses » ne montre aucun repère', () => {
+    deuxAPreparer();
+    expect(lu(rendre(undefined, { mode: 'lecture' }))).not.toContain('à préparer');
+  });
+
+  it('l’outil, sans réponse gardée, s’ouvre toujours sur le choix, où les pensées notées sont déjà', () => {
+    ecrirePensees(ajouterPenseeLibre(PENSEES_VIDES, 'Mes mains'));
+    expect(etapeDepart(lirePensees())).toEqual({ nom: 'choisir' });
+    const t = lu(rendre());
+    expect(t).toContain(textes.INTRODUCTION);
+    expect(t).toContain('Mes mains');
+    expect(t).not.toContain('à préparer');
+  });
+});
+
 describe('« Mes réponses » : la lecture, en pleine envie', () => {
   it('rend le titre et les cartes, sans rien à écrire', () => {
     ecrirePensees(etat([JUSTE_UNE, REPONSE_JUSTE_UNE], [STRESSE, REPONSE_STRESS], ['ne-vais-pas-tenir']));

@@ -5,6 +5,7 @@ import type { Objectif } from '../objectif/objectif';
 import { GROUPES, reponsesProposees } from './contenu';
 import { ATTRIBUT_TITRE, Choisir, Lecture, Recapitulatif, Repondre } from './ecrans';
 import {
+  aPreparer,
   ajouterPenseeLibre,
   basculerPensee,
   cartes,
@@ -22,9 +23,15 @@ import { INTRODUCTION, INTRODUCTION_REFLEXION } from './textes';
  * Les écrans de l'outil, un à la fois :
  * - `choisir` : l'introduction, la liste des pensées, le champ « avec mes mots » ;
  * - `repondre` : une pensée par écran ; `rang` est son rang parmi les pensées choisies (1 = la première) ;
+ * - `preparer` : les pensées « à préparer », ouvertes depuis le repère du récapitulatif ; `cles` est leur liste
+ *   figée au toucher (un « Garder » à vide ne fait pas boucler sur la même pensée), `rang` la place dans cette liste ;
  * - `recap` : une carte par pensée qui a une réponse.
  */
-export type Etape = { nom: 'choisir' } | { nom: 'repondre'; rang: number } | { nom: 'recap' };
+export type Etape =
+  | { nom: 'choisir' }
+  | { nom: 'repondre'; rang: number }
+  | { nom: 'preparer'; cles: readonly string[]; rang: number }
+  | { nom: 'recap' };
 
 /**
  * Où ramène « ‹ » depuis une étape ; `null` = on sort de l'outil. Pure : S2 la lit pour que « ‹ » ramène à
@@ -33,6 +40,9 @@ export type Etape = { nom: 'choisir' } | { nom: 'repondre'; rang: number } | { n
 export function etapePrecedente(etape: Etape): Etape | null {
   if (etape.nom === 'repondre') {
     return etape.rang > 1 ? { nom: 'repondre', rang: etape.rang - 1 } : { nom: 'choisir' };
+  }
+  if (etape.nom === 'preparer') {
+    return etape.rang > 1 ? { nom: 'preparer', cles: etape.cles, rang: etape.rang - 1 } : { nom: 'recap' };
   }
   return null;
 }
@@ -43,7 +53,7 @@ export function etapeDepart(p: Pensees): Etape {
 }
 
 function cleEtape(e: Etape): string {
-  return e.nom === 'repondre' ? `repondre:${e.rang}` : e.nom;
+  return e.nom === 'repondre' || e.nom === 'preparer' ? `${e.nom}:${e.rang}` : e.nom;
 }
 
 interface MesPenseesPiegesProps {
@@ -157,9 +167,12 @@ export default function MesPenseesPieges({
     />
   );
 
+  const aPreparerMaintenant = aPreparer(etat);
   const recap = (
     <Recapitulatif
       cartes={lesCartes}
+      nbAPreparer={aPreparerMaintenant.length}
+      onPreparer={() => aller({ nom: 'preparer', cles: aPreparerMaintenant.map((p) => p.cle), rang: 1 })}
       onRetour={retour}
       onModifier={() => aller({ nom: 'choisir' })}
       onAjouter={() => aller({ nom: 'choisir' })}
@@ -168,13 +181,8 @@ export default function MesPenseesPieges({
 
   if (etapeActive.nom === 'recap') return recap;
 
-  if (etapeActive.nom === 'repondre') {
-    const rang = etapeActive.rang;
-    const pensee = mesPensees[rang - 1];
-    // Un rang qui ne désigne plus rien (donnée restaurée entre-temps) : on retombe sur les cartes, ou sur le choix.
-    if (!pensee) {
-      return mesPensees.length === 0 ? choisir : recap;
-    }
+  /** L'écran de réponse d'une pensée : le même pour le parcours « Suivant » et pour le repère « à préparer ». */
+  const ecranReponse = (pensee: (typeof mesPensees)[number], rang: number, total: number, onGarder: () => void) => {
     const propositions = pensee.libre
       ? []
       : reponsesProposees(pensee.cle, objectif).map((r) => {
@@ -184,15 +192,40 @@ export default function MesPenseesPieges({
     return (
       <Repondre
         rang={rang}
-        total={mesPensees.length}
+        total={total}
         pensee={pensee.texte}
         propositions={propositions}
         reponse={reponseDe(etat, pensee.cle)}
         onReponse={(texte) => maj((p) => changerReponse(p, pensee.cle, texte))}
         onRenvoi={onOuvrirOutil}
-        onGarder={() => aller(rang < mesPensees.length ? { nom: 'repondre', rang: rang + 1 } : { nom: 'recap' })}
+        onGarder={onGarder}
         onRetour={retour}
       />
+    );
+  };
+
+  if (etapeActive.nom === 'repondre') {
+    const rang = etapeActive.rang;
+    const pensee = mesPensees[rang - 1];
+    // Un rang qui ne désigne plus rien (donnée restaurée entre-temps) : on retombe sur les cartes, ou sur le choix.
+    if (!pensee) {
+      return mesPensees.length === 0 ? choisir : recap;
+    }
+    return ecranReponse(pensee, rang, mesPensees.length, () =>
+      aller(rang < mesPensees.length ? { nom: 'repondre', rang: rang + 1 } : { nom: 'recap' }),
+    );
+  }
+
+  if (etapeActive.nom === 'preparer') {
+    const { cles } = etapeActive;
+    // Une pensée retirée depuis le toucher (donnée restaurée entre-temps) : on passe à la suivante, ou aux cartes.
+    let rang = Math.max(1, etapeActive.rang);
+    while (rang <= cles.length && !mesPensees.some((p) => p.cle === cles[rang - 1])) rang++;
+    const pensee = mesPensees.find((p) => p.cle === cles[rang - 1]);
+    if (!pensee) return recap;
+    const rangVu = rang;
+    return ecranReponse(pensee, rangVu, cles.length, () =>
+      aller(rangVu < cles.length ? { nom: 'preparer', cles, rang: rangVu + 1 } : { nom: 'recap' }),
     );
   }
 

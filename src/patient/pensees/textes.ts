@@ -45,6 +45,38 @@ export const TITRE_GROUPE_AUTRE = 'Et'; // à revalider (Thibault)
 export const AUCUNE_REPONSE_GARDEE =
   "Aucune réponse n'est encore gardée. Vous pouvez en préparer depuis Outils, dans « Mes pensées-pièges »."; // à revalider (Thibault)
 
+// Noter une pensée sur le moment (ajout du 2026-12-20, validé en G1 le même jour) : les textes de la fenêtre
+// du mode envie, du champ du carnet et du repère « à préparer ». Mot pour mot dans le doc d'autorité
+// (§ « Noter une pensée sur le moment ») ; S2 (envie) et S3 (carnet) les importent d'ici.
+
+/** Mode envie : le bouton, puis la fenêtre (titre = le bouton, consigne, invite du champ, « Garder » · « Fermer »). */
+export const NOTER_UNE_PENSEE = 'Noter une pensée-piège';
+export const CONSIGNE_NOTER_PENSEE =
+  "Notez la pensée qui vous pousse à fumer, telle qu'elle vient. Vous y répondrez plus tard, à tête reposée.";
+export const INVITE_NOTER_PENSEE = 'La pensée, avec vos mots…';
+export const FERMER = 'Fermer';
+/** La ligne qui remplace le bouton, une fois la pensée gardée. */
+export const PENSEE_NOTEE = 'Pensée notée dans « Mes pensées-pièges ».';
+
+/** Carnet : le titre du champ, son exemple, la ligne d'aide, et le mot qui précède la pensée sur la cigarette. */
+export const TITRE_PENSEE_CARNET = 'Une pensée juste avant ?';
+export const EXEMPLE_PENSEE_CARNET = 'Ex. juste une, ça ne compte pas…';
+export const AIDE_PENSEE_CARNET = 'Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse.';
+export const PREFIXE_PENSEE_CARNET = 'Pensée —';
+
+/**
+ * Le repère « à préparer » : « 1 pensée à préparer », « 2 pensées à préparer ». Le nombre vient de la
+ * fonction, jamais d'une chaîne fixe (le contrôle des textes refuse tout chiffre) : les deux fragments ci-dessous
+ * sont des `COMPOSES` du test, et `penseesAPreparer` y est comparée au doc pour 1 et pour 2.
+ */
+export const A_PREPARER_SINGULIER = 'pensée à préparer';
+export const A_PREPARER_PLURIEL = 'pensées à préparer';
+
+/** « 2 pensées à préparer » : la ligne en tête du récapitulatif. */
+export function penseesAPreparer(n: number): string {
+  return `${n} ${n === 1 ? A_PREPARER_SINGULIER : A_PREPARER_PLURIEL}`;
+}
+
 /** « ‹ Retour » : seulement si l'appelant donne `onBack` (dans un cadre d'outil, la barre porte le « ‹ »). */
 export const RETOUR = 'Retour'; // à revalider (Thibault)
 
