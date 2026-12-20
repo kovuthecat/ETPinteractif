@@ -32,7 +32,7 @@ qui se juge à l'œil est listé à la fin dans `docs/patient/VALIDATION.md`.
 | Session | Tâches | Titre | Modèle | Effort | Env. | Dépend de | Zone modifiée | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [S1](S1.md) | T1-T2 | Les pensées à préparer, et tous les textes neufs | Sonnet | high | — | — | `src/patient/pensees/` `src/patient/passeEnsembleP19.test.ts` | [x] 2026-12-20 |
-| [S2](S2.md) | T1-T2 | En pleine envie : l'échelle relibellée, le bouton et la fenêtre | Opus | high | — | S1 | `src/patient/envie/` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/PatientSituations.module.css` `src/patient/situations/renduOutils.test.tsx` | [ ] |
+| [S2](S2.md) | T1-T2 | En pleine envie : l'échelle relibellée, le bouton et la fenêtre | Opus | high | — | S1 | `src/patient/envie/` `src/patient/situations/PatientSituations.tsx` `src/patient/situations/PatientSituations.module.css` `src/patient/situations/renduOutils.test.tsx` | [x] 2026-12-20 |
 | [S3](S3.md) | T1 | Le champ de la pensée dans le carnet | Sonnet | high | — | S1 | `src/patient/carnet/` `src/patient/lib/carnetSynthese.ts` `src/patient/lib/carnetSynthese.test.ts` | [ ] |
 | [S4](S4.md) | T1-T2 | Passe d'ensemble au navigateur, documents à jour, jugements consignés | Sonnet | high | — | S2, S3 | `src/patient/passeEnsembleP21.test.ts` `docs/patient/BRIEF.md` `docs/patient/CARTE.md` `docs/patient/VALIDATION.md` | [ ] |
 
