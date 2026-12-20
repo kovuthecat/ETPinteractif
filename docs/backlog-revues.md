@@ -223,3 +223,12 @@ Relevé des revues de S1 à S3 (`plans/P19/S<k>.revue.md`), reprises ici avant l
   - `src/patient/situations/PatientSituations.tsx:~156` : `OUTIL_PENSEES_PIEGES` est défini dans `exerciceEnvie.ts`, puis ré-exporté ici ; `OUTIL_MES_RAISONS` est dupliqué (constante privée dans `exerciceEnvie.ts`, et ici). Une source unique suffirait.
   - `src/patient/outils/exerciceEnvie.ts` : la pastille « Mes réponses » porte l'id de l'outil (`outil-pensees-pieges`) ; le couplage id / libellé est implicite, à garder en tête si l'on ajoute un autre point d'entrée en lecture.
   - `src/patient/passeEnsembleP19.test.ts:281` : la regex du texte « Tout effacer » est couplée à l'apostrophe droite du JSX ; fragile si le texte passe en typographique (dette mineure).
+
+## Revue du plan P21 (clos 2026-12-20) — 0 bloquant, backlog versé · jugements à rendre au téléphone : `docs/patient/VALIDATION.md`, bloc P21
+
+Relevé des revues de S1 à S4 (`plans/P21/S<k>.revue.md`). Aucun bloquant. Le N1 de S2, S3 et S4 a été joué au navigateur à 360 × 640 ; les jugements restants sont au téléphone.
+
+- [ ] **Découpe de la question d'envie** (`src/patient/envie/EcranEnvie.tsx:34`) : `decouperQuestion` (regex) reconstruit à chaque rendu une coupure que la constante `QUESTION_ECHELLE` pourrait porter directement, avec le suffixe séparé ; dette mineure · modèle: Sonnet, effort: low
+- [ ] **Styles des gestes discrets** (`src/patient/envie/envie.module.css`) : `.penseeNotee` et `.noterPensee` dupliquent en partie des styles existants ; à factoriser au troisième usage · modèle: Sonnet, effort: low
+- [ ] **Effet de bord dans `modifierEtCopier`** (`src/patient/carnet/entreesCarnet.ts`) : la fonction écrit dans l'outil et renvoie des entrées ; acceptable depuis un gestionnaire d'événement, fragile si elle est un jour appelée dans un updater React · modèle: Sonnet, effort: low
+- [ ] **Banc d'essai de la passe P21** (`src/patient/passeEnsembleP21.test.ts:49-110`) : mock de React, `monter` et `elements` reprennent le principe d'`envie/rendu.test.ts` ; à factoriser dans un utilitaire de test partagé si un troisième fichier en a besoin · modèle: Sonnet, effort: low

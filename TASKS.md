@@ -42,14 +42,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P20 — les illustrations validées dans l'app patient (clos 2026-12-19 · `plans/P20/index.md`)
 - Clos 2026-12-19 (6/6 sessions, revues à 0 bloquant) · backlog et N1 à faire → `docs/backlog-revues.md` (section P20) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P20
 
-## Plan P21 — noter une pensée-piège sur le moment, échelle d'envie relibellée (`plans/P21/index.md`)
-- T-P21-01 — Recevoir une pensée de l'extérieur, compter celles à préparer · → plans/P21/S1.md
-- T-P21-02 — Repère « à préparer », son parcours, textes neufs · → plans/P21/S1.md
-- T-P21-03 — L'échelle dit ce qu'elle mesure · → plans/P21/S2.md
-- T-P21-04 — « Noter une pensée-piège » et sa fenêtre · → plans/P21/S2.md
-- T-P21-05 — Une pensée sur la cigarette, copiée dans l'outil · → plans/P21/S3.md
-- T-P21-06 — Une pensée suivie de bout en bout · → plans/P21/S4.md
-- T-P21-07 — Documents à jour, jugements consignés · → plans/P21/S4.md
+## Plan P21 — noter une pensée-piège sur le moment, échelle d'envie relibellée (clos 2026-12-20 · `plans/P21/index.md`)
+- Clos 2026-12-20 (4/4 sessions, revues à 0 bloquant) · backlog → `docs/backlog-revues.md` (section P21) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P21
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
