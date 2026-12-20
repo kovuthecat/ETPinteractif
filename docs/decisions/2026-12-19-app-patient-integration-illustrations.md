@@ -1,5 +1,7 @@
 # App patient : intégrer les illustrations validées (2026-12-19)
 
+Brief : inchangé — le brief de l'app patient, `docs/patient/BRIEF.md`, a été mis à jour par P20/S6
+
 Statut : décidé par Thibault le 2026-12-19 · plan d'exécution : `plans/P20/`.
 
 ## Ce qui est décidé
