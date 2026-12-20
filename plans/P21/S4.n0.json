@@ -5,19 +5,19 @@
   "resultat": "PASS",
   "empreinte": "8bbc4f4b66ce129c8bfeef3ddde85159a67d3b10fe923fa2db7c66caa824e56c",
   "nonSuivis": [],
-  "date": "2026-12-20T10:26:31.430Z",
+  "date": "2026-12-20T10:27:40.960Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 18080
+      "dureeMs": 14297
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 17462
+      "dureeMs": 15514
     }
   ]
 }
