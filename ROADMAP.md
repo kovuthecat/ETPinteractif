@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Dernière mise à jour : 2026-12-20 — `cadrer`
+Dernière mise à jour : 2026-12-20 — `nouveau-plan P21`
 
 ## Vision
 
@@ -49,7 +49,7 @@ illustre ses explications module par module. Multi-thèmes à terme ; premier th
 Jalon et ordre des lots : `PROJECT_BRIEF.md` (« Roadmap / jalons ») et les décisions qu'il cite.
 
 - [x] Illustrations validées le 2026-12-19 intégrées dans l'app patient — livré P20 (2026-12-19)
-- [ ] Noter une pensée-piège sur le moment (envie, carnet) + libellé de l'échelle d'envie — cadré → `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`
+- [ ] Noter une pensée-piège sur le moment (envie, carnet) + libellé de l'échelle d'envie — planifié → P21 (`docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`)
 
 ## Critères avant ajout de feature
 

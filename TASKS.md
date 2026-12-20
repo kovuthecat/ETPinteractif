@@ -24,17 +24,11 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Backlog — courbes (plan B, après P1)
 - [ ] T-C1 — Recalibrer les courbes nicotine/tension et glycémie selon le propos arrêté (yo-yo en Manque, pas de Surdosage du fumeur, titration nette, ajouts nets, basale hors cible, bande 180 mg/dL, activité) + écarts texte/courbe insulines #c-4-58 #c-4-59 #c-4-63 à 65 → cadré : `docs/decisions/2026-10-08-suites-revues-usage-et-courbes.md` · `/nouveau-plan` après le plan T-U · modèle: Opus, effort: high
 
-## Plan P13 — outil « Jouer », quatre mini-jeux (clos 2026-12-14 · `plans/P13/index.md`)
-- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P13) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc « Jouer »
-
-## Plan P14 — vingt-quatre compagnons redessinés (clos 2026-12-13 · `plans/P14/index.md`)
-- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P14)
-
-## Plan P15 — outil « Regarder », logo et nom « En chemin » (clos 2026-12-14 · `plans/P15/index.md`)
-- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P15) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P15
-
-## Plan P16 — refonte de l'enveloppe de l'app patient (clos 2026-12-15 · `plans/P16/index.md`)
-- Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P16) ; jugements au téléphone → `docs/patient/VALIDATION.md`
+## Plans P13 à P16 — clos, relus à 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (une section par plan)
+- P13 — outil « Jouer », quatre mini-jeux (clos 2026-12-14 · `plans/P13/index.md`) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc « Jouer »
+- P14 — vingt-quatre compagnons redessinés (clos 2026-12-13 · `plans/P14/index.md`)
+- P15 — outil « Regarder », logo et nom « En chemin » (clos 2026-12-14 · `plans/P15/index.md`) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P15
+- P16 — refonte de l'enveloppe de l'app patient (clos 2026-12-15 · `plans/P16/index.md`) ; jugements au téléphone → `docs/patient/VALIDATION.md`
 
 ## Plan P17 — « Mes motivations » guidé et « Je dépasse mes craintes » (clos 2026-12-15 · `plans/P17/index.md`)
 - Relu, 0 bloquant ; backlog et N1 à faire → `docs/backlog-revues.md` (section P17) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc « P17 »
@@ -47,6 +41,15 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Plan P20 — les illustrations validées dans l'app patient (clos 2026-12-19 · `plans/P20/index.md`)
 - Clos 2026-12-19 (6/6 sessions, revues à 0 bloquant) · backlog et N1 à faire → `docs/backlog-revues.md` (section P20) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P20
+
+## Plan P21 — noter une pensée-piège sur le moment, échelle d'envie relibellée (`plans/P21/index.md`)
+- T-P21-01 — Recevoir une pensée de l'extérieur, compter celles à préparer · → plans/P21/S1.md
+- T-P21-02 — Repère « à préparer », son parcours, textes neufs · → plans/P21/S1.md
+- T-P21-03 — L'échelle dit ce qu'elle mesure · → plans/P21/S2.md
+- T-P21-04 — « Noter une pensée-piège » et sa fenêtre · → plans/P21/S2.md
+- T-P21-05 — Une pensée sur la cigarette, copiée dans l'outil · → plans/P21/S3.md
+- T-P21-06 — Une pensée suivie de bout en bout · → plans/P21/S4.md
+- T-P21-07 — Documents à jour, jugements consignés · → plans/P21/S4.md
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
