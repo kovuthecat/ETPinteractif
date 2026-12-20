@@ -156,6 +156,8 @@ const ECRANS: Array<[string, () => string]> = [
   ['répondre 2, sans réponse gardée', () => (ecrirePensees(sansReponse()), rendreOutil({ nom: 'repondre', rang: 2 }))],
   ['répondre 1, réponse gardée', () => (ecrirePensees(avecReponses()), rendreOutil({ nom: 'repondre', rang: 1 }))],
   ['répondre 3, la pensée écrite', () => (ecrirePensees(avecReponses()), rendreOutil({ nom: 'repondre', rang: 3 }))],
+  ['préparer 1, sans réponse gardée', () => (ecrirePensees(sansReponse()), rendreOutil({ nom: 'preparer', cles: ['juste-une', 'pas-me-calmer'], rang: 1 }))],
+  ['préparer 2, sans réponse gardée', () => (ecrirePensees(sansReponse()), rendreOutil({ nom: 'preparer', cles: ['juste-une', 'pas-me-calmer'], rang: 2 }))],
   ['répondre, « je diminue »', () => (ecrirePensees(avecReponses()), rendreOutil({ nom: 'repondre', rang: 1 }, 'complet', 'diminue'))],
   ['récapitulatif, avec cartes', () => (ecrirePensees(avecReponses()), rendreOutil({ nom: 'recap' }))],
   ['récapitulatif, sans carte', () => (ecrirePensees(sansReponse()), rendreOutil({ nom: 'recap' }))],
@@ -184,7 +186,12 @@ describe('aucun écran de l’outil n’est une impasse', () => {
       const garder = boutons(rendreOutil({ nom: 'repondre', rang })).find((b) => b.texte === textes.GARDER);
       expect(garder, `répondre ${rang}`).toBeDefined();
       expect(garder!.inactif).toBe(false);
+      const preparer = boutons(rendreOutil({ nom: 'preparer', cles: ['juste-une', 'pas-me-calmer'], rang })).find((b) => b.texte === textes.GARDER);
+      expect(preparer, `préparer ${rang}`).toBeDefined();
+      expect(preparer!.inactif).toBe(false);
     }
+    // Récapitulatif avec des pensées à préparer : la ligne du repère est un geste actif.
+    expect(boutons(rendreOutil({ nom: 'recap' })).some((b) => b.texte === textes.penseesAPreparer(2) && !b.inactif)).toBe(true);
     // Récapitulatif : « Modifier » et « Ajouter une pensée ».
     const recap = boutons(rendreOutil({ nom: 'recap' }));
     for (const mot of [textes.MODIFIER, textes.AJOUTER_UNE_PENSEE]) {
@@ -250,7 +257,12 @@ describe('aucune chaîne de l’outil ne contient un mot qui juge la pensée', (
   it('les écrans rendus (avec cartes, et pour chaque objectif) : aucun mot interdit', () => {
     for (const objectif of [null, ...OBJECTIFS]) {
       ecrirePensees(avecReponses());
-      for (const etape of [{ nom: 'choisir' }, { nom: 'repondre', rang: 1 }, { nom: 'recap' }] as Etape[]) {
+      for (const etape of [
+        { nom: 'choisir' },
+        { nom: 'repondre', rang: 1 },
+        { nom: 'preparer', cles: ['juste-une', 'pas-me-calmer'], rang: 1 },
+        { nom: 'recap' },
+      ] as Etape[]) {
         const texte = lu(rendreOutil(etape, 'complet', objectif));
         expect(motsInterditsDans(texte), `${objectif} · ${etape.nom}`).toEqual([]);
       }

@@ -26,6 +26,7 @@ import {
   TITRE_MES_REPONSES,
   TITRE_MODULE,
   penseeSurTotal,
+  penseesAPreparer,
 } from './textes';
 import styles from './pensees.module.css';
 
@@ -280,13 +281,17 @@ function ListeCartes({ cartes }: { cartes: readonly Carte[] }) {
 
 export interface PropsRecapitulatif {
   cartes: readonly Carte[];
+  /** Le nombre de pensées choisies sans réponse : au-dessus de zéro, la ligne « N pensées à préparer » est en tête. */
+  nbAPreparer: number;
+  /** Ouvre la première de ces pensées sur l'écran de réponse, puis la suivante. */
+  onPreparer: () => void;
   onRetour?: () => void;
   /** « Modifier » : revient au choix des pensées, d'où on peut aussi reprendre chaque réponse. */
   onModifier: () => void;
   onAjouter: () => void;
 }
 
-export function Recapitulatif({ cartes, onRetour, onModifier, onAjouter }: PropsRecapitulatif) {
+export function Recapitulatif({ cartes, nbAPreparer, onPreparer, onRetour, onModifier, onAjouter }: PropsRecapitulatif) {
   return (
     <div className={styles.screen}>
       <Retour onClick={onRetour} />
@@ -296,6 +301,13 @@ export function Recapitulatif({ cartes, onRetour, onModifier, onAjouter }: Props
           {MODIFIER}
         </button>
       </div>
+      {nbAPreparer > 0 && (
+        // Jamais une pensée affichée ici : le récapitulatif finit sur des réponses (le repère ne fait que les compter).
+        <button type="button" className={styles.preparer} onClick={onPreparer}>
+          <span>{penseesAPreparer(nbAPreparer)}</span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      )}
       <ListeCartes cartes={cartes} />
       <button type="button" className={`btn btn--ghost ${styles.ajouter}`} onClick={onAjouter}>
         {AJOUTER_UNE_PENSEE}

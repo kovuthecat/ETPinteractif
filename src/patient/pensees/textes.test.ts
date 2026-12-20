@@ -40,8 +40,12 @@ const NOMS_A_REVALIDER = [
   'RETOUR',
 ];
 
-/** Un texte composé de deux textes du doc (l'introduction de « Je n'y suis pas encore »). */
-const COMPOSES = ['INTRODUCTION_REFLEXION'];
+/**
+ * Un texte composé de textes du doc : l'introduction de « Je n'y suis pas encore », et les deux fragments sans
+ * chiffre du repère « à préparer » (le doc donne « 1 pensée à préparer » et « 2 pensées à préparer » ; la sortie
+ * de `penseesAPreparer` est comparée au doc plus bas).
+ */
+const COMPOSES = ['INTRODUCTION_REFLEXION', 'A_PREPARER_SINGULIER', 'A_PREPARER_PLURIEL'];
 
 /** Les textes d'écran écrits dans `textes.ts` (chaînes seulement). */
 const TEXTES_ECRAN = Object.entries(textes).flatMap(([nom, v]): [string, string][] => (typeof v === 'string' ? [[nom, v]] : []));
@@ -72,20 +76,57 @@ describe('les textes de « Mes pensées-pièges » sont ceux du doc, et seulemen
     const doc = TEXTES_ECRAN.filter(([nom, texte]) => !COMPOSES.includes(nom) && !A_REVALIDER_ATTENDUS.includes(texte));
     expect(doc.map(([nom]) => nom).sort()).toEqual(
       [
+        'AIDE_PENSEE_CARNET',
         'AUTRE_PENSEE',
+        'CONSIGNE_NOTER_PENSEE',
+        'EXEMPLE_PENSEE_CARNET',
+        'FERMER',
         'GARDER',
         'INTRODUCTION',
         'INTRO_FIN_REFLEXION',
+        'INVITE_NOTER_PENSEE',
         'INVITE_REPONSE',
         'JE_PEUX_ME_REPONDRE',
         'MODIFIER',
+        'NOTER_UNE_PENSEE',
+        'PENSEE_NOTEE',
+        'PREFIXE_PENSEE_CARNET',
         'QUAND_JE_ME_DIS',
         'RAPPEL_REPONSE',
         'TITRE_MES_REPONSES',
         'TITRE_MODULE',
+        'TITRE_PENSEE_CARNET',
       ].sort(),
     );
     for (const [nom, texte] of doc) expect(DOC.includes(entreGuillemets(texte)), `${nom} : ${texte}`).toBe(true);
+  });
+
+  it('le repère « à préparer » : la sortie de `penseesAPreparer` est celle du doc, au singulier et au pluriel', () => {
+    expect(textes.penseesAPreparer(1)).toBe('1 pensée à préparer');
+    expect(textes.penseesAPreparer(2)).toBe('2 pensées à préparer');
+    for (const n of [1, 2]) {
+      expect(DOC.includes(entreGuillemets(textes.penseesAPreparer(n))), textes.penseesAPreparer(n)).toBe(true);
+    }
+    // Les deux fragments seuls ne portent aucun chiffre : le contrôle des textes les lit sans exception.
+    expect(textes.A_PREPARER_SINGULIER).not.toMatch(/\d/);
+    expect(textes.A_PREPARER_PLURIEL).not.toMatch(/\d/);
+    // La contre-épreuve : un compte que le doc ne donne pas n'y figure pas.
+    expect(DOC.includes(entreGuillemets(textes.penseesAPreparer(3)))).toBe(false);
+  });
+
+  it('les textes neufs ne sont pas « à revalider » : validés en G1 le 2026-12-20', () => {
+    const neufs = [
+      textes.NOTER_UNE_PENSEE,
+      textes.CONSIGNE_NOTER_PENSEE,
+      textes.INVITE_NOTER_PENSEE,
+      textes.FERMER,
+      textes.PENSEE_NOTEE,
+      textes.TITRE_PENSEE_CARNET,
+      textes.EXEMPLE_PENSEE_CARNET,
+      textes.AIDE_PENSEE_CARNET,
+      textes.PREFIXE_PENSEE_CARNET,
+    ];
+    for (const texte of neufs) expect(textes.A_REVALIDER, texte).not.toContain(texte);
   });
 
   it('l’introduction de « Je n’y suis pas encore » ne change que la dernière phrase', () => {
