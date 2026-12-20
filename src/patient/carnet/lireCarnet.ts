@@ -31,6 +31,9 @@ export function lireCarnet(): CarnetEntry[] {
       // Le moment touché (P18/S5) : facultatif ; une entrée ancienne n'en a pas, un identifiant inconnu
       // (sauvegarde retouchée, version future) est écarté, l'entrée reste lisible.
       ...(estMoment(o.moment) ? { moment: o.moment } : {}),
+      // La pensée d'avant la cigarette (P21/S3) : lue si c'est une chaîne non vide, sinon l'entrée reste
+      // lisible sans elle.
+      ...(typeof o.pensee === 'string' && o.pensee.trim() !== '' ? { pensee: o.pensee } : {}),
     });
   });
   return entrees;
