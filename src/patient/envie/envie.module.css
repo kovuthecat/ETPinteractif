@@ -224,6 +224,24 @@
   outline-offset: 2px;
 }
 
+/* « (facultatif) », plus doux que la question (P21/S2 ; maquette pensee-sur-le-moment, planche 5). */
+.echelleFacultatif {
+  font-weight: 400;
+}
+
+/* « aucune » sous la première case, « très forte » sous la dernière : sur une ligne à 360 px, sans
+   couleur (le sens du chiffre n'est pas dit). */
+.echelleReperes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: -2px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--color-text-soft);
+  white-space: nowrap;
+}
+
 /* « Autre chose ? » (emplacement `pied`) : le titre et le lien sur une ligne, les pastilles sur une
    autre, qui défile de côté — l'exercice garde la hauteur de l'écran. */
 .autreChose {

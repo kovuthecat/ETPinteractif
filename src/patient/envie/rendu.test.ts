@@ -27,9 +27,10 @@ import {
   PHRASE_ENVIE,
   PHRASE_PENSEES,
   QUESTION_APRES,
-  QUESTION_AVANT,
   QUESTION_ECHELLE,
   QUESTION_TRAVERSEE,
+  REPERE_MAX,
+  REPERE_MIN,
   UNE_AUTRE_RAISON,
   VOUS_AVEZ_NOTE,
 } from './textes';
@@ -127,9 +128,10 @@ describe('T1 — les sept phrases en mode envie (« Dire ce qui se passe », P16
     expect(t.indexOf(VOUS_AVEZ_NOTE)).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
     for (const p of PHRASES) expect(t, p.phrase).toContain(p.phrase);
     expect(t).not.toContain(NOTER_MES_RAISONS);
-    // La mesure « avant » n'est plus un écran à franchir : elle est sur l'exercice.
-    expect(t).not.toContain(QUESTION_AVANT);
+    // La mesure « avant » n'est plus un écran à franchir : elle est sur l'exercice (P21/S2 : un seul libellé,
+    // `QUESTION_ECHELLE`, qui remplace l'ancien `QUESTION_AVANT`).
     expect(t).not.toContain(QUESTION_ECHELLE);
+    expect(t).not.toContain('Votre envie');
     expect(html).not.toContain('type="range"');
   });
 
@@ -156,7 +158,7 @@ describe('T1 — les sept phrases en mode envie (« Dire ce qui se passe », P16
     simulerStockage(DEUX_RAISONS);
     const html = situations({});
     const t = texte(html);
-    for (const absent of [VOUS_AVEZ_NOTE, QUESTION_AVANT, NOTER_MES_RAISONS, 'Pour ma fille']) expect(t).not.toContain(absent);
+    for (const absent of [VOUS_AVEZ_NOTE, QUESTION_ECHELLE, NOTER_MES_RAISONS, 'Pour ma fille']) expect(t).not.toContain(absent);
     expect(html).not.toContain('type="range"');
     expect(t).toContain(TITRE_RACINE_OUTILS);
   });
@@ -273,7 +275,7 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
 
   it('la fin d\'envie rend onze cases (0 à 10), aucune choisie, aucun curseur ni « Passer »', () => {
     const html = finHtml(depart);
-    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10"/g)];
+    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10[^"]*"/g)];
     expect(cases.map((c) => Number(c[2]))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(cases.every((c) => c[1] === 'false')).toBe(true);
     expect(html).not.toContain('type="range"');
@@ -284,7 +286,7 @@ describe('T2 — sortie d\'un outil, fin d\'envie, nommer d\'abord', () => {
 
   it('une case touchée est marquée ; la case est celle de l\'état (jamais enregistrée)', () => {
     const html = finHtml(avancer(depart, { type: 'regler', valeur: 3 }).etat);
-    expect([...html.matchAll(/aria-pressed="true" aria-label="(\d+) sur 10"/g)].map((c) => c[1])).toEqual(['3']);
+    expect([...html.matchAll(/aria-pressed="true" aria-label="(\d+) sur 10[^"]*"/g)].map((c) => c[1])).toEqual(['3']);
   });
 
   const pasCetteFois = avancer(depart, { type: 'repondre', reponse: 'pas-cette-fois' }).etat;
@@ -356,7 +358,7 @@ describe('T2 (P16/S7) — Respirer lancé par « Envie » : l\'échelle et « Au
     expect(html).not.toContain('role="dialog"');
     expect(html).not.toContain('aria-modal');
     expect(html).not.toMatch(/class="[^"]*_overlay_/);
-    const iEchelle = html.indexOf(QUESTION_ECHELLE);
+    const iEchelle = html.search(/class="[^"]*_echelleBloc_/);
     const iRespirer = html.indexOf('aria-label="Exercice de respiration guidée"');
     const iAutre = html.indexOf(AUTRE_CHOSE);
     expect(iEchelle).toBeGreaterThan(0);
@@ -367,10 +369,56 @@ describe('T2 (P16/S7) — Respirer lancé par « Envie » : l\'échelle et « Au
   it('l\'échelle : onze cases de 0 à 10, aucune choisie à l\'ouverture, pas de « Passer »', () => {
     simulerStockage();
     const html = situations({ envie: true, outil: 'outil-respiration' });
-    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10"/g)];
+    const cases = [...html.matchAll(/aria-pressed="(true|false)" aria-label="(\d+) sur 10[^"]*"/g)];
     expect(cases.map((c) => Number(c[2]))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(cases.every((c) => c[1] === 'false')).toBe(true);
     expect(texte(html)).not.toMatch(/\bPasser\b(?! en)/);
+  });
+
+  // P21/S2 · T1 — l'échelle dit ce qu'elle mesure : la question neuve, « aucune » et « très forte » aux
+  // deux bouts — sur l'exercice comme à la fin de l'envie (« Et maintenant ? »), mêmes repères.
+  /** Les repères visibles sous les cases : leur bloc, et ce qu'il dit. */
+  const reperes = (html: string) => {
+    const m = /<div class="[^"]*_echelleReperes_[^"]*" aria-hidden="true">([\s\S]*?)<\/div>/.exec(html);
+    expect(m, 'bloc des repères').toBeTruthy();
+    return [...m![1].matchAll(/<span>([^<]*)<\/span>/g)].map((s) => s[1]);
+  };
+
+  it('P21/S2 — sur l\'exercice en envie : la question neuve, « aucune » sous le 0, « très forte » sous le 10', () => {
+    simulerStockage();
+    for (const outil of ['outil-respiration', 'outil-regarder', 'outil-surfer']) {
+      const html = situations({ envie: true, outil });
+      const t = texte(html);
+      expect(t, outil).toContain(QUESTION_ECHELLE);
+      expect(t, outil).toContain('Votre envie de fumer, en ce moment ? (facultatif)');
+      expect(t, outil).not.toContain('Votre envie, là');
+      expect(t, outil).not.toContain('(si vous voulez)');
+      // Dans l'ordre : la première case, la dernière, puis les deux mots (gauche, droite).
+      expect(reperes(html), outil).toEqual([REPERE_MIN, REPERE_MAX]);
+      expect(html.indexOf('aria-label="10 sur 10, très forte"'), outil).toBeLessThan(html.search(/_echelleReperes_/));
+      // Le lecteur d'écran entend le repère avec la case, et une seule fois (les mots visibles lui sont cachés).
+      expect(html).toContain('aria-label="0 sur 10, aucune"');
+      expect(html).toContain('aria-label="10 sur 10, très forte"');
+      expect(html).toContain('aria-label="5 sur 10"');
+    }
+  });
+
+  it('P21/S2 — « (facultatif) » se dessine à part, la question reste une seule phrase', () => {
+    simulerStockage();
+    const html = situations({ envie: true, outil: 'outil-respiration' });
+    expect(html).toMatch(/Votre envie de fumer, en ce moment \?\s*<span class="[^"]*_echelleFacultatif_[^"]*">\(facultatif\)<\/span>/);
+  });
+
+  it('P21/S2 — à la fin de l\'envie, sous « Et maintenant ? » : les mêmes repères, l\'ancien libellé nulle part', () => {
+    const depart = sortirOutil({ outilId: 'outil-respiration', termine: true, envie: true, avant: 6 }).etat;
+    const html = renderToStaticMarkup(createElement(FinEnvie, { depart, onFini: rien }));
+    const t = texte(html);
+    expect(t).toContain(QUESTION_APRES);
+    expect(t).not.toContain(QUESTION_ECHELLE);
+    expect(t).not.toContain('Votre envie');
+    expect(reperes(html)).toEqual([REPERE_MIN, REPERE_MAX]);
+    expect(html).toContain('aria-label="0 sur 10, aucune"');
+    expect(html).toContain('aria-label="10 sur 10, très forte"');
   });
 
   it('« Autre chose ? » : les six autres exercices lancés d\'office (« Mes raisons » compris, P17/S7 ; sans « Occuper les mains », P18/S3), favoris en tête et marqués d\'une étoile', () => {

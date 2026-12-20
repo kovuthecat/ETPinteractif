@@ -18,9 +18,17 @@ export const UNE_AUTRE_RAISON = 'Une autre de mes raisons';
 /** Aucune raison notée : ligne discrète en bas de l'écran, vers Mes motivations. */
 export const NOTER_MES_RAISONS = 'Noter mes raisons';
 
-// --- §J point 1 : le curseur avant ----------------------------------------------------------
+// --- §J point 1 : le curseur avant (amendé le 2026-12-20, G1 le même jour) -------------------
 
-export const QUESTION_AVANT = 'Votre envie, en ce moment ?';
+/**
+ * La question de l'échelle sur l'exercice, en pleine envie. Elle remplace les deux libellés d'avant
+ * (« Votre envie, en ce moment ? », affiché nulle part, et « Votre envie, là ? (si vous voulez) »).
+ * « (facultatif) » se dessine plus doux que la question (`EchelleEnvie`), sans couper la constante.
+ */
+export const QUESTION_ECHELLE = 'Votre envie de fumer, en ce moment ? (facultatif)';
+/** Sous la case 0 et sous la case 10, au début comme à la fin de l'envie (le chiffre est dans la case). */
+export const REPERE_MIN = 'aucune';
+export const REPERE_MAX = 'très forte';
 
 // --- Compléments du 2026-12-11 : la sortie d'un outil ----------------------------------------
 
@@ -73,8 +81,6 @@ export const RAPPEL_MOT = "Ce qui vient avec l'envie :";
 
 // --- P16/S7 : l'envie en un toucher (mots de la maquette, planche 3) -------------------------
 
-// à revalider (Thibault) : libellé de l'échelle facultative posée sur l'exercice.
-export const QUESTION_ECHELLE = 'Votre envie, là ? (si vous voulez)';
 // à revalider (Thibault) : titre du bloc des autres exercices, sous l'exercice en cours.
 export const AUTRE_CHOSE = 'Autre chose ?';
 // à revalider (Thibault) : lien vers les sept phrases (le « › » est dessiné à côté).
@@ -98,7 +104,6 @@ export const TEXTES_A_REVALIDER: readonly string[] = [
   'COMMENCER',
   'JE_NE_SAIS_PAS',
   'RAPPEL_MOT',
-  'QUESTION_ECHELLE',
   'AUTRE_CHOSE',
   'DIRE_CE_QUI_SE_PASSE',
   'EN_FAVORI',

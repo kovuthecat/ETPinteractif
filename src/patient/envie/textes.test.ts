@@ -46,13 +46,30 @@ describe("textes du parcours d'une envie", () => {
     for (const nom of HORS_DOC) expect(Object.keys(TEXTES)).toContain(nom);
   });
 
-  it('les mots nouveaux de l\'envie en un toucher (P16/S7) sont marqués à revalider, et l\'échelle se dit facultative', () => {
-    for (const nom of ['QUESTION_ECHELLE', 'AUTRE_CHOSE', 'DIRE_CE_QUI_SE_PASSE', 'EN_FAVORI']) expect(HORS_DOC.has(nom), nom).toBe(true);
-    expect(TEXTES.QUESTION_ECHELLE).toBe('Votre envie, là ? (si vous voulez)');
+  it('les mots nouveaux de l\'envie en un toucher (P16/S7) sont marqués à revalider', () => {
+    for (const nom of ['AUTRE_CHOSE', 'DIRE_CE_QUI_SE_PASSE', 'EN_FAVORI']) expect(HORS_DOC.has(nom), nom).toBe(true);
     expect(TEXTES.AUTRE_CHOSE).toBe('Autre chose ?');
     expect(TEXTES.DIRE_CE_QUI_SE_PASSE).toBe('Dire ce qui se passe');
     // Les textes validés de la fin d'envie ne changent pas.
     expect(TEXTES.QUESTION_APRES).toBe('Et maintenant ?');
     expect(TEXTES.J_AI_TERMINE).toBe("J'ai terminé");
+  });
+
+  // P21/S2 · T1 — l'échelle dit ce qu'elle mesure (G1 du 2026-12-20, `L3-tenir-ajouts.md` §J point 1, amendement).
+  it('l\'échelle : la question validée et ses deux repères sortent des textes à revalider, contrôlés contre le doc', () => {
+    for (const nom of ['QUESTION_ECHELLE', 'REPERE_MIN', 'REPERE_MAX']) {
+      expect(HORS_DOC.has(nom), nom).toBe(false);
+      // Le contrôle mot pour mot ci-dessus les couvre donc ; on le redit ici, nommément.
+      expect(DOC, nom).toContain((TEXTES as unknown as Record<string, string>)[nom]);
+    }
+    expect(TEXTES.QUESTION_ECHELLE).toBe('Votre envie de fumer, en ce moment ? (facultatif)');
+    expect(DOC).toContain('« Votre envie de fumer, en ce moment ? (facultatif) »');
+    expect(DOC).toContain('« aucune » sous le 0, « très forte » sous le 10');
+    expect(TEXTES.REPERE_MIN).toBe('aucune');
+    expect(TEXTES.REPERE_MAX).toBe('très forte');
+    // Les deux anciens libellés ne sont plus exportés : ni l'ancienne question de l'exercice, ni `QUESTION_AVANT`.
+    expect(chaines().map(([, t]) => t)).not.toContain('Votre envie, là ? (si vous voulez)');
+    expect(chaines().map(([, t]) => t)).not.toContain('Votre envie, en ce moment ?');
+    expect(Object.keys(TEXTES)).not.toContain('QUESTION_AVANT');
   });
 });

@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { ChevronRight, Star, Undo2 } from 'lucide-react';
-import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE } from './textes';
+import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE, REPERE_MAX, REPERE_MIN } from './textes';
 import styles from './envie.module.css';
 
 /**
@@ -19,8 +19,22 @@ interface EchelleEnvieProps {
   valeur: number | null;
   /** Une case touchée ; la case déjà choisie, touchée de nouveau, rend `null`. */
   onChoisir: (valeur: number | null) => void;
-  /** La question posée au-dessus des cases ; absente : « Votre envie, là ? (si vous voulez) ». */
+  /** La question posée au-dessus des cases ; absente : « Votre envie de fumer, en ce moment ? (facultatif) ». */
   question?: string;
+}
+
+/** Le repère que porte une case des deux bouts (lu avec elle par le lecteur d'écran), sinon `null`. */
+function repereDe(n: number): string | null {
+  return n === 0 ? REPERE_MIN : n === 10 ? REPERE_MAX : null;
+}
+
+/**
+ * La question, et sa parenthèse finale (« (facultatif) ») à part, pour la dessiner plus doux (maquette
+ * `pensee-sur-le-moment.html`, planche 5) : la constante reste entière, le texte lu est le même.
+ */
+function decouperQuestion(question: string): [string, string | null] {
+  const m = /^(.*\S)\s+(\([^()]*\))$/.exec(question);
+  return m ? [m[1], m[2]] : [question, null];
 }
 
 /**
@@ -28,31 +42,45 @@ interface EchelleEnvieProps {
  * « Passer ». Elle sert deux fois (P18/S5, planche 6) — « avant », sur l'exercice, et « après », à la
  * fin de l'envie (`FinEnvie`) : la même réglette, pour voir d'un coup d'œil la différence. Elle reste
  * modifiable tant que l'écran est ouvert. Aucune couleur ne dit le sens du chiffre
- * (`L3-tenir-ajouts.md` §J) : la case choisie est marquée au trait.
+ * (`L3-tenir-ajouts.md` §J) : la case choisie est marquée au trait. Sous les deux bouts, « aucune » et
+ * « très forte » (P21/S2, G1 du 2026-12-20), les mêmes au début et à la fin ; le lecteur d'écran les
+ * entend avec la case (« 0 sur 10, aucune »), les mots visibles lui sont cachés.
  */
 export function EchelleEnvie({ valeur, onChoisir, question = QUESTION_ECHELLE }: EchelleEnvieProps) {
   const id = useId();
+  const [debut, parenthese] = decouperQuestion(question);
   return (
     <div className={styles.echelleBloc} role="group" aria-labelledby={id}>
       <p id={id} className={styles.echelleQuestion}>
-        {question}
+        {debut}
+        {parenthese !== null && (
+          <>
+            {' '}
+            <span className={styles.echelleFacultatif}>{parenthese}</span>
+          </>
+        )}
       </p>
       <div className={styles.echelleCases}>
         {VALEURS.map((n) => {
           const choisie = valeur === n;
+          const repere = repereDe(n);
           return (
             <button
               key={n}
               type="button"
               className={styles.echelleCase}
               aria-pressed={choisie}
-              aria-label={`${n} sur 10`}
+              aria-label={repere ? `${n} sur 10, ${repere}` : `${n} sur 10`}
               onClick={() => onChoisir(choisie ? null : n)}
             >
               {choisie || CHIFFRES_VISIBLES.has(n) ? n : ''}
             </button>
           );
         })}
+      </div>
+      <div className={styles.echelleReperes} aria-hidden="true">
+        <span>{REPERE_MIN}</span>
+        <span>{REPERE_MAX}</span>
       </div>
     </div>
   );

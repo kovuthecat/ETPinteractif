@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OUTILS, outilsDeConsultation, selectionnerOutilsPertinents } from '../../content/tabac/outils';
 import { CLE_FAVORIS } from '../favoris/favoris';
 import { effacerDonneesPatient } from '../lib/storage';
-import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_AVANT, QUESTION_ECHELLE } from '../envie/textes';
+import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE, REPERE_MAX, REPERE_MIN } from '../envie/textes';
 import { SITUATIONS } from '../../content/tabac/situations';
 import MinuteurGuide from '../../features/tabac/boite-a-outils/outils-interactifs/MinuteurGuide';
 import OutilChecklist from '../../features/tabac/boite-a-outils/outils-interactifs/OutilChecklist';
@@ -337,7 +337,8 @@ describe('le cadre pendant une envie (P16/S7, planche 3)', () => {
     expect(h).not.toContain('aria-modal');
     expect(h).not.toMatch(classe('overlay'));
     const barre = h.indexOf('</h1>');
-    const echelle = h.indexOf(QUESTION_ECHELLE);
+    const echelle = h.search(classe('echelleBloc'));
+    expect(texte(h)).toContain(QUESTION_ECHELLE);
     const corps = h.search(classe('corpsOutil'));
     const autre = h.indexOf(AUTRE_CHOSE);
     const pied = h.search(classe('piedOutil'));
@@ -355,6 +356,21 @@ describe('le cadre pendant une envie (P16/S7, planche 3)', () => {
       expect(t, o.id).toContain(QUESTION_ECHELLE);
       expect(t, o.id).toContain(AUTRE_CHOSE);
       expect(t.match(new RegExp(J_AI_TERMINE, 'g')), o.id).toHaveLength(1);
+    }
+  });
+
+  it('P21/S2 — l\'échelle dit ce qu\'elle mesure, sur chaque exercice en envie : la question neuve et ses deux repères', () => {
+    for (const o of [RESPIRER, VAGUE, outilPar('bouger'), PLACE_NETTE]) {
+      const h = ecran({ outil: o.id, envie: true });
+      const t = texte(h);
+      expect(t, o.id).toContain('Votre envie de fumer, en ce moment ? (facultatif)');
+      expect(t, o.id).not.toContain('Votre envie, là');
+      // Les deux mots, cachés au lecteur d'écran (il les entend avec la case des bouts), sous les cases.
+      const bloc = /<div class="[^"]*_echelleReperes_[^"]*" aria-hidden="true"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/div>/.exec(h);
+      expect(bloc, o.id).toBeTruthy();
+      expect([bloc![1], bloc![2]], o.id).toEqual([REPERE_MIN, REPERE_MAX]);
+      expect(h, o.id).toContain('aria-label="0 sur 10, aucune"');
+      expect(h, o.id).toContain('aria-label="10 sur 10, très forte"');
     }
   });
 
@@ -1224,7 +1240,8 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
     const e = texte(ecran({ envie: true }));
     expect(e).toContain(TITRE_RACINE_OUTILS);
     for (const p of PHRASES) expect(e, p.phrase).toContain(p.phrase);
-    expect(e).not.toContain(QUESTION_AVANT);
+    expect(e).not.toContain(QUESTION_ECHELLE);
+    expect(e).not.toContain('Votre envie');
     expect(e).not.toContain('Mes raisons de changer');
   });
 
