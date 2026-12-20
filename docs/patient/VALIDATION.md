@@ -4,6 +4,25 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P21 — Noter une pensée-piège sur le moment, l'échelle d'envie relibellée (2026-12-20)
+
+À juger **au téléphone, à 360 × 640**, sur des écrans que tu as choisis sur maquette (`design/maquettes/pensee-sur-le-moment.html`) : ici ne sont gardés que des jugements d'aspect, de ton et de place. Les textes sont validés en G1 (`docs/patient/pensees-pieges.md` § « Noter une pensée sur le moment »). Décision : `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`. Ce bloc remplace aussi les trois lignes des blocs « P16 » qui demandaient de juger l'ancien libellé « Votre envie, là ? (si vous voulez) ».
+
+- [ ] **La fenêtre en pleine envie** — en pleine respiration (ou « Regarder » qui défile), « Noter une pensée-piège » ouvre une feuille en bas, sur un voile, l'exercice encore visible au-dessus : est-elle calme et lisible, ou ressent-on une alerte, une interruption ? La consigne (« Notez la pensée qui vous pousse à fumer, telle qu'elle vient. Vous y répondrez plus tard, à tête reposée. ») suffit-elle, ou le champ seul paraît-il nu ? Le voile assombrit-il trop l'exercice qui continue derrière ?
+- [ ] **La ligne « Pensée notée dans « Mes pensées-pièges ». »** — elle prend la place du bouton après « Garder » : en vert avec une coche, elle passe sur deux lignes à 360 px (coupée après « pensées- »). Se lit-elle comme un accusé calme ? La coupure gêne-t-elle ? Revoir le bouton quand on change d'exercice par une pastille (la ligne est attachée à l'exercice) : logique, ou déroutant ?
+- [ ] **La longueur du formulaire « Noter une cigarette »** — le champ de la pensée vient en dernier, après les sept moments, « Contexte » et « Ressenti » : à 360 × 640 il faut faire défiler pour l'atteindre. Le trouve-t-on, ou un champ facultatif en bas de page passe-t-il inaperçu ? La ligne d'aide (« Elle sera aussi ajoutée à « Mes pensées-pièges », pour y préparer une réponse. ») se comprend-elle sans avoir ouvert l'outil ?
+- [ ] **« Pensée — » dans le carnet** — la ligne sous « Contexte », « Ressenti » et « C'était plutôt » : se lit-elle bien sur la cigarette, à relire avec le soignant ?
+- [ ] **Le repère dans l'outil** — « 2 pensées à préparer › » en tête de « Mes pensées-pièges », sur fond doux, avec son chevron : se remarque-t-il sans pousser ? Il ne se voit que sur le récapitulatif, qui s'ouvre d'office seulement quand une pensée a déjà une réponse : tant que rien n'a de réponse, l'outil s'ouvre sur le choix, où les pensées notées sont déjà cochées sous « Et », sans repère. Cela suffit-il, ou faut-il le montrer aussi sur le choix ? Il compte toutes les pensées choisies sans réponse, y compris celles cochées dans la liste (l'app ne sait pas d'où vient une pensée) : acceptable ?
+- [ ] **Les repères de l'échelle** — « aucune » sous le 0 et « très forte » sous le 10, la question sur deux lignes avec « (facultatif) » plus doux, au début de l'envie comme sous « Et maintenant ? » : se lit-elle d'un coup d'œil, sans suggérer qu'il y aurait un bon score ? Aucune couleur sur l'échelle, comme voulu.
+- [ ] **Le clavier du téléphone** — la feuille se pose au-dessus du clavier (hauteur visible du téléphone) : sur un vrai téléphone, le champ et « Garder » restent-ils visibles quand le clavier s'ouvre ? (Seule une fenêtre rétrécie l'a simulé.)
+
+Choix pris sans toi (aspect, l'option la plus sobre, aux bilans de `plans/P21/S2.md` ; S1 et S3 n'en ont consigné aucun) :
+
+- [ ] **Pas de « ✕ » en tête de la feuille** (la maquette en dessinait un) : « Fermer » et Échap suffisent, un mot par effet. Faut-il le rendre ?
+- [ ] **Toucher le voile ne ferme pas la fenêtre** : un brouillon ne se perd pas d'un geste maladroit en pleine envie. Attendu, ou on cherche à la fermer en touchant à côté ?
+- [ ] **Changer d'exercice par une pastille efface la ligne** : revenu au premier exercice par une autre pastille, le bouton est de retour (« jusqu'à la fin de l'exercice », comme décidé). Bon compromis ?
+- [ ] **La ligne en vert (`confort-strong`)** avec la coche à gauche : la bonne couleur pour un accusé, ou trop « réussite » ?
+
 ## P20 — Les illustrations validées, dans l'app (2026-12-19)
 
 À juger **au téléphone**, en largeur 360 à 375 px. Les 94 images validées le 2026-12-19 sont dans l'app (décision : `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`) ; la consultation n'a pas changé. Chemins : Outils (cartes des situations), Comprendre › Mes substituts (fiche de chaque forme), Bien utiliser mes substituts, Les fiches, les sept dossiers, et la présentation du premier lancement.
@@ -127,7 +146,7 @@
   - Mon parcours : « Prochain pas », « Fait », « À venir » (lus au lecteur d'écran), « Ce que j'ai fait », « Il grandit avec vos pas. », « afficher mes points », « Réglages » ;
   - Outils : « Qu'est-ce qui se passe ? », « Maintenant », « Pour la prochaine fois », le mot « Retour » (il remplace « Accueil » et « Autre situation »), la phrase de « Pour vous » (« D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction… ») ;
   - Respirer : les libellés de la bascule (voir plus haut) ;
-  - l'envie : « Votre envie, là ? (si vous voulez) », « Autre chose ? », « Dire ce qui se passe », « en favori » (détaillés dans le bloc « P16/S7 »).
+  - l'envie : « Autre chose ? », « Dire ce qui se passe », « en favori » (détaillés dans le bloc « P16/S7 »).
 - [ ] **Sous le pouce, la barre à cinq cases** — « Envie » au centre, ni trop gros ni noyé, atteignable d'une main ; les quatre autres cases assez larges à 360 px (détails de forme : bloc « P16/S1 »).
 - [ ] **Une envie, en situation** — vécue pour de vrai (ou jouée comme telle), un toucher sur « Envie » : l'exercice qui part est-il celui qu'on veut à ce moment-là ? L'enchaînement exercice, fin d'envie, retour d'où l'on vient laisse-t-il le temps de respirer ?
 - [ ] **Le sombre, réellement** — téléphone en sombre, de nuit : le brun se lit-il comme une version de nuit de l'app ? (détails : bloc « P16/S8 »).
@@ -150,11 +169,11 @@ Le parcours entier, au téléphone à 360 × 640 : toucher « Envie » lance l'e
 
 - [ ] « Envie » **sans favori** : Respirer part-il assez vite, sur le dernier rythme choisi (5 s / 5 s la première fois) ? Le bouton de bascule (« Passer en 4-7-8 ») et la bulle « i » se trouvent-ils sans chercher ?
 - [ ] « Envie » avec un **favori lancé d'office** (ex. les 4D) : c'est lui qui part. Avec un **favori où l'on écrit** (ex. « Une semaine d'observation ») : il ne part jamais, Respirer (ou le favori lancé d'office suivant) part à sa place. Ce choix se comprend-il ?
-- [ ] **L'échelle** (« Votre envie, là ? (si vous voulez) », onze cases, 0 · 5 · 10 écrits) : se laisse-t-elle ignorer ? Une case touchée de nouveau se décoche (choix de code) : utile, ou déroutant ?
+- [ ] **L'échelle** (onze cases, 0 · 5 · 10 écrits ; son libellé a été remplacé en P21 et se juge dans le bloc « P21 ») : se laisse-t-elle ignorer ? Une case touchée de nouveau se décoche (choix de code) : utile, ou déroutant ?
 - [ ] **« Autre chose ? »** : le titre et « Dire ce qui se passe › » sur une ligne, les pastilles (titres entiers) sur une ligne qui défile de côté — choix de code pour que l'exercice garde la place. Gêne-t-il l'exercice à 360 × 640 ? Faut-il des noms courts (« Les 4D ») plutôt que les titres entiers ? L'étoile des favoris se voit-elle ?
 - [ ] **Respirer dans la page**, hors envie aussi : plus de fenêtre ; à la fin de la séance, « J'ai terminé » passe au plein dans le pied (Respirer n'a plus son propre bouton). Le passage se remarque-t-il ?
 - [ ] « Dire ce qui se passe › » : la raison rappelée, puis les sept phrases, la barre du bas visible ; ni « Pour vous », ni favoris, ni « Mes motivations », ni question. Trop dépouillé, ou juste ?
-- [ ] Les mots nouveaux : « Votre envie, là ? (si vous voulez) », « Autre chose ? », « Dire ce qui se passe », et « en favori » (lu par le lecteur d'écran après le nom d'un exercice étoilé).
+- [ ] Les mots nouveaux : « Autre chose ? », « Dire ce qui se passe », et « en favori » (lu par le lecteur d'écran après le nom d'un exercice étoilé).
 
 ## Enveloppe refaite : barre du bas, Aujourd'hui (P16/S1, 2026-12-15)
 

@@ -22,6 +22,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 > s'ajoute : voir leurs deux puces et « Codé par le plan P17 » plus bas.
 > Depuis le plan P19 (2026-12-19), l'outil « Mes pensées-pièges » s'ajoute aux outils (dix-huit rangés) : voir sa
 > puce et « Codé par le plan P19 » plus bas.
+> Depuis le plan P21 (2026-12-20), on peut noter une pensée-piège sur le moment (en pleine envie, ou en notant une
+> cigarette) et l'échelle d'envie dit ce qu'elle mesure : voir les puces « Noter une cigarette », « Mes
+> pensées-pièges », « En pleine envie » et « Codé par le plan P21 » plus bas.
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
@@ -62,7 +65,11 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   carnet entier ne vit plus dans la racine.
   - **« Noter une cigarette »**, écran à part, ouvert par Aujourd'hui, par la carte et par le carnet :
     « ‹ Retour » (rien n'est noté), la saisie préremplie à maintenant (date et heure, contexte,
-    ressenti), « Ajouter » et « Annuler », la mention de confidentialité. Après « Ajouter », retour
+    ressenti, et en dernier, facultative, « Une pensée juste avant ? » : 120 caractères au plus, avec sa
+    ligne d'aide), « Ajouter » et « Annuler », la mention de confidentialité. La pensée reste sur la
+    cigarette (« Pensée — … » dans le carnet) et **une copie part dans « Mes pensées-pièges »** (l'ajouter ou
+    la modifier la copie ; ré-enregistrer sans y toucher ne copie rien, pour qu'une pensée retirée de
+    l'outil n'y revienne pas ; supprimer la cigarette n'enlève rien à l'outil). Après « Ajouter », retour
     d'où l'on vient avec « C'est noté : la cigarette est dans votre carnet. » ; pour qui a arrêté, une
     cigarette notée un jour après la date d'arrêt, la première de ce jour, dit en plus la phrase
     validée sur l'écart, avec « Lire « Un écart après l'arrêt » ›». Si l'appareil refuse l'écriture,
@@ -250,12 +257,26 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   dis : … je peux me répondre : », des réponses à cocher (une seule) ou ses propres mots ; deux réponses renvoient à
   « Respirer pour redescendre » et à « Se récompenser — la tirelire », et « Je diminue » reçoit en plus « Est-ce celle que j'avais
   prévue ? » sur « Juste une, ça ne compte pas. ». Le récapitulatif est une carte par pensée qui finit sur la réponse ;
-  une pensée sans réponse n'y figure pas. **En pleine envie**, « Autre chose ? » propose « Mes réponses » juste après
+  une pensée sans réponse n'y figure pas. Depuis P21, une pensée notée sur le moment (en envie ou au carnet) y entre
+  comme une pensée écrite, sans réponse : une ligne « 2 pensées à préparer » (« 1 pensée à préparer » au singulier) tient
+  la tête du récapitulatif, sans jamais montrer la pensée, et les ouvre l'une après l'autre sur l'écran de réponse.
+  **En pleine envie**, « Autre chose ? » propose « Mes réponses » juste après
   « Mes raisons » dès qu'une réponse est gardée, et l'ouvre en lecture ; l'outil n'est jamais lancé d'office. Construit
   sur la défusion (on remarque la pensée), jamais sur la contestation ; jamais de balance décisionnelle (R9), de mot qui
   juge la pensée, de chiffre ni de promesse. Gardé sur l'appareil (clé `etp.patient.pensees`), sauvegardé et effacé avec le
   reste de « Mes données ». Décision : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` ; textes :
   `docs/patient/pensees-pieges.md`.
+- **En pleine envie** (plan P21, 2026-12-20) : l'échelle de l'exercice, facultative et jamais enregistrée, demande « Votre
+  envie de fumer, en ce moment ? (facultatif) » avec « aucune » sous le 0 et « très forte » sous le 10, au début comme à la
+  fin de l'envie (« Et maintenant ? »). Sous elle, sur tous les exercices, « Noter une pensée-piège » ouvre une **fenêtre par-dessus
+  l'exercice**, qui continue derrière (la respiration, le minuteur, « Regarder » ne s'arrêtent pas ni ne repartent) : un
+  champ seul (120 caractères), « Garder » · « Fermer » ; on n'y écrit que la pensée, la réponse se prépare à froid dans
+  l'outil. Après « Garder », la ligne « Pensée notée dans « Mes pensées-pièges ». » prend la place du bouton, tant que c'est
+  le même exercice (elle survit à « Dire ce qui se passe », pas à un autre exercice ni à la fin de l'envie). Une fin
+  automatique de « Regarder » attend que la fenêtre soit fermée. La saisie dans la fenêtre ne compte pas pour un geste de
+  l'exercice (« J'ai terminé » ne compte pas pour une pensée notée). Décision :
+  `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md` ; textes : `docs/patient/pensees-pieges.md` §
+  « Noter une pensée sur le moment » et `docs/patient/L3-tenir-ajouts.md` §J point 1.
 - Les données restent sur l'appareil ; elles portent un numéro de version, pour évoluer sans perte.
   « Mes données » permet d'enregistrer une sauvegarde dans un fichier, de la restaurer (elle
   **remplace** les données présentes, après confirmation) et de tout effacer.
@@ -735,6 +756,24 @@ réponses » en pleine envie. Une seule clé s'ajoute, `etp.patient.pensees`. Pa
 envie → « Tout effacer »). **Reste ouvert** : les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P19 — Mes
 pensées-pièges ») et les mots marqués `// à revalider (Thibault)` ; et **savoir si ça sert** — aucun essai ne porte sur un
 module « pensée → réponse préparée » seul (`docs/evidence-tabac/2026-12-18-*`), l'app ne collecte rien.
+
+**Codé par le plan P21 (2026-12-20).** Décision : `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md` ;
+maquette : https://claude.ai/artifact/3WSjiKzbdvDDt1QmM3bQop · source `design/maquettes/pensee-sur-le-moment.html` (six
+planches, toutes les recommandations retenues, sans remarque ; textes validés en G1 sans reformulation). Textes :
+`docs/patient/pensees-pieges.md` § « Noter une pensée sur le moment » et `docs/patient/L3-tenir-ajouts.md` §J point 1
+(amendement du 2026-12-20). Fait : dans l'outil, `noterPensee` (la seule porte d'écriture dans `etp.patient.pensees` pour
+les deux entrées neuves) et `aPreparer`, la ligne « N pensée(s) à préparer » en tête du récapitulatif et l'étape `preparer`
+(`src/patient/pensees/`) ; en pleine envie, l'échelle relibellée avec ses deux repères et « Noter une pensée-piège » avec sa
+fenêtre (`src/patient/envie/NoterPensee.tsx`, branchée dans `situations/PatientSituations.tsx`) ; dans le carnet, le champ « Une
+pensée juste avant ? » gardé sur la cigarette (`CarnetEntry.pensee`, facultatif) et copié dans l'outil
+(`src/patient/carnet/`). Aucune clé ne s'ajoute et aucune n'est migrée : une cigarette sans `pensee` reste valide, la clé
+`etp.patient.pensees` garde sa forme, et la valeur de l'échelle n'est toujours jamais enregistrée ; la consultation ne
+change pas. Passe d'ensemble : `src/patient/passeEnsembleP21.test.ts` (une pensée suivie de l'envie ou du carnet jusqu'à sa
+réponse, les deux vies séparées de la pensée de la cigarette et de celle de l'outil, la même pensée par deux entrées, la
+sauvegarde, la restauration et « Tout effacer »), et le parcours joué au navigateur in-app à 360 × 640 (envie, respiration
+puis « Regarder » jusqu'à sa fin automatique avec la fenêtre ouverte, cigarette notée avec pensée, l'outil et son repère,
+l'échelle au début et à la fin). **Reste ouvert** : les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P21 ») et
+**savoir si ça sert** — l'app ne collecte rien.
 
 ## Points ouverts
 

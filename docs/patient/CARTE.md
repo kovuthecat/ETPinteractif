@@ -151,3 +151,20 @@ Plan P19 (« Mes pensées-pièges », 2026-12-19 ; décision `docs/decisions/202
   exportée et effacée, l'outil ouvert pour chaque objectif). Vigilance : une pensée cochée sans réponse n'apparaît jamais dans les
   cartes ni ne fait apparaître la pastille ; aucune balance décisionnelle (R9) ; « Tout effacer » (`espaces/MesDonnees.tsx`) nomme
   les pensées-pièges.
+Plan P21 (noter une pensée-piège sur le moment, échelle d'envie relibellée, 2026-12-20 ; décision `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`) :
+- `src/patient/pensees/` : `pensees.ts` gagne `noterPensee(texte)` (la seule porte d'écriture dans `etp.patient.pensees` pour les deux entrées
+  neuves : coupe à 120, dédoublonne) et `aPreparer(état)` (les pensées choisies sans réponse non vide, source unique du repère) ;
+  `MesPenseesPieges.tsx` gagne l'étape `preparer` (`cles` figée au toucher, `rang`) et `ecrans.tsx` la ligne « N pensée(s) à préparer » en
+  tête du récapitulatif ; `textes.ts` porte les textes neufs, dont `penseesAPreparer(n)` (le compteur ne peut pas être une chaîne fixe :
+  la liste d'interdits refuse les chiffres).
+- `src/patient/envie/NoterPensee.tsx` (nouveau) : le bouton « Noter une pensée-piège », la ligne « Pensée notée… » qui le remplace, et
+  `FenetrePensee` (feuille modale en bas sur un voile, `useModalFocus` tel quel). Posé dans l'emplacement `enTete` du cadre
+  (`situations/CadreOutil.tsx`), sous `EchelleEnvie`, donc hors de la zone qui compte les gestes. `EcranEnvie.tsx` : l'échelle et ses
+  repères `REPERE_MIN` / `REPERE_MAX` (`envie/textes.ts` ; `QUESTION_AVANT` n'existe plus, `QUESTION_ECHELLE` est le seul libellé).
+- Branchement : `situations/PatientSituations.tsx` (état d'écran `penseeNoteePour`, l'id de l'exercice ; `finRetenue` : la fin automatique de
+  « Regarder » attend la fermeture de la fenêtre ; aucune valeur écrite).
+- `src/patient/carnet/` + `lib/carnetSynthese.ts` : `CarnetEntry.pensee?` (facultative, absente si vide), `penseeACopier(avant, après)`,
+  `SaisieCigarette.pensee` (obligatoire à dessein : chaque construction de saisie doit la fournir), `saisieDepuisEntree`, `modifierEtCopier`
+  (`entreesCarnet.ts`), le champ « Une pensée juste avant ? » en dernier dans `FormulaireCigarette.tsx` et la ligne « Pensée — » dans
+  `PatientCarnet.tsx`. La clé `etp.patient.carnetConso` ne change pas.
+- Passe d'ensemble : `src/patient/passeEnsembleP21.test.ts` (banc d'essai : chaque geste passe par le composant réel qui le reçoit).
