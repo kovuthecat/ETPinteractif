@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P21/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "4e316814b6b49293b550d6d8cd2b32a8e8ba3738adf0e256d4fc689db26bd0fe",
+  "nonSuivis": [
+    "src/patient/passeEnsembleP21.test.ts"
+  ],
+  "date": "2026-12-20T10:24:16.422Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 19448
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17002
+    }
+  ]
+}
