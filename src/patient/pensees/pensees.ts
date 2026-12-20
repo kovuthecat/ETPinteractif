@@ -140,6 +140,28 @@ export function ecrirePensees(p: Pensees): void {
   writeJSON(CLE_PENSEES, p);
 }
 
+/**
+ * Reçoit une pensée de l'extérieur de l'outil (la fenêtre du mode envie, le champ du carnet) : elle est
+ * ajoutée aux pensées écrites par la personne, sans réponse, avec le dédoublonnage de `ajouterPenseeLibre`
+ * (vide ou déjà présente → rien n'est écrit). Une seule porte d'écriture dans la clé, pour ces deux entrées.
+ * Le texte est coupé à `MAX_PENSEE_LIBRE` par sécurité : l'écran le limite déjà. Si le stockage refuse
+ * l'écriture, rien de plus que dans l'outil (`writeJSON` avale l'erreur).
+ */
+export function noterPensee(texte: string): void {
+  const avant = lirePensees();
+  const apres = ajouterPenseeLibre(avant, texte.trim().slice(0, MAX_PENSEE_LIBRE));
+  if (apres !== avant) ecrirePensees(apres);
+}
+
+/**
+ * Les pensées choisies qui n'ont pas de réponse non vide, dans l'ordre de `choisies` : le repère « à préparer »
+ * en tête du récapitulatif. Une pensée cochée de la liste compte comme une pensée écrite : l'app ne sait pas
+ * d'où vient une pensée.
+ */
+export function aPreparer(p: Pensees): { cle: string; texte: string; libre: boolean }[] {
+  return choisies(p).filter(({ cle }) => reponseDe(p, cle).trim() === '');
+}
+
 /** Vrai si au moins une réponse est gardée sur l'appareil : la pastille « Mes réponses » (S2) en dépend. */
 export function aUneReponseGardee(): boolean {
   return cartes(lirePensees()).length > 0;

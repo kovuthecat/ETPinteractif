@@ -23,6 +23,9 @@ import {
   cleLibre,
   ecrirePensees,
   lirePensees,
+  MAX_PENSEE_LIBRE,
+  noterPensee,
+  aPreparer,
   normaliserPensees,
   reponseDe,
   retirerPenseeLibre,
@@ -214,6 +217,75 @@ describe('cartes : seule source du récapitulatif, de la lecture et de la pastil
     expect(aUneReponseGardee()).toBe(false);
     expect(lirePensees()).toEqual(PENSEES_VIDES);
     expect(() => ecrirePensees(PENSEES_VIDES)).not.toThrow();
+  });
+});
+
+describe('noterPensee : recevoir une pensée de l’extérieur, relue sur l’appareil', () => {
+  it('une pensée notée apparaît dans les pensées écrites, relues sur le disque', () => {
+    noterPensee('  Juste une, ça ne compte pas…  ');
+    expect(lirePensees().libres).toEqual(['Juste une, ça ne compte pas…']);
+    expect(JSON.parse(localStorage.getItem(CLE_PENSEES) as string).libres).toEqual(['Juste une, ça ne compte pas…']);
+  });
+
+  it('notée deux fois, une seule ; une autre s’ajoute à la suite', () => {
+    noterPensee('Mes mains');
+    noterPensee('Mes mains');
+    expect(lirePensees().libres).toEqual(['Mes mains']);
+    noterPensee('Autre');
+    expect(lirePensees().libres).toEqual(['Mes mains', 'Autre']);
+  });
+
+  it('vide ou faite d’espaces : rien n’est écrit', () => {
+    noterPensee('');
+    noterPensee('   ');
+    expect(localStorage.getItem(CLE_PENSEES)).toBeNull();
+    expect(lirePensees()).toEqual(PENSEES_VIDES);
+  });
+
+  it('garde ce qui est déjà sur l’appareil (cochées, réponses) et coupe un texte trop long', () => {
+    ecrirePensees(changerReponse(basculerPensee(PENSEES_VIDES, 'juste-une'), 'juste-une', REPONSE_JUSTE_UNE));
+    noterPensee('x'.repeat(MAX_PENSEE_LIBRE + 30));
+    const relu = lirePensees();
+    expect(relu.cochees).toEqual(['juste-une']);
+    expect(relu.reponses).toEqual({ 'juste-une': REPONSE_JUSTE_UNE });
+    expect(relu.libres).toEqual(['x'.repeat(MAX_PENSEE_LIBRE)]);
+  });
+
+  it('sans stockage, rien ne casse', () => {
+    delete (globalThis as { localStorage?: unknown }).localStorage;
+    expect(() => noterPensee('Mes mains')).not.toThrow();
+  });
+});
+
+describe('aPreparer : les pensées choisies sans réponse, source du repère', () => {
+  it('exclut une pensée avec réponse, inclut cochée et écrite sans réponse, garde l’ordre du choix', () => {
+    let p = PENSEES_VIDES;
+    p = basculerPensee(p, 'stresse-il-faut-fumer');
+    p = basculerPensee(p, 'juste-une');
+    p = basculerPensee(p, 'ne-vais-pas-tenir');
+    p = ajouterPenseeLibre(p, 'Mes mains');
+    p = ajouterPenseeLibre(p, 'Mon café');
+    p = changerReponse(p, 'juste-une', REPONSE_JUSTE_UNE);
+    p = changerReponse(p, cleLibre('Mes mains'), 'Je serre une balle.');
+    expect(aPreparer(p).map((x) => x.cle)).toEqual(['stresse-il-faut-fumer', 'ne-vais-pas-tenir', cleLibre('Mon café')]);
+    expect(aPreparer(p).map((x) => x.libre)).toEqual([false, false, true]);
+  });
+
+  it('une réponse faite d’espaces compte comme vide', () => {
+    const p = changerReponse(basculerPensee(PENSEES_VIDES, 'juste-une'), 'juste-une', '   ');
+    expect(aPreparer(p).map((x) => x.cle)).toEqual(['juste-une']);
+  });
+
+  it('rien de choisi, ou tout répondu : vide', () => {
+    expect(aPreparer(PENSEES_VIDES)).toEqual([]);
+    expect(aPreparer(changerReponse(basculerPensee(PENSEES_VIDES, 'juste-une'), 'juste-une', REPONSE_JUSTE_UNE))).toEqual([]);
+  });
+
+  it('une pensée notée de l’extérieur y est, puis en sort quand elle reçoit une réponse', () => {
+    noterPensee('Mes mains');
+    expect(aPreparer(lirePensees()).map((x) => x.texte)).toEqual(['Mes mains']);
+    ecrirePensees(changerReponse(lirePensees(), cleLibre('Mes mains'), 'Je serre une balle.'));
+    expect(aPreparer(lirePensees())).toEqual([]);
   });
 });
 
