@@ -168,3 +168,30 @@ Plan P21 (noter une pensée-piège sur le moment, échelle d'envie relibellée, 
   (`entreesCarnet.ts`), le champ « Une pensée juste avant ? » en dernier dans `FormulaireCigarette.tsx` et la ligne « Pensée — » dans
   `PatientCarnet.tsx`. La clé `etp.patient.carnetConso` ne change pas.
 - Passe d'ensemble : `src/patient/passeEnsembleP21.test.ts` (banc d'essai : chaque geste passe par le composant réel qui le reçoit).
+
+## Détail déplacé depuis PROJECT_MAP.md (purge du 2026-12-20)
+
+Texte d'origine, conservé mot pour mot : `PROJECT_MAP.md` ne garde que le résumé et renvoie ici.
+
+### Lots P17 à P20 (app patient)
+
+P17 : `src/patient/motivations/` (parcours guidé, carte « Mes raisons »), `src/patient/craintes/` (« Je dépasse mes craintes », clé `etp.patient.craintes`) ; jamais de balance décisionnelle (R9).
+P19 : `src/patient/pensees/` (outil « Mes pensées-pièges », clé `etp.patient.pensees`, autorité `pensees-pieges.md`) ; entrée réservée `outil-pensees-pieges` du catalogue partagé (`src/content/tabac/outils.ts`, filtrée par la consultation) ; pastille « Mes réponses » de l'envie (`src/patient/outils/exerciceEnvie.ts`).
+P20 : images validées (2026-12-19) sous `public/patient/illustrations/<famille>/`, montées par `src/patient/images/` et `dossiers/illustrations/images.tsx`.
+P16 : le rangement des outils (`outils/tempsOutils.ts`) et les sept phrases (`situations/phrases.ts`) sont du contenu validé ; `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace.
+P18 : libellés patient des situations dans `situations/libellesPatient.ts` (la consultation garde ses noms) ; passe d'ensemble `passeEnsembleP18.test.ts`.
+
+Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; règles de sélection dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de constat sur la personne (`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure). Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
+
+Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui », fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`, `regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).
+
+### Mini-jeux (`src/patient/jouer/`)
+
+Rôle : l'outil « Jouer » (15e outil, réservé à l'app) : écran de choix, cadre de partie, quatre jeux.
+Fichiers clés : `jeux.ts` (liste, drapeau `disponible`) · `Jouer.tsx` · `ChoixJeu.tsx` · `CadrePartie.tsx`
+(cadre commun) · `types.ts` (contrat d'une partie, `DefJeu`) · `etat.ts` (état pur, repère des trois
+minutes) · `geste.ts` (pointeur) · `textes.ts` (seuls mots) · un dossier par jeu : `miroir/` `relier/`
+`tuiles/` `emboiter/` (`index.ts`, règles pures, composant, CSS). Autorité : `docs/patient/L3-jouer.md`.
+Vigilance : hors registre partagé (pas d'`interactif`), câblé dans `PatientSituations.tsx` ; `disponible:
+false` retire un jeu ; fin de partie par prédicat sur l'état, hasard injecté, rien n'est stocké ;
+`reserveApp: true` + `outilsDeConsultation` (boîte, livret) l'écartent de la consultation.

@@ -121,8 +121,7 @@ Parcours : « Envie » est un geste qui lance un exercice, pas un espace) ; « M
 « À propos » derrière la roue de Mon parcours (`Reglages`). Contenu générique via `src/content/tabac/` (source
 unique, partagée avec la consultation). Brief : `docs/patient/BRIEF.md`. Détail par lot (L1 à L4, P12, P15 à P17) :
 `docs/patient/CARTE.md`. Autorités de contenu : `docs/patient/L1-se-comprendre.md`, `L2-agir.md`, `L4-apprendre.md`,
-`craintes.md`, `motivations-guidees.md`. P17 : `src/patient/motivations/` (parcours guidé, carte « Mes raisons »),
-`src/patient/craintes/` (« Je dépasse mes craintes », clé `etp.patient.craintes`) ; jamais de balance décisionnelle (R9).
+`craintes.md`, `motivations-guidees.md`. P17 : `src/patient/motivations/` et `src/patient/craintes/` (détail des lots P17 à P20 : `docs/patient/CARTE.md`).
 P19 : `src/patient/pensees/` (outil « Mes pensées-pièges », clé `etp.patient.pensees`, autorité `pensees-pieges.md`) ; entrée
 réservée `outil-pensees-pieges` du catalogue partagé (`src/content/tabac/outils.ts`, filtrée par la consultation) ; pastille
 « Mes réponses » de l'envie (`src/patient/outils/exerciceEnvie.ts`). P20 : images validées (2026-12-19) sous `public/patient/illustrations/<famille>/`, montées par `src/patient/images/` et `dossiers/illustrations/images.tsx` (détail : `docs/patient/CARTE.md`).
@@ -139,22 +138,11 @@ Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patie
 Vigilance : le graphe d'import du bundle patient ne doit **jamais** atteindre un module de
 consultation (exception assumée : le registre partagé `outils-interactifs/`, cf.
 `docs/decisions/`) ; textes en « voix patient », `// à revalider (Thibault)`.
-Vigilance L1 : jamais de score, palier ni total hors d'un test passé en entier ; règles de sélection
-dans `tests/moteur.ts` seulement. Vigilance L2 : jamais de dose, de marque ni de constat sur la personne
-(`controleTextes.ts`) ; règles du compagnon dans `compagnon/regles.ts` seulement (du carnet, l'heure).
-Vigilance L4 : jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne
-retient rien. Vigilance P16 : le rangement des outils (`outils/tempsOutils.ts`) et les sept phrases
-(`situations/phrases.ts`) sont du contenu validé ; `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace. P18 : libellés patient des situations dans `situations/libellesPatient.ts` (la consultation garde ses noms) ; passe d'ensemble `passeEnsembleP18.test.ts`.
+Vigilance L1/L2/L4 : jamais de score, de dose, de marque ni de pronostic hors règles testées (`tests/moteur.ts`, `controleTextes.ts`, `compagnon/regles.ts`). Vigilance P16 : `sombre.css` ne s'importe que du bundle patient ; « Envie » n'est pas un espace. Détail des vigilances : `docs/patient/CARTE.md`.
 
 ### Mini-jeux (`src/patient/jouer/`)
-Rôle : l'outil « Jouer » (15e outil, réservé à l'app) : écran de choix, cadre de partie, quatre jeux.
-Fichiers clés : `jeux.ts` (liste, drapeau `disponible`) · `Jouer.tsx` · `ChoixJeu.tsx` · `CadrePartie.tsx`
-(cadre commun) · `types.ts` (contrat d'une partie, `DefJeu`) · `etat.ts` (état pur, repère des trois
-minutes) · `geste.ts` (pointeur) · `textes.ts` (seuls mots) · un dossier par jeu : `miroir/` `relier/`
-`tuiles/` `emboiter/` (`index.ts`, règles pures, composant, CSS). Autorité : `docs/patient/L3-jouer.md`.
-Vigilance : hors registre partagé (pas d'`interactif`), câblé dans `PatientSituations.tsx` ; `disponible:
-false` retire un jeu ; fin de partie par prédicat sur l'état, hasard injecté, rien n'est stocké ;
-`reserveApp: true` + `outilsDeConsultation` (boîte, livret) l'écartent de la consultation.
+Rôle : l'outil « Jouer » (quatre jeux, réservé à l'app). Fichiers clés : `jeux.ts`, `CadrePartie.tsx`, un dossier par jeu.
+Vigilance : `reserveApp: true` l'écarte de la consultation ; rien n'est stocké. Détail : `docs/patient/CARTE.md`.
 
 ### Thème diabète
 Rôle : 2e thème, 10 modules opérationnels. Contenu clinique dans `docs/diabete/` (fichier par
