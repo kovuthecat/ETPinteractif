@@ -10,7 +10,8 @@ import type { CSSProperties, ReactNode } from 'react';
  * suivra.
  *
  * Ouvre Aujourd'hui (le nom de l'app, la date en sous-titre) ; P16/S4 le reprend en tête de Mon
- * parcours (`enfants` : la roue des réglages, posée en haut à droite).
+ * parcours (`enfants` : la roue des réglages, posée en haut à droite), le dessin descendu sous le
+ * titre (`dessinSousLeTitre`, P22/S8) : derrière lui, une pierre passait sous « parcours ».
  */
 interface CheminDePierresProps {
   /** Le titre de l'écran (`h1`). */
@@ -21,6 +22,8 @@ interface CheminDePierresProps {
   enfants?: ReactNode;
   /** Le compagnon, tout en haut à gauche, à l'entrée du chemin ; le texte se décale pour lui laisser la place. */
   compagnon?: ReactNode;
+  /** Le dessin sous le titre, à droite, au lieu de derrière lui. */
+  dessinSousLeTitre?: boolean;
 }
 
 /**
@@ -59,44 +62,53 @@ const STYLES: Record<'bandeau' | 'dessin' | 'texte' | 'titre' | 'enfants' | 'com
   enfants: { position: 'absolute', top: 0, right: 0 },
 };
 
-export default function CheminDePierres({ titre, sousTitre, enfants, compagnon }: CheminDePierresProps) {
+/** Le dessin sous le titre : le même, cadré sur ses pierres (de x = 184 à 354, de y = 6 à 114). */
+const DESSIN_DESSOUS: CSSProperties = { alignSelf: 'flex-end', display: 'block', width: 101, height: 64 };
+/** Le titre seul sur sa ligne : à hauteur de la roue (44 px), sans passer dessous. */
+const TITRE_AU_DESSUS: CSSProperties = { minHeight: 44, display: 'flex', alignItems: 'center', paddingRight: 52 };
+
+export default function CheminDePierres({ titre, sousTitre, enfants, compagnon, dessinSousLeTitre = false }: CheminDePierresProps) {
   const decale: CSSProperties | undefined = compagnon ? { paddingLeft: DECALAGE_COMPAGNON } : undefined;
+  const dessin = (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox={dessinSousLeTitre ? '184 6 170 108' : '0 0 360 120'}
+      preserveAspectRatio="xMaxYMax meet"
+      style={dessinSousLeTitre ? DESSIN_DESSOUS : STYLES.dessin}
+    >
+      {PIERRES.map(({ corps, reflet }, i) => (
+        <g key={i}>
+          <path d={corps} style={{ fill: 'var(--color-text)', fillOpacity: i === 1 ? 0.13 : 0.18 }} />
+          <path d={reflet} style={{ fill: 'var(--color-surface)', fillOpacity: 0.45 }} />
+        </g>
+      ))}
+      <circle cx={338} cy={45} r={3} style={{ fill: 'var(--color-text)', fillOpacity: 0.13 }} />
+      <circle cx={350} cy={37} r={2.2} style={{ fill: 'var(--color-text)', fillOpacity: 0.13 }} />
+      {/* La pousse de l'icône, posée sur la dernière pierre (tige, feuille sombre, feuille claire). */}
+      <g transform="translate(312 54) scale(0.35)">
+        <path
+          d="M0 0C-3 -28 7 -45.5 4 -70"
+          style={{ fill: 'none', stroke: 'var(--color-confort-strong)', strokeWidth: 14, strokeLinecap: 'round' }}
+        />
+        <path d="M2 -58Q-34 -118 -84 -104Q-56 -50 2 -58Z" style={{ fill: 'var(--color-confort-strong)' }} />
+        <path d="M6 -66Q44 -130 96 -114Q66 -58 6 -66Z" style={{ fill: 'var(--color-confort)' }} />
+      </g>
+    </svg>
+  );
   return (
     <div style={STYLES.bandeau}>
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="0 0 360 120"
-        preserveAspectRatio="xMaxYMax meet"
-        style={STYLES.dessin}
-      >
-        {PIERRES.map(({ corps, reflet }, i) => (
-          <g key={i}>
-            <path d={corps} style={{ fill: 'var(--color-text)', fillOpacity: i === 1 ? 0.13 : 0.18 }} />
-            <path d={reflet} style={{ fill: 'var(--color-surface)', fillOpacity: 0.45 }} />
-          </g>
-        ))}
-        <circle cx={338} cy={45} r={3} style={{ fill: 'var(--color-text)', fillOpacity: 0.13 }} />
-        <circle cx={350} cy={37} r={2.2} style={{ fill: 'var(--color-text)', fillOpacity: 0.13 }} />
-        {/* La pousse de l'icône, posée sur la dernière pierre (tige, feuille sombre, feuille claire). */}
-        <g transform="translate(312 54) scale(0.35)">
-          <path
-            d="M0 0C-3 -28 7 -45.5 4 -70"
-            style={{ fill: 'none', stroke: 'var(--color-confort-strong)', strokeWidth: 14, strokeLinecap: 'round' }}
-          />
-          <path d="M2 -58Q-34 -118 -84 -104Q-56 -50 2 -58Z" style={{ fill: 'var(--color-confort-strong)' }} />
-          <path d="M6 -66Q44 -130 96 -114Q66 -58 6 -66Z" style={{ fill: 'var(--color-confort)' }} />
-        </g>
-      </svg>
+      {!dessinSousLeTitre && dessin}
       {compagnon && <div style={STYLES.compagnon}>{compagnon}</div>}
       {sousTitre !== undefined ? (
         <span className="eyebrow" style={{ ...STYLES.texte, ...decale }}>
           {sousTitre}
         </span>
       ) : (
-        <span />
+        !dessinSousLeTitre && <span />
       )}
-      <h1 style={{ ...STYLES.titre, ...decale }}>{titre}</h1>
+      <h1 style={{ ...STYLES.titre, ...(dessinSousLeTitre ? TITRE_AU_DESSUS : {}), ...decale }}>{titre}</h1>
+      {dessinSousLeTitre && dessin}
       {enfants !== undefined && <div style={STYLES.enfants}>{enfants}</div>}
     </div>
   );

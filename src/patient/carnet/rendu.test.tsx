@@ -129,7 +129,7 @@ describe('La racine de Mon parcours, allégée (planche 4-A)', () => {
     expect(vide).not.toMatch(/\b0 consommation/);
   });
 
-  it("l'ordre du chemin (P16/S4 ; P18/S2) : objectif et repère, carnet, à essayer, ce que j'ai fait, numéros d'aide ; profil, données et À propos derrière la roue", () => {
+  it("l'ordre du chemin (P16/S4 ; P22/S8) : objectif et repère, carnet, ce que j'ai fait, à essayer, numéros d'aide ; profil, données et À propos derrière la roue", () => {
     aujourdhui();
     simulerStockage([entree('a', '2026-12-13T08:00')], ARRETE);
     const t = texte(parcours());
@@ -137,8 +137,8 @@ describe('La racine de Mon parcours, allégée (planche 4-A)', () => {
       "Changer d'objectif",
       '12 jours depuis mon arrêt',
       'Mon carnet',
-      'À essayer',
       "Ce que j'ai fait",
+      'À essayer',
       '3114',
     ].map((repere) => t.indexOf(repere));
     expect(ordre.every((i) => i >= 0)).toBe(true);

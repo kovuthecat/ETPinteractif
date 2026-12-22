@@ -81,18 +81,43 @@
   box-shadow: 0 0 0 5px var(--color-nav-soft);
 }
 
-/* Le mot de tête d'une pierre (P18, planche 4) : son état (« Fait », « Prochain pas ») ou son titre
-   (« À essayer », « Ce que j'ai fait »), à hauteur de la marque. */
-.pierreEtat,
+/* Le titre d'une rubrique, à hauteur de la marque. */
 .pierreTitre {
   margin: 0;
   line-height: 44px;
   min-height: 44px;
 }
 
-/* « À venir » : estompé, comme sa marque. */
-.pierre[data-etat-pierre='a-venir'] > .pierreEtat {
-  color: var(--color-text-soft);
+/* Une carte repliée sous le chemin (P22/S8, planche 7-A) : la ligne qui la déplie, puis son contenu. */
+.replieeTitre {
+  margin: 0;
+  font-size: inherit;
+}
+
+.replieeBouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  font: 700 17px 'Work Sans', sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.replieeBouton:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: 2px;
+}
+
+.replieeCorps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
 }
 
 /* « Choisir mon objectif › », tant qu'il n'y en a pas : une carte entière à toucher. */
@@ -118,18 +143,12 @@
   outline-offset: 2px;
 }
 
-/* L'entrée du carnet (planche 4-A) : titre, chiffre des sept derniers jours, « Noter » et « Voir ». */
+/* L'entrée du carnet (planche 4-A) : chiffre des sept derniers jours, « Noter » et « Voir ». */
 .carnet {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-md);
-}
-
-.carnetTitre {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
 }
 
 .carnetChiffre {

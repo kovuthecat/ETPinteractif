@@ -21,9 +21,7 @@ interface CarteNiveauProps {
   /** Réglage « Afficher mes points et niveaux » (vrai par défaut). */
   afficher: boolean;
   onReglage: (afficher: boolean) => void;
-  /** Le titre de la carte (`h2`), en tête ; absent : pas de titre. */
-  titre?: string;
-  /** Une phrase sous le titre ; absente : rien. */
+  /** Une phrase en tête ; absente : rien. */
   phrase?: string;
   /** Le compagnon choisi, déjà dessiné : la figure principale de la carte ; absent sans compagnon. */
   compagnon?: ReactNode;
@@ -34,8 +32,8 @@ interface CarteNiveauProps {
 }
 
 /**
- * La carte du compagnon et du niveau, sur la dernière pierre de Mon parcours (P16/S4, planche 7 de
- * `patient-canevas.html` ; décision du 2026-12-15, `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`).
+ * La carte du compagnon et du niveau, sous la carte repliée « Mon compagnon » de Mon parcours, qui
+ * porte le titre (P22/S8 ; P16/S4, planche 7 de `patient-canevas.html` ; décision du 2026-12-15, `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`).
  *
  * Le compagnon est la figure principale (P10/S3 le tenait à gauche des chiffres) : en grand, animé,
  * avec le choix des détails dus sous lui (P10/S4, `ChoixDetailParcours`, qui lit lui-même la mémoire
@@ -58,7 +56,6 @@ export default function CarteNiveau({
   progression,
   afficher,
   onReglage,
-  titre,
   phrase,
   compagnon,
   ligneCompagnon,
@@ -83,12 +80,7 @@ export default function CarteNiveau({
   );
 
   return (
-    <section className={`${styles.carte} card`} aria-labelledby={titre !== undefined ? `${id}-titre` : undefined}>
-      {titre !== undefined && (
-        <h2 id={`${id}-titre`} className={styles.carteTitre}>
-          {titre}
-        </h2>
-      )}
+    <section className={`${styles.carte} card`}>
       {phrase !== undefined && <p className={styles.petit}>{phrase}</p>}
       {compagnon && (
         <>

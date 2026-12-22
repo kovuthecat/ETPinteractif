@@ -88,14 +88,8 @@
   background: var(--color-nav);
 }
 
-/* La carte du compagnon, dernière pierre de Mon parcours (P16/S4, planche 7) : le titre, la phrase,
-   le compagnon en figure principale, puis la ligne repliée des points. */
-.carteTitre {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
+/* La carte du compagnon de Mon parcours (P16/S4, planche 7) : la phrase, le compagnon
+   en figure principale, puis la ligne repliée des points. */
 .compagnonGrand {
   align-self: center;
   width: 144px;
