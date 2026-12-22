@@ -4,71 +4,24 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
-## P22/S10 — Trois bulles d'explication (2026-12-22)
+## P22 — corrections de l'audit (2026-12-22)
 
-À juger **au téléphone, à 360 × 640**, en navigation privée (qui a déjà ouvert l'app n'en voit aucune) : passer la présentation, puis Aujourd'hui, Comprendre, Mon parcours.
+Décision : `docs/decisions/2026-12-22-app-patient-corrections-audit.md`. Les textes validés en G1 ce jour-là (points 9 à 16 et les nouveaux noms) ne sont pas repris. Passe d'ensemble de S9 jouée au navigateur à 360 × 640, les écrans à boutons côte à côte aussi à 320 px : il reste ce qu'un navigateur ne tranche pas.
 
-- [ ] **Trois bulles, est-ce trop ?**
-- [ ] **Les trois phrases, à relire** :
+À juger **au téléphone, à 360 × 640**, en navigation privée (qui a déjà ouvert l'app ne voit ni la présentation ni les bulles).
+
+### 1. Textes à relire (aucune relecture)
+
+Chaque phrase est citée mot pour mot, avec son écran.
+
+- [ ] **Les trois bulles**, à la première arrivée, avec leur bouton « Compris » :
   - Aujourd'hui : « Au centre de la barre, « Envie » lance tout de suite un exercice. »
   - Comprendre : « Les substituts, des situations courantes et de courts dossiers pour comprendre ce qui se passe. »
   - Mon parcours : « Votre objectif, votre carnet, et le chemin déjà fait. Pour tout effacer : la roue, puis « Mes données ». »
-
-Choix pris sans toi :
-
-- [ ] **La bulle est posée sous le titre, dans la page**, pas au-dessus de la barre avec un voile et une pointe vers « Envie » comme sur la maquette : là, elle cachait la carte principale. Revers : elle ne montre pas le bouton du doigt, et pousse la suite de l'écran de 137 px tant qu'elle n'est pas fermée.
-- [ ] **Une bulle non fermée reste** : quitter l'écran ou toucher « Envie » ne la ferme pas, seul « Compris » le fait.
-
-## P22/S8 — Les noms, la barre du bas, Mon parcours en trois rubriques (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : la barre du bas, Comprendre, puis Mon parcours de haut en bas.
-
-- [ ] **« Les six formes » et « Ajuster au quotidien »** se comprennent-ils sans le mot « substituts » à côté ? Sous le premier, la ligne d'avant est restée : « Six formes, et comment utiliser chacune. » — elle répète le titre ; y mettre « substituts » réglerait les deux.
-- [ ] **Le compagnon replié se remarque-t-il encore ?** Il reste visible en petit à côté du titre ; ses détails à choisir et son niveau demandent un toucher.
-- [ ] **« Accueil »** dans la barre, alors que les textes et la décision parlent d'« Aujourd'hui » : naturel ?
-
-Choix pris sans toi :
-
-- [ ] **La carte du défi s'appelle « À essayer »**, pas « Mon défi » comme sur la maquette : elle contient aussi « Mes premiers pas », et pour « Je n'y suis pas encore » il n'y a pas de défi du tout. Revers : le mot « défi » ne se voit plus sans déplier.
-- [ ] **Les cases de la barre n'ont plus la même largeur** : à 13 px, « Comprendre » (79 px) ne tenait pas dans une case égale (72 px). « Envie » est donc un peu à droite du milieu (13 px à 360 px de large).
-- [ ] **La coche verte et la pierre claire restent** devant les trois rubriques, sans leurs mots (« Fait », « Prochain pas »), dits au seul lecteur d'écran.
-- [ ] **Les deux cartes se replient** quand on quitte Mon parcours : au retour d'un outil ouvert depuis le défi, il faut la rouvrir.
-
-## P22/S7 — Aujourd'hui : une carte « Ensuite », la question à un seul endroit (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : Aujourd'hui, avec un objectif choisi ; répondre au point du jour, puis « Voir le reste ».
-
-- [ ] **Une seule carte « Ensuite » suffit-elle**, ou cache-t-on trop derrière « Voir le reste » ?
-- [ ] **Avec « Mon prochain pas » au-dessus, « Ensuite » n'est pas visible à l'arrivée** : il faut faire défiler (la carte du pas est haute). Avec une carte plus courte, une victoire par exemple, elle se voit. Est-ce gênant ?
-- [ ] **Le point du jour prend presque tout l'écran** une fois montré avec ses deux questions. Trop ?
-
-Choix pris sans toi :
-
-- [ ] **Une question de profil par jour, pas une par visite.** Avant, revenir sur Aujourd'hui en posait une autre. Revers : avec les autres écrans retirés, le profil se remplit plus lentement, sauf à faire les questionnaires en entier.
-- [ ] **« Très mal » au point du jour** : la carte ne part pas, elle montre l'aide (3114, 15, 112) toute la journée ; la suite est derrière « Voir le reste ».
-- [ ] **Une victoire gagnée en répondant** ne surgit pas tout de suite : elle s'annonce à la visite suivante.
-- [ ] La phrase neuve « Le point du jour : c'est noté. » : « C'est noté. » seul, sous « Noter une cigarette », se lisait comme une cigarette notée.
-
-## P22/S5 — « Envie » lance la respiration (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : toucher « Envie » ; puis Outils → « Tous les outils » → Respirer, pour comparer.
-
-- [ ] **Le départ immédiat** laisse-t-il le temps de comprendre quoi faire ?
-- [ ] **« J'ai terminé » avant la fin des deux minutes, sans avoir rien touché dans l'exercice** : la suite de l'envie s'affiche, mais Respirer n'est pas compté dans Mon parcours. Avant, toucher « Démarrer l'exercice » suffisait à le compter ; les 4D ont déjà ce comportement. Faut-il compter Respirer dès qu'il est lancé par « Envie » ?
-
-Choix pris sans toi :
-
-- [ ] **Le nom du rythme et sa consigne passent sous « Pause »** quand l'exercice part seul (comme sur ta maquette, planche 1-A). Laissés au-dessus, ils poussaient « Pause » derrière « J'ai terminé ». La consigne se lit donc en faisant défiler un peu.
-- [ ] **« Dire ce qui se passe » suspend l'exercice** : au retour, il reprend au temps qui restait, sur une inspiration. La fenêtre « Noter une pensée-piège », elle, le laisse tourner.
-- [ ] **Le départ seul vaut pendant toute l'envie** : aussi quand on revient à Respirer par « Autre chose ? », par une phrase ou par « Se détendre » des 4D.
-
-## P22/S4 — Les questionnaires en mots, la question 0–100 (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : Mon parcours → la roue → « Mon profil » → « Les questionnaires, en entier », le CDS-12 puis celui de Horn.
-
-- [ ] **Le curseur sans valeur** (rond en pointillés au milieu, « Déplacez le curseur pour répondre ») : se comprend-il ? Qui veut répondre 50 doit bouger le curseur puis revenir au milieu.
-- [ ] **Clinique — sous la question du délai** : « Ce délai est le repère le plus parlant de la dépendance physique. » Juste ? Et lisible avant de répondre sans influencer la réponse ?
-- [ ] **Clinique — « Ce qui pèse le plus pour vous »**, une phrase par question du CDS-12, trois au plus à l'écran :
+- [ ] **Aujourd'hui, une fois le point du jour répondu** : « Le point du jour : c'est noté. » (« C'est noté. » seul, sous « Noter une cigarette », se lisait comme une cigarette notée).
+- [ ] **Clinique — sous la question du délai** (CDS-12, et « Une question pour mieux vous connaître ») : « Ce délai est le repère le plus parlant de la dépendance physique. » Juste ? Et lisible avant de répondre sans influencer la réponse ?
+- [ ] **Sous le curseur 0–100** : « 0 : pas du tout » et « 100 : extrêmement » aux deux bouts (le nouveau libellé ne disait plus ce qu'ils valent) ; « Déplacez le curseur pour répondre » tant que rien n'est posé, puis « Votre réponse : » suivi du chiffre ; dit au seul lecteur d'écran : « pas encore de réponse ».
+- [ ] **Clinique — titre « Ce qui pèse le plus pour vous »** (résultat du CDS-12 et « Mon profil »), une phrase par question, trois au plus à l'écran :
   - 0–100 : « Votre dépendance à la cigarette, telle que vous la ressentez »
   - cigarettes par jour : « Le nombre de cigarettes fumées dans une journée »
   - délai : « La première cigarette, peu de temps après le réveil »
@@ -81,66 +34,82 @@ Choix pris sans toi :
   - tout laisser tomber : « Tout laisser tomber, parfois, pour aller chercher des cigarettes »
   - tout le temps : « Le sentiment de fumer tout le temps »
   - malgré les risques : « Fumer malgré les risques pour votre santé »
-- [ ] **Clinique — « Ce que la cigarette vous apporte surtout »**, une phrase par dimension du Horn, deux au plus à l'écran :
+- [ ] **Clinique — titre « Ce que la cigarette vous apporte surtout »** (résultat du Horn et « Mon profil »), une phrase par dimension, deux au plus à l'écran :
   - stimulation : « Un coup de fouet, pour rester éveillé(e) ou retrouver votre entrain »
   - plaisir du geste : « Le plaisir du geste : allumer une cigarette, la tenir, regarder la fumée »
   - relaxation : « Un moment de détente et de plaisir »
   - anxiété-soutien : « Un soutien quand vous êtes contrarié(e), mal à l'aise ou que vous avez le cafard »
   - besoin absolu : « De quoi calmer le manque, quand l'envie devient irrésistible »
   - habitude acquise : « Une habitude, presque sans y penser »
-- [ ] **Les phrases autour** : « Ce n'est pas une note : c'est ce qui ressort de vos réponses. » · « Ce n'est pas une prédiction : ces réponses servent seulement à repérer des situations à explorer. » · toutes réponses égales : « Dans vos réponses, rien ne ressort plus que le reste. » · qui ne fume pas chaque jour des manufacturées : « … il ne donne donc pas de résultat. »
+- [ ] **Les phrases autour des résultats** :
+  - CDS-12 : « Ce n'est pas une note : c'est ce qui ressort de vos réponses. »
+  - Horn : « Ce n'est pas une prédiction : ces réponses servent seulement à repérer des situations à explorer. »
+  - toutes réponses égales : « Dans vos réponses, rien ne ressort plus que le reste. »
+  - qui ne fume pas chaque jour des cigarettes manufacturées : « Ce questionnaire a été conçu pour les personnes qui fument chaque jour des cigarettes manufacturées. Ce n'est pas votre cas : il ne donne donc pas de résultat. »
+- [ ] **« Questionnaire » remplace « test »** (« Mon profil » et les écrans des questionnaires) : « Questionnaire de Horn » · « Les questionnaires, en entier » · « Passer le questionnaire » · « Repasser le questionnaire » · « Votre profil se construit à partir de vos réponses, au fil des questions. Il est encore vide : vous pouvez aussi passer un questionnaire en entier, plus bas. » · « Le questionnaire n'a pas pu être enregistré. Vérifiez que chaque question a une réponse, puis réessayez. »
+- [ ] **Les sources** (fin de dossier et de fiche, puis « À propos » → « Sources ») : « D'après : » · « Sources » · « Les sources citées à la fin des dossiers et des fiches. »
+- [ ] **Les cinq fiches neuves**, phrase par phrase, **sur document** (G1) : `docs/patient/fiches-a-relire-2026-12.md` (34 phrases, dont 10 sans source, signalées une à une). Rien n'est dans l'app. En priorité, l'arrêt de l'alcool (fiche 5, phrase 4) : « Si vous buvez tous les jours, parlez-en à un médecin avant d'arrêter l'alcool d'un coup. » est une précaution sans source dans le dépôt. La grossesse (fiche 4) repose sur des sources qui divergent. Huit arbitrages en fin de document, dont alcool et cannabis en une ou deux fiches, et l'accord ou non pour poser le prompt `docs/evidence-tabac/2026-12-22-prompt-openevidence-app-patient-fiches.md` (écrit, **pas posé**).
+
+### 2. Jugements au téléphone
+
+Présentation :
+- [ ] **La bienvenue** porte l'accueil et la vie privée : est-ce trop de texte pour un premier écran ?
+- [ ] **Clinique — le 15 et le 112** : ils étaient dans la même phrase que le 3114, ils sortent avec elle de l'écran « Où trouver de l'aide » (ils restent sur Mon parcours). Voulu, ou garder « En cas de danger immédiat : le 15 ou le 112. » ?
+- [ ] **« Ces numéros restent dans Mon parcours, « À propos ». »** suit désormais un seul numéro (39 89), et les numéros sont sur Mon parcours même, « À propos » étant derrière la roue : à reformuler ?
+
+Aujourd'hui et les bulles :
+- [ ] **Trois bulles, est-ce trop ?**
+- [ ] **Une seule carte « Ensuite » suffit-elle**, ou cache-t-on trop derrière « Voir le reste » ?
+- [ ] **Avec « Mon prochain pas » au-dessus, « Ensuite » n'est pas visible à l'arrivée** : il faut faire défiler (la carte du pas est haute). Avec une carte plus courte, une victoire par exemple, elle se voit. Est-ce gênant ?
+- [ ] **Le point du jour prend presque tout l'écran** une fois montré avec ses deux questions. Trop ?
+
+« Envie » (toucher « Envie » ; puis Outils → « Tous les outils » → Respirer, pour comparer) :
+- [ ] **Le départ immédiat** laisse-t-il le temps de comprendre quoi faire ?
+- [ ] **« J'ai terminé » avant la fin des deux minutes, sans avoir rien touché dans l'exercice** : la suite de l'envie s'affiche, mais Respirer n'est pas compté dans Mon parcours. Avant, toucher « Démarrer l'exercice » suffisait à le compter ; les 4D ont déjà ce comportement. Faut-il compter Respirer dès qu'il est lancé par « Envie » ?
+
+Questionnaires (Mon parcours → la roue → « Mon profil ») :
+- [ ] **Le curseur sans valeur** (rond en pointillés au milieu) : se comprend-il ? Qui veut répondre 50 doit bouger le curseur puis revenir au milieu.
 - [ ] **Le titre « CDS-12 »** reste à l'écran, alors que sa première question n'est plus celle du questionnaire validé : le garder, ou un nom en mots ?
 
-Choix pris sans toi :
-
-- [ ] **Une réponse qui dit le contraire n'est jamais citée** (« Plutôt pas d'accord », « Plutôt facile »… au CDS-12 ; « Jamais » partout au Horn) : la liste peut n'avoir qu'une ligne, ou céder la place à la phrase neutre.
-- [ ] **Les mots « 0 : pas du tout » et « 100 : extrêmement »** sous le curseur : le nouveau libellé ne disait plus ce que valent les deux bouts.
-- [ ] **« Questionnaire » remplace « test »** sur ces écrans (« Questionnaire de Horn », « Passer le questionnaire »).
-- [ ] **« Mon profil » rappelle le résultat en mots** sous chaque questionnaire déjà passé : utile, ou trop long ?
-
-## P22/S3 — Les sources à l'écran, trois textes reformulés (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : la fin d'un dossier, une fiche, puis Mon parcours → la roue → « À propos » → « Sources ».
-
+Sources et textes cliniques :
 - [ ] **La ligne « D'après : … »**, en petit corps gris : assez discrète, et encore lisible ?
 - [ ] **La liste est-elle juste ?** La table est dans `src/patient/sources/sources.ts`, chaque entrée dit de quel document elle vient.
 - [ ] **Sans source, donc sans ligne** : « Les envies liées à un moment précis » et « Quand la confiance manque ». Les laisser ainsi, ou leur chercher une source ? (Aucun dossier n'est dans ce cas.)
 - [ ] **Clinique — les cinq fiches « D'après : HAS, 2014 »** (réveil, fin de journée, sommeil, écart, faire le point) : la recommandation soutient leur point principal, pas chaque phrase. Acceptable ?
 - [ ] **Clinique — les phrases ajoutées** sur les médicaments et le vapotage prolongé s'appuient sur ta décision du 2026-12-22, sur aucune référence des documents : à sourcer ?
-- [ ] **Deux mots neufs à l'écran** : « D'après : » et, en tête de page, « Les sources citées à la fin des dossiers et des fiches. »
 
-Choix pris sans toi :
-
-- [ ] **Une année par organisme** : la plus récente des pages datées citées par le texte (Tabac Info Service sort donc en « 2021 », « 2022 » ou « 2026 » selon le dossier, et la page les regroupe).
-
-## P22/S2 — Ajuster mon patch : le rappel après trois hausses (2026-12-22)
-
-À juger **au téléphone, à 360 × 640** : Comprendre → « Bien utiliser mes substituts » → « Ajuster », cocher « L'envie de fumer persiste », puis trois hausses.
-
+Ajuster mon patch (Comprendre → « Ajuster au quotidien » → « Ajuster », cocher « L'envie de fumer persiste », puis trois hausses) :
 - [ ] **Le rappel** (« Vous pouvez en parler à un soignant si vous avez besoin d'aide pour ajuster. ») s'affiche sous le patch, en texte ordinaire, juste au-dessus de « En cas de doute, voyez votre soignant. » : se remarque-t-il sans alarmer ? Les deux phrases l'une sous l'autre se répètent-elles ?
 - [ ] **Clinique — la portée du compte** : il repart de zéro à chaque ouverture de l'écran, comme décidé (rien n'est enregistré). Quelqu'un qui monte d'un quart tous les trois jours, en rouvrant l'écran à chaque fois, ne verra donc pas le rappel. Acceptable ?
 
-## P22/S1 — La présentation en trois écrans (2026-12-22)
+Noms, barre et Mon parcours :
+- [ ] **« Les six formes » et « Ajuster au quotidien »** se comprennent-ils sans le mot « substituts » à côté ? Sous le premier, la ligne d'avant est restée : « Six formes, et comment utiliser chacune. » — elle répète le titre ; y mettre « substituts » réglerait les deux.
+- [ ] **Le compagnon replié se remarque-t-il encore ?** Il reste visible en petit à côté du titre ; ses détails à choisir et son niveau demandent un toucher.
+- [ ] **« Accueil »** dans la barre, alors que les textes et la décision parlent d'« Aujourd'hui » : naturel ?
 
-À juger **au téléphone, à 360 × 640** : première ouverture, puis « Je prépare un arrêt ».
+### 3. Choix pris sans toi
 
-- [ ] **La bienvenue** porte l'accueil et la vie privée : est-ce trop de texte pour un premier écran ?
-- [ ] **Clinique — le 15 et le 112** : ils étaient dans la même phrase que le 3114, ils sortent avec elle de l'écran « Où trouver de l'aide » (ils restent sur Mon parcours). Voulu, ou garder « En cas de danger immédiat : le 15 ou le 112. » ?
-- [ ] **« Ces numéros restent dans Mon parcours, « À propos ». »** suit désormais un seul numéro (39 89), et les numéros sont sur Mon parcours même, « À propos » étant derrière la roue : à reformuler ?
-
-Choix pris sans toi :
-
-- [ ] **« Où en êtes-vous ? » reste en dernier**, après l'aide, et non en deuxième comme sur la maquette (planche 4) : choisir ou « Plus tard » termine la présentation, l'écran d'aide aurait été sauté.
+- [ ] **« Elle ne fixe pas la dose »** à la bienvenue, et non « votre dose » : le contrôle des textes de l'app refuse « votre dose ».
+- [ ] **La dernière case de la barre dit « Parcours »** et l'écran qu'elle ouvre « Mon parcours » (les planches 5 et 8 de la maquette se croisaient).
+- [ ] **Trois bulles** (Aujourd'hui, Comprendre, Mon parcours), d'après ta remarque « peut-être d'autres bulles d'explication ? » : leur nombre et leur place ont été choisis au cadrage.
+- [ ] **Respirer garde son bouton « Démarrer l'exercice » depuis Outils** ; le départ sans geste ne vaut que par « Envie ».
+- [ ] **La bulle est posée sous le titre, dans la page**, pas au-dessus de la barre avec un voile et une pointe vers « Envie » comme sur la maquette : là, elle cachait la carte principale. Revers : elle ne montre pas le bouton du doigt, et pousse la suite de l'écran de 137 px tant qu'elle n'est pas fermée.
+- [ ] **Une bulle non fermée reste** : quitter l'écran ou toucher « Envie » ne la ferme pas, seul « Compris » le fait.
+- [ ] **« Où en êtes-vous ? » reste en dernier** à la présentation, après l'aide, et non en deuxième comme sur la maquette (planche 4) : choisir ou « Plus tard » termine la présentation, l'écran d'aide aurait été sauté.
 - [ ] **Le logo de la bienvenue passe de 120 à 64 px de haut**, pour que l'écran tienne sans défiler. Trop petit ?
-
-## P22/S6 — Cinq fiches neuves à relire (2026-12-22)
-
-Relecture clinique (G1), **sur document** : `docs/patient/fiches-a-relire-2026-12.md`. Rien n'est dans l'app. Le prompt qui comblerait les manques est écrit, **pas posé** : `docs/evidence-tabac/2026-12-22-prompt-openevidence-app-patient-fiches.md`.
-
-- [ ] **Les cinq fiches, phrase par phrase** (34 phrases, dont 10 sans source, signalées une à une) : garder, corriger ou retirer.
-- [ ] **En priorité — l'arrêt de l'alcool** (fiche 5, phrase 4) : « Si vous buvez tous les jours, parlez-en à un médecin avant d'arrêter l'alcool d'un coup. » est une précaution sans source dans le dépôt.
-- [ ] **Grossesse** (fiche 4) : la place des substituts et qui consulter, sur des sources qui divergent.
-- [ ] **Les huit arbitrages** en fin de document, dont : alcool et cannabis en une ou deux fiches, et l'accord ou non pour poser le prompt (trois requêtes).
+- [ ] **Une question de profil par jour, pas une par visite.** Avant, revenir sur Aujourd'hui en posait une autre. Revers : avec les autres écrans retirés, le profil se remplit plus lentement, sauf à faire les questionnaires en entier.
+- [ ] **« Très mal » au point du jour** : la carte ne part pas, elle montre l'aide (3114, 15, 112) toute la journée ; la suite est derrière « Voir le reste ».
+- [ ] **Une victoire gagnée en répondant** au point du jour ne surgit pas tout de suite : elle s'annonce à la visite suivante.
+- [ ] **Le nom du rythme et sa consigne passent sous « Pause »** quand l'exercice part seul (comme sur ta maquette, planche 1-A). Laissés au-dessus, ils poussaient « Pause » derrière « J'ai terminé ». La consigne se lit donc en faisant défiler un peu.
+- [ ] **« Dire ce qui se passe » suspend l'exercice** : au retour, il reprend au temps qui restait, sur une inspiration. La fenêtre « Noter une pensée-piège », elle, le laisse tourner.
+- [ ] **Le départ seul vaut pendant toute l'envie** : aussi quand on revient à Respirer par « Autre chose ? », par une phrase ou par « Se détendre » des 4D.
+- [ ] **Une réponse qui dit le contraire n'est jamais citée** (« Plutôt pas d'accord », « Plutôt facile »… au CDS-12 ; « Jamais » partout au Horn) : la liste peut n'avoir qu'une ligne, ou céder la place à la phrase neutre.
+- [ ] **« Mon profil » rappelle le résultat en mots** sous chaque questionnaire déjà passé : utile, ou trop long ?
+- [ ] **Une année par organisme** aux sources : la plus récente des pages datées citées par le texte (Tabac Info Service sort donc en « 2021 », « 2022 » ou « 2026 » selon le dossier, et la page les regroupe).
+- [ ] **La carte du défi s'appelle « À essayer »**, pas « Mon défi » comme sur la maquette : elle contient aussi « Mes premiers pas », et pour « Je n'y suis pas encore » il n'y a pas de défi du tout. Revers : le mot « défi » ne se voit plus sans déplier.
+- [ ] **Les cases de la barre n'ont plus la même largeur** : à 13 px, « Comprendre » (79 px) ne tenait pas dans une case égale (72 px). « Envie » est donc un peu à droite du milieu (13 px à 360 px de large).
+- [ ] **La coche verte et la pierre claire restent** devant les trois rubriques de Mon parcours, sans leurs mots (« Fait », « Prochain pas »), dits au seul lecteur d'écran.
+- [ ] **Les deux cartes se replient** quand on quitte Mon parcours : au retour d'un outil ouvert depuis le défi, il faut la rouvrir.
 
 ## P21 — Noter une pensée-piège sur le moment, l'échelle d'envie relibellée (2026-12-20)
 
@@ -588,7 +557,7 @@ Textes validés en G1 le 2026-12-18 ; emplacements tranchés le même jour. N1 j
 
 ## Hors plan — l'écran « Envie » sur un téléphone court (2026-12-22)
 
-Suite de l'audit du 2026-12-22 : à 360 × 640, « Démarrer l'exercice » de Respirer tombait sous l'écran. Sous 720 px de haut, le cercle passe à 144 px, les espaces se serrent et « Prêt·e ? » est masqué. N1 joué au navigateur in-app à 360 × 640 (bouton visible à l'arrivée, 7 px au-dessus du pied).
+Suite de l'audit du 2026-12-22. Sous 720 px de haut, le cercle passe à 144 px et les espaces se serrent. Depuis P22, « Envie » lance l'exercice seul : le bouton « Démarrer l'exercice » ne concerne plus qu'Outils → Respirer (« Prêt·e ? » y est masqué).
 
 - [ ] Le cercle à 144 px au lieu de 180 : encore assez grand pour suivre le souffle, téléphone tenu à la main ?
 - [ ] À voir sur un vrai téléphone ; les autres exercices lancés par « Envie » n'ont pas été mesurés.

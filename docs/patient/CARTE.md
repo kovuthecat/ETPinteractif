@@ -6,7 +6,7 @@ autonome ») le 2026-12-13 pour tenir son plafond. Sert à **trouver** un fichie
 
 Lot L1 « Se comprendre » (CDS-12, test de Horn, Q-MAT) : `src/patient/tests/` (banque d'items, moteur
 pur, magasin `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon profil »),
-`src/patient/questions/` (`QuestionRepartie` : une question à la fois, en contexte), `src/patient/motivations/`.
+`src/patient/questions/` (`QuestionRepartie` : une question à la fois, sur Aujourd'hui seulement depuis P22), `src/patient/motivations/`.
 Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
 Lot L2 « Agir » : protocole des substituts (`src/content/tabac/modulation.ts`, `src/patient/substituts/
 Protocole.tsx`, « Ajuster mon patch » = `TitrationPatch` en variante patient) ; compagnon (`src/patient/
@@ -43,9 +43,10 @@ Lot L4 « Apprendre » (P11, P12) : sept dossiers illustrés, lus un écran à l
   (+ `__snapshots__/`) fige le HTML des 13 entrées de `OUTILS_INTERACTIFS` tel que la consultation le monte ;
   un instantané ne se régénère (`-u`) que pour un texte validé ou un attribut `data-…` posé pour l'app.
 Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
-- `src/patient/ouverture/` : `Presentation.tsx` (première ouverture, six écrans ; rouverte en cinq depuis
-  « À propos »), `etat.ts` (clés `etp.patient.presentation`, `.premiersPas`), `CartePremiersPas.tsx` +
-  `premiersPas.ts` (« Pour bien commencer », « Mes premiers pas »). Textes : `docs/patient/premier-lancement.md` §G.
+- `src/patient/ouverture/` : `Presentation.tsx` (première ouverture, trois écrans depuis P22 ; rouverte en deux depuis
+  « À propos »), `etat.ts` (clés `etp.patient.presentation`, `.premiersPas`, `.bulles`), `CartePremiersPas.tsx` +
+  `premiersPas.ts` (« Mon prochain pas », « Mes premiers pas »), `bulles.ts` + `Bulle.tsx` (les trois bulles). Textes :
+  `docs/patient/premier-lancement.md` §A (ses passages sur six écrans sont d'avant P22).
 - `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (images
   des sept fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
   cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
@@ -80,8 +81,9 @@ Plan P16 (refonte de l'enveloppe, 2026-12-15 ; décision `docs/decisions/2026-12
 - `src/patient/espaces/` : `BarreOnglets.tsx` (cinq cases, « Envie » au centre, bouton d'action et non espace),
   `CheminDePierres.tsx` (le bandeau commun d'Aujourd'hui et de Mon parcours : trois pierres, la pousse, le titre),
   `carteDuMoment.ts` (fonction pure : la carte du moment et la liste « Ensuite », dans l'ordre de la décision),
-  `Aujourdhui.tsx`, `MonParcours.tsx` (chemin de quatre pierres : `etatPierres`, `pierresFaites`), `Reglages.tsx`
-  (derrière la roue : Mon profil, Mes données, « À propos » ; les numéros d'aide restent sur Mon parcours).
+  `Aujourdhui.tsx`, `MonParcours.tsx` (depuis P22 : trois rubriques sur le chemin, `etatPierres`, `pierresFaites`, puis
+  deux cartes repliées, `CarteRepliee`), `Reglages.tsx`
+  (derrière la roue : Mon profil, Mes données, « À propos », d'où s'ouvre « Sources » ; les numéros d'aide restent sur Mon parcours).
 - `src/patient/situations/` : `CadreOutil.tsx` (outil ouvert en plein écran, « J'ai terminé » discret puis plein),
   `phrases.ts` (les sept phrases des situations, mot pour mot ; `phrases.test.ts` les compare), `PatientSituations.tsx`
   (racine en sept phrases ; écran d'une situation en « Maintenant » puis « Pour la prochaine fois »).
@@ -168,6 +170,23 @@ Plan P21 (noter une pensée-piège sur le moment, échelle d'envie relibellée, 
   (`entreesCarnet.ts`), le champ « Une pensée juste avant ? » en dernier dans `FormulaireCigarette.tsx` et la ligne « Pensée — » dans
   `PatientCarnet.tsx`. La clé `etp.patient.carnetConso` ne change pas.
 - Passe d'ensemble : `src/patient/passeEnsembleP21.test.ts` (banc d'essai : chaque geste passe par le composant réel qui le reçoit).
+Plan P22 (corrections de l'audit du 2026-12-22 ; décision `docs/decisions/2026-12-22-app-patient-corrections-audit.md`) :
+- Présentation en trois écrans (bienvenue et vie privée · « Où trouver de l'aide », sans le 3114 · « Où en êtes-vous ? ») ;
+  trois bulles vues une fois (`ouverture/bulles.ts`, `Bulle.tsx` : Aujourd'hui, Comprendre, Mon parcours ; clé
+  `etp.patient.bulles` : absente, l'ouverture date d'avant et aucune bulle ne s'affiche).
+- Noms : Comprendre montre « Les six formes », « Ajuster au quotidien », « Situations courantes », « Pour comprendre » ;
+  la barre dit « Accueil · Comprendre · Envie · Outils · Parcours » à 13 px (cases de largeurs inégales).
+- Aujourd'hui : une carte « Ensuite » et « Voir le reste » (`espaces/carteDuMoment.ts`, `Aujourdhui.tsx`) ; la question de
+  profil n'est plus posée ailleurs. Mon parcours : « Mon objectif », « Mon carnet », « Ce que j'ai fait », puis « À essayer »
+  et « Mon compagnon » repliées.
+- « Envie » : Respirer part seul (`departDirect` de `components/RespirationGuidee.tsx` ; « Dire ce qui se passe » le suspend,
+  la reprise est tenue par `situations/PatientSituations.tsx`) ; depuis Outils, le bouton de départ reste.
+- `src/patient/sources/` : `sources.ts` (la table par dossier et fiche, chaque entrée dit son document d'origine),
+  `LigneSources.tsx` (« D'après : … »), `PageSources.tsx` (ouverte par l'historique depuis « À propos »).
+- Questionnaires en mots : `tests/moteur.ts` (`dominantsCds`, `dominantesHorn`, `EN_MOTS_*`), `profil/CeQuiRessort.tsx` ;
+  curseur sans valeur dans `tests/Question.tsx`. Butée : `substituts/titrationPatient.ts` (rien n'est enregistré).
+- Passe d'ensemble : `src/patient/passeEnsembleP22.test.ts` (un cas par point de la décision, lu dans le rendu). Cinq
+  fiches à relire, hors de l'app : `docs/patient/fiches-a-relire-2026-12.md`.
 
 ## Détail déplacé depuis PROJECT_MAP.md (purge du 2026-12-20)
 

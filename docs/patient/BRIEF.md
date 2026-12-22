@@ -25,26 +25,34 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 > Depuis le plan P21 (2026-12-20), on peut noter une pensée-piège sur le moment (en pleine envie, ou en notant une
 > cigarette) et l'échelle d'envie dit ce qu'elle mesure : voir les puces « Noter une cigarette », « Mes
 > pensées-pièges », « En pleine envie » et « Codé par le plan P21 » plus bas.
+> Depuis le plan P22 (2026-12-22), la présentation tient en trois écrans, des bulles expliquent le reste, six noms
+> changent, Mon parcours a trois rubriques, « Envie » lance la respiration seule, les questionnaires rendent leur
+> résultat en mots et les dossiers et fiches citent leurs sources : voir « Codé par le plan P22 » plus bas.
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
-- Quatre espaces : **Aujourd'hui** (raccourcis envie, cigarette notée, la carte du compagnon, une
-  question à la fois) · **Comprendre** (les substituts, le protocole « Bien utiliser mes substituts »,
-  toutes les fiches du compagnon, les dossiers) · **Mes outils** (les situations et leurs outils,
-  « Mes favoris », « Mes motivations », « Je dépasse mes craintes », un bloc « Pour vous ») · **Mon parcours** (l'objectif, les
-  premiers pas, le défi, le niveau, l'entrée vers le carnet, « Mon profil », « Mes données »,
-  « À propos »).
-- **La première ouverture** : sur un appareil neuf, une présentation de six écrans, plein écran (ni
+- Quatre espaces : **Aujourd'hui** (la carte du moment, « Noter une cigarette », une seule carte
+  « Ensuite » et « Voir le reste » ; « Une question pour mieux vous connaître » n'est posée que là) ·
+  **Comprendre** (« Les six formes », « Ajuster au quotidien », « Situations courantes », « Pour
+  comprendre ») · **Outils** (les situations et leurs outils, « Mes favoris », « Mes motivations »,
+  « Je dépasse mes craintes », un bloc « Pour vous ») · **Mon parcours** (trois rubriques : « Mon
+  objectif », « Mon carnet », « Ce que j'ai fait » ; puis « À essayer » et « Mon compagnon », repliées ;
+  « Mon profil », « Mes données » et « À propos » derrière la roue). La barre du bas dit « Accueil ·
+  Comprendre · Envie · Outils · Parcours ».
+- **La première ouverture** : sur un appareil neuf, une présentation de trois écrans, plein écran (ni
   « Passer », ni barre des espaces ; « Précédent » et « Suivant » en bas, « Précédent » absent du
-  premier). L'écran 5 dit où trouver de l'aide (3114, 15, 112 et 39 89, en liens d'appel). Le sixième,
-  « Où en êtes-vous ? », propose les trois objectifs et « Plus tard » ; un objectif ouvre sur place sa
-  question de suite (la date, ou le chiffre), puis l'app s'ouvre sur Aujourd'hui avec la phrase de
-  renvoi de l'objectif choisi ; « Plus tard » y mène avec sa propre phrase. Elle ne revient pas aux
-  ouvertures suivantes, mais **revient après « Tout effacer »** (l'appareil est comme neuf). En bas
-  d'« À propos », « Revoir la présentation » la rouvre en cinq écrans, avec « Fermer », sans l'écran de
-  l'objectif et sans toucher à ce qui est gardé. Un appareil qui avait déjà des données ne la voit pas.
-- **Comment débuter** : après le premier choix d'objectif, Aujourd'hui porte une carte « Pour bien
-  commencer » avec des premiers pas propres à l'objectif (« je prépare », « je diminue », « j'ai
+  premier) : la bienvenue et la vie privée (« Elle ne fixe pas la dose : elle vous aide à l'ajuster,
+  avec votre soignant. ») ; où trouver de l'aide (les médicaments sur ordonnance, le 39 89 en lien
+  d'appel ; le 3114 n'y est plus, il reste sur Mon parcours et après « Très mal ») ; « Où en
+  êtes-vous ? », ses quatre réponses et « Plus tard ». Un objectif ouvre sur place sa question de suite
+  (la date avec « Je ne sais pas encore » à côté de « Valider », ou le chiffre), puis l'app s'ouvre sur
+  Aujourd'hui. Elle ne revient pas aux ouvertures suivantes, mais **revient après « Tout effacer »**
+  (l'appareil est comme neuf). En bas d'« À propos », « Revoir la présentation » la rouvre en deux
+  écrans, avec « Fermer », sans toucher à ce qui est gardé. Un appareil qui avait déjà des données ne
+  la voit pas. Ensuite, **trois bulles**, vues une seule fois, à la première arrivée sur Aujourd'hui,
+  Comprendre et Mon parcours ; « Compris » les ferme.
+- **Comment débuter** : après le premier choix d'objectif, Aujourd'hui porte une carte « Mon prochain
+  pas » avec des premiers pas propres à l'objectif (« je prépare », « je diminue », « j'ai
   arrêté ») : trois choisis le 2026-12-13, puis deux modules ajoutés par P17, **« Écrire mes raisons »**
   (4e pas, les trois objectifs) et **« Répondre à ce qui m'inquiète »** (5e pas, « je prépare » et « je
   diminue » seulement : pas de craintes proposées d'office à « j'ai arrêté »), soit cinq pas, quatre pour
@@ -57,12 +65,13 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   objectif ; qui avait déjà un objectif avant ce plan n'a pas de carte. Pour « je prépare », choisir
   la date marque le premier pas fait, et le défi « Choisir ma date d'arrêt » (proposé tant qu'aucune
   date n'est choisie) se compte fait dès qu'elle l'est.
-- **Mon parcours allégé et ses deux écrans** : la racine descend de haut en bas — Mon profil et Mes
-  données · « Changer d'objectif › » · le repère de l'objectif · la carte « Mon carnet de suivi » (le
-  nombre de cigarettes notées sur sept jours glissants, dès une seule ; « Noter une cigarette » ;
-  « Voir mon carnet › ») · « Mes premiers pas › » · le défi · le niveau et le compagnon · les envies
-  traversées et « Mes victoires » · le choix des repères · « Ce que j'ai remarqué » · « À propos ». Le
-  carnet entier ne vit plus dans la racine.
+- **Mon parcours et ses deux écrans** : la racine descend de haut en bas — le bandeau et la roue des
+  réglages · « Mon objectif » (« Changer d'objectif › », le repère) · « Mon carnet » (le nombre de
+  cigarettes notées sur sept jours glissants ; « Noter une cigarette » ; « Voir mon carnet › ») · « Ce
+  que j'ai fait » (les envies traversées et « Mes victoires », ou la phrase d'attente) · la carte
+  repliée « À essayer » (« Mes premiers pas › » et le défi) · la carte repliée « Mon compagnon » · le
+  choix des repères · « Ce que j'ai remarqué » · les numéros d'aide. Le carnet entier ne vit plus dans
+  la racine.
   - **« Noter une cigarette »**, écran à part, ouvert par Aujourd'hui, par la carte et par le carnet :
     « ‹ Retour » (rien n'est noté), la saisie préremplie à maintenant (date et heure, contexte,
     ressenti, et en dernier, facultative, « Une pensée juste avant ? » : 120 caractères au plus, avec sa
@@ -89,7 +98,7 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   Les favoris sont gardés sur le téléphone, sauvegardés, restaurés et effacés avec le reste ; stockage
   refusé : une phrase le dit. Revers connus : à 360 px, un titre long se termine par « … » dans la
   barre de l'outil, et dès deux favoris les situations passent sous le pli en mode envie.
-- **Le protocole « Bien utiliser mes substituts »** (L2), six écrans dans Comprendre, **chacun avec son
+- **Le protocole « Ajuster au quotidien »** (L2), six écrans dans Comprendre, **chacun avec son
   dessin** (animé d'un mouvement léger, une image fixe sous « réduire les animations ») : pourquoi
   associer deux formes ; reconnaître un manque ou un excès de nicotine (les listes de la HAS, jamais un
   signe seul comme preuve) ; ajuster ; ce qui se passe dans la durée (une cigarette, la durée, diminuer,
@@ -98,14 +107,15 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - **Ajuster son patch** : l'écran montre un patch entier et quatre boutons (+ ¼, + ½, − ¼, − ½) ;
   cocher « l'envie persiste » ou « signes d'excès » dit dans quel sens aller. L'app ne retient rien
   de ce réglage. L'ajustement par quart ou demi-patch est contraire aux notices (découpe hors AMM) :
-  décision assumée par Thibault, rappelée dans `L2-agir.md` §H.
+  décision assumée par Thibault, rappelée dans `L2-agir.md` §H. Depuis P22, après trois hausses de suite, une phrase
+  propose d'en parler à un soignant (rien n'est enregistré : le compte repart à chaque ouverture de l'écran).
 - **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches,
   outils ou dossiers, choisis par des règles (réponses de L1, confiance, heure des cigarettes notées sur
   sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
   restent toutes lisibles dans Comprendre, pour tout le monde ; chacune porte **son dessin** en tête
-  de l'écran et en vignette dans la liste « Les fiches » (SVG en aplats doux, animé d'un mouvement
+  de l'écran et en vignette dans la liste « Situations courantes » (SVG en aplats doux, animé d'un mouvement
   léger, cycle de 9 s ; image fixe sous « réduire les animations »).
-- **Sept dossiers à lire** (L4, puis P12), sous « Les dossiers » dans Comprendre. Chacun est un court récit
+- **Sept dossiers à lire** (L4, puis P12), sous « Pour comprendre » dans Comprendre. Chacun est un court récit
   illustré et animé, lu **un écran à la fois** (« Précédent » / « Suivant », le retour du téléphone
   recule d'un écran), sans vidéo ni lien externe ; avec « réduire les animations » activé sur le
   téléphone, les dessins s'arrêtent sur leur image finale, lisible. Les titres définitifs :
@@ -209,16 +219,17 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   et les mots guident seuls. La consultation garde le rendu d'avant, à l'octet près. Les dessins des
   dossiers sont dans `src/patient/dossiers/illustrations/`, ceux des fiches et du protocole dans
   `src/patient/illustrations/`.
-- **À propos** : trois phrases, repliées en bas de Mon parcours. L'app s'y dit d'information et
-  d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone.
+- **À propos** : trois phrases, derrière la roue de Mon parcours. L'app s'y dit d'information et
+  d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone. S'y ouvre la page « Sources » ;
+  chaque dossier et chaque fiche finit par « D'après : … » (deux fiches sans source établie n'ont pas la ligne).
 - **Se comprendre** : trois questionnaires (dépendance CDS-12, raisons de fumer de Horn, motivation Q-MAT),
   que l'on peut passer **en entier** depuis « Mon profil » ou dont on répond aux questions **une à une**,
-  là où elles tombent à propos (Aujourd'hui, Mes outils, Comprendre, Mes motivations). Une réponse vaut
-  une réponse, d'où qu'elle vienne ; une question répondue n'est jamais reposée, une question passée
-  revient plus tard.
-- **Mon profil** : ce que disent les réponses, en clair, et les outils qu'elles mettent en avant. Un
-  score n'apparaît que pour un questionnaire passé en entier (CDS-12 : un score daté avec une phrase
-  neutre ; Horn : six lignes chiffrées ; Q-MAT : les réponses une à une, jamais de total).
+  sur Aujourd'hui seulement, une par jour (P22). Une réponse vaut une réponse, d'où qu'elle vienne ; une
+  question répondue n'est jamais reposée, une question passée revient plus tard.
+- **Mon profil** : ce que disent les réponses, en clair, et les outils qu'elles mettent en avant. Aucun
+  score n'est montré (P22) : un questionnaire passé en entier rend son résultat en mots (CDS-12 : ce qui
+  pèse le plus, trois phrases au plus ; Horn : les deux dimensions dominantes ; Q-MAT : les réponses une à
+  une, jamais de total). La question 0–100 du CDS-12 est réécrite et son curseur n'a pas de valeur posée.
 - **Pour vous** : en tête de Mes outils, les outils liés aux réponses de la personne. Ils sont remontés,
   jamais retirés : toutes les situations et tous leurs outils restent accessibles.
 - **Mes motivations** (parcours guidé, plan P17) : trois temps, chacun passable — **explorer** (« Ce qui
@@ -774,6 +785,18 @@ sauvegarde, la restauration et « Tout effacer »), et le parcours joué au navi
 puis « Regarder » jusqu'à sa fin automatique avec la fenêtre ouverte, cigarette notée avec pensée, l'outil et son repère,
 l'échelle au début et à la fin). **Reste ouvert** : les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P21 ») et
 **savoir si ça sert** — l'app ne collecte rien.
+
+**Codé par le plan P22 (2026-12-22).** Décision : `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, prise après un
+audit joué au navigateur à 360 × 640 ; maquette : https://claude.ai/artifact/J9dCAPWLdBECLVWacuW744 · source
+`design/maquettes/audit-2026-12.html`. Fait : « Envie » lance la respiration sans autre geste ; Aujourd'hui montre une
+seule carte « Ensuite » ; la présentation tient en trois écrans, suivie de trois bulles ; six noms changent et la barre
+dit « Accueil » ; la question de profil n'est plus posée que sur Aujourd'hui ; Mon parcours a trois rubriques ; sept
+textes cliniques sont corrigés ou ajoutés ; les questionnaires rendent leur résultat en mots ; dossiers et fiches citent
+leurs sources. Une seule clé s'ajoute, `etp.patient.bulles` ; la consultation ne change pas. Cinq fiches sont rédigées
+**hors de l'app**, en attente de relecture (`docs/patient/fiches-a-relire-2026-12.md`). Passe d'ensemble :
+`src/patient/passeEnsembleP22.test.ts`, et le parcours joué au navigateur in-app à 360 × 640 puis 320 px. **Reste
+ouvert** : les phrases non relues et les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P22 ») ; les
+défauts relevés (`docs/backlog-revues.md`, plan P22).
 
 ## Points ouverts
 

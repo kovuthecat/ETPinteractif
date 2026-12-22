@@ -128,6 +128,7 @@ réservée `outil-pensees-pieges` du catalogue partagé (`src/content/tabac/outi
 Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (carte « À lire aujourd'hui »,
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`,
 `regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).
+P22 : `src/patient/sources/` (« D'après : … » des dossiers et fiches, page « Sources ») ; bulles d'explication dans `src/patient/ouverture/` (`bulles.ts`, `Bulle.tsx`).
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`
