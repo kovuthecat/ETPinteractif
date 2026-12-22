@@ -20,6 +20,8 @@ import { progression as progressionDe } from '../progression/points';
 import { contexteVictoires } from '../progression/useProgression';
 import { NOUVELLE_VICTOIRE, victoiresObtenues } from '../progression/victoires';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
+import { questionAPoser } from '../questions/QuestionRepartie';
+import { itemsDuTest } from '../tests/banque';
 import { CLE_QUESTIONS_PASSEES, CLE_REPONSES } from '../tests/reponses';
 import Aujourdhui, { dateDuJour, ENSUITE, VOIR_LE_RESTE } from './Aujourdhui';
 import sourceAccueil from './Aujourdhui.tsx?raw';
@@ -283,6 +285,45 @@ describe("Aujourd'hui — la carte ne change pas pendant la visite", () => {
     // `pointDuJour/`. Rendu statique : pas d'interaction possible ici, la preuve est dans la source.
     expect(sourceAccueil).toMatch(/const \[moment\] = useState\(\(\) => carteDuMoment\(sources\)\);/);
     expect(sourceAccueil).not.toMatch(/setMoment/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// La question de profil, à un seul endroit (P22/S7)
+// ---------------------------------------------------------------------------------------
+
+describe("La question de profil n'est posée que sur Aujourd'hui, et toutes le restent", () => {
+  /** Avant P22/S7 : Comprendre (cds), Outils (horn), Mes motivations (qmat), et Aujourd'hui (tous). */
+  const ATTEIGNABLES_AVANT = (['cds', 'horn', 'qmat'] as const).flatMap((t) => itemsDuTest(t).map((i) => i.id));
+
+  it('une réponse par jour : chaque question de la banque finit par être posée, une fois', () => {
+    const valeurs: Record<string, number> = {};
+    const posees: string[] = [];
+    for (let item = questionAPoser(valeurs, {}); item !== null; item = questionAPoser(valeurs, {})) {
+      posees.push(item.id);
+      valeurs[item.id] = 0;
+      expect(posees.length).toBeLessThanOrEqual(ATTEIGNABLES_AVANT.length);
+    }
+    expect([...posees].sort()).toEqual([...ATTEIGNABLES_AVANT].sort());
+  });
+
+  it('passer n\'en perd aucune : toutes passées, elles reviennent, la plus anciennement passée d\'abord', () => {
+    const passees: Record<string, string> = {};
+    const posees: string[] = [];
+    for (let jour = 0; jour < 2 * ATTEIGNABLES_AVANT.length; jour++) {
+      const item = questionAPoser({}, passees)!;
+      posees.push(item.id);
+      passees[item.id] = new Date(Date.UTC(2026, 0, 1 + jour)).toISOString();
+    }
+    const premierTour = posees.slice(0, ATTEIGNABLES_AVANT.length);
+    expect([...premierTour].sort()).toEqual([...ATTEIGNABLES_AVANT].sort());
+    expect(posees.slice(ATTEIGNABLES_AVANT.length)).toEqual(premierTour);
+  });
+
+  it('Aujourd\'hui est le seul écran de l\'app qui monte la question', () => {
+    const sources = import.meta.glob<string>('../**/*.tsx', { query: '?raw', import: 'default', eager: true });
+    const montent = Object.entries(sources).filter(([f, s]) => !f.includes('.test.') && s.includes('<QuestionRepartie'));
+    expect(montent.map(([f]) => f)).toEqual(['./Aujourdhui.tsx']);
   });
 });
 

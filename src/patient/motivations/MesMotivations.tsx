@@ -3,7 +3,6 @@ import { ChevronLeft, Plus } from 'lucide-react';
 import { MOTIVATION_SEED } from '../../features/tabac/motivation/data';
 import { surChangementDonnees } from '../lib/storage';
 import envieStyles from '../envie/envie.module.css';
-import QuestionRepartie from '../questions/QuestionRepartie';
 import {
   cocher,
   decocher,
@@ -224,11 +223,6 @@ export default function MesMotivations({ onBack, libelleRetour = 'Mes outils' }:
           </section>
         );
       })}
-
-      {/* Questions sur la motivation, sous les échelles ; ne rend rien quand il n'y en a plus. */}
-      <div className={styles.question}>
-        <QuestionRepartie test="qmat" />
-      </div>
     </div>
   );
 }

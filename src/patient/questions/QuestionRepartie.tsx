@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { Item, TestId, Valeurs } from '../tests/banque';
+import type { Item, Valeurs } from '../tests/banque';
 import { prochaineQuestion } from '../tests/moteur';
 import { Question } from '../tests/Question';
 import type { EtatReponses } from '../tests/reponses';
@@ -16,9 +16,8 @@ import styles from './QuestionRepartie.module.css';
 export function questionAPoser(
   valeurs: Valeurs,
   questionsPassees: Readonly<Record<string, string>>,
-  test?: TestId,
 ): Item | null {
-  return prochaineQuestion(valeurs, questionsPassees, test);
+  return prochaineQuestion(valeurs, questionsPassees);
 }
 
 /**
@@ -38,8 +37,6 @@ export const ACCUSE_REPONDUE = "Merci, c'est noté.";
 export const ACCUSE_PASSEE = "D'accord, on y reviendra peut-être une autre fois.";
 
 interface Props {
-  /** Restreint la question à un seul test ; absent : tous tests confondus (Aujourd'hui). */
-  test?: TestId;
   /** La question se montre d'emblée, sous un titre simple (carte « Ensuite » d'Aujourd'hui, P22/S7). */
   depliee?: boolean;
   /** Répondue ou passée : les réponses à jour, et l'accusé à dire. */
@@ -49,17 +46,18 @@ interface Props {
 type Issue = 'repondue' | 'passee';
 
 /**
- * Pose UNE question issue des tests, là où elle tombe à propos. La question est demandée à
+ * Pose UNE question issue des tests, tous confondus, sur Aujourd'hui seulement (décision du
+ * 2026-12-22, « Écrans » point 6 : ailleurs, elle interrompait). La question est demandée à
  * `prochaineQuestion` (moteur) à l'arrivée sur l'écran puis figée : valider ou passer ne fait pas
- * surgir la suivante, qui attend la prochaine visite de l'écran.
+ * surgir la suivante, qui attend le lendemain (`questionFaiteLe`).
  *
  * Aucun test nommé, aucun score, aucune restitution ici (L1-se-comprendre.md §F) : `Question`
  * porte le texte et le mode de réponse d'origine, `useReponses` l'écriture.
  */
-export default function QuestionRepartie({ test, depliee = false, onFait }: Props) {
+export default function QuestionRepartie({ depliee = false, onFait }: Props) {
   const { etat, valeurs, enregistrerReponse, passerQuestion } = useReponses();
   // Figée à l'arrivée : un état initial paresseux, jamais recalculé.
-  const [item] = useState<Item | null>(() => questionAPoser(valeurs, etat.questionsPassees, test));
+  const [item] = useState<Item | null>(() => questionAPoser(valeurs, etat.questionsPassees));
   const [brouillon, setBrouillon] = useState<number | undefined>(undefined);
   const [issue, setIssue] = useState<Issue | null>(null);
   // Repliée à chaque affichage : état local, jamais persisté.

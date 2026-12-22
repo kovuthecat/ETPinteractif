@@ -14,7 +14,8 @@ import { controlerTextes } from '../../content/tabac/controleTextes';
 import { CLE_OBJECTIF } from '../objectif/objectif';
 import CarteMesRaisons from './CarteMesRaisons';
 import { DOMAINES, DOMAINE_AUTRE_CHOSE } from './domaines';
-import { A_REGLER } from './MesMotivations';
+import { TITRE_QUESTION } from '../questions/QuestionRepartie';
+import MesMotivations, { A_REGLER } from './MesMotivations';
 import { CLE_MOTIVATIONS, MOTIVATIONS_VIDES, lireMotivations, type Motivations } from './motivations';
 import ParcoursMotivations, {
   etapeDEntree,
@@ -139,6 +140,15 @@ function chercher(n: unknown, nom: string): unknown {
   if (typeof props[nom] === 'function') return props[nom];
   return chercher(props.children, nom);
 }
+
+describe('« Mes motivations » ne pose plus la question de profil (P22/S7 : Aujourd\'hui seulement)', () => {
+  it('ni les deux échelles, ni le parcours guidé, sans aucune réponse enregistrée', () => {
+    const echelles = texte(renderToStaticMarkup(createElement(MesMotivations, { onBack: rien })));
+    expect(echelles).toContain(A_REGLER);
+    expect(echelles).not.toContain(TITRE_QUESTION);
+    expect(texte(rendre())).not.toContain(TITRE_QUESTION);
+  });
+});
 
 const TROIS: Motivations = {
   ...MOTIVATIONS_VIDES,

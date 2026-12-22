@@ -14,7 +14,6 @@ import { IllustrationPatient } from '../illustrations';
 import { lireMotivations } from '../motivations/motivations';
 import type { ListeComprendre } from '../navigation';
 import { useObjectif } from '../objectif/useObjectif';
-import QuestionRepartie from '../questions/QuestionRepartie';
 import { useReponses } from '../tests/useReponses';
 import EtapesSubstitut from './EtapesSubstitut.tsx';
 import { LIGNE_FORME_RAPIDE } from './formeRapide';
@@ -338,10 +337,6 @@ export default function PatientSubstituts({
       {/* Les dossiers, en tuiles sous les trois entrées (L4, « Forme arrêtée » §6) ; une tuile ouvre
           directement le dossier, sans écran de liste. Registre vide : rien. */}
       {onOpenDossier && <ListeDossiers onOuvrir={onOpenDossier} />}
-      {/* Questions sur la dépendance, au sommaire seulement ; ne rend rien quand il n'y en a plus. */}
-      <div className={styles.question}>
-        <QuestionRepartie test="cds" />
-      </div>
     </div>
   );
 }

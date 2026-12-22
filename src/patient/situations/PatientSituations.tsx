@@ -39,7 +39,6 @@ import { lireMotivations } from '../motivations/motivations';
 import { reperesTirelire } from '../objectif/objectif';
 import { cigarettesParJourAvant } from '../objectif/regles';
 import { useObjectif } from '../objectif/useObjectif';
-import QuestionRepartie from '../questions/QuestionRepartie';
 import { observations, outilsMisEnAvant } from '../tests/moteur';
 import { useReponses } from '../tests/useReponses';
 import Jouer from '../jouer/Jouer';
@@ -1343,11 +1342,6 @@ export default function PatientSituations({
 
       {/* Les sept phrases (P16/S5, T2 ; planche 4). */}
       <ListePhrases onOuvrir={ouvrirPhrase} />
-
-      {/* Questions sur les raisons de fumer, à la racine seulement ; ne rend rien quand il n'y en a plus. */}
-      <div className={styles.question}>
-        <QuestionRepartie test="horn" />
-      </div>
 
       {/* En bas, repliée (P18/S3, planche 8) : tous les outils, rangés en deux temps. */}
       <TousLesOutils ouvert={tousOuverts} onBasculer={() => setTousOuverts(!tousOuverts)} onOuvrir={ouvrirOutil} />

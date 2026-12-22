@@ -26,6 +26,7 @@ import Tirelire, { type ValeursDepartTirelire } from '../../features/tabac/boite
 import type { OutilStore } from '../../features/tabac/boite-a-outils/outils-interactifs/types';
 import { J_AI_TERMINE } from '../envie/textes';
 import { itemsDuTest } from '../tests/banque';
+import { TITRE_QUESTION } from '../questions/QuestionRepartie';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
 import { LIBELLES_PATIENT, SANS_NUANCE, nuances } from './libellesPatient';
@@ -1256,7 +1257,8 @@ describe('les sept phrases à la racine (P16/S5, T2)', () => {
     expect(ouvertes).toEqual(PHRASES.map((p) => p.id));
   });
 
-  it('la racine : « Mes motivations », « Mes favoris » et la question gardent leur place relative', () => {
+  it('la racine : « Mes motivations » et « Mes favoris » gardent leur place relative ; aucune question de profil (P22/S7)', () => {
+    expect(t).not.toContain(TITRE_QUESTION);
     expect(t.indexOf('Mes raisons de changer')).toBeLessThan(t.indexOf(TITRE_RACINE_OUTILS));
     expect(t.indexOf(TITRE_RACINE_OUTILS)).toBeLessThan(t.indexOf(PHRASES[0].phrase));
   });
@@ -1443,13 +1445,13 @@ describe('la racine de Mes outils (planche 7-A)', () => {
     localStorage.setItem(CLE_REPONSES, JSON.stringify({ [item.id]: { valeur: 1, date: '2026-12-09T10:00:00.000Z' } }));
   }
 
-  it('en mode envie (P16/S7), la racine se simplifie : ni « Pour vous », ni « Mes motivations », ni question', () => {
+  it('en mode envie (P16/S7), la racine se simplifie : ni « Pour vous », ni « Mes motivations », ni question de profil', () => {
     avecReponseHorn();
     const html = ecran({ envie: true });
     expect(texte(html)).not.toContain('Pour vous');
     expect(html).not.toContain('pourVousLigne');
     expect(texte(html)).not.toContain('Mes raisons de changer');
-    expect(html).not.toMatch(classe('question'));
+    expect(texte(html)).not.toContain(TITRE_QUESTION);
     expect(texte(html)).toContain(TITRE_RACINE_OUTILS);
   });
 
@@ -2174,7 +2176,7 @@ describe('Racine de Mes outils : « Si j\'ai un écart » et « Tous les outils 
     expect(texte(h)).toContain(OUTILS.find((o) => o.id === OUTIL_ECART)!.titre);
   });
 
-  it('« Tous les outils » : en bas de la racine, replié à l\'arrivée (`aria-expanded="false"`), après la question', () => {
+  it('« Tous les outils » : en bas de la racine, replié à l\'arrivée (`aria-expanded="false"`), après les phrases', () => {
     const h = racine();
     expect(h).toMatch(/<button type="button" class="_tousBtn_[0-9a-f]+" aria-expanded="false" aria-controls="tous-les-outils">Tous les outils<svg/);
     expect(h).not.toContain('id="tous-les-outils"');

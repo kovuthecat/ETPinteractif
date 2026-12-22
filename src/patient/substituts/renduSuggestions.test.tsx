@@ -15,6 +15,7 @@ import { CLE_DOSSIERS } from '../dossiers/etat';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, changerObjectif } from '../objectif/objectif';
 import sourceProfil from '../profil/MonProfil.tsx?raw';
+import { TITRE_QUESTION } from '../questions/QuestionRepartie';
 import { CLE_REPONSES } from '../tests/reponses';
 import PatientSubstituts, { TITRE_POUR_VOUS } from './PatientSubstituts';
 import { LIGNE_FORME_RAPIDE } from './formeRapide';
@@ -211,6 +212,14 @@ describe('aucune phrase d\'explication sur les trois écrans touchés (L4-appren
       'Recommandé pour vous',
     ]) {
       expect(fautive).toMatch(INTERDITES);
+    }
+  });
+});
+
+describe('Comprendre ne pose plus la question de profil (P22/S7 : Aujourd\'hui seulement)', () => {
+  it('ni le sommaire, ni ses listes, sans aucune réponse enregistrée', () => {
+    for (const props of [{}, { liste: 'substituts' as const }, { liste: 'protocole' as const }, { liste: 'fiches' as const }]) {
+      expect(texte(sommaire(props)), JSON.stringify(props)).not.toContain(TITRE_QUESTION);
     }
   });
 });
