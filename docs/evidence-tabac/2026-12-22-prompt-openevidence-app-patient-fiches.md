@@ -1,6 +1,9 @@
 # Prompts OpenEvidence — app patient sevrage, cinq fiches neuves
 
-> **Non posés.** Écrits le 2026-12-22 (plan P22, session S6). Aucune requête n'est accordée : l'accord
+> **Requête C lancée le 2026-12-22, sans résultat utilisable** : la page capturée répond à une tout
+> autre question (coachs virtuels d'exercice physique). Fichier non gardé ici ; conversation
+> `77c87575-eed6-45a2-a46d-734a435347c3`. Requêtes A et B : non posées.
+> Écrits le 2026-12-22 (plan P22, session S6). L'accord
 > de Thibault est demandé avant tout appel (`docs/OUTIL-INTERFACE-OE.md`). Aucun rapport n'existe donc
 > pour ces questions.
 > Ils servent les cinq fiches de `docs/patient/fiches-a-relire-2026-12.md`. Chaque question comble une

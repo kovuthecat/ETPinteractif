@@ -1,10 +1,11 @@
 # Cinq fiches neuves à relire (app patient, décembre 2026)
 
-> **Texte proposé — en attente de la relecture de Thibault (G1)**
+> **Relu et validé par Thibault le 2026-12-22 (G1).** Le texte qui fait foi est la section « Texte
+> validé, à coder » ; les propositions d'origine restent au-dessus pour leurs sources.
 >
 > Rédigé le 2026-12-22 (plan P22, session S6 ; décision
 > `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes », point 19). Rien n'est
-> écrit dans `src/` : aucune de ces fiches n'est dans l'app, et aucune n'y entre avant ta réponse.
+> écrit dans `src/` : aucune de ces fiches n'est encore dans l'app.
 >
 > Chaque phrase porte sa source entre crochets (fichier, section, ligne), ou la mention
 > **[sans source dans le dépôt]**. Une phrase sans source n'est pas retirée : c'est à toi de trancher.
@@ -254,17 +255,109 @@
 je retirerais d'abord : fiche 1, phrase 3 ; fiche 2, phrase 6 ; fiche 3, phrases 1 et 6 ; fiche 4,
 phrases 2 et 7 ; fiche 5, la partie cannabis (arbitrage 6).
 
-## Ce que tu rends à cet arrêt
+## Décisions rendues par Thibault (relecture G1, ouverte le 2026-12-22)
 
-1. Pour chaque fiche, le titre et chaque phrase : gardée, corrigée ou retirée.
-2. Pour chacune des dix phrases sans source : gardée sur ton avis, retirée, ou en attente de preuve.
-3. Une réponse aux huit arbitrages.
+- **Fiche 1** : phrases 1, 2, 4, 5 et 6 gardées ; phrase 3 retirée. La phrase 5 a désormais sa
+  source pour l'achat sans ordonnance : Tabac Info Service, question-réponse « médicament sans
+  ordonnance », page non datée, relevée le 2026-12-22
+  (https://www.tabac-info-service.fr/questions-reponses/04_questions-mises-en-ligne/medicament-sans-ordonnance).
+  Phrase 2 vérifiée à sa demande : 65 % sur ordonnance (ameli, 4 décembre 2025 ; service-public,
+  F21760, vérifiée le 1er octobre 2026). Prise en charge à 100 % (affection de longue durée,
+  Complémentaire santé solidaire, maternité) : non confirmée sur une page officielle, donc non écrite.
+- **Fiche 2** : décision de Thibault, « pas de limite de durée, on les arrête quand on est prêt »
+  (arbitrage 2 tranché). La phrase 3 devient : « Il n'y a pas de durée limite : on les arrête quand on
+  se sent prêt·e. » [FR §5, l. 182 : HAS 2014, « aussi longtemps que nécessaire »]. Écart connu : la
+  HAS limite le spray à 6 mois (note 6) et les notices donnent 6 ou 12 mois (RCP §7). Phrase
+  ajoutée à sa demande : « Pour le spray, voyez avec votre soignant. » Phrases 1, 2, 4 et 5 gardées,
+  phrase 6 retirée, arbitrage 3 (a) : proposés et non contredits.
+- **Fiche 3** : phrases 2 à 6 gardées (la 4 sur son avis, sans source dans le dépôt) ; phrases 1 et 7
+  retirées. Arbitrage 4 tranché (b) : la consigne de la HAS « ne pas fumer sous spray » n'est pas écrite.
+
+- **Fiche 4** : phrases 1 et 2 réunies : « Arrêter de fumer réduit les risques pour la grossesse, et
+  c'est utile à tout moment. » (« à tout moment » sur son avis, sans source dans le dépôt). Phrases 3 à
+  7 gardées, la 7 à sa demande. Arbitrage 1 (a), « possibles » sans ordre : proposé et non contredit.
+  Source à ajouter à la phrase 3 : Tabac Info Service, « Je choisis la vapoteuse », mise à jour du
+  16 février 2026 (`2026-12-13-sources-documentaires-comprendre-suite.md`, l. 42).
+  Phrase 5 complétée à sa demande : « La vapoteuse est déconseillée pendant la grossesse, mais elle
+  reste moins nocive que la cigarette. » Source de l'ajout : Tabac Info Service, en population générale
+  (« il semble que vapoter reste moins dangereux que fumer des cigarettes », même page que ci-dessus).
+  Rien de propre à la grossesse : le HCSP 2021 y note l'absence de données sur les risques (FR §8, l. 290).
+
+- **Fiche 5** : séparée en deux (arbitrage 6). « Alcool et envie de fumer » : phrases 1 à 4 gardées,
+  la 4 sur son avis en attendant sa source ; arbitrage 5 (a), « limiter, ou s'en passer ». Cannabis,
+  phrases 5 à 7 : en attente de sources, rien au code avant (arbitrage 7). Phrase 8 : en attente des
+  lignes d'écoute vérifiées. Requête C accordée le 2026-12-22 (arbitrage 8) ; A et B non posées.
+
+### Fiches alcool et cannabis après recherche — validées par Thibault le 2026-12-22
+
+Sources : `docs/evidence-tabac/2026-12-22-sources-officielles-alcool-cannabis.md` (**OFF**).
+La requête C d'OpenEvidence n'a rien donné d'utilisable.
+
+**« Alcool et envie de fumer »** : phrases 1 à 4 validées ; la 2 et la 3 ont aussi OFF §1, la 4 a le
+risque en OFF §2 (formulation plus prudente que la source). Ajout proposé :
+
+> 5. « Pour en parler, Alcool Info Service répond au 0 980 980 930. » [OFF §3]
+
+**« Cannabis et envie de fumer »** :
+
+> 1. « Un joint contient souvent du tabac : il entretient la dépendance à la nicotine. » [OFF §1]
+> 2. « Il peut relancer l'envie de cigarette et rendre l'arrêt plus difficile. » [OFF §1]
+> 3. « Quand on arrête le tabac, mieux vaut arrêter aussi le cannabis. » [OFF §1]
+> 4. « Si vous fumez les deux, dites-le au soignant qui vous suit : le tabac du joint compte aussi. » [OFF §1 pour le conseil d'en parler ; « compte aussi » validé sur son avis, sans source]
+> 5. « Pour en parler, Drogues Info Service répond au 0 800 23 13 13. » [OFF §3]
+
+## Texte validé, à coder (six fiches)
+
+**« Obtenir des substituts »**
+1. Un médecin, une sage-femme, un infirmier, un chirurgien-dentiste ou un masseur-kinésithérapeute peut prescrire des substituts nicotiniques.
+2. Avec cette ordonnance, l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux.
+3. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre.
+4. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement.
+5. Pour une question, Tabac Info Service répond au 39 89.
+
+**« Combien de temps garder les substituts »**
+1. Les substituts se gardent en général plusieurs mois, au moins trois.
+2. Les arrêter trop tôt expose à reprendre la cigarette.
+3. Il n'y a pas de durée limite : on les arrête quand on se sent prêt·e.
+4. Pour le spray, voyez avec votre soignant.
+5. Utiliser un substitut longtemps est bien moins dangereux que fumer.
+6. Pour les arrêter, il est conseillé de baisser peu à peu.
+
+**« Gommes, pastilles, spray : les bons gestes »**
+1. Gomme : mâchez-la lentement, gardez-la contre la joue, puis recommencez.
+2. Pastille : laissez-la fondre lentement, sans la croquer.
+3. Spray : visez l'intérieur de la joue, pas le fond de la gorge, sans inspirer.
+4. On ne mange pas et on ne boit pas pendant la prise.
+5. Un hoquet, une bouche irritée ou des brûlures d'estomac sont fréquents, souvent passagers et liés au geste.
+
+**« Enceinte ou allaitante : se faire aider »**
+1. Arrêter de fumer réduit les risques pour la grossesse, et c'est utile à tout moment.
+2. Les substituts nicotiniques sont possibles pendant la grossesse : c'est moins nocif que de continuer à fumer.
+3. Le choix et le réglage se font avec une sage-femme ou un médecin.
+4. La vapoteuse est déconseillée pendant la grossesse, mais elle reste moins nocive que la cigarette.
+5. Pendant l'allaitement, les substituts sont possibles aussi : demandez conseil avant.
+6. Si c'est difficile, dites-le : les soignants sont là pour aider, pas pour juger.
+
+**« Alcool et envie de fumer »**
+1. L'alcool donne souvent envie de fumer et fait baisser la garde.
+2. Les premières semaines, mieux vaut le limiter, ou s'en passer si c'est possible.
+3. En soirée, un verre sans alcool à la main et une phrase de refus déjà prête aident à tenir.
+4. Si vous buvez tous les jours, parlez-en à un médecin avant d'arrêter l'alcool d'un coup.
+5. Pour en parler, Alcool Info Service répond au 0 980 980 930.
+
+**« Cannabis et envie de fumer »**
+1. Un joint contient souvent du tabac : il entretient la dépendance à la nicotine.
+2. Il peut relancer l'envie de cigarette et rendre l'arrêt plus difficile.
+3. Quand on arrête le tabac, mieux vaut arrêter aussi le cannabis.
+4. Si vous fumez les deux, dites-le au soignant qui vous suit : le tabac du joint compte aussi.
+5. Pour en parler, Drogues Info Service répond au 0 800 23 13 13.
 
 ## Ce que le code devra savoir (plus tard)
 
 - Format : `src/patient/compagnon/fiches.ts` (`corps` d'un seul paragraphe, deux renvois au plus).
   Chaque fiche demandera aussi son entrée dans `src/patient/sources/sources.ts`.
-- Les cinq titres et les 34 phrases ont été passés par `controlerTexte`
+- Les phrases modifiées ou ajoutées à la relecture (fiches 2, 4, alcool, cannabis) restent à passer par
+  `controlerTexte`. Les cinq titres et les 34 phrases d'origine ont été passés par `controlerTexte`
   (`src/content/tabac/controleTextes.ts`) avec un script hors dépôt : aucune infraction.
 - Le mot « enceinte » est refusé par `controleDossiers.ts`, qui ne contrôle que les dossiers. Les
   fiches ne passent que par `controlerTexte` : la fiche 4 peut donc entrer telle quelle.
