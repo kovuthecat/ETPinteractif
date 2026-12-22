@@ -4,6 +4,19 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S1 — La présentation en trois écrans (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : première ouverture, puis « Je prépare un arrêt ».
+
+- [ ] **La bienvenue** porte l'accueil et la vie privée : est-ce trop de texte pour un premier écran ?
+- [ ] **Clinique — le 15 et le 112** : ils étaient dans la même phrase que le 3114, ils sortent avec elle de l'écran « Où trouver de l'aide » (ils restent sur Mon parcours). Voulu, ou garder « En cas de danger immédiat : le 15 ou le 112. » ?
+- [ ] **« Ces numéros restent dans Mon parcours, « À propos ». »** suit désormais un seul numéro (39 89), et les numéros sont sur Mon parcours même, « À propos » étant derrière la roue : à reformuler ?
+
+Choix pris sans toi :
+
+- [ ] **« Où en êtes-vous ? » reste en dernier**, après l'aide, et non en deuxième comme sur la maquette (planche 4) : choisir ou « Plus tard » termine la présentation, l'écran d'aide aurait été sauté.
+- [ ] **Le logo de la bienvenue passe de 120 à 64 px de haut**, pour que l'écran tienne sans défiler. Trop petit ?
+
 ## P21 — Noter une pensée-piège sur le moment, l'échelle d'envie relibellée (2026-12-20)
 
 À juger **au téléphone, à 360 × 640**, sur des écrans que tu as choisis sur maquette (`design/maquettes/pensee-sur-le-moment.html`) : ici ne sont gardés que des jugements d'aspect, de ton et de place. Les textes sont validés en G1 (`docs/patient/pensees-pieges.md` § « Noter une pensée sur le moment »). Décision : `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`. Ce bloc remplace aussi les trois lignes des blocs « P16 » qui demandaient de juger l'ancien libellé « Votre envie, là ? (si vous voulez) ».
