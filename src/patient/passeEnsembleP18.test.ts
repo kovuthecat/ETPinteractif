@@ -37,7 +37,7 @@ import { enregistrerGestes } from './envie/parcours';
 import { choisirExercice } from './outils/exerciceEnvie';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
 import type { SaisieObjectif } from './objectif/objectif';
-import { REPONSES } from './objectif/textes';
+import { REPONSES, TITRE_CARTE } from './objectif/textes';
 import { ECRANS_PRESENTATION, NOMBRE_ECRANS_PREMIERE, TITRE_BIENVENUE } from './ouverture/textes';
 import Presentation, { terminerPlusTard, terminerSurChoix } from './ouverture/Presentation';
 import PatientApp from './PatientApp';
@@ -353,13 +353,20 @@ describe.each<[string, Objectif]>([
     // 1. Appareil neuf : la présentation, plein écran, ses écrans l'un après l'autre.
     simulerStockage();
     expect(lu(rendreApp(null))).toContain(TITRE_BIENVENUE);
+    // Trois écrans (P22/S1) : bienvenue, aide (sans le 3114, décision du 2026-12-22), l'objectif.
+    expect(NOMBRE_ECRANS_PREMIERE).toBe(3);
+    const titres: string[] = [];
     for (let ecran = 0; ecran < NOMBRE_ECRANS_PREMIERE; ecran++) {
       const html = renderToStaticMarkup(
         createElement(Presentation, { mode: 'premiere', ecran, onAller: () => {}, onPrecedent: () => {}, onTerminer: () => {} }),
       );
+      titres.push(lu(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]));
       expect(anciensMotsDans(lu(html)), `écran ${ecran + 1}`).toEqual([]);
+      expect(html, `écran ${ecran + 1}`).not.toContain('3114');
       expect(html).not.toContain('lucide-arrow-left');
     }
+    // L'écran d'aide est bien dans la boucle : le contrôle du 3114 ne passe pas à vide.
+    expect(titres).toEqual([TITRE_BIENVENUE, "Où trouver de l'aide", TITRE_CARTE]);
     // La dernière question : les quatre réponses, celle qu'on choisit en premier.
     const question = lu(
       renderToStaticMarkup(

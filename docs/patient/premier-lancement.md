@@ -140,10 +140,14 @@ main (§F) — le test `controleTextes.ts` ne lit pas ce doc.
 
 ## A. La présentation (R1)
 
-Ce que la décision demande (fiche S6, §A) : ce qu'est l'app et ce qu'elle n'est pas ; les quatre
-espaces, une phrase chacun ; « rien ne quitte votre téléphone » ; où trouver de l'aide. **Longueur
-retenue : cinq écrans** (planche 1 de S4, variante B, choix du 2026-12-13), suivis de l'écran « Où en
-êtes-vous ? » (planche 2, A). La version en trois écrans est retirée.
+**Trois écrans depuis le 2026-12-22** (décision `docs/decisions/2026-12-22-app-patient-corrections-audit.md`,
+« Écrans » point 4 et « Textes » points 9, 14 et 16) : la bienvenue, avec la vie privée ; « Où trouver
+de l'aide » ; puis « Où en êtes-vous ? ». Ce §A fait foi : « En trois lignes », « En attente » et
+§G.1 décrivent la forme précédente (cinq écrans puis la question), qu'il remplace.
+
+La demande d'origine (fiche S6, §A) : ce qu'est l'app et ce qu'elle n'est pas ; les quatre espaces,
+une phrase chacun ; « rien ne quitte votre téléphone » ; où trouver de l'aide. Depuis le 2026-12-22,
+les écrans ne présentent plus les espaces ni les gestes.
 
 ### Ce que disent les sources
 
@@ -175,62 +179,49 @@ retenue : cinq écrans** (planche 1 de S4, variante B, choix du 2026-12-13), sui
 | Repère | Phrase validée | Source |
 | --- | --- | --- |
 | P1 | « Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme. » | `A_PROPOS`, phrase 1 (fond) ; OE §4 À dire (« à votre rythme ») |
-| P2 | « Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé. » | OE §4 (ce qu'elle n'est pas) ; `A_PROPOS`, phrase 1 — tranché n° 1 (a) |
-| P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — tranché n° 1 (a), réduite par la remarque nocebo |
-| E2 | **Comprendre** — « Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe. » | sans source (description de l'app) |
-| E4 | **Mon parcours** — « Votre objectif, votre carnet, et le chemin déjà fait. » | sans source (description de l'app) — *« carnet de suivi » → « carnet » le 2026-12-18 (P18/S8) : le carnet ne porte qu'un nom, « Mon carnet »* |
+| P2 | « Elle ne fixe pas la dose : elle vous aide à l'ajuster, avec votre soignant. Elle ne remplace pas un professionnel de santé. » | décision du 2026-12-22, point 9 (G1) — « la » et non « votre » : le contrôle des textes interdit « votre dose ». Écart avec le §0 (« avec votre soignant »), voulu par cette décision |
 | D-a | « Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé. » | `A_PROPOS`, phrase 3 (fond) ; invariant n° 1 de `CLAUDE.md` |
 | D-b | « Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ». » | sans source (écran « Mes données », bloc « Tout effacer », `src/patient/espaces/MesDonnees.tsx`, derrière la roue de Mon parcours) — *récrite le 2026-12-18* (décision P18, point 1) |
-| H1 | « Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112. » **à revalider** | texte de `lignesAide` (numéros vérifiés, relevé du 2026-12-11 ; OE §4 [5]), un mot changé par la remarque de la planche 1 (« remplacer « idées de mort » par « idées noires » », Thibault, 2026-12-13) ; partout dans l'app depuis le 2026-12-18 (En attente, n° 3, tranché) — point clinique : même endroit |
+| P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — tranché n° 1 (a), réduite par la remarque nocebo |
+| M | « Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s'ils vous conviennent. » | décision du 2026-12-22, point 14 (G1) ; aucun nom de molécule ni de marque |
 | H2 | « Pour parler de votre tabac : Tabac Info Service, 39 89. » | **texte existant, recopié** de `lignesAide` |
 | H3 | « Ces numéros restent dans Mon parcours, « À propos ». » | sans source (`NUMEROS_A_PROPOS`, `aPropos.ts`) |
 
-Les numéros de H1 et H2 sont des liens d'appel, comme dans « À propos » ; ils se recomposent si un
-numéro cesse d'être vérifié (`lignesAide`). E1 (Aujourd'hui) et E3 (Mes outils), écrits pour la
-version courte, sont retirés avec elle : l'écran 2 montre ces deux espaces par les gestes eux-mêmes.
-H0 (« Besoin d'aide ? ») l'est aussi : l'écran 5 a son titre.
+Le numéro de H2 est un lien d'appel, comme dans « À propos » ; il se recompose s'il cesse d'être
+vérifié (`lignesAide`).
 
-### Les cinq écrans (planche 1, variante B), puis l'écran 6
+**Retirées de la présentation le 2026-12-22** : H1, la ligne du 3114 (« Si vous avez des idées
+noires… », qui portait aussi le 15 et le 112), sortie par la décision, point 16 ; elle reste telle
+quelle dans « À propos » et après « Très mal » (`lignesAide`). E2 (Comprendre) et E4 (Mon parcours),
+et les deux gestes de l'ancien écran 2, partent avec leurs écrans.
 
-**Écran 1 sur 6 — « Bienvenue »**
+### Les trois écrans (maquette `design/maquettes/audit-2026-12.html`, planche 4, A)
+
+**Écran 1 sur 3 — « Bienvenue »**
 - *Titre changé le 2026-12-14* (choix de Thibault, planche « logo et nom » en version 4) : « Bienvenue »
   remplace « Bienvenue dans Sans filtre » ; l'app s'appelle désormais « En chemin »
   (`docs/decisions/2026-12-14-app-patient-regarder-logo-nom.md`).
-- P1, P2.
-- *Illustration* : celle de la maquette (`p-app`), dans le style des illustrations retenu sur la
+- P1, P2, D-a, D-b.
+- *Illustration* : celle de la maquette de S4 (`p-app`), dans le style des illustrations retenu sur la
   maquette de S5 (aplats doux).
+- Bouton : « Suivant ».
 
-**Écran 2 sur 6 — « Quand l'envie arrive »**
-- Les deux gestes dessinés : « Envie » (la case centrale de la barre du bas, `LIBELLE_ENVIE`), « Noter
-  une cigarette ».
-- « Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe. »
-  [sans source — description de l'app : `ouvrirEnvie`, `src/patient/navigation.ts` ; *récrite le
-  2026-12-18*, décision P18, point 1 : l'ancienne phrase décrivait « J'ai une envie de fumer » sur
-  Aujourd'hui, qui ouvrait Mes outils — le geste a rejoint la barre du bas en P16]
-- « « Noter une cigarette » la garde dans votre carnet, sans commentaire. » [sans source —
-  description de l'app]
-
-**Écran 3 sur 6 — « Comprendre, et suivre son chemin »**
-- E2 (sous « Comprendre »), E4 (sous « Mon parcours »).
-
-**Écran 4 sur 6 — « Rien ne quitte votre téléphone »**
-- D-a, D-b.
-
-**Écran 5 sur 6 — « Où trouver de l'aide »**
-- P3 ; puis H1, H2, H3.
-- Bouton : « Suivant » (l'écran « Où en êtes-vous ? » suit, ci-dessous).
+**Écran 2 sur 3 — « Où trouver de l'aide »**
+- P3, M ; puis H2, H3.
+- *Illustration* : `p-aide`.
+- Boutons : « Précédent », « Suivant ».
 
 *Note* : P3 est sur l'écran de l'aide : la limite de l'app y est dite juste avant les aides qui
-marchent. L'arbitrage n° 2 (P3 à l'écran 1) visait la version courte, retirée : il est sans objet
-(§D).
+marchent.
 
-### Le dernier écran : « Où en êtes-vous ? » (planche 2, variante A)
+### Le dernier écran : « Où en êtes-vous ? » (planche 2 de S4, variante A)
 
-Un écran de plus, en dernier (**6 sur 6**) : la carte de l'objectif, **avec ses textes actuels,
+Un écran de plus, en dernier (**3 sur 3**) : la carte de l'objectif, **avec ses textes actuels,
 inchangés** (`TITRE_CARTE`, `SOUS_TITRE_CARTE`, `REPONSES`, `PLUS_TARD`,
 `src/patient/objectif/textes.ts`) — aucun mot neuf. « Plus tard » y est la sortie de la
 présentation ; un choix d'objectif ouvre sur place sa question de suite (la date, le chiffre du
-moment), comme la carte d'aujourd'hui (planche 2, A).
+moment), comme la carte d'aujourd'hui (planche 2, A). Il reste après l'aide : « Plus tard » ou un
+choix termine la présentation, placé avant, il ferait sauter l'écran d'aide.
 
 *Depuis le 2026-12-18* (P18/S1, décision du jour, point 1) : **quatre** réponses, « Je n'y suis pas
 encore » / « Je me pose des questions sur mon tabac, sans avoir décidé. » **en premier** — elle n'a
@@ -241,9 +232,9 @@ jours : §B4) ; « Plus tard » devient un lien discret, ici comme sur la carte 
 
 - « Précédent », « Suivant » : les mots des dossiers de Comprendre.
 - Revoir la présentation depuis « À propos » (planche 1, sous-question, « oui ») : lien « Revoir la
-  présentation » en bas d'« À propos » ; en haut de la présentation rouverte, « Fermer ». Son
-  dernier bouton : En attente, n° 2.
-- Compteur d'écran : « 1 sur 6 » (forme de la maquette ; rouverte : En attente, n° 2).
+  présentation » en bas d'« À propos » ; en haut de la présentation rouverte, « Fermer ». Rouverte,
+  elle a deux écrans (sans la question), « Fermer » aussi en bas du second.
+- Compteur d'écran : « 1 sur 3 » (forme de la maquette ; rouverte : « 1 sur 2 »).
 
 ### Ce qui ne s'affiche pas
 

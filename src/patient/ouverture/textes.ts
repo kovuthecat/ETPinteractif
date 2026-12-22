@@ -1,13 +1,13 @@
 /**
  * Textes de la présentation de l'app (P12/S14/T1) — autorité : `docs/patient/premier-lancement.md`,
- * §A (phrases validées en gate G1 le 2026-12-13, recopiées mot pour mot) et §G.1 (forme arrêtée).
+ * §A (phrases validées en gate G1 le 2026-12-13, puis le 2026-12-22, recopiées mot pour mot).
  * Aucun mot n'est écrit ici qui ne soit dans le doc ; le test `rendu.test.tsx` vérifie chaque phrase
  * contre le doc lui-même et contre `controleTextes.ts`.
  *
- * L'écran 6 (« Où en êtes-vous ? ») n'a pas de texte à lui : c'est la carte de l'objectif, avec ses
- * textes actuels (`src/patient/objectif/textes.ts`).
+ * Trois écrans à la première ouverture (P22/S1, décision du 2026-12-22) : bienvenue et vie privée,
+ * aide, puis « Où en êtes-vous ? ». Ce dernier n'a pas de texte à lui : c'est la carte de l'objectif,
+ * avec ses textes actuels (`src/patient/objectif/textes.ts`).
  */
-import { LIBELLE_ENVIE } from '../espaces/BarreOnglets';
 import { lignesAide, NUMEROS_AIDE, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 
 // Le nom en tête de chaque écran (§G.1) est `NOM_APP` (`../identite`), écrit à ce seul endroit.
@@ -23,7 +23,7 @@ export const FERMER = 'Fermer';
 /** Lien en bas d'« À propos » (§A, sous-question de la planche 1, « oui »). */
 export const REVOIR_LA_PRESENTATION = 'Revoir la présentation';
 
-/** « 2 sur 6 » (forme de la maquette ; rouverte, la présentation compte cinq écrans). */
+/** « 2 sur 3 » (forme de la maquette ; rouverte, la présentation compte deux écrans). */
 export function compteurPresentation(numero: number, sur: number): string {
   return `${numero} sur ${sur}`;
 }
@@ -32,75 +32,43 @@ export function compteurPresentation(numero: number, sur: number): string {
 
 export const P1 =
   'Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme.';
-export const P2 = 'Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé.';
+export const P2 =
+  "Elle ne fixe pas la dose : elle vous aide à l'ajuster, avec votre soignant. Elle ne remplace pas un professionnel de santé.";
 export const P3 =
   "Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel.";
-export const E2_NOM = 'Comprendre';
-export const E2 = 'Les substituts, des fiches et de courts dossiers pour comprendre ce qui se passe.';
-export const E4_NOM = 'Mon parcours';
-export const E4 = 'Votre objectif, votre carnet, et le chemin déjà fait.';
+export const MEDICAMENTS =
+  "Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s'ils vous conviennent.";
 export const D_A = "Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé.";
 // P18 (décision du 2026-12-18, point 1) : l'effacement est derrière la roue de Mon parcours, l'écran le dit.
 export const D_B = 'Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».';
 export const H3 = 'Ces numéros restent dans Mon parcours, « À propos ».';
 
 /**
- * Écran 2 : les deux gestes dessinés, puis leurs deux phrases (§A, écran 2). Depuis P16, l'envie se
- * dit par « Envie », au centre de la barre du bas (`LIBELLE_ENVIE`, `BarreOnglets.tsx`) ; P18 récrit
- * la phrase en conséquence (décision du 2026-12-18, point 1).
+ * Les lignes d'aide de la présentation (`lignesAide`, numéros vérifiés, liens d'appel) : la seule
+ * ligne de Tabac Info Service. La ligne du 3114 (avec le 15 et le 112, qu'elle porte) ne s'y montre
+ * pas (décision du 2026-12-22) ; elle reste dans « À propos » et après « Très mal », que
+ * `lignesAide` sert sans changement. Un numéro qui cesse d'être vérifié disparaît.
  */
-export const GESTE_ENVIE = LIBELLE_ENVIE;
-export const GESTE_NOTER = 'Noter une cigarette';
-export const ECRAN2_ENVIE =
-  "Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe.";
-export const ECRAN2_NOTER = '« Noter une cigarette » la garde dans votre carnet, sans commentaire.';
-
-/**
- * H1 et H2 : les lignes d'aide de l'app (`lignesAide`, numéros vérifiés, liens d'appel). Depuis P18,
- * « Si vous avez des idées noires » partout (présentation, point du jour, À propos) : une seule
- * phrase, celle de `lignesAide` (En attente n° 3 du doc, tranché par la décision du 2026-12-18). Un
- * numéro qui cesse d'être vérifié disparaît, et la phrase se recompose.
- */
-export const H1_DEBUT = 'Si vous avez des idées noires : appelez le ';
-
 export function lignesAidePresentation(numeros: Parameters<typeof lignesAide>[0] = NUMEROS_AIDE): SegmentAide[][] {
-  return lignesAide(numeros);
+  return lignesAide(numeros).filter((ligne) => ligne.includes(numeros.tabacInfoService));
 }
 
-// --- Les cinq écrans (§A, « Les cinq écrans ») -----------------------------------------------------
+// --- Les écrans (§A) -------------------------------------------------------------------------------
 
-export type IllustrationPresentation = 'p-app' | 'p-espaces' | 'p-tel' | 'p-aide';
+export type IllustrationPresentation = 'p-app' | 'p-aide';
 
 export type EcranPresentation =
   | { id: 'bienvenue'; titre: string; illustration: IllustrationPresentation; texte: readonly string[] }
-  | { id: 'gestes'; titre: string; texte: readonly string[] }
-  | {
-      id: 'espaces';
-      titre: string;
-      illustration: IllustrationPresentation;
-      espaces: readonly { nom: string; texte: string }[];
-    }
-  | { id: 'donnees'; titre: string; illustration: IllustrationPresentation; texte: readonly string[] }
   | { id: 'aide'; titre: string; illustration: IllustrationPresentation; texte: readonly string[]; apres: string };
 
 export const ECRANS_PRESENTATION: readonly EcranPresentation[] = [
-  { id: 'bienvenue', titre: TITRE_BIENVENUE, illustration: 'p-app', texte: [P1, P2] },
-  { id: 'gestes', titre: "Quand l'envie arrive", texte: [ECRAN2_ENVIE, ECRAN2_NOTER] },
-  {
-    id: 'espaces',
-    titre: 'Comprendre, et suivre son chemin',
-    illustration: 'p-espaces',
-    espaces: [
-      { nom: E2_NOM, texte: E2 },
-      { nom: E4_NOM, texte: E4 },
-    ],
-  },
-  { id: 'donnees', titre: 'Rien ne quitte votre téléphone', illustration: 'p-tel', texte: [D_A, D_B] },
-  // P3, puis H1 et H2 (les lignes d'aide, rendues avec leurs liens d'appel), puis H3.
-  { id: 'aide', titre: "Où trouver de l'aide", illustration: 'p-aide', texte: [P3], apres: H3 },
+  // L'accueil et la vie privée sur le même écran.
+  { id: 'bienvenue', titre: TITRE_BIENVENUE, illustration: 'p-app', texte: [P1, P2, D_A, D_B] },
+  // P3 et les médicaments, puis H2 (la ligne d'aide, rendue avec son lien d'appel), puis H3.
+  { id: 'aide', titre: "Où trouver de l'aide", illustration: 'p-aide', texte: [P3, MEDICAMENTS], apres: H3 },
 ];
 
-/** Six écrans à la première ouverture : les cinq ci-dessus, puis « Où en êtes-vous ? » (§A, §G.1). */
+/** Trois écrans à la première ouverture : les deux ci-dessus, puis « Où en êtes-vous ? » (§A). */
 export const NOMBRE_ECRANS_PREMIERE = ECRANS_PRESENTATION.length + 1;
-/** Rouverte depuis « À propos » : les cinq écrans, sans l'écran de l'objectif (En attente n° 2, (2-i)). */
+/** Rouverte depuis « À propos » : les deux écrans, sans l'écran de l'objectif (En attente n° 2, (2-i)). */
 export const NOMBRE_ECRANS_REVUE = ECRANS_PRESENTATION.length;

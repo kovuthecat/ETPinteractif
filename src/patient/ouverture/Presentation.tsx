@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { Cigarette, Compass } from 'lucide-react';
 import { NOM_APP } from '../identite';
 import ImagePatient from '../images/ImagePatient';
 import ChoixObjectif from '../objectif/ChoixObjectif';
@@ -12,8 +11,6 @@ import {
   compteurPresentation,
   ECRANS_PRESENTATION,
   FERMER,
-  GESTE_ENVIE,
-  GESTE_NOTER,
   lignesAidePresentation,
   NOMBRE_ECRANS_PREMIERE,
   NOMBRE_ECRANS_REVUE,
@@ -28,7 +25,7 @@ import styles from './ouverture.module.css';
 export type FinPresentation = { objectif: Objectif; de: Objectif | null } | 'plus-tard';
 
 /**
- * Fin sur un choix d'objectif (écran 6) : l'objectif s'écrit comme partout ailleurs
+ * Fin sur un choix d'objectif (dernier écran) : l'objectif s'écrit comme partout ailleurs
  * (`choisirObjectif`), puis la marque « présentation vue » — à la fin, jamais à l'ouverture : une
  * présentation interrompue reprend au lancement suivant. Une écriture refusée n'est pas dite.
  */
@@ -38,7 +35,7 @@ export function terminerSurChoix(objectif: Objectif, saisie: SaisieObjectif, de:
   return { objectif, de };
 }
 
-/** Fin sur « Plus tard » (écran 6) : la question revient le lendemain, comme sur la carte d'aujourd'hui. */
+/** Fin sur « Plus tard » (dernier écran) : la question revient le lendemain, comme sur la carte d'aujourd'hui. */
 export function terminerPlusTard(): FinPresentation {
   passerCarteObjectif();
   marquerPresentationVue();
@@ -47,37 +44,30 @@ export function terminerPlusTard(): FinPresentation {
 
 /**
  * Illustrations de la présentation, décoratives. `p-app` reprend le logo de l'app
- * (`public/patient/icons/icone.svg`, sans son fond) ; les trois bandeaux sont des images validées
+ * (`public/patient/icons/icone.svg`, sans son fond) ; `p-aide` est une image validée
  * (`public/patient/illustrations/ouverture/`, décision du 2026-12-19).
  */
 function Esquisse({ id }: { id: IllustrationPresentation }) {
-  const commun = { className: styles.esquisse, 'aria-hidden': true, focusable: false } as const;
-  switch (id) {
-    case 'p-app':
-      return (
-        <svg viewBox="110 80 290 340" {...commun}>
-          <ellipse cx="256" cy="404" rx="128" ry="11" fill="#e6dccf" />
-          <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 385 327.6 402 253.6 402C186.2 402 128 385 128 364Z" fill="#2f5872" />
-          <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 371.3 327.6 377.3 253.6 377.3C186.2 377.3 128 371.3 128 364Z" fill="#3b6c8c" />
-          <g transform="rotate(-4 264 290)">
-            <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 305.5 315 318 266.4 318C211.2 318 170 305.5 170 290Z" fill="#bf8f2c" />
-            <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 295.4 315 299.8 266.4 299.8C211.2 299.8 170 295.4 170 290Z" fill="#dba73f" />
-          </g>
-          <path d="M252 204C249 176 259 158.5 256 134" fill="none" stroke="#2f5e3a" strokeWidth="14" strokeLinecap="round" />
-          <path d="M254 146Q218 86 168 100Q196 154 254 146Z" fill="#2f5e3a" />
-          <path d="M258 138Q296 74 348 90Q318 146 258 138Z" fill="#5f9a68" />
-          <g transform="rotate(5 250 228)">
-            <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 240.2 286 250 248.4 250C215.3 250 186 240.2 186 228Z" fill="#76a0b8" />
-            <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 232.3 286 235.7 248.4 235.7C215.3 235.7 186 232.3 186 228Z" fill="#8fb8cf" />
-          </g>
-        </svg>
-      );
-    case 'p-espaces':
-    case 'p-tel':
-    case 'p-aide':
-      // Les trois bandeaux sont des images validées (P20/S3), décoratives : le texte sous l'image suffit.
-      return <ImagePatient famille="ouverture" nom={id} alt="" className={styles.bandeau} />;
-  }
+  // Le bandeau est une image validée (P20/S3), décorative : le texte sous l'image suffit.
+  if (id === 'p-aide') return <ImagePatient famille="ouverture" nom={id} alt="" className={styles.bandeau} />;
+  return (
+    <svg viewBox="110 80 290 340" className={styles.esquisse} aria-hidden={true} focusable={false}>
+      <ellipse cx="256" cy="404" rx="128" ry="11" fill="#e6dccf" />
+      <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 385 327.6 402 253.6 402C186.2 402 128 385 128 364Z" fill="#2f5872" />
+      <path d="M128 364C128 336.4 182.6 314 250 314C324 314 384 336.4 384 364C384 371.3 327.6 377.3 253.6 377.3C186.2 377.3 128 371.3 128 364Z" fill="#3b6c8c" />
+      <g transform="rotate(-4 264 290)">
+        <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 305.5 315 318 266.4 318C211.2 318 170 305.5 170 290Z" fill="#bf8f2c" />
+        <path d="M170 290C170 269 214.8 252 270 252C318.6 252 358 269 358 290C358 295.4 315 299.8 266.4 299.8C211.2 299.8 170 295.4 170 290Z" fill="#dba73f" />
+      </g>
+      <path d="M252 204C249 176 259 158.5 256 134" fill="none" stroke="#2f5e3a" strokeWidth="14" strokeLinecap="round" />
+      <path d="M254 146Q218 86 168 100Q196 154 254 146Z" fill="#2f5e3a" />
+      <path d="M258 138Q296 74 348 90Q318 146 258 138Z" fill="#5f9a68" />
+      <g transform="rotate(5 250 228)">
+        <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 240.2 286 250 248.4 250C215.3 250 186 240.2 186 228Z" fill="#76a0b8" />
+        <path d="M186 228C186 211.4 212.9 198 246 198C283.6 198 314 211.4 314 228C314 232.3 286 235.7 248.4 235.7C215.3 235.7 186 232.3 186 228Z" fill="#8fb8cf" />
+      </g>
+    </svg>
+  );
 }
 
 /** Une ligne d'aide : texte et numéros, chacun un lien d'appel (comme dans « À propos »). */
@@ -97,73 +87,30 @@ function LigneAide({ ligne }: { ligne: SegmentAide[] }) {
   );
 }
 
-/** Le contenu d'un des cinq écrans, sous son titre. */
+/** Le contenu d'un écran, sous son titre ; l'écran d'aide ajoute la ligne d'appel et H3. */
 function Contenu({ ecran }: { ecran: EcranPresentation }) {
-  switch (ecran.id) {
-    case 'gestes':
-      return (
+  return (
+    <div className={styles.texte}>
+      {ecran.texte.map((phrase) => (
+        <p key={phrase}>{phrase}</p>
+      ))}
+      {ecran.id === 'aide' && (
         <>
-          {/* Les deux gestes d'Aujourd'hui, dessinés tels qu'on les trouvera ; leur nom est dans le texte. */}
-          <div className={styles.gestes} aria-hidden="true">
-            <span className={styles.geste}>
-              <span className={`${styles.pastille} ${styles.nav}`}>
-                <Compass size={22} strokeWidth={2} />
-              </span>
-              {GESTE_ENVIE}
-            </span>
-            <span className={styles.geste}>
-              <span className={`${styles.pastille} ${styles.vigilance}`}>
-                <Cigarette size={22} strokeWidth={2} />
-              </span>
-              {GESTE_NOTER}
-            </span>
-          </div>
-          <div className={styles.texte}>
-            {ecran.texte.map((phrase) => (
-              <p key={phrase}>{phrase}</p>
-            ))}
-          </div>
-        </>
-      );
-    case 'espaces':
-      return (
-        <div className={styles.texte}>
-          {ecran.espaces.map((espace) => (
-            <p key={espace.nom} className={styles.espace}>
-              <b>{espace.nom}</b>
-              <span>{espace.texte}</span>
-            </p>
-          ))}
-        </div>
-      );
-    case 'aide':
-      return (
-        <div className={styles.texte}>
-          {ecran.texte.map((phrase) => (
-            <p key={phrase}>{phrase}</p>
-          ))}
           {lignesAidePresentation().map((ligne, i) => (
             <LigneAide key={i} ligne={ligne} />
           ))}
           <p>{ecran.apres}</p>
-        </div>
-      );
-    default:
-      return (
-        <div className={styles.texte}>
-          {ecran.texte.map((phrase) => (
-            <p key={phrase}>{phrase}</p>
-          ))}
-        </div>
-      );
-  }
+        </>
+      )}
+    </div>
+  );
 }
 
 interface PresentationProps {
   /**
-   * `premiere` : à la première ouverture, six écrans, aucune sortie avant le dernier (ni « Passer »,
-   * ni fermeture) ; `revue` : rouverte depuis « À propos », cinq écrans, « Fermer » en haut de chaque
-   * écran et en bas du cinquième (En attente n° 2, réponse (2-i)).
+   * `premiere` : à la première ouverture, trois écrans, aucune sortie avant le dernier (ni « Passer »,
+   * ni fermeture) ; `revue` : rouverte depuis « À propos », deux écrans, « Fermer » en haut de chaque
+   * écran et en bas du second (En attente n° 2, réponse (2-i)).
    */
   mode: 'premiere' | 'revue';
   /** Index de l'écran demandé (navigation) ; ramené dans les bornes. */
@@ -184,7 +131,7 @@ interface PresentationProps {
  * et « Suivant » en bas, comme les dossiers. En tête : le nom de l'app (`NOM_APP`) et le compteur « n sur N ».
  * Focus sur le titre à chaque écran ; aucune animation.
  *
- * Première ouverture : l'écran 6 est la question de l'objectif (ses textes actuels) ; un choix ouvre
+ * Première ouverture : le troisième écran est la question de l'objectif (ses textes actuels) ; un choix ouvre
  * sur place sa question de suite et termine la présentation ; « Plus tard » la termine aussi.
  */
 export default function Presentation({ mode, ecran, onAller, onPrecedent, onTerminer, onFermer }: PresentationProps) {
@@ -212,7 +159,7 @@ export default function Presentation({ mode, ecran, onAller, onPrecedent, onTerm
   } else {
     corps = (
       <>
-        {contenu.id !== 'gestes' && <Esquisse id={contenu.illustration} />}
+        <Esquisse id={contenu.illustration} />
         <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>
           {contenu.titre}
         </h1>
@@ -261,7 +208,7 @@ export default function Presentation({ mode, ecran, onAller, onPrecedent, onTerm
   );
 }
 
-/** Écran 6 : la carte de l'objectif, avec ses textes actuels (`objectif/textes.ts`), sans un mot neuf. */
+/** Dernier écran : la carte de l'objectif, avec ses textes actuels (`objectif/textes.ts`), sans un mot neuf. */
 function EcranObjectif({
   titreRef,
   onTerminer,

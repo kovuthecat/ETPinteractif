@@ -10,7 +10,7 @@
   max-width: 560px;
   margin: 0 auto;
   /* 32 px ici + les 64 px de `<main>` (hauteur de la barre des onglets, masquée pendant la
-   * présentation) = les ~96 px que les deux boutons fixes recouvrent ; sans cela, l'écran 5
+   * présentation) = les ~96 px que les deux boutons fixes recouvrent ; sans cela, l'écran d'aide
    * débordait de 17 px à 360 × 640 (mesuré au navigateur, P12/S18). */
   padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -87,11 +87,13 @@
   border-radius: var(--radius);
 }
 
+/* Le logo, sur la bienvenue : petit, pour que l'accueil et la vie privée tiennent sans défiler à
+ * 360 × 640 (à 120 px, l'écran débordait de 49 px ; mesuré au navigateur, P22/S1). */
 .esquisse {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 120px;
+  max-height: 64px;
   /* Le cartouche (src/patient/sombre.css) : les esquisses gardent leurs couleurs du clair. */
   box-sizing: border-box;
   padding: var(--cartouche-marge);
@@ -134,58 +136,12 @@
   line-height: 1.5;
 }
 
-.espace {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 .numero {
   display: inline-block;
   min-height: 24px;
   color: var(--color-nav);
   font-weight: 700;
   text-decoration: underline;
-}
-
-/* Les deux gestes d'Aujourd'hui, dessinés (écran 2) : la forme des boutons de l'accueil, inertes. */
-.gestes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.geste {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 16px 14px;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-1);
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.pastille {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-}
-
-.nav {
-  background: var(--color-nav-soft);
-  color: var(--color-nav);
-}
-
-.vigilance {
-  background: var(--color-vigilance-soft);
-  color: var(--color-vigilance);
 }
 
 /* --- les deux boutons, fixes en bas (comme les dossiers) --------------------------------------- */

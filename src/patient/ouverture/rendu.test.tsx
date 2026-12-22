@@ -9,15 +9,15 @@ import { afterEach, describe, expect, it } from 'vitest';
 import doc from '../../../docs/patient/premier-lancement.md?raw';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import Aujourdhui from '../espaces/Aujourdhui';
-import { LIBELLE_ENVIE } from '../espaces/BarreOnglets';
 import MonParcours from '../espaces/MonParcours';
 import Reglages from '../espaces/Reglages';
+import { NUMEROS_A_PROPOS } from '../compagnon/aPropos';
 import { CLE_OBJECTIF, lireObjectif } from '../objectif/objectif';
 import { PHRASE_PLUS_TARD, PLUS_TARD, REPONSES, renvoiPour, SOUS_TITRE_CARTE, TITRE_CARTE } from '../objectif/textes';
 import { NOM_APP } from '../identite';
 import PatientApp from '../PatientApp';
 import sourceApp from '../PatientApp.tsx?raw';
-import { NUMEROS_AIDE } from '../pointDuJour/etatPointDuJour';
+import { lignesAide, NUMEROS_AIDE } from '../pointDuJour/etatPointDuJour';
 import { effacerDonneesPatient } from '../lib/storage';
 import sourceMonObjectif from '../objectif/MonObjectif.tsx?raw';
 import sourceAccueil from '../espaces/Aujourdhui.tsx?raw';
@@ -39,10 +39,12 @@ import sourceEtat from './etat.ts?raw';
 import Presentation, { terminerPlusTard, terminerSurChoix } from './Presentation';
 import sourcePresentation from './Presentation.tsx?raw';
 import {
+  D_A,
+  D_B,
   ECRANS_PRESENTATION,
   FERMER,
-  GESTE_ENVIE,
   lignesAidePresentation,
+  MEDICAMENTS,
   NOMBRE_ECRANS_PREMIERE,
   NOMBRE_ECRANS_REVUE,
   P1,
@@ -106,7 +108,6 @@ describe('Les textes de la présentation (§A), mot pour mot', () => {
   for (const e of ECRANS_PRESENTATION) {
     phrases.push(e.titre);
     if ('texte' in e) phrases.push(...e.texte);
-    if (e.id === 'espaces') for (const x of e.espaces) phrases.push(x.nom, x.texte);
     if (e.id === 'aide') phrases.push(e.apres);
   }
   const aide = lignesAidePresentation().map((ligne) =>
@@ -117,30 +118,58 @@ describe('Les textes de la présentation (§A), mot pour mot', () => {
     for (const phrase of [...phrases, ...aide]) expect(DOC, phrase).toContain(phrase);
   });
 
-  it('H1 dit « idées noires » (présentation seule), H2 est la ligne existante ; les quatre numéros sont des liens', () => {
-    expect(aide).toEqual([
-      'Si vous avez des idées noires : appelez le 3114, gratuit, jour et nuit. En cas de danger immédiat : le 15 ou le 112.',
-      'Pour parler de votre tabac : Tabac Info Service, 39 89.',
-    ]);
-    const html = ecranPremiere(4);
-    for (const n of Object.values(NUMEROS_AIDE)) expect(html).toContain(`href="${n.tel}"`);
+  it("l'aide de la présentation : la seule ligne de Tabac Info Service, numéro en lien ; ni 3114, ni 15, ni 112 (décision du 2026-12-22)", () => {
+    expect(aide).toEqual(['Pour parler de votre tabac : Tabac Info Service, 39 89.']);
+    const html = ecranPremiere(1);
+    expect(texte(html)).toContain("Où trouver de l'aide");
+    expect(html).toContain(`href="${NUMEROS_AIDE.tabacInfoService.tel}"`);
+    for (const n of [NUMEROS_AIDE.suicide, NUMEROS_AIDE.samu, NUMEROS_AIDE.urgences]) expect(html).not.toContain(`href="${n.tel}"`);
+    expect(texte(html)).not.toMatch(/idées noires|danger immédiat/);
   });
 
-  it('un numéro qui cesse d’être vérifié disparaît, la phrase se recompose (comme `lignesAide`)', () => {
-    const sansSamu = { ...NUMEROS_AIDE, samu: { ...NUMEROS_AIDE.samu, verifie: false } };
-    const t = lignesAidePresentation(sansSamu).map((l) => l.map((s) => (typeof s === 'string' ? s : s.affichage)).join(''));
-    expect(t[0]).toContain('idées noires');
-    expect(t[0]).toContain('le 112.');
-    expect(t[0]).not.toContain('15');
+  it('« 3114 » absent de tous les écrans de la présentation, première fois comme rouverte', () => {
+    simulerStockage();
+    for (let i = 0; i < NOMBRE_ECRANS_PREMIERE; i++) expect(ecranPremiere(i), `écran ${i + 1}`).not.toContain('3114');
+    for (let i = 0; i < NOMBRE_ECRANS_REVUE; i++) expect(ecranRevue(i), `écran revu ${i + 1}`).not.toContain('3114');
+    // Le contrôle ne passe pas à vide : l'écran d'aide est bien dans la boucle.
+    expect(texte(ecranPremiere(1))).toContain(P3);
+  });
+
+  it('le 3114 reste hors de la présentation : les numéros d’« À propos » (sur Mon parcours) et `lignesAide`', () => {
+    simulerStockage();
+    expect(NUMEROS_A_PROPOS.flat()).toContain(NUMEROS_AIDE.suicide);
+    expect(parcours()).toContain('3114');
+    expect(lignesAide().flat()).toContain(NUMEROS_AIDE.suicide);
+  });
+
+  it('un numéro qui cesse d’être vérifié disparaît : sans Tabac Info Service vérifié, aucune ligne d’aide', () => {
+    const sansTis = { ...NUMEROS_AIDE, tabacInfoService: { ...NUMEROS_AIDE.tabacInfoService, verifie: false } };
+    expect(lignesAidePresentation(sansTis)).toEqual([]);
+    // Et la ligne du 3114 ne revient pas quand c'est lui qui n'est plus vérifié (le 15 et le 112 avec).
+    const sans3114 = { ...NUMEROS_AIDE, suicide: { ...NUMEROS_AIDE.suicide, verifie: false } };
+    expect(lignesAidePresentation(sans3114)).toEqual(lignesAidePresentation());
   });
 
   it('chaque texte, mots d’interface compris, passe `controlerTexte`', () => {
     const tous = [...phrases, ...aide, ...Object.values(textes as Record<string, unknown>).filter((v): v is string => typeof v === 'string')];
     for (const phrase of tous) expect(controlerTexte(phrase), phrase).toEqual([]);
-    // Ni « traitement », ni promesse ; P1 et P2 à l'écran 1, P3 à l'écran 5.
+    // Ni « traitement », ni promesse ; l'accueil et la vie privée à l'écran 1, l'aide à l'écran 2.
     expect(tous.join(' ')).not.toMatch(/traitement|vous aide à arrêter/i);
-    expect(texte(ecranPremiere(0))).toContain(`${P1} ${P2}`);
-    expect(texte(ecranPremiere(4))).toContain(P3);
+    expect(texte(ecranPremiere(0))).toContain(`${P1} ${P2} ${D_A} ${D_B}`);
+    expect(texte(ecranPremiere(1))).toContain(`${P3} ${MEDICAMENTS}`);
+  });
+});
+
+describe('Les textes du 2026-12-22 (P22/S1)', () => {
+  it("à l'écran, mot pour mot ; l'ancienne phrase est partie", () => {
+    const accueil = texte(ecranPremiere(0));
+    expect(accueil).toContain(
+      "Elle ne fixe pas la dose : elle vous aide à l'ajuster, avec votre soignant. Elle ne remplace pas un professionnel de santé.",
+    );
+    expect(accueil).not.toContain('ni dose ni avis médical');
+    expect(texte(ecranPremiere(1))).toContain(
+      "Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s'ils vous conviennent.",
+    );
   });
 });
 
@@ -148,8 +177,8 @@ describe('Le nom et le titre du premier écran (P15/S7)', () => {
   it("le titre de l'écran « bienvenue » est exactement « Bienvenue », celui que consigne le doc d'autorité", () => {
     expect(TITRE_BIENVENUE).toBe('Bienvenue');
     expect(ECRANS_PRESENTATION[0]).toMatchObject({ id: 'bienvenue', titre: 'Bienvenue' });
-    expect(DOC).toContain('**Écran 1 sur 6 — « Bienvenue »**');
-    expect(texte(ecranPremiere(0))).toContain(`${NOM_APP} 1 sur 6 Bienvenue`);
+    expect(DOC).toContain('**Écran 1 sur 3 — « Bienvenue »**');
+    expect(texte(ecranPremiere(0))).toContain(`${NOM_APP} 1 sur 3 Bienvenue`);
   });
 
   it("le nom de l'app n'est écrit qu'une fois : l'en-tête le lit dans `identite.ts`, aucune copie en dur", () => {
@@ -171,24 +200,25 @@ describe('Le nom et le titre du premier écran (P15/S7)', () => {
   });
 });
 
-describe('Première ouverture : six écrans, aucune sortie avant la fin', () => {
-  it('sur aucun des six écrans, ni « Passer » ni « Fermer » ; « Précédent » absent du premier seul', () => {
+describe('Première ouverture : trois écrans, aucune sortie avant la fin', () => {
+  it('sur aucun des trois écrans, ni « Passer » ni « Fermer » ; « Précédent » absent du premier seul', () => {
+    expect(NOMBRE_ECRANS_PREMIERE).toBe(3);
     for (let i = 0; i < NOMBRE_ECRANS_PREMIERE; i++) {
       const html = ecranPremiere(i);
       const b = boutons(html);
       const t = texte(html);
       expect(t, `écran ${i + 1}`).not.toMatch(/Passer|Fermer|Ignorer/);
       expect(b.includes('Précédent'), `écran ${i + 1}`).toBe(i > 0);
-      expect(t).toContain(`${NOM_APP} ${i + 1} sur 6`);
+      expect(t).toContain(`${NOM_APP} ${i + 1} sur 3`);
       // Le titre de l'écran prend le focus.
       expect(html).toMatch(/<h1[^>]*tabindex="-1"/);
     }
   });
 
-  it('écrans 1 à 5 : « Suivant » ; écran 6 : « Où en êtes-vous ? », les quatre réponses, « Précédent » et « Plus tard »', () => {
-    for (let i = 0; i < 5; i++) expect(boutons(ecranPremiere(i)).at(-1)).toBe('Suivant');
+  it('écrans 1 et 2 : « Suivant » ; écran 3 : « Où en êtes-vous ? », les quatre réponses, « Précédent » et « Plus tard »', () => {
+    for (let i = 0; i < 2; i++) expect(boutons(ecranPremiere(i)).at(-1)).toBe('Suivant');
     simulerStockage();
-    const html = ecranPremiere(5);
+    const html = ecranPremiere(2);
     const t = texte(html);
     expect(html).toMatch(new RegExp(`<h1[^>]*>${TITRE_CARTE.replace('?', '\\?')}</h1>`));
     expect(t).toContain(SOUS_TITRE_CARTE);
@@ -201,35 +231,20 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
     expect(t).not.toContain('Suivant');
   });
 
-  it("écrans 2 et 4 aux textes de P18 : « Envie » au centre de la barre, la roue de Mon parcours", () => {
-    const deux = texte(ecranPremiere(1));
-    expect(deux).toContain(
-      "Au centre de la barre du bas, « Envie » lance tout de suite un exercice. « Autre chose ? » en propose d'autres, ou vous laisse dire ce qui se passe.",
-    );
-    expect(deux).not.toContain('Mes outils');
-    expect(deux).not.toContain("J'ai une envie de fumer");
-    expect(GESTE_ENVIE).toBe(LIBELLE_ENVIE);
-    const quatre = texte(ecranPremiere(3));
-    expect(quatre).toContain('Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».');
-  });
-
-  it("l'écran 2 montre les deux gestes, inertes (aucun bouton de plus) ; le contenu suit le doc écran par écran", () => {
-    const html = ecranPremiere(1);
-    expect(boutons(html)).toEqual(['Précédent', 'Suivant']);
-    expect(texte(html)).toContain('Envie Noter une cigarette');
-    expect(ECRANS_PRESENTATION.map((e) => e.titre)).toEqual([
-      TITRE_BIENVENUE,
-      "Quand l'envie arrive",
-      'Comprendre, et suivre son chemin',
-      'Rien ne quitte votre téléphone',
-      "Où trouver de l'aide",
-    ]);
+  it("les écrans des gestes, des espaces et des données sont partis ; la vie privée est à la bienvenue", () => {
+    expect(ECRANS_PRESENTATION.map((e) => e.titre)).toEqual([TITRE_BIENVENUE, "Où trouver de l'aide"]);
+    for (let i = 0; i < NOMBRE_ECRANS_PREMIERE; i++) {
+      simulerStockage();
+      const t = texte(ecranPremiere(i));
+      expect(t, `écran ${i + 1}`).not.toMatch(/Quand l'envie arrive|suivre son chemin|Rien ne quitte votre téléphone/);
+    }
+    expect(texte(ecranPremiere(0))).toContain('Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».');
   });
 
   it('un index hors bornes est ramené au premier ou au dernier écran', () => {
-    expect(texte(ecranPremiere(-3))).toContain('1 sur 6');
+    expect(texte(ecranPremiere(-3))).toContain('1 sur 3');
     simulerStockage();
-    expect(texte(ecranPremiere(42))).toContain('6 sur 6');
+    expect(texte(ecranPremiere(42))).toContain('3 sur 3');
   });
 
   it("le rendu d'un écran n'écrit rien ; la marque n'est écrite qu'à la fin, par un choix ou « Plus tard »", () => {
@@ -248,7 +263,7 @@ describe('Première ouverture : six écrans, aucune sortie avant la fin', () => 
     expect(lireObjectif().silences.carteObjectif).toBeDefined();
   });
 
-  it("les deux fins passent par ces fonctions, et seulement à l'écran 6 (lu dans la source)", () => {
+  it("les deux fins passent par ces fonctions, et seulement au dernier écran (lu dans la source)", () => {
     expect(sourcePresentation).toMatch(/onValider=\{\(objectif, saisie\) => onTerminer\?\.\(terminerSurChoix\(objectif, saisie, etat\.objectif\)\)\}/);
     expect(sourcePresentation).toMatch(/onClick=\{\(\) => onTerminer\?\.\(terminerPlusTard\(\)\)\}/);
     expect(sourcePresentation.match(/marquerPresentationVue\(\)/g)).toHaveLength(2);
@@ -344,13 +359,14 @@ describe('Rouverte depuis « À propos » (En attente n° 2, réponse (2-i))', (
     expect(DOC).toContain(`lien « ${REVOIR_LA_PRESENTATION} » en bas d'« À propos »`);
   });
 
-  it('cinq écrans, « Fermer » en haut de chacun et en bas du cinquième ; pas d’écran de l’objectif', () => {
+  it('deux écrans, « Fermer » en haut de chacun et en bas du second ; pas d’écran de l’objectif', () => {
+    expect(NOMBRE_ECRANS_REVUE).toBe(2);
     for (let i = 0; i < NOMBRE_ECRANS_REVUE; i++) {
       const b = boutons(ecranRevue(i));
       expect(b[0], `écran ${i + 1}`).toBe(FERMER);
-      expect(texte(ecranRevue(i))).toContain(`${i + 1} sur 5`);
+      expect(texte(ecranRevue(i))).toContain(`${i + 1} sur 2`);
     }
-    expect(boutons(ecranRevue(4)).slice(-2)).toEqual(['Précédent', FERMER]);
+    expect(boutons(ecranRevue(1)).slice(-2)).toEqual(['Précédent', FERMER]);
     const dernier = texte(ecranRevue(9));
     expect(dernier).toContain("Où trouver de l'aide");
     expect(dernier).not.toContain(TITRE_CARTE);
@@ -608,11 +624,7 @@ function fichierExiste(cheminRelatif: string): boolean {
 }
 
 describe('Les illustrations de la présentation (P20/S3)', () => {
-  const BANDEAUX = [
-    { id: 'p-espaces', ecran: 2, largeur: 960, hauteur: 322 },
-    { id: 'p-tel', ecran: 3, largeur: 960, hauteur: 308 },
-    { id: 'p-aide', ecran: 4, largeur: 960, hauteur: 170 },
-  ] as const;
+  const BANDEAUX = [{ id: 'p-aide', ecran: 1, largeur: 960, hauteur: 170 }] as const;
 
   it.each(BANDEAUX)('$id : l\'écran rend l\'image du bon fichier, décorative, à la taille du fichier', ({ id, ecran, largeur, hauteur }) => {
     const html = ecranPremiere(ecran);
@@ -635,8 +647,8 @@ describe('Les illustrations de la présentation (P20/S3)', () => {
 
 describe('Passe d\'ensemble (P12/S18) : la présentation tient sans défiler à 360 × 640', () => {
   it('la place réservée aux deux boutons fixes n\'est pas comptée deux fois (32 px ici + 64 px de `<main>`)', () => {
-    // Mesuré au navigateur : avec 96 px ici en plus des 64 px de `<main>`, l'écran 5 (« Où trouver de
-    // l'aide ») débordait de 17 px à 360 × 640. Un rendu sans DOM ne peut pas le voir : on garde le contrat.
+    // Mesuré au navigateur : avec 96 px ici en plus des 64 px de `<main>`, l'écran « Où trouver de
+    // l'aide » débordait de 17 px à 360 × 640. Un rendu sans DOM ne peut pas le voir : on garde le contrat.
     const css = lireFichier('./ouverture.module.css');
     const ecran = css.split('.ecran {')[1].split('}')[0];
     expect(ecran).toMatch(/padding:\s*16px 20px calc\(32px \+ env\(safe-area-inset-bottom\)\);/);
@@ -664,8 +676,9 @@ describe("« Si vous avez des idées noires », partout (décision du 2026-12-18
     expect(fautifs).toEqual([]);
   });
 
-  it('la présentation et le point du jour disent la même phrase', () => {
-    const ligne = lignesAidePresentation()[0].map((s) => (typeof s === 'string' ? s : s.affichage)).join('');
+  it('le point du jour et « À propos » gardent cette phrase (la présentation ne la dit plus)', () => {
+    const ligne = lignesAide()[0].map((s) => (typeof s === 'string' ? s : s.affichage)).join('');
     expect(ligne.startsWith('Si vous avez des idées noires : appelez le 3114')).toBe(true);
+    expect(NUMEROS_A_PROPOS[0]).toEqual(lignesAide()[0]);
   });
 });
