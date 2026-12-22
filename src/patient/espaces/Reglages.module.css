@@ -117,6 +117,8 @@
   max-width: 62ch;
   font-size: 15.5px;
   line-height: 1.6;
+  /* Les crédits des sons portent des adresses d'un seul tenant, plus larges qu'un téléphone. */
+  overflow-wrap: anywhere;
 }
 
 .lien {
