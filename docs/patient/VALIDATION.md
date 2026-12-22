@@ -88,6 +88,15 @@ Choix pris sans toi :
 - [ ] **« Où en êtes-vous ? » reste en dernier**, après l'aide, et non en deuxième comme sur la maquette (planche 4) : choisir ou « Plus tard » termine la présentation, l'écran d'aide aurait été sauté.
 - [ ] **Le logo de la bienvenue passe de 120 à 64 px de haut**, pour que l'écran tienne sans défiler. Trop petit ?
 
+## P22/S6 — Cinq fiches neuves à relire (2026-12-22)
+
+Relecture clinique (G1), **sur document** : `docs/patient/fiches-a-relire-2026-12.md`. Rien n'est dans l'app. Le prompt qui comblerait les manques est écrit, **pas posé** : `docs/evidence-tabac/2026-12-22-prompt-openevidence-app-patient-fiches.md`.
+
+- [ ] **Les cinq fiches, phrase par phrase** (34 phrases, dont 10 sans source, signalées une à une) : garder, corriger ou retirer.
+- [ ] **En priorité — l'arrêt de l'alcool** (fiche 5, phrase 4) : « Si vous buvez tous les jours, parlez-en à un médecin avant d'arrêter l'alcool d'un coup. » est une précaution sans source dans le dépôt.
+- [ ] **Grossesse** (fiche 4) : la place des substituts et qui consulter, sur des sources qui divergent.
+- [ ] **Les huit arbitrages** en fin de document, dont : alcool et cannabis en une ou deux fiches, et l'accord ou non pour poser le prompt (trois requêtes).
+
 ## P21 — Noter une pensée-piège sur le moment, l'échelle d'envie relibellée (2026-12-20)
 
 À juger **au téléphone, à 360 × 640**, sur des écrans que tu as choisis sur maquette (`design/maquettes/pensee-sur-le-moment.html`) : ici ne sont gardés que des jugements d'aspect, de ton et de place. Les textes sont validés en G1 (`docs/patient/pensees-pieges.md` § « Noter une pensée sur le moment »). Décision : `docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`. Ce bloc remplace aussi les trois lignes des blocs « P16 » qui demandaient de juger l'ancien libellé « Votre envie, là ? (si vous voulez) ».
