@@ -52,19 +52,14 @@ export interface Item {
 /** Réponses brutes par identifiant d'item. */
 export type Valeurs = Partial<Record<string, number>>;
 
-export const NOMS_TESTS: Record<TestId, string> = {
-  cds: 'CDS-12',
-  horn: 'Test de Horn',
-  qmat: 'Q-MAT',
-};
-
 /**
- * Noms montrés à l'écran : le Horn s'y présente comme une exploration, sans le mot « test » (décision
- * du 2026-12-22, point 17). `NOMS_TESTS` reste le nom des instruments (titre du document).
+ * Noms montrés à l'écran et dans le titre du document : le Horn s'y présente comme une exploration,
+ * sans le mot « test » (décision du 2026-12-22, point 17).
  */
 export const NOMS_A_L_ECRAN: Record<TestId, string> = {
-  ...NOMS_TESTS,
+  cds: 'CDS-12',
   horn: 'Questionnaire de Horn', // à revalider (Thibault)
+  qmat: 'Q-MAT',
 };
 
 // ---------------------------------------------------------------------------------------

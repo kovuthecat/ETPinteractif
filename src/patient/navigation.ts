@@ -17,7 +17,7 @@ import { phraseDeSituation, trouverPhrase } from './situations/phrases';
 import { TITRE_SOURCES } from './sources/sources';
 import { TITRE_CARTE } from './objectif/textes';
 import { titreEcranSection } from './substituts/titresSections';
-import { NOMS_TESTS, type TestId } from './tests/banque';
+import { NOMS_A_L_ECRAN, type TestId } from './tests/banque';
 
 export type Espace = 'aujourdhui' | 'comprendre' | 'outils' | 'parcours';
 
@@ -622,7 +622,7 @@ export function titrePage(nav: Nav): string {
     if (fiche) return `${fiche.titre} — ${NOM_APP}`;
   }
   if (nav.liste !== undefined) return `${TITRES_LISTE[nav.liste]} — ${NOM_APP}`;
-  if (nav.test !== undefined) return `${NOMS_TESTS[nav.test]} — ${NOM_APP}`;
+  if (nav.test !== undefined) return `${NOMS_A_L_ECRAN[nav.test]} — ${NOM_APP}`;
   if (nav.monObjectif) return `Mon objectif — ${NOM_APP}`;
   if (nav.victoires) return `Mes victoires — ${NOM_APP}`;
   // Titre fixe : la navigation ne lit aucune donnée (« Choisir » ou « Changer » se dit à l'écran).

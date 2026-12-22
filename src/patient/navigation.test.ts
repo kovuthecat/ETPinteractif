@@ -385,7 +385,7 @@ describe('Mon profil et tests passés en entier — sous-écrans de Mon parcours
 
   it.each([
     ['cds', 'CDS-12'],
-    ['horn', 'Test de Horn'],
+    ['horn', 'Questionnaire de Horn'],
     ['qmat', 'Q-MAT'],
   ] as const)('test %s : aller-retour, pas la racine, titre « %s »', (test, nom) => {
     const profil = ouvrirSousEcran(racine('parcours'), { profil: true });
