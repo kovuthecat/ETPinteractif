@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { controlerTexte, controlerTextes } from '../content/tabac/controleTextes';
-import { PHRASE_DOUTE, PROPS_TITRATION_PATIENT } from '../patient/substituts/titrationPatient';
+import { PHRASE_DOUTE, PHRASE_RAPPEL_SOIGNANT, PROPS_TITRATION_PATIENT } from '../patient/substituts/titrationPatient';
 import TitrationPatch, { PatchQuarts } from './TitrationPatch';
 
 /**
@@ -76,7 +76,7 @@ describe('TitrationPatch — variante patient, telle que l\'écran « Ajuster mo
 
   it('aucun interdit dans les libellés, y compris ceux que le rendu initial ne montre pas (alerte)', () => {
     expect(PROPS_TITRATION_PATIENT.labels.alerte).not.toBe('');
-    expect(controlerTextes([PROPS_TITRATION_PATIENT.labels, PHRASE_DOUTE])).toEqual([]);
+    expect(controlerTextes([PROPS_TITRATION_PATIENT.labels, PHRASE_DOUTE, PHRASE_RAPPEL_SOIGNANT])).toEqual([]);
   });
 
   it('un patch entier, sans compteur : quatre quarts pleins, aucun chiffre de dose lisible', () => {

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ChevronLeft, ArrowRight } from 'lucide-react';
 import TitrationPatch from '../../components/TitrationPatch';
 import {
@@ -9,7 +9,14 @@ import {
   type SectionId,
 } from '../../content/tabac/modulation';
 import { IllustrationPatient, ILLUSTRATION_SECTION } from '../illustrations';
-import { PHRASE_DOUTE, PROPS_TITRATION_PATIENT } from './titrationPatient';
+import {
+  PHRASE_DOUTE,
+  PHRASE_RAPPEL_SOIGNANT,
+  PROPS_TITRATION_PATIENT,
+  SUIVI_VIDE,
+  rappelAtteint,
+  suivreGeste,
+} from './titrationPatient';
 import { titreEcranSection } from './titresSections';
 import styles from './Protocole.module.css';
 
@@ -131,9 +138,12 @@ function CorpsLimites({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: 
 
 /**
  * « Ajuster » : les règles et la phrase sur la découpe, puis le patch manipulable (non contrôlé : rien
- * n'est retenu en quittant l'écran), puis la phrase de doute et la précaution pour les enfants.
+ * n'est retenu en quittant l'écran), puis la phrase de doute et la précaution pour les enfants. Après
+ * trois hausses de suite, un rappel s'affiche sous le patch ; le compte disparaît avec l'écran.
+ * Exporté pour le test, qui y joue les gestes.
  */
-function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
+export function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
+  const [suivi, setSuivi] = useState(SUIVI_VIDE);
   const regles = corps.find((b) => b.type === 'liste');
   const decoupe = corps.find((b) => b.type === 'paragraphe' && b.texte === PHRASE_DECOUPE);
   const reste = corps.filter((b) => b !== regles && b !== decoupe);
@@ -142,7 +152,18 @@ function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: 
       {regles && <BlocRendu bloc={regles} onOuvrirOutil={onOuvrirOutil} />}
       {decoupe && <BlocRendu bloc={decoupe} onOuvrirOutil={onOuvrirOutil} />}
       <div className={styles.patch}>
-        <TitrationPatch {...PROPS_TITRATION_PATIENT} />
+        <TitrationPatch
+          {...PROPS_TITRATION_PATIENT}
+          onChange={(dose) => setSuivi((precedent) => suivreGeste(precedent, dose))}
+        />
+        {/* La zone est là dès l'arrivée, vide : un lecteur d'écran n'annonce que ce qui y entre. */}
+        <div aria-live="polite">
+          {rappelAtteint(suivi.gestes) && (
+            <p className={styles.paragraphe} style={{ marginTop: 'var(--space-md)' }}>
+              {PHRASE_RAPPEL_SOIGNANT}
+            </p>
+          )}
+        </div>
       </div>
       <p className={styles.doute}>{PHRASE_DOUTE}</p>
       {reste.map((bloc, idx) => (

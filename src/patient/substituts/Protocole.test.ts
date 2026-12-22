@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import TitrationPatch, { DEFAULT_TITRATION_DOSE } from '../../components/TitrationPatch';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import {
   IDEES_FAUSSES,
@@ -12,7 +13,64 @@ import {
 } from '../../content/tabac/modulation';
 import { IllustrationPatient, ILLUSTRATION_SECTION, illustrationPatientConnue } from '../illustrations';
 import PatientSubstituts from './PatientSubstituts';
-import Protocole from './Protocole';
+import Protocole, { CorpsAjuster } from './Protocole';
+import {
+  PHRASE_RAPPEL_SOIGNANT,
+  SUIVI_VIDE,
+  gesteEntre,
+  rappelAtteint,
+  suivreGeste,
+  type Geste,
+} from './titrationPatient';
+
+// Banc d'essai des clics, sans navigateur (même principe que `situations/renduOutils.test.tsx`) : tant
+// que `etatDuBanc` est nul, `useState` est celui de React ; sinon `monter` rejoue un composant comme une
+// fonction, état gardé d'un rendu à l'autre.
+let etatDuBanc: ((initial: unknown) => [unknown, (valeur: unknown) => void]) | null = null;
+vi.mock('react', async (importOriginal) => {
+  const reel = await importOriginal<typeof import('react')>();
+  return {
+    ...reel,
+    useState: (initial: unknown) =>
+      etatDuBanc ? etatDuBanc(initial) : (reel.useState as (i: unknown) => unknown)(initial),
+  };
+});
+
+/** Monte un composant hors de React : `rendre(props)` rend l'arbre, état gardé d'un appel à l'autre. */
+function monter<P>(Composant: (props: P) => unknown): (props: P) => unknown {
+  const casiers: unknown[] = [];
+  return (props) => {
+    let rang = 0;
+    etatDuBanc = (initial) => {
+      const k = rang++;
+      if (!(k in casiers)) casiers[k] = initial;
+      return [
+        casiers[k],
+        (valeur) => {
+          casiers[k] = typeof valeur === 'function' ? (valeur as (v: unknown) => unknown)(casiers[k]) : valeur;
+        },
+      ];
+    };
+    try {
+      return Composant(props);
+    } finally {
+      etatDuBanc = null;
+    }
+  };
+}
+
+interface Element {
+  type: unknown;
+  props: Record<string, unknown> & { children?: unknown };
+}
+
+/** Tous les éléments d'un arbre, sans entrer dans les composants. */
+function elements(noeud: unknown): Element[] {
+  if (Array.isArray(noeud)) return noeud.flatMap(elements);
+  if (noeud === null || typeof noeud !== 'object' || !('props' in noeud)) return [];
+  const element = noeud as Element;
+  return [element, ...elements(element.props.children)];
+}
 
 const rien = () => {};
 
@@ -95,6 +153,12 @@ describe('Protocole — une section par écran', () => {
     expect(visible.indexOf('− ½')).toBeLessThan(visible.indexOf('hors de portée des enfants'));
   });
 
+  it('ajuster : le rappel du soignant est absent à l\'arrivée, sa zone d\'annonce déjà là', () => {
+    const rendu = html('ajuster');
+    expect(texte(rendu)).not.toContain(PHRASE_RAPPEL_SOIGNANT);
+    expect(rendu).toMatch(/<div aria-live="polite"><\/div>/);
+  });
+
   it('dans-le-temps : le renvoi vers l\'outil « plan de secours » est un bouton', () => {
     const rendu = html('dans-le-temps');
     expect(rendu).toMatch(/<button[^>]*>.*Si j.ai un écart — le plan de secours/s);
@@ -103,6 +167,99 @@ describe('Protocole — une section par écran', () => {
   it('idees-fausses : une entrée par idée, chacune suivie de son fait', () => {
     const rendu = html('idees-fausses');
     expect(rendu.match(/ideeTitre/g)).toHaveLength(IDEES_FAUSSES.length);
+  });
+});
+
+describe('Ajuster mon patch — le rappel après trois hausses de suite', () => {
+  const dose = (quartsJour: number, quartsNuit = 4, jourNuit = false) => ({ quartsJour, quartsNuit, jourNuit });
+
+  it('la phrase validée le 2026-12-22, mot pour mot et sans interdit', () => {
+    expect(PHRASE_RAPPEL_SOIGNANT).toBe(
+      'Vous pouvez en parler à un soignant si vous avez besoin d’aide pour ajuster.',
+    );
+    expect(controlerTexte(PHRASE_RAPPEL_SOIGNANT)).toEqual([]);
+  });
+
+  it.each<[string, Geste[], boolean]>([
+    ['aucun geste', [], false],
+    ['deux hausses', ['hausse', 'hausse'], false],
+    ['trois hausses', ['hausse', 'hausse', 'hausse'], true],
+    ['quatre hausses : le rappel reste', ['hausse', 'hausse', 'hausse', 'hausse'], true],
+    ['2 hausses, 1 baisse, 2 hausses', ['hausse', 'hausse', 'baisse', 'hausse', 'hausse'], false],
+    ['trois hausses puis une baisse', ['hausse', 'hausse', 'hausse', 'baisse'], false],
+    ['une baisse puis trois hausses', ['baisse', 'hausse', 'hausse', 'hausse'], true],
+  ])('règle : %s', (_, gestes, attendu) => {
+    expect(rappelAtteint(gestes)).toBe(attendu);
+  });
+
+  it('un quart ou un demi, de jour ou de nuit : un geste ; la bascule jour / nuit n\'en est pas un', () => {
+    expect(gesteEntre(dose(4), dose(5))).toBe('hausse');
+    expect(gesteEntre(dose(4), dose(6))).toBe('hausse');
+    expect(gesteEntre(dose(4), dose(3))).toBe('baisse');
+    expect(gesteEntre(dose(4), dose(2))).toBe('baisse');
+    expect(gesteEntre(dose(4, 2, true), dose(4, 3, true))).toBe('hausse');
+    expect(gesteEntre(dose(4, 4, true), dose(4, 2, true))).toBe('baisse');
+    expect(gesteEntre(dose(4), dose(4, 4, true))).toBeNull();
+  });
+
+  it('la bascule jour / nuit entre deux hausses ne remet pas le compte à zéro', () => {
+    const suivi = [dose(5), dose(6), dose(6, 4, true), dose(7, 4, true)].reduce(suivreGeste, SUIVI_VIDE);
+    expect(suivi.gestes).toEqual(['hausse', 'hausse', 'hausse']);
+  });
+
+  it('le suivi part du réglage d\'arrivée du patch', () => {
+    expect(SUIVI_VIDE).toEqual({ dose: DEFAULT_TITRATION_DOSE, gestes: [] });
+  });
+
+  /** L'écran et son patch, montés ensemble : on y touche les vrais boutons. */
+  function ecran() {
+    const rendreCorps = monter(CorpsAjuster);
+    const rendrePatch = monter(TitrationPatch);
+    const corps = SECTIONS_PROTOCOLE.find((s) => s.id === 'ajuster')!.corps;
+    const arbre = () => elements(rendreCorps({ corps, onOuvrirOutil: rien }));
+    const patch = () => {
+      const pose = arbre().find((e) => e.type === TitrationPatch)!;
+      return elements(rendrePatch(pose.props as unknown as Parameters<typeof TitrationPatch>[0]));
+    };
+    const bouton = (nom: string) => patch().find((e) => e.type === 'button' && e.props.children === nom)!;
+    // « L'envie de fumer persiste » (première case) rend les hausses possibles.
+    const caseEnvie = patch().find((e) => e.type === 'input')!;
+    (caseEnvie.props.onChange as (e: unknown) => void)({ target: { checked: true } });
+    return {
+      bouton,
+      toucher: (nom: string) => {
+        expect(bouton(nom).props.disabled, `${nom} inactif`).toBe(false);
+        (bouton(nom).props.onClick as () => void)();
+      },
+      rappel: () => {
+        const zone = arbre().find((e) => e.props['aria-live'] === 'polite')!;
+        return elements(zone.props.children).map((e) => e.props.children);
+      },
+    };
+  }
+
+  it('à l\'écran : absent jusqu\'à la deuxième hausse, présent à la troisième, boutons toujours actifs', () => {
+    const { toucher, rappel, bouton } = ecran();
+    toucher('+ ¼');
+    toucher('+ ½');
+    expect(rappel()).toEqual([]);
+    toucher('+ ¼');
+    expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
+    expect(bouton('+ ¼').props.disabled).toBe(false);
+    expect(bouton('+ ½').props.disabled).toBe(false);
+    toucher('+ ½');
+    expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
+  });
+
+  it('à l\'écran : une baisse retire le rappel et remet le compte à zéro', () => {
+    const { toucher, rappel } = ecran();
+    for (const nom of ['+ ¼', '+ ¼', '+ ¼', '− ¼']) toucher(nom);
+    expect(rappel()).toEqual([]);
+    toucher('+ ¼');
+    toucher('+ ¼');
+    expect(rappel()).toEqual([]);
+    toucher('+ ¼');
+    expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
   });
 });
 
