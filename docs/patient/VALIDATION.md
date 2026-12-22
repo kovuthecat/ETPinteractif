@@ -4,6 +4,21 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S10 — Trois bulles d'explication (2026-12-22)
+
+À juger **au téléphone, à 360 × 640**, en navigation privée (qui a déjà ouvert l'app n'en voit aucune) : passer la présentation, puis Aujourd'hui, Comprendre, Mon parcours.
+
+- [ ] **Trois bulles, est-ce trop ?**
+- [ ] **Les trois phrases, à relire** :
+  - Aujourd'hui : « Au centre de la barre, « Envie » lance tout de suite un exercice. »
+  - Comprendre : « Les substituts, des situations courantes et de courts dossiers pour comprendre ce qui se passe. »
+  - Mon parcours : « Votre objectif, votre carnet, et le chemin déjà fait. Pour tout effacer : la roue, puis « Mes données ». »
+
+Choix pris sans toi :
+
+- [ ] **La bulle est posée sous le titre, dans la page**, pas au-dessus de la barre avec un voile et une pointe vers « Envie » comme sur la maquette : là, elle cachait la carte principale. Revers : elle ne montre pas le bouton du doigt, et pousse la suite de l'écran de 137 px tant qu'elle n'est pas fermée.
+- [ ] **Une bulle non fermée reste** : quitter l'écran ou toucher « Envie » ne la ferme pas, seul « Compris » le fait.
+
 ## P22/S8 — Les noms, la barre du bas, Mon parcours en trois rubriques (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : la barre du bas, Comprendre, puis Mon parcours de haut en bas.

@@ -18,6 +18,7 @@ import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
 import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
+import Bulle from '../ouverture/Bulle';
 import { LignePremiersPas } from '../ouverture/CartePremiersPas';
 import CarteNiveau from '../progression/CarteNiveau';
 import ChoixReperes from '../progression/ChoixReperes';
@@ -218,6 +219,8 @@ export default function MonParcours({
           )
         }
       />
+      {/* La bulle de l'espace, à la première arrivée (P22/S10). */}
+      <Bulle espace="parcours" />
       <ol className={styles.chemin}>
         <PierreDuChemin pierre="objectif" etat={etats.objectif} titre={MON_OBJECTIF}>
           {etat.objectif === null ? (

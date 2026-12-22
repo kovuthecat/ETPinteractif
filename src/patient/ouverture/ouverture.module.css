@@ -170,6 +170,51 @@
 }
 
 /* ============================================================================================
+ * Les bulles d'explication (P22/S10) — planche 4 A de `design/maquettes/audit-2026-12.html` : encre
+ * et papier inversés, « Compris » à droite. Dans le fil de la page, sous le titre de l'espace : rien
+ * n'est recouvert. La marge vaut là où l'écran n'espace pas ses blocs (Aujourd'hui).
+ * ========================================================================================== */
+
+.bulle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-2);
+}
+
+.bulle[data-bulle='aujourdhui'] {
+  margin-top: 16px;
+}
+
+.bulleTexte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bulleCompris {
+  align-self: flex-end;
+  min-height: var(--target-min);
+  padding: 4px 18px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  font: 700 15px 'Work Sans', sans-serif;
+  cursor: pointer;
+}
+
+.bulleCompris:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ============================================================================================
  * « Pour bien commencer » (P12/S14/T2) — planche 3 A : une carte sur Aujourd'hui ; dans Mon
  * parcours, une ligne « Mes premiers pas › » qui la rouvre sur place. L'entrée sous le titre, le
  * texte de chaque pas toujours visible sous son titre (réponse (1-i)).

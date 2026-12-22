@@ -14,6 +14,7 @@ import { IllustrationPatient } from '../illustrations';
 import { lireMotivations } from '../motivations/motivations';
 import type { ListeComprendre } from '../navigation';
 import { useObjectif } from '../objectif/useObjectif';
+import Bulle from '../ouverture/Bulle';
 import { useReponses } from '../tests/useReponses';
 import EtapesSubstitut from './EtapesSubstitut.tsx';
 import { LIGNE_FORME_RAPIDE } from './formeRapide';
@@ -318,6 +319,8 @@ export default function PatientSubstituts({
   return (
     <div className={styles.screen}>
       <h1 className={styles.titre}>Comprendre</h1>
+      {/* La bulle de l'espace, à la première arrivée (P22/S10). */}
+      <Bulle espace="comprendre" />
       {/* Les dossiers mis en avant, au-dessus des trois entrées (« Forme arrêtée » §7) ; sans rappel
           d'ouverture (rendus isolés), ni bloc ni tuiles. */}
       {onOpenDossier && <PourVous onOuvrir={onOpenDossier} />}

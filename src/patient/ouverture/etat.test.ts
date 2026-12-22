@@ -12,8 +12,10 @@ import { CLE_DOSSIERS } from '../dossiers/etat';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { CLE_PROGRESSION } from '../progression/gestes';
 import {
+  CLE_BULLES,
   CLE_PREMIERS_PAS,
   CLE_PRESENTATION,
+  lireBullesVues,
   lirePremiersPasStockes,
   lireSourcesPas,
   marquerPresentationVue,
@@ -113,6 +115,32 @@ describe('La présentation à montrer, au lancement', () => {
     simulerStockage();
     expect(importerDonnees(JSON.parse(JSON.stringify(sauvegarde)))).toEqual({ ok: true });
     expect(lancement()).toBe(false);
+  });
+});
+
+describe('Les bulles vues (P22/S10) : une clé facultative à côté de la marque', () => {
+  it("état d'avant les bulles, ouverture faite → lu sans erreur, tout vu, rien d'écrit", () => {
+    const m = simulerStockage({ [CLE_VERSION]: '1', [CLE_PRESENTATION]: '1' });
+    expect(lancement()).toBe(false);
+    expect(lireBullesVues()).toEqual(['aujourdhui', 'comprendre', 'parcours']);
+    expect(m.has(CLE_BULLES)).toBe(false);
+  });
+
+  it('fin de la présentation → aucune vue, sans changer la version du magasin ; une bulle déjà fermée le reste', () => {
+    const m = simulerStockage();
+    lancement();
+    marquerPresentationVue();
+    expect(m.get(CLE_BULLES)).toBe('[]');
+    expect(m.get(CLE_VERSION)).toBe('1');
+    expect(lireBullesVues()).toEqual([]);
+    m.set(CLE_BULLES, '["comprendre"]');
+    marquerPresentationVue();
+    expect(lireBullesVues()).toEqual(['comprendre']);
+  });
+
+  it("la clé seule n'est pas la trace d'une personne qui utilise déjà l'app", () => {
+    simulerStockage({ [CLE_BULLES]: '["aujourdhui"]' });
+    expect(lancement()).toBe(true);
   });
 });
 

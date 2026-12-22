@@ -17,6 +17,7 @@ import { SEMAINE_NOTEE } from '../objectif/textesCartesSuivi';
 import { ECRITURE_IMPOSSIBLE, passage, PHRASE_PLUS_TARD, renvoiSurAujourdhui } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import { carteAMontrer, lireSourcesPas, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
+import Bulle from '../ouverture/Bulle';
 import type { FinPresentation } from '../ouverture/Presentation';
 import { CartePremiersPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
@@ -357,6 +358,8 @@ export default function Aujourdhui({
           )
         }
       />
+      {/* La bulle du bouton « Envie », à la première arrivée (P22/S10). */}
+      <Bulle espace="aujourdhui" occupe={moment.carte === 'choixCompagnon'} />
       {/* En tête, les repères (P18, planche 3 : le compte à rebours d'abord) — seulement une fois
           l'objectif choisi et sa question passée. « Je n'y suis pas encore » : son repère fixe, sans
           date ni chiffre. « Choisir mes repères » n'est plus ici (Mon parcours). */}

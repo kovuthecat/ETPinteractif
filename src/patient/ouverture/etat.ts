@@ -13,6 +13,8 @@
  *    n'en ont pas d'autre. Aucune clé nouvelle : la même clé, donc sauvegardée et effacée avec le
  *    reste. Écrit à chaque **changement** d'objectif (`choisirObjectif`, `objectif/useObjectif.ts`),
  *    et à chaque pas touché (`toucherPas`).
+ * 3. **Les bulles vues** (`CLE_BULLES`, P22/S10) : clé facultative, posée vide à la fin de la
+ *    présentation. Absente, l'ouverture a été faite avant les bulles : elles valent toutes « vues ».
  */
 import { useEffect, useState } from 'react';
 import { lireCraintes } from '../craintes/craintes';
@@ -22,6 +24,7 @@ import { ecrireBrut, lireBrut, listerClesDonnees, surChangementDonnees } from '.
 import { lireMotivations } from '../motivations/motivations';
 import { OBJECTIFS, type EtatObjectif, type Objectif } from '../objectif/objectif';
 import { lireProgression } from '../progression/gestes';
+import { bullesVuesDe, ESPACES_BULLES, marquerVue, type EspaceBulle } from './bulles';
 import type { SourcesPasFaits } from './premiersPas';
 
 // ---------------------------------------------------------------------------------------
@@ -29,6 +32,10 @@ import type { SourcesPasFaits } from './premiersPas';
 // ---------------------------------------------------------------------------------------
 
 export const CLE_PRESENTATION = 'etp.patient.presentation';
+export const CLE_BULLES = 'etp.patient.bulles';
+
+/** Ce que l'ouverture écrit d'elle-même : ce n'est pas la trace d'une personne qui utilise déjà l'app. */
+const CLES_SANS_USAGE: readonly string[] = [CLE_VERSION, CLE_PRESENTATION, CLE_BULLES];
 
 /**
  * Décide, au lancement, si la présentation est à montrer :
@@ -46,20 +53,25 @@ export function presentationAMontrer(etatDonnees: EtatDonnees): boolean {
   if (etatDonnees.etat === 'indisponible') return true;
   try {
     if (lireBrut(CLE_PRESENTATION) !== null) return false;
-    return !listerClesDonnees().some((cle) => cle !== CLE_VERSION && cle !== CLE_PRESENTATION);
+    return !listerClesDonnees().some((cle) => !CLES_SANS_USAGE.includes(cle));
   } catch {
     return true;
   }
 }
 
-/** Écrit la marque, à la fin de la présentation. `false` si l'écriture a échoué (rien n'est affiché). */
+/**
+ * Écrit la marque, à la fin de la présentation, et ouvre les bulles. `false` si l'écriture de la
+ * marque a échoué (rien n'est affiché).
+ */
 export function marquerPresentationVue(): boolean {
+  let marquee = true;
   try {
     ecrireBrut(CLE_PRESENTATION, '1');
-    return true;
   } catch {
-    return false;
+    marquee = false;
   }
+  ouvrirBulles();
+  return marquee;
 }
 
 // ---------------------------------------------------------------------------------------
@@ -193,4 +205,53 @@ export function usePremiersPas(): EtatPremiersPas | null {
 /** Pour les tests : oublie la mémoire de séance. */
 export function oublierMemoirePremiersPas(): void {
   enMemoire = undefined;
+}
+
+// ---------------------------------------------------------------------------------------
+// Les bulles vues (P22/S10)
+// ---------------------------------------------------------------------------------------
+
+/** Les bulles vues, gardées en mémoire après une écriture refusée ; `undefined` = le disque fait foi. */
+let bullesEnMemoire: readonly EspaceBulle[] | undefined;
+// Effacement ou restauration : le disque fait foi de nouveau.
+surChangementDonnees(() => {
+  bullesEnMemoire = undefined;
+});
+
+function ecrireBullesVues(vues: readonly EspaceBulle[]): void {
+  try {
+    ecrireBrut(CLE_BULLES, JSON.stringify(vues));
+    bullesEnMemoire = undefined;
+  } catch {
+    // Stockage indisponible : fermée, la bulle l'est pour la séance ; elle revient à l'ouverture suivante.
+    bullesEnMemoire = vues;
+  }
+}
+
+/** Fin de la présentation : les bulles sont à montrer, sauf celles déjà fermées sur cet appareil. */
+function ouvrirBulles(): void {
+  try {
+    if (lireBrut(CLE_BULLES) !== null) return;
+  } catch {
+    // Illisible : `ecrireBullesVues` retombe sur la mémoire.
+  }
+  ecrireBullesVues([]);
+}
+
+/** Les bulles déjà vues. Clé absente ou illisible : ouverture faite avant les bulles, toutes vues. */
+export function lireBullesVues(): readonly EspaceBulle[] {
+  if (bullesEnMemoire !== undefined) return bullesEnMemoire;
+  try {
+    const brut = lireBrut(CLE_BULLES);
+    return (brut === null ? null : bullesVuesDe(JSON.parse(brut))) ?? ESPACES_BULLES;
+  } catch {
+    return ESPACES_BULLES;
+  }
+}
+
+/** « Compris » : la bulle de cet espace ne revient plus. Rend les bulles vues, à jour. */
+export function fermerBulle(espace: EspaceBulle): readonly EspaceBulle[] {
+  const vues = marquerVue(lireBullesVues(), espace);
+  ecrireBullesVues(vues);
+  return vues;
 }
