@@ -4,6 +4,42 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S4 — Les questionnaires en mots, la question 0–100 (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : Mon parcours → la roue → « Mon profil » → « Les questionnaires, en entier », le CDS-12 puis celui de Horn.
+
+- [ ] **Le curseur sans valeur** (rond en pointillés au milieu, « Déplacez le curseur pour répondre ») : se comprend-il ? Qui veut répondre 50 doit bouger le curseur puis revenir au milieu.
+- [ ] **Clinique — sous la question du délai** : « Ce délai est le repère le plus parlant de la dépendance physique. » Juste ? Et lisible avant de répondre sans influencer la réponse ?
+- [ ] **Clinique — « Ce qui pèse le plus pour vous »**, une phrase par question du CDS-12, trois au plus à l'écran :
+  - 0–100 : « Votre dépendance à la cigarette, telle que vous la ressentez »
+  - cigarettes par jour : « Le nombre de cigarettes fumées dans une journée »
+  - délai : « La première cigarette, peu de temps après le réveil »
+  - arrêter serait… : « L'idée d'arrêter pour de bon, qui vous paraît difficile »
+  - besoin irrésistible : « Le besoin de fumer après quelques heures sans cigarette »
+  - stressé(e) : « Le stress à l'idée de manquer de cigarettes »
+  - avant de sortir : « Vous assurer d'avoir des cigarettes sur vous avant de sortir »
+  - prisonnier(ère) : « Le sentiment d'être prisonnier(ère) des cigarettes »
+  - je fume trop : « Le sentiment de trop fumer »
+  - tout laisser tomber : « Tout laisser tomber, parfois, pour aller chercher des cigarettes »
+  - tout le temps : « Le sentiment de fumer tout le temps »
+  - malgré les risques : « Fumer malgré les risques pour votre santé »
+- [ ] **Clinique — « Ce que la cigarette vous apporte surtout »**, une phrase par dimension du Horn, deux au plus à l'écran :
+  - stimulation : « Un coup de fouet, pour rester éveillé(e) ou retrouver votre entrain »
+  - plaisir du geste : « Le plaisir du geste : allumer une cigarette, la tenir, regarder la fumée »
+  - relaxation : « Un moment de détente et de plaisir »
+  - anxiété-soutien : « Un soutien quand vous êtes contrarié(e), mal à l'aise ou que vous avez le cafard »
+  - besoin absolu : « De quoi calmer le manque, quand l'envie devient irrésistible »
+  - habitude acquise : « Une habitude, presque sans y penser »
+- [ ] **Les phrases autour** : « Ce n'est pas une note : c'est ce qui ressort de vos réponses. » · « Ce n'est pas une prédiction : ces réponses servent seulement à repérer des situations à explorer. » · toutes réponses égales : « Dans vos réponses, rien ne ressort plus que le reste. » · qui ne fume pas chaque jour des manufacturées : « … il ne donne donc pas de résultat. »
+- [ ] **Le titre « CDS-12 »** reste à l'écran, alors que sa première question n'est plus celle du questionnaire validé : le garder, ou un nom en mots ?
+
+Choix pris sans toi :
+
+- [ ] **Une réponse qui dit le contraire n'est jamais citée** (« Plutôt pas d'accord », « Plutôt facile »… au CDS-12 ; « Jamais » partout au Horn) : la liste peut n'avoir qu'une ligne, ou céder la place à la phrase neutre.
+- [ ] **Les mots « 0 : pas du tout » et « 100 : extrêmement »** sous le curseur : le nouveau libellé ne disait plus ce que valent les deux bouts.
+- [ ] **« Questionnaire » remplace « test »** sur ces écrans (« Questionnaire de Horn », « Passer le questionnaire »).
+- [ ] **« Mon profil » rappelle le résultat en mots** sous chaque questionnaire déjà passé : utile, ou trop long ?
+
 ## P22/S3 — Les sources à l'écran, trois textes reformulés (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : la fin d'un dossier, une fiche, puis Mon parcours → la roue → « À propos » → « Sources ».
