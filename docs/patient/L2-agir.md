@@ -142,6 +142,12 @@ Source : Q1 §2, §3 ; Q2 §4, §10.
 
 Toute validation de la capacité d'une personne seule à distinguer manque et excès.
 
+> **Texte validé par Thibault le 2026-12-22** (section « Observer » de l'app, à la place de « En avoir
+> trop est rare, et sans danger. », plus affirmatif que les données) : « En avoir trop est rare. Les
+> signes sont désagréables et passent en revenant à l'étape précédente. Les signes qui demandent un avis
+> rapide sont dans « Les limites ». » Décision :
+> `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 13.
+
 ## C. Protocole d'exploration — « ajuster »
 
 Source : Q1 §4 à §8. **C'est la section qui demande vos arbitrages.**
@@ -209,6 +215,11 @@ découpe est le seul point du lot que les sources contredisent franchement.
 
 > **Décision de Thibault (2026-12-09, soir) : forme 2**, par quart ou demi-patch, avec retrait ou
 > diminution au coucher en cas de mauvaise tolérance nocturne (§H). Ma recommandation n'est pas suivie.
+
+> **Texte validé par Thibault le 2026-12-22** (écran « Ajuster mon patch », entre les règles et le
+> patch) : « La plupart des patchs se découpent, mais certains font exception : demandez à votre
+> pharmacien. » La découpe reste hors AMM, assumée (§H n° 1). Décision :
+> `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 12.
 
 ### Chiffres non affichables
 

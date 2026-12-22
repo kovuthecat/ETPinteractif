@@ -2,7 +2,14 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { controlerTexte } from '../../content/tabac/controleTextes';
-import { IDEES_FAUSSES, SECTIONS_PROTOCOLE, SIGNES_EXCES, SIGNES_MANQUE, SIGNES_URGENCE } from '../../content/tabac/modulation';
+import {
+  IDEES_FAUSSES,
+  PHRASE_DECOUPE,
+  SECTIONS_PROTOCOLE,
+  SIGNES_EXCES,
+  SIGNES_MANQUE,
+  SIGNES_URGENCE,
+} from '../../content/tabac/modulation';
 import { IllustrationPatient, ILLUSTRATION_SECTION, illustrationPatientConnue } from '../illustrations';
 import PatientSubstituts from './PatientSubstituts';
 import Protocole from './Protocole';
@@ -81,8 +88,10 @@ describe('Protocole — une section par écran', () => {
     expect(visible).toContain('En cas de doute, voyez votre soignant.');
     expect(visible).toContain('hors de portée des enfants');
     expect(visible).not.toMatch(/\d/);
-    // l'ordre : règles, puis patch, puis précaution enfants
-    expect(visible.indexOf('Après un changement')).toBeLessThan(visible.indexOf('− ½'));
+    // l'ordre : règles, puis découpe (une seule fois), puis patch, puis précaution enfants
+    expect(visible.split(PHRASE_DECOUPE)).toHaveLength(2);
+    expect(visible.indexOf('Après un changement')).toBeLessThan(visible.indexOf(PHRASE_DECOUPE));
+    expect(visible.indexOf(PHRASE_DECOUPE)).toBeLessThan(visible.indexOf('− ½'));
     expect(visible.indexOf('− ½')).toBeLessThan(visible.indexOf('hors de portée des enfants'));
   });
 

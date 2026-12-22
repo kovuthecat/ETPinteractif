@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ChevronLeft, ArrowRight } from 'lucide-react';
 import TitrationPatch from '../../components/TitrationPatch';
 import {
+  PHRASE_DECOUPE,
   SECTIONS_PROTOCOLE,
   SIGNES_URGENCE,
   type Bloc,
@@ -129,16 +130,17 @@ function CorpsLimites({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: 
 }
 
 /**
- * « Ajuster » : les règles, puis le patch manipulable (non contrôlé : rien n'est retenu en quittant
- * l'écran), puis la phrase de doute et la précaution pour les enfants.
+ * « Ajuster » : les règles et la phrase sur la découpe, puis le patch manipulable (non contrôlé : rien
+ * n'est retenu en quittant l'écran), puis la phrase de doute et la précaution pour les enfants.
  */
 function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
-  const indexRegles = corps.findIndex((b) => b.type === 'liste');
-  const regles = indexRegles >= 0 ? corps[indexRegles] : null;
-  const reste = corps.filter((_, i) => i !== indexRegles);
+  const regles = corps.find((b) => b.type === 'liste');
+  const decoupe = corps.find((b) => b.type === 'paragraphe' && b.texte === PHRASE_DECOUPE);
+  const reste = corps.filter((b) => b !== regles && b !== decoupe);
   return (
     <>
       {regles && <BlocRendu bloc={regles} onOuvrirOutil={onOuvrirOutil} />}
+      {decoupe && <BlocRendu bloc={decoupe} onOuvrirOutil={onOuvrirOutil} />}
       <div className={styles.patch}>
         <TitrationPatch {...PROPS_TITRATION_PATIENT} />
       </div>

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as modulation from './modulation';
 import {
+  PHRASE_DECOUPE,
   SECTIONS_PROTOCOLE,
   SIGNES_MANQUE,
   SIGNES_EXCES,
@@ -108,6 +109,36 @@ describe('modulation : listes de signes (HAS 2014, p. 22)', () => {
     const texte = aplatirTextes(observer).join(' ').toLowerCase();
     expect(texte).toContain('insomnie');
     expect(texte).toContain('un signe seul ne prouve rien');
+  });
+});
+
+describe('modulation : textes validés le 2026-12-22 (décision de l’audit, « Textes » 12 et 13)', () => {
+  const section = (id: string) => SECTIONS_PROTOCOLE.find((s) => s.id === id)!;
+
+  it('« observer » : avoir trop de nicotine est rare, sans dire « sans danger »', () => {
+    const observer = section('observer');
+    const attendu =
+      'Manquer de nicotine est fréquent. En avoir trop est rare. Les signes sont désagréables et passent en revenant à l’étape précédente. Les signes qui demandent un avis rapide sont dans « Les limites ».';
+    expect(observer.corps[0]).toEqual({ type: 'paragraphe', texte: attendu });
+    expect(controlerTexte(attendu)).toEqual([]);
+    // Cette section seulement : « sans danger » reste employé ailleurs, à raison.
+    expect(aplatirTextes(observer).join(' ')).not.toMatch(/sans danger/i);
+  });
+
+  it('« observer » renvoie à une section qui porte bien ce titre, et les signes à montrer vite y sont', () => {
+    const limites = section('limites');
+    expect(limites.titre).toBe('Les limites');
+    expect(aplatirTextes(limites)).toContain(SIGNES_URGENCE.rapidement.titre);
+  });
+
+  it('« ajuster » : la découpe, juste après les règles qui parlent de quarts', () => {
+    expect(PHRASE_DECOUPE).toBe(
+      'La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.',
+    );
+    const { corps } = section('ajuster');
+    expect(corps[0].type).toBe('liste');
+    expect(corps[1]).toEqual({ type: 'paragraphe', texte: PHRASE_DECOUPE });
+    expect(controlerTexte(PHRASE_DECOUPE)).toEqual([]);
   });
 });
 

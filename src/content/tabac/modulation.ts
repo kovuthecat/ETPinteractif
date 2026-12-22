@@ -11,7 +11,8 @@
  * notices (découpe hors AMM), assumé. Ne pas le « corriger » ici.
  *
  * Chaque bloc de texte est marqué `// à revalider (Thibault)` : relecture à l'écran en fin
- * de vague 3 du plan P4.
+ * de vague 3 du plan P4. Les phrases du 2026-12-22 (« trop de nicotine », découpe) sont validées :
+ * `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 12 et 13.
  */
 
 export type SectionId =
@@ -190,6 +191,11 @@ export const IDEES_FAUSSES = [
   },
 ];
 
+/** La découpe du patch : l'écran « ajuster » la montre entre les règles et le patch à manipuler. */
+// validé (Thibault, 2026-12-22)
+export const PHRASE_DECOUPE =
+  'La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.';
+
 // ---------------------------------------------------------------------------
 // Les six sections, dans l'ordre. Identifiants figés : S2 et S3 s'y réfèrent.
 // ---------------------------------------------------------------------------
@@ -226,8 +232,9 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
     corps: [
       {
         type: 'paragraphe',
-        // à revalider (Thibault)
-        texte: 'Manquer de nicotine est fréquent. En avoir trop est rare, et sans danger.',
+        // première phrase : à revalider (Thibault) ; la suite : validée (Thibault, 2026-12-22)
+        texte:
+          'Manquer de nicotine est fréquent. En avoir trop est rare. Les signes sont désagréables et passent en revenant à l’étape précédente. Les signes qui demandent un avis rapide sont dans « Les limites ».',
       },
       { type: 'liste', titre: SIGNES_MANQUE.titre, items: SIGNES_MANQUE.items },
       { type: 'liste', titre: SIGNES_EXCES.titre, items: SIGNES_EXCES.items },
@@ -267,6 +274,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
           'C’est le ressenti qui guide. En cas de doute, voyez votre soignant.',
         ],
       },
+      { type: 'paragraphe', texte: PHRASE_DECOUPE },
       {
         type: 'paragraphe',
         // à revalider (Thibault)
