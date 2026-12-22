@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En chemin — corrections de l'audit du 22 décembre 2026</title>
+<meta name="claude:search" content="Planches de maquette pour l'app patient « En chemin » (aide à l'arrêt du tabac) : variantes d'écran de téléphone à départager (départ de l'exercice d'envie, échelle d'envie, suite du jour, présentation, noms, question du jour, Mon parcours, barre du bas) et textes cliniques à valider. On coche ses choix, on annote, puis on copie ses choix sous forme de texte.">
+<style>
+/* Mise en page reprise de pensee-sur-le-moment.html (planches, variantes à cocher, remarques, « Copier mes choix »).
+   Cadres de téléphone de 360 × 640 dans l'esthétique actuelle de l'app. Couleurs de fond et de texte fixées ici :
+   la page ne dépend pas du thème de l'hôte. Police : pile système, rien n'est chargé depuis le réseau. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97% 0.015 75);
+  --surface: #ffffff;
+  --text: oklch(24% 0.02 50);
+  --soft: rgba(40, 30, 20, 0.66);
+  --line: rgba(60, 40, 20, 0.14);
+  --nav: oklch(48% 0.08 230);
+  --nav-soft: oklch(48% 0.08 230 / 0.12);
+  --confort-strong: oklch(38% 0.09 145);
+  --confort-soft: oklch(58% 0.09 145 / 0.16);
+  --vigilance: oklch(65% 0.13 80);
+  --vigilance-soft: oklch(65% 0.13 80 / 0.16);
+  --page: oklch(93% 0.012 230);
+  --ink: oklch(22% 0.03 240);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --shadow-1: 0 1px 3px rgba(60, 40, 20, 0.08);
+  --shadow-3: 0 8px 28px rgba(40, 30, 20, 0.18);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: #e6ebf0; }
+body { margin: 0; background: #e6ebf0; color: #1b2430; font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+main { max-width: 1400px; margin: 0 auto; padding: 40px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 32px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 23px; font-weight: 600; text-wrap: balance; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 78ch; }
+.intro .lede { font-family: var(--font-serif); font-size: 19px; }
+.cadre { font-size: 15px; color: #2f3b4a; }
+.cadre ul { margin: 6px 0 0; padding-left: 20px; }
+.cadre li { margin-top: 4px; }
+
+.planche { background: #fff; color: #1b2430; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08); }
+.planche-tete { display: flex; flex-direction: column; gap: 8px; max-width: 78ch; }
+.num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.contrainte { font-size: 15px; color: #2f3b4a; }
+.partie { font-size: 26px; font-weight: 600; padding-top: 8px; }
+.variantes { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.variante { flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 2px solid #d5dde5; border-radius: 14px; cursor: pointer; background: #fff; }
+.variante.texte { flex: 1 1 280px; }
+.variante:has(input:checked) { border-color: var(--nav); background: #f3f7fa; }
+.variante:has(input:focus-visible) { outline: 3px solid var(--nav); outline-offset: 2px; }
+.choix { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: 16px; }
+.choix input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--nav); flex: none; }
+.reco { align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--confort-soft); color: var(--confort-strong); }
+.note { font-size: 14.5px; color: #2b3644; max-width: 48ch; }
+.note b { color: #1b2430; }
+.note.large { max-width: 78ch; }
+.revers { font-size: 14.5px; color: #2b3644; max-width: 78ch; padding: 10px 14px; border-left: 4px solid var(--vigilance); background: #fbf6ea; border-radius: 6px; }
+label.remarque { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 600; }
+textarea, input.autre { font: inherit; font-weight: 400; color: #1b2430; width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid #b9c4d0; border-radius: 10px; background: #fff; resize: vertical; }
+input.autre { min-height: 40px; padding: 6px 10px; }
+textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+.ecrans { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.paire { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+.legende { font-size: 12.5px; font-weight: 700; color: #3a4757; text-align: center; max-width: 372px; }
+.sous-question { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 2px solid var(--vigilance-soft); background: #fcf9f1; border-radius: 14px; }
+.sous-question h3 { font-size: 18px; font-weight: 600; }
+.sous-question > p { font-size: 14.5px; color: #2b3644; max-width: 78ch; }
+#copier { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--nav); border: 0; border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+#sortie { min-height: 300px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+#etat { font-size: 14.5px; font-weight: 600; color: var(--confort-strong); min-height: 22px; }
+
+/* Textes cliniques */
+.versions { display: flex; flex-wrap: wrap; gap: 14px; }
+.version { flex: 1 1 320px; padding: 12px 16px; border-radius: 12px; border: 1px solid #d5dde5; display: flex; flex-direction: column; gap: 6px; }
+.version.propose { border: 2px solid var(--vigilance); background: #fcf9f1; }
+.version .ou { font-size: 13px; font-weight: 700; color: #3a4757; text-transform: uppercase; letter-spacing: 0.06em; }
+.version q { font-family: var(--font-serif); font-size: 18px; quotes: none; }
+.version .absent { font-size: 15px; font-style: italic; color: #4a5766; }
+.exclusifs { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.exclusifs label, .cases-a-part label { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; cursor: pointer; }
+.exclusifs input, .cases-a-part input[type=checkbox], .cases-a-part input[type=radio] { width: 20px; height: 20px; accent-color: var(--nav); }
+.cases-a-part { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border: 2px solid var(--vigilance-soft); background: #fcf9f1; border-radius: 12px; }
+.cases-a-part .l { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.cases-a-part .t { font-size: 14.5px; color: #2b3644; max-width: 78ch; }
+
+/* Tableau des noms */
+.tableau { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tableau th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #3a4757; padding: 6px 10px; }
+.tableau td { padding: 8px 10px; border-top: 1px solid #d5dde5; vertical-align: middle; }
+.tableau .ancien { color: #4a5766; }
+.tableau .nouveau { font-weight: 700; }
+.tableau label { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+.tableau input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--nav); }
+.tableau-cadre { overflow-x: auto; }
+
+/* --- cadre de téléphone : 360 × 640 --- */
+.tel { position: relative; width: 372px; max-width: 100%; height: 652px; border: 6px solid oklch(26% 0.02 240); border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.45; cursor: auto; flex: none; }
+.tel.extrait { height: auto; border-radius: 18px; }
+.ecran { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ecran.coupe::after { content: 'la suite défile ↓'; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--soft); background: linear-gradient(to bottom, transparent, var(--bg) 62%); }
+.onglets { flex: none; height: 62px; display: flex; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(60, 40, 20, 0.06); }
+.onglets span { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.onglets span::before { content: ''; width: 20px; height: 20px; border-radius: 6px; background: currentColor; opacity: 0.22; }
+.onglets span.actif { color: var(--nav); font-weight: 700; }
+.onglets span.actif::before { opacity: 0.85; }
+.onglets span.envie { background: var(--nav); color: #fff; font-weight: 700; border-radius: 14px; margin: 5px 3px; box-shadow: var(--shadow-1); }
+.onglets span.envie::before { opacity: 0.9; border-radius: 50%; }
+.onglets.f12 span { font-size: 12px; }
+
+/* éléments de l'app */
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav); }
+.t1 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.t2 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.doux { color: var(--soft); font-size: 14.5px; line-height: 1.4; }
+.carte { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.carte.replie { flex-direction: row; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; font-weight: 700; }
+.gras { font-weight: 700; }
+.lien { color: var(--nav); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--nav); color: #fff; font-weight: 700; }
+.btn.contour { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.btn.plein { width: 100%; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px; background: var(--nav-soft); color: var(--nav); }
+.ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; line-height: 1.3; }
+.ligne .sous { display: block; font-weight: 400; font-size: 13px; color: var(--soft); }
+.chev { color: var(--nav); flex: none; }
+.retour { color: var(--nav); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.champ { min-height: 46px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--soft); font-size: 15.5px; line-height: 1.35; }
+.champ.rempli { color: var(--text); }
+.souffle { width: 180px; height: 180px; align-self: center; margin: 4px 0; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--nav-soft); border: 2px solid var(--nav); font-family: var(--font-serif); font-size: 22px; }
+.souffle small { display: block; font-family: var(--font-body); font-size: 15px; color: var(--soft); }
+.centre { text-align: center; align-self: center; }
+
+/* outil en mode envie */
+.barre-outil { display: flex; align-items: center; gap: 10px; margin: -16px -16px 0; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); font-weight: 700; flex: none; }
+.barre-outil .t { flex: 1 1 auto; font-family: var(--font-serif); font-size: 17px; }
+.barre-outil .ic { color: var(--nav); font-size: 18px; }
+.pied { flex: none; padding: 10px 16px 14px; background: var(--surface); border-top: 1px solid var(--line); }
+.ech { display: flex; flex-direction: column; gap: 6px; }
+.ech-q { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.fac { font-weight: 400; color: var(--soft); }
+.cases { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+.cases i { height: 30px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-style: normal; font-size: 12px; font-weight: 700; color: var(--soft); display: grid; place-items: center; }
+.cases2 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.cases2 i { height: 44px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-style: normal; font-size: 16px; font-weight: 700; color: var(--text); display: grid; place-items: center; }
+.cases i.choisie, .cases2 i.choisie { border: 2.5px solid var(--nav); background: var(--nav-soft); }
+.cases2 i.vide { visibility: hidden; }
+.reperes { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--soft); line-height: 1.2; }
+.noter { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); color: var(--nav); font-weight: 700; font-size: 14.5px; }
+.ac-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+
+/* Aujourd'hui, Mon parcours */
+.galets { display: block; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-weight: 700; }
+.rang .sous { display: block; font-weight: 400; font-size: 13px; color: var(--soft); }
+.compte { font-weight: 700; color: var(--nav); white-space: nowrap; }
+.pierre { display: flex; flex-direction: column; gap: 6px; padding-left: 26px; position: relative; }
+.pierre::before { content: ''; position: absolute; left: 5px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--nav-soft); border: 2px solid var(--nav); }
+.pierre.faite::before { background: var(--confort-strong); border-color: var(--confort-strong); }
+.pierre::after { content: ''; position: absolute; left: 10px; top: 22px; bottom: -14px; width: 2px; background: var(--line); }
+.pierre:last-child::after { display: none; }
+.bulle { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); width: 316px; background: oklch(24% 0.02 50); color: #fff; border-radius: 14px; padding: 12px 14px; z-index: 5; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-3); font-size: 15px; }
+.bulle::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.bulle .ok { align-self: flex-end; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.5); border-radius: 999px; padding: 4px 14px; }
+.voile { position: absolute; inset: 0; background: rgba(40, 30, 20, 0.35); z-index: 4; }
+.mini-grille { display: grid; grid-template-columns: repeat(3, 150px); gap: 10px; }
+.mini { border: 1px solid #b9c4d0; border-radius: 10px; background: var(--bg); color: var(--text); padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 108px; }
+.mini .n { font-size: 11px; font-weight: 700; color: var(--nav); }
+.mini .titre { font-family: var(--font-serif); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.mini .trait { height: 5px; border-radius: 3px; background: rgba(40,30,20,.14); }
+.mini .trait.court { width: 60%; }
+.mini .pastille { height: 14px; width: 60%; border-radius: 999px; background: var(--nav); margin-top: auto; }
+.schema { display: flex; gap: 10px; flex-wrap: wrap; }
+.schema .espace { width: 150px; border: 2px solid #b9c4d0; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #f6f8fa; }
+.schema .espace b { font-size: 14px; }
+.schema .oui { font-size: 13px; background: var(--nav-soft); color: var(--nav); font-weight: 700; border-radius: 8px; padding: 5px 7px; }
+.schema .non { font-size: 13px; color: #5a6676; padding: 5px 0; }
+@media (max-width: 460px) { .planche { padding: 20px 12px; } .variante { padding: 8px; } .mini-grille { grid-template-columns: repeat(2, 150px); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>En chemin — corrections de l'audit du 22 décembre 2026</h1>
+    <p class="lede">Choisissez une variante par planche (la recommandée est déjà cochée), validez ou annotez les textes cliniques, puis cliquez sur « Copier mes choix » tout en bas et collez le résultat dans la conversation.</p>
+    <div class="cadre">
+      <ul>
+        <li><b>Partie A (planches 1 à 8)</b> : des écrans de téléphone à départager. L'esthétique actuelle de l'app est gardée ; seule la disposition change.</li>
+        <li><b>Partie B (planches 9 à 19)</b> : des textes à valider. « Validé tel quel » est pré-coché ; passez à « À reformuler » en écrivant ce qui cloche dans la remarque.</li>
+        <li>Les mots neufs ou changés sont <span style="text-decoration:underline dotted var(--vigilance);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600">soulignés en pointillés</span> dans les écrans.</li>
+      </ul>
+    </div>
+  </header>
+
+  <h2 class="partie">Partie A — les écrans</h2>
+
+  <!-- Planche 1 -->
+  <section class="planche" data-planche="1">
+    <div class="planche-tete">
+      <span class="num">Planche 1</span>
+      <h2>Envie : l'exercice part-il tout seul ?</h2>
+      <p class="contrainte">L'écran Envie lance « Respirer » : barre du haut, échelle d'envie, « Noter une pensée-piège », cercle de respiration, et en bas « J'ai terminé », toujours visible.</p>
+    </div>
+    <div class="variantes" data-question="Départ de l'exercice">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="A. L'exercice part seul à l'ouverture" checked>A. L'exercice part seul à l'ouverture</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-ph="exo-auto"></div>
+        <p class="note"><b>Pour</b> : en pleine envie, aucun geste à faire : le cercle bouge déjà, « Pause » reste à portée. <b>Contre</b> : voir le revers ci-dessous.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p1" value="B. Écran d'attente avec « Démarrer l'exercice »">B. Écran d'attente, comme aujourd'hui</span>
+        <div class="tel" data-ph="exo-attente"></div>
+        <p class="note"><b>Pour</b> : la personne lit la consigne avant de commencer. <b>Contre</b> : un toucher de plus au pire moment.</p>
+      </label>
+    </div>
+    <p class="revers"><b>Revers de A</b> : la personne n'a pas le temps de lire la consigne avant que le cercle ne bouge.</p>
+    <label class="remarque">Remarques sur la planche 1<textarea class="rem" id="rem1"></textarea></label>
+  </section>
+
+  <!-- Planche 2 -->
+  <section class="planche" data-planche="2">
+    <div class="planche-tete">
+      <span class="num">Planche 2</span>
+      <h2>L'échelle d'envie de 0 à 10</h2>
+      <p class="contrainte">Facultative, jamais enregistrée. Trois façons de la présenter ; on ne montre ici que le haut de l'écran Envie.</p>
+    </div>
+    <div class="variantes" data-question="Forme de l'échelle">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="A. Repliée derrière « Noter mon envie (facultatif) »" checked>A. Repliée derrière une ligne</span>
+        <span class="reco">Recommandé</span>
+        <div class="ecrans">
+          <div class="paire"><div class="tel extrait" data-ph="ech-replie"></div><p class="legende">Repliée</p></div>
+          <div class="paire"><div class="tel extrait" data-ph="ech-ouvert"></div><p class="legende">Ouverte : deux rangées de cases larges</p></div>
+        </div>
+        <p class="note"><b>Pour</b> : l'écran reste calme, des cases larges faciles à toucher. <b>Contre</b> : un toucher de plus, donc moins de mesures.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="B. Toujours ouverte, en deux rangées">B. Toujours ouverte, en deux rangées</span>
+        <div class="tel extrait" data-ph="ech-b"></div>
+        <p class="note"><b>Pour</b> : une mesure en un toucher, cases larges. <b>Contre</b> : prend de la place au-dessus du cercle.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p2" value="C. Actuelle : onze cases de 27 px sur une rangée">C. Actuelle : onze cases sur une rangée</span>
+        <div class="tel extrait" data-ph="ech-c"></div>
+        <p class="note"><b>Pour</b> : compacte. <b>Contre</b> : cases de 27 px, petites pour un doigt qui tremble.</p>
+      </label>
+    </div>
+    <p class="revers"><b>Revers de A</b> : un toucher de plus, donc moins de mesures.</p>
+    <label class="remarque">Remarques sur la planche 2<textarea class="rem" id="rem2"></textarea></label>
+  </section>
+
+  <!-- Planche 3 -->
+  <section class="planche" data-planche="3">
+    <div class="planche-tete">
+      <span class="num">Planche 3</span>
+      <h2>Aujourd'hui : la suite du jour</h2>
+      <p class="contrainte">Sous la carte principale, comment montrer le reste de ce qui est dû aujourd'hui ?</p>
+    </div>
+    <div class="variantes" data-question="Suite du jour">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="A. Une seule carte « Ensuite » et un lien « Voir le reste »" checked>A. Une carte « Ensuite » et « Voir le reste »</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-ph="aj-a"></div>
+        <p class="note"><b>Pour</b> : on voit tout de suite la chose la plus utile après la carte principale. <b>Contre</b> : le reste passe par un lien de plus.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p3" value="B. Le tiroir « Ensuite » actuel, corrigé">B. Le tiroir « Ensuite » gardé, corrigé</span>
+        <div class="tel" data-ph="aj-b"></div>
+        <p class="note"><b>Corrections</b> : un compteur lisible (« 2 autres choses » au lieu d'un « 2 » seul), le libellé exact des choses à venir, et plus rien de listé une fois la chose faite.</p>
+      </label>
+    </div>
+    <label class="remarque">Remarques sur la planche 3<textarea class="rem" id="rem3"></textarea></label>
+  </section>
+
+  <!-- Planche 4 -->
+  <section class="planche" data-planche="4">
+    <div class="planche-tete">
+      <span class="num">Planche 4</span>
+      <h2>La présentation à la première ouverture</h2>
+      <p class="contrainte">Trois écrans au lieu de six ; l'explication du bouton Envie passe dans une bulle à la première arrivée sur Aujourd'hui.</p>
+    </div>
+    <div class="variantes" data-question="Présentation">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="A. Trois écrans, et une bulle pour le bouton Envie" checked>A. Trois écrans + une bulle</span>
+        <span class="reco">Recommandé</span>
+        <div class="ecrans">
+          <div class="paire"><div class="tel" data-ph="pres-1"></div><p class="legende">Écran 1 : bienvenue et vie privée</p></div>
+          <div class="paire"><div class="tel" data-ph="pres-2"></div><p class="legende">Écran 2 : « Où en êtes-vous ? »</p></div>
+          <div class="paire"><div class="tel" data-ph="pres-3"></div><p class="legende">Écran 3 : où trouver de l'aide</p></div>
+          <div class="paire"><div class="tel" data-ph="pres-bulle"></div><p class="legende">La bulle, à la première arrivée sur Aujourd'hui</p></div>
+        </div>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p4" value="B. Les six écrans actuels">B. Les six écrans actuels</span>
+        <div class="mini-grille" data-ph="pres-six"></div>
+        <p class="note"><b>Pour</b> : tout est dit d'emblée. <b>Contre</b> : six écrans avant de commencer.</p>
+      </label>
+    </div>
+    <div class="sous-question">
+      <h3>À la question de la date</h3>
+      <p>Pour « Je prépare un arrêt », « Je ne sais pas encore » remonte à côté de « Valider » : les deux boutons sont visibles sans défiler.</p>
+      <div class="variantes" data-question="« Je ne sais pas encore » à côté de « Valider »">
+        <label class="variante texte"><span class="choix"><input type="checkbox" name="p4b" value="Oui : « Je ne sais pas encore » à côté de « Valider »" checked>Oui, les deux boutons côte à côte</span><span class="reco">Recommandé</span>
+          <div class="tel extrait" data-ph="date-cote"></div></label>
+      </div>
+    </div>
+    <label class="remarque">Remarques sur la planche 4<textarea class="rem" id="rem4"></textarea></label>
+  </section>
+
+  <!-- Planche 5 -->
+  <section class="planche" data-planche="5">
+    <div class="planche-tete">
+      <span class="num">Planche 5</span>
+      <h2>Les noms</h2>
+      <p class="contrainte">Pas de téléphone ici : « aujourd'hui → proposé ». Chaque ligne est cochée ; décochez celles que vous ne voulez pas, ou proposez un autre nom.</p>
+    </div>
+    <div class="tableau-cadre"><table class="tableau" id="tab-noms"></table></div>
+    <label class="remarque">Remarques sur la planche 5<textarea class="rem" id="rem5"></textarea></label>
+  </section>
+
+  <!-- Planche 6 -->
+  <section class="planche" data-planche="6">
+    <div class="planche-tete">
+      <span class="num">Planche 6</span>
+      <h2>« Une question pour mieux vous connaître » : où la poser ?</h2>
+      <p class="contrainte">Un schéma des trois espaces suffit : le point montre où la question apparaît.</p>
+    </div>
+    <div class="variantes" data-question="Emplacement de la question">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="A. Un seul emplacement : Aujourd'hui" checked>A. Un seul emplacement : Aujourd'hui</span>
+        <span class="reco">Recommandé</span>
+        <div class="schema">
+          <div class="espace"><b>Aujourd'hui</b><span class="oui">● Une question pour mieux vous connaître</span></div>
+          <div class="espace"><b>Outils</b><span class="non">—</span></div>
+          <div class="espace"><b>Mon parcours</b><span class="non">—</span></div>
+        </div>
+        <p class="note"><b>Pour</b> : la personne la retrouve toujours au même endroit, sans redite. <b>Contre</b> : si elle ne passe pas par Aujourd'hui, elle ne la voit pas.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p6" value="B. Comme aujourd'hui : Aujourd'hui, Outils, Mon parcours">B. Comme aujourd'hui : trois emplacements</span>
+        <div class="schema">
+          <div class="espace"><b>Aujourd'hui</b><span class="oui">● Une question…</span></div>
+          <div class="espace"><b>Outils</b><span class="oui">● Une question…</span></div>
+          <div class="espace"><b>Mon parcours</b><span class="oui">● Une question…</span></div>
+        </div>
+        <p class="note"><b>Pour</b> : plus de chances qu'elle soit vue. <b>Contre</b> : la même question réapparaît partout.</p>
+      </label>
+    </div>
+    <label class="remarque">Remarques sur la planche 6<textarea class="rem" id="rem6"></textarea></label>
+  </section>
+
+  <!-- Planche 7 -->
+  <section class="planche" data-planche="7">
+    <div class="planche-tete">
+      <span class="num">Planche 7</span>
+      <h2>Mon parcours</h2>
+      <p class="contrainte">Moins de rubriques sur le chemin ; le défi et le compagnon deviennent des cartes repliées.</p>
+    </div>
+    <div class="variantes" data-question="Mon parcours">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="A. Trois rubriques, défi et compagnon repliés" checked>A. Trois rubriques</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel" data-ph="parc-a"></div>
+        <p class="note"><b>Pour</b> : un chemin court, lisible d'un coup d'œil ; le décor de galets est décalé sous le titre. <b>Contre</b> : défi et compagnon demandent un toucher pour s'ouvrir.</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p7" value="B. Les rubriques actuelles">B. Les rubriques actuelles</span>
+        <div class="tel" data-ph="parc-b"></div>
+        <p class="note"><b>Pour</b> : tout est déployé. <b>Contre</b> : long à parcourir. Cinq étapes sur le chemin (Mon objectif, Mon carnet, À essayer, Ce que j'ai fait, Mon compagnon), puis dessous « Choisir mes repères », « Ce que j'ai remarqué » et les numéros d'aide.</p>
+      </label>
+    </div>
+    <label class="remarque">Remarques sur la planche 7<textarea class="rem" id="rem7"></textarea></label>
+  </section>
+
+  <!-- Planche 8 -->
+  <section class="planche" data-planche="8">
+    <div class="planche-tete">
+      <span class="num">Planche 8</span>
+      <h2>La barre du bas</h2>
+      <p class="contrainte">Les deux barres sont dessinées à l'échelle d'un téléphone de 360 px de large.</p>
+    </div>
+    <div class="variantes" data-question="Barre du bas">
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" value="A. « Accueil · Comprendre · Envie · Outils · Parcours », libellés à 13 px" checked>A. « Accueil » en première case, libellés à 13 px</span>
+        <span class="reco">Recommandé</span>
+        <div class="tel extrait" data-ph="barre-a"></div>
+        <p class="note"><b>Pour</b> : « Accueil » est plus court, les libellés plus grands. <b>Contre</b> : « Accueil » devient le nom de l'espace à la place de « Aujourd'hui ».</p>
+      </label>
+      <label class="variante">
+        <span class="choix"><input type="radio" name="p8" value="B. Actuelle : « Aujourd'hui » en première case, libellés à 12 px">B. Actuelle : « Aujourd'hui », libellés à 12 px</span>
+        <div class="tel extrait" data-ph="barre-b"></div>
+        <p class="note"><b>Pour</b> : rien ne change. <b>Contre</b> : « Aujourd'hui » est le plus long libellé, après « Comprendre » ; le texte est plus petit.</p>
+      </label>
+    </div>
+    <label class="remarque">Remarques sur la planche 8<textarea class="rem" id="rem8"></textarea></label>
+  </section>
+
+  <h2 class="partie">Partie B — les textes cliniques à valider</h2>
+  <div id="partieB" style="display:contents"></div>
+
+  <section class="planche">
+    <h2>Mes choix</h2>
+    <p>Le texte ci-dessous se met à jour à chaque case cochée. Copiez-le et collez-le dans la conversation.</p>
+    <label class="remarque" for="rg">Remarque générale (facultatif)<textarea id="rg"></textarea></label>
+    <button type="button" id="copier">Copier mes choix</button>
+    <span id="etat" role="status"></span>
+    <label class="remarque" for="sortie">Texte à coller<textarea id="sortie" readonly></textarea></label>
+  </section>
+</main>
+<script>
+{
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const N = (s) => '<span style="text-decoration:underline dotted var(--vigilance);text-decoration-thickness:2px;text-underline-offset:3px">' + s + '</span>';
+
+  /* ---------- briques d'écran ---------- */
+  function onglets(o) {
+    o = o || {};
+    const prem = o.accueil ? 'Accueil' : "Aujourd'hui";
+    const noms = [prem, 'Comprendre', 'Envie', 'Outils', 'Parcours'];
+    const actif = o.actif === undefined ? 0 : o.actif;
+    return '<div class="onglets' + (o.f12 ? ' f12' : '') + '">' + noms.map((n, i) =>
+      '<span class="' + (i === 2 ? 'envie' : (i === actif ? 'actif' : '')) + '">' + n + '</span>').join('') + '</div>';
+  }
+  function tel(inner, pied) { return inner + (pied || ''); }
+  function galets(decale) {
+    return '<svg class="galets" width="320" height="22" viewBox="0 0 320 22" aria-hidden="true" style="margin-left:' + (decale ? 34 : 0) + 'px">' +
+      '<ellipse cx="22" cy="12" rx="16" ry="8" fill="#c9bfae"/><ellipse cx="62" cy="9" rx="13" ry="7" fill="#b7ac99"/>' +
+      '<ellipse cx="98" cy="13" rx="17" ry="8" fill="#d6cdbd"/><ellipse cx="138" cy="10" rx="12" ry="7" fill="#c3b8a5"/>' +
+      '<ellipse cx="172" cy="13" rx="15" ry="8" fill="#b7ac99"/></svg>';
+  }
+  function entete(titre, sous, decale) {
+    return '<div><div class="ac-tete"><span class="t1">' + titre + '</span>' + (titre === 'Mon parcours' ? '<span class="doux" aria-hidden="true">⚙</span>' : '') + '</div>' +
+      (sous ? '<div class="doux">' + sous + '</div>' : '') + '</div>' + galets(decale);
+  }
+  const QUESTION = 'Votre envie de fumer, en ce moment ? <span class="fac">(facultatif)</span>';
+  function cases11() {
+    let c = '';
+    for (let i = 0; i <= 10; i++) c += '<i>' + (i === 0 || i === 5 || i === 10 ? i : '') + '</i>';
+    return '<div class="cases">' + c + '</div>';
+  }
+  function cases2(choisie) {
+    let a = '', b = '';
+    for (let i = 0; i <= 5; i++) a += '<i' + (i === choisie ? ' class="choisie"' : '') + '>' + i + '</i>';
+    for (let i = 6; i <= 10; i++) b += '<i' + (i === choisie ? ' class="choisie"' : '') + '>' + i + '</i>';
+    b += '<i class="vide">·</i>';
+    return '<div class="cases2">' + a + '</div><div class="reperes"><span>aucune</span><span></span></div>' +
+      '<div class="cases2">' + b + '</div><div class="reperes"><span></span><span>très forte</span></div>';
+  }
+  function echelle(forme) {
+    if (forme === 'replie') return '<div class="carte replie"><span>Noter mon envie <span class="fac">(facultatif)</span></span><span class="chev">›</span></div>';
+    const q = '<p class="ech-q">' + (forme === 'ouvert' ? 'Noter mon envie <span class="fac">(facultatif)</span>' : QUESTION) + '</p>';
+    if (forme === 'c') return '<div class="ech">' + q + cases11() + '<div class="reperes"><span>aucune</span><span>très forte</span></div></div>';
+    return '<div class="ech">' + q + cases2(null) + '</div>';
+  }
+  function exo(depart, forme, extrait) {
+    const noter = '<span class="noter">✎ Noter une pensée-piège</span>';
+    const barre = '<div class="barre-outil"><span class="ic">‹</span><span class="t">Respirer pour redescendre</span><span class="ic">☆</span><span class="ic">✕</span></div>';
+    let corps;
+    if (extrait) {
+      corps = '<div class="ecran">' + barre + echelle(forme) + noter + '</div>';
+      return corps;
+    }
+    const cercle = depart === 'auto'
+      ? '<div class="souffle"><span>Inspirez…<small>00:42</small></span></div><span class="btn contour centre">Pause</span><p class="doux centre">Suivez le cercle : il grandit, puis il revient.</p>'
+      : '<div class="souffle"><span>Prêt ?</span></div><span class="btn centre">Démarrer l\'exercice</span><p class="doux centre">Suivez le cercle : il grandit, puis il revient.</p>';
+    corps = '<div class="ecran">' + barre + echelle(forme) + noter + cercle + '</div>' +
+      '<div class="pied"><span class="btn plein">J\'ai terminé</span></div>';
+    return corps;
+  }
+  function carteMoment() {
+    return '<div class="carte"><span class="eyebrow">Mon prochain pas</span><span class="t2">Noter une première cigarette</span><span class="doux">Une minute suffit : ajoutez-la à votre carnet.</span><span class="btn" style="align-self:flex-start">Commencer</span></div>';
+  }
+  function rangNoter() { return '<div class="rang"><span>Noter une cigarette</span><span class="chev" style="font-size:22px">+</span></div>'; }
+  function aujA() {
+    return '<div class="ecran">' + entete('En chemin', 'Mardi 22 décembre') + carteMoment() + rangNoter() +
+      '<div class="carte"><span class="eyebrow">' + N('Ensuite') + '</span><span class="gras">Comment vous sentez-vous aujourd\'hui ?</span>' +
+      '<div class="puces"><span class="puce">Bien</span><span class="puce">Comme ci, comme ça</span><span class="puce">Pas très bien</span></div></div>' +
+      '<span class="lien">' + N('Voir le reste ›') + '</span></div>' + onglets();
+  }
+  function aujB() {
+    return '<div class="ecran">' + entete('En chemin', 'Mardi 22 décembre') + carteMoment() + rangNoter() +
+      '<div class="rang"><span>Ensuite<span class="sous">' + N('Le point du jour · Une question') + '</span></span><span class="compte">' + N('2 autres choses') + ' ›</span></div>' +
+      '<p class="doux">Une fois une chose faite, elle quitte la liste : plus rien n\'est listé pour elle.</p></div>' + onglets();
+  }
+  function pres(num) {
+    const pied = '<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><span class="doux">' + num + ' sur 3</span><span class="btn">Suivant</span></div>';
+    const rond = '<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true" style="align-self:center"><ellipse cx="60" cy="78" rx="46" ry="8" fill="#e3dccb"/><circle cx="60" cy="40" r="30" fill="oklch(48% 0.08 230 / 0.16)" stroke="oklch(48% 0.08 230)" stroke-width="2"/><path d="M44 42 L56 54 L78 28" fill="none" stroke="oklch(48% 0.08 230)" stroke-width="4" stroke-linecap="round"/></svg>';
+    if (num === 1) return '<div class="ecran"><span class="retour" style="visibility:hidden">‹</span>' + rond + '<span class="t1">Bienvenue</span>' +
+      '<p>Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme.</p>' +
+      '<p>' + N('Elle ne fixe pas votre dose : elle vous aide à l\'ajuster, avec votre soignant.') + ' Elle ne remplace pas un professionnel de santé.</p>' +
+      '<p>Ce que vous notez et ce que vous répondez reste sur l\'appareil : rien n\'est envoyé. Vous pouvez tout effacer quand vous voulez.</p>' + pied + '</div>';
+    if (num === 2) return '<div class="ecran"><span class="t1">Où en êtes-vous ?</span><p class="doux">Votre réponse change ce que l\'app vous montre. Vous pourrez la changer quand vous voulez.</p>' +
+      [['Je n\'y suis pas encore', 'Je me pose des questions sur mon tabac, sans avoir décidé.'], ['Je prépare un arrêt', 'J\'ai une date en tête, ou je vais la choisir.'], ['Je diminue', 'Je fume moins, sans viser l\'arrêt pour l\'instant.'], ['J\'ai arrêté', 'Je ne fume plus depuis une date.']]
+        .map((r) => '<div class="ligne"><span>' + r[0] + '<span class="sous">' + r[1] + '</span></span><span class="chev">›</span></div>').join('') +
+      '<span class="lien">Plus tard</span>' + pied + '</div>';
+    return '<div class="ecran"><span class="t1">Où trouver de l\'aide</span>' +
+      '<p>Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l\'accompagnement par un professionnel.</p>' +
+      '<div class="carte"><span>Si vous avez des idées noires : appelez le <span class="lien">3114</span>.</span><span>Pour être accompagné(e) : Tabac info service, <span class="lien">39 89</span>.</span></div>' +
+      '<p class="doux">Ces numéros restent dans Mon parcours.</p>' + pied.replace('Suivant', 'Commencer') + '</div>';
+  }
+  function presBulle() {
+    return '<div class="ecran">' + entete('En chemin', 'Mardi 22 décembre') + carteMoment() + rangNoter() + '</div>' +
+      '<div class="voile"></div><div class="bulle"><span>Au centre de la barre du bas, « <b>Envie</b> » lance tout de suite un exercice.</span><span class="ok">Compris</span></div>' + onglets();
+  }
+  function presSix() {
+    const T = [['Bienvenue', 0], ['Quand l\'envie arrive', 0], ['Comprendre, et suivre son chemin', 0], ['Rien ne quitte votre téléphone', 0], ['Où trouver de l\'aide', 0], ['Où en êtes-vous ?', 1]];
+    return T.map((t, i) => '<div class="mini"><span class="n">' + (i + 1) + ' sur 6</span><span class="titre">' + t[0] + '</span><span class="trait"></span><span class="trait court"></span><span class="pastille"></span></div>').join('');
+  }
+  function dateCote() {
+    return '<div class="ecran"><span class="t2">Quelle date choisissez-vous ?</span><div class="champ rempli">05/01/2027</div>' +
+      '<div style="display:flex;gap:10px"><span class="btn" style="flex:1">Valider</span><span class="btn contour" style="flex:1.4;padding:0 10px">' + N('Je ne sais pas encore') + '</span></div></div>';
+  }
+  function parcA() {
+    return '<div class="ecran">' + entete('Mon parcours', '', true) +
+      '<div style="display:flex;flex-direction:column;gap:14px;margin-top:4px">' +
+      '<div class="pierre faite"><span class="eyebrow">Mon objectif</span><div class="carte"><span class="gras">Je prépare un arrêt</span><span class="doux">Date choisie : 5 janvier</span><span class="lien">Changer d\'objectif ›</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">Mon carnet</span><div class="carte"><span><b style="font-size:22px">3</b> consommations notées ces 7 derniers jours</span><span class="btn" style="align-self:flex-start">+ Noter une cigarette</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">Ce que j\'ai fait</span><div class="carte"><span class="doux">2 envies traversées</span><span class="lien">Mes victoires ›</span></div></div>' +
+      '<div class="rang">' + N('Mon défi') + '<span class="chev">›</span></div><div class="rang">' + N('Mon compagnon') + '<span class="chev">›</span></div></div></div>' + onglets({ actif: 4 });
+  }
+  function parcB() {
+    return '<div class="ecran coupe">' + entete('Mon parcours', '') +
+      '<div style="display:flex;flex-direction:column;gap:12px">' +
+      '<div class="pierre faite"><span class="eyebrow">Fait</span><div class="carte"><span class="gras">Je prépare un arrêt</span><span class="lien">Changer d\'objectif ›</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">Prochain pas</span><div class="carte"><span class="gras">Mon carnet</span><span class="doux">3 consommations notées</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">À essayer</span><div class="carte"><span>Mes premiers pas ›</span><span>Le défi du moment</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">Ce que j\'ai fait</span><div class="carte"><span>2 envies traversées</span></div></div>' +
+      '<div class="pierre"><span class="eyebrow">Mon compagnon</span><div class="carte"><span>Il grandit avec vos pas.</span></div></div>' +
+      '<div class="carte"><span class="gras">Choisir mes repères</span></div></div></div>' + onglets({ actif: 4 });
+  }
+  const PH = {
+    'exo-auto': () => exo('auto', 'c'),
+    'exo-attente': () => exo('attente', 'c'),
+    'ech-replie': () => exo('', 'replie', true),
+    'ech-ouvert': () => exo('', 'ouvert', true),
+    'ech-b': () => exo('', 'b', true),
+    'ech-c': () => exo('', 'c', true),
+    'aj-a': aujA, 'aj-b': aujB,
+    'pres-1': () => pres(1), 'pres-2': () => pres(2), 'pres-3': () => pres(3), 'pres-bulle': presBulle, 'pres-six': presSix,
+    'date-cote': dateCote,
+    'parc-a': parcA, 'parc-b': parcB,
+    'barre-a': () => onglets({ accueil: true, f12: false }),
+    'barre-b': () => onglets({ f12: true })
+  };
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.innerHTML = PH[el.dataset.ph](); });
+  // barre du bas A : libellés à 13 px (déjà la valeur de base) ; B : 12 px (classe f12)
+
+  /* ---------- planche 5 : les noms ---------- */
+  const LIGNES = [
+    ['Mes substituts', 'Les six formes'],
+    ['Bien utiliser mes substituts', 'Ajuster au quotidien'],
+    ['Les fiches', 'Situations courantes'],
+    ['Les dossiers', 'Pour comprendre'],
+    ['« Parcours » (barre) et « Mon parcours » (titre)', 'Mon parcours (partout)'],
+    ['Donner mon chiffre de la semaine', 'Combien de cigarettes par jour cette semaine ?']
+  ];
+  document.getElementById('tab-noms').innerHTML = '<thead><tr><th>Aujourd\'hui</th><th>Proposé</th><th>Choix</th><th>Autre nom</th></tr></thead><tbody>' +
+    LIGNES.map((l, i) => '<tr data-question="' + esc(l[0] + ' → ' + l[1]) + '"><td class="ancien">' + esc(l[0]) + '</td><td class="nouveau">→ ' + esc(l[1]) + '</td>' +
+      '<td><label><input type="checkbox" name="c5-' + i + '" value="Nom proposé retenu" checked>Retenu</label></td>' +
+      '<td><input class="autre" type="text" name="a5-' + i + '" aria-label="Autre nom pour ' + esc(l[0]) + '" placeholder="autre nom"></td></tr>').join('') + '</tbody>';
+
+  /* ---------- partie B : textes cliniques ---------- */
+  const NR = 'texte actuel non retrouvé';
+  const TEXTES = [
+    { n: 9, titre: 'Accueil : ce que l\'app ne fait pas', ou: 'Écran 1 de la présentation',
+      actuel: 'Elle ne donne ni dose ni avis médical, et ne remplace pas un professionnel de santé.',
+      propose: 'Elle ne fixe pas votre dose : elle vous aide à l\'ajuster, avec votre soignant.',
+      note: 'Cette phrase prend la place de « Elle ne donne ni dose ni avis médical ». Dites en remarque si « et ne remplace pas un professionnel de santé » doit rester à sa suite.' },
+    { n: 10, titre: 'Ajuster mon patch : phrase d\'entrée', ou: 'Écran « Ajuster mon patch »',
+      actuel: null, propose: 'Si votre soignant vous a proposé d\'ajuster par quarts de patch, cet écran vous aide à le faire.',
+      note: 'Aujourd\'hui, l\'écran ne porte sous le patch que « En cas de doute, voyez votre soignant. »' },
+    { n: 11, titre: 'Ajuster mon patch : la butée', ou: 'Écran « Ajuster mon patch »',
+      actuel: null, propose: 'Parlez-en à votre soignant avant d\'aller plus loin.',
+      note: 'La phrase s\'affiche quand la personne a monté la dose plusieurs fois de suite.',
+      extra: { name: 'p11b', q: 'Après combien de hausses de suite ?', opts: [['Après 2 hausses de suite', true], ['Après 3 hausses de suite', false]] } },
+    { n: 12, titre: 'Ajuster mon patch : la découpe', ou: 'Écran « Ajuster mon patch »',
+      actuel: null, propose: 'Tous les patchs ne se découpent pas : demandez à votre pharmacien.' },
+    { n: 13, titre: 'Trop de nicotine', ou: 'Section « Observer » de « Bien utiliser mes substituts »',
+      actuel: 'Manquer de nicotine est fréquent. En avoir trop est rare, et sans danger.',
+      propose: 'En avoir trop est rare. Les signes sont désagréables et passent en revenant à l\'étape précédente. Les signes qui demandent un avis rapide sont dans « Les limites ».',
+      note: 'Ce texte remplace « En avoir trop est rare, et sans danger. » ; « Manquer de nicotine est fréquent. » reste devant.' },
+    { n: 14, titre: 'Médicaments sur ordonnance (nouveau)', ou: 'Dossier « Hypnose, acupuncture et autres », écran de ce qui a fait ses preuves ; et « Où trouver de l\'aide »',
+      actuel: '« Les substituts nicotiniques et l\'accompagnement par un professionnel augmentent nettement les chances d\'arrêter : c\'est démontré. » (aucun médicament cité)',
+      propose: 'Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s\'ils vous conviennent.',
+      note: 'Cité comme une option existante, à voir avec le médecin, sans la classer au-dessus des substituts.' },
+    { n: 15, titre: 'Vapoteuse : après la phrase sur son efficacité', ou: 'Dossier « La vapoteuse pour arrêter », écran « Ce qu\'elle apporte pour arrêter »',
+      actuel: 'Dans les études, passer complètement à la vapoteuse a aidé plus de personnes à arrêter de fumer que les substituts nicotiniques.',
+      propose: 'Beaucoup de personnes qui arrêtent ainsi continuent de vapoter longtemps. Le but final reste de se passer aussi de la vapoteuse, sans se presser.',
+      note: 'À ajouter juste après la phrase actuelle, qui reste telle quelle.' },
+    { n: 16, titre: 'Humeur', ou: 'Texte le plus proche aujourd\'hui : la réponse à « Très mal » dans le point du jour',
+      actuel: 'Arrêter ou diminuer peut rendre l\'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.',
+      propose: 'Les premières semaines, l\'humeur peut être plus fragile : c\'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu\'avant.',
+      note: 'Ce texte prend la place de la première phrase (« Arrêter ou diminuer peut rendre l\'humeur plus fragile pendant un temps. »). La suite reste : « Si vous vous sentez très mal… » et le 3114.',
+      aPart: { name: 'p16b', texte: 'Retirer le 3114 de la présentation (écran « Où trouver de l\'aide » : « Si vous avez des idées noires : appelez le 3114 »). Il reste dans « À propos » et après la réponse « Très mal ».', val: 'Oui : retirer le 3114 de la présentation', reco: true } },
+    { n: 17, titre: 'Questionnaires (CDS-12, Horn)', ou: 'Tests de dépendance, dans Outils', special: 'q17' },
+    { n: 18, titre: 'Sources', ou: 'Fin des dossiers et fiches ; page dans « À propos »', special: 'q18' },
+    { n: 19, titre: 'Fiches à écrire', ou: 'Comprendre', special: 'q19' }
+  ];
+  const Q17 = [
+    ['Résultat du CDS-12 en mots', 'Le résultat du CDS-12 est rendu en mots (« ce qui pèse le plus pour vous », les deux ou trois réponses les plus marquées) au lieu d\'un score nu.', 'Aujourd\'hui : un score de 12 à 60, sans les mots.'],
+    ['Horn comme une exploration', 'Le test de Horn est présenté comme une exploration : les deux dimensions dominantes en mots, sans « sur 15 ».', 'Aujourd\'hui : six sous-scores de 3 à 15.'],
+    ['Délai avant la première cigarette', 'L\'écran dit que le délai avant la première cigarette est le repère le plus parlant de la dépendance physique.', ''],
+    ['Question 0–100 réécrite', 'La question 0–100 devient « À quel point vous sentez-vous dépendant(e) de la cigarette ? », avec un curseur sans valeur posée au départ.', 'Texte actuel : « Indiquez par un chiffre entre 0 et 100 quel est votre degré de dépendance des cigarettes : 0 = je ne suis absolument pas dépendant(e) des cigarettes ; 100 = je suis extrêmement dépendant(e) des cigarettes ». Revers : on s\'écarte du libellé validé de l\'item d\'origine.']
+  ];
+  const Q18 = [
+    ['Ligne « D\'après : … »', 'Une ligne « D\'après : … » en fin de chaque dossier et de chaque fiche.'],
+    ['Page « Sources »', 'Une page « Sources » dans « À propos ».']
+  ];
+  const Q19 = ['Comment obtenir mes substituts (prescripteurs, remboursement)', 'Combien de temps dure le traitement', 'Gommes, pastilles, spray : les gestes', 'Grossesse', 'Alcool et cannabis'];
+
+  function planche(t) {
+    let h = '<section class="planche" data-planche="' + t.n + '"><div class="planche-tete"><span class="num">Planche ' + t.n + '</span><h2>' + esc(t.titre) + '</h2><p class="contrainte">' + esc(t.ou) + '</p></div>';
+    if (!t.special) {
+      h += '<div class="versions"><div class="version"><span class="ou">Aujourd\'hui</span>' +
+        (t.actuel ? '<q>' + esc(t.actuel) + '</q>' : '<span class="absent">' + NR + '</span>') + '</div>' +
+        '<div class="version propose"><span class="ou">Proposé</span><q>' + esc(t.propose) + '</q></div></div>';
+      if (t.note) h += '<p class="note large">' + esc(t.note) + '</p>';
+      h += '<div class="exclusifs" data-question="Verdict">' +
+        '<label><input type="radio" name="p' + t.n + '" value="Validé tel quel" checked>Validé tel quel</label>' +
+        '<label><input type="radio" name="p' + t.n + '" value="À reformuler (voir remarque)">À reformuler (voir remarque)</label>' +
+        '<label><input type="radio" name="p' + t.n + '" value="Ne pas changer">Ne pas changer</label></div>';
+      if (t.extra) {
+        h += '<div class="cases-a-part" data-question="' + esc(t.extra.q) + '"><div class="l"><b>' + esc(t.extra.q) + '</b>' + t.extra.opts.map((o) =>
+          '<label><input type="radio" name="' + t.extra.name + '" value="' + esc(o[0]) + '"' + (o[1] ? ' checked' : '') + '>' + esc(o[0]) + (o[1] ? ' <span class="reco">recommandé</span>' : '') + '</label>').join('') + '</div></div>';
+      }
+      if (t.aPart) {
+        h += '<div class="cases-a-part" data-question="Case à part"><div class="l"><label><input type="checkbox" name="' + t.aPart.name + '" value="' + esc(t.aPart.val) + '" checked>' + esc(t.aPart.texte) + ' <span class="reco">recommandé</span></label></div></div>';
+      }
+    } else if (t.special === 'q17') {
+      h += '<p class="note large">Quatre cases indépendantes, toutes cochées par défaut : décochez ce que vous ne voulez pas.</p><div class="cases-a-part">' + Q17.map((q, i) =>
+        '<div data-question="' + esc(q[0]) + '"><div class="l"><label><input type="checkbox" name="p17' + 'abcd'[i] + '" value="' + esc(q[0]) + '" checked>' + esc(q[1]) + ' <span class="reco">recommandé</span></label></div>' +
+        (q[2] ? '<p class="t">' + esc(q[2]) + '</p>' : '') + '</div>').join('') + '</div>';
+    } else if (t.special === 'q18') {
+      h += '<div class="cases-a-part">' + Q18.map((q, i) =>
+        '<div data-question="' + esc(q[0]) + '"><div class="l"><label><input type="checkbox" name="p18' + 'ab'[i] + '" value="' + esc(q[0]) + '" checked>' + esc(q[1]) + ' <span class="reco">recommandé</span></label></div></div>').join('') + '</div>';
+    } else if (t.special === 'q19') {
+      h += '<p class="note large">Ces fiches ne sont pas rédigées ici : leur texte sera proposé à part, sourcé, pour relecture. Cochez celles à préparer.</p><div class="cases-a-part">' + Q19.map((q, i) =>
+        '<div data-question="Fiche à préparer : ' + esc(q) + '"><div class="l"><label><input type="checkbox" name="p19' + 'abcde'[i] + '" value="' + esc(q) + '" checked>' + esc(q) + ' <span class="reco">recommandé</span></label></div></div>').join('') + '</div>';
+    }
+    h += '<label class="remarque">Remarques sur la planche ' + t.n + '<textarea class="rem" id="rem' + t.n + '"></textarea></label></section>';
+    return h;
+  }
+  document.getElementById('partieB').innerHTML = TEXTES.map(planche).join('');
+
+  /* ---------- le texte à copier ---------- */
+  const sortie = document.getElementById('sortie');
+  const etat = document.getElementById('etat');
+  function texte() {
+    const L = ['Choix — audit du 22 décembre 2026', ''];
+    const rems = [];
+    document.querySelectorAll('.planche[data-planche]').forEach(function (p) {
+      const titre = p.querySelector('h2').textContent.trim();
+      L.push('Planche ' + p.dataset.planche + ' — ' + titre);
+      p.querySelectorAll('[data-question]').forEach(function (q) {
+        const entrees = [...q.querySelectorAll('input[type=radio],input[type=checkbox]')];
+        if (!entrees.length) return;
+        const radios = entrees.filter((i) => i.type === 'radio');
+        const question = q.dataset.question;
+        if (radios.length) {
+          const c = radios.find((r) => r.checked);
+          L.push('  ' + question + ' : ' + (c ? c.value : 'aucun choix'));
+        } else {
+          entrees.forEach(function (c) {
+            let l = '  ' + question + (entrees.length > 1 ? ' — ' + c.value : '') + ' : ' + (c.checked ? 'oui' : 'non');
+            if (entrees.length === 1 && c.value && c.value !== 'Nom proposé retenu') l = '  ' + question + ' : ' + (c.checked ? 'oui — ' + c.value : 'non');
+            const autre = q.querySelector('input.autre');
+            if (autre && autre.value.trim()) l += ' (autre nom : ' + autre.value.trim() + ')';
+            L.push(l);
+          });
+        }
+      });
+      const r = p.querySelector('textarea.rem');
+      if (r && r.value.trim()) rems.push('Planche ' + p.dataset.planche + ' : ' + r.value.trim());
+    });
+    L.push('');
+    if (rems.length) { L.push('Remarques :'); rems.forEach((x) => L.push('  ' + x)); L.push(''); }
+    const rg = document.getElementById('rg').value.trim();
+    if (rg) L.push('Remarque générale : ' + rg);
+    return L.join('\n').trim();
+  }
+  function maj() { sortie.value = texte(); etat.textContent = ''; }
+  document.addEventListener('input', function (e) { if (e.target !== sortie) maj(); });
+  document.addEventListener('change', maj);
+  document.getElementById('copier').addEventListener('click', function () {
+    sortie.value = texte();
+    function repli() {
+      sortie.focus(); sortie.select();
+      etat.textContent = 'Copie automatique refusée : le texte est sélectionné, faites Ctrl+C.';
+    }
+    try {
+      navigator.clipboard.writeText(sortie.value).then(function () {
+        etat.textContent = 'Copié. Collez-le dans la conversation.';
+      }, repli);
+    } catch (err) { repli(); }
+  });
+  maj();
+}
+</script>
+</body>
+</html>
