@@ -4,6 +4,21 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S7 — Aujourd'hui : une carte « Ensuite », la question à un seul endroit (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : Aujourd'hui, avec un objectif choisi ; répondre au point du jour, puis « Voir le reste ».
+
+- [ ] **Une seule carte « Ensuite » suffit-elle**, ou cache-t-on trop derrière « Voir le reste » ?
+- [ ] **Avec « Mon prochain pas » au-dessus, « Ensuite » n'est pas visible à l'arrivée** : il faut faire défiler (la carte du pas est haute). Avec une carte plus courte, une victoire par exemple, elle se voit. Est-ce gênant ?
+- [ ] **Le point du jour prend presque tout l'écran** une fois montré avec ses deux questions. Trop ?
+
+Choix pris sans toi :
+
+- [ ] **Une question de profil par jour, pas une par visite.** Avant, revenir sur Aujourd'hui en posait une autre. Revers : avec les autres écrans retirés, le profil se remplit plus lentement, sauf à faire les questionnaires en entier.
+- [ ] **« Très mal » au point du jour** : la carte ne part pas, elle montre l'aide (3114, 15, 112) toute la journée ; la suite est derrière « Voir le reste ».
+- [ ] **Une victoire gagnée en répondant** ne surgit pas tout de suite : elle s'annonce à la visite suivante.
+- [ ] La phrase neuve « Le point du jour : c'est noté. » : « C'est noté. » seul, sous « Noter une cigarette », se lisait comme une cigarette notée.
+
 ## P22/S5 — « Envie » lance la respiration (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : toucher « Envie » ; puis Outils → « Tous les outils » → Respirer, pour comparer.
@@ -235,7 +250,7 @@ Choix pris sans toi (aspect, l'option la plus sobre, aux bilans de `plans/P21/S2
 - [ ] **Respirer, la bascule** — « Passer en 4-7-8 » / « Passer en 5 s / 5 s » : les libellés se comprennent-ils, le bouton se trouve-t-il ? Les deux bulles « i » (textes validés en G1) : se lisent-elles bien dans la page ? Respirer se rouvre-t-il sur le dernier rythme, sans surprise ?
 - [ ] **Les mots nouveaux à revalider** (tous marqués `// à revalider (Thibault)` dans le code ; listés ici écran par écran) :
   - la barre : « Envie » (case centrale), « Outils » et « Parcours » (libellés courts) ;
-  - Aujourd'hui : « Ensuite », les noms courts de la sous-ligne (« votre objectif », « pour bien commencer », « le suivi de votre objectif », « choisir un compagnon », « le point du jour », « à lire aujourd'hui », « une question », « un nouveau niveau », « une victoire »), la phrase lue par le lecteur d'écran sous « Noter une cigarette » (« Ajoutez-la à votre carnet de suivi en quelques secondes. ») ;
+  - Aujourd'hui : la phrase lue par le lecteur d'écran sous « Noter une cigarette » (« Ajoutez-la à votre carnet de suivi en quelques secondes. ») ;
   - Mon parcours : « Prochain pas », « Fait », « À venir » (lus au lecteur d'écran), « Ce que j'ai fait », « Il grandit avec vos pas. », « afficher mes points », « Réglages » ;
   - Outils : « Qu'est-ce qui se passe ? », « Maintenant », « Pour la prochaine fois », le mot « Retour » (il remplace « Accueil » et « Autre situation »), la phrase de « Pour vous » (« D'après vos réponses, ces outils pourraient vous aider en premier. Ce n'est pas une prédiction… ») ;
   - Respirer : les libellés de la bascule (voir plus haut) ;
@@ -275,7 +290,6 @@ Le parcours entier, au téléphone à 360 × 640 : toucher « Envie » lance l'e
 - [ ] La barre à 360 px : les cinq libellés lisibles, « Envie » au centre ni trop gros ni noyé ; le mot « Envie » et la boussole ; les libellés courts « Outils » et « Parcours ».
 - [ ] Le chemin de pierres (trois galets et la pousse de l'icône, en haut à droite du bandeau) : formes, place, hauteur ; la date en toutes lettres au-dessus du nom de l'app.
 - [ ] L'ordre de la carte du moment (objectif · pour bien commencer · suivi · choisir un compagnon · annonce · point du jour · à lire · question) : la bonne carte vient-elle en premier ?
-- [ ] Le mot « Ensuite », son compte et sa sous-ligne de noms courts (« Une victoire · le point du jour · une question ») ; les noms courts eux-mêmes.
 - [ ] L'accueil tient-il sans défiler à 360 × 640, carte la plus longue comprise (« Où en êtes-vous ? », « Choisir un compagnon ») ?
 - [ ] La présentation (écran 2 et `GESTE_ENVIE`, `src/patient/ouverture/textes.ts`) parle encore de « J'ai une envie de fumer » sur Aujourd'hui, qui n'y est plus : texte validé, non touché ici, à réécrire.
 
