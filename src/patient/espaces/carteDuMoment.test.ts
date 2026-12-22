@@ -1,6 +1,6 @@
 /**
  * La carte du moment d'Aujourd'hui (P16/S1) : l'ordre des huit cartes, la première qui a quelque
- * chose à montrer, les suivantes sous « Ensuite » avec leurs noms courts. Fonction pure : chaque cas
+ * chose à montrer, les suivantes sous « Ensuite », et ce qu'il en reste au fil de la visite. Fonctions pures : chaque cas
  * part d'un état où aucune carte n'a rien à montrer, puis en allume une ou plusieurs.
  */
 import { describe, expect, it } from 'vitest';
@@ -13,8 +13,9 @@ import { etatVide as progressionVide, type EtatProgression } from '../progressio
 import { progression as progressionDe } from '../progression/points';
 import { contexteVictoires } from '../progression/useProgression';
 import { victoiresObtenues } from '../progression/victoires';
+import { questionFaiteLe } from '../questions/QuestionRepartie';
 import { ORDRE_QUESTIONS } from '../tests/moteur';
-import { carteDuMoment, ORDRE_CARTES, premierGesteFait, sousLigne, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { carteDuMoment, ORDRE_CARTES, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 
 const JOUR = '2026-12-15';
 const FICHE = FICHES[0];
@@ -41,6 +42,7 @@ function rien(patch: Partial<SourcesCarte> = {}): SourcesCarte {
     propositions: [],
     valeurs: TOUT_REPONDU,
     questionsPassees: {},
+    questionFaite: false,
     ...patch,
   };
 }
@@ -91,12 +93,12 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
   });
 
   it('rien à montrer : aucune carte, « Ensuite » vide', () => {
-    expect(carteDuMoment(rien())).toEqual({ carte: null, ensuite: [], noms: [], revue: false });
+    expect(carteDuMoment(rien())).toEqual({ carte: null, ensuite: [], revue: false });
   });
 
   for (const id of ORDRE_CARTES) {
     it(`seule « ${id} » a quelque chose à montrer : elle est la carte, « Ensuite » est vide`, () => {
-      expect(carteDuMoment(rien(ALLUMER[id]))).toEqual({ carte: id, ensuite: [], noms: [], revue: false });
+      expect(carteDuMoment(rien(ALLUMER[id]))).toEqual({ carte: id, ensuite: [], revue: false });
     });
   }
 
@@ -109,7 +111,6 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     expect(carteDuMoment(rien(suite))).toEqual({
       carte: 'annonce',
       ensuite: ['pointDuJour', 'aLire', 'question'],
-      noms: ['le point du jour', "à lire aujourd'hui", 'une question'],
       revue: false,
     });
     expect(carteDuMoment(rien({ ...ALLUMER.aLire, ...ALLUMER.question })).carte).toBe('aLire');
@@ -125,7 +126,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     const m = carteDuMoment(
       rien({ objectif: objectif(), premiersPas: { objectif: 'arrete', range: false }, ...ALLUMER.choixCompagnon, ...ALLUMER.annonce }),
     );
-    expect(m).toEqual({ carte: 'objectif', ensuite: ['annonce'], noms: ['une victoire'], revue: false });
+    expect(m).toEqual({ carte: 'objectif', ensuite: ['annonce'], revue: false });
   });
 
   it('premiers pas et suivi ensemble : premiers pas d\'abord, le suivi sous « Ensuite »', () => {
@@ -141,7 +142,6 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     expect(m).toEqual({
       carte: 'premiersPas',
       ensuite: ['suivi', 'choixCompagnon'],
-      noms: ['le suivi de votre objectif', 'choisir un compagnon'],
       revue: false,
     });
   });
@@ -151,13 +151,12 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     expect(carteDuMoment(rien({ objectif: ARRETE, premiersPas: { objectif: 'diminue', range: false } })).carte).toBeNull();
   });
 
-  it('le nom de l\'annonce dit ce qu\'elle annonce : un nouveau niveau (points affichés), sinon une victoire', () => {
+  it('un nouveau niveau à annoncer attend sous « Ensuite » ; points masqués, et plus aucune victoire : rien', () => {
     const niveau = { ...progressionVide(), defisFaits: 5, victoiresAnnoncees: ['defis-1', 'defis-3', 'defis-5'] };
     const avant = ALLUMER.objectif;
-    expect(carteDuMoment(rien({ ...avant, progression: niveau })).noms).toEqual(['un nouveau niveau']);
+    expect(carteDuMoment(rien({ ...avant, progression: niveau })).ensuite).toEqual(['annonce']);
     // Points masqués : pas d'annonce de niveau, et ici plus aucune victoire à annoncer.
     expect(carteDuMoment(rien({ ...avant, progression: { ...niveau, afficherPoints: false } })).ensuite).toEqual([]);
-    expect(carteDuMoment(rien({ ...avant, ...ALLUMER.annonce })).noms).toEqual(['une victoire']);
   });
 
   it('point du jour répondu (hors de la visite de la réponse) : rien ; « Très mal » répondu : l\'aide se montre', () => {
@@ -193,12 +192,12 @@ describe('« Mon prochain pas » et le choix du compagnon (P18/S2, planche 3)', 
   it('sans geste, pas de carte du compagnon : ni carte du moment, ni sous « Ensuite »', () => {
     const sansGeste = rien({ vueCompagnon: { choixAProposer: true } });
     expect(premierGesteFait(sansGeste)).toBe(false);
-    expect(carteDuMoment(sansGeste)).toEqual({ carte: null, ensuite: [], noms: [], revue: false });
+    expect(carteDuMoment(sansGeste)).toEqual({ carte: null, ensuite: [], revue: false });
     // La date choisie en répondant à « Où en êtes-vous ? » n'est pas un geste.
     const dateSeule = rien({ objectif: PREPARE, ...PROPOSES, vueCompagnon: { choixAProposer: true } });
     const avecDate = { ...dateSeule, sourcesPas: { ...SOURCES_PAS_VIDES, datePrevue: '2026-12-28' } };
     expect(pasFaitParUnGeste('prepare', avecDate.sourcesPas)).toBe(false);
-    expect(carteDuMoment(avecDate)).toEqual({ carte: 'premiersPas', ensuite: [], noms: [], revue: false });
+    expect(carteDuMoment(avecDate)).toEqual({ carte: 'premiersPas', ensuite: [], revue: false });
   });
 
   it('après un outil terminé : la carte du compagnon est là', () => {
@@ -235,11 +234,10 @@ describe("« Je n'y suis pas encore » : la carte des quatorze jours, après la 
     expect(m).toEqual({
       carte: 'premiersPas',
       ensuite: ['choixCompagnon', 'annonce'],
-      noms: ['choisir un compagnon', 'une victoire'],
       revue: true,
     });
     // Seule, sans rien d'autre à montrer : aucune carte du moment, la revue quand même.
-    expect(carteDuMoment(rien({ objectif: REFLEXION }))).toEqual({ carte: null, ensuite: [], noms: [], revue: true });
+    expect(carteDuMoment(rien({ objectif: REFLEXION }))).toEqual({ carte: null, ensuite: [], revue: true });
   });
 
   it('due à J+14, pas à J+13 ; ni suivi, ni « Où en êtes-vous ? » à sa place', () => {
@@ -255,9 +253,66 @@ describe("« Je n'y suis pas encore » : la carte des quatorze jours, après la 
   });
 });
 
-describe('sousLigne — les noms courts d\'« Ensuite »', () => {
-  it('séparés d\'un point médian, le premier en capitale (la maquette : « Une victoire · le point du jour · une question »)', () => {
-    expect(sousLigne(['une victoire', 'le point du jour', 'une question'])).toBe('Une victoire · le point du jour · une question');
-    expect(sousLigne(["à lire aujourd'hui"])).toBe("À lire aujourd'hui");
+describe('resteAFaire — la suite du jour se vide au fil de la visite (P22/S7)', () => {
+  const TROIS = { ...ALLUMER.annonce, ...ALLUMER.pointDuJour, ...ALLUMER.aLire, ...ALLUMER.question };
+  const repondu = (humeur: number) => ({ ...pointDuJourVide(), jour: JOUR, humeur, confiance: null });
+
+  it('zéro, un, trois éléments : rien n\'est fait, la suite est entière', () => {
+    for (const [patch, attendu] of [
+      [ALLUMER.pointDuJour, []],
+      [{ ...ALLUMER.pointDuJour, ...ALLUMER.question }, ['question']],
+      [TROIS, ['pointDuJour', 'aLire', 'question']],
+    ] as [Partial<SourcesCarte>, IdCarte[]][]) {
+      const s = rien(patch);
+      const { ensuite } = carteDuMoment(s);
+      expect(ensuite).toEqual(attendu);
+      expect(resteAFaire(ensuite, s)).toEqual(attendu);
+    }
+  });
+
+  it('point du jour répondu, ou passé : il quitte la suite, l\'ordre des autres ne bouge pas', () => {
+    const { ensuite } = carteDuMoment(rien(TROIS));
+    expect(resteAFaire(ensuite, rien({ ...TROIS, pointDuJour: repondu(2) }))).toEqual(['aLire', 'question']);
+    expect(resteAFaire(ensuite, rien({ ...TROIS, pointDuJour: { ...pointDuJourVide(), jour: JOUR, passe: true } }))).toEqual([
+      'aLire',
+      'question',
+    ]);
+  });
+
+  it('« Très mal » répondu : le point du jour reste dans la suite, à sa place, pour montrer l\'aide', () => {
+    const { ensuite } = carteDuMoment(rien(TROIS));
+    expect(resteAFaire(ensuite, rien({ ...TROIS, pointDuJour: repondu(0) }))).toEqual(['pointDuJour', 'aLire', 'question']);
+  });
+
+  it('une question répondue ou passée aujourd\'hui : elle part, et aucune autre ne prend sa place avant demain', () => {
+    const { ensuite } = carteDuMoment(rien(TROIS));
+    expect(resteAFaire(ensuite, rien({ ...TROIS, questionFaite: true }))).toEqual(['pointDuJour', 'aLire']);
+    expect(carteDuMoment(rien({ ...ALLUMER.question, questionFaite: true })).carte).toBeNull();
+  });
+
+  it('rien ne s\'ajoute pendant la visite : une victoire gagnée en répondant attend la visite suivante', () => {
+    const { ensuite } = carteDuMoment(rien({ ...ALLUMER.objectif, ...ALLUMER.pointDuJour, ...ALLUMER.question }));
+    expect(ensuite).toEqual(['pointDuJour', 'question']);
+    const apres = rien({ ...ALLUMER.objectif, ...ALLUMER.annonce, ...ALLUMER.question });
+    expect(resteAFaire(ensuite, apres)).toEqual(['question']);
+  });
+
+  it('tout est fait : la suite est vide', () => {
+    expect(resteAFaire(carteDuMoment(rien(TROIS)).ensuite, rien())).toEqual([]);
+  });
+});
+
+describe('questionFaiteLe — une question par jour, lue des dates déjà enregistrées', () => {
+  const midi = new Date(2026, 11, 15, 12, 0).toISOString();
+
+  it('répondue ou passée ce jour-là : oui ; la veille, ou jamais : non', () => {
+    expect(questionFaiteLe({ reponses: { 'cds-1': { valeur: 50, date: midi } }, questionsPassees: {} }, JOUR)).toBe(true);
+    expect(questionFaiteLe({ reponses: {}, questionsPassees: { 'cds-1': midi } }, JOUR)).toBe(true);
+    expect(questionFaiteLe({ reponses: { 'cds-1': { valeur: 50, date: midi } }, questionsPassees: { 'horn-a': midi } }, '2026-12-16')).toBe(false);
+    expect(questionFaiteLe({ reponses: {}, questionsPassees: {} }, JOUR)).toBe(false);
+  });
+
+  it('une date abîmée ne compte pas', () => {
+    expect(questionFaiteLe({ reponses: {}, questionsPassees: { 'cds-1': 'hier' } }, JOUR)).toBe(false);
   });
 });

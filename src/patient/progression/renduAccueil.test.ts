@@ -217,24 +217,24 @@ describe('Aujourd\'hui — les annonces', () => {
     expect(t).toContain('Première envie traversée');
   });
 
-  it('l\'annonce, carte du moment (P16/S1), vient sous les repères en tête (P18/S2) ; le point du jour attend sous « Ensuite »', () => {
+  it('l\'annonce, carte du moment (P16/S1), vient sous les repères en tête (P18/S2) ; le point du jour suit, sous « Ensuite »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE, ARRETE);
     const html = accueil();
     const t = texte(html);
     expect(t.indexOf('13 jours depuis mon arrêt')).toBeLessThan(t.indexOf('Nouveau niveau'));
-    // Replié : la carte du point du jour n'est pas rendue, son nom est dans la sous-ligne.
-    expect(html).not.toContain('point-du-jour-titre');
-    expect(t).toMatch(/Ensuite .*point du jour/i);
+    // Depuis P22/S7, « Ensuite » montre la carte suivante elle-même, sous « Noter une cigarette ».
+    expect(t).toContain('Ensuite Le point du jour');
+    expect(html.indexOf('Noter une cigarette')).toBeLessThan(html.indexOf('point-du-jour-titre'));
   });
 
-  it('sans objectif, « Où en êtes-vous ? » passe avant l\'annonce, qui attend sous « Ensuite », nommée', () => {
+  it('sans objectif, « Où en êtes-vous ? » passe avant l\'annonce, qui suit sous « Ensuite »', () => {
     aujourdhui();
     simulerStockage(EXEMPLE);
     const t = texte(accueil());
     expect(t).toContain('Où en êtes-vous ?');
-    expect(t).not.toContain('Nouveau niveau Niveau 3');
-    expect(t).toContain('Ensuite Un nouveau niveau');
+    expect(t).toContain('Ensuite Nouveau niveau Niveau 3');
+    expect(t.indexOf('Où en êtes-vous ?')).toBeLessThan(t.indexOf('Ensuite'));
   });
 });
 

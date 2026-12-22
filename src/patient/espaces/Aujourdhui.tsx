@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronRight, Plus } from 'lucide-react';
 import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
 import CarteChoixCompagnon from '../monCompagnon/CarteChoixCompagnon';
 import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
+import { detailChoisi } from '../monCompagnon/textes';
 import { choisirCompagnon, reporterChoix } from '../monCompagnon/etat';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import CartesSuivi from '../objectif/CartesSuivi';
@@ -12,6 +13,7 @@ import ChoixObjectif from '../objectif/ChoixObjectif';
 import { noterRevueMontree, type Jour, type Objectif } from '../objectif/objectif';
 import { RepereReflexion } from '../objectif/RepereAccueil';
 import { carteObjectifDue } from '../objectif/regles';
+import { SEMAINE_NOTEE } from '../objectif/textesCartesSuivi';
 import { ECRITURE_IMPOSSIBLE, passage, PHRASE_PLUS_TARD, renvoiSurAujourdhui } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import { carteAMontrer, lireSourcesPas, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
@@ -19,15 +21,15 @@ import type { FinPresentation } from '../ouverture/Presentation';
 import { CartePremiersPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
 import type { CibleComprendre, ModuleOutils } from '../navigation';
-import { lirePointDuJour } from '../pointDuJour/etatPointDuJour';
+import { aRepondu, lirePointDuJour } from '../pointDuJour/etatPointDuJour';
 import PointDuJour from '../pointDuJour/PointDuJour';
 import Annonce from '../progression/Annonce';
 import Indicateurs from '../progression/Indicateurs';
 import { useProgression } from '../progression/useProgression';
-import QuestionRepartie from '../questions/QuestionRepartie';
+import QuestionRepartie, { questionFaiteLe } from '../questions/QuestionRepartie';
 import { lireEtat as lireReponses, valeursDe } from '../tests/reponses';
 import CheminDePierres from './CheminDePierres';
-import { carteDuMoment, sousLigne, type IdCarte } from './carteDuMoment';
+import { carteDuMoment, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 import styles from './Aujourdhui.module.css';
 
 interface AujourdhuiProps {
@@ -69,8 +71,12 @@ export function dateDuJour(date: Date): string {
   return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
-// à revalider (Thibault) : libellé de la ligne qui déplie les autres cartes
+// Décision du 2026-12-22, « Écrans » point 3 : l'intertitre de la carte suivante, et le lien qui déplie les autres
 export const ENSUITE = 'Ensuite';
+export const VOIR_LE_RESTE = 'Voir le reste';
+// à revalider (Thibault) : l'accusé du point du jour une fois sa carte partie. Il le nomme : « C'est noté. »
+// seul, sous « Noter une cigarette », se lirait comme une cigarette notée.
+export const POINT_DU_JOUR_NOTE = "Le point du jour : c'est noté.";
 
 interface PhraseApresChoixProps {
   objectif: Objectif;
@@ -104,12 +110,15 @@ function PhraseApresChoix({ objectif, de, dateArret, jour, ecritureImpossible }:
  * (chemin de pierres, date du jour, nom de l'app) · **en tête**, le repère de l'objectif choisi (le
  * compte à rebours de « Je prépare un arrêt ») · **une** carte, celle du moment (`carteDuMoment` : la
  * première des huit qui a quelque chose à montrer — « Mon prochain pas » au premier jour) · la ligne
- * « Noter une cigarette » et son accusé · la ligne « Ensuite », qui déplie les autres cartes dues,
- * dans le même ordre. « Choisir mes repères » n'est plus ici : il vit dans Mon parcours.
+ * « Noter une cigarette » et son accusé · sous « Ensuite », **une** carte dépliée, la première chose
+ * encore à faire, et « Voir le reste » qui déplie les suivantes (P22/S7, planche 3 de
+ * `design/maquettes/audit-2026-12.html`). « Choisir mes repères » n'est plus ici : il vit dans Mon parcours.
  *
  * La carte est choisie au montage et ne change pas pendant la visite : répondre au point du jour ou
  * choisir un détail dans l'annonce laisse son accusé lisible à sa place. Elle se recalcule à la
  * visite suivante. Exception : « Où en êtes-vous ? » répondue, la phrase de renvoi prend sa place.
+ * La suite, elle, se vide pendant la visite (`resteAFaire`) : une chose faite part aussitôt, la suivante
+ * prend sa place et reçoit le focus.
  *
  * « J'ai une envie de fumer » n'est plus ici (bouton « Envie » de la barre du bas), ni le compagnon
  * en tête (il vit dans Mon parcours) : décision du 2026-12-15, qui défait celle de P10.
@@ -139,34 +148,96 @@ export default function Aujourdhui({
   const due = etat.objectif === null && carteObjectifDue(etat, jour);
   const reflexion = etat.objectif === 'reflexion';
   const { etat: memoire, vue, modifier: modifierCompagnon } = useVueCompagnon();
+  const details = memoire.choisi === null ? [] : (memoire.details[memoire.choisi] ?? []);
   const { etat: gestes, contexte } = useProgression();
   const premiersPas = usePremiersPas();
   /** « Ne plus afficher ici » pendant cette visite : l'accusé se dit une fois, à la place de la carte. */
   const [rangeIci, setRangeIci] = useState(false);
-  /** « Ensuite » déplié : replié à chaque arrivée, jamais gardé. */
+  /** « Voir le reste » déplié : replié à chaque arrivée, jamais gardé. */
   const [deplie, setDeplie] = useState(false);
   const [date] = useState(() => dateDuJour(new Date()));
   /** Ce que l'appareil sait des pas faits, lu à l'arrivée : la carte du moment et « Mon prochain pas » le partagent. */
   const [sourcesPas] = useState(() => lireSourcesPas(etat));
 
+  // Lus à l'arrivée, puis tenus à jour par leur carte (`onFait`) : le point du jour et la question.
+  const [pointDuJour, setPointDuJour] = useState(() => ({ etat: lirePointDuJour(), ecritureImpossible: false }));
+  const [question, setQuestion] = useState(() => ({ etat: lireReponses(), accuse: '' }));
+  const [propositions] = useState(() => lirePropositions(etat.objectif, etat.dateArret, onOuvrirDossier !== undefined));
+  const sources: SourcesCarte = {
+    objectif: etat,
+    jour,
+    premiersPas,
+    sourcesPas,
+    vueCompagnon: vue,
+    progression: gestes,
+    contexteVictoires: contexte,
+    pointDuJour: pointDuJour.etat,
+    propositions,
+    valeurs: valeursDe(question.etat),
+    questionsPassees: question.etat.questionsPassees,
+    questionFaite: questionFaiteLe(question.etat, jour),
+  };
+
   // La carte du moment, choisie UNE fois, à l'arrivée sur l'écran (état initial paresseux, comme
   // `Compagnon` et `QuestionRepartie` figent leurs propositions).
-  const [moment] = useState(() => {
-    const reponses = lireReponses();
-    return carteDuMoment({
-      objectif: etat,
-      jour,
-      premiersPas,
-      sourcesPas,
-      vueCompagnon: vue,
-      progression: gestes,
-      contexteVictoires: contexte,
-      pointDuJour: lirePointDuJour(),
-      propositions: lirePropositions(etat.objectif, etat.dateArret, onOuvrirDossier !== undefined),
-      valeurs: valeursDe(reponses),
-      questionsPassees: reponses.questionsPassees,
-    });
-  });
+  const [moment] = useState(() => carteDuMoment(sources));
+
+  /** Ce qui reste de la suite du jour, recalculé à chaque geste : une chose faite n'y est plus. */
+  const reste = resteAFaire(moment.ensuite, sources);
+  /** La dernière chose faite dans la suite, et la place qu'elle y avait : son accusé, s'il y en a un, s'y dit. */
+  const [faite, setFaite] = useState<{ id: IdCarte; rang: number } | null>(null);
+  const [arrivee] = useState(() => ({ semaine: etat.semaine?.date, details: details.length }));
+  const suiteRef = useRef<HTMLDivElement>(null);
+  const avant = useRef({ reste, pointDuJour });
+
+  // Une chose faite (ou « Très mal » répondu, qui montre l'aide à sa place) : le bouton touché a
+  // disparu, le focus passe sur la carte qui a pris la place, ou sur l'accusé quand il ne reste rien.
+  // Un focus encore en place (le geste venait d'ailleurs) n'est jamais volé.
+  const cleReste = reste.join(' ');
+  useEffect(() => {
+    const { reste: ancien, pointDuJour: ancienPoint } = avant.current;
+    avant.current = { reste, pointDuJour };
+    const partie = ancien.find((id) => !reste.includes(id));
+    const touchee = partie ?? (pointDuJour !== ancienPoint ? 'pointDuJour' : undefined);
+    if (touchee === undefined || !ancien.includes(touchee)) return;
+    const rang = ancien.indexOf(touchee);
+    if (partie !== undefined) setFaite({ id: partie, rang });
+    const suite = suiteRef.current;
+    if (suite === null || (document.activeElement !== null && document.activeElement !== document.body)) return;
+    const cartes = suite.querySelectorAll<HTMLElement>('[data-suite]');
+    const cible = cartes[Math.min(rang, cartes.length - 1)] ?? suite;
+    cible.focus({ preventScroll: true });
+    if (cible.getBoundingClientRect().top < 0) (cible === cartes[0] ? suite : cible).scrollIntoView({ block: 'start' });
+    // `reste` est un tableau neuf à chaque rendu : `cleReste` le résume dans les dépendances.
+  }, [cleReste, pointDuJour]);
+
+  /** L'accusé de la dernière chose faite dans la suite ; `null` : passée, ou rien à en dire. */
+  const accuseSuite = (): string | null => {
+    switch (faite?.id) {
+      case 'pointDuJour':
+        return aRepondu(pointDuJour.etat, jour) ? POINT_DU_JOUR_NOTE : null;
+      case 'question':
+        return question.accuse;
+      case 'suivi':
+        return etat.semaine?.date === jour && arrivee.semaine !== jour ? SEMAINE_NOTEE : null;
+      case 'annonce':
+        return details.length > arrivee.details ? detailChoisi(details[details.length - 1]) : null;
+      default:
+        return null;
+    }
+  };
+  const accuseDit = accuseSuite();
+  const accuseNonEcrit =
+    (faite?.id === 'pointDuJour' && pointDuJour.ecritureImpossible) || (faite?.id === 'suivi' && ecritureImpossible);
+  /** L'accusé, rendu après `rang` cartes de la suite : la place de la chose faite. */
+  const accuseApres = (rang: number): ReactNode =>
+    accuseDit !== null &&
+    faite?.rang === rang && (
+      <p className={styles.phrase} role="status">
+        {accuseDit}
+        {accuseNonEcrit && ` ${ECRITURE_IMPOSSIBLE}`}
+      </p>
+    );
 
   /** La carte des quatorze jours, une fois répondue pendant cette visite : elle part. */
   const [revueRepondue, setRevueRepondue] = useState(false);
@@ -176,8 +247,11 @@ export default function Aujourdhui({
     if (moment.revue) modifier(noterRevueMontree);
   }, [moment.revue, modifier]);
 
-  /** Une carte, à sa place : chacune décide encore seule de ce qu'elle rend pendant la visite. */
-  const carte = (id: IdCarte): ReactNode => {
+  /**
+   * Une carte, à sa place : chacune décide encore seule de ce qu'elle rend pendant la visite.
+   * `depliee` : la carte « Ensuite » montre le contenu de la chose, pas une ligne à ouvrir.
+   */
+  const carte = (id: IdCarte, depliee = false): ReactNode => {
     switch (id) {
       case 'objectif':
         return (
@@ -251,7 +325,12 @@ export default function Aujourdhui({
         // Une annonce à la fois (nouveau niveau, sinon nouvelle victoire).
         return <Annonce onOuvrirVictoires={onOuvrirVictoires} />;
       case 'pointDuJour':
-        return <PointDuJour />;
+        return (
+          <PointDuJour
+            deplie={depliee}
+            onFait={(suivant, refusee) => setPointDuJour({ etat: suivant, ecritureImpossible: refusee })}
+          />
+        );
       case 'aLire':
         return (
           <Compagnon
@@ -263,7 +342,7 @@ export default function Aujourdhui({
           />
         );
       case 'question':
-        return <QuestionRepartie />;
+        return <QuestionRepartie depliee={depliee} onFait={(suivant, accuseQuestion) => setQuestion({ etat: suivant, accuse: accuseQuestion })} />;
     }
   };
 
@@ -274,7 +353,7 @@ export default function Aujourdhui({
         sousTitre={date}
         compagnon={
           memoire.choisi !== null && (
-            <CompagnonEnTete id={memoire.choisi} choisis={memoire.details[memoire.choisi] ?? []} stade={vue.stade} />
+            <CompagnonEnTete id={memoire.choisi} choisis={details} stade={vue.stade} />
           )
         }
       />
@@ -340,32 +419,43 @@ export default function Aujourdhui({
         </button>
         {/* Au retour de « Noter une cigarette » : « C'est noté », ou la phrase après un écart (planche 5-A). */}
         <div className={styles.accuse}>{accuse}</div>
-        {moment.ensuite.length > 0 && (
-          <button
-            type="button"
-            className={styles.rang}
-            aria-expanded={deplie}
-            aria-controls={deplie ? 'aujourdhui-ensuite' : undefined}
-            onClick={() => setDeplie((d) => !d)}
-          >
-            <span className={styles.rangTexte}>
-              <span className={styles.rangTitre}>{ENSUITE}</span>
-              <span className={styles.rangSous}>{sousLigne(moment.noms)}</span>
-            </span>
-            <span className={styles.compte}>
-              {moment.ensuite.length}
-              <ChevronRight size={20} aria-hidden="true" className={deplie ? styles.ouvert : styles.chevron} />
-            </span>
-          </button>
-        )}
       </div>
-      {deplie && (
-        <div id="aujourdhui-ensuite" className={styles.ensuite}>
-          {moment.ensuite.map((id) => (
-            <div key={id} className={styles.ensuiteCarte}>
-              {carte(id)}
+      {/* La suite du jour (P22/S7, planche 3 A) : une carte dépliée, les suivantes derrière « Voir le
+          reste » — absentes de la page tant qu'il n'est pas ouvert. */}
+      {moment.ensuite.length > 0 && (
+        <div ref={suiteRef} tabIndex={-1} className={styles.suite}>
+          {reste.length > 0 && <h2 className={styles.suiteTitre}>{ENSUITE}</h2>}
+          {accuseApres(0)}
+          {reste.length > 0 && (
+            <div key={reste[0]} tabIndex={-1} className={styles.suiteCarte} data-suite={reste[0]}>
+              {carte(reste[0], true)}
             </div>
-          ))}
+          )}
+          {accuseApres(1)}
+          {reste.length > 1 && (
+            <button
+              type="button"
+              className={styles.voirReste}
+              aria-expanded={deplie}
+              aria-controls={deplie ? 'aujourdhui-reste' : undefined}
+              onClick={() => setDeplie((d) => !d)}
+            >
+              {VOIR_LE_RESTE}
+              <ChevronRight size={20} aria-hidden="true" className={deplie ? styles.ouvert : styles.chevron} />
+            </button>
+          )}
+          {reste.length > 1 && deplie && (
+            <div id="aujourdhui-reste" className={styles.reste}>
+              {reste.slice(1).map((id, i) => (
+                <Fragment key={id}>
+                  <div tabIndex={-1} className={styles.suiteCarte} data-suite={id}>
+                    {carte(id)}
+                  </div>
+                  {accuseApres(i + 2)}
+                </Fragment>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -8,6 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
+import { QUESTION_HUMEUR, HUMEURS } from '../pointDuJour/etatPointDuJour';
 import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { JOUR_CHOISI } from '../objectif/textesCartesSuivi';
@@ -19,8 +20,8 @@ import { progression as progressionDe } from '../progression/points';
 import { contexteVictoires } from '../progression/useProgression';
 import { NOUVELLE_VICTOIRE, victoiresObtenues } from '../progression/victoires';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
-import { CLE_REPONSES } from '../tests/reponses';
-import Aujourdhui, { dateDuJour, ENSUITE } from './Aujourdhui';
+import { CLE_QUESTIONS_PASSEES, CLE_REPONSES } from '../tests/reponses';
+import Aujourdhui, { dateDuJour, ENSUITE, VOIR_LE_RESTE } from './Aujourdhui';
 import sourceAccueil from './Aujourdhui.tsx?raw';
 import type { IdCarte } from './carteDuMoment';
 
@@ -149,6 +150,11 @@ function carteRendue(html: string): string | null {
   return html.match(/data-carte="([^"]+)"/)?.[1] ?? null;
 }
 
+/** Les cartes de la suite présentes dans la page (`data-suite`), dans l'ordre. */
+function cartesDeLaSuite(html: string): string[] {
+  return [...html.matchAll(/data-suite="([^"]+)"/g)].map((m) => m[1]);
+}
+
 describe("Aujourd'hui — la carte du moment, rang par rang", () => {
   for (const [id, { preparer, affiche }] of Object.entries(RANGS) as [IdCarte, (typeof RANGS)[IdCarte]][]) {
     it(`« ${id} » en tête : elle est rendue, au-dessus de « Noter une cigarette », et affiche quelque chose`, () => {
@@ -164,26 +170,52 @@ describe("Aujourd'hui — la carte du moment, rang par rang", () => {
     });
   }
 
-  it('les cartes suivantes sont repliées sous « Ensuite », nommées, leur nombre affiché, rien de rendu', () => {
+  it('« Ensuite » : une seule carte rendue, avec son contenu ; les deux autres absentes, derrière « Voir le reste », sans compteur', () => {
     baseRang7();
     RANGS.annonce.preparer();
     RANGS.pointDuJour.preparer();
     const html = accueil();
     expect(carteRendue(html)).toBe('annonce');
-    const t = texte(html);
-    expect(t).toContain(`${ENSUITE} Le point du jour · à lire aujourd'hui · une question 3`);
-    expect(html).toContain('aria-expanded="false"');
-    expect(html).not.toContain('id="aujourdhui-ensuite"');
-    expect(html).not.toContain('id="point-du-jour-titre"');
+    expect(cartesDeLaSuite(html)).toEqual(['pointDuJour']);
+    const suite = html.slice(html.indexOf(`>${ENSUITE}</h2>`));
+    const t = texte(suite);
+    // La question et ses réponses, sans rien à ouvrir d'abord.
+    expect(t).toContain(QUESTION_HUMEUR);
+    for (const h of HUMEURS) expect(t).toContain(h);
+    // Les deux autres ne sont pas dans la page, même cachées ; ni libellé, ni nombre.
+    expect(html).not.toContain('id="aujourdhui-reste"');
     expect(html).not.toContain('aria-labelledby="compagnon-titre"');
+    expect(html).not.toContain('id="question-repartie-titre"');
+    expect(suite).toMatch(new RegExp(`<button[^>]*aria-expanded="false"[^>]*>${VOIR_LE_RESTE}<svg`));
+    expect(t).not.toMatch(/\d/);
   });
 
-  it('une seule carte due : pas de ligne « Ensuite »', () => {
+  it('la question en « Ensuite » se montre dépliée ; seule à suivre : pas de « Voir le reste »', () => {
+    baseRang7();
+    const html = accueil();
+    expect(carteRendue(html)).toBe('aLire');
+    expect(cartesDeLaSuite(html)).toEqual(['question']);
+    expect(html).toContain('id="question-repartie-corps"');
+    expect(texte(html)).not.toContain(VOIR_LE_RESTE);
+  });
+
+  it('une question déjà passée aujourd\'hui : plus aucune avant demain, donc plus d\'« Ensuite »', () => {
+    baseRang7();
+    poser(CLE_QUESTIONS_PASSEES, { 'cds-1': new Date().toISOString() });
+    const html = accueil();
+    expect(carteRendue(html)).toBe('aLire');
+    expect(cartesDeLaSuite(html)).toEqual([]);
+    expect(texte(html)).not.toContain(ENSUITE);
+  });
+
+  it('une seule carte due : ni « Ensuite », ni « Voir le reste »', () => {
     baseRang7();
     RANGS.question.preparer();
     const html = accueil();
     expect(carteRendue(html)).toBe('question');
     expect(texte(html)).not.toContain(ENSUITE);
+    expect(texte(html)).not.toContain(VOIR_LE_RESTE);
+    expect(cartesDeLaSuite(html)).toEqual([]);
   });
 
   it('le bandeau : la date du jour en toutes lettres, puis le nom de l\'app', () => {
@@ -249,7 +281,7 @@ describe("Aujourd'hui — la carte ne change pas pendant la visite", () => {
     // Pendant la visite, la carte est figée : choisie dans un état initial paresseux, sans setter, et
     // le point du jour garde son accusé (`pointDuJourAMontrer(…, vientDeRepondre)`), testé dans
     // `pointDuJour/`. Rendu statique : pas d'interaction possible ici, la preuve est dans la source.
-    expect(sourceAccueil).toMatch(/const \[moment\] = useState\(\(\) => \{[\s\S]*?carteDuMoment\(/);
+    expect(sourceAccueil).toMatch(/const \[moment\] = useState\(\(\) => carteDuMoment\(sources\)\);/);
     expect(sourceAccueil).not.toMatch(/setMoment/);
   });
 });

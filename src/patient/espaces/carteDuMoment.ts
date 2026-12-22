@@ -1,13 +1,13 @@
 /**
  * La carte du moment d'Aujourd'hui (P16/S1, décision `docs/decisions/2026-12-15-app-patient-refonte-enveloppe.md`) :
- * une seule carte montrée, les suivantes rangées sous « Ensuite ».
+ * une seule carte montrée, les suivantes dans la suite du jour (« Ensuite », P22/S7).
  *
  * Seul le RANG est décidé ici. Que chaque carte ait quelque chose à montrer, c'est sa propre règle,
  * appelée telle quelle (le prédicat exporté par son composant, ou la règle déjà pure) : ce fichier
  * n'en recopie aucune — le jour où la règle d'une carte bouge, son rang suit.
  *
- * Fonction pure : l'écran lui passe ce qu'il a lu (au montage, une fois : la carte ne change pas
- * pendant la visite).
+ * Fonctions pures : l'écran leur passe ce qu'il a lu. La carte et la suite se choisissent au montage,
+ * une fois ; pendant la visite, la suite ne fait que se vider (`resteAFaire`).
  */
 import type { Proposition } from '../compagnon/regles';
 import { compagnonAMontrer } from '../compagnon/Compagnon';
@@ -64,6 +64,8 @@ export interface SourcesCarte {
   /** Réponses aux tests et questions passées (`tests/reponses`), pour la question répartie. */
   valeurs: Valeurs;
   questionsPassees: Readonly<Record<string, string>>;
+  /** Une question a déjà été répondue ou passée aujourd'hui (`questionFaiteLe`) : pas de seconde. */
+  questionFaite: boolean;
 }
 
 export interface CarteDuMoment {
@@ -71,8 +73,6 @@ export interface CarteDuMoment {
   carte: IdCarte | null;
   /** Les cartes suivantes qui ont quelque chose à montrer, dans le même ordre (« Ensuite »). */
   ensuite: IdCarte[];
-  /** Le nom court de chaque carte d'« Ensuite », dans le même ordre (la sous-ligne). */
-  noms: string[];
   /**
    * « Je n'y suis pas encore », quatorze jours passés : la carte discrète « Où en êtes-vous
    * aujourd'hui ? », juste **après** la carte du moment — jamais à sa place, jamais sous « Ensuite »
@@ -131,41 +131,21 @@ export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
     case 'aLire':
       return compagnonAMontrer(s.propositions);
     case 'question':
-      return questionAPoser(s.valeurs, s.questionsPassees) !== null;
+      return !s.questionFaite && questionAPoser(s.valeurs, s.questionsPassees) !== null;
   }
-}
-
-// à revalider (Thibault) : noms courts des cartes, dans la sous-ligne d'« Ensuite »
-const NOMS_COURTS: Record<Exclude<IdCarte, 'annonce'>, string> = {
-  objectif: 'votre objectif',
-  premiersPas: 'mon prochain pas',
-  suivi: 'le suivi de votre objectif',
-  choixCompagnon: 'choisir un compagnon',
-  pointDuJour: 'le point du jour',
-  aLire: "à lire aujourd'hui",
-  question: 'une question',
-};
-// à revalider (Thibault)
-const NOM_NIVEAU = 'un nouveau niveau';
-// à revalider (Thibault)
-const NOM_VICTOIRE = 'une victoire';
-
-/** Le nom court d'une carte ; celui de l'annonce dit ce qu'elle annonce. */
-export function nomCourt(id: IdCarte, s: SourcesCarte): string {
-  if (id !== 'annonce') return NOMS_COURTS[id];
-  const due = annonceDue(s.progression, s.contexteVictoires);
-  return due !== null && 'niveau' in due ? NOM_NIVEAU : NOM_VICTOIRE;
-}
-
-/** La sous-ligne d'« Ensuite » : les noms courts, séparés d'un point médian, le premier en capitale. */
-export function sousLigne(noms: readonly string[]): string {
-  const texte = noms.join(' · ');
-  return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
 /** La carte du moment : la première qui a quelque chose à montrer ; les suivantes, sous « Ensuite ». */
 export function carteDuMoment(s: SourcesCarte): CarteDuMoment {
-  const montrees = ORDRE_CARTES.filter((id) => aMontrer(id, s));
-  const [carte = null, ...ensuite] = montrees;
-  return { carte, ensuite, noms: ensuite.map((id) => nomCourt(id, s)), revue: revueDue(s.objectif, s.jour) };
+  const [carte = null, ...ensuite] = ORDRE_CARTES.filter((id) => aMontrer(id, s));
+  return { carte, ensuite, revue: revueDue(s.objectif, s.jour) };
+}
+
+/**
+ * Ce qui reste à faire de la suite choisie à l'arrivée, dans le même ordre : une chose faite la quitte
+ * aussitôt, et rien ne s'y ajoute pendant la visite (une victoire gagnée en répondant s'annonce à la
+ * visite suivante). « Très mal » répondu : le point du jour y reste, il montre l'aide.
+ */
+export function resteAFaire(ensuite: readonly IdCarte[], s: SourcesCarte): IdCarte[] {
+  return ensuite.filter((id) => aMontrer(id, s));
 }

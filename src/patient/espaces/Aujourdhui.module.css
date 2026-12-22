@@ -59,7 +59,7 @@
   color: var(--color-text-soft);
 }
 
-/* « Noter une cigarette » et « Ensuite » : deux lignes, séparées d'un filet, sans carte autour. */
+/* « Noter une cigarette » : une ligne, sans carte autour. */
 .rangs {
   margin-top: 16px;
 }
@@ -74,16 +74,11 @@
   padding: 8px 0;
   box-sizing: border-box;
   border: 0;
-  border-top: 1px solid var(--color-line);
   background: none;
   font: inherit;
   color: var(--color-text);
   text-align: left;
   cursor: pointer;
-}
-
-.rangs > .rang:first-child {
-  border-top: 0;
 }
 
 .rang:focus-visible {
@@ -105,13 +100,6 @@
   line-height: 1.3;
 }
 
-.rangSous {
-  font-size: 14px;
-  line-height: 1.35;
-  color: var(--color-text-soft);
-  overflow-wrap: anywhere;
-}
-
 /* Le « + » de « Noter une cigarette » : l'ambre de vigilance, comme le signe d'avant (planche 8). */
 .plus {
   display: flex;
@@ -123,15 +111,6 @@
   border-radius: var(--radius-sm);
   background: var(--color-vigilance-soft);
   color: var(--color-vigilance);
-}
-
-.compte {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: none;
-  font-weight: 700;
-  color: var(--color-nav);
 }
 
 .chevron {
@@ -161,15 +140,57 @@
   margin: 4px 0 12px;
 }
 
-/* Les cartes dépliées sous « Ensuite », dans l'ordre ; une carte qui ne rend rien ne laisse pas de marge. */
-.ensuite {
+/* La suite du jour : l'intertitre, une carte, « Voir le reste » et ce qu'il déplie. Vide : pas de marge. */
+.suite:not(:empty) {
   display: flex;
   flex-direction: column;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.ensuiteCarte:not(:empty) {
-  margin-top: 12px;
+.suiteTitre {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Elles reçoivent le focus par le code quand la carte d'avant part : pas de contour, aucun geste clavier n'y mène. */
+.suite:focus,
+.suiteCarte:focus {
+  outline: none;
+}
+
+.voirReste {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-nav);
+  cursor: pointer;
+}
+
+.voirReste:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Les autres cartes, dans l'ordre ; une carte qui ne rend rien ne laisse pas de marge. */
+.reste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reste > .suiteCarte:empty {
+  display: none;
 }
 
 @media (max-width: 480px) {
