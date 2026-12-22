@@ -4,6 +4,21 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S3 — Les sources à l'écran, trois textes reformulés (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : la fin d'un dossier, une fiche, puis Mon parcours → la roue → « À propos » → « Sources ».
+
+- [ ] **La ligne « D'après : … »**, en petit corps gris : assez discrète, et encore lisible ?
+- [ ] **La liste est-elle juste ?** La table est dans `src/patient/sources/sources.ts`, chaque entrée dit de quel document elle vient.
+- [ ] **Sans source, donc sans ligne** : « Les envies liées à un moment précis » et « Quand la confiance manque ». Les laisser ainsi, ou leur chercher une source ? (Aucun dossier n'est dans ce cas.)
+- [ ] **Clinique — les cinq fiches « D'après : HAS, 2014 »** (réveil, fin de journée, sommeil, écart, faire le point) : la recommandation soutient leur point principal, pas chaque phrase. Acceptable ?
+- [ ] **Clinique — les phrases ajoutées** sur les médicaments et le vapotage prolongé s'appuient sur ta décision du 2026-12-22, sur aucune référence des documents : à sourcer ?
+- [ ] **Deux mots neufs à l'écran** : « D'après : » et, en tête de page, « Les sources citées à la fin des dossiers et des fiches. »
+
+Choix pris sans toi :
+
+- [ ] **Une année par organisme** : la plus récente des pages datées citées par le texte (Tabac Info Service sort donc en « 2021 », « 2022 » ou « 2026 » selon le dossier, et la page les regroupe).
+
 ## P22/S2 — Ajuster mon patch : le rappel après trois hausses (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : Comprendre → « Bien utiliser mes substituts » → « Ajuster », cocher « L'envie de fumer persiste », puis trois hausses.
