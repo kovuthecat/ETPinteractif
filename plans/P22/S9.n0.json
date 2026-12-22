@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P22/S9",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "96d743959c2b4667454eb13626e763ba9643dea7c2900502b2f2c19547e22b7e",
+  "nonSuivis": [
+    "src/patient/passeEnsembleP22.test.ts"
+  ],
+  "date": "2026-12-22T10:32:00.779Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 11978
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 13348
+    }
+  ]
+}
