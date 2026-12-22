@@ -4,6 +4,13 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S2 — Ajuster mon patch : le rappel après trois hausses (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : Comprendre → « Bien utiliser mes substituts » → « Ajuster », cocher « L'envie de fumer persiste », puis trois hausses.
+
+- [ ] **Le rappel** (« Vous pouvez en parler à un soignant si vous avez besoin d'aide pour ajuster. ») s'affiche sous le patch, en texte ordinaire, juste au-dessus de « En cas de doute, voyez votre soignant. » : se remarque-t-il sans alarmer ? Les deux phrases l'une sous l'autre se répètent-elles ?
+- [ ] **Clinique — la portée du compte** : il repart de zéro à chaque ouverture de l'écran, comme décidé (rien n'est enregistré). Quelqu'un qui monte d'un quart tous les trois jours, en rouvrant l'écran à chaque fois, ne verra donc pas le rappel. Acceptable ?
+
 ## P22/S1 — La présentation en trois écrans (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : première ouverture, puis « Je prépare un arrêt ».
