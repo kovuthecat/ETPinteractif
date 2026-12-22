@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Dernière mise à jour : 2026-12-20 — `clôture P21`
+Dernière mise à jour : 2026-12-22 — `nouveau-plan P22`
 
 ## Vision
 
@@ -50,6 +50,7 @@ Jalon et ordre des lots : `PROJECT_BRIEF.md` (« Roadmap / jalons ») et les dé
 
 - [x] Illustrations validées le 2026-12-19 intégrées dans l'app patient — livré P20 (2026-12-19)
 - [x] Noter une pensée-piège sur le moment (envie, carnet) + libellé de l'échelle d'envie — livré P21 (2026-12-20) (`docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`)
+- [ ] Corrections de l'audit du 2026-12-22 (textes cliniques, écrans, sources, fiches à relire) — planifié → P22 (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`)
 
 ## Critères avant ajout de feature
 

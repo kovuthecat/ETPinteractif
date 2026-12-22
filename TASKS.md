@@ -45,6 +45,9 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P21 — noter une pensée-piège sur le moment, échelle d'envie relibellée (clos 2026-12-20 · `plans/P21/index.md`)
 - Clos 2026-12-20 (4/4 sessions, revues à 0 bloquant) · backlog → `docs/backlog-revues.md` (section P21) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P21
 
+## Plan P22 — corrections de l'audit du 2026-12-22, textes cliniques et écrans (ouvert · `plans/P22/index.md`)
+- Dix sessions, seize tâches (présentation, substituts, dossiers et sources, questionnaires, envie, fiches à relire, Aujourd'hui, noms et Mon parcours, bulles, passe d'ensemble) · → `plans/P22/S1.md` à `plans/P22/S10.md`
+
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
 - [ ] Thème diabète : finaliser le cadrage des modules 5-8 (`docs/diabete/`) avant transmission à Claude Design.
