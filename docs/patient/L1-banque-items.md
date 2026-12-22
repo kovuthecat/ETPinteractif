@@ -1,7 +1,8 @@
 # L1 — banque d'items : textes d'origine des trois tests
 
 > Textes **recopiés de sources en ligne** le 2026-12-09, pour tenir la contrainte « les questions des tests
-> gardent leur formulation d'origine ». Rien n'est reformulé. Droits : usage décidé par Thibault
+> gardent leur formulation d'origine ». Rien n'est reformulé, sauf l'item 1 du CDS depuis le 2026-12-22
+> (§1, « Écart au libellé d'origine »). Droits : usage décidé par Thibault
 > (`docs/patient/droits-questionnaires.md`). À compléter par une relecture visuelle des PDF avant tout
 > codage (les extractions de tableaux sont parfois mal alignées).
 >
@@ -52,6 +53,16 @@ de texte : **à confronter au PDF avant codage**.
 10. Il m'arrive de tout laisser tomber pour aller chercher des cigarettes.
 11. Je fume tout le temps.
 12. Je fume malgré les risques que cela entraîne pour ma santé.
+
+**Écart au libellé d'origine, item 1 (2026-12-22)** : l'app n'affiche plus ce texte mais « À quel point
+vous sentez-vous dépendant(e) de la cigarette ? », avec « 0 : pas du tout » et « 100 : extrêmement » sous
+le curseur. Décision de Thibault (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`,
+« Textes », point 17), revers accepté : l'item n'est plus dans sa formulation validée. Échelle 0–100,
+recodage et identifiant (`cds-1`) inchangés : les réponses déjà données se relisent telles quelles. Le
+curseur n'a plus de valeur posée d'avance : sans geste, la question n'est pas répondue.
+
+Sous l'item 3 (délai), l'app ajoute une phrase à elle, hors du texte d'origine : « Ce délai est le
+repère le plus parlant de la dépendance physique. » (même décision ; `L1-se-comprendre.md` §2).
 
 Consigne des items 5 à 12 : « Veuillez indiquer si vous êtes d'accord avec les affirmations suivantes : »
 — Pas du tout d'accord · Plutôt pas d'accord · Plus ou moins d'accord · Plutôt d'accord · Tout à fait

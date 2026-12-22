@@ -17,6 +17,14 @@ et ce qu'il reste à demander. Ce n'est pas un avis juridique.
 | **Test de Richmond** | Source d'origine non retrouvée. | Inconnu | Écarter, sauf besoin précis |
 | **HAD** (contre-exemple) | GL Assessment : copyright, licence gérée avec Mapi Research Trust. | Licence payante | Ne pas utiliser |
 
+## Écart au libellé d'origine (2026-12-22)
+
+L'item 1 du CDS-12 n'est plus affiché dans sa formulation d'origine : l'app écrit « À quel point vous
+sentez-vous dépendant(e) de la cigarette ? » (décision de Thibault,
+`docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes », point 17 ; texte d'origine
+dans `L1-banque-items.md` §1). L'app utilise donc une version modifiée du questionnaire : à dire si l'on
+écrit à J.-F. Etter, et à ne pas présenter comme le CDS-12 validé.
+
 ## Ce qui est déduit, pas écrit
 
 - **CDS** : conçu et validé sur internet par son auteur, publié par lui sur stop-tabac.ch, décrit par le

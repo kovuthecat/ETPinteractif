@@ -85,17 +85,69 @@
   accent-color: var(--color-nav);
 }
 
+/* Sans réponse : piste nue et rond vide, sans la part colorée qui se lirait comme une valeur. */
+
+.range[data-vide='true'] {
+  appearance: none;
+  background: transparent;
+}
+
+.range[data-vide='true']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+
+.range[data-vide='true']::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 2px dashed var(--color-text-soft);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.range[data-vide='true']::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+
+.range[data-vide='true']::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px dashed var(--color-text-soft);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
 .bornes {
   display: flex;
   justify-content: space-between;
+  gap: var(--space-md);
   font-size: var(--font-size-small);
   color: var(--color-text-soft);
+}
+
+.bornes > :last-child {
+  text-align: right;
 }
 
 .valeur {
   margin: 0;
   font-size: var(--font-size-base);
   font-weight: 600;
+}
+
+/* --- Repère de l'app, sous la réponse --- */
+
+.repere {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
 }
 
 /* --- Nombre --- */

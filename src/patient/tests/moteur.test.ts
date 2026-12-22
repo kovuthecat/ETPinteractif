@@ -91,6 +91,13 @@ describe('valeurValide / passationComplete', () => {
     expect(valeurValide(item('qmat-1'), 4)).toBe(false);
   });
 
+  it('cds-1 sans réponse : la passation n\'est pas complète, le milieu de l\'échelle n\'est jamais supposé', () => {
+    const v = cds('max');
+    delete v['cds-1'];
+    expect(itemsManquants('cds', v)).toEqual(['cds-1']);
+    expect(passationComplete('cds', { ...v, 'cds-1': 50 })).toBe(true);
+  });
+
   it('liste les items manquants', () => {
     expect(itemsManquants('qmat', { 'qmat-1': 0, 'qmat-3': 9 })).toEqual(['qmat-2', 'qmat-3', 'qmat-4']);
     expect(passationComplete('cds', cds('min'))).toBe(true);

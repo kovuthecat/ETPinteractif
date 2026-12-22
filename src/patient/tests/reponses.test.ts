@@ -1,7 +1,10 @@
+import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { exporterDonnees, importerDonnees } from '../lib/donnees';
 import { effacerDonneesPatient } from '../lib/storage';
-import { itemsDuTest, type Valeurs } from './banque';
+import { itemsDuTest, trouverItem, type Valeurs } from './banque';
+import { Curseur, Question } from './Question';
 import {
   CLE_PASSATIONS,
   CLE_QUESTIONS_PASSEES,
@@ -82,6 +85,81 @@ describe('enregistrerReponse', () => {
     enregistrerReponse('qmat-3', 1);
     expect(lireEtat().questionsPassees).toEqual({});
     expect(lireEtat().reponses['qmat-3'].valeur).toBe(1);
+  });
+});
+
+/**
+ * La question 0–100 (décision du 2026-12-22, point 17) : tant que le curseur n'a pas été déplacé, rien
+ * n'est enregistré. Le curseur est branché ici sur le vrai magasin, et le test lit ce qui est écrit.
+ */
+describe('curseur de cds-1 : aucune réponse sans geste', () => {
+  /** Le champ du curseur, tel que rendu pour la réponse actuellement enregistrée. */
+  function champ(): Record<string, unknown> {
+    const arbre = Curseur({
+      idTexte: 't',
+      bornes: trouverItem('cds-1')!.bornes,
+      valeur: lireEtat().reponses['cds-1']?.valeur,
+      onChange: (v) => enregistrerReponse('cds-1', v),
+    }) as ReactElement<{ children: ReactNode[] }>;
+    const input = arbre.props.children.find((e) => isValidElement(e) && e.type === 'input') as ReactElement;
+    return input.props as Record<string, unknown>;
+  }
+
+  /** Joue tous les gestes que le champ écoute, sauf `onChange` : le curseur est touché, sans être déplacé. */
+  function toucherSansDeplacer() {
+    const props = champ();
+    const evenement = { currentTarget: { value: String(props.value) }, target: { value: String(props.value) } };
+    for (const [nom, geste] of Object.entries(props)) {
+      if (/^on[A-Z]/.test(nom) && nom !== 'onChange') (geste as (e: unknown) => void)(evenement);
+    }
+  }
+
+  /** Déplacement, au doigt ou au clavier : le navigateur émet le même `change`. */
+  function deplacer(vers: number) {
+    (champ().onChange as (e: unknown) => void)({ currentTarget: { value: String(vers) } });
+  }
+
+  it('non touché, ou touché sans être déplacé : rien n\'est enregistré', () => {
+    champ();
+    toucherSansDeplacer();
+    expect(fake.setCalls).toBe(0);
+    expect(lireEtat().reponses).toEqual({});
+    expect(champ()['data-vide']).toBe(true);
+    expect(champ()['aria-valuetext']).toBe('pas encore de réponse');
+  });
+
+  it('une flèche du clavier compte comme un geste', () => {
+    deplacer(51);
+    expect(lireEtat().reponses['cds-1'].valeur).toBe(51);
+  });
+
+  it('déplacé puis remis au milieu : répondu à 50', () => {
+    deplacer(63);
+    deplacer(50);
+    expect(lireEtat().reponses['cds-1'].valeur).toBe(50);
+    expect(champ()['data-vide']).toBe(false);
+  });
+
+  it('une réponse enregistrée avant le changement se rouvre avec sa valeur', () => {
+    fake.setItem(CLE_REPONSES, JSON.stringify({ 'cds-1': { valeur: 70, date: '2026-12-09T10:00:00.000Z' } }));
+    expect(champ().value).toBe(70);
+    expect(champ()['data-vide']).toBe(false);
+  });
+
+  it('à l\'écran : aucun chiffre de réponse avant le geste, la valeur ensuite', () => {
+    const rendu = (valeur?: number) =>
+      renderToStaticMarkup(createElement(Question, { item: trouverItem('cds-1')!, valeur, onChange: () => {} }));
+    expect(rendu()).toContain('À quel point vous sentez-vous dépendant(e) de la cigarette ?');
+    expect(rendu()).toContain('Déplacez le curseur pour répondre');
+    expect(rendu()).not.toContain('Votre réponse');
+    expect(rendu(50)).toContain('Votre réponse : 50');
+  });
+
+  it('la question du délai dit pourquoi elle compte ; les autres n\'ajoutent rien', () => {
+    const rendu = (id: string) =>
+      renderToStaticMarkup(createElement(Question, { item: trouverItem(id)!, onChange: () => {} }));
+    expect(rendu('cds-3')).toContain('Ce délai est le repère le plus parlant de la dépendance physique.');
+    expect(rendu('cds-2')).not.toContain('repère');
   });
 });
 

@@ -37,6 +37,18 @@ describe('banque : structure', () => {
     }
   });
 
+  it('cds-1 : libellé du 2026-12-22, mot pour mot, avec le sens des deux bornes', () => {
+    const item = trouverItem('cds-1')!;
+    expect(item.texte).toBe('À quel point vous sentez-vous dépendant(e) de la cigarette ?');
+    expect(item.bornes).toEqual(['0 : pas du tout', '100 : extrêmement']);
+    expect(BANQUE.filter((i) => i.bornes !== undefined).map((i) => i.id)).toEqual(['cds-1']);
+  });
+
+  it('seule la question du délai porte un repère, sans chiffre', () => {
+    expect(BANQUE.filter((i) => i.repere !== undefined).map((i) => i.id)).toEqual(['cds-3']);
+    expect(trouverItem('cds-3')!.repere).not.toMatch(/\d/);
+  });
+
   it('points alignés sur les choix pour le CDS et le Horn', () => {
     for (const item of BANQUE.filter((i) => i.mode === 'choix' && i.test !== 'qmat')) {
       expect(item.points).toHaveLength(item.choix!.length);

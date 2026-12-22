@@ -2,6 +2,9 @@ import { useId, useState } from 'react';
 import type { Item } from './banque';
 import styles from './Question.module.css';
 
+/** Position de départ du curseur sans réponse (le champ HTML en veut une) ; jamais enregistrée. */
+const DEPART_CURSEUR = 50;
+
 interface Props {
   item: Item;
   /** Réponse brute actuelle (nombre saisi, ou indice du choix) ; `undefined` : pas encore de réponse. */
@@ -11,7 +14,7 @@ interface Props {
 }
 
 /**
- * Affiche UN item d'un test avec son texte et son mode de réponse d'origine : curseur 0–100
+ * Affiche UN item d'un test avec le texte et le mode de réponse de la banque : curseur 0–100
  * (`cds-1` seulement), champ numérique, ou boutons radio. Aucune reformulation, aucun écrit.
  */
 export function Question({ item, valeur, onChange }: Props) {
@@ -23,24 +26,37 @@ export function Question({ item, valeur, onChange }: Props) {
         {item.consigne && <span className={styles.consigne}>{item.consigne}</span>}
         <span className={styles.texte}>{item.texte}</span>
       </legend>
-      {item.mode === 'curseur' && <Curseur idTexte={idTexte} valeur={valeur} onChange={onChange} />}
+      {item.mode === 'curseur' && (
+        <Curseur idTexte={idTexte} bornes={item.bornes} valeur={valeur} onChange={onChange} />
+      )}
       {item.mode === 'nombre' && (
         <Nombre idTexte={idTexte} unite={item.unite} valeur={valeur} onChange={onChange} />
       )}
       {item.mode === 'choix' && <Choix item={item} valeur={valeur} onChange={onChange} />}
+      {item.repere && <p className={styles.repere}>{item.repere}</p>}
     </fieldset>
   );
 }
 
-function Curseur({
+/**
+ * Curseur 0–100, sans valeur posée d'avance : tant qu'il n'a pas été déplacé (au doigt ou au clavier),
+ * `valeur` reste `undefined`, l'appelant ne reçoit rien et la question n'est pas répondue. Le champ HTML
+ * exige une position : le milieu sert de point de départ, jamais de réponse. Le toucher sans le déplacer
+ * n'est pas un geste. Exporté pour le test, qui y joue les gestes.
+ */
+export function Curseur({
   idTexte,
+  bornes = ['0', '100'],
   valeur,
   onChange,
 }: {
   idTexte: string;
+  bornes?: readonly [string, string];
   valeur?: number;
   onChange: (valeur: number) => void;
 }) {
+  const vide = valeur === undefined;
+  const idBornes = `${idTexte}-bornes`;
   return (
     <div className={styles.curseur}>
       <input
@@ -49,21 +65,19 @@ function Curseur({
         min={0}
         max={100}
         step={1}
-        value={valeur ?? 50}
+        data-vide={vide}
+        value={vide ? DEPART_CURSEUR : valeur}
         aria-labelledby={idTexte}
-        aria-valuetext={valeur === undefined ? 'pas encore de réponse' : String(valeur)}
+        aria-describedby={idBornes}
+        aria-valuetext={vide ? 'pas encore de réponse' : String(valeur)}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
-        // Sans réponse, le curseur est posé à 50 sans l'être vraiment : un appui sans déplacement le valide.
-        onPointerUp={(e) => {
-          if (valeur === undefined) onChange(Number(e.currentTarget.value));
-        }}
       />
-      <div className={styles.bornes} aria-hidden="true">
-        <span>0</span>
-        <span>100</span>
+      <div id={idBornes} className={styles.bornes} aria-hidden="true">
+        <span>{bornes[0]}</span>
+        <span>{bornes[1]}</span>
       </div>
       <p className={styles.valeur} aria-live="polite">
-        {valeur === undefined ? 'Déplacez le curseur pour répondre' : `Votre réponse : ${valeur}`}
+        {vide ? 'Déplacez le curseur pour répondre' : `Votre réponse : ${valeur}`}
       </p>
     </div>
   );

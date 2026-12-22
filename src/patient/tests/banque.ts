@@ -4,7 +4,8 @@
  * Source des textes : `docs/patient/L1-banque-items.md` (CDS-12 : reprise Stop-tabac.ch 2016,
  * « Libellés retenus pour l'app » ; Horn : annexe HAS 2014 ; Q-MAT : document SPLF 2023).
  * Les textes sont recopiés tels quels : aucune reformulation, ponctuation comprise — c'est la
- * formulation d'origine qui porte la validité des questions.
+ * formulation d'origine qui porte la validité des questions. Une exception, assumée : `cds-1`
+ * (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`, point 17).
  *
  * La valeur stockée pour une réponse est la RÉPONSE BRUTE (nombre saisi, ou indice du choix dans
  * `choix`), jamais le recodage. Les points de recodage (CDS, Horn) vivent dans `points`, alignés
@@ -29,7 +30,7 @@ export interface Item {
   /** Identifiant stable : `cds-1`…`cds-12`, `horn-a`…`horn-r`, `qmat-1`…`qmat-4`. */
   id: string;
   test: TestId;
-  /** Texte d'origine, mot pour mot. */
+  /** Texte d'origine, mot pour mot (sauf `cds-1`, réécrit le 2026-12-22). */
   texte: string;
   /** Consigne d'origine commune à un groupe d'items (items 5 à 12 du CDS, Horn). */
   consigne?: string;
@@ -40,6 +41,10 @@ export interface Item {
   points?: readonly number[];
   /** Unité affichée près d'un champ numérique (aide à la saisie, ne fait pas partie du texte d'origine). */
   unite?: string;
+  /** Ce que veulent dire les deux extrémités du curseur (`cds-1`), écrit sous lui. */
+  bornes?: readonly [string, string];
+  /** Phrase de l'app affichée sous la réponse ; ne fait pas partie du texte d'origine. */
+  repere?: string;
   /** Dimension de restitution (Horn seulement). */
   dimension?: DimensionHorn;
 }
@@ -85,9 +90,11 @@ const CDS: Item[] = [
   {
     id: 'cds-1',
     test: 'cds',
-    texte:
-      'Indiquez par un chiffre entre 0 et 100 quel est votre degré de dépendance des cigarettes : 0 = je ne suis absolument pas dépendant(e) des cigarettes ; 100 = je suis extrêmement dépendant(e) des cigarettes',
+    // Libellé décidé par Thibault le 2026-12-22, hors du libellé validé (l'original : L1-banque-items.md §1).
+    texte: 'À quel point vous sentez-vous dépendant(e) de la cigarette ?',
     mode: 'curseur',
+    // à revalider (Thibault) : les mots des bornes, d'après l'original
+    bornes: ['0 : pas du tout', '100 : extrêmement'],
   },
   {
     id: 'cds-2',
@@ -102,6 +109,8 @@ const CDS: Item[] = [
     texte: 'D\'habitude, combien de temps (en minutes) après votre réveil fumez-vous votre première cigarette ?',
     mode: 'nombre',
     unite: 'minutes',
+    // à revalider (Thibault)
+    repere: 'Ce délai est le repère le plus parlant de la dépendance physique.',
   },
   {
     id: 'cds-4',

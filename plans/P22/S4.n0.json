@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "session": "P22/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "0d03e125f6b13a8b3526da707322cf0546ba802f40f28866aa148419f7dc646a",
+  "nonSuivis": [],
+  "date": "2026-12-22T09:23:37.209Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16913
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 17512
+    }
+  ]
+}
