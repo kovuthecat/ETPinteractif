@@ -84,6 +84,9 @@ describe('Respirer dans l\'app patient (P16/S7)', () => {
       expect(props, `envie=${envie}`).not.toBeNull();
       expect(props?.integre, `envie=${envie}`).toBe(true);
       expect(props?.formeApp, `envie=${envie}`).toBe(true);
+      // P22/S5 : déjà en marche à l'ouverture par « Envie » ; le bouton de départ reste depuis Outils.
+      expect(props?.departDirect, `envie=${envie}`).toBe(envie);
+      expect(props?.reprise ?? null, `envie=${envie}`).toBeNull();
     }
   });
 
@@ -115,7 +118,11 @@ describe('Respirer dans l\'app patient (P16/S7)', () => {
     );
     const respirer = renderToStaticMarkup(createElement(Vrai, recu!));
     expect(respirer).toContain('Cohérence cardiaque — 5 s / 5 s');
-    for (const html of [cadre, respirer]) {
+    // Le chemin de l'envie, l'exercice déjà en marche (P22/S5).
+    ouvrir({ outil: 'outil-respiration', envie: true });
+    const enEnvie = renderToStaticMarkup(createElement(Vrai, recu!));
+    expect(enEnvie).toContain('Inspirez…');
+    for (const html of [cadre, respirer, enEnvie]) {
       expect(html).not.toContain('4-7-8');
       expect(html).not.toContain('Retenez');
     }

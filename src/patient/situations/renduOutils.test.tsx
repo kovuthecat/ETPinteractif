@@ -50,6 +50,7 @@ import PatientSituations, {
 import { NOTER_MES_RAISONS } from '../envie/textes';
 import { autresExercices, choisirExercice } from '../outils/exerciceEnvie';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
+import RespirationGuidee, { type RespirationGuideeProps } from '../../components/RespirationGuidee';
 import CadreOutil, { EXEMPTES_GESTE, estUnGeste } from './CadreOutil';
 import { aUnDepart } from './depart';
 import FinEnvie from '../envie/FinEnvie';
@@ -2659,5 +2660,83 @@ describe('les pictos des outils : les images validées (P20/S2, T1)', () => {
       expect(html, id).toContain(`src="${import.meta.env.BASE_URL}patient/illustrations/outils/${id}.webp"`);
       expect(html, id).not.toContain('illustrations/tabac/');
     }
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// P22/S5 — « Envie » lance la respiration sans autre geste ; l'exercice laissé se retrouve.
+// ---------------------------------------------------------------------------------------
+
+describe('Respirer pendant une envie part seul, et se retrouve où on l\'a laissé (P22/S5)', () => {
+  const RESPIRER = OUTILS.find((o) => o.interactif === 'respiration')!;
+
+  it('par « Envie » : l\'exercice en marche, sans bouton de départ ; depuis Outils : « Démarrer l\'exercice »', () => {
+    const envie = texte(ecran({ outil: RESPIRER.id, envie: true }));
+    expect(envie).toContain('Inspirez…');
+    expect(envie).toContain('2:00');
+    expect(envie).toContain('Pause');
+    expect(envie).not.toContain('Prêt·e ?');
+    expect(envie).not.toContain("Démarrer l'exercice");
+
+    const outils = texte(ecran({ outil: RESPIRER.id }));
+    expect(outils).toContain('Prêt·e ?');
+    expect(outils).toContain("Démarrer l'exercice");
+    expect(outils).not.toContain('Inspirez…');
+  });
+
+  /** L'écran réel, monté dans le banc ; `props.outil` change comme la navigation le ferait. */
+  function monterRespirer(envie: boolean) {
+    const props = {
+      onBack: rien,
+      onNavigate: rien,
+      phrase: null as string | null,
+      situation: null,
+      outil: RESPIRER.id as string | null,
+      onOpenOutil: rien,
+      onCloseOutil: rien,
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+      onFinEnvie: rien,
+      envie,
+    };
+    const rendu = monter(PatientSituations, props);
+    const respirer = () => elements(rendu()).find((e) => e.type === RespirationGuidee)!.props as unknown as RespirationGuideeProps;
+    const pied = () =>
+      elements(rendu()).find((e) => e.type === CadreOutil)!.props.pied as { props: { onChanger: (id: string) => void; onDire: () => void } };
+    return { props, rendu, respirer, pied };
+  }
+
+  it('« Dire ce qui se passe », puis le retour : la séance laissée est rendue à l\'exercice', () => {
+    const m = monterRespirer(true);
+    expect(m.respirer().reprise ?? null).toBeNull();
+    m.respirer().onSeance!({ etat: 'running', restant: 83 });
+    m.pied().props.onDire();
+    m.props.outil = null;
+    expect(elements(m.rendu()).some((e) => e.type === RespirationGuidee)).toBe(false);
+    m.props.outil = RESPIRER.id;
+    expect(m.respirer().reprise).toEqual({ etat: 'running', restant: 83 });
+  });
+
+  it('« Autre chose ? », ou Respirer rouvert par sa carte : l\'exercice repart du début', () => {
+    const change = monterRespirer(true);
+    change.respirer().onSeance!({ etat: 'running', restant: 83 });
+    change.pied().props.onChanger('outil-jouer');
+    expect(change.respirer().reprise ?? null).toBeNull();
+
+    const carte = monterRespirer(true);
+    carte.respirer().onSeance!({ etat: 'running', restant: 83 });
+    carte.props.outil = null;
+    carte.props.phrase = 'manque';
+    const carteRespirer = elements(carte.rendu()).find((e) => e.type === CarteOutil && (e.props.outil as { id: string }).id === RESPIRER.id)!;
+    (carteRespirer.props.onDemarrer as () => void)();
+    carte.props.outil = RESPIRER.id;
+    expect(carte.respirer().reprise ?? null).toBeNull();
+  });
+
+  it('hors envie, rien n\'est suivi ni repris', () => {
+    const m = monterRespirer(false);
+    expect(m.respirer().departDirect).toBe(false);
+    expect(m.respirer().onSeance).toBeUndefined();
+    expect(m.respirer().reprise).toBeUndefined();
   });
 });

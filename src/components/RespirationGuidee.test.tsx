@@ -385,3 +385,84 @@ describe('RespirationGuidee — la fin de la séance signalée (`onFin`, P16/S7)
     }
   });
 });
+
+describe('RespirationGuidee — départ direct et reprise (P22/S5, bouton « Envie »)', () => {
+  const PRET = 'Prêt·e ?';
+  const DEMARRER = 'Démarrer l&#x27;exercice';
+
+  it('absents ou neutres : le rendu d\'avant, à l\'octet près (feuille et forme intégrée)', () => {
+    for (const integre of [false, true]) {
+      const avant = rendre({ integre });
+      expect(rendre({ integre, departDirect: false })).toBe(avant);
+      expect(rendre({ integre, reprise: null, onSeance: rien })).toBe(avant);
+      expect(avant).toContain(PRET);
+      expect(avant).toContain(DEMARRER);
+    }
+  });
+
+  it('dès le premier rendu, l\'exercice : la phase, le minuteur et « Pause », ni « Prêt·e ? » ni « Démarrer »', () => {
+    const html = rendre({ integre: true, departDirect: true });
+    expect(html).toContain('Inspirez…');
+    expect(html).toContain('2:00');
+    expect(html).toMatch(/>Pause<\/button>/);
+    expect(html).not.toContain(PRET);
+    expect(html).not.toContain('Démarrer');
+    // Maquette, planche 1-A : la consigne est sous « Pause » (à portée sur un petit téléphone) ; au bouton, au-dessus.
+    const consigne = 'Un rythme égal : inspirez et expirez sur 5 secondes chacun.';
+    expect(html.indexOf('>Pause</button>')).toBeLessThan(html.indexOf(consigne));
+    const auBouton = rendre({ integre: true });
+    expect(auBouton.indexOf(consigne)).toBeLessThan(auBouton.indexOf(DEMARRER));
+    expect(html.split(consigne)).toHaveLength(2);
+  });
+
+  it('le cercle est peint contracté au premier rendu, puis dilaté : la première inspiration se voit', () => {
+    const fenetreAvant = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = {
+      setTimeout: () => 1,
+      clearTimeout: rien,
+      setInterval: () => 1,
+      clearInterval: rien,
+    };
+    try {
+      const effets: Array<() => unknown> = [];
+      const rendu = monter({ integre: true, departDirect: true }, effets);
+      const echelle = (arbre: ReactElement) =>
+        [...elements(arbre)]
+          .map((e) => (e.props as { style?: { transform?: string } }).style?.transform)
+          .find((t) => t !== undefined);
+      expect(echelle(rendu())).toBe('scale(0.55)');
+      effets.splice(0).forEach((effet) => effet());
+      expect(echelle(rendu())).toBe('scale(1)');
+    } finally {
+      (globalThis as { window?: unknown }).window = fenetreAvant;
+    }
+  });
+
+  it('« Arrêter » après un départ direct rend le bouton de départ, qui relance', () => {
+    const rendu = monter({ integre: true, departDirect: true });
+    bouton(rendu(), 'Arrêter').cliquer();
+    expect(paragraphes(rendu())).toContain(PRET);
+    bouton(rendu(), 'Démarrer l\'exercice').cliquer();
+    expect(boutons(rendu()).map((b) => b.texte)).toContain('Pause');
+  });
+
+  it('une séance laissée se retrouve où elle en était ; elle passe avant le départ direct', () => {
+    const avec = (reprise: RespirationGuideeProps['reprise']) => rendre({ integre: true, departDirect: true, reprise });
+    const enMarche = avec({ etat: 'running', restant: 83 });
+    expect(enMarche).toContain('1:23');
+    expect(enMarche).toContain('Inspirez…');
+    const enPause = avec({ etat: 'paused', restant: 83 });
+    expect(enPause).toContain('1:23');
+    expect(enPause).toContain('En pause.');
+    expect(avec({ etat: 'done', restant: 0 })).toContain('Bien joué.');
+    expect(avec({ etat: 'idle', restant: 120 })).toContain(DEMARRER);
+  });
+
+  it('`onSeance` donne l\'état et le temps qui reste', () => {
+    const onSeance = vi.fn();
+    const effets: Array<() => unknown> = [];
+    monter({ integre: true, onSeance }, effets)();
+    effets.splice(0).forEach((effet) => effet());
+    expect(onSeance).toHaveBeenLastCalledWith({ etat: 'idle', restant: 120 });
+  });
+});

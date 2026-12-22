@@ -33,6 +33,13 @@ type PhaseKey = 'inspir' | 'retenue' | 'expir';
 // rétention interrompue — mais conserve le minuteur global là où il en était.
 type Etat = 'idle' | 'running' | 'paused' | 'done';
 
+/** Où en est la séance : de quoi la retrouver après un démontage (`onSeance`, `reprise`). */
+export interface SeanceRespiration {
+  etat: Etat;
+  /** Secondes qui restent à la séance. */
+  restant: number;
+}
+
 interface Phase {
   key: PhaseKey;
   duree: number; // secondes
@@ -121,6 +128,21 @@ export interface RespirationGuideeProps {
    * (consultation) : rien ne change.
    */
   onFin?: () => void;
+  /**
+   * L'exercice est déjà en marche au premier rendu (P22/S5, bouton « Envie » ; même nom et même sens que
+   * dans `MinuteurGuide`) : ni « Prêt·e ? » ni « Démarrer l'exercice » ; le rythme et sa consigne passent
+   * sous les boutons. Lu au montage ; l'hôte ne le change pas en cours de route. Sous « réduire les
+   * animations », rien de plus : le cercle reste l'image fixe de l'app. Absent (consultation, Outils) :
+   * le rendu d'avant, à l'octet près.
+   */
+  departDirect?: boolean;
+  /**
+   * Séance laissée (celle que `onSeance` a donnée en dernier), à retrouver au montage : l'exercice reprend
+   * où il en était, sur une inspiration. Passe avant `departDirect`. Lue une fois, au montage.
+   */
+  reprise?: SeanceRespiration | null;
+  /** Appelé quand la séance avance ou change d'état ; l'hôte la garde en mémoire s'il veut la reprendre. */
+  onSeance?: (seance: SeanceRespiration) => void;
 }
 
 /**
@@ -139,13 +161,25 @@ export default function RespirationGuidee({
   onRythme,
   bulles,
   onFin,
+  departDirect = false,
+  reprise,
+  onSeance,
 }: RespirationGuideeProps) {
   const [rythmeId, setRythmeId] = useState<RythmeId>(rythmeInitial);
   const [bulleOuverte, setBulleOuverte] = useState(false);
   const idBulle = useId();
-  const [etat, setEtat] = useState<Etat>('idle');
+  const [etat, setEtat] = useState<Etat>(reprise?.etat ?? (departDirect ? 'running' : 'idle'));
   const [phaseIndex, setPhaseIndex] = useState(0);
-  const [totalTimeLeft, setTotalTimeLeft] = useState(dureeSeconde);
+  const [totalTimeLeft, setTotalTimeLeft] = useState(reprise?.restant ?? dureeSeconde);
+  // Exercice en marche dès le montage : le cercle est d'abord peint contracté, puis se dilate. Rendu
+  // dilaté d'emblée, il n'aurait rien à animer et resterait immobile toute la première inspiration.
+  const [avantPremierSouffle, setAvantPremierSouffle] = useState(etat === 'running');
+  const cercleRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Lire la mise en page fixe la taille de départ : la transition part de là.
+    cercleRef.current?.getBoundingClientRect();
+    setAvantPremierSouffle(false);
+  }, []);
   const fermerRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const terminerRef = useRef<HTMLButtonElement>(null);
@@ -162,6 +196,13 @@ export default function RespirationGuidee({
   useEffect(() => {
     if (etat === 'done') onFinRef.current?.();
   }, [etat]);
+
+  // La séance, donnée à qui veut la reprendre après un démontage (l'app) ; sans `onSeance`, rien.
+  const onSeanceRef = useRef(onSeance);
+  onSeanceRef.current = onSeance;
+  useEffect(() => {
+    onSeanceRef.current?.({ etat, restant: totalTimeLeft });
+  }, [etat, totalTimeLeft]);
 
   const phases = RYTHMES[rythmeId].phases;
   const phase = phases[phaseIndex] ?? phases[0];
@@ -242,7 +283,7 @@ export default function RespirationGuidee({
 
   // Contracté au repos (idle/done) et pendant l'expir ; dilaté pendant l'inspir/la
   // retenue — l'oscillation est continue d'un cycle au suivant (cf. commentaire de tête).
-  const cercleScale = etat === 'running' ? (phase.key === 'expir' ? 0.55 : 1) : 0.55;
+  const cercleScale = etat === 'running' && !avantPremierSouffle ? (phase.key === 'expir' ? 0.55 : 1) : 0.55;
   const cercleStyle = {
     transform: `scale(${cercleScale})`,
     transitionDuration: `${phase.duree}s`,
@@ -295,14 +336,17 @@ export default function RespirationGuidee({
     </>
   );
 
+  // Départ direct (maquette du 2026-12-22, planche 1-A) : le cercle et « Pause » d'abord, le rythme et sa
+  // consigne dessous — sur un petit téléphone, « Pause » passait sinon derrière le pied de l'écran.
   const corps = (
     <>
-      {choixRythme}
+      {!departDirect && choixRythme}
 
       <div className={styles.stage}>
         <div className={styles.circleHalo} aria-hidden="true" />
         <div
           className={styles.circle}
+          ref={cercleRef}
           style={cercleStyle}
           aria-hidden="true"
           data-respirer={formeApp || integre ? 'cercle' : undefined}
@@ -374,6 +418,8 @@ export default function RespirationGuidee({
           )}
         </div>
       )}
+
+      {departDirect && choixRythme}
     </>
   );
 

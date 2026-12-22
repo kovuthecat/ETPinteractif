@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { SITUATIONS } from '../../content/tabac/situations';
 import { OUTILS, PREUVE_LABELS, type Outil } from '../../content/tabac/outils';
-import RespirationGuidee from '../../components/RespirationGuidee';
+import RespirationGuidee, { type SeanceRespiration } from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
 import GabaritJournal from '../../features/tabac/boite-a-outils/outils-interactifs/GabaritJournal';
@@ -567,6 +567,8 @@ export default function PatientSituations({
     return () => window.cancelAnimationFrame(id);
   }, [sorties, activeOutilId]);
   const ouvrirOutil = (id: string) => {
+    // Respirer ouvert à neuf (une carte, un geste des 4D) : il ne reprend pas la séance d'avant.
+    if (id === 'outil-respiration') seanceRespirer.current = null;
     setAccuse(null);
     onOpenOutil(id);
   };
@@ -630,6 +632,10 @@ export default function PatientSituations({
   const [penseeNoteePour, setPenseeNoteePour] = useState<string | null>(null);
   const [fenetrePensee, setFenetrePensee] = useState<string | null>(null);
   const finRetenue = useRef(false);
+  // Respirer pendant une envie (P22/S5) : où en est la séance, pour la retrouver au retour de « Dire ce
+  // qui se passe » (l'écran des phrases démonte l'exercice). Une référence : elle change chaque seconde
+  // et ne redessine rien ici. En mémoire le temps de l'envie, jamais enregistrée.
+  const seanceRespirer = useRef<SeanceRespiration | null>(null);
   // Outil quitté par le geste « précédent » du navigateur : le mot nommé, le jeu, l'animation ouverts,
   // la fin atteinte et la fenêtre de la pensée partent avec lui.
   useEffect(() => {
@@ -856,6 +862,7 @@ export default function PatientSituations({
       setPenseeNoteePour(null);
       setFenetrePensee(null);
       finRetenue.current = false;
+      seanceRespirer.current = null;
       if (pas.etat.etape === 'fini') {
         setAccuse(termine ? { titre: activeOutil.titre, ecran: ecranCourant } : null);
         setSorties((n) => n + 1);
@@ -959,6 +966,8 @@ export default function PatientSituations({
               favoris={favoris}
               onChanger={(id) => {
                 quitterSansFin();
+                // Un autre exercice : Respirer, s'il revient, repart du début.
+                seanceRespirer.current = null;
                 // Changer d'exercice finit celui-ci : le suivant (et celui-ci, s'il revient) montre le bouton.
                 setPenseeNoteePour(null);
                 onChangerExercice?.(id);
@@ -1044,6 +1053,8 @@ export default function PatientSituations({
     // cohérence cardiaque (`respirer/rythme.ts`), sans bascule, avec sa bulle. Sa fin rend « J'ai
     // terminé » plein, dans le pied du cadre : pas de bouton de fin à lui. `formeApp` (P12/S15) : le
     // cercle ralentit en fin de souffle, et s'immobilise sous « réduire les animations ».
+    // Pendant une envie (P22/S5), l'exercice est déjà en marche à l'ouverture (`departDirect`) et reprend où
+    // il en était au retour de « Dire ce qui se passe » ; depuis Outils, il garde son bouton de départ.
     if (activeOutil && activeOutil.interactif === 'respiration') {
       return cadreOutil(
         activeOutil,
@@ -1054,6 +1065,15 @@ export default function PatientSituations({
           rythmeInitial={lireRythme()}
           bulles={BULLES_RESPIRER}
           onFin={signalerFin}
+          departDirect={envie}
+          reprise={envie ? seanceRespirer.current : undefined}
+          onSeance={
+            envie
+              ? (seance) => {
+                  seanceRespirer.current = seance;
+                }
+              : undefined
+          }
         />,
       );
     }

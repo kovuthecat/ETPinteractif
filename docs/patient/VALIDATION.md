@@ -4,6 +4,19 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S5 — « Envie » lance la respiration (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : toucher « Envie » ; puis Outils → « Tous les outils » → Respirer, pour comparer.
+
+- [ ] **Le départ immédiat** laisse-t-il le temps de comprendre quoi faire ?
+- [ ] **« J'ai terminé » avant la fin des deux minutes, sans avoir rien touché dans l'exercice** : la suite de l'envie s'affiche, mais Respirer n'est pas compté dans Mon parcours. Avant, toucher « Démarrer l'exercice » suffisait à le compter ; les 4D ont déjà ce comportement. Faut-il compter Respirer dès qu'il est lancé par « Envie » ?
+
+Choix pris sans toi :
+
+- [ ] **Le nom du rythme et sa consigne passent sous « Pause »** quand l'exercice part seul (comme sur ta maquette, planche 1-A). Laissés au-dessus, ils poussaient « Pause » derrière « J'ai terminé ». La consigne se lit donc en faisant défiler un peu.
+- [ ] **« Dire ce qui se passe » suspend l'exercice** : au retour, il reprend au temps qui restait, sur une inspiration. La fenêtre « Noter une pensée-piège », elle, le laisse tourner.
+- [ ] **Le départ seul vaut pendant toute l'envie** : aussi quand on revient à Respirer par « Autre chose ? », par une phrase ou par « Se détendre » des 4D.
+
 ## P22/S4 — Les questionnaires en mots, la question 0–100 (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : Mon parcours → la roue → « Mon profil » → « Les questionnaires, en entier », le CDS-12 puis celui de Horn.
@@ -525,5 +538,4 @@ Textes validés en G1 le 2026-12-18 ; emplacements tranchés le même jour. N1 j
 Suite de l'audit du 2026-12-22 : à 360 × 640, « Démarrer l'exercice » de Respirer tombait sous l'écran. Sous 720 px de haut, le cercle passe à 144 px, les espaces se serrent et « Prêt·e ? » est masqué. N1 joué au navigateur in-app à 360 × 640 (bouton visible à l'arrivée, 7 px au-dessus du pied).
 
 - [ ] Le cercle à 144 px au lieu de 180 : encore assez grand pour suivre le souffle, téléphone tenu à la main ?
-- [ ] Une fois l'exercice lancé, « Pause » et « Arrêter » sont sous l'écran (le cercle, « Inspirez… » et le minuteur restent visibles). Acceptable, ou faut-il un départ automatique à l'ouverture, comme les 4D ?
 - [ ] À voir sur un vrai téléphone ; les autres exercices lancés par « Envie » n'ont pas été mesurés.

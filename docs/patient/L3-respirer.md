@@ -220,6 +220,21 @@ entre guillemets. **Relecture G1 des phrases finales : faite le 2026-12-15 (opti
 La consigne du rapport (« raccourcissez ou supprimez la pause si elle est inconfortable ») est une
 piste de formulation, non retenue : elle contredit l'exercice à 7 s fixes.
 
+## Départ de l'exercice (P22/S5, décision du 2026-12-22, « Écrans » point 1)
+
+- **Par « Envie »**, l'exercice est déjà en marche quand l'écran s'ouvre : « Inspirez… », le minuteur et
+  « Pause », sans « Prêt·e ? » ni « Démarrer l'exercice ». Il en va de même partout où Respirer s'ouvre
+  pendant une envie (« Autre chose ? », une phrase, « Se détendre » des 4D). Le nom du rythme, sa consigne
+  et le « i » passent sous « Pause » (maquette, planche 1-A) : sur un petit téléphone, « Pause » reste visible.
+- **Depuis Outils**, Respirer garde son bouton de départ : on y vient pour découvrir, on lit la consigne.
+- **« Réduire les animations »** : l'exercice part aussi seul ; le cercle reste immobile, les mots et le
+  minuteur avancent, comme après un départ au bouton.
+- **Quitter et revenir** : la fenêtre « Noter une pensée-piège » laisse l'exercice tourner. « Dire ce qui
+  se passe » le suspend ; au retour il reprend au temps qui restait, sur une inspiration (en pause ou
+  fini, il se retrouve en pause ou fini). Changer d'exercice par « Autre chose ? », ou rouvrir Respirer par
+  sa carte, le fait repartir du début. Ce temps n'est gardé qu'en mémoire, le temps de l'envie.
+- **La consultation** ne change pas : elle ne reçoit aucun de ces réglages.
+
 ## Textes retenus (G1 faite, 2026-12-15) — ce que S6 recopie
 
 Emplacement : la phrase « Choisissez le rythme qui vous convient. » termine **chacune des deux bulles**
