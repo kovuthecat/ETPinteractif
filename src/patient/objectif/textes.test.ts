@@ -264,7 +264,7 @@ describe('Mon parcours, « je diminue » (P7/S9/T2, L3 §B), mot pour mot', () =
       "Diminuer avec des substituts aide davantage de personnes à arrêter plus tard, surtout avec l'aide d'un professionnel.",
       'Toutes les formes de substituts ne sont pas prévues pour être utilisées en fumant encore : la notice le dit, et votre pharmacien aussi.',
     ]);
-    expect(BIEN_UTILISER_MES_SUBSTITUTS).toBe('Bien utiliser mes substituts');
+    expect(BIEN_UTILISER_MES_SUBSTITUTS).toBe('Ajuster au quotidien');
   });
 });
 
@@ -276,7 +276,7 @@ describe('Mon parcours, « je prépare un arrêt » (P7/S9/T2, L3 §C), mot pour
     expect(CHOISIR_UNE_DATE).toBe('Choisir une date');
     expect(PHRASE_SOUS_DATE).toBe('Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez.');
     expect(DIMINUER_OU_PAS).toBe("Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.");
-    expect(SUIVRE_MES_CIGARETTES).toBe('Donner mon chiffre de la semaine');
+    expect(SUIVRE_MES_CIGARETTES).toBe('Combien de cigarettes par jour cette semaine ?');
   });
 
   it('jamais un compte à rebours en heures ni une phrase qui presse', () => {

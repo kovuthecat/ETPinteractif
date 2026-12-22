@@ -177,7 +177,7 @@ interface RepereDiminueProps {
   etat: EtatObjectif;
   jour: Jour;
   modifier: Modifier;
-  /** Ouvre « Bien utiliser mes substituts » (Comprendre), posé par S8. */
+  /** Ouvre « Ajuster au quotidien » (Comprendre), posé par S8. */
   onOuvrirComprendre: (cible: CibleComprendre) => void;
 }
 

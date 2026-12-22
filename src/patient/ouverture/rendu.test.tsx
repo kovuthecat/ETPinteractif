@@ -326,7 +326,7 @@ describe('La porte, en mémoire (PatientApp)', () => {
     // devenu « Envie », au centre de la barre du bas.
     expect(vu).toContain('Noter une cigarette');
     expect(vu).not.toContain("J'ai une envie de fumer");
-    expect(vu).toContain("Aujourd'hui Comprendre Envie Outils Parcours");
+    expect(vu).toContain('Accueil Comprendre Envie Outils Parcours');
   });
 
   it('état d’historique d’un autre écran, porte ouverte : la présentation quand même (jamais l’app avant la fin)', () => {

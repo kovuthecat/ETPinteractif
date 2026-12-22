@@ -41,8 +41,8 @@ export interface Defi {
   lien: LienDefi | null;
 }
 
-/** « Protocole de L2 » : l'écran « Bien utiliser mes substituts » de Comprendre. */
-const PROTOCOLE: LienDefi = { type: 'comprendre', cible: { liste: 'protocole' }, titre: 'Bien utiliser mes substituts' };
+/** « Protocole de L2 » : l'écran « Ajuster au quotidien » de Comprendre. */
+const PROTOCOLE: LienDefi = { type: 'comprendre', cible: { liste: 'protocole' }, titre: 'Ajuster au quotidien' };
 
 const outil = (id: string): LienDefi => ({ type: 'outil', id });
 

@@ -27,7 +27,7 @@ interface DefisProps {
   objectif: Objectif | null;
   /** Ouvre un outil de Mes outils (par identifiant). */
   onOuvrirOutil: (outilId: string) => void;
-  /** Ouvre un écran de Comprendre (« Bien utiliser mes substituts »). */
+  /** Ouvre un écran de Comprendre (« Ajuster au quotidien »). */
   onOuvrirComprendre: (cible: CibleComprendre) => void;
   /** Ouvre l'écran « Mon objectif », avec un objectif ouvert d'emblée si `vers` est donné. */
   onOuvrirMonObjectif: (vers?: Objectif) => void;

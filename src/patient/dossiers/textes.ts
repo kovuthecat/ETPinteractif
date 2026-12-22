@@ -8,7 +8,7 @@
 // à revalider (Thibault) : mots d'interface de la maquette des dossiers (« Forme arrêtée »)
 
 /** Intertitre des tuiles dans le sommaire de Comprendre (§6). */
-export const TITRE_LISTE = 'Les dossiers';
+export const TITRE_LISTE = 'Pour comprendre';
 /** Étiquette discrète d'un dossier lu, sous le titre de sa tuile (§5). Jamais de compteur. */
 export const ETIQUETTE_LU = 'Lu';
 

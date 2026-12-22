@@ -21,9 +21,15 @@ function libelles(html: string): string[] {
 }
 
 describe('la barre du bas', () => {
-  it('cinq cases, dans l\'ordre : Aujourd\'hui · Comprendre · Envie · Outils · Parcours', () => {
-    expect(libelles(rendre('aujourdhui'))).toEqual(["Aujourd'hui", 'Comprendre', LIBELLE_ENVIE, 'Outils', 'Parcours']);
+  it('cinq cases, dans l\'ordre : Accueil · Comprendre · Envie · Outils · Parcours', () => {
+    expect(libelles(rendre('aujourdhui'))).toEqual(['Accueil', 'Comprendre', LIBELLE_ENVIE, 'Outils', 'Parcours']);
     expect(LIBELLE_ENVIE).toBe('Envie');
+  });
+
+  it('la case d\'Aujourd\'hui s\'annonce « Accueil » : aucun autre nom, à l\'écran ou au lecteur d\'écran', () => {
+    const html = rendre('aujourdhui');
+    expect(html).not.toMatch(/Aujourd/);
+    expect(html).toMatch(/aria-current="page"[^>]*>(?:(?!<\/button>).)*Accueil/);
   });
 
   it('« Envie » est la case du milieu, et n\'est pas un espace', () => {

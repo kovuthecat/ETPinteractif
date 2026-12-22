@@ -28,6 +28,7 @@ import {
   retourExercice,
   retourFinEnvie,
   retourFinPresentation,
+  titreListe,
   titrePage,
   type Nav,
 } from './navigation';
@@ -792,9 +793,9 @@ describe('ouverture directe d\'un outil (sans situation)', () => {
 
 describe('Sommaire de Comprendre — trois listes empilées', () => {
   it.each([
-    ['substituts', 'Mes substituts'],
-    ['protocole', 'Bien utiliser mes substituts'],
-    ['fiches', 'Les fiches'],
+    ['substituts', 'Les six formes'],
+    ['protocole', 'Ajuster au quotidien'],
+    ['fiches', 'Situations courantes'],
   ] as const)('liste %s : EMPILE, survit à un aller-retour JSON, n\'est pas la racine, titre « %s »', (liste, titre) => {
     const ouvert = ouvrirSousEcran(racine('comprendre'), { liste });
     expect(ouvert).toEqual({ espace: 'comprendre', liste, idx: 1 });
@@ -1326,6 +1327,19 @@ describe('titrePage', () => {
     expect(titrePage(racine('outils'))).toBe(`Mes outils — ${NOM_APP}`);
     expect(titrePage(racine('parcours'))).toBe(`Mon parcours — ${NOM_APP}`);
     expect(titrePage({ espace: 'parcours', donnees: true, idx: 1 })).toBe(`Mes données — ${NOM_APP}`);
+  });
+
+  it('aucun des cinq anciens noms (décision du 2026-12-22, point 5) n\'est rendu par la navigation', () => {
+    const anciens = ['Mes substituts', 'Bien utiliser mes substituts', 'Les fiches', 'Les dossiers', 'Donner mon chiffre de la semaine'];
+    const listes = ['substituts', 'protocole', 'fiches'] as const;
+    const titres = [
+      ...ESPACES.map((e) => titrePage(racine(e))),
+      ...listes.map((liste) => titrePage(ouvrirSousEcran(racine('comprendre'), { liste }))),
+      ...listes.map(titreListe),
+      ...SECTIONS_PROTOCOLE.map((s) => titrePage(ouvrirSousEcran(racine('comprendre'), { section: s.id }))),
+    ];
+    for (const titre of titres) for (const ancien of anciens) expect(titre).not.toContain(ancien);
+    expect(listes.map(titreListe)).toEqual(['Les six formes', 'Ajuster au quotidien', 'Situations courantes']);
   });
 });
 

@@ -98,7 +98,7 @@ describe('Comprendre : le bloc « Pour vous »', () => {
     expect(t).toContain(TITRE_POUR_VOUS);
     // En tête : sous le titre de l'écran, au-dessus des trois entrées.
     expect(t.indexOf('Comprendre')).toBeLessThan(t.indexOf(TITRE_POUR_VOUS));
-    expect(t.indexOf(TITRE_POUR_VOUS)).toBeLessThan(t.indexOf('Mes substituts'));
+    expect(t.indexOf(TITRE_POUR_VOUS)).toBeLessThan(t.indexOf('Les six formes'));
   });
 
   it('les dossiers proposés restent aussi à leur place dans les tuiles (rien n\'est retiré)', () => {
@@ -233,11 +233,11 @@ describe('la forme rapide, en pleine envie (P18/S6, planche 9)', () => {
     expect(LIGNE_FORME_RAPIDE).not.toMatch(/\b(mg|dose|dosage|heure|minute)s?\b/i);
   });
 
-  it('la liste « Mes substituts » la dit en pleine envie, avant la phrase de cadrage', () => {
+  it('la liste « Les six formes » la dit en pleine envie, avant la phrase de cadrage', () => {
     const t = texte(sommaire({ liste: 'substituts', enEnvie: true }));
     expect(t).toContain(LIGNE_FORME_RAPIDE);
     expect(t.indexOf(LIGNE_FORME_RAPIDE)).toBeLessThan(t.indexOf('Choisissez le substitut'));
-    expect(t.indexOf('Mes substituts')).toBeLessThan(t.indexOf(LIGNE_FORME_RAPIDE));
+    expect(t.indexOf('Les six formes')).toBeLessThan(t.indexOf(LIGNE_FORME_RAPIDE));
   });
 
   it('hors envie, et sur les autres écrans, l\'écran est exactement celui d\'avant', () => {

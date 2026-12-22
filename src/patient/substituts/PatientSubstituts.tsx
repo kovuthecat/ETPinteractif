@@ -62,7 +62,7 @@ interface PatientSubstitutsProps {
    */
   onOpenDossier?: (dossierId: string) => void;
   /**
-   * Pleine envie (P18/S6) : la liste « Mes substituts » dit d'abord qu'une forme rapide conseillée par un
+   * Pleine envie (P18/S6) : la liste « Les six formes » dit d'abord qu'une forme rapide conseillée par un
    * professionnel, c'est le moment de la prendre. Absent ou faux : l'écran est celui d'avant.
    */
   enEnvie?: boolean;
@@ -74,7 +74,7 @@ const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
  * Produit d'une forme, propre à l'app patient : `IllustrationSlot` (src/features/tabac/components/)
  * n'est pas importée ici pour ne jamais faire dépendre le bundle patient de l'arbre
  * `src/features/**` (contrainte dure du plan aide-patient, cf. index.md §Architecture cible).
- * Visuel produit carré, lisible à 72 px (grille « Mes substituts »), cible
+ * Visuel produit carré, lisible à 72 px (grille « Les six formes »), cible
  * `public/patient/illustrations/produits/produit-<forme>.webp` par `ImagePatient` (P20/S2).
  * Les étapes d'une forme (écran de détail) vivent dans `EtapesSubstitut`. Fallback discret si
  * l'image manque.
@@ -180,9 +180,9 @@ function Retour({ onBack }: { onBack: () => void }) {
 }
 
 /**
- * Écran patient de Comprendre : un sommaire à trois entrées (« Mes substituts », « Bien utiliser mes
- * substituts », « Les fiches »), chacune ouvrant sa liste en sous-écran empilé ; la fiche d'une forme
- * est un détail de « Mes substituts ». Auto-portant (lisible sans soignant à côté). Contenu clinique
+ * Écran patient de Comprendre : un sommaire à trois entrées (« Les six formes », « Ajuster au
+ * quotidien », « Situations courantes »), chacune ouvrant sa liste en sous-écran empilé ; la fiche d'une forme
+ * est un détail de « Les six formes ». Auto-portant (lisible sans soignant à côté). Contenu clinique
  * repris tel quel de `src/content/tabac/substituts.ts` ; seul l'habillage est ajouté ici.
  */
 export default function PatientSubstituts({
@@ -231,7 +231,7 @@ export default function PatientSubstituts({
     return (
       <div className={styles.screen}>
         <Retour onBack={onBack} />
-        <h1 className={styles.titre}>Mes substituts</h1>
+        <h1 className={styles.titre}>Les six formes</h1>
         {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
         {/* Pleine envie : la forme rapide d'abord, avant de chercher laquelle revoir (P18/S6). */}
         {enEnvie && (
@@ -260,7 +260,7 @@ export default function PatientSubstituts({
     return (
       <div className={styles.screen}>
         <Retour onBack={onBack} />
-        <h1 className={styles.titre}>Bien utiliser mes substituts</h1>
+        <h1 className={styles.titre}>Ajuster au quotidien</h1>
         <ul className={styles.protocoleListe}>
           {SECTIONS_PROTOCOLE.map((section) => (
             <li key={section.id}>
@@ -284,7 +284,7 @@ export default function PatientSubstituts({
     return (
       <div className={styles.screen}>
         <Retour onBack={onBack} />
-        <h1 className={styles.titre}>Les fiches</h1>
+        <h1 className={styles.titre}>Situations courantes</h1>
         <ul className={styles.protocoleListe}>
           {toutesLesFiches().map((fiche) => (
             <li key={fiche.id}>
@@ -307,11 +307,11 @@ export default function PatientSubstituts({
   // Sommaire : les trois contenus d'un regard. Les nombres se calculent depuis les listes.
   // à revalider (Thibault) : titres et sous-titres des trois entrées
   const entrees: { liste: ListeComprendre; titre: string; sousTitre: string }[] = [
-    { liste: 'substituts', titre: 'Mes substituts', sousTitre: `${majuscule(enLettres(FORME_IDS.length))} formes, et comment utiliser chacune.` },
-    { liste: 'protocole', titre: 'Bien utiliser mes substituts', sousTitre: 'Associer, observer, ajuster, dans le temps.' },
+    { liste: 'substituts', titre: 'Les six formes', sousTitre: `${majuscule(enLettres(FORME_IDS.length))} formes, et comment utiliser chacune.` },
+    { liste: 'protocole', titre: 'Ajuster au quotidien', sousTitre: 'Associer, observer, ajuster, dans le temps.' },
     {
       liste: 'fiches',
-      titre: 'Les fiches',
+      titre: 'Situations courantes',
       sousTitre: `${majuscule(enLettres(toutesLesFiches().length))} situations : le matin, le sommeil, après une cigarette…`,
     },
   ];

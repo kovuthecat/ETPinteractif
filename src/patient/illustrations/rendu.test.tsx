@@ -1,7 +1,7 @@
 /**
  * Rendus des illustrations des fiches et du protocole (plans P12 puis P20/S3, images validées) :
  * l'écran d'une fiche avec son image (`scenes/<id>.webp`), sans image (rendu inchangé), avec un
- * identifiant inconnu (rien, pas d'erreur) ; la vignette dans la liste « Les fiches »
+ * identifiant inconnu (rien, pas d'erreur) ; la vignette dans la liste « Situations courantes »
  * (`scenes/<id>-vignette.webp`) ; les deux fichiers de chaque identifiant sur le disque.
  *
  * Les cas « sans image » et « identifiant inconnu » s'éprouvent sur des FICHES D'ESSAI ajoutées à
@@ -134,7 +134,7 @@ describe('l’écran d’une fiche', () => {
   });
 });
 
-describe('la liste « Les fiches »', () => {
+describe('la liste « Situations courantes »', () => {
   it('une vignette fixe à gauche du titre pour une fiche illustrée ; rien pour une fiche sans dessin', () => {
     ajouterFiche(ESSAI_SANS);
     const html = listeFiches();

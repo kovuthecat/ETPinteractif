@@ -39,7 +39,7 @@ export interface Nav {
   liste?: ListeComprendre;
   /** Comprendre : fiche d'une forme de substitut ouverte. */
   forme?: string;
-  /** Comprendre : section du protocole (« Bien utiliser mes substituts ») ouverte. Exclusive de `forme`. */
+  /** Comprendre : section du protocole (« Ajuster au quotidien ») ouverte. Exclusive de `forme`. */
   section?: SectionId;
   /** Comprendre : fiche du compagnon ouverte (identifiant de `fiches.ts`). Exclusive de `forme` ;
    *  une `section` ouverte depuis la fiche la remplace (« précédent » ramène à la fiche). */
@@ -586,9 +586,9 @@ function titreEcranPresentation(ecran: number): string {
 }
 
 const TITRES_LISTE: Record<ListeComprendre, string> = {
-  substituts: 'Mes substituts',
-  protocole: 'Bien utiliser mes substituts',
-  fiches: 'Les fiches',
+  substituts: 'Les six formes',
+  protocole: 'Ajuster au quotidien',
+  fiches: 'Situations courantes',
 };
 
 /** Titre d'une liste de Comprendre, tel que l'écran l'affiche (nom de cible des premiers pas). */

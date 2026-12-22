@@ -130,11 +130,11 @@ describe('les trois listes de défis', () => {
     }
   });
 
-  it("rattachent « Protocole de L2 » à l'écran « Bien utiliser mes substituts » de Comprendre, et « Choisir ma date » à « Mon objectif »", () => {
+  it("rattachent « Protocole de L2 » à l'écran « Ajuster au quotidien » de Comprendre, et « Choisir ma date » à « Mon objectif »", () => {
     const protocole = tousLesDefis().filter((d) => d.lien?.type === 'comprendre');
     expect(protocole.map((d) => d.id)).toEqual(['prepare-substituts', 'diminue-substitut']);
     for (const d of protocole) {
-      expect(d.lien).toMatchObject({ cible: { liste: 'protocole' }, titre: 'Bien utiliser mes substituts' });
+      expect(d.lien).toMatchObject({ cible: { liste: 'protocole' }, titre: 'Ajuster au quotidien' });
     }
     expect(tousLesDefis().filter((d) => d.lien === null).map((d) => d.id)).toEqual([]);
     expect(tousLesDefis().filter((d) => d.lien?.type === 'objectif').map((d) => d.id)).toEqual(['prepare-date']);
@@ -469,9 +469,9 @@ describe('rendu de la carte', () => {
     expect(t).not.toContain('Choisir ce défi');
   });
 
-  it("« Protocole de L2 » ouvre « Bien utiliser mes substituts » ; « Choisir ma date » ouvre « Mon objectif »", () => {
+  it("« Protocole de L2 » ouvre « Ajuster au quotidien » ; « Choisir ma date » ouvre « Mon objectif »", () => {
     ecrireDefis(choisirDefi(choisirDefi(etatDefisVide(), 'diminue', 'diminue-substitut'), 'prepare', 'prepare-date'));
-    expect(rendre('diminue')).toContain('Ouvrir « Bien utiliser mes substituts »');
+    expect(rendre('diminue')).toContain('Ouvrir « Ajuster au quotidien »');
     expect(rendre('prepare')).toContain('Ouvrir « Mon objectif »');
   });
 

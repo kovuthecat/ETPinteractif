@@ -395,7 +395,7 @@ export const SUBSTITUTS_EN_FUMANT: readonly string[] = [
   'Toutes les formes de substituts ne sont pas prévues pour être utilisées en fumant encore : la notice le dit, et votre pharmacien aussi.',
 ];
 /** Le lien vers le protocole de L2 (L3 §B point 4) : le nom de l'écran de Comprendre. */
-export const BIEN_UTILISER_MES_SUBSTITUTS = 'Bien utiliser mes substituts';
+export const BIEN_UTILISER_MES_SUBSTITUTS = 'Ajuster au quotidien';
 
 // ---------------------------------------------------------------------------------------
 // Mon parcours, « je prépare un arrêt » (P7/S9/T2) : L3 §C points 1, 2, 6 ; maquette des états,
@@ -430,7 +430,7 @@ export const DIMINUER_OU_PAS = "Diminuer avant la date, ou arrêter d'un coup le
  * Le lien qui active le suivi des cigarettes (L3 §C point 2, G1 n° 2) — renommé pour dire ce qu'il
  * fait (P18, planche 5 « Les noms » ; décision du 2026-12-18, n° 5).
  */
-export const SUIVRE_MES_CIGARETTES = 'Donner mon chiffre de la semaine';
+export const SUIVRE_MES_CIGARETTES = 'Combien de cigarettes par jour cette semaine ?';
 
 // ---------------------------------------------------------------------------------------
 // Stockage impossible

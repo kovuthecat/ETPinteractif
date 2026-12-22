@@ -164,7 +164,7 @@ describe('la liste des dossiers dans Comprendre', () => {
   it('une tuile par dossier, dans l’ordre du registre, sans « Lu » ni compteur tant que rien n’est lu', () => {
     simulerStockage();
     const t = texte(renderToStaticMarkup(createElement(ListeDossiers, { onOuvrir: rien, dossiers: [ESSAI, SANS_QUIZ] })));
-    expect(t).toContain('Les dossiers');
+    expect(t).toContain('Pour comprendre');
     expect(t.indexOf(ESSAI.titre)).toBeLessThan(t.indexOf(SANS_QUIZ.titre));
     expect(t).not.toMatch(/\bLu\b/);
     expect(t).not.toMatch(/\d\s*sur\s*\d/);
@@ -195,12 +195,12 @@ describe('la liste des dossiers dans Comprendre', () => {
       onOpenFiche: rien,
     };
     const avec = texte(renderToStaticMarkup(createElement(PatientSubstituts, { ...props, onOpenDossier: rien })));
-    expect(avec.indexOf('Les fiches')).toBeLessThan(avec.indexOf('Les dossiers'));
+    expect(avec.indexOf('Situations courantes')).toBeLessThan(avec.indexOf('Pour comprendre'));
     expect(avec).toContain(ESSAI.titre);
     // Les trois entrées ne changent pas.
-    for (const entree of ['Mes substituts', 'Bien utiliser mes substituts', 'Les fiches']) expect(avec).toContain(entree);
+    for (const entree of ['Les six formes', 'Ajuster au quotidien', 'Situations courantes']) expect(avec).toContain(entree);
     // Sans le rappel d'ouverture (rendus isolés d'avant S12) : le sommaire d'avant.
-    expect(texte(renderToStaticMarkup(createElement(PatientSubstituts, props)))).not.toContain('Les dossiers');
+    expect(texte(renderToStaticMarkup(createElement(PatientSubstituts, props)))).not.toContain('Pour comprendre');
   });
 });
 

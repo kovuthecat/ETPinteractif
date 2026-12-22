@@ -19,10 +19,19 @@
   list-style: none;
 }
 
-/* Cinq cases de même largeur : à 360 px, 72 px chacune. */
+/* Cinq cases, deux plus larges : à 13 px, « Comprendre » actif fait 79 px et « Parcours » 57 px, plus
+   qu'une case égale à 320 px (64 px). Des parts fixes : rien ne bouge quand un libellé passe en gras. */
 .item {
   flex: 1 1 0;
   min-width: 0;
+}
+
+.item[data-espace='comprendre'] {
+  flex-grow: 1.5;
+}
+
+.item[data-espace='parcours'] {
+  flex-grow: 1.1;
 }
 
 .onglet,
@@ -43,11 +52,10 @@
   cursor: pointer;
 }
 
-/* Les libellés tiennent sur une ligne sans toucher les bords : « Comprendre », le plus long, en
-   gras quand il est actif, fait environ 67 px à 360 px de large (11,9 px de corps). */
+/* 13 px, à toute largeur (décision du 2026-12-22, « Écrans » point 8), sur une ligne. */
 .libelle {
   max-width: 100%;
-  font-size: clamp(11.5px, 3.3vw, 13px);
+  font-size: 13px;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;

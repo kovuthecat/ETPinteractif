@@ -19,10 +19,10 @@ interface Onglet {
   Icon: LucideIcon;
 }
 
-// à revalider (Thibault) : libellés et icônes des quatre espaces ; « Outils » et « Parcours » sont
-// les libellés courts de la barre (P16/S1), les titres des écrans restent « Mes outils » et « Mon parcours ».
+// Libellés de la barre (décision du 2026-12-22, « Écrans » point 8) : « Accueil » ouvre Aujourd'hui,
+// « Outils » et « Parcours » sont les noms courts de « Mes outils » et « Mon parcours » (titres des écrans).
 const AVANT: readonly Onglet[] = [
-  { espace: 'aujourdhui', libelle: "Aujourd'hui", Icon: Sun },
+  { espace: 'aujourdhui', libelle: 'Accueil', Icon: Sun },
   { espace: 'comprendre', libelle: 'Comprendre', Icon: BookOpen },
 ];
 const APRES: readonly Onglet[] = [
@@ -34,7 +34,7 @@ const APRES: readonly Onglet[] = [
 export const LIBELLE_ENVIE = 'Envie';
 
 /**
- * Barre fixe en bas d'écran, cinq cases : Aujourd'hui · Comprendre · Envie · Outils · Parcours.
+ * Barre fixe en bas d'écran, cinq cases : Accueil · Comprendre · Envie · Outils · Parcours.
  * Visible sur tous les écrans, sous-écrans compris, sauf ceux que `barreVisible` exclut
  * (présentation, dossier en plein écran, outil ouvert). « Envie » n'a jamais `aria-current` : ce
  * n'est pas un endroit où l'on est, c'est un geste.
@@ -43,7 +43,7 @@ export default function BarreOnglets({ actif, onChange, onEnvie }: BarreOngletsP
   const onglet = ({ espace, libelle, Icon }: Onglet) => {
     const estActif = espace === actif;
     return (
-      <li key={espace} className={styles.item}>
+      <li key={espace} className={styles.item} data-espace={espace}>
         <button
           type="button"
           className={`${styles.onglet}${estActif ? ` ${styles.actif}` : ''}`}

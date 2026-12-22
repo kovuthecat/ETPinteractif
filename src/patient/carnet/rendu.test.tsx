@@ -379,7 +379,7 @@ function sansCommentaires(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 }
 
-describe('« Mon carnet » partout, « Donner mon chiffre de la semaine » (P18/S2)', () => {
+describe('Un seul nom par écran : les anciens noms ont disparu (P18/S2, P22/S8)', () => {
   it("aucune chaîne de src/patient/ ne dit « Mon carnet de suivi » ni « Suivre mes cigarettes jusqu'à la date »", () => {
     const fichiers = Object.keys(SOURCES_PATIENT);
     expect(fichiers.length).toBeGreaterThan(100);
@@ -390,6 +390,14 @@ describe('« Mon carnet » partout, « Donner mon chiffre de la semaine » (P18/
     // Le contrôle mord : l'ancien nom, dans du code, serait trouvé.
     expect(/Mon carnet de suivi/.test(sansCommentaires("const t = 'Mon carnet de suivi'; // Mon carnet de suivi"))).toBe(true);
     expect(/Mon carnet de suivi/.test(sansCommentaires('/* Mon carnet de suivi */ const t = 1;'))).toBe(false);
+  });
+
+  it('aucune chaîne de src/patient/ ne dit un des cinq noms remplacés le 2026-12-22', () => {
+    const anciens = /(?:Mes|Bien utiliser mes) substituts|['">«]\s*Les (?:fiches|dossiers)\s*['"<»]|Donner mon chiffre de la semaine/;
+    const fautifs = Object.keys(SOURCES_PATIENT).filter((f) => anciens.test(sansCommentaires(SOURCES_PATIENT[f]).replace(/\s+/g, ' ')));
+    expect(fautifs).toEqual([]);
+    // Le contrôle mord, dans une chaîne comme dans un titre.
+    for (const t of ["'Mes substituts'", '<h1>Les fiches</h1>', "'Les dossiers'"]) expect(anciens.test(t), t).toBe(true);
   });
 });
 

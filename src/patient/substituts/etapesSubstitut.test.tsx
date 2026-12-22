@@ -1,5 +1,5 @@
 /**
- * Les images des substituts dans l'app patient (plan P20/S2) : les produits de « Mes substituts »
+ * Les images des substituts dans l'app patient (plan P20/S2) : les produits de « Les six formes »
  * (T1) et le carrousel des étapes de la fiche d'une forme (T2). Rendu en chaîne
  * (`renderToStaticMarkup`), sans navigateur : le défilement lui-même se vérifie à l'écran (N1).
  * Les légendes se comparent au fichier de décision, lu sur le disque, jamais à une copie ici.
@@ -39,7 +39,7 @@ function rendre(props: { liste?: 'substituts' | null; forme?: string | null }): 
 
 const texte = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
 
-describe('« Mes substituts » : les produits en images validées (T1)', () => {
+describe('« Les six formes » : les produits en images validées (T1)', () => {
   it('chaque forme a son image sur le disque, et la liste rend ce fichier', () => {
     expect(FORME_IDS).toHaveLength(6);
     const html = rendre({ liste: 'substituts' });

@@ -366,9 +366,9 @@ describe('Sommaire de Comprendre', () => {
 
   it('montre les trois entrées, avec les nombres calculés, et la question en bas', () => {
     const rendu = texte(rendre(null));
-    expect(rendu).toContain('Mes substituts');
-    expect(rendu).toContain('Bien utiliser mes substituts');
-    expect(rendu).toContain('Les fiches');
+    expect(rendu).toContain('Les six formes');
+    expect(rendu).toContain('Ajuster au quotidien');
+    expect(rendu).toContain('Situations courantes');
     expect(rendu).toContain('Six formes, et comment utiliser chacune.');
     expect(rendu).toContain('Sept situations');
     // Les listes elles-mêmes ne sont plus au sommaire.

@@ -13,7 +13,7 @@ interface ListeDossiersProps {
 
 /**
  * Les dossiers dans le sommaire de Comprendre (« Forme arrêtée » §6, planche 5 B) : l'intertitre
- * « Les dossiers », puis une tuile par dossier, deux par rangée — vignette, titre, et « Lu » s'il a
+ * « Pour comprendre », puis une tuile par dossier, deux par rangée — vignette, titre, et « Lu » s'il a
  * été lu. Pas d'écran de liste à part ; tous lisibles par tous, sans verrou, dans l'ordre de
  * `DOSSIERS`. Jamais de compteur (« 1 sur 4 ») : rien à compléter. Registre vide : rien.
  */

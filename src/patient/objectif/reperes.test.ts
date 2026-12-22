@@ -202,7 +202,7 @@ describe('Mon parcours, « je diminue » (T2)', () => {
     expect(details).not.toMatch(/<details[^>]*\bopen\b/);
     expect(t).toContain("Fumer avec un patch n'est pas dangereux.");
     expect(t).toContain('Diminuer avec des substituts se fait mieux accompagné');
-    expect(t).toContain('Bien utiliser mes substituts');
+    expect(t).toContain('Ajuster au quotidien');
   });
 
   it('aucune frise, aucun jalon, aucun pourcentage', () => {
@@ -226,7 +226,7 @@ describe('Mon parcours, « je prépare un arrêt » (T2)', () => {
     expect(t).toContain('Choisir une date');
     expect(t).toContain('Choisir une date donne un repère pour se préparer.');
     expect(t).toContain("Diminuer avant la date, ou arrêter d'un coup le jour venu : les deux se font.");
-    expect(t).toContain('Donner mon chiffre de la semaine');
+    expect(t).toContain('Combien de cigarettes par jour cette semaine ?');
   });
 
   it('avec une date : « Mon arrêt est prévu le 20 décembre », « dans 9 jours », de quoi la déplacer', () => {
@@ -265,7 +265,7 @@ describe('Mon parcours, « je prépare un arrêt » (T2)', () => {
     expect(t).toContain('12 par jour cette semaine le 8 décembre');
     expect(t).toContain("3 cigarettes de moins par jour qu'au départ");
     expect(t).toContain('environ 50 € de moins par mois'); // 3 × 0,60 € × 30 = 54 € → arrondi à la dizaine
-    expect(t).not.toContain('Donner mon chiffre de la semaine');
+    expect(t).not.toContain('Combien de cigarettes par jour cette semaine ?');
   });
 
   it('aucune frise, aucun jalon, quel que soit l\'état', () => {

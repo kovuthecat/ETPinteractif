@@ -5,7 +5,7 @@ import styles from './illustrations.module.css';
 
 /**
  * Les illustrations de l'app patient hors dossiers : les sept fiches du compagnon et les six sections
- * de « Bien utiliser mes substituts ». Ce sont des images validées (`public/patient/illustrations/scenes/`,
+ * de « Ajuster au quotidien ». Ce sont des images validées (`public/patient/illustrations/scenes/`,
  * décision du 2026-12-19, `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`), servies
  * par `ImagePatient` : adresse unique, fondu à l'apparition, rien si le fichier manque.
  *
@@ -24,7 +24,7 @@ export const IDS_ILLUSTRATIONS_PATIENT = [
   'apres-cigarette',
   'faire-le-point',
   'confiance',
-  // Les six sections de « Bien utiliser mes substituts ».
+  // Les six sections de « Ajuster au quotidien ».
   'protocole-associer',
   'protocole-observer',
   'protocole-ajuster',
