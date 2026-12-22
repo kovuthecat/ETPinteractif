@@ -277,7 +277,8 @@ describe("Aujourd'hui et l'objectif", () => {
     simulerStockage({ [CLE_OBJECTIF]: JSON.stringify(etat) });
     const t = aujourdhui();
     expect(t).not.toContain('Où en êtes-vous ?');
-    expect(t).not.toContain('Mon parcours');
+    // La question du jour, dépliée sous « Ensuite » (P22/S7), dit où retrouver sa réponse : hors d'elle, rien.
+    expect(t.replace('dans Mon parcours, Mon profil.', '')).not.toContain('Mon parcours');
     expect(t).toContain('Noter une cigarette');
   });
 

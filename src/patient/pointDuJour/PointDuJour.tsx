@@ -38,6 +38,13 @@ export function pointDuJourAMontrer(etat: EtatPointDuJour, jour: string, vientDe
   return estDu(etat, jour);
 }
 
+interface PointDuJourProps {
+  /** Les questions se montrent d'emblée, sous un titre simple (carte « Ensuite » d'Aujourd'hui, P22/S7). */
+  deplie?: boolean;
+  /** Répondu ou passé : l'état du jour, et si l'appareil a refusé de l'écrire. */
+  onFait?: (etat: EtatPointDuJour, ecritureImpossible: boolean) => void;
+}
+
 /**
  * « Le point du jour » : une ligne repliée sur Aujourd'hui (planche 5, variante A de
  * `design/maquettes/L3-tenir-ajouts.html`), qui s'ouvre sur deux questions facultatives.
@@ -46,7 +53,7 @@ export function pointDuJourAMontrer(etat: EtatPointDuJour, jour: string, vientDe
  * d'autre — sauf devant « Très mal », où le même message et les mêmes numéros s'affichent à chaque fois.
  * Disponible avec ou sans objectif ; ne rend rien quand il n'y a rien à montrer.
  */
-export default function PointDuJour() {
+export default function PointDuJour({ deplie = false, onFait }: PointDuJourProps) {
   const jour = aujourdhui();
   const [etat, setEtat] = useState<EtatPointDuJour>(lirePointDuJour);
   // Choix en cours, avant « Valider » : état local, jamais écrit.
@@ -83,12 +90,14 @@ export default function PointDuJour() {
     setEtat(suivant);
     setEcritureImpossible(!resultat.ok);
     setVientDeRepondre(true);
+    onFait?.(suivant, !resultat.ok);
   }
 
   function passer() {
     const { etat: suivant, resultat } = passerEtGarder(etat, jour);
     setEtat(suivant);
     setEcritureImpossible(!resultat.ok);
+    onFait?.(suivant, !resultat.ok);
   }
 
   // Rien à montrer : répondu (hors de la visite de la réponse) sans aide, ou « Pas aujourd'hui ».
@@ -114,19 +123,23 @@ export default function PointDuJour() {
     <section className={`${styles.carte} card`} aria-labelledby="point-du-jour-titre">
       {/* à revalider (Thibault) : titre de la carte (ligne repliée) */}
       <h2 id="point-du-jour-titre" className={styles.titre}>
-        <button
-          type="button"
-          className={styles.ligne}
-          aria-expanded={ouverte}
-          aria-controls="point-du-jour-corps"
-          onClick={() => setOuverte((o) => !o)}
-        >
-          <span>{TITRE}</span>
-          <ChevronRight size={20} aria-hidden="true" className={`${styles.chevron} ${ouverte ? styles.ouvert : ''}`} />
-        </button>
+        {deplie ? (
+          TITRE
+        ) : (
+          <button
+            type="button"
+            className={styles.ligne}
+            aria-expanded={ouverte}
+            aria-controls="point-du-jour-corps"
+            onClick={() => setOuverte((o) => !o)}
+          >
+            <span>{TITRE}</span>
+            <ChevronRight size={20} aria-hidden="true" className={`${styles.chevron} ${ouverte ? styles.ouvert : ''}`} />
+          </button>
+        )}
       </h2>
 
-      {ouverte && (
+      {(deplie || ouverte) && (
         <div id="point-du-jour-corps" ref={corps} tabIndex={-1} className={styles.corps}>
           <p className={styles.soustitre}>{SOUS_TITRE}</p>
           <Choix legende={QUESTION_HUMEUR} nom="point-du-jour-humeur" libelles={HUMEURS} valeur={humeur} onChange={setHumeur} />
