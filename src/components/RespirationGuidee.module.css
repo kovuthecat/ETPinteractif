@@ -229,3 +229,22 @@
     height: 180px;
   }
 }
+
+/* Forme « dans la page » sur un écran court (téléphone de 640 px de haut) : pendant une envie,
+   l'échelle et « Noter une pensée-piège » passent avant l'exercice, et « Démarrer l'exercice »
+   tombait sous l'écran, derrière « J'ai terminé ». On resserre : cercle plus petit, moins d'air,
+   et « Prêt·e ? » masqué (le bouton le dit déjà). La feuille de la consultation n'est pas touchée. */
+@media (max-height: 720px) {
+  .integre {
+    gap: var(--space-sm);
+  }
+
+  .integre .stage {
+    width: 144px;
+    height: 144px;
+  }
+
+  .integre .pret {
+    display: none;
+  }
+}

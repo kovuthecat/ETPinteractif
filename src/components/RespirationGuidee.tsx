@@ -312,7 +312,11 @@ export default function RespirationGuidee({
       <div aria-live="polite">
         {etat === 'running' && <p className={styles.phaseLabel}>{phase.label}</p>}
         {etat === 'paused' && <p className={styles.phaseLabel}>En pause.</p>}
-        {etat === 'idle' && <p className={styles.phaseLabel}>Prêt·e ?</p>}
+        {etat === 'idle' && (
+          // `pret` : masqué sur écran court dans la forme « dans la page » seulement (la feuille de la
+          // consultation garde son rendu d'avant, à l'octet près).
+          <p className={integre ? `${styles.phaseLabel} ${styles.pret}` : styles.phaseLabel}>Prêt·e ?</p>
+        )}
         {etat === 'done' && <p className={styles.phaseLabel}>Bien joué.</p>}
       </div>
 

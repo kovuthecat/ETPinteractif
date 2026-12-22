@@ -276,6 +276,16 @@
   margin-top: 1px;
 }
 
+/* Écran court : l'échelle et le bouton se serrent, pour que l'exercice et son départ tiennent à
+   l'écran dès l'arrivée (voir `RespirationGuidee.module.css`, même seuil). */
+@media (max-height: 720px) {
+  .echelleBloc,
+  .noterPensee,
+  .penseeNotee {
+    margin-top: 0;
+  }
+}
+
 /* Le voile : l'exercice reste visible dessous, assombri ; au-dessus de la barre et du pied du cadre. */
 .voilePensee {
   position: fixed;

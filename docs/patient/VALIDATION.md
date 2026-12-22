@@ -448,3 +448,11 @@ Textes validés en G1 le 2026-12-18 ; emplacements tranchés le même jour. N1 j
 
 - [ ] Fin d'envie : « Penser à la cigarette est normal, même souvent… » au-dessus de « Cette envie, vous l'avez laissée passer sans fumer ? », dans la même carte et au même corps que la question. Se distingue-t-elle assez de la question, ou la charge-t-elle ?
 - [ ] « Je prépare un arrêt », question de la date : « Inutile d'attendre une période sans souci… » sous « Quelle date choisissez-vous ? ». Sous les boutons reste « Choisir une date donne un repère pour se préparer. Elle se change quand vous voulez. » : deux phrases voisines sur la date, est-ce une de trop ?
+
+## Hors plan — l'écran « Envie » sur un téléphone court (2026-12-22)
+
+Suite de l'audit du 2026-12-22 : à 360 × 640, « Démarrer l'exercice » de Respirer tombait sous l'écran. Sous 720 px de haut, le cercle passe à 144 px, les espaces se serrent et « Prêt·e ? » est masqué. N1 joué au navigateur in-app à 360 × 640 (bouton visible à l'arrivée, 7 px au-dessus du pied).
+
+- [ ] Le cercle à 144 px au lieu de 180 : encore assez grand pour suivre le souffle, téléphone tenu à la main ?
+- [ ] Une fois l'exercice lancé, « Pause » et « Arrêter » sont sous l'écran (le cercle, « Inspirez… » et le minuteur restent visibles). Acceptable, ou faut-il un départ automatique à l'ouverture, comme les 4D ?
+- [ ] À voir sur un vrai téléphone ; les autres exercices lancés par « Envie » n'ont pas été mesurés.
