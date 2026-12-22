@@ -111,8 +111,8 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   propose d'en parler à un soignant (rien n'est enregistré : le compte repart à chaque ouverture de l'écran).
 - **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches,
   outils ou dossiers, choisis par des règles (réponses de L1, confiance, heure des cigarettes notées sur
-  sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les sept fiches
-  restent toutes lisibles dans Comprendre, pour tout le monde ; chacune porte **son dessin** en tête
+  sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les treize fiches
+  restent toutes lisibles dans Comprendre, pour tout le monde ; les sept premières portent **leur dessin** en tête
   de l'écran et en vignette dans la liste « Situations courantes » (SVG en aplats doux, animé d'un mouvement
   léger, cycle de 9 s ; image fixe sous « réduire les animations »).
 - **Sept dossiers à lire** (L4, puis P12), sous « Pour comprendre » dans Comprendre. Chacun est un court récit
@@ -792,8 +792,8 @@ audit joué au navigateur à 360 × 640 ; maquette : https://claude.ai/artifact/
 seule carte « Ensuite » ; la présentation tient en trois écrans, suivie de trois bulles ; six noms changent et la barre
 dit « Accueil » ; la question de profil n'est plus posée que sur Aujourd'hui ; Mon parcours a trois rubriques ; sept
 textes cliniques sont corrigés ou ajoutés ; les questionnaires rendent leur résultat en mots ; dossiers et fiches citent
-leurs sources. Une seule clé s'ajoute, `etp.patient.bulles` ; la consultation ne change pas. Cinq fiches sont rédigées
-**hors de l'app**, en attente de relecture (`docs/patient/fiches-a-relire-2026-12.md`). Passe d'ensemble :
+leurs sources. Une seule clé s'ajoute, `etp.patient.bulles` ; la consultation ne change pas. Six fiches
+rédigées pendant le plan puis validées y sont entrées après lui (`docs/patient/fiches-a-relire-2026-12.md`). Passe d'ensemble :
 `src/patient/passeEnsembleP22.test.ts`, et le parcours joué au navigateur in-app à 360 × 640 puis 320 px. **Reste
 ouvert** : les phrases non relues et les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P22 ») ; les
 défauts relevés (`docs/backlog-revues.md`, plan P22).

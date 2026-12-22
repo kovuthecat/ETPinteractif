@@ -3,9 +3,11 @@
 > **Relu et validé par Thibault le 2026-12-22 (G1).** Le texte qui fait foi est la section « Texte
 > validé, à coder » ; les propositions d'origine restent au-dessus pour leurs sources.
 >
+> **Codé le 2026-12-22** : les six fiches sont dans l'app (`src/patient/compagnon/fiches.ts`), et
+> l'arbitrage 3 (a) est appliqué dans `src/content/tabac/modulation.ts`.
+>
 > Rédigé le 2026-12-22 (plan P22, session S6 ; décision
-> `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes », point 19). Rien n'est
-> écrit dans `src/` : aucune de ces fiches n'est encore dans l'app.
+> `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes », point 19).
 >
 > Chaque phrase porte sa source entre crochets (fichier, section, ligne), ou la mention
 > **[sans source dans le dépôt]**. Une phrase sans source n'est pas retirée : c'est à toi de trancher.
@@ -352,7 +354,7 @@ risque en OFF §2 (formulation plus prudente que la source). Ajout proposé :
 4. Si vous fumez les deux, dites-le au soignant qui vous suit : le tabac du joint compte aussi.
 5. Pour en parler, Drogues Info Service répond au 0 800 23 13 13.
 
-## Ce que le code devra savoir (plus tard)
+## Ce que le code devra savoir
 
 - Format : `src/patient/compagnon/fiches.ts` (`corps` d'un seul paragraphe, deux renvois au plus).
   Chaque fiche demandera aussi son entrée dans `src/patient/sources/sources.ts`.

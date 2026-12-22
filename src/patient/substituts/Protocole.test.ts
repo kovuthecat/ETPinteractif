@@ -370,7 +370,7 @@ describe('Sommaire de Comprendre', () => {
     expect(rendu).toContain('Ajuster au quotidien');
     expect(rendu).toContain('Situations courantes');
     expect(rendu).toContain('Six formes, et comment utiliser chacune.');
-    expect(rendu).toContain('Sept situations');
+    expect(rendu).toContain('Treize situations');
     // Les listes elles-mêmes ne sont plus au sommaire.
     expect(rendu).not.toContain('Patch (24 h / 16 h)');
     expect(rendu).not.toContain(SECTIONS_PROTOCOLE[0].accroche);

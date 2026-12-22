@@ -1,7 +1,7 @@
 /**
  * Règles du compagnon : une table de données qui fait REMONTER des fiches génériques (`fiches.ts`)
  * et des outils (`outils.ts`). Une règle ne dit rien de la personne ; elle ne choisit que ce qui est
- * mis en avant, jamais ce qui est accessible (`toutesLesFiches()` rend toujours les sept).
+ * mis en avant, jamais ce qui est accessible (`toutesLesFiches()` les rend toujours toutes).
  *
  * Entrées autorisées, et AUCUNE autre (L2-agir.md §G, §H n° 5, §I ; L3-tenir.md §G) :
  *  - les réponses de L1 (`Valeurs`) ;

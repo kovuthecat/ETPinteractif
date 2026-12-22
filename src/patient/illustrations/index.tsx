@@ -4,7 +4,7 @@ import { TAILLE_VIGNETTE } from '../images/adresse';
 import styles from './illustrations.module.css';
 
 /**
- * Les illustrations de l'app patient hors dossiers : les sept fiches du compagnon et les six sections
+ * Les illustrations de l'app patient hors dossiers : sept fiches du compagnon et les six sections
  * de « Ajuster au quotidien ». Ce sont des images validées (`public/patient/illustrations/scenes/`,
  * décision du 2026-12-19, `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`), servies
  * par `ImagePatient` : adresse unique, fondu à l'apparition, rien si le fichier manque.
@@ -16,7 +16,7 @@ import styles from './illustrations.module.css';
 
 /** Un fichier d'image (et sa vignette) par identifiant, nommé comme la fiche ou la section. */
 export const IDS_ILLUSTRATIONS_PATIENT = [
-  // Les sept fiches du compagnon.
+  // Les sept fiches illustrées du compagnon (les six du 2026-12-22 n'ont pas d'image).
   'envies-matin',
   'envies-soir',
   'situations',

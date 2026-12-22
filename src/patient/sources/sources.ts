@@ -59,6 +59,20 @@ export const SOURCES: Readonly<Record<string, readonly Source[]>> = {
   'fiche-apres-cigarette': [HAS],
   // L2 §I, « Ajuster selon les signes » (HAS p. 22 : le dosage s'ajuste).
   'fiche-faire-le-point': [HAS],
+  // Les six suivantes : `docs/patient/fiches-a-relire-2026-12.md`, sources entre crochets et décisions G1.
+  // Prescripteurs et remboursement : page ameli ouverte, 4 décembre 2025. Achat sans ordonnance et 39 89 :
+  // pages de Tabac Info Service sans date, lues en 2026.
+  'fiche-obtenir-substituts': [assuranceMaladie(2025), tabacInfoService(2026)],
+  // HAS p. 23 et 37 ; Tabac Info Service, 5 octobre 2026 ; SFT, propos de son porte-parole, novembre 2023.
+  'fiche-duree-substituts': [HAS, tabacInfoService(2026), ['SFT', 2023]],
+  // Notices de la pastille et du spray (base publique des médicaments, mises à jour de 2025).
+  'fiche-gestes-formes-orales': [['Notices des médicaments (ANSM)', 2025]],
+  // HAS p. 43 et 44 ; ameli, décembre 2025 ; HCSP, recommandation n° 3 ; Tabac Info Service, février 2026.
+  'fiche-grossesse': [HAS, ['HCSP', 2021], assuranceMaladie(2025), tabacInfoService(2026)],
+  // Tabac Info Service, 5 octobre 2026 ; Alcool Info Service (Santé publique France), 14 juin 2024.
+  'fiche-alcool': [tabacInfoService(2026), santePubliqueFrance(2024)],
+  // Tabac Info Service, 5 octobre 2026.
+  'fiche-cannabis': [tabacInfoService(2026)],
 };
 
 const ecrire = (nom: string, annees: readonly number[]) => `${nom}, ${annees.join(', ')}`;

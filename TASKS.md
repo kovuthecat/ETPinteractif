@@ -47,7 +47,6 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 
 ## Plan P22 — corrections de l'audit du 2026-12-22, textes cliniques et écrans (clos 2026-12-22 · `plans/P22/index.md`)
 - Clos 2026-12-22 (10/10 sessions, revues à 0 bloquant) · backlog → `docs/backlog-revues.md` (section P22) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P22
-- [ ] Coder les six fiches validées (G1 rendue le 2026-12-22 ; texte : `docs/patient/fiches-a-relire-2026-12.md`, « Texte validé, à coder ») et corriger « arrêter d'un coup expose à plus de risque de reprendre » (`src/content/tabac/modulation.ts`) · modèle: Sonnet, effort: high · env: Desktop
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)

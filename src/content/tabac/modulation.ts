@@ -307,9 +307,9 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
       },
       {
         type: 'paragraphe',
-        // à revalider (Thibault)
+        // première phrase validée par Thibault le 2026-12-22 ; la suite, à revalider
         texte:
-          'Pour arrêter les substituts, mieux vaut baisser peu à peu que d’un coup : arrêter d’un coup expose à plus de risque de reprendre la cigarette. Si l’envie de fumer, l’irritabilité ou le mauvais sommeil reviennent après une baisse, revenir à l’étape précédente n’est pas un échec.',
+          'Pour arrêter les substituts, il est conseillé de baisser peu à peu. Si l’envie de fumer, l’irritabilité ou le mauvais sommeil reviennent après une baisse, revenir à l’étape précédente n’est pas un échec.',
       },
       {
         type: 'paragraphe',

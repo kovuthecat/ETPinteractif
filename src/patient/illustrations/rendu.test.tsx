@@ -161,23 +161,35 @@ describe('la liste « Situations courantes »', () => {
   });
 });
 
+/** Les six fiches du 2026-12-22, sans image : nommées ici pour qu'un ajout ou un oubli se voie. */
+const SANS_IMAGE = [
+  'fiche-obtenir-substituts',
+  'fiche-duree-substituts',
+  'fiche-gestes-formes-orales',
+  'fiche-grossesse',
+  'fiche-alcool',
+  'fiche-cannabis',
+];
+const ILLUSTREES = FICHES.filter((f) => !SANS_IMAGE.includes(f.id));
+
 describe('les sept fiches illustrées (R5)', () => {
-  it('chaque fiche de FICHES porte un identifiant présent à la liste', () => {
-    expect(FICHES.length).toBeGreaterThan(0);
-    for (const fiche of FICHES) {
+  it('chaque fiche, sauf les six sans image, porte un identifiant présent à la liste', () => {
+    expect(ILLUSTREES).toHaveLength(7);
+    expect(FICHES.filter((f) => f.illustration === undefined).map((f) => f.id)).toEqual(SANS_IMAGE);
+    for (const fiche of ILLUSTREES) {
       expect(fiche.illustration, `${fiche.id} : sans illustration`).toBeDefined();
       expect(illustrationPatientConnue(fiche.illustration!), `${fiche.id} : ${fiche.illustration} absent de la liste`).toBe(true);
     }
   });
 
   it('une image par fiche, jamais la même pour deux fiches', () => {
-    const rendus = FICHES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
-    expect(new Set(rendus).size).toBe(FICHES.length);
+    const rendus = ILLUSTREES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
+    expect(new Set(rendus).size).toBe(ILLUSTREES.length);
   });
 
   it('chaque écran de fiche montre son image, et chaque ligne de la liste sa vignette', () => {
     const liste = listeFiches();
-    for (const fiche of FICHES) {
+    for (const fiche of ILLUSTREES) {
       expect(ecranFiche(fiche.id), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
       expect(ligne(liste, fiche.titre), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
     }

@@ -1,13 +1,14 @@
 /**
- * Les sept fiches du compagnon (app patient, lot L2, `docs/patient/L2-agir.md` §G corrigé par §I).
+ * Les fiches du compagnon (app patient) : sept du lot L2 (`docs/patient/L2-agir.md` §G corrigé par
+ * §I), six ajoutées le 2026-12-22 (`docs/patient/fiches-a-relire-2026-12.md`).
  *
  * Une fiche est un TEXTE GÉNÉRIQUE, identique pour toutes les personnes qui le reçoivent. Elle est
  * écrite en général (« les envies du matin sont fréquentes »), jamais en constat sur la personne
  * (« vos envies… »), et ne contient ni dose, ni marque, ni seuil de consommation. Toutes les fiches
  * restent consultables par tous : les règles (`regles.ts`) ne font que choisir lesquelles remonter.
  *
- * Les textes sont de nous, pas des formulations d'origine ; chacun est marqué
- * `// à revalider (Thibault)` et se relit à l'écran en fin de vague 3 du plan P4.
+ * Les textes sont de nous, pas des formulations d'origine ; ceux du lot L2 sont marqués
+ * `// à revalider (Thibault)`, les six autres sont validés.
  */
 
 import type { IdIllustrationPatient } from '../illustrations';
@@ -119,9 +120,66 @@ export const FICHES: readonly Fiche[] = [
     renvois: [{ type: 'outil', id: 'outil-si-alors' }],
     illustration: 'confiance',
   },
+  // Les six fiches du 2026-12-22 : textes validés par Thibault (G1), repris mot pour mot de
+  // `docs/patient/fiches-a-relire-2026-12.md`, « Texte validé, à coder ». Sans image à ce jour. Les
+  // numéros d'appel portent des espaces insécables (`\u00a0`) : ils ne se coupent pas en fin de ligne.
+  {
+    id: 'fiche-obtenir-substituts',
+    titre: 'Obtenir des substituts',
+    corps:
+      "Un médecin, une sage-femme, un infirmier, un chirurgien-dentiste ou un masseur-kinésithérapeute peut prescrire des substituts nicotiniques. Avec cette ordonnance, l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement. Pour une question, Tabac Info Service répond au 39\u00a089.",
+    renvois: [
+      { type: 'outil', id: 'outil-substituts' },
+      { type: 'section', id: 'limites' },
+    ],
+  },
+  {
+    id: 'fiche-duree-substituts',
+    titre: 'Combien de temps garder les substituts',
+    corps:
+      "Les substituts se gardent en général plusieurs mois, au moins trois. Les arrêter trop tôt expose à reprendre la cigarette. Il n'y a pas de durée limite : on les arrête quand on se sent prêt·e. Pour le spray, voyez avec votre soignant. Utiliser un substitut longtemps est bien moins dangereux que fumer. Pour les arrêter, il est conseillé de baisser peu à peu.",
+    renvois: [{ type: 'section', id: 'dans-le-temps' }],
+  },
+  {
+    id: 'fiche-gestes-formes-orales',
+    titre: 'Gommes, pastilles, spray : les bons gestes',
+    corps:
+      "Gomme : mâchez-la lentement, gardez-la contre la joue, puis recommencez. Pastille : laissez-la fondre lentement, sans la croquer. Spray : visez l'intérieur de la joue, pas le fond de la gorge, sans inspirer. On ne mange pas et on ne boit pas pendant la prise. Un hoquet, une bouche irritée ou des brûlures d'estomac sont fréquents, souvent passagers et liés au geste.",
+    renvois: [
+      { type: 'outil', id: 'outil-substituts' },
+      { type: 'section', id: 'associer' },
+    ],
+  },
+  {
+    id: 'fiche-grossesse',
+    titre: 'Enceinte ou allaitante : se faire aider',
+    corps:
+      "Arrêter de fumer réduit les risques pour la grossesse, et c'est utile à tout moment. Les substituts nicotiniques sont possibles pendant la grossesse : c'est moins nocif que de continuer à fumer. Le choix et le réglage se font avec une sage-femme ou un médecin. La vapoteuse est déconseillée pendant la grossesse, mais elle reste moins nocive que la cigarette. Pendant l'allaitement, les substituts sont possibles aussi : demandez conseil avant. Si c'est difficile, dites-le : les soignants sont là pour aider, pas pour juger.",
+    renvois: [{ type: 'section', id: 'limites' }],
+  },
+  {
+    id: 'fiche-alcool',
+    titre: 'Alcool et envie de fumer',
+    corps:
+      "L'alcool donne souvent envie de fumer et fait baisser la garde. Les premières semaines, mieux vaut le limiter, ou s'en passer si c'est possible. En soirée, un verre sans alcool à la main et une phrase de refus déjà prête aident à tenir. Si vous buvez tous les jours, parlez-en à un médecin avant d'arrêter l'alcool d'un coup. Pour en parler, Alcool Info Service répond au 0\u00a0980\u00a0980\u00a0930.",
+    renvois: [
+      { type: 'outil', id: 'outil-refus' },
+      { type: 'outil', id: 'outil-si-alors' },
+    ],
+  },
+  {
+    id: 'fiche-cannabis',
+    titre: 'Cannabis et envie de fumer',
+    corps:
+      "Un joint contient souvent du tabac : il entretient la dépendance à la nicotine. Il peut relancer l'envie de cigarette et rendre l'arrêt plus difficile. Quand on arrête le tabac, mieux vaut arrêter aussi le cannabis. Si vous fumez les deux, dites-le au soignant qui vous suit : le tabac du joint compte aussi. Pour en parler, Drogues Info Service répond au 0\u00a0800\u00a023\u00a013\u00a013.",
+    renvois: [
+      { type: 'outil', id: 'outil-refus' },
+      { type: 'outil', id: 'outil-si-alors' },
+    ],
+  },
 ];
 
-/** Les sept fiches, toujours, quelles que soient les entrées : rien n'est jamais verrouillé. */
+/** Toutes les fiches, toujours, quelles que soient les entrées : rien n'est jamais verrouillé. */
 export function toutesLesFiches(): Fiche[] {
   return [...FICHES];
 }

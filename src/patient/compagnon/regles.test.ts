@@ -9,6 +9,7 @@ import { CLE_CARNET, lireCarnet } from '../carnet/lireCarnet';
 import type { CarnetEntry } from '../lib/carnetSynthese';
 import { A_PROPOS, SONS_REGARDER, TITRE_A_PROPOS } from './aPropos';
 import { FICHES, SECTIONS_PROTOCOLE } from './fiches';
+import documentFiches from '../../../docs/patient/fiches-a-relire-2026-12.md?raw';
 import {
   CONFIANCE_BASSE_MAX,
   DELAI_PREMIERE_CIGARETTE_TOT,
@@ -638,18 +639,24 @@ describe('toutesLesFiches', () => {
     'fiche-apres-cigarette',
     'fiche-faire-le-point',
     'fiche-confiance',
+    'fiche-obtenir-substituts',
+    'fiche-duree-substituts',
+    'fiche-gestes-formes-orales',
+    'fiche-grossesse',
+    'fiche-alcool',
+    'fiche-cannabis',
   ];
 
-  it('rend les sept fiches, toujours', () => {
+  it('rend les treize fiches, toujours', () => {
     expect(toutesLesFiches().map((f) => f.id)).toEqual(IDS);
     // Quelles que soient les entrées : la fonction n'en reçoit aucune, rien ne se verrouille.
     proposer(entrees({ valeurs: { 'cds-3': 5 }, carnet: saisies(6, 8), confiance: 1 }));
-    expect(toutesLesFiches()).toHaveLength(7);
+    expect(toutesLesFiches()).toHaveLength(IDS.length);
   });
 
   it('rend une copie : la modifier ne change pas la liste du compagnon', () => {
     toutesLesFiches().pop();
-    expect(toutesLesFiches()).toHaveLength(7);
+    expect(toutesLesFiches()).toHaveLength(IDS.length);
   });
 });
 
@@ -743,6 +750,18 @@ describe('fiches', () => {
       expect(f.titre.trim(), f.id).not.toBe('');
       expect(f.corps.trim(), f.id).not.toBe('');
       expect(f.renvois.length, f.id).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('les six fiches du 2026-12-22 reprennent mot pour mot le texte validé (G1)', () => {
+    const doc = documentFiches.replace(/\r\n/g, '\n');
+    const valide = doc.slice(doc.indexOf('## Texte validé, à coder'), doc.indexOf('## Ce que le code devra savoir'));
+    const blocs = [...valide.matchAll(/^\*\*« (.+) »\*\*\n((?:\d\. .+\n)+)/gm)];
+    expect(blocs).toHaveLength(6);
+    for (const [, titre, phrases] of blocs) {
+      const corps = phrases.trim().split('\n').map((p) => p.replace(/^\d\. /, '')).join(' ');
+      const fiche = FICHES.find((f) => f.titre === titre);
+      expect(fiche?.corps.replace(/\u00a0/g, ' '), titre).toBe(corps);
     }
   });
 

@@ -433,18 +433,19 @@ describe('P22 — « Textes » de la décision, mot pour mot dans le rendu', () 
     expect(sources).toContain('HAS');
   });
 
-  it("19 (« Textes » 19) · les cinq fiches à relire ne sont pas entrées dans l'app", () => {
+  it("19 (« Textes » 19) · les fiches relues et validées le 2026-12-22 sont dans la liste, sous leur titre validé", () => {
     prepare();
     const liste = lu(app({ espace: 'comprendre', liste: 'fiches' }));
     expect(liste).toContain('Les envies du matin');
     for (const titre of [
       'Obtenir des substituts',
       'Combien de temps garder les substituts',
-      'Gommes, pastilles, spray : les gestes',
-      'Grossesse et allaitement',
-      'Alcool et cannabis',
+      'Gommes, pastilles, spray : les bons gestes',
+      'Enceinte ou allaitante : se faire aider',
+      'Alcool et envie de fumer',
+      'Cannabis et envie de fumer',
     ]) {
-      expect(liste, titre).not.toContain(titre);
+      expect(liste, titre).toContain(titre);
     }
   });
 });

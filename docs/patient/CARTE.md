@@ -10,7 +10,7 @@ pur, magasin `reponses.ts`, composant `Question`), `src/patient/profil/` (« Mon
 Autorité : `docs/patient/L1-se-comprendre.md`, textes d'origine `docs/patient/L1-banque-items.md`.
 Lot L2 « Agir » : protocole des substituts (`src/content/tabac/modulation.ts`, `src/patient/substituts/
 Protocole.tsx`, « Ajuster mon patch » = `TitrationPatch` en variante patient) ; compagnon (`src/patient/
-compagnon/` : `fiches.ts` les sept fiches, `regles.ts` les cinq règles et `proposer`, `Compagnon.tsx`,
+compagnon/` : `fiches.ts` les treize fiches, `regles.ts` les cinq règles et `proposer`, `Compagnon.tsx`,
 `Fiche.tsx`, `aPropos.ts`) ; lecture sûre du carnet : `carnet/lireCarnet.ts`. Autorité : `docs/patient/L2-agir.md`.
 Deux dossiers « compagnon », à ne pas confondre (pas de renommage, P10) :
 - `src/patient/compagnon/` : la carte « À lire aujourd'hui » (fiches et outils proposés, scriptée, sans dessin).
@@ -48,7 +48,7 @@ Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
   `premiersPas.ts` (« Mon prochain pas », « Mes premiers pas »), `bulles.ts` + `Bulle.tsx` (les trois bulles). Textes :
   `docs/patient/premier-lancement.md` §A (ses passages sur six écrans sont d'avant P22).
 - `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (images
-  des sept fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
+  de sept fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
   cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
 Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
 jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
@@ -185,8 +185,8 @@ Plan P22 (corrections de l'audit du 2026-12-22 ; décision `docs/decisions/2026-
   `LigneSources.tsx` (« D'après : … »), `PageSources.tsx` (ouverte par l'historique depuis « À propos »).
 - Questionnaires en mots : `tests/moteur.ts` (`dominantsCds`, `dominantesHorn`, `EN_MOTS_*`), `profil/CeQuiRessort.tsx` ;
   curseur sans valeur dans `tests/Question.tsx`. Butée : `substituts/titrationPatient.ts` (rien n'est enregistré).
-- Passe d'ensemble : `src/patient/passeEnsembleP22.test.ts` (un cas par point de la décision, lu dans le rendu). Cinq
-  fiches à relire, hors de l'app : `docs/patient/fiches-a-relire-2026-12.md`.
+- Passe d'ensemble : `src/patient/passeEnsembleP22.test.ts` (un cas par point de la décision, lu dans le rendu). Texte
+  validé des six fiches du 2026-12-22 : `docs/patient/fiches-a-relire-2026-12.md`.
 
 ## Détail déplacé depuis PROJECT_MAP.md (purge du 2026-12-20)
 

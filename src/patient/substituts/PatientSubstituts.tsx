@@ -102,7 +102,7 @@ function FormeIllustration({ forme, label }: { forme: FormeId; label: string }) 
   );
 }
 
-const CHIFFRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
+const CHIFFRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize'];
 
 /** Nombre en lettres (« six »), pour que les sous-titres suivent la longueur des listes. */
 function enLettres(n: number): string {
