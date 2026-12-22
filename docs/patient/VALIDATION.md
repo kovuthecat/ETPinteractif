@@ -4,6 +4,21 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P22/S8 — Les noms, la barre du bas, Mon parcours en trois rubriques (2026-12-22)
+
+À juger **au téléphone, à 360 × 640** : la barre du bas, Comprendre, puis Mon parcours de haut en bas.
+
+- [ ] **« Les six formes » et « Ajuster au quotidien »** se comprennent-ils sans le mot « substituts » à côté ? Sous le premier, la ligne d'avant est restée : « Six formes, et comment utiliser chacune. » — elle répète le titre ; y mettre « substituts » réglerait les deux.
+- [ ] **Le compagnon replié se remarque-t-il encore ?** Il reste visible en petit à côté du titre ; ses détails à choisir et son niveau demandent un toucher.
+- [ ] **« Accueil »** dans la barre, alors que les textes et la décision parlent d'« Aujourd'hui » : naturel ?
+
+Choix pris sans toi :
+
+- [ ] **La carte du défi s'appelle « À essayer »**, pas « Mon défi » comme sur la maquette : elle contient aussi « Mes premiers pas », et pour « Je n'y suis pas encore » il n'y a pas de défi du tout. Revers : le mot « défi » ne se voit plus sans déplier.
+- [ ] **Les cases de la barre n'ont plus la même largeur** : à 13 px, « Comprendre » (79 px) ne tenait pas dans une case égale (72 px). « Envie » est donc un peu à droite du milieu (13 px à 360 px de large).
+- [ ] **La coche verte et la pierre claire restent** devant les trois rubriques, sans leurs mots (« Fait », « Prochain pas »), dits au seul lecteur d'écran.
+- [ ] **Les deux cartes se replient** quand on quitte Mon parcours : au retour d'un outil ouvert depuis le défi, il faut la rouvrir.
+
 ## P22/S7 — Aujourd'hui : une carte « Ensuite », la question à un seul endroit (2026-12-22)
 
 À juger **au téléphone, à 360 × 640** : Aujourd'hui, avec un objectif choisi ; répondre au point du jour, puis « Voir le reste ».
