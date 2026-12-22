@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P22/S6",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "bd89c8a4c7d08ea95233557137db039a031307fd7b99cdd022e2a8cdefa3eb44",
+  "nonSuivis": [
+    "docs/evidence-tabac/2026-12-22-prompt-openevidence-app-patient-fiches.md",
+    "docs/patient/fiches-a-relire-2026-12.md"
+  ],
+  "date": "2026-12-22T09:44:45.142Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13162
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15039
+    }
+  ]
+}
