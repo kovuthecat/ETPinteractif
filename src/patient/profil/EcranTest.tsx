@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, RotateCcw } from 'lucide-react';
-import { NOMS_TESTS, type TestId } from '../tests/banque';
+import { NOMS_A_L_ECRAN, type TestId } from '../tests/banque';
 import { useReponses } from '../tests/useReponses';
 import PassationTest from './PassationTest';
 import ResultatTest from './ResultatTest';
@@ -12,7 +12,7 @@ interface EcranTestProps {
   onBack: () => void;
 }
 
-// à revalider (Thibault) : phrases d'introduction. Le nom « test de Horn » n'est écrit qu'ici (NOMS_TESTS).
+// à revalider (Thibault) : phrases d'introduction. Le nom des questionnaires n'est écrit que dans la banque.
 const INTRO: Record<TestId, string> = {
   cds: 'Quelques questions sur la place que la cigarette prend dans votre vie.',
   horn: 'Quelques questions sur ce que la cigarette vous apporte, pour repérer des situations à explorer.',
@@ -36,7 +36,7 @@ export default function EcranTest({ test, onBack }: EcranTestProps) {
         <ChevronLeft size={18} aria-hidden="true" />
         Retour
       </button>
-      <h1 className={styles.titre}>{NOMS_TESTS[test]}</h1>
+      <h1 className={styles.titre}>{NOMS_A_L_ECRAN[test]}</h1>
       <p className={styles.intro}>{INTRO[test]}</p>
 
       {enPassation ? (
@@ -57,7 +57,7 @@ export default function EcranTest({ test, onBack }: EcranTestProps) {
           <div className={styles.actions}>
             <button type="button" className="btn btn--ghost" onClick={() => setRepasse(true)}>
               <RotateCcw size={16} aria-hidden="true" />
-              Repasser le test
+              Repasser le questionnaire
             </button>
           </div>
         </>

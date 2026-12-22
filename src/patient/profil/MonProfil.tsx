@@ -1,9 +1,10 @@
 import { ChevronLeft, ArrowRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
-import { NOMS_TESTS, trouverItem, type TestId } from '../tests/banque';
+import { NOMS_A_L_ECRAN, trouverItem, type TestId } from '../tests/banque';
 import { observations } from '../tests/moteur';
 import { Question } from '../tests/Question';
 import { useReponses } from '../tests/useReponses';
+import CeQuiRessort, { TITRE_CE_QUI_RESSORT, ceQuiRessort } from './CeQuiRessort';
 import MessageAide from './MessageAide';
 import { dateLongue } from './dateLongue';
 import styles from './profil.module.css';
@@ -29,7 +30,7 @@ const DESCRIPTION_TEST: Record<TestId, string> = {
 /**
  * « Mon profil » : des observations tirées des RÉPONSES (jamais d'un score, aucun score ici), les
  * outils qui s'y rattachent, le message d'aide (quel que soit le profil), et l'entrée vers les
- * trois tests. Une réponse se modifie sur place : c'est la voie de mise à jour hors test, les
+ * trois questionnaires, où le résultat d'un questionnaire déjà passé est rappelé en mots. Une réponse se modifie sur place : c'est la voie de mise à jour hors test, les
  * questions répondues n'étant jamais reproposées. Les règles de restitution viennent de `moteur.ts`.
  */
 export default function MonProfil({ onBack, onOuvrirOutil, onOuvrirTest }: MonProfilProps) {
@@ -56,7 +57,7 @@ export default function MonProfil({ onBack, onOuvrirOutil, onOuvrirTest }: MonPr
           </h2>
           <p className={styles.texte}>
             Votre profil se construit à partir de vos réponses, au fil des questions. Il est encore vide :
-            vous pouvez aussi passer un test en entier, plus bas.
+            vous pouvez aussi passer un questionnaire en entier, plus bas.
           </p>
         </section>
       ) : (
@@ -110,22 +111,29 @@ export default function MonProfil({ onBack, onOuvrirOutil, onOuvrirTest }: MonPr
 
       <section className={`${styles.bloc} card`} aria-labelledby="mp-tests">
         <h2 id="mp-tests" className={styles.blocTitre}>
-          Les tests, en entier
+          Les questionnaires, en entier
         </h2>
         <ul className={styles.tests}>
           {TESTS.map((test) => {
             const passation = etat.passations[test];
+            const formulations = passation === undefined || test === 'qmat' ? null : ceQuiRessort(test, passation);
             return (
               <li key={test} className={styles.testLigne}>
                 <div className={styles.testTexte}>
-                  <p className={styles.testNom}>{NOMS_TESTS[test]}</p>
+                  <p className={styles.testNom}>{NOMS_A_L_ECRAN[test]}</p>
                   <p className={styles.date}>{DESCRIPTION_TEST[test]}</p>
                   <p className={styles.date}>
                     {passation === undefined ? 'À passer' : `Passé le ${dateLongue(passation.date)}`}
                   </p>
+                  {test !== 'qmat' && formulations !== null && (
+                    <div className={styles.testRessort}>
+                      <p className={styles.testRessortTitre}>{TITRE_CE_QUI_RESSORT[test]}</p>
+                      <CeQuiRessort formulations={formulations} />
+                    </div>
+                  )}
                 </div>
                 <button type="button" className="btn btn--ghost" onClick={() => onOuvrirTest(test)}>
-                  {passation === undefined ? 'Passer le test' : 'Voir mon résultat'}
+                  {passation === undefined ? 'Passer le questionnaire' : 'Voir mon résultat'}
                 </button>
               </li>
             );

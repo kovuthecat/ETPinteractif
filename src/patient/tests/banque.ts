@@ -58,6 +58,15 @@ export const NOMS_TESTS: Record<TestId, string> = {
   qmat: 'Q-MAT',
 };
 
+/**
+ * Noms montrés à l'écran : le Horn s'y présente comme une exploration, sans le mot « test » (décision
+ * du 2026-12-22, point 17). `NOMS_TESTS` reste le nom des instruments (titre du document).
+ */
+export const NOMS_A_L_ECRAN: Record<TestId, string> = {
+  ...NOMS_TESTS,
+  horn: 'Questionnaire de Horn', // à revalider (Thibault)
+};
+
 // ---------------------------------------------------------------------------------------
 // CDS-12
 // ---------------------------------------------------------------------------------------

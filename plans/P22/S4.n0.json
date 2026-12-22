@@ -3,21 +3,23 @@
   "session": "P22/S4",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "0d03e125f6b13a8b3526da707322cf0546ba802f40f28866aa148419f7dc646a",
-  "nonSuivis": [],
-  "date": "2026-12-22T09:23:37.209Z",
+  "empreinte": "828ce8cb4c754336265838b20b6b745e104b63f0cd5091cc5f61b73b5f406f9d",
+  "nonSuivis": [
+    "src/patient/profil/CeQuiRessort.tsx"
+  ],
+  "date": "2026-12-22T09:27:07.761Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 16913
+      "dureeMs": 25376
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 17512
+      "dureeMs": 16332
     }
   ]
 }

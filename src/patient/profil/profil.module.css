@@ -148,50 +148,15 @@ fieldset.questionCarte > legend {
 
 /* --- Résultat --- */
 
-.score {
-  margin: 0;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.scoreSur {
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--color-text-soft);
-}
-
-.lignes {
+.ressort {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  gap: var(--space-sm);
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ligne {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-sm) 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.ligne:last-child {
-  border-bottom: 0;
-}
-
-.ligneNom {
-  font-size: 16px;
-}
-
-.ligneValeur {
-  flex: none;
-  font-size: 18px;
+  padding: 0 0 0 1.2em;
+  font-size: 17px;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .reponses {
@@ -300,6 +265,30 @@ fieldset.questionCarte > legend {
 .testNom {
   margin: 0;
   font-size: 17px;
+  font-weight: 600;
+}
+
+/* Le résultat rappelé sous un questionnaire déjà rempli : même liste, en plus discret. */
+.testRessort {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-sm);
+}
+
+.testRessort .ressort {
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.testRessort .texte {
+  font-size: 15px;
+}
+
+.testRessortTitre {
+  margin: 0;
+  font-size: 15px;
   font-weight: 600;
 }
 

@@ -1,12 +1,14 @@
 /**
- * Moteur pur de L1 : recodage, score du CDS-12, sous-scores du Horn, observations tirées des
- * réponses, outils, dossiers et fiches mis en avant, prochaine question à poser. Aucun accès au stockage ici.
+ * Moteur pur de L1 : recodage, score du CDS-12, sous-scores du Horn, ce qui ressort de chacun des
+ * deux (en mots), observations tirées des réponses, outils, dossiers et fiches mis en avant, prochaine question à poser. Aucun accès au stockage ici.
  *
  * Règles de fond (docs/patient/L1-se-comprendre.md §0, §2, §F) :
  *  - un score n'existe que pour une passation COMPLÈTE d'un test ; jamais d'imputation, jamais de
  *    « 0 » compté pour une réponse manquante ;
  *  - les observations (profil, suggestions) se tirent des RÉPONSES, jamais d'un score ;
- *  - aucun total pour le Q-MAT, aucun palier, aucun seuil d'interprétation.
+ *  - aucun total pour le Q-MAT, aucun palier, aucun seuil d'interprétation ;
+ *  - aucun score n'est montré : l'écran dit ce qui ressort des réponses, en mots (décision du
+ *    2026-12-22, point 17).
  */
 import { DOSSIERS, type Dossier } from '../../content/tabac/dossiers';
 import { OUTILS, type Outil } from '../../content/tabac/outils';
@@ -127,6 +129,86 @@ export function sousScoresHorn(valeurs: Valeurs): Record<DimensionHorn, number> 
     sommes[item.dimension] += points;
   }
   return sommes;
+}
+
+// ---------------------------------------------------------------------------------------
+// Ce qui ressort, en mots
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Une courte formulation par item du CDS, tirée de son libellé, sans interprétation ajoutée. Elle nomme
+ * un sujet, jamais un degré : elle reste vraie de « Plus ou moins d'accord » à « Tout à fait d'accord ».
+ */
+export const EN_MOTS_CDS: Readonly<Record<string, string>> = {
+  'cds-1': 'Votre dépendance à la cigarette, telle que vous la ressentez', // à revalider (Thibault)
+  'cds-2': 'Le nombre de cigarettes fumées dans une journée', // à revalider (Thibault)
+  'cds-3': 'La première cigarette, peu de temps après le réveil', // à revalider (Thibault)
+  'cds-4': 'L\'idée d\'arrêter pour de bon, qui vous paraît difficile', // à revalider (Thibault)
+  'cds-5': 'Le besoin de fumer après quelques heures sans cigarette', // à revalider (Thibault)
+  'cds-6': 'Le stress à l\'idée de manquer de cigarettes', // à revalider (Thibault)
+  'cds-7': 'Vous assurer d\'avoir des cigarettes sur vous avant de sortir', // à revalider (Thibault)
+  'cds-8': 'Le sentiment d\'être prisonnier(ère) des cigarettes', // à revalider (Thibault)
+  'cds-9': 'Le sentiment de trop fumer', // à revalider (Thibault)
+  'cds-10': 'Tout laisser tomber, parfois, pour aller chercher des cigarettes', // à revalider (Thibault)
+  'cds-11': 'Le sentiment de fumer tout le temps', // à revalider (Thibault)
+  'cds-12': 'Fumer malgré les risques pour votre santé', // à revalider (Thibault)
+};
+
+/** Une courte formulation par dimension du Horn, tirée de ses trois phrases ; jamais un « type de fumeur ». */
+export const EN_MOTS_HORN: Readonly<Record<DimensionHorn, string>> = {
+  stimulation: 'Un coup de fouet, pour rester éveillé(e) ou retrouver votre entrain', // à revalider (Thibault)
+  'plaisir-du-geste': 'Le plaisir du geste : allumer une cigarette, la tenir, regarder la fumée', // à revalider (Thibault)
+  relaxation: 'Un moment de détente et de plaisir', // à revalider (Thibault)
+  'anxiete-soutien': 'Un soutien quand vous êtes contrarié(e), mal à l\'aise ou que vous avez le cafard', // à revalider (Thibault)
+  'besoin-absolu': 'De quoi calmer le manque, quand l\'envie devient irrésistible', // à revalider (Thibault)
+  'habitude-acquise': 'Une habitude, presque sans y penser', // à revalider (Thibault)
+};
+
+/**
+ * Points à partir desquels une réponse du CDS va dans le sens de sa formulation (« Plus ou moins
+ * d'accord », « Plutôt difficile »…). Ce n'est pas un palier : en dessous, la personne a dit le
+ * contraire, et l'écran ne peut pas lui répondre que « cela pèse ».
+ */
+const POINTS_DANS_LE_SENS = 3;
+const MAX_DOMINANTS_CDS = 3;
+/** Sous-score d'une dimension du Horn dont les trois phrases ont reçu « Jamais ». */
+const HORN_JAMAIS = 3;
+const MAX_DOMINANTES_HORN = 2;
+
+/** Du plus haut au plus bas ; à égalité, l'ordre reçu (tri stable). `[]` si tout est égal. */
+function trierDominants<T>(points: readonly (readonly [T, number])[]): (readonly [T, number])[] {
+  if (points.every(([, n]) => n === points[0][1])) return [];
+  return [...points].sort((a, b) => b[1] - a[1]);
+}
+
+/**
+ * CDS-12 : identifiants des items aux réponses les plus hautes (après recodage), trois au plus, ex æquo
+ * départagés par l'ordre de la banque. `[]` : rien ne ressort. `null` : passation incomplète.
+ */
+export function dominantsCds(valeurs: Valeurs): string[] | null {
+  const points: [string, number][] = [];
+  for (const item of itemsDuTest('cds')) {
+    const n = recoder(item, valeurs[item.id]);
+    if (n === null) return null;
+    points.push([item.id, n]);
+  }
+  return trierDominants(points)
+    .filter(([, n]) => n >= POINTS_DANS_LE_SENS)
+    .slice(0, MAX_DOMINANTS_CDS)
+    .map(([id]) => id);
+}
+
+/**
+ * Horn : les deux dimensions au sous-score le plus haut, à égalité dans l'ordre de `DIMENSIONS_HORN`.
+ * `[]` : rien ne ressort. `null` : passation incomplète.
+ */
+export function dominantesHorn(valeurs: Valeurs): DimensionHorn[] | null {
+  const sousScores = sousScoresHorn(valeurs);
+  if (sousScores === null) return null;
+  return trierDominants(DIMENSIONS_HORN.map((d) => [d, sousScores[d]] as const))
+    .filter(([, n]) => n > HORN_JAMAIS)
+    .slice(0, MAX_DOMINANTES_HORN)
+    .map(([d]) => d);
 }
 
 // ---------------------------------------------------------------------------------------

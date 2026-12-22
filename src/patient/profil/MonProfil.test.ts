@@ -2,8 +2,9 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DOSSIERS } from '../../content/tabac/dossiers';
-import { dossiersMisEnAvant, observations } from '../tests/moteur';
-import { CLE_REPONSES } from '../tests/reponses';
+import { itemsDuTest } from '../tests/banque';
+import { EN_MOTS_CDS, EN_MOTS_HORN, dossiersMisEnAvant, observations } from '../tests/moteur';
+import { CLE_PASSATIONS, CLE_REPONSES } from '../tests/reponses';
 import MonProfil from './MonProfil';
 
 describe('MonProfil — profil vide (aucune réponse, stockage absent)', () => {
@@ -20,13 +21,14 @@ describe('MonProfil — profil vide (aucune réponse, stockage absent)', () => {
     expect(texte).not.toContain('Ce que j\'ai répondu');
     expect(texte).toContain('Une aide peut vous être utile');
     expect(texte).toContain('CDS-12');
-    expect(texte).toContain('Test de Horn');
+    expect(texte).toContain('Questionnaire de Horn');
     expect(texte).toContain('Q-MAT');
     expect(texte.match(/À passer/g)).toHaveLength(3);
   });
 
   it('aucun score ni palier dans la page', () => {
     expect(texte).not.toMatch(/sur (60|15)|faible|modérée|forte|insuffisante|dépendant|type de fumeur/i);
+    expect(texte).not.toMatch(/\btests?\b/i);
   });
 });
 
@@ -83,5 +85,33 @@ describe('MonProfil — réponses qui font proposer des dossiers ailleurs', () =
     expect(t).toContain('Essayer :');
     for (const dossier of DOSSIERS) expect(t, dossier.id).not.toContain(dossier.titre);
     expect(t).not.toMatch(/Lire :|Dossier/);
+  });
+
+  /** Même affichage que l'écran de résultat (décision du 2026-12-22, point 17). */
+  it('un questionnaire déjà passé rappelle son résultat en mots, jamais un score', () => {
+    const date = '2026-12-09T10:00:00.000Z';
+    const horn = { ...Object.fromEntries(itemsDuTest('horn').map((i) => [i.id, 3])), 'horn-f': 0, 'horn-d': 1 };
+    const cds = {
+      ...Object.fromEntries(itemsDuTest('cds').map((i) => [i.id, 0])), // cds-3 (délai 0) et cds-4 (Impossible) : 5 points
+    };
+    const poser = (conditions: boolean) =>
+      localStorage.setItem(
+        CLE_PASSATIONS,
+        JSON.stringify({ horn: { date, valeurs: horn }, cds: { date, valeurs: cds, conditions } }),
+      );
+
+    poser(true);
+    const t = rendu();
+    expect(t).toContain('Ce qui pèse le plus pour vous');
+    expect(t).toContain(EN_MOTS_CDS['cds-3']);
+    expect(t).toContain(EN_MOTS_CDS['cds-4']);
+    expect(t).not.toContain(EN_MOTS_CDS['cds-5']);
+    expect(t).toContain('Ce que la cigarette vous apporte surtout');
+    expect(t).toContain(EN_MOTS_HORN['habitude-acquise']);
+    expect(t).toContain(EN_MOTS_HORN['anxiete-soutien']);
+    expect(t).not.toMatch(/sur (60|15)|score|\btests?\b/i);
+
+    poser(false); // hors des conditions de validité : aucun résultat, ici non plus
+    expect(rendu()).not.toContain('Ce qui pèse le plus pour vous');
   });
 });

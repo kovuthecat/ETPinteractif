@@ -20,6 +20,31 @@
 > probantes brutes** ; ce document en tire des propositions de conception. Ce qui est de ma plume (non
 > sourcé) est marqué **[proposition]**.
 
+## 0 bis. Les résultats se disent en mots (décision du 2026-12-22)
+
+`docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes », point 17. **Cette section
+remplace** ce que §0 (n° 3 et 4), §A, §B, §D, §F et §G disent de l'affichage des scores et du libellé de
+l'item 0–100 ; le reste du document tient.
+
+- **Plus aucun score à l'écran**, même quand la personne a passé le questionnaire en entier. Le score du
+  CDS-12 et les six sous-scores du Horn restent calculables à partir des réponses gardées sur l'appareil ;
+  le format de ces réponses n'a pas changé.
+- **CDS-12 : « Ce qui pèse le plus pour vous »** — les réponses aux points les plus hauts après recodage,
+  trois au plus, les ex æquo départagés par l'ordre du questionnaire. Une réponse qui va contre la phrase
+  (« Plutôt pas d'accord », « Plutôt facile »…) n'est jamais citée : la liste peut donc être plus courte.
+- **Horn : « Ce que la cigarette vous apporte surtout »** — les deux dimensions au sous-score le plus haut,
+  en mots, sans leur intitulé d'origine, sans « sur 15 » ni repère de brochure (« plus de 10 »). Une
+  dimension répondue « Jamais » partout n'est pas citée. « Pas une prédiction » et « situations à
+  explorer » restent. À l'écran, « Questionnaire de Horn » remplace « Test de Horn ».
+- **Rien ne se détache** (toutes les réponses égales) : une phrase neutre, pas de liste arbitraire.
+- **Conditions de validité du CDS non remplies** : pas de résultat du tout, comme avant.
+- **« Mon profil »** rappelle ces mêmes mots sous un questionnaire déjà passé.
+- **Délai avant la première cigarette** : dit comme le repère le plus parlant, sous la question (§2).
+- **Question 0–100** : réécrite, curseur sans valeur posée d'avance (`L1-banque-items.md` §1).
+
+Les formulations vivent dans `src/patient/tests/moteur.ts` (`EN_MOTS_CDS`, `EN_MOTS_HORN`), tirées du
+libellé de chaque question ; elles sont **neuves et non relues** (`docs/patient/VALIDATION.md`, bloc P22/S4).
+
 ## 0. Contraintes de conception arrêtées (non rediscutées ici)
 
 1. Les questions des tests sont **réparties dans l'app** ET un test peut être **passé en entier** dans

@@ -95,7 +95,7 @@ export default function PassationTest({ test, onReponse, onTerminer, onTermine }
       {erreur && (
         // à revalider (Thibault)
         <p role="alert" className={styles.erreur}>
-          Le test n'a pas pu être enregistré. Vérifiez que chaque question a une réponse, puis réessayez.
+          Le questionnaire n'a pas pu être enregistré. Vérifiez que chaque question a une réponse, puis réessayez.
         </p>
       )}
       <button type="button" className="btn btn--primary" disabled={!complet} onClick={terminer}>

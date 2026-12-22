@@ -2,11 +2,15 @@ import { describe, it, expect } from 'vitest';
 import { DOSSIERS } from '../../content/tabac/dossiers';
 import { OUTILS } from '../../content/tabac/outils';
 import { FICHES } from '../compagnon/fiches';
-import { itemsDuTest, trouverItem, type Item, type Valeurs } from './banque';
+import { DIMENSIONS_HORN, itemsDuTest, trouverItem, type Item, type Valeurs } from './banque';
 import {
+  EN_MOTS_CDS,
+  EN_MOTS_HORN,
   ORDRE_QUESTIONS,
   ORDRE_SUGGESTIONS,
   REGLES,
+  dominantesHorn,
+  dominantsCds,
   dossiersMisEnAvant,
   fichesMisesEnAvant,
   itemsManquants,
@@ -154,6 +158,97 @@ describe('sous-scores du Horn', () => {
     const v = horn(0);
     delete v['horn-r'];
     expect(sousScoresHorn(v)).toBeNull();
+  });
+});
+
+// Jeux et attendus écrits avant le code (P22/S4, T2) : les points de chaque réponse sont en commentaire.
+describe('CDS-12 : ce qui pèse le plus', () => {
+  it('jeu net : les trois réponses les plus hautes, la plus haute d\'abord', () => {
+    const v: Valeurs = {
+      ...cds('min'), // 1 point partout
+      'cds-1': 50, // 3
+      'cds-3': 10, // 4
+      'cds-5': 4, // 5
+      'cds-9': 3, // 4
+    };
+    expect(dominantsCds(v)).toEqual(['cds-5', 'cds-3', 'cds-9']);
+  });
+
+  it('jeu à ex æquo : départagés par l\'ordre de la banque, trois au plus', () => {
+    const v: Valeurs = {
+      ...cds('min'),
+      'cds-4': 1, // Très difficile = 4
+      'cds-6': 3, // 4
+      'cds-8': 3, // 4
+      'cds-10': 4, // 5
+    };
+    expect(dominantsCds(v)).toEqual(['cds-10', 'cds-4', 'cds-6']);
+  });
+
+  it('jeu tout égal (3 points partout, 1 partout, 5 partout) : aucun dominant', () => {
+    const milieu: Valeurs = { 'cds-1': 50, 'cds-2': 15, 'cds-3': 20, 'cds-4': 2 };
+    for (let n = 5; n <= 12; n++) milieu[`cds-${n}`] = 2;
+    expect(dominantsCds(milieu)).toEqual([]);
+    expect(dominantsCds(cds('min'))).toEqual([]);
+    expect(dominantsCds(cds('max'))).toEqual([]);
+  });
+
+  it('ne dit jamais qu\'une chose pèse quand la personne a répondu qu\'elle n\'était pas d\'accord', () => {
+    const v: Valeurs = { ...cds('min'), 'cds-7': 4 /* 5 */, 'cds-9': 1 /* Plutôt pas d'accord = 2 */ };
+    expect(dominantsCds(v)).toEqual(['cds-7']);
+    expect(dominantsCds({ ...cds('min'), 'cds-9': 1 })).toEqual([]);
+  });
+
+  it('null si la passation est incomplète', () => {
+    const v = cds('max');
+    delete v['cds-7'];
+    expect(dominantsCds(v)).toBeNull();
+  });
+});
+
+describe('Horn : ce que la cigarette apporte surtout', () => {
+  it('les deux dimensions au sous-score le plus haut, la plus haute d\'abord', () => {
+    const v: Valeurs = {
+      ...horn(3), // Parfois partout : 6 par dimension
+      'horn-f': 0, 'horn-l': 1, 'horn-r': 1, // habitude acquise : 5 + 4 + 4 = 13
+      'horn-c': 1, 'horn-i': 2, 'horn-o': 2, // relaxation : 4 + 3 + 3 = 10
+      'horn-a': 1, // stimulation : 4 + 2 + 2 = 8
+    };
+    expect(dominantesHorn(v)).toEqual(['habitude-acquise', 'relaxation']);
+  });
+
+  it('à égalité, l\'ordre des dimensions départage ; jamais plus de deux', () => {
+    const v: Valeurs = { ...horn(3), 'horn-d': 0, 'horn-e': 0, 'horn-b': 0 }; // trois dimensions à 9
+    expect(dominantesHorn(v)).toEqual(['plaisir-du-geste', 'anxiete-soutien']);
+  });
+
+  it('six sous-scores égaux : aucune dominante', () => {
+    for (const indice of [0, 2, 4]) expect(dominantesHorn(horn(indice))).toEqual([]);
+  });
+
+  it('une dimension à laquelle la personne a répondu « jamais » partout n\'est pas citée', () => {
+    expect(dominantesHorn({ ...horn(4), 'horn-q': 1 })).toEqual(['besoin-absolu']);
+  });
+
+  it('null si la passation est incomplète', () => {
+    const v = horn(0);
+    delete v['horn-r'];
+    expect(dominantesHorn(v)).toBeNull();
+  });
+});
+
+describe('les formulations en mots', () => {
+  it('une par item du CDS et une par dimension du Horn, toutes différentes', () => {
+    expect(Object.keys(EN_MOTS_CDS)).toEqual(itemsDuTest('cds').map((i) => i.id));
+    expect(Object.keys(EN_MOTS_HORN)).toEqual([...DIMENSIONS_HORN]);
+    const toutes = [...Object.values(EN_MOTS_CDS), ...Object.values(EN_MOTS_HORN)];
+    expect(new Set(toutes).size).toBe(18);
+  });
+
+  it('ni chiffre, ni palier, ni jugement', () => {
+    for (const t of [...Object.values(EN_MOTS_CDS), ...Object.values(EN_MOTS_HORN)]) {
+      expect(t).not.toMatch(/\d|score|faible|modéré|\bforte?\b|élevé|dépendant|accro|addict/i);
+    }
   });
 });
 
