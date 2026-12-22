@@ -189,6 +189,12 @@
   margin-top: var(--space-xs);
 }
 
+/* « Valider » et « Je ne sais pas encore » tiennent sur une rangée à 360 px ; plus étroit, ils
+ * passent l'un sous l'autre. */
+.actions button {
+  padding-inline: 14px;
+}
+
 .actions button:disabled {
   opacity: 0.5;
   cursor: default;
