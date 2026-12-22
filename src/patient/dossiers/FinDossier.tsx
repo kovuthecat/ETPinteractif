@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DOSSIERS, type Dossier } from '../../content/tabac/dossiers';
+import LigneSources from '../sources/LigneSources';
 import { aUnQuiz } from './lecture';
 import {
   AUTRES_DOSSIERS,
@@ -76,6 +77,7 @@ export default function FinDossier({ dossier, onRetour, onRefaire, onOuvrirDossi
           </ul>
         </>
       )}
+      <LigneSources id={dossier.id} />
     </div>
   );
 }

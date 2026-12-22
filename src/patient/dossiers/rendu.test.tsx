@@ -383,6 +383,18 @@ describe('la fin d’un dossier — branche « dossier lu »', () => {
     expect(t).toContain('Fin du dossier');
     expect(t).toContain(RETOUR_AUX_DOSSIERS);
   });
+
+  it('dossier sourcé : « D’après : … » après les autres dossiers (décision 2026-12-22, n° 18)', () => {
+    simulerStockage();
+    const t = texte(fin(trouverReel('vapoteuse')));
+    expect(t).toContain('D’après : HAS, 2014 · HCSP, 2021 · Tabac Info Service, 2026 · Cochrane, 2026 · SPLF et SFT, 2020');
+    expect(t.indexOf('D’après')).toBeGreaterThan(t.indexOf('Les autres dossiers'));
+  });
+
+  it('dossier sans entrée dans la table des sources : aucune ligne', () => {
+    simulerStockage();
+    expect(texte(fin(ESSAI))).not.toContain('D’après');
+  });
 });
 
 /** Lecture d'un fichier du dépôt (Vitest ne rend pas le texte brut d'une feuille CSS ni d'un .md). */

@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { OUTILS } from '../../content/tabac/outils';
 import type { SectionId } from '../../content/tabac/modulation';
 import { IllustrationPatient } from '../illustrations';
+import LigneSources from '../sources/LigneSources';
 import { titreEcranSection } from '../substituts/titresSections';
 import { trouverFiche, type Renvoi } from './fiches';
 import styles from './Compagnon.module.css';
@@ -61,6 +62,7 @@ export default function Fiche({ ficheId, onBack, onOuvrirOutil, onOuvrirSection 
           );
         })}
       </ul>
+      <LigneSources id={fiche.id} />
     </div>
   );
 }

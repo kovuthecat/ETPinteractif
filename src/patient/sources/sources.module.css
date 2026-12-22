@@ -1,0 +1,25 @@
+/* La ligne « D'après : … » : présente pour qui la cherche, sans disputer la lecture au texte. */
+.ligne {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.intro {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.liste {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: 16px;
+  line-height: 1.5;
+}

@@ -2,6 +2,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, DatabaseBackup, UserRound } fro
 import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
 import { TITRE_REGLAGES } from '../navigation';
 import { REVOIR_LA_PRESENTATION } from '../ouverture/textes';
+import { LIEN_SOURCES } from '../sources/sources';
 import styles from './Reglages.module.css';
 
 interface ReglagesProps {
@@ -13,17 +14,25 @@ interface ReglagesProps {
   onOuvrirDonnees: () => void;
   /** « Revoir la présentation », en bas d'« À propos » (P12/S14) ; absent : pas de lien. */
   onRevoirPresentation?: () => void;
+  /** « Sources », en bas d'« À propos » (P22/S3) : empilé sur les Réglages ; absent : pas de lien. */
+  onOuvrirSources?: () => void;
 }
 
 /**
  * L'écran derrière la roue de Mon parcours (P16/S4, planche 7 de `patient-canevas.html`) : « Mon
  * profil », « Mes données », puis « À propos » — ce que l'app est et ne démontre pas, les auteurs des
- * sons, « Revoir la présentation » —, replié par défaut comme il l'était sur Mon parcours.
+ * sons, « Sources », « Revoir la présentation » —, replié par défaut comme il l'était sur Mon parcours.
  *
  * Les numéros d'aide ne passent PAS ici : ils restent en permanence sur Mon parcours (réponse G1
  * n° 7). Aucun texte d'« À propos » ne change (`aPropos.ts`) ; seul le nom de l'écran est neuf.
  */
-export default function Reglages({ onBack, onOuvrirProfil, onOuvrirDonnees, onRevoirPresentation }: ReglagesProps) {
+export default function Reglages({
+  onBack,
+  onOuvrirProfil,
+  onOuvrirDonnees,
+  onRevoirPresentation,
+  onOuvrirSources,
+}: ReglagesProps) {
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
@@ -58,6 +67,12 @@ export default function Reglages({ onBack, onOuvrirProfil, onOuvrirDonnees, onRe
               {phrase}
             </p>
           ))}
+          {onOuvrirSources && (
+            <button type="button" className={`btn btn--tertiary ${styles.lien}`} onClick={onOuvrirSources}>
+              {LIEN_SOURCES}
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          )}
           {onRevoirPresentation && (
             <button type="button" className={`btn btn--tertiary ${styles.lien}`} onClick={onRevoirPresentation}>
               {REVOIR_LA_PRESENTATION}
