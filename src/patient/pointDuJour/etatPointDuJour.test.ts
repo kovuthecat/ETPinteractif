@@ -1,6 +1,10 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { exporterDonnees, importerDonnees } from '../lib/donnees';
 import { effacerDonneesPatient } from '../lib/storage';
+import { aujourdhui } from '../objectif/useObjectif';
+import PointDuJour from './PointDuJour';
 import { CLE_PROGRESSION, ecrireProgression, etatVide as progressionVide, lireProgression } from '../progression/gestes';
 import {
   CLE_POINT_DU_JOUR,
@@ -71,10 +75,18 @@ describe('textes', () => {
     expect(HUMEURS[HUMEUR_TRES_MAL]).toBe('Très mal');
   });
 
-  it('le message devant « Très mal » est celui du §O point 3', () => {
+  it('le message devant « Très mal » : l’humeur d’après la décision du 2026-12-22, la suite du §O point 3', () => {
     expect(MESSAGE_TRES_MAL).toBe(
-      "Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.",
+      "Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.",
     );
+  });
+
+  it('le point du jour rendu sur « Très mal » : la phrase neuve, puis le 3114 en lien d’appel', () => {
+    ecrirePointDuJour(repondre(etatVide(), aujourdhui(), HUMEUR_TRES_MAL, null).etat);
+    const html = renderToStaticMarkup(createElement(PointDuJour)).replace(/&#x27;/g, "'");
+    const phrase = html.indexOf(MESSAGE_TRES_MAL);
+    expect(phrase).toBeGreaterThan(-1);
+    expect(html.indexOf('href="tel:3114"')).toBeGreaterThan(phrase);
   });
 });
 

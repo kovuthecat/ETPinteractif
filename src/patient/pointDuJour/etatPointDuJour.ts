@@ -41,9 +41,12 @@ export const ACCUSE = "C'est noté.";
 export const PASSER = "Pas aujourd'hui";
 export const VALIDER = 'Valider';
 
-/** Conduite devant « Très mal » : le même texte à chaque fois, sans évaluation de la personne. */
+/**
+ * Conduite devant « Très mal » : le même texte à chaque fois, sans évaluation de la personne. Les deux
+ * premières phrases : décision du 2026-12-22, « Textes » 16 (à la place de la phrase du §O point 3).
+ */
 export const MESSAGE_TRES_MAL =
-  "Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.";
+  "Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.";
 
 export interface NumeroAide {
   /** Ce qui s'affiche. */

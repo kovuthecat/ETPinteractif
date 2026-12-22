@@ -46,6 +46,8 @@ export const VAPOTEUSE: Dossier = {
       titre: 'Ce qu\'elle apporte pour arrêter',
       texte: [
         'Dans les études, passer complètement à la vapoteuse a aidé plus de personnes à arrêter de fumer que les substituts nicotiniques.',
+        'Beaucoup de personnes qui arrêtent ainsi continuent de vapoter longtemps.',
+        'Le but final reste de se passer aussi de la vapoteuse, sans se presser.',
         'Les personnes de ces études étaient aussi accompagnées.',
         'En France, les autorités de santé recommandent d\'abord les substituts ; si l\'on choisit la vapoteuse, elles conseillent de se faire accompagner.',
       ],

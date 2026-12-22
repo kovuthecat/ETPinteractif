@@ -69,6 +69,8 @@ export const METHODES_ALTERNATIVES: Dossier = {
       titre: 'Ce qui a fait ses preuves',
       texte: [
         'Les substituts nicotiniques et l\'accompagnement par un professionnel augmentent nettement les chances d\'arrêter : c\'est démontré.',
+        'Il existe aussi des médicaments sur ordonnance pour arrêter de fumer.',
+        'Votre médecin peut vous dire s\'ils vous conviennent.',
         'Associer deux formes de substituts fait mieux qu\'une seule.',
         'Bouger quelques minutes, ou observer l\'envie sans y céder, aide aussi sur le moment : ce sont des outils contre l\'envie, pas des méthodes d\'arrêt.',
       ],

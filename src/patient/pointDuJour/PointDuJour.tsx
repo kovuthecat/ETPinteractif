@@ -200,7 +200,6 @@ function Segment({ segment }: { segment: SegmentAide }) {
 function AideTresMal() {
   return (
     <div className={styles.aide}>
-      {/* à revalider (Thibault) : message devant « Très mal » */}
       <p className={styles.message}>{MESSAGE_TRES_MAL}</p>
       {lignesAide().map((ligne, i) => (
         <p key={i} className={styles.message}>

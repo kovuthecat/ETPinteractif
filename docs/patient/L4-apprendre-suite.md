@@ -465,6 +465,10 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
 **B3 — Ce qu'elle apporte pour arrêter**   (formulation tranchée : n° 4 a)
 - « Dans les études, passer complètement à la vapoteuse a aidé plus de personnes à arrêter de fumer que
   les substituts nicotiniques. » [Q2 §1 [1][10] (« formulation soutenue »)]
+- « Beaucoup de personnes qui arrêtent ainsi continuent de vapoter longtemps. » [ajout du 2026-12-22,
+  décision « app patient : corrections de l'audit », « Textes » 15]
+- « Le but final reste de se passer aussi de la vapoteuse, sans se presser. » [ajout du 2026-12-22,
+  même décision, « Textes » 15] — l'écran compte désormais cinq phrases, au-dessus des trois du §0.
 - « Les personnes de ces études étaient aussi accompagnées. » [Q2 « Transpositions » [1][6-8]]
 - « En France, les autorités de santé recommandent d'abord les substituts ; si l'on choisit la
   vapoteuse, elles conseillent de se faire accompagner. » [D1 p. 22 et p. 39 (AE) ; D5, reco n° 1, 4
@@ -688,6 +692,10 @@ pour la plupart remboursés sur prescription (D6).
 **C5 — Ce qui a fait ses preuves**
 - « Les substituts nicotiniques et l'accompagnement par un professionnel augmentent nettement les
   chances d'arrêter : c'est démontré. » [Q3 §7 [5][29-31] ; D1 p. 22 ; S3-a]
+- « Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. » [ajout du 2026-12-22,
+  décision « app patient : corrections de l'audit », « Textes » 14 ; aucun nom de molécule ni de marque]
+- « Votre médecin peut vous dire s'ils vous conviennent. » [ajout du 2026-12-22, même décision,
+  « Textes » 14] — l'écran compte désormais cinq phrases, au-dessus des trois du §0.
 - « Associer deux formes de substituts fait mieux qu'une seule. » [Q3 §7 [5][29] ; L4 B7 (même
   constat, texte validé) ; D1 p. 22]
 - « Bouger quelques minutes, ou observer l'envie sans y céder, aide aussi sur le moment : ce sont des

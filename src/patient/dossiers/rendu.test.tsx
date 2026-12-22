@@ -1054,6 +1054,13 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
     expect(fin).toContain(REFAIRE_LE_QUIZ);
   });
 
+  it('B3 rendu dit que le vapotage dure souvent, juste après la phrase sur l’efficacité (décision 2026-12-22, n° 15)', () => {
+    simulerStockage();
+    expect(texte(lecteur({ phase: 'ecran', ecran: 2 }, null, vapoteuse()))).toContain(
+      'arrêter de fumer que les substituts nicotiniques. Beaucoup de personnes qui arrêtent ainsi continuent de vapoter longtemps. Le but final reste de se passer aussi de la vapoteuse, sans se presser.',
+    );
+  });
+
   it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
     const source = lireFichier('../../content/tabac/dossiers/vapoteuse.ts');
     expect([...source.matchAll(/^import .* from '([^']+)';/gm)].map((m) => m[1])).toEqual(['./types']);
@@ -1095,7 +1102,17 @@ describe('le dossier 7, « Hypnose, acupuncture et autres » (P12/S17, T1)', () 
     }
     expect(dossier.ecrans.filter((e) => e.lien !== undefined)).toEqual([]);
     // C5 garde son texte entier, dont la phrase sur les outils contre l'envie ; seul le bouton manque.
-    expect(dossier.ecrans.find((e) => e.id === 'm5')!.texte).toHaveLength(3);
+    // Cinq phrases depuis la décision du 2026-12-22 (les deux sur les médicaments).
+    expect(dossier.ecrans.find((e) => e.id === 'm5')!.texte).toHaveLength(5);
+  });
+
+  it('C5 rendu cite les médicaments sur ordonnance, sans molécule ni marque (décision 2026-12-22, n° 14)', () => {
+    simulerStockage();
+    const t = texte(lecteur({ phase: 'ecran', ecran: 4 }, null, methodes()));
+    expect(t).toContain(
+      "c'est démontré. Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s'ils vous conviennent.",
+    );
+    expect(t).not.toMatch(/varénicline|bupropion|cytisine|champix|zyban/i);
   });
 
   it('chaque écran a son dessin, propre au dossier, et chaque dessin est dans la table (aucun écran rendu sans dessin)', () => {
