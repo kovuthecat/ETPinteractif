@@ -14,6 +14,7 @@ import { ECRANS_PRESENTATION } from './ouverture/textes';
 import { estMoment } from './lib/carnetSynthese';
 import { OBJECTIFS, type Objectif } from './objectif/objectif';
 import { phraseDeSituation, trouverPhrase } from './situations/phrases';
+import { TITRE_SOURCES } from './sources/sources';
 import { TITRE_CARTE } from './objectif/textes';
 import { titreEcranSection } from './substituts/titresSections';
 import { NOMS_TESTS, type TestId } from './tests/banque';
@@ -85,6 +86,8 @@ export interface Nav {
    * Réglages, puis à Mon parcours. Un état d'une version précédente, sans ce champ, se relit tel quel.
    */
   reglages?: boolean;
+  /** Mon parcours : page « Sources » ouverte depuis « À propos », sur les Réglages (P22/S3). */
+  sources?: boolean;
   /** Mon parcours : test passé en entier (passation ou résultat) ouvert. */
   test?: TestId;
   /** Mon parcours : écran « Mon objectif » ouvert. */
@@ -135,6 +138,7 @@ export type SousEcran = Partial<
     | 'donnees'
     | 'profil'
     | 'reglages'
+    | 'sources'
     | 'test'
     | 'monObjectif'
     | 'vers'
@@ -231,7 +235,7 @@ function normaliser(nav: Nav): Nav {
     case 'parcours':
       // Un seul sous-écran à la fois : un test prime sur « Mon objectif », qui prime sur « Mes
       // victoires », qui prime sur l'écran du compagnon, qui prime sur le profil, qui prime sur
-      // « Mes données », qui priment sur les Réglages (profil et données s'ouvrent depuis eux), qui
+      // « Mes données » et « Sources », qui priment sur les Réglages (ils s'ouvrent depuis eux), qui
       // priment sur « Noter une cigarette », qui prime sur le carnet (« Noter » s'ouvre depuis le
       // carnet : l'écran ouvert l'emporte sur celui d'où l'on vient).
       if (estTest(nav.test)) return { espace, idx, test: nav.test };
@@ -242,6 +246,7 @@ function normaliser(nav: Nav): Nav {
       if (nav.compagnon) return { espace, idx, compagnon: true };
       if (nav.profil) return { espace, idx, profil: true };
       if (nav.donnees) return { espace, idx, donnees: true };
+      if (nav.sources) return { espace, idx, sources: true };
       if (nav.reglages) return { espace, idx, reglages: true };
       if (nav.noter) return estMoment(nav.moment) ? { espace, idx, noter: true, moment: nav.moment } : { espace, idx, noter: true };
       return nav.carnet ? { espace, idx, carnet: true } : { espace, idx };
@@ -291,6 +296,7 @@ export function lireEtat(state: unknown): Nav | null {
     donnees: s.donnees === true ? true : undefined,
     profil: s.profil === true ? true : undefined,
     reglages: s.reglages === true ? true : undefined,
+    sources: s.sources === true ? true : undefined,
     // Identifiant de test inconnu : écarté, on retombe sur la racine de Mon parcours.
     test: estTest(s.test) ? s.test : undefined,
     monObjectif: s.monObjectif === true ? true : undefined,
@@ -328,6 +334,7 @@ export function estRacine(nav: Nav): boolean {
     !nav.donnees &&
     !nav.profil &&
     !nav.reglages &&
+    !nav.sources &&
     nav.test === undefined &&
     !nav.monObjectif &&
     !nav.victoires &&
@@ -622,6 +629,7 @@ export function titrePage(nav: Nav): string {
   if (nav.compagnon) return `Mon compagnon — ${NOM_APP}`;
   if (nav.profil) return `Mon profil — ${NOM_APP}`;
   if (nav.donnees) return `Mes données — ${NOM_APP}`;
+  if (nav.sources) return `${TITRE_SOURCES} — ${NOM_APP}`;
   if (nav.reglages) return `${TITRE_REGLAGES} — ${NOM_APP}`;
   if (nav.noter) return `Noter une cigarette — ${NOM_APP}`;
   // Un seul nom pour le carnet (P18/S2, planche 5) : « Mon carnet », partout.

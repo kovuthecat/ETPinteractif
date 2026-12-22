@@ -13,6 +13,7 @@ import MesDonnees from './espaces/MesDonnees';
 import EcranCompagnon from './monCompagnon/EcranCompagnon';
 import MonParcours from './espaces/MonParcours';
 import Reglages from './espaces/Reglages';
+import PageSources from './sources/PageSources';
 import JeDepasseMesCraintes from './craintes/JeDepasseMesCraintes';
 import ParcoursMotivations from './motivations/ParcoursMotivations';
 import MonObjectif from './objectif/MonObjectif';
@@ -391,6 +392,8 @@ function PatientApp() {
             />
           ) : nav.donnees ? (
             <MesDonnees onBack={() => back(1)} />
+          ) : nav.sources ? (
+            <PageSources onBack={() => back(1)} />
           ) : nav.reglages ? (
             // Derrière la roue (P16/S4) : profil et données s'empilent sur les Réglages,
             // « précédent » y ramène, puis à Mon parcours.
@@ -399,6 +402,7 @@ function PatientApp() {
               onOuvrirProfil={() => ouvrir({ profil: true })}
               onOuvrirDonnees={() => ouvrir({ donnees: true })}
               onRevoirPresentation={() => empiler(allerDansPresentation(nav, 0))}
+              onOuvrirSources={() => ouvrir({ sources: true })}
             />
           ) : nav.noter ? (
             <NoterCigarette

@@ -9,6 +9,7 @@ import { DOSSIERS } from '../../content/tabac/dossiers';
 import Fiche from '../compagnon/Fiche';
 import { FICHES } from '../compagnon/fiches';
 import Reglages from '../espaces/Reglages';
+import { estRacine, lireEtat, ouvrirSousEcran, racine } from '../navigation';
 import PageSources from './PageSources';
 import { SOURCES, ligneSources, listeSources, sourcesDe } from './sources';
 
@@ -70,6 +71,14 @@ describe('les sources à l’écran', () => {
     const html = rendu(renderToStaticMarkup(createElement(PageSources, { onBack: rien })));
     for (const source of listeSources()) expect(html).toContain(`<li>${source}</li>`);
     expect(html).not.toContain('<a ');
+  });
+
+  it('la page s’empile sur les Réglages : un état d’historique relu la rouvre, ce n’est pas une racine', () => {
+    const reglages = ouvrirSousEcran(racine('parcours'), { reglages: true });
+    const page = ouvrirSousEcran(reglages, { sources: true });
+    expect(page).toEqual({ espace: 'parcours', idx: 2, sources: true });
+    expect(lireEtat(JSON.parse(JSON.stringify(page)))).toMatchObject({ sources: true, idx: 2 });
+    expect(estRacine(page)).toBe(false);
   });
 
   it('« À propos » porte le lien « Sources » quand les Réglages savent l’ouvrir, sinon rien', () => {
