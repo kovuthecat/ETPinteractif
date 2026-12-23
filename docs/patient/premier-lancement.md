@@ -145,6 +145,10 @@ main (§F) — le test `controleTextes.ts` ne lit pas ce doc.
 de l'aide » ; puis « Où en êtes-vous ? ». Ce §A fait foi : « En trois lignes », « En attente » et
 §G.1 décrivent la forme précédente (cinq écrans puis la question), qu'il remplace.
 
+**Retouché le 2026-12-23** (textes validés en G1 ce jour, `docs/patient/textes-p23.md` point 1, et
+décision `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md` point 16) : P1 accueille aussi
+qui hésite, H3 dit « Ce numéro » ; « Plus tard », au dernier écran, est contouré au lieu d'un lien discret.
+
 La demande d'origine (fiche S6, §A) : ce qu'est l'app et ce qu'elle n'est pas ; les quatre espaces,
 une phrase chacun ; « rien ne quitte votre téléphone » ; où trouver de l'aide. Depuis le 2026-12-22,
 les écrans ne présentent plus les espaces ni les gestes.
@@ -178,14 +182,14 @@ les écrans ne présentent plus les espaces ni les gestes.
 
 | Repère | Phrase validée | Source |
 | --- | --- | --- |
-| P1 | « Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme. » | `A_PROPOS`, phrase 1 (fond) ; OE §4 À dire (« à votre rythme ») |
+| P1 | « Que vous ayez décidé ou non d'arrêter, cette application réunit des informations et des outils, à votre rythme. » | `textes-p23.md`, point 1 (G1 du 2026-12-23) ; `A_PROPOS`, phrase 1 (fond) ; OE §4 À dire (« à votre rythme ») |
 | P2 | « Elle ne fixe pas la dose : elle vous aide à l'ajuster, avec votre soignant. Elle ne remplace pas un professionnel de santé. » | décision du 2026-12-22, point 9 (G1) — « la » et non « votre » : le contrôle des textes interdit « votre dose ». Écart avec le §0 (« avec votre soignant »), voulu par cette décision |
 | D-a | « Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé. » | `A_PROPOS`, phrase 3 (fond) ; invariant n° 1 de `CLAUDE.md` |
 | D-b | « Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ». » | sans source (écran « Mes données », bloc « Tout effacer », `src/patient/espaces/MesDonnees.tsx`, derrière la roue de Mon parcours) — *récrite le 2026-12-18* (décision P18, point 1) |
 | P3 | « Ce qui a fait ses preuves pour arrêter, ce sont les substituts nicotiniques et l'accompagnement par un professionnel. » | `A_PROPOS`, phrase 2 (fond) ; OE synthèse [1-5] ; OE « Cadre commun » [9-12] ; D1 p. 22, p. 29 — tranché n° 1 (a), réduite par la remarque nocebo |
 | M | « Il existe aussi des médicaments sur ordonnance pour arrêter de fumer. Votre médecin peut vous dire s'ils vous conviennent. » | décision du 2026-12-22, point 14 (G1) ; aucun nom de molécule ni de marque |
 | H2 | « Pour parler de votre tabac : Tabac Info Service, 39 89. » | **texte existant, recopié** de `lignesAide` |
-| H3 | « Ces numéros restent dans Mon parcours, « À propos ». » | sans source (`NUMEROS_A_PROPOS`, `aPropos.ts`) |
+| H3 | « Ce numéro reste dans Mon parcours, « À propos ». » | sans source (`NUMEROS_A_PROPOS`, `aPropos.ts`) ; décision du 2026-12-23, point 16 (un seul numéro précède) |
 
 Le numéro de H2 est un lien d'appel, comme dans « À propos » ; il se recompose s'il cesse d'être
 vérifié (`lignesAide`).
@@ -227,6 +231,8 @@ choix termine la présentation, placé avant, il ferait sauter l'écran d'aide.
 encore » / « Je me pose des questions sur mon tabac, sans avoir décidé. » **en premier** — elle n'a
 pas de question de suite (ni date, ni chiffre : un appui suffit ; ses pas et sa carte des quatorze
 jours : §B4) ; « Plus tard » devient un lien discret, ici comme sur la carte d'Aujourd'hui.
+*Depuis le 2026-12-23* (P23/S3) : à la présentation seulement, « Plus tard » est un bouton contouré (jamais
+le bouton principal) ; la carte d'Aujourd'hui garde le lien discret.
 
 ### Les mots d'interface (sans source)
 

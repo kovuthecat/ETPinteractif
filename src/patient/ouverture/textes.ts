@@ -30,8 +30,9 @@ export function compteurPresentation(numero: number, sur: number): string {
 
 // --- Les phrases validées (§A, « Les phrases de la présentation ») ------------------------------
 
+// P23 (`docs/patient/textes-p23.md`, point 1) : la première phrase accueille aussi qui hésite.
 export const P1 =
-  'Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, à votre rythme.';
+  "Que vous ayez décidé ou non d'arrêter, cette application réunit des informations et des outils, à votre rythme.";
 export const P2 =
   "Elle ne fixe pas la dose : elle vous aide à l'ajuster, avec votre soignant. Elle ne remplace pas un professionnel de santé.";
 export const P3 =
@@ -41,7 +42,8 @@ export const MEDICAMENTS =
 export const D_A = "Ce que vous notez et ce que vous répondez reste sur l'appareil : rien n'est envoyé.";
 // P18 (décision du 2026-12-18, point 1) : l'effacement est derrière la roue de Mon parcours, l'écran le dit.
 export const D_B = 'Vous pouvez tout effacer quand vous voulez : dans Mon parcours, touchez la roue, puis « Mes données ».';
-export const H3 = 'Ces numéros restent dans Mon parcours, « À propos ».';
+// P23 (décision du 2026-12-23, point 16) : un seul numéro précède la phrase.
+export const H3 = 'Ce numéro reste dans Mon parcours, « À propos ».';
 
 /**
  * Les lignes d'aide de la présentation (`lignesAide`, numéros vérifiés, liens d'appel) : la seule

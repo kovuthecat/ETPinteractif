@@ -173,6 +173,19 @@ describe('Les textes du 2026-12-22 (P22/S1)', () => {
   });
 });
 
+describe('Les textes du 2026-12-23 (P23/S3)', () => {
+  it("à l'écran, mot pour mot ; les anciennes phrases sont parties", () => {
+    const accueil = texte(ecranPremiere(0));
+    expect(accueil).toContain(
+      "Que vous ayez décidé ou non d'arrêter, cette application réunit des informations et des outils, à votre rythme.",
+    );
+    expect(accueil).not.toContain('pour qui veut arrêter de fumer ou fumer moins');
+    const aide = texte(ecranPremiere(1));
+    expect(aide).toContain('Ce numéro reste dans Mon parcours, « À propos ».');
+    expect(aide).not.toContain('Ces numéros restent');
+  });
+});
+
 describe('Le nom et le titre du premier écran (P15/S7)', () => {
   it("le titre de l'écran « bienvenue » est exactement « Bienvenue », celui que consigne le doc d'autorité", () => {
     expect(TITRE_BIENVENUE).toBe('Bienvenue');
@@ -226,8 +239,9 @@ describe('Première ouverture : trois écrans, aucune sortie avant la fin', () =
     expect(Object.keys(REPONSES)).toHaveLength(4);
     expect(t.indexOf(REPONSES.reflexion.libelle)).toBeLessThan(t.indexOf(REPONSES.prepare.libelle));
     expect(boutons(html).slice(-2)).toEqual(['Précédent', PLUS_TARD]);
-    // « Plus tard » en lien discret (P18) : le bouton tertiaire, comme sur la carte d'Aujourd'hui.
-    expect(html).toMatch(/<button type="button" class="btn btn--tertiary">Plus tard<\/button>/);
+    // « Plus tard » contouré (P23), sans être le bouton principal.
+    expect(html).toMatch(/<button type="button" class="btn btn--ghost">Plus tard<\/button>/);
+    expect(html).not.toContain('btn--primary">Plus tard');
     expect(t).not.toContain('Suivant');
   });
 

@@ -150,9 +150,9 @@ export default function Presentation({ mode, ecran, onAller, onPrecedent, onTerm
   if (contenu === undefined) {
     // L'écran de l'objectif (première ouverture seulement).
     corps = <EcranObjectif titreRef={titreRef} onTerminer={onTerminer} />;
-    // « Plus tard » en lien discret (P18) : aucune réponse n'est mise en avant, celui-ci non plus.
+    // « Plus tard » contouré (P23, point 16) : lisible comme un bouton, sans devenir le principal.
     suite = (
-      <button type="button" className="btn btn--tertiary" onClick={() => onTerminer?.(terminerPlusTard())}>
+      <button type="button" className="btn btn--ghost" onClick={() => onTerminer?.(terminerPlusTard())}>
         {PLUS_TARD}
       </button>
     );
