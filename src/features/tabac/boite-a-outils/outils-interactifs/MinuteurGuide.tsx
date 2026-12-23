@@ -164,6 +164,7 @@ export default function MinuteurGuide({
   const motUtile = mot !== null && mot.trim() !== '' ? mot.trim() : null;
   const texteInvite = invite ? texteEtape(invite, formeApp, motUtile) : undefined;
   const rappel = formeApp ? (def.rappelApp ?? def.rappel) : def.rappel;
+  const cloture = formeApp ? (def.clotureTexteApp ?? def.clotureTexte) : def.clotureTexte;
   const etapeGuide = enGuide && guideDef ? etapeGuidee(guideDef, elapsed) : null;
   const progressPct = dureeSec > 0 ? Math.round((elapsed / dureeSec) * 100) : 0;
 
@@ -266,7 +267,7 @@ export default function MinuteurGuide({
         <div className={`${styles.centerCard} card`}>
           <p className={styles.doneTitle}>C'est terminé.</p>
           <p className={styles.doneText} {...app('lisible')}>
-            {def.clotureTexte}
+            {cloture}
           </p>
           <button type="button" className="btn btn--primary" onClick={reset}>
             Recommencer

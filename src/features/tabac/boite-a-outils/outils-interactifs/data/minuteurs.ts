@@ -40,10 +40,12 @@ export interface MinuteurDef {
   /**
    * Variantes de la forme de l'app (P18/S6) : la consultation garde `etapes` et `rappel`, inchangés.
    * `etapesApp` remplace `etapes` (Surfer ne repose plus la question déjà posée avant de commencer) ;
-   * `rappelApp` remplace `rappel` (Bouger : le repli « sans bouger » est un exercice, plus une phrase).
+   * `rappelApp` remplace `rappel` (Bouger : le repli « sans bouger » est un exercice, plus une phrase) ;
+   * `clotureTexteApp` remplace `clotureTexte` (P23/S5 : l'app ne promet plus de durée à l'effet de Bouger).
    */
   etapesApp?: EtapeMinuteur[];
   rappelApp?: string;
+  clotureTexteApp?: string;
   /** Exercice guidé assis, proposé dans l'app seulement. */
   guide?: ExerciceGuide;
 }
@@ -106,6 +108,7 @@ export const MINUTEURS: Record<MinuteurOutilId, MinuteurDef> = {
     rappelApp: "Marchez d'un bon pas pendant ces 10 minutes, ou montez et descendez un escalier 3 à 4 fois.",
     guide: { tours: 5, serrerSec: 10, relacherSec: 10 },
     clotureTexte: "Bien joué. L'effet anti-envie persiste encore 20 à 30 minutes.",
+    clotureTexteApp: 'Bien joué.',
   },
   surfer: {
     dureeSec: 180,

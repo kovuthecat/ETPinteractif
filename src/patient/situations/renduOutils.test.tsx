@@ -626,6 +626,26 @@ describe('les minuteurs guidés dans l\'app (planche 3-A)', () => {
     expect(t.indexOf('Démarrer · 10:00')).toBeLessThan(t.indexOf(J_AI_TERMINE));
   });
 
+  it('P23/S5 — la fin du minuteur de Bouger ne promet plus de durée dans l\'app ; la consultation la garde', () => {
+    /** Le minuteur arrivé au bout : joué comme une fonction, sa phase de départ remplacée par la fin. */
+    const fin = (outil: typeof bouger, formeApp: boolean) => {
+      harnais = {
+        useState: (i) => [i === 'idle' || i === 'active' ? 'done' : typeof i === 'function' ? (i as () => unknown)() : i, rien],
+        useRef: (i) => ({ current: i }),
+      };
+      try {
+        return texteElement(MinuteurGuide({ outil, store: magasin({}), onClose: rien, formeApp }) as unknown as ElementReact);
+      } finally {
+        harnais = null;
+      }
+    };
+    expect(fin(bouger, true)).toContain('Bien joué.');
+    expect(fin(bouger, true)).not.toContain('20 à 30 minutes');
+    expect(fin(bouger, false)).toContain("L'effet anti-envie persiste encore 20 à 30 minutes.");
+    // Surfer n'a pas de variante : le même texte des deux côtés.
+    for (const forme of [true, false]) expect(fin(surfer, forme)).toContain('Chaque fois, vous vous entraînez');
+  });
+
   it('la consultation garde le rendu d\'avant : « Démarrer », « Durée : », principe au-dessus, sans attribut d\'app', () => {
     const html = rendre(MinuteurGuide, bouger, false);
     expect(texte(html)).toContain('Durée : 10:00');
