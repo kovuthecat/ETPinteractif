@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import textesP23 from '../../../docs/patient/textes-p23.md?raw';
 import { OBJECTIFS, type Objectif } from './objectif';
 import {
   AIDE_CIGS_PAR_PAQUET,
@@ -49,14 +50,20 @@ import {
   JALON_ATTEINT,
   JALON_EN_COURS,
   JALON_PROCHAIN,
+  J_AI_REPRIS,
+  JE_CHOISIS_UNE_NOUVELLE_DATE,
+  JE_CONTINUE_MON_ARRET,
   JE_NE_SAIS_PAS_ENCORE,
   MODIFIER_MES_CHIFFRES,
+  monArretPrecedent,
   NON_DEPENSES,
   PAS_ENCORE_DE_DATE,
   PRECISION_DATE_PREVUE,
   PASSAGES,
   passage,
   PHRASE_PLUS_TARD,
+  PHRASE_REPRISE_A_LA_MAIN,
+  PHRASE_REPRISE_PROPOSEE,
   PLUS_TARD,
   PRECISION_ROULEES,
   QUESTION_CIGARETTES,
@@ -80,7 +87,9 @@ import {
   TITRE_FRISE,
   TITRE_MON_OBJECTIF,
   VALIDER,
+  vousAvezTenu,
 } from './textes';
+import { JE_DIMINUE_POUR_L_INSTANT, PAS_MAINTENANT } from './textesCartesSuivi';
 
 const JOUR = '2026-12-11';
 
@@ -291,6 +300,34 @@ describe('Mon parcours, « je prépare un arrêt » (P7/S9/T2, L3 §C), mot pour
   });
 });
 
+describe("« J'ai repris » (P23/S11), mot pour mot (`textes-p23.md`, points 7 à 9)", () => {
+  /** Les phrases citées (« > … ») des points 7 à 9, dans l'ordre du document. */
+  const cites = [
+    ...textesP23.slice(textesP23.indexOf('## 7.'), textesP23.indexOf('## 10.')).matchAll(/^ {2}> (.+)$/gm),
+  ].map((m) => m[1].trim());
+
+  it('chaque phrase relue est celle de l’app', () => {
+    expect(cites).toEqual([
+      TITRE_CARTE,
+      PHRASE_REPRISE_PROPOSEE,
+      JE_CONTINUE_MON_ARRET,
+      JE_CHOISIS_UNE_NOUVELLE_DATE,
+      JE_DIMINUE_POUR_L_INSTANT,
+      PAS_MAINTENANT,
+      J_AI_REPRIS,
+      PHRASE_REPRISE_A_LA_MAIN,
+      QUESTION_DATE_ARRET,
+      vousAvezTenu(12),
+      monArretPrecedent(12),
+    ]);
+  });
+
+  it('au singulier', () => {
+    expect(vousAvezTenu(1)).toBe('Vous avez tenu 1 jour. Ce chemin reste à vous.');
+    expect(monArretPrecedent(1)).toBe('Mon arrêt précédent : 1 jour');
+  });
+});
+
 describe('dateEnLettres', () => {
   it('jour et mois, « 1er », année seulement si elle diffère', () => {
     expect(dateEnLettres('2026-12-20', JOUR)).toBe('20 décembre');
@@ -334,6 +371,16 @@ function phrases(): Array<{ texte: string; pour: Destination }> {
     { texte: CHOISIR_MON_OBJECTIF, pour: 'tous' },
     { texte: EN_CE_MOMENT, pour: 'tous' },
     { texte: ECRITURE_IMPOSSIBLE, pour: 'tous' },
+    // P23/S11 — « J'ai repris » : dites en passant à « je prépare » ou « je diminue ».
+    ...[
+      PHRASE_REPRISE_PROPOSEE,
+      JE_CONTINUE_MON_ARRET,
+      JE_CHOISIS_UNE_NOUVELLE_DATE,
+      J_AI_REPRIS,
+      PHRASE_REPRISE_A_LA_MAIN,
+      vousAvezTenu(12),
+      monArretPrecedent(12),
+    ].map((texte) => ({ texte, pour: 'tous' as const })),
     { texte: QUESTION_CIGARETTES, pour: 'diminue' },
     { texte: PRECISION_ROULEES, pour: 'diminue' },
     { texte: QUESTION_DATE_PREVUE, pour: 'prepare' },

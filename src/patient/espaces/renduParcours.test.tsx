@@ -608,3 +608,32 @@ describe("Mon parcours — « Je n'y suis pas encore »", () => {
     expect(t).not.toMatch(/m'apporte|avantages|inconvénients/i);
   });
 });
+
+describe("« J'ai repris » dans Mon parcours (P23/S11)", () => {
+  const PRECEDENT = { debut: '2026-09-01', fin: '2026-09-13' };
+  const vide = { ...OBJECTIF_VIDE, journeesSansTabac: [], silences: {} };
+  const racine = (donnees: Parameters<typeof simulerStockage>[0]): string => {
+    simulerStockage(donnees);
+    aujourdhui();
+    return parcours();
+  };
+
+  it('le lien, seulement pour « j\'ai arrêté », replié', () => {
+    const avec = racine({ objectif: ARRETE });
+    expect(avec).toMatch(/<button[^>]*aria-expanded="false"[^>]*>J&#x27;ai repris<\/button>/);
+    expect(avec).not.toContain('Reprendre arrive souvent');
+    for (const objectif of [null, 'reflexion', 'prepare', 'diminue'] as const) {
+      expect(racine({ objectif: { ...vide, objectif, dateArret: '2026-11-28' } }), String(objectif)).not.toContain('ai repris');
+    }
+  });
+
+  it('« Mon arrêt précédent », quel que soit l\'objectif ; absent sans tentative gardée', () => {
+    for (const objectif of ['reflexion', 'prepare', 'diminue', 'arrete'] as const) {
+      const etat = { ...vide, objectif, dateArret: '2026-11-28' };
+      expect(racine({ objectif: { ...etat, arretPrecedent: PRECEDENT } }), objectif).toContain('Mon arrêt précédent : 12 jours<');
+      expect(racine({ objectif: { ...etat, arretPrecedent: { debut: '2026-09-01', fin: '2026-09-02' } } })).toContain('Mon arrêt précédent : 1 jour<');
+      expect(racine({ objectif: { ...etat, arretPrecedent: { debut: '2026-09-01', fin: '2026-09-01' } } })).not.toContain('arrêt précédent');
+      expect(racine({ objectif: etat })).not.toContain('arrêt précédent');
+    }
+  });
+});

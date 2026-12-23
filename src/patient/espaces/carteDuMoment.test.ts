@@ -1,12 +1,13 @@
 /**
- * La carte du moment d'Aujourd'hui (P16/S1) : l'ordre des huit cartes, la première qui a quelque
+ * La carte du moment d'Aujourd'hui (P16/S1) : l'ordre des neuf cartes, la première qui a quelque
  * chose à montrer, les suivantes sous « Ensuite », et ce qu'il en reste au fil de la visite. Fonctions pures : chaque cas
  * part d'un état où aucune carte n'a rien à montrer, puis en allume une ou plusieurs.
  */
 import { describe, expect, it } from 'vitest';
 import { FICHES } from '../compagnon/fiches';
 import type { Proposition } from '../compagnon/regles';
-import { changerObjectif, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
+import type { CarnetEntry } from '../lib/carnetSynthese';
+import { changerObjectif, noterSilence, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { etatVide as pointDuJourVide } from '../pointDuJour/etatPointDuJour';
 import { pasFaitParUnGeste, SOURCES_PAS_VIDES } from '../ouverture/premiersPas';
 import { etatVide as progressionVide, type EtatProgression } from '../progression/gestes';
@@ -15,7 +16,7 @@ import { contexteVictoires } from '../progression/useProgression';
 import { victoiresObtenues } from '../progression/victoires';
 import { questionFaiteLe } from '../questions/QuestionRepartie';
 import { ORDRE_QUESTIONS } from '../tests/moteur';
-import { carteDuMoment, ORDRE_CARTES, ordreCartes, plusTardAujourdhui, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { carteDuMoment, joursDEcart, ORDRE_CARTES, ordreCartes, plusTardAujourdhui, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 
 const JOUR = '2026-12-15';
 const FICHE = FICHES[0];
@@ -36,6 +37,7 @@ function rien(patch: Partial<SourcesCarte> = {}): SourcesCarte {
   return {
     objectif: obj,
     jour: JOUR,
+    joursEcart: [],
     premiersPas: null,
     sourcesPas: SOURCES_PAS_VIDES,
     vueCompagnon: { choixAProposer: false },
@@ -70,6 +72,7 @@ function outilTermine(obj: EtatObjectif = ARRETE): EtatProgression {
 /** Une source par carte, qui ne l'allume qu'elle (sur la base `rien`). */
 const ALLUMER: Record<IdCarte, Partial<SourcesCarte>> = {
   objectif: { objectif: objectif() },
+  reprise: { joursEcart: ['2026-12-11', '2026-12-13', '2026-12-15'] },
   premiersPas: { objectif: ARRETE, premiersPas: { objectif: 'arrete', range: false } },
   suivi: { objectif: JOUR_CHOISI },
   choixCompagnon: { vueCompagnon: { choixAProposer: true }, progression: outilTermine() },
@@ -80,9 +83,10 @@ const ALLUMER: Record<IdCarte, Partial<SourcesCarte>> = {
 };
 
 describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
-  it('huit cartes, dans l\'ordre : objectif, premiers pas, suivi, compagnon, annonce, point du jour, à lire, question', () => {
+  it('neuf cartes, dans l\'ordre : objectif, « j\'ai repris », premiers pas, suivi, compagnon, annonce, point du jour, à lire, question', () => {
     expect(ORDRE_CARTES).toEqual([
       'objectif',
+      'reprise',
       'premiersPas',
       'suivi',
       'choixCompagnon',
@@ -134,6 +138,7 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     const prepare = { ...JOUR_CHOISI };
     expect(ordreCartes({ objectif: prepare, jour: JOUR })).toEqual([
       'objectif',
+      'reprise',
       'suivi',
       'premiersPas',
       'choixCompagnon',
@@ -190,6 +195,26 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
   it('une question passée reste à poser (la plus anciennement passée) : seule une question répondue s\'éteint', () => {
     const passees = Object.fromEntries(ORDRE_QUESTIONS.map((item) => [item.id, '2026-12-01T10:00:00.000Z']));
     expect(carteDuMoment(rien({ valeurs: {}, questionsPassees: passees })).carte).toBe('question');
+  });
+});
+
+describe("« J'ai repris » sur l'accueil (P23/S11)", () => {
+  const TROIS = ['2026-12-11', '2026-12-13', '2026-12-15'];
+
+  it('due : devant les premiers pas et tout le reste ; une réponse récente la fait taire', () => {
+    const s = rien({ ...ALLUMER.premiersPas, ...ALLUMER.aLire, joursEcart: TROIS });
+    expect(carteDuMoment(s)).toEqual({ carte: 'reprise', ensuite: ['premiersPas', 'aLire'], revue: false });
+    expect(carteDuMoment({ ...s, objectif: noterSilence(ARRETE, 'reprise', '2026-12-09') }).carte).toBe('premiersPas');
+    expect(carteDuMoment({ ...s, joursEcart: TROIS.slice(1) }).carte).toBe('premiersPas');
+  });
+
+  it('les jours des cigarettes notées après l’arrêt : ni avant, ni le jour même, ni une saisie abîmée', () => {
+    const saisie = (dateHeure: unknown) => ({ id: 'x', dateHeure, contexte: '', ressenti: '' }) as CarnetEntry;
+    const carnet = ['2026-12-15T08:00', '2026-12-15T21:10', '2026-12-06T00:05', '2026-12-05T23:00', '2026-12-01T10:00', 'hier', 12, undefined].map(saisie);
+    expect(joursDEcart(carnet, ARRETE)).toEqual(['2026-12-15', '2026-12-15', '2026-12-06']);
+    expect(joursDEcart([null as unknown as CarnetEntry, ...carnet], ARRETE)).toHaveLength(3);
+    expect(joursDEcart({} as unknown as CarnetEntry[], ARRETE)).toEqual([]);
+    expect(joursDEcart(carnet, { ...ARRETE, objectif: 'diminue' })).toEqual([]);
   });
 });
 

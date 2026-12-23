@@ -17,7 +17,9 @@ import { RepereReflexion } from '../objectif/RepereAccueil';
 import RepereArrete from '../objectif/RepereArrete';
 import RepereDiminue from '../objectif/RepereDiminue';
 import ReperePrepare from '../objectif/ReperePrepare';
-import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE } from '../objectif/textes';
+import { dureeArretPrecedent } from '../objectif/regles';
+import Reprise from '../objectif/Reprise';
+import { CHANGER_D_OBJECTIF, CHOISIR_MON_OBJECTIF, ECRITURE_IMPOSSIBLE, monArretPrecedent } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
 import Bulle from '../ouverture/Bulle';
 import { LignePremiersPas } from '../ouverture/CartePremiersPas';
@@ -168,7 +170,8 @@ interface MonParcoursProps {
  * propos » sont derrière elle, écran `Reglages` —, le dessin des pierres sous le titre), trois
  * pierres reliées par un trait :
  *  1. « Mon objectif » — « Choisir mon objectif » tant qu'il n'y en a pas ; ensuite « Changer
- *     d'objectif » et le repère de l'objectif déclaré (P7/S9) ;
+ *     d'objectif » et le repère de l'objectif déclaré (P7/S9) ; pour « j'ai arrêté », le lien « J'ai
+ *     repris » (P23/S11) ; puis la durée de l'arrêt précédent, s'il y en a un, quel que soit l'objectif ;
  *  2. « Mon carnet » (P12/S9 — le carnet a son écran, comme la saisie) ;
  *  3. « Ce que j'ai fait » : seulement ce qui est fait — les envies traversées avec l'entrée vers
  *     « Mes victoires » (P7/S14) ; rien encore, la phrase d'attente et « J'ai tenu face à une envie,
@@ -199,7 +202,7 @@ export default function MonParcours({
   onOuvrirModule,
   pointsDeplies,
 }: MonParcoursProps) {
-  const { etat, jour, ecritureImpossible, modifier } = useObjectif();
+  const { etat, jour, ecritureImpossible, modifier, reprendre } = useObjectif();
   const { etat: gestes, contexte, modifier: modifierGestes } = useProgression();
   const { etat: memoire, vue } = useVueCompagnon();
   const [entrees, setEntrees] = useState(lireEntrees);
@@ -222,6 +225,7 @@ export default function MonParcours({
     }),
   );
   const prog = progression(gestes, contexte.journeesSansTabac);
+  const arretPrecedent = dureeArretPrecedent(etat);
   /** Niveau et compagnon après le premier point (P18, planche 4) ; un compagnon déjà choisi reste. */
   const montrerCompagnon = prog.points > 0 || memoire.choisi !== null;
 
@@ -264,6 +268,16 @@ export default function MonParcours({
               <ChevronRight size={16} aria-hidden="true" />
             </button>
           )}
+          {/* « J'ai repris » (P23/S11), pour « j'ai arrêté » ; monté quel que soit l'objectif : après un
+              changement de cap, la durée tenue se dit ici. */}
+          <Reprise
+            entree="main"
+            etat={etat}
+            jour={jour}
+            ecritureImpossible={ecritureImpossible}
+            modifier={modifier}
+            reprendre={reprendre}
+          />
           {/* Le repère de l'objectif (une seule branche montée). */}
           {etat.objectif === 'arrete' && (
             <RepereArrete
@@ -279,6 +293,7 @@ export default function MonParcours({
           {etat.objectif === 'prepare' && <ReperePrepare etat={etat} jour={jour} modifier={ecrire} />}
           {/* « Je n'y suis pas encore » (P18, planche 2) : le même repère qu'Aujourd'hui, sans date ni chiffre. */}
           {etat.objectif === 'reflexion' && <RepereReflexion onChangerReponse={() => onOuvrirMonObjectif()} />}
+          {arretPrecedent !== undefined && <p className={styles.arretPrecedent}>{monArretPrecedent(arretPrecedent)}</p>}
           {aEcrit && ecritureImpossible && (
             <p className={styles.ecritureImpossible} role="status">
               {ECRITURE_IMPOSSIBLE}

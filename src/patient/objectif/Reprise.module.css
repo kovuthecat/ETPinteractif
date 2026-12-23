@@ -1,0 +1,110 @@
+/* « J'ai repris » : même famille que les cartes de suivi (CartesSuivi.module.css), fond doux. */
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+  background: var(--color-nav-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.titre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.texte {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.question {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.champDate {
+  min-height: var(--target-min);
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 16px 'Work Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+.champDate:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 1px;
+}
+
+/* Les quatre choix : pleine largeur, de même taille et de même poids. */
+.choix {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.choix > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* La question dépliée se détache du choix suivant. */
+.suite {
+  width: 100%;
+  padding: var(--space-xs) 0 var(--space-sm);
+  box-sizing: border-box;
+}
+
+/* Le lien de Mon parcours : discret, sans la couleur de « Changer d'objectif ». */
+.lien {
+  align-self: flex-start;
+}
+
+/* La durée tenue, à la place des choix. Focus posé par le code : pas de contour. */
+.apres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-confort-soft);
+}
+
+.apres:focus {
+  outline: none;
+}
+
+.apresPhrase {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.apresRenvoi {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ecritureImpossible {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}

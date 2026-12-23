@@ -187,6 +187,14 @@
   color: var(--color-nav);
 }
 
+/* « Mon arrêt précédent : 12 jours » (P23/S11), sous le repère. */
+.arretPrecedent {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
 /* Écriture refusée par l'appareil après un geste sur un repère (P7/S9). */
 .ecritureImpossible {
   margin: 0;

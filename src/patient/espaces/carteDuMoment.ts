@@ -9,12 +9,13 @@
  * Fonctions pures : l'écran leur passe ce qu'il a lu. La carte et la suite se choisissent au montage,
  * une fois ; pendant la visite, la suite ne fait que se vider (`resteAFaire`).
  */
-import type { Proposition } from '../compagnon/regles';
+import { estEcartApresArret, jourDeSaisie, type Proposition } from '../compagnon/regles';
 import { compagnonAMontrer } from '../compagnon/Compagnon';
+import type { CarnetEntry } from '../lib/carnetSynthese';
 import type { VueCompagnon } from '../monCompagnon/regles';
 import { carteSuiviAMontrer } from '../objectif/CartesSuivi';
 import type { EtatObjectif, Jour } from '../objectif/objectif';
-import { carteObjectifDue } from '../objectif/regles';
+import { carteObjectifDue, repriseDue } from '../objectif/regles';
 import { carteSuiviDue } from '../objectif/textesCartesSuivi';
 import { carteAMontrer, type EtatPremiersPas } from '../ouverture/etat';
 import { pasFaitParUnGeste, prochainPas, type SourcesPasFaits } from '../ouverture/premiersPas';
@@ -26,9 +27,10 @@ import type { ContexteVictoires } from '../progression/victoires';
 import { questionAPoser } from '../questions/QuestionRepartie';
 import type { Valeurs } from '../tests/banque';
 
-/** Les huit cartes d'Aujourd'hui, dans l'ordre de la carte du moment (hors jour de l'arrêt : `ordreCartes`). */
+/** Les neuf cartes d'Aujourd'hui, dans l'ordre de la carte du moment (hors jour de l'arrêt : `ordreCartes`). */
 export type IdCarte =
   | 'objectif'
+  | 'reprise'
   | 'premiersPas'
   | 'suivi'
   | 'choixCompagnon'
@@ -39,6 +41,7 @@ export type IdCarte =
 
 export const ORDRE_CARTES: readonly IdCarte[] = [
   'objectif',
+  'reprise',
   'premiersPas',
   'suivi',
   'choixCompagnon',
@@ -52,6 +55,8 @@ export const ORDRE_CARTES: readonly IdCarte[] = [
 export interface SourcesCarte {
   objectif: EtatObjectif;
   jour: Jour;
+  /** Les jours des cigarettes notées après l'arrêt (`joursDEcart`), pour « J'ai repris ». */
+  joursEcart: readonly Jour[];
   premiersPas: EtatPremiersPas | null;
   /** Ce que l'appareil sait des pas faits (`lireSourcesPas`) : la carte montre le premier non fait. */
   sourcesPas: SourcesPasFaits;
@@ -67,6 +72,19 @@ export interface SourcesCarte {
   questionsPassees: Readonly<Record<string, string>>;
   /** Une question a déjà été répondue ou passée aujourd'hui (`questionFaiteLe`) : pas de seconde. */
   questionFaite: boolean;
+}
+
+/**
+ * Les jours où une cigarette a été notée après l'arrêt (`estEcartApresArret`), un par saisie ; vide hors
+ * de « j'ai arrêté ». Une saisie retouchée à la main, sans date lisible, est ignorée.
+ */
+export function joursDEcart(entrees: readonly CarnetEntry[], objectif: Pick<EtatObjectif, 'objectif' | 'dateArret'>): Jour[] {
+  if (!Array.isArray(entrees)) return [];
+  return (entrees as readonly CarnetEntry[]).flatMap((saisie) => {
+    if (typeof saisie?.dateHeure !== 'string' || !estEcartApresArret(saisie, objectif.objectif, objectif.dateArret)) return [];
+    const jour = jourDeSaisie(saisie);
+    return jour === undefined ? [] : [jour];
+  });
 }
 
 export interface CarteDuMoment {
@@ -128,6 +146,8 @@ export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
   switch (id) {
     case 'objectif':
       return due;
+    case 'reprise':
+      return repriseDue(s.objectif, s.joursEcart, s.jour);
     case 'premiersPas':
       if (plusTardAujourdhui(s.objectif, s.jour)) return prochainPas('reflexion', s.sourcesPas) !== null;
       return (

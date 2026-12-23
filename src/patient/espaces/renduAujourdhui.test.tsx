@@ -20,8 +20,22 @@ import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
 import { QUESTION_HUMEUR, HUMEURS } from '../pointDuJour/etatPointDuJour';
 import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
-import { CHOISIR_MON_OBJECTIF, PHRASE_PLUS_TARD, PLUS_TARD, REPERE_REFLEXION } from '../objectif/textes';
-import { J_ARRETE_AUJOURD_HUI, JOUR_CHOISI } from '../objectif/textesCartesSuivi';
+import {
+  C_EST_NOTE,
+  CHANGER_D_OBJECTIF,
+  CHOISIR_MON_OBJECTIF,
+  J_AI_REPRIS,
+  JE_CHOISIS_UNE_NOUVELLE_DATE,
+  JE_CONTINUE_MON_ARRET,
+  JE_NE_SAIS_PAS_ENCORE,
+  PHRASE_PLUS_TARD,
+  PHRASE_REPRISE_A_LA_MAIN,
+  PHRASE_REPRISE_PROPOSEE,
+  PLUS_TARD,
+  RENVOI_DIMINUE,
+  REPERE_REFLEXION,
+} from '../objectif/textes';
+import { J_ARRETE_AUJOURD_HUI, JE_DIMINUE_POUR_L_INSTANT, JOUR_CHOISI, PAS_MAINTENANT } from '../objectif/textesCartesSuivi';
 import { J_AI_TERMINE, NOTER_CETTE_CIGARETTE } from '../envie/textes';
 import { CLE_PREMIERS_PAS, lireSourcesPas } from '../ouverture/etat';
 import { LignePremiersPas } from '../ouverture/CartePremiersPas';
@@ -117,9 +131,18 @@ function outilTermine() {
   };
 }
 
+/** Des cigarettes notées trois jours différents, le premier huit jours après l'arrêt de `ARRETE`. */
+const TROIS_JOURS = ['2026-12-15T08:00', '2026-12-14T21:00', '2026-12-14T09:00', '2026-12-13T20:00'].map((dateHeure, i) => ({
+  id: `c${i}`,
+  dateHeure,
+  contexte: '',
+  ressenti: '',
+}));
+
 /** Pour chaque rang : le stockage qui le met en tête (sur la base de rang 7), et ce que sa carte affiche. */
 const RANGS: Record<IdCarte, { preparer: () => void; affiche: string }> = {
   objectif: { preparer: () => poser(CLE_OBJECTIF, objectif()), affiche: 'Où en êtes-vous ?' },
+  reprise: { preparer: () => poser(CLE_CARNET, TROIS_JOURS), affiche: PHRASE_REPRISE_PROPOSEE },
   premiersPas: {
     preparer: () => {
       poser(CLE_OBJECTIF, ARRETE);
@@ -301,6 +324,11 @@ function monter(element: ReactElement, fenetre: Record<string, unknown> = {}) {
     },
     /** Valide le formulaire de l'écran (« Ajouter »). */
     envoyer: () => act(() => props(corps.tous().find((n) => n.nodeName === 'FORM')!).onSubmit!({ preventDefault() {} })),
+    /** Écrit dans le premier champ de ce type (« date », « text »). */
+    remplir(type: string, valeur: string) {
+      const champ = corps.tous().find((n) => n.nodeName === 'INPUT' && (props(n).type as unknown) === type)!;
+      act(() => props(champ).onChange!({ target: { value: valeur } }));
+    },
     cocher: (rang: number) => act(() => props(cases()[rang]).onChange!({})),
     cochees: () => cases().map((n) => props(n).checked as unknown as boolean),
     /** Le texte de l'élément qui a le focus ; `null` : aucun. */
@@ -733,6 +761,187 @@ describe('Après une cigarette notée : le message et le plan de secours, en hau
     a.toucher(OUVRIR_PLAN_DE_SECOURS);
     expect(window.history.state).toMatchObject({ outil: 'outil-faux-pas' });
     // La mémoire de session du carnet est oubliée, comme après un effacement.
+    act(() => effacerDonneesPatient());
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// « J'ai repris » (P23/S11) : les deux entrées, de la question à ce qui se garde
+// ---------------------------------------------------------------------------------------
+
+describe("« J'ai repris » : proposé sur l'accueil, ou à la main dans Mon parcours (P23/S11)", () => {
+  const garde = (): EtatObjectif => JSON.parse(stockage.get(CLE_OBJECTIF)!);
+
+  /** Chaque entrée : l'écran où se posent les quatre choix, la fin et la durée qu'elle retient. */
+  const ENTREES = [
+    {
+      entree: "la carte de l'accueil",
+      ouvrir() {
+        baseRang7();
+        RANGS.reprise.preparer();
+        return app();
+      },
+      fin: '2026-12-13',
+      jours: 8,
+    },
+    {
+      entree: 'le lien de Mon parcours',
+      ouvrir() {
+        baseRang7();
+        const a = app();
+        a.toucher('Parcours');
+        a.toucher(J_AI_REPRIS);
+        a.remplir('date', '2026-12-11');
+        return a;
+      },
+      fin: '2026-12-11',
+      jours: 6,
+    },
+  ];
+
+  describe.each(ENTREES)('par $entree', ({ ouvrir, fin, jours }) => {
+    const TENU = `Vous avez tenu ${jours} jours. Ce chemin reste à vous.`;
+    const LIGNE = `Mon arrêt précédent : ${jours} jours`;
+
+    it.each([JE_CONTINUE_MON_ARRET, PAS_MAINTENANT])('« %s » : la question part, rien d\'autre ne change', (choix) => {
+      const a = ouvrir();
+      a.toucher(choix);
+      expect(garde()).toEqual({ ...ARRETE, silences: { reprise: JOUR } });
+      expect(a.boutons(JE_CHOISIS_UNE_NOUVELLE_DATE)).toBe(0);
+      expect(a.dit()).not.toContain('Vous avez tenu');
+      expect(a.focus()).not.toBeNull();
+      a.toucher('Accueil');
+      expect(a.dit()).not.toContain(PHRASE_REPRISE_PROPOSEE);
+    });
+
+    it('« Je choisis une nouvelle date », avec une date : la durée dite et gardée, le nouvel objectif', () => {
+      const a = ouvrir();
+      a.toucher(JE_CHOISIS_UNE_NOUVELLE_DATE);
+      // À la main, « Depuis quand ? » est le premier champ de date : on valide par « Je ne sais pas encore ».
+      a.toucher(JE_NE_SAIS_PAS_ENCORE);
+      expect(garde()).toMatchObject({ objectif: 'prepare', arretPrecedent: { debut: '2026-12-05', fin } });
+      expect(garde()).not.toHaveProperty('datePrevue');
+      expect(JSON.parse(stockage.get(CLE_PREMIERS_PAS)!)).toMatchObject({ objectif: 'prepare', range: false });
+      expect(a.focus()).toContain(TENU);
+      expect(a.boutons(JE_CONTINUE_MON_ARRET)).toBe(0);
+      a.toucher('Accueil');
+      expect(a.dit()).not.toContain(JOUR_CHOISI);
+      a.toucher('Parcours');
+      expect(a.dit()).toContain(LIGNE);
+      expect(a.dit()).not.toContain(TENU);
+      expect(a.boutons(J_AI_REPRIS)).toBe(0);
+    });
+
+    it('« Je diminue pour l\'instant » : la question du chiffre, puis la durée dite et gardée', () => {
+      const a = ouvrir();
+      a.toucher(JE_DIMINUE_POUR_L_INSTANT);
+      a.remplir('text', '6');
+      a.envoyer();
+      expect(garde()).toMatchObject({ objectif: 'diminue', arretPrecedent: { debut: '2026-12-05', fin }, depart: { valeur: 6, date: JOUR } });
+      expect(a.focus()).toContain(TENU);
+      // Le renvoi vers un professionnel, une seule fois à l'écran.
+      expect(a.dit().split(RENVOI_DIMINUE)).toHaveLength(2);
+      a.toucher('Accueil');
+      a.toucher('Parcours');
+      expect(a.dit()).toContain(LIGNE);
+    });
+
+    it.each([JE_CHOISIS_UNE_NOUVELLE_DATE, JE_DIMINUE_POUR_L_INSTANT])('« %s » puis abandon : toujours « arrêté », pas d\'arrêt précédent', (choix) => {
+      const a = ouvrir();
+      const avant = stockage.get(CLE_OBJECTIF);
+      a.toucher(choix);
+      a.toucher('Comprendre');
+      a.toucher('Parcours');
+      expect(stockage.get(CLE_OBJECTIF)).toBe(avant);
+      expect(a.dit()).not.toContain('Mon arrêt précédent');
+      expect(a.boutons(J_AI_REPRIS)).toBe(1);
+      // La question n'a pas eu de réponse : elle n'est pas perdue.
+      a.toucher('Accueil');
+      expect(a.dit().includes(PHRASE_REPRISE_PROPOSEE)).toBe(stockage.has(CLE_CARNET));
+    });
+  });
+
+  it("une nouvelle date donnée sur l'accueil remplace l'ancienne", () => {
+    baseRang7();
+    RANGS.reprise.preparer();
+    poser(CLE_OBJECTIF, { ...ARRETE, datePrevue: '2026-12-05' });
+    const a = app();
+    a.toucher(JE_CHOISIS_UNE_NOUVELLE_DATE);
+    a.remplir('date', '2027-01-05');
+    a.envoyer();
+    expect(garde()).toMatchObject({ objectif: 'prepare', datePrevue: '2027-01-05', arretPrecedent: { debut: '2026-12-05', fin: '2026-12-13' } });
+    expect(a.dit()).toContain('Mon arrêt : le 5 janvier 2027');
+  });
+
+  it("la troisième cigarette notée : l'accusé en haut, la question dessous, une seule question à la fois", () => {
+    baseRang7();
+    poser(CLE_CARNET, TROIS_JOURS.slice(1));
+    const a = app();
+    expect(a.dit()).not.toContain(PHRASE_REPRISE_PROPOSEE);
+    a.noter();
+    expect(a.accuses()).toHaveLength(1);
+    expect(a.dit().indexOf(ECART_ACCUSE)).toBeLessThan(a.dit().indexOf(PHRASE_REPRISE_PROPOSEE));
+    expect(a.corps.querySelectorAll('[data-carte]')).toHaveLength(1);
+  });
+
+  it('« Pas maintenant » sur l\'accueil : le focus va à la carte suivante', () => {
+    baseRang7();
+    RANGS.reprise.preparer();
+    const v = visite();
+    v.toucher(PAS_MAINTENANT);
+    expect((Noeud.actif as Noeud | null)?.hasAttribute('data-suite')).toBe(true);
+  });
+
+  it('à la main : un jour au singulier ; le jour même de l\'arrêt, ni phrase ni ligne, l\'objectif change', () => {
+    for (const [depuis, attendu] of [['2026-12-06', '1 jour'], ['2026-12-05', null]] as const) {
+      baseRang7();
+      const a = app();
+      a.toucher('Parcours');
+      a.toucher(J_AI_REPRIS);
+      expect(a.dit()).toContain(PHRASE_REPRISE_A_LA_MAIN);
+      a.remplir('date', depuis);
+      a.toucher(JE_CHOISIS_UNE_NOUVELLE_DATE);
+      a.toucher(JE_NE_SAIS_PAS_ENCORE);
+      expect(garde().objectif).toBe('prepare');
+      if (attendu !== null) {
+        expect(a.focus()).toBe(`Vous avez tenu ${attendu}. Ce chemin reste à vous.`);
+        expect(a.dit()).toMatch(/Mon arrêt précédent : 1 jour /);
+      } else {
+        expect(a.focus()).toBe(C_EST_NOTE);
+        expect(a.dit()).not.toMatch(/Vous avez tenu|Mon arrêt précédent/);
+        expect(garde()).not.toHaveProperty('arretPrecedent');
+      }
+      a.quitter();
+    }
+  });
+
+  it("à la main, une date hors de l'arrêt : les deux changements de cap attendent une date, les deux autres non", () => {
+    baseRang7();
+    const a = app();
+    a.toucher('Parcours');
+    a.toucher(J_AI_REPRIS);
+    a.toucher(JE_DIMINUE_POUR_L_INSTANT);
+    expect(a.corps.tous().some((n) => n.nodeName === 'FORM' && n.textContent.includes('combien de cigarettes'))).toBe(true);
+    for (const hors of ['2026-12-04', '2026-12-16', '']) {
+      a.remplir('date', hors);
+      expect(a.corps.tous().some((n) => n.nodeName === 'FORM' && n.textContent.includes('combien de cigarettes'))).toBe(false);
+    }
+    a.toucher(JE_CONTINUE_MON_ARRET);
+    expect(garde()).toEqual({ ...ARRETE, silences: { reprise: JOUR } });
+    expect(a.focus()).toBe(J_AI_REPRIS);
+  });
+
+  it('écriture refusée : la réponse vaut pour la session, et c\'est dit', () => {
+    baseRang7();
+    RANGS.reprise.preparer();
+    const a = app();
+    localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    a.toucher(JE_CHOISIS_UNE_NOUVELLE_DATE);
+    a.toucher(JE_NE_SAIS_PAS_ENCORE);
+    expect(a.focus()).toContain("n'a pas pu être enregistrée");
+    a.toucher('Parcours');
+    expect(a.dit()).toContain('Mon arrêt précédent : 8 jours');
+    expect(a.boutons(CHANGER_D_OBJECTIF)).toBe(1);
     act(() => effacerDonneesPatient());
   });
 });

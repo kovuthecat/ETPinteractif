@@ -6,7 +6,8 @@
  * - `docs/patient/L3-tenir.md` §A (la carte), §B point 4 (renvoi pour « je diminue »), §C, §E
  *   (phrases de passage) ;
  * - `docs/patient/L3-tenir-ajouts.md`, réponse G1 n° 8 (renvoi pour « je prépare » et « j'ai
- *   arrêté », qui remplace celui de §A point 7) et §N (libellés du repère d'accueil).
+ *   arrêté », qui remplace celui de §A point 7) et §N (libellés du repère d'accueil) ;
+ * - `docs/patient/textes-p23.md`, points 7 à 9 (« J'ai repris »), relus par Thibault.
  *
  * Une phrase que le doc marque **[proposition]** et que la G1 n'a pas tranchée mot pour mot porte
  * `// à revalider (Thibault)`. Les écrans n'écrivent aucune phrase en dur : ils lisent ce fichier.
@@ -330,6 +331,31 @@ export const ENREGISTRER_MES_CHIFFRES = 'Enregistrer mes chiffres';
 export const MODIFIER_MES_CHIFFRES = 'Modifier mes chiffres';
 // à revalider (Thibault)
 export const DONNER_MES_CHIFFRES = 'Donner mes chiffres';
+
+// ---------------------------------------------------------------------------------------
+// « J'ai repris » (P23/S11) : `docs/patient/textes-p23.md`, points 7 à 9, mot pour mot. Le titre de la
+// carte est `TITRE_CARTE`, la question à la main `QUESTION_DATE_ARRET` ; « Je diminue pour l'instant » et
+// « Pas maintenant » sont déjà dans `textesCartesSuivi.ts`.
+// ---------------------------------------------------------------------------------------
+
+/** Sur l'accueil : l'app dit ce qui a été noté, elle n'en conclut rien. */
+export const PHRASE_REPRISE_PROPOSEE =
+  'Vous avez noté des cigarettes plusieurs jours cette semaine. Ça arrive souvent, et ce que vous avez appris reste.';
+export const JE_CONTINUE_MON_ARRET = 'Je continue mon arrêt';
+export const JE_CHOISIS_UNE_NOUVELLE_DATE = 'Je choisis une nouvelle date';
+/** Le lien de Mon parcours : ce sont les mots de la personne. */
+export const J_AI_REPRIS = "J'ai repris";
+export const PHRASE_REPRISE_A_LA_MAIN = 'Reprendre arrive souvent, et ce que vous avez appris reste.';
+
+/** « Vous avez tenu 12 jours. Ce chemin reste à vous. » — jamais pour 0 jour. */
+export function vousAvezTenu(jours: number): string {
+  return `Vous avez tenu ${dureeArretNombre(jours)}. Ce chemin reste à vous.`;
+}
+
+/** « Mon arrêt précédent : 12 jours » — jamais pour 0 jour. */
+export function monArretPrecedent(jours: number): string {
+  return `Mon arrêt précédent : ${dureeArretNombre(jours)}`;
+}
 
 // ---------------------------------------------------------------------------------------
 // Mon parcours, « je diminue » (P7/S9/T2) : L3 §B points 1, 3, 4 ; maquette des états, planche 2-A

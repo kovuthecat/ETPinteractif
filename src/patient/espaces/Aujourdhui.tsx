@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronRight, Plus } from 'lucide-react';
+import { lireEntrees } from '../carnet/entreesCarnet';
 import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
 import { premierJour } from '../jourJ/etatJourJ';
@@ -15,7 +16,8 @@ import ChoixObjectif from '../objectif/ChoixObjectif';
 import { noterRevueMontree, type Jour, type Objectif } from '../objectif/objectif';
 import { RepereReflexion } from '../objectif/RepereAccueil';
 import stylesRepere from '../objectif/ChoixObjectif.module.css';
-import { carteObjectifDue } from '../objectif/regles';
+import { carteObjectifDue, finDeReprise } from '../objectif/regles';
+import Reprise from '../objectif/Reprise';
 import { SEMAINE_NOTEE } from '../objectif/textesCartesSuivi';
 import {
   CHOISIR_MON_OBJECTIF,
@@ -40,7 +42,7 @@ import { useProgression } from '../progression/useProgression';
 import QuestionRepartie, { questionFaiteLe } from '../questions/QuestionRepartie';
 import { lireEtat as lireReponses, valeursDe } from '../tests/reponses';
 import CheminDePierres from './CheminDePierres';
-import { aMontrer, carteDuMoment, plusTardAujourdhui, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { aMontrer, carteDuMoment, joursDEcart, plusTardAujourdhui, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 import styles from './Aujourdhui.module.css';
 
 interface AujourdhuiProps {
@@ -137,7 +139,7 @@ function ReperePlusTard({ onChoisir }: { onChoisir: () => void }) {
  * (chemin de pierres, date du jour, nom de l'app) · au retour de « Noter une cigarette », son accusé
  * (P23/S10) · **en tête**, le repère de l'objectif choisi (le
  * compte à rebours de « Je prépare un arrêt ») · le jour de l'arrêt, « Mon premier jour » (P23/S9) ·
- * **une** carte, celle du moment (`carteDuMoment` : la première des huit qui a quelque chose à montrer —
+ * **une** carte, celle du moment (`carteDuMoment` : la première des neuf qui a quelque chose à montrer —
  * « Mon prochain pas » au premier jour, le jour choisi pour arrêter quand il arrive) · la ligne
  * « Noter une cigarette » · sous « Ensuite », **une** carte dépliée, la première chose
  * encore à faire, et « Voir le reste » qui déplie les suivantes (P22/S7, planche 3 de
@@ -145,7 +147,8 @@ function ReperePlusTard({ onChoisir }: { onChoisir: () => void }) {
  *
  * La carte est choisie au montage et ne change pas pendant la visite : répondre au point du jour ou
  * choisir un détail dans l'annonce laisse son accusé lisible à sa place. Elle se recalcule à la
- * visite suivante. Exceptions : « Où en êtes-vous ? » répondue, la phrase de renvoi prend sa place ;
+ * visite suivante. Exceptions : « J'ai repris » (P23/S11) part dès la réponse, la durée tenue se dit à sa
+ * place après un changement de cap ; « Où en êtes-vous ? » répondue, la phrase de renvoi prend sa place ;
  * remise à « Plus tard », les pas de « je n'y suis pas encore » la prennent (P23/S9), sans rien écrire.
  * La suite, elle, se vide pendant la visite (`resteAFaire`) : une chose faite part aussitôt, la suivante
  * prend sa place et reçoit le focus.
@@ -166,7 +169,7 @@ export default function Aujourdhui({
   accuse,
   depuisPresentation,
 }: AujourdhuiProps) {
-  const { etat, jour, ecritureImpossible, modifier, choisir, passerCarte } = useObjectif();
+  const { etat, jour, ecritureImpossible, modifier, choisir, reprendre, passerCarte } = useObjectif();
   /** La réponse donnée pendant cette visite : sa phrase de renvoi se dit une fois, à la place de la carte. */
   const [reponse, setReponse] = useState<{ objectif: Objectif; de: Objectif | null } | null>(() =>
     depuisPresentation !== undefined && depuisPresentation !== 'plus-tard' ? depuisPresentation : null,
@@ -196,9 +199,12 @@ export default function Aujourdhui({
   const [pointDuJour, setPointDuJour] = useState(() => ({ etat: lirePointDuJour(), ecritureImpossible: false }));
   const [question, setQuestion] = useState(() => ({ etat: lireReponses(), accuse: '' }));
   const [propositions] = useState(() => lirePropositions(etat.objectif, etat.dateArret, onOuvrirDossier !== undefined));
+  /** Le carnet ne change pas pendant la visite : noter une cigarette quitte l'écran. */
+  const [joursEcart] = useState(() => joursDEcart(lireEntrees(), etat));
   const sources: SourcesCarte = {
     objectif: etat,
     jour,
+    joursEcart,
     premiersPas,
     sourcesPas,
     vueCompagnon: vue,
@@ -243,6 +249,15 @@ export default function Aujourdhui({
     if (cible.getBoundingClientRect().top < 0) (cible === cartes[0] ? suite : cible).scrollIntoView({ block: 'start' });
     // `reste` est un tableau neuf à chaque rendu : `cleReste` le résume dans les dépendances.
   }, [cleReste, pointDuJour]);
+
+  /** « Je continue mon arrêt » ou « Pas maintenant » : la carte est partie, le focus va à la suivante. */
+  const [reprisePassee, setReprisePassee] = useState(false);
+  const momentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!reprisePassee) return;
+    const suivante = suiteRef.current?.querySelector<HTMLElement>('[data-suite]') ?? momentRef.current;
+    suivante?.focus({ preventScroll: true });
+  }, [reprisePassee]);
 
   /** L'accusé de la dernière chose faite dans la suite ; `null` : passée, ou rien à en dire. */
   const accuseSuite = (): string | null => {
@@ -315,6 +330,19 @@ export default function Aujourdhui({
           />
         ) : (
           plusTard && aMontrer('premiersPas', sources) && <CartePremiersPas objectif="reflexion" {...pourLesPas} />
+        );
+      case 'reprise':
+        return (
+          <Reprise
+            entree="due"
+            etat={etat}
+            jour={jour}
+            fin={finDeReprise(joursEcart, jour)}
+            ecritureImpossible={ecritureImpossible}
+            modifier={modifier}
+            reprendre={reprendre}
+            onPassee={() => setReprisePassee(true)}
+          />
         );
       case 'premiersPas':
         if (plusTard) return <CartePremiersPas objectif="reflexion" {...pourLesPas} />;
@@ -433,7 +461,7 @@ export default function Aujourdhui({
       )}
       {/* La carte du moment, et ce qui se dit à sa place : la phrase de « Plus tard » (sortie de la
           présentation), la phrase après une réponse sur l'objectif. Vide : pas de marge fantôme. */}
-      <div className={styles.moment} data-carte={moment.carte ?? undefined}>
+      <div ref={momentRef} tabIndex={-1} className={styles.moment} data-carte={moment.carte ?? undefined}>
         {plusTardDit && !due && etat.objectif === null && (
           <p className={styles.phrase} role="status">
             {PHRASE_PLUS_TARD}
