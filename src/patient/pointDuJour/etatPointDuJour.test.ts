@@ -75,10 +75,11 @@ describe('textes', () => {
     expect(HUMEURS[HUMEUR_TRES_MAL]).toBe('Très mal');
   });
 
-  it('le message devant « Très mal » : l’humeur d’après la décision du 2026-12-22, la suite du §O point 3', () => {
+  it('le message devant « Très mal » : décision du 2026-12-23, point 5, sans accuser le seul manque', () => {
     expect(MESSAGE_TRES_MAL).toBe(
-      "Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.",
+      "Vous n'allez pas bien, et cela compte. Quand on arrête de fumer, l'humeur peut baisser un temps, mais ce n'est pas forcément la seule cause. Parlez-en à un médecin, sans attendre que ça dure.",
     );
+    expect(MESSAGE_TRES_MAL).not.toMatch(/manque/i);
   });
 
   it('le point du jour rendu sur « Très mal » : la phrase neuve, puis le 3114 en lien d’appel', () => {

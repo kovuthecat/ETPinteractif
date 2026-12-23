@@ -42,11 +42,12 @@ export const PASSER = "Pas aujourd'hui";
 export const VALIDER = 'Valider';
 
 /**
- * Conduite devant « Très mal » : le même texte à chaque fois, sans évaluation de la personne. Les deux
- * premières phrases : décision du 2026-12-22, « Textes » 16 (à la place de la phrase du §O point 3).
+ * Conduite devant « Très mal » : le même texte à chaque fois, sans évaluation de la personne, et sans
+ * mettre l'humeur sur le compte du seul manque. Décision du 2026-12-23, point 5 (à la place du texte 16
+ * du 2026-12-22).
  */
 export const MESSAGE_TRES_MAL =
-  "Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.";
+  "Vous n'allez pas bien, et cela compte. Quand on arrête de fumer, l'humeur peut baisser un temps, mais ce n'est pas forcément la seule cause. Parlez-en à un médecin, sans attendre que ça dure.";
 
 export interface NumeroAide {
   /** Ce qui s'affiche. */

@@ -11,8 +11,10 @@
  * notices (découpe hors AMM), assumé. Ne pas le « corriger » ici.
  *
  * Chaque bloc de texte est marqué `// à revalider (Thibault)` : relecture à l'écran en fin
- * de vague 3 du plan P4. Les phrases du 2026-12-22 (« trop de nicotine », découpe) sont validées :
- * `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 12 et 13.
+ * de vague 3 du plan P4. Sont validés : la phrase « trop de nicotine » du 2026-12-22
+ * (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 13) ; la découpe, le 3114, les
+ * médicaments et les mots de tous les jours des listes de signes, du 2026-12-23
+ * (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, points 2, 4, 6 et 11).
  */
 
 export type SectionId =
@@ -47,11 +49,12 @@ export interface SectionProtocole {
 // ---------------------------------------------------------------------------
 
 /**
- * Signes de sous-dosage, repris mot pour mot de la HAS (recommandation d'octobre 2014, p. 22,
- * grade B) — `docs/evidence-tabac/2026-12-09-sources-francaises-L2-has-sft.md`, question 2.
+ * Signes de sous-dosage : la liste de la HAS (recommandation d'octobre 2014, p. 22, grade B) —
+ * `docs/evidence-tabac/2026-12-09-sources-francaises-L2-has-sft.md`, question 2 —, dans son ordre et sans
+ * rien retirer, un terme dit en mots de tous les jours : « fébrilité » → « nervosité, agitation ».
  * L'insomnie figure aussi dans la liste de surdosage.
  */
-// à revalider (Thibault)
+// « nervosité, agitation » : validé (Thibault, 2026-12-23) ; le reste, à revalider
 export const SIGNES_MANQUE = {
   titre: "Signes d'un manque de nicotine",
   items: [
@@ -63,22 +66,25 @@ export const SIGNES_MANQUE = {
     'anxiété',
     'difficultés de concentration',
     'augmentation de l’appétit',
-    'fébrilité',
+    'nervosité, agitation',
     'persistance des pulsions à fumer, voire prise persistante de cigarettes',
   ],
 };
 
-/** Signes de surdosage, repris mot pour mot de la HAS (même passage, p. 22). */
-// à revalider (Thibault)
+/**
+ * Signes de surdosage : la liste de la HAS (même passage, p. 22), deux termes dits en mots de tous les
+ * jours : « céphalées » → « maux de tête », « lipothymies » → « impression de malaise, tête qui tourne ».
+ */
+// ces deux termes : validés (Thibault, 2026-12-23) ; le reste, à revalider
 export const SIGNES_EXCES = {
   titre: "Signes d'un excès de nicotine",
   items: [
     'palpitations',
-    'céphalées',
+    'maux de tête',
     'bouche « pâteuse »',
     'diarrhée',
     'nausées',
-    'lipothymies',
+    'impression de malaise, tête qui tourne',
     'insomnie',
   ],
 };
@@ -117,9 +123,10 @@ export const SITUATIONS_RENVOI = [
 /**
  * Médicaments dont l'effet change à l'arrêt du tabac (liste tirée des RCP, §I ; sans la warfarine,
  * absente de tous les RCP lus). Ce sont les composés de la fumée, pas la nicotine, qui en sont la
- * cause : les substituts n'empêchent pas le changement.
+ * cause : les substituts n'empêchent pas le changement. Méthadone et ropinirole : RCP et notices
+ * (`docs/evidence-tabac/2026-12-09-sources-francaises-L2-rcp.md`), revérifiés en novembre 2026.
  */
-// à revalider (Thibault)
+// méthadone, ropinirole et la consigne : validés (Thibault, 2026-12-23) ; le reste, à revalider
 export const MEDICAMENTS_A_SIGNALER = {
   introduction:
     'Arrêter de fumer change la façon dont le corps élimine certains médicaments, avec ou sans substituts.',
@@ -128,14 +135,23 @@ export const MEDICAMENTS_A_SIGNALER = {
     { nom: 'clozapine', usage: 'schizophrénie' },
     { nom: 'olanzapine', usage: 'schizophrénie ou troubles de l’humeur' },
     { nom: 'insuline', usage: 'diabète' },
+    { nom: 'méthadone', usage: 'traitement de substitution aux opiacés' },
+    { nom: 'ropinirole', usage: 'maladie de Parkinson' },
   ],
   consigne:
-    'Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l’arrêt, ou si vous fumez nettement moins.',
+    'Prévenez votre médecin ou votre pharmacien avant d’arrêter, ou si vous fumez nettement moins. Ne modifiez rien vous-même. Cette liste n’est pas complète : dites-lui tout ce que vous prenez, surtout un traitement psychiatrique.',
 };
 
-/** Signes qui font consulter (§E ; enfant : notices et RCP, §I). */
-// à revalider (Thibault)
+/**
+ * Signes qui font consulter (§E ; enfant : notices et RCP, §I). Les idées suicidaires ont leur propre
+ * phrase, en tête de l'encadré d'urgence : elles ne se rangent jamais sous « voyez rapidement ».
+ */
+// `suicide` : validé (Thibault, 2026-12-23) ; le reste, à revalider
 export const SIGNES_URGENCE = {
+  suicide: {
+    texte:
+      'Idées suicidaires : appelez le 3114, gratuit, jour et nuit. En danger immédiat : le 15 ou le 112.',
+  },
   urgence: {
     titre: 'Appelez le 15 ou le 112',
     items: [
@@ -152,7 +168,7 @@ export const SIGNES_URGENCE = {
       'palpitations',
       'nausées, vomissements, vertiges',
       'éruption étendue',
-      'humeur très basse ou idées suicidaires',
+      'humeur très basse',
     ],
   },
   enfant: {
@@ -191,10 +207,15 @@ export const IDEES_FAUSSES = [
   },
 ];
 
-/** La découpe du patch : l'écran « ajuster » la montre entre les règles et le patch à manipuler. */
-// validé (Thibault, 2026-12-22)
+/**
+ * La découpe du patch : l'écran « ajuster » la montre entre les règles et le patch à manipuler.
+ * Source : argumentaire de la HAS, octobre 2014, p. 267, **accord d'experts** (« Il est possible de
+ * fractionner les doses de patchs […] couper les patchs en deux ou plus »), absent du texte des
+ * recommandations : ne jamais écrire que la HAS le recommande.
+ */
+// validé (Thibault, 2026-12-23)
 export const PHRASE_DECOUPE =
-  'La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.';
+  'Les notices ne prévoient pas de couper les patchs. Des experts réunis par la HAS l’admettent pour ajuster la dose (2014). Certains patchs ne se coupent pas : demandez à votre pharmacien.';
 
 // ---------------------------------------------------------------------------
 // Les six sections, dans l'ordre. Identifiants figés : S2 et S3 s'y réfèrent.
@@ -336,6 +357,7 @@ export const SECTIONS_PROTOCOLE: SectionProtocole[] = [
         items: MEDICAMENTS_A_SIGNALER.liste.map((m) => `${m.nom} (${m.usage})`),
       },
       { type: 'paragraphe', texte: MEDICAMENTS_A_SIGNALER.consigne },
+      { type: 'paragraphe', texte: SIGNES_URGENCE.suicide.texte },
       { type: 'liste', titre: SIGNES_URGENCE.urgence.titre, items: SIGNES_URGENCE.urgence.items },
       {
         type: 'liste',

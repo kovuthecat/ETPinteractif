@@ -523,6 +523,10 @@ Critère servi : **revenir** (un geste d'une seconde) — sans preuve d'effet su
 **3. L'humeur la plus basse (« Très mal »)** — conduite fixe, la même à chaque fois, sans évaluation :
 - Message : « Arrêter ou diminuer peut rendre l'humeur plus fragile pendant un temps. Si vous vous
   sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin. »
+  **Remplacé le 2026-12-23** par : « Vous n'allez pas bien, et cela compte. Quand on arrête de fumer, l'humeur
+  peut baisser un temps, mais ce n'est pas forcément la seule cause. Parlez-en à un médecin, sans attendre que
+  ça dure. » (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 5 ; les numéros
+  qui suivent ne changent pas).
 - Dessous, toujours visible : « Si vous avez des idées de mort : appelez le 3114, gratuit, jour et
   nuit. En cas de danger immédiat : le 15 ou le 112. » Les numéros s'appellent d'un appui.
 - Une ligne de plus : « Pour parler de votre tabac : Tabac Info Service, 39 89. »
@@ -940,7 +944,7 @@ remplace la recommandation du doc quand elle diffère.
     (option a).
 13. **Masquer points et niveaux** : un réglage, affichés par défaut (option a).
 14. **Médicaments et diminution** : ajouter « ou si vous fumez nettement moins » à la consigne, pour
-    tous (option b).
+    tous (option b). Consigne réécrite le 2026-12-23, ces mots gardés : `L2-agir.md` §E.
 15. **Historique du point du jour** : seule la réponse du jour est gardée (option a). Conséquence sur
     le choix de maquette (planche 5, variante A) : la ligne repliée sur Aujourd'hui est gardée ; la
     « liste des réponses dans Mon parcours » ne se code pas, faute d'historique.

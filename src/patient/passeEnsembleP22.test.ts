@@ -13,6 +13,7 @@ import TitrationPatch from '../components/TitrationPatch';
 import { DOSSIERS } from '../content/tabac/dossiers';
 import { SECTIONS_PROTOCOLE, type SectionId } from '../content/tabac/modulation';
 import { OUTILS } from '../content/tabac/outils';
+import { FORMES_DATA } from '../content/tabac/substituts';
 import { FICHES } from './compagnon/fiches';
 import { QuestionSuite } from './objectif/ChoixObjectif';
 import { OBJECTIF_VIDE } from './objectif/objectif';
@@ -160,6 +161,7 @@ function tousLesEcrans(): Array<[string, string]> {
       `liste ${liste}`,
       { espace: 'comprendre', liste },
     ]),
+    ...Object.keys(FORMES_DATA).map((f): [string, Omit<Nav, 'idx'>] => [`forme ${f}`, { espace: 'comprendre', forme: f }]),
     ...DOSSIERS.map((d): [string, Omit<Nav, 'idx'>] => [`fin ${d.id}`, { espace: 'comprendre', dossier: d.id, phase: 'fin', ecran: 0 }]),
     ...FICHES.map((f): [string, Omit<Nav, 'idx'>] => [`fiche ${f.id}`, { espace: 'comprendre', fiche: f.id }]),
     ['Outils', { espace: 'outils' }],
@@ -336,9 +338,9 @@ describe('P22 — « Textes » de la décision, mot pour mot dans le rendu', () 
     expect(affiche()).toBe(phrase);
   });
 
-  it('12 · la découpe du patch', () => {
+  it('12 · la découpe du patch (texte remplacé : décision du 2026-12-23, point 2)', () => {
     expect(lu(protocole('ajuster'))).toContain(
-      "La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.",
+      "Les notices ne prévoient pas de couper les patchs. Des experts réunis par la HAS l'admettent pour ajuster la dose (2014). Certains patchs ne se coupent pas : demandez à votre pharmacien.",
     );
   });
 
@@ -348,6 +350,20 @@ describe('P22 — « Textes » de la décision, mot pour mot dans le rendu', () 
       "En avoir trop est rare. Les signes sont désagréables et passent en revenant à l'étape précédente. Les signes qui demandent un avis rapide sont dans « Les limites ».",
     );
     expect(observer).not.toMatch(/sans danger/i);
+  });
+
+  it('les mots de soignant ne sont plus lus nulle part (décision du 2026-12-23, point 11)', () => {
+    prepare();
+    const ecrans = tousLesEcrans();
+    expect(ecrans.filter(([nom]) => nom.startsWith('forme '))).toHaveLength(6);
+    for (const [nom, texte] of ecrans) {
+      expect(texte, nom).not.toMatch(/lipothymie|céphalée|fébrilité|cf\. titration/i);
+      if (nom !== 'protocole limites') expect(texte, nom).not.toMatch(/idées suicidaires/i);
+    }
+    const observer = lu(protocole('observer'));
+    for (const mots of ['nervosité, agitation', 'maux de tête', 'impression de malaise, tête qui tourne']) {
+      expect(observer).toContain(mots);
+    }
   });
 
   it('14 · les médicaments sur ordonnance : dits, sans nom de molécule ni de marque', () => {
@@ -368,12 +384,13 @@ describe('P22 — « Textes » de la décision, mot pour mot dans le rendu', () 
     );
   });
 
-  it("16 et 17 · « Très mal » : l'humeur reformulée, la suite et le 3114 restent", () => {
+  it("16 et 17 · « Très mal » : le message (remplacé : décision du 2026-12-23, point 5), et le 3114 reste", () => {
     poser('etp.patient.pointDuJour', { jour: AUJOURD_HUI, humeur: 0, confiance: null, passe: false });
     const aide = lu(renderToStaticMarkup(createElement(PointDuJour, {})));
     expect(aide).toContain(
-      "Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal",
+      "Vous n'allez pas bien, et cela compte. Quand on arrête de fumer, l'humeur peut baisser un temps, mais ce n'est pas forcément la seule cause. Parlez-en à un médecin, sans attendre que ça dure.",
     );
+    expect(aide).not.toContain('signe de manque');
     expect(aide).toContain('3114');
   });
 

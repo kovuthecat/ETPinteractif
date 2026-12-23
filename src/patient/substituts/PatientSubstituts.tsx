@@ -25,20 +25,25 @@ export const TITRE_POUR_VOUS = 'Pour vous';
 
 /**
  * Le texte partagé avec la consultation renvoie à la titration (« , cf. titration) ») : côté patient,
- * ce renvoi devient un lien vers l'écran « Ajuster mon patch ». Le texte lu reste le même.
+ * ce renvoi devient un lien vers l'écran « Ajuster mon patch », et le dit par son nom (P23/S1).
  */
-const RENVOI_TITRATION = /^(.*?,\s*)(cf\. titration)(\).*)$/s;
+const RENVOI_TITRATION = /^(.*?,\s*)cf\. titration(\)\.?)(.*)$/s;
+const RENVOI_AJUSTER = 'voir « Ajuster mon patch »';
 
 function ItemAvecRenvoi({ texte, onOuvrirAjuster }: { texte: string; onOuvrirAjuster: () => void }): ReactNode {
   const trouve = RENVOI_TITRATION.exec(texte);
   if (!trouve) return texte;
-  const [, avant, lien, apres] = trouve;
+  const [, avant, fermeture, apres] = trouve;
   return (
     <>
       {avant}
-      <button type="button" className={styles.lien} onClick={onOuvrirAjuster}>
-        {lien}
-      </button>
+      {/* Le lien ne se coupe pas : la parenthèse le suit, plutôt que d'ouvrir seule la ligne d'après. */}
+      <span style={{ whiteSpace: 'nowrap' }}>
+        <button type="button" className={styles.lien} onClick={onOuvrirAjuster}>
+          {RENVOI_AJUSTER}
+        </button>
+        {fermeture}
+      </span>
       {apres}
     </>
   );
@@ -233,16 +238,14 @@ export default function PatientSubstituts({
       <div className={styles.screen}>
         <Retour onBack={onBack} />
         <h1 className={styles.titre}>Les six formes</h1>
-        {/* à revalider (Thibault) : phrase de cadrage auto-portante (patient seul, pas de soignant présent) */}
         {/* Pleine envie : la forme rapide d'abord, avant de chercher laquelle revoir (P18/S6). */}
         {enEnvie && (
           <p className={styles.formeRapide} data-substituts="forme-rapide">
             {LIGNE_FORME_RAPIDE}
           </p>
         )}
-        <p className={styles.intro}>
-          Choisissez le substitut qu'on a vu ensemble pour revoir comment l'utiliser.
-        </p>
+        {/* validé (Thibault, 2026-12-23) */}
+        <p className={styles.intro}>Choisissez la forme que vous utilisez.</p>
         <div className={styles.grid}>
           {FORME_IDS.map((forme) => (
             <button key={forme} type="button" className={styles.card} onClick={() => onOpenForme(forme)}>

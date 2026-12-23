@@ -70,7 +70,7 @@ describe('modulation : listes de signes (HAS 2014, p. 22)', () => {
     expect(SIGNES_EXCES.titre).toBe("Signes d'un excès de nicotine");
   });
 
-  it('listes reprises mot pour mot de la HAS', () => {
+  it('listes de la HAS, dans leur ordre ; trois termes en mots de tous les jours (décision du 2026-12-23, point 11)', () => {
     expect(SIGNES_MANQUE.items).toEqual([
       'troubles de l’humeur',
       'insomnie',
@@ -80,16 +80,16 @@ describe('modulation : listes de signes (HAS 2014, p. 22)', () => {
       'anxiété',
       'difficultés de concentration',
       'augmentation de l’appétit',
-      'fébrilité',
+      'nervosité, agitation',
       'persistance des pulsions à fumer, voire prise persistante de cigarettes',
     ]);
     expect(SIGNES_EXCES.items).toEqual([
       'palpitations',
-      'céphalées',
+      'maux de tête',
       'bouche « pâteuse »',
       'diarrhée',
       'nausées',
-      'lipothymies',
+      'impression de malaise, tête qui tourne',
       'insomnie',
     ]);
   });
@@ -112,7 +112,7 @@ describe('modulation : listes de signes (HAS 2014, p. 22)', () => {
   });
 });
 
-describe('modulation : textes validés le 2026-12-22 (décision de l’audit, « Textes » 12 et 13)', () => {
+describe('modulation : textes validés le 2026-12-22 (« Textes » 13) et le 2026-12-23 (points 2 et 4)', () => {
   const section = (id: string) => SECTIONS_PROTOCOLE.find((s) => s.id === id)!;
 
   it('« observer » : avoir trop de nicotine est rare, sans dire « sans danger »', () => {
@@ -133,12 +133,26 @@ describe('modulation : textes validés le 2026-12-22 (décision de l’audit, «
 
   it('« ajuster » : la découpe, juste après les règles qui parlent de quarts', () => {
     expect(PHRASE_DECOUPE).toBe(
-      'La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.',
+      'Les notices ne prévoient pas de couper les patchs. Des experts réunis par la HAS l’admettent pour ajuster la dose (2014). Certains patchs ne se coupent pas : demandez à votre pharmacien.',
     );
     const { corps } = section('ajuster');
     expect(corps[0].type).toBe('liste');
     expect(corps[1]).toEqual({ type: 'paragraphe', texte: PHRASE_DECOUPE });
     expect(controlerTexte(PHRASE_DECOUPE)).toEqual([]);
+    // Un accord d'experts, pas une recommandation.
+    expect(aplatirTextes(TOUT_EXPORTE).join(' ')).not.toMatch(/HAS (?:le |la |les )?recommand/i);
+  });
+
+  it('« Les limites » : les idées suicidaires mènent au 3114, juste avant « Appelez le 15 ou le 112 »', () => {
+    const attendu = 'Idées suicidaires : appelez le 3114, gratuit, jour et nuit. En danger immédiat : le 15 ou le 112.';
+    const { corps } = section('limites');
+    const rang = corps.findIndex((b) => b.type === 'paragraphe' && b.texte === attendu);
+    expect(rang).toBeGreaterThan(-1);
+    expect(corps[rang + 1]).toMatchObject({ type: 'liste', titre: SIGNES_URGENCE.urgence.titre });
+    expect(controlerTexte(attendu)).toEqual([]);
+    // Nulle part ailleurs, et surtout pas sous « Voyez rapidement ».
+    expect(aplatirTextes(corps.filter((_, i) => i !== rang)).join(' ')).not.toMatch(/suicid/i);
+    expect(SIGNES_URGENCE.rapidement.items).toContain('humeur très basse');
   });
 });
 
@@ -149,7 +163,12 @@ describe('modulation : autres exports', () => {
       'clozapine',
       'olanzapine',
       'insuline',
+      'méthadone',
+      'ropinirole',
     ]);
+    const limites = aplatirTextes(SECTIONS_PROTOCOLE.find((s) => s.id === 'limites'));
+    expect(limites).toContain('méthadone (traitement de substitution aux opiacés)');
+    expect(limites).toContain('ropinirole (maladie de Parkinson)');
   });
 
   it('l’accroche des idées fausses annonce le bon nombre', () => {
@@ -243,9 +262,9 @@ describe('modulation : interdits sur tous les textes exportés', () => {
     }
   });
 
-  it('consigne des médicaments : vaut aussi pour qui fume nettement moins (L3-tenir-ajouts.md, G1 n° 14)', () => {
+  it('consigne des médicaments : avant d’arrêter, et aussi pour qui fume nettement moins (décision du 2026-12-23, point 6)', () => {
     const consigne =
-      'Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l’arrêt, ou si vous fumez nettement moins.';
+      'Prévenez votre médecin ou votre pharmacien avant d’arrêter, ou si vous fumez nettement moins. Ne modifiez rien vous-même. Cette liste n’est pas complète : dites-lui tout ce que vous prenez, surtout un traitement psychiatrique.';
     expect(MEDICAMENTS_A_SIGNALER.consigne).toBe(consigne);
     expect(controlerTexte(consigne)).toEqual([]);
   });

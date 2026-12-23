@@ -9,6 +9,7 @@ import {
   type SectionId,
 } from '../../content/tabac/modulation';
 import { IllustrationPatient, ILLUSTRATION_SECTION } from '../illustrations';
+import { NUMEROS_AIDE, type NumeroAide } from '../pointDuJour/etatPointDuJour';
 import {
   PHRASE_DESSIN,
   PHRASE_DOUTE,
@@ -117,14 +118,60 @@ function CorpsIdeesFausses({ corps }: { corps: Bloc[] }) {
   );
 }
 
-/** « Les limites » : les signes d'urgence en évidence, le reste en texte courant. */
-function CorpsLimites({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
+/** Les numéros vérifiés de l'app, par ce qui s'en lit dans un texte. */
+const NUMEROS: ReadonlyMap<string, NumeroAide> = new Map(
+  Object.values(NUMEROS_AIDE)
+    .filter((n) => n.verifie)
+    .map((n) => [n.affichage, n]),
+);
+const MOTIF_NUMERO = new RegExp(`\\b(${[...NUMEROS.keys()].join('|')})\\b`);
+
+/** Même allure que les numéros du point du jour (`.numero`), en clair comme en sombre. */
+const STYLE_NUMERO = {
+  display: 'inline-block',
+  padding: '4px 2px',
+  fontWeight: 700,
+  color: 'var(--color-nav)',
+  textDecoration: 'underline',
+  textUnderlineOffset: 3,
+} as const;
+
+/** Un texte dont les numéros d'aide s'appellent d'un appui, comme sur le point du jour. */
+function TexteAvecNumeros({ texte }: { texte: string }) {
   return (
     <>
-      {corps.map((bloc, idx) =>
+      {texte.split(MOTIF_NUMERO).map((morceau, idx) => {
+        const numero = NUMEROS.get(morceau);
+        if (!numero) return morceau;
+        return (
+          <a key={idx} href={numero.tel} style={STYLE_NUMERO}>
+            {morceau}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+/**
+ * « Les limites » : l'encadré d'urgence en évidence, le reste en texte courant. La phrase du 3114 ouvre
+ * l'encadré, à part des signes physiques qui font appeler le 15.
+ */
+function CorpsLimites({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
+  const suicide = corps.find((b) => b.type === 'paragraphe' && b.texte === SIGNES_URGENCE.suicide.texte);
+  return (
+    <>
+      {corps.filter((bloc) => bloc !== suicide).map((bloc, idx) =>
         bloc.type === 'liste' && bloc.titre === SIGNES_URGENCE.urgence.titre ? (
           <section key={idx} className={`${styles.urgence} alert`} role="alert">
-            <h2 className={styles.listeTitre}>{bloc.titre}</h2>
+            {suicide?.type === 'paragraphe' && (
+              <p className={styles.paragraphe}>
+                <TexteAvecNumeros texte={suicide.texte} />
+              </p>
+            )}
+            <h2 className={styles.listeTitre}>
+              <TexteAvecNumeros texte={bloc.titre} />
+            </h2>
             <ul className={styles.puces}>
               {bloc.items.map((item, i) => (
                 <li key={i}>{item}</li>

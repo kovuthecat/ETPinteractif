@@ -147,6 +147,10 @@ Toute validation de la capacité d'une personne seule à distinguer manque et ex
 > signes sont désagréables et passent en revenant à l'étape précédente. Les signes qui demandent un avis
 > rapide sont dans « Les limites ». » Décision :
 > `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 13.
+>
+> **Mots de tous les jours validés le 2026-12-23** dans les deux listes de signes, à la place de ceux de la
+> HAS : fébrilité → « nervosité, agitation » ; céphalées → « maux de tête » ; lipothymies → « impression de
+> malaise, tête qui tourne ». Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 11.
 
 ## C. Protocole d'exploration — « ajuster »
 
@@ -216,10 +220,12 @@ découpe est le seul point du lot que les sources contredisent franchement.
 > **Décision de Thibault (2026-12-09, soir) : forme 2**, par quart ou demi-patch, avec retrait ou
 > diminution au coucher en cas de mauvaise tolérance nocturne (§H). Ma recommandation n'est pas suivie.
 
-> **Texte validé par Thibault le 2026-12-22** (écran « Ajuster mon patch », entre les règles et le
-> patch) : « La plupart des patchs se découpent, mais certains font exception : demandez à votre
-> pharmacien. » La découpe reste hors AMM, assumée (§H n° 1). Décision :
-> `docs/decisions/2026-12-22-app-patient-corrections-audit.md`, « Textes » 12.
+> **Texte validé par Thibault le 2026-12-23** (écran « Ajuster mon patch », entre les règles et le
+> patch ; remplace celui du 2026-12-22) : « Les notices ne prévoient pas de couper les patchs. Des experts
+> réunis par la HAS l'admettent pour ajuster la dose (2014). Certains patchs ne se coupent pas : demandez à
+> votre pharmacien. » Source : argumentaire HAS, octobre 2014, p. 267, accord d'experts, absent du texte des
+> recommandations : ne jamais écrire « la HAS le recommande ». La découpe reste hors AMM, assumée (§H n° 1).
+> Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 2.
 
 ### Chiffres non affichables
 
@@ -296,12 +302,23 @@ prenez un traitement pour la schizophrénie ou un trouble de l'humeur, pour l'as
 ou de l'insuline, prévenez votre médecin ou pharmacien dans les jours qui suivent l'arrêt. Ne modifiez
 rien vous-même. »
 
+> **Texte validé par Thibault le 2026-12-23** (« Les limites ») : « Prévenez votre médecin ou votre pharmacien
+> avant d'arrêter, ou si vous fumez nettement moins. Ne modifiez rien vous-même. Cette liste n'est pas
+> complète : dites-lui tout ce que vous prenez, surtout un traitement psychiatrique. » S'ajoutent à la liste la
+> **méthadone** (traitement de substitution aux opiacés) et le **ropinirole** (maladie de Parkinson), relevés
+> dans les RCP et les notices. Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 6.
+
 ### Signes qui font consulter
 
 - **15 ou 112** : douleur dans la poitrine, malaise, essoufflement brutal, gonflement du visage ou
   gêne à respirer, convulsion. Patch ou gomme avalé par un enfant ou un animal : centre antipoison ou 15.
 - **Médecin ou pharmacien, rapidement** : palpitations ; nausées, vomissements, vertiges ; éruption
   étendue ; humeur très basse ou idées suicidaires (Q2 §10 [19-20][30]).
+
+> **Texte validé par Thibault le 2026-12-23** : les idées suicidaires sortent de cette seconde liste, où seule
+> « humeur très basse » reste. En tête de l'encadré d'urgence : « Idées suicidaires : appelez le 3114, gratuit,
+> jour et nuit. En danger immédiat : le 15 ou le 112. » Décision :
+> `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 4.
 
 ### Vapoteuse
 
@@ -520,10 +537,10 @@ orales, effets indésirables) ; logigrammes du MDCG non lus (images).
 
 | # | Point | Ma proposition |
 | --- | --- | --- |
-| 4 | Signes (§B, §I) | **Révisé** : listes de la HAS, mot pour mot, avec l'insomnie des deux côtés ; jamais un signe isolé comme preuve |
+| 4 | Signes (§B, §I) | **Révisé** : listes de la HAS (trois termes en mots de tous les jours depuis le 2026-12-23, §B), avec l'insomnie des deux côtés ; jamais un signe isolé comme preuve |
 | 6 | Commencer le patch avant l'arrêt (§D, §I) | **Omis** : absent de la HAS, prévu par un seul RCP |
 | 7 | Vapoteuse (§E, §I) | Encart du module 3 inchangé : cohérent avec la HAS 2014 et le HCSP 2021 |
-| 8 | Médicaments dont l'effet change (§E, §I) | Message repris, liste tirée des RCP (sans la warfarine) ; proposé ensuite pour le livret |
+| 8 | Médicaments dont l'effet change (§E, §I) | Message repris (consigne et liste révisées le 2026-12-23, §E), liste tirée des RCP (sans la warfarine) ; proposé ensuite pour le livret |
 | 9 | Phrase d'honnêteté (§F) | Reprise dans « à propos » |
 | 10 | Formulations des §D, §E, §F | À relire une à une, corrigées par le §I |
 | 11 | Café et boissons acides (§A, §I) | **Retiré** : introuvable dans les textes français ; seulement « ne pas boire ni manger pendant la prise » |

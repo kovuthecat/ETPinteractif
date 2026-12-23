@@ -134,7 +134,7 @@ describe('Protocole — une section par écran', () => {
     expect(rendu).not.toMatch(/role="alert"/);
   });
 
-  it('limites : les signes d\'urgence seuls sont dans le bloc d\'alerte', () => {
+  it('limites : la phrase du 3114 puis les signes d\'urgence, seuls dans le bloc d\'alerte', () => {
     const rendu = html('limites');
     const alertes = rendu.match(/<section[^>]*role="alert"[^>]*>.*?<\/section>/gs) ?? [];
     expect(alertes).toHaveLength(1);
@@ -142,16 +142,37 @@ describe('Protocole — une section par écran', () => {
     expect(alerte).toContain(SIGNES_URGENCE.urgence.titre);
     for (const item of SIGNES_URGENCE.urgence.items) expect(alerte).toContain(item);
     expect(alerte).not.toContain(SIGNES_URGENCE.rapidement.titre);
+    const phrase = compact('Idées suicidaires : appelez le 3114, gratuit, jour et nuit. En danger immédiat : le 15 ou le 112.');
+    expect(compact(alerte).startsWith(phrase + compact(SIGNES_URGENCE.urgence.titre))).toBe(true);
+    // Dite une seule fois sur l'écran, et ses numéros s'appellent d'un appui.
+    expect(compact(texte(rendu)).split(phrase)).toHaveLength(2);
+    expect(rendu.match(/suicid/gi)).toHaveLength(1);
+    const ouverture = alertes[0]!.slice(0, alertes[0]!.indexOf('<h2'));
+    expect([...ouverture.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([
+      ['tel:3114', '3114'],
+      ['tel:15', '15'],
+      ['tel:112', '112'],
+    ]);
   });
 
-  it('ajuster : les règles, puis le patch manipulable, sans aucun chiffre à l\'écran', () => {
+  it('limites : les médicaments et leur consigne, mot pour mot', () => {
+    const visible = texte(html('limites')).replace(/’/g, "'");
+    expect(visible).toContain('méthadone (traitement de substitution aux opiacés)');
+    expect(visible).toContain('ropinirole (maladie de Parkinson)');
+    expect(visible).toContain(
+      "Prévenez votre médecin ou votre pharmacien avant d'arrêter, ou si vous fumez nettement moins. Ne modifiez rien vous-même. Cette liste n'est pas complète : dites-lui tout ce que vous prenez, surtout un traitement psychiatrique.",
+    );
+  });
+
+  it('ajuster : les règles, puis le patch manipulable, sans autre chiffre que l\'année de la source', () => {
     const rendu = html('ajuster');
     const visible = texte(rendu);
     expect(visible).toContain('Ajuster mon patch');
     expect(visible).toContain('− ½ − ¼ + ¼ + ½');
     expect(visible).toContain('En cas de doute, voyez votre soignant.');
     expect(visible).toContain('hors de portée des enfants');
-    expect(visible).not.toMatch(/\d/);
+    expect(PHRASE_DECOUPE.match(/\d+/g)).toEqual(['2014']);
+    expect(visible.replace(PHRASE_DECOUPE, '')).not.toMatch(/\d/);
     // l'ordre : règles, puis découpe (une seule fois), puis patch, puis précaution enfants
     expect(visible.split(PHRASE_DECOUPE)).toHaveLength(2);
     expect(visible.indexOf('Après un changement')).toBeLessThan(visible.indexOf(PHRASE_DECOUPE));
@@ -364,7 +385,9 @@ describe('Protocole — les six sections illustrées (R5)', () => {
       expect(rendu, section.id).toMatch(
         new RegExp(`data-illustration="${id}"[^>]*><img[^>]* src="[^"]*/scenes/${id}\\.webp"[^>]* alt=""`),
       );
-      expect(rendu, section.id).not.toMatch(/<text|<image|href=/);
+      // Aucun lien, sauf les numéros d'appel de l'encadré d'urgence.
+      expect(rendu, section.id).not.toMatch(/<text|<image|href=(?!"tel:)/);
+      if (section.id !== 'limites') expect(rendu, section.id).not.toContain('href=');
       // un seul dessin par écran, juste après le titre et avant le texte de la section
       expect(rendu.match(/data-illustration=/g), section.id).toHaveLength(1);
       expect(rendu.indexOf('data-illustration='), section.id).toBeGreaterThan(rendu.indexOf('</h1>'));
@@ -392,7 +415,7 @@ describe('Protocole — les six sections illustrées (R5)', () => {
 });
 
 describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster »', () => {
-  it('devient un lien (bouton) dans la phrase, texte inchangé', () => {
+  it('devient un lien (bouton) dans la phrase, qui nomme l\'écran ouvert', () => {
     const rendu = renderToStaticMarkup(
       createElement(PatientSubstituts, {
         liste: null,
@@ -404,8 +427,9 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
         onOpenFiche: rien,
       }),
     );
-    expect(rendu).toMatch(/<button[^>]*>cf\. titration<\/button>\)/);
-    expect(compact(texte(rendu))).toContain(compact('dose de nuit plus faible, cf. titration).'));
+    expect(rendu).toMatch(/<button[^>]*>voir « Ajuster mon patch »<\/button>\)/);
+    expect(rendu).not.toContain('titration');
+    expect(compact(texte(rendu))).toContain(compact('dose de nuit plus faible, voir « Ajuster mon patch »).'));
   });
 
   it('les autres fiches n\'ont pas ce lien', () => {
@@ -420,7 +444,7 @@ describe('Fiche du patch — le renvoi « cf. titration » mène à « ajuster �
         onOpenFiche: rien,
       }),
     );
-    expect(rendu).not.toContain('titration');
+    expect(rendu).not.toMatch(/titration|Ajuster mon patch/);
   });
 });
 
@@ -454,6 +478,7 @@ describe('Sommaire de Comprendre', () => {
     const substituts = texte(rendre('substituts'));
     expect(substituts).toContain('Retour');
     expect(substituts).toContain('Patch (24 h / 16 h)');
+    expect(substituts).toContain('Choisissez la forme que vous utilisez.');
     const protocole = texte(rendre('protocole'));
     expect(protocole).toContain(SECTIONS_PROTOCOLE[0].titre);
     expect(protocole).toContain(SECTIONS_PROTOCOLE[0].accroche);
