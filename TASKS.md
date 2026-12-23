@@ -48,31 +48,8 @@ Modèles/efforts : `WORKFLOW.md` §2-3. `env: Desktop` si la tâche exige le nav
 ## Plan P22 — corrections de l'audit du 2026-12-22, textes cliniques et écrans (clos 2026-12-22 · `plans/P22/index.md`)
 - Clos 2026-12-22 (10/10 sessions, revues à 0 bloquant) · backlog → `docs/backlog-revues.md` (section P22) ; jugements au téléphone → `docs/patient/VALIDATION.md`, bloc P22
 
-## Plan P23 — app patient, corrections avant la présentation à la CPTS (ouvert 2026-12-23 · `plans/P23/index.md`)
-- S1/T1 — Le réglage du patch s'arrête à un patch de plus · → plans/P23/S1.md
-- S1/T2 — Textes de sécurité et mots de tous les jours · → plans/P23/S1.md
-- S1/T3 — « Les cinq formes », et la vapoteuse à part · → plans/P23/S1.md
-- S2/T1 — « Qui est derrière l'app » · → plans/P23/S2.md
-- S2/T2 — La page « Sources » donne le titre complet, la date et le site · → plans/P23/S2.md
-- S2/T3 — La complémentaire santé solidaire dans « Obtenir des substituts » · → plans/P23/S2.md
-- S3/T1 — Première phrase, « Ce numéro reste… », « Plus tard » contouré · → plans/P23/S3.md
-- S4/T1 — Dossiers : « Faire le quiz », et le conseil réservé aux substituts · → plans/P23/S4.md
-- S4/T2 — « Passer » dans Mes motivations mène à la suite · → plans/P23/S4.md
-- S4/T3 — Le questionnaire de dépendance compte les cigarettes roulées · → plans/P23/S4.md
-- S5/T1 — La forme rapide et mes plans en tête de l'exercice · → plans/P23/S5.md
-- S5/T2 — « Fermer » en fin d'exercice, « Bouger » au plus juste · → plans/P23/S5.md
-- S6/T1 — Deux pastilles, un texte libre, un moment de plus · → plans/P23/S6.md
-- S7/T1 — « 20 minutes » : « baissent » · → plans/P23/S7.md
-- S7/T2 — « En cours » pendant 72 heures · → plans/P23/S7.md
-- S8/T1 — Une page imprimable, à une adresse à part · → plans/P23/S8.md
-- S9/T1 — Le jour de l'arrêt passe devant, puis « Mon premier jour » · → plans/P23/S9.md
-- S9/T2 — « Plus tard » : un accueil qui ne demande rien · → plans/P23/S9.md
-- S9/T3 — Un premier pas se coche quand il est fait · → plans/P23/S9.md
-- S10/T1 — Un message visible, avec une suite à faire · → plans/P23/S10.md
-- S11/T1 — Les règles et ce qui se garde · → plans/P23/S11.md
-- S11/T2 — La carte de l'accueil et le lien de Mon parcours · → plans/P23/S11.md
-- S12/T1 — Passe d'ensemble · → plans/P23/S12.md
-- S12/T2 — Documents à jour, jugements listés · → plans/P23/S12.md
+## Plan P23 — app patient, corrections avant la présentation à la CPTS (clos 2026-12-23 · `plans/P23/index.md`)
+- Clos 2026-12-23 (12/12 sessions, revues à 0 bloquant) · backlog → `docs/backlog-revues.md` (section P23) ; à confirmer et à juger au téléphone → `docs/patient/VALIDATION.md`, bloc P23
 
 ## Backlog (Phases suivantes — non cadré)
 - Plans P8 à P10 (compagnon), P11 (« 4D », outils refaits, L4, suggestions) et P12 (retours de l'essai « premier lancement ») clos → `plans/P11/index.md`, `plans/P12/index.md` ; suite : lot L5 « diffuser » (non cadré)
