@@ -94,7 +94,7 @@ Chaque phrase est citée mot pour mot, avec son écran.
 - [ ] **« Questionnaire » remplace « test »** (« Mon profil » et les écrans des questionnaires) : « Questionnaire de Horn » · « Les questionnaires, en entier » · « Passer le questionnaire » · « Repasser le questionnaire » · « Votre profil se construit à partir de vos réponses, au fil des questions. Il est encore vide : vous pouvez aussi passer un questionnaire en entier, plus bas. » · « Le questionnaire n'a pas pu être enregistré. Vérifiez que chaque question a une réponse, puis réessayez. »
 - [ ] **Les sources** (fin de dossier et de fiche, puis « À propos » → « Sources ») : « D'après : » · « Sources » · « Les sources citées à la fin des dossiers et des fiches. »
 - [x] **Les cinq fiches neuves** (G1) : relues et validées par Thibault le 2026-12-22, devenues six (alcool et cannabis séparés). Texte validé : `docs/patient/fiches-a-relire-2026-12.md`. Codées le 2026-12-22.
-- [ ] **Les six fiches à l'écran** (« Comprendre » → « Situations courantes », en fin de liste) : un seul paragraphe de cinq ou six phrases, se lit-il bien ? Elles n'ont pas d'image, contrairement aux sept premières : gênant dans la liste ?
+- [ ] **Les six fiches à l'écran** (« Comprendre » → « Situations courantes », en fin de liste) : un seul paragraphe de cinq ou six phrases, se lit-il bien ? Leurs images sont validées sur planche (2026-12-23) : au téléphone, les vignettes se reconnaissent-elles dans la liste, et les patchs de plus en plus petits se lisent-ils bien « baisser peu à peu », pas « découper son patch » ?
 
 ### 2. Jugements au téléphone
 

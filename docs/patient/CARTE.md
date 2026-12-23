@@ -48,13 +48,13 @@ Plan P12 (ouverture, Mon parcours, favoris, illustrations) :
   `premiersPas.ts` (« Mon prochain pas », « Mes premiers pas »), `bulles.ts` + `Bulle.tsx` (les trois bulles). Textes :
   `docs/patient/premier-lancement.md` §A (ses passages sur six écrans sont d'avant P22).
 - `src/patient/favoris/` (étoile, « Mes favoris » ; clé `.favoris`) · `src/patient/illustrations/` (images
-  de sept fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
+  des treize fiches et des six sections du protocole, `public/patient/illustrations/scenes/`) · `src/patient/carnet/` : écrans « Noter une
   cigarette » et « Mon carnet de suivi », `entreesCarnet.ts` (repli en mémoire).
 Autorité : `docs/patient/L4-apprendre.md` (« Forme arrêtée » = ce que le code applique). Vigilance L4 :
 jamais de dose, de durée d'envie, de pronostic ni de « pourquoi » d'une suggestion ; le quiz ne retient rien.
 Plan P20 (illustrations validées le 2026-12-19 ; décision `docs/decisions/2026-12-19-app-patient-integration-illustrations.md`) :
-- `public/patient/illustrations/<famille>/<nom>.webp` : 94 images (`dossiers` 26, `outils` 18, `ouverture` 3,
-  `produits` 6, `scenes` 26, `substituts` 15), précachées hors ligne par `vite/pwaPatient.ts`, poids tenu par
+- `public/patient/illustrations/<famille>/<nom>.webp` : 106 images (`dossiers` 26, `outils` 18, `ouverture` 3,
+  `produits` 6, `scenes` 38, `substituts` 15), précachées hors ligne par `vite/pwaPatient.ts`, poids tenu par
   `vite/poidsIllustrations.test.ts`. `src/patient/images/` : `ImagePatient.tsx` (fondu, coupé sous « réduire les
   animations » ; rien si le fichier manque), `adresse.ts` (adresse et taille de chaque famille).
 - Branchements : `situations/PatientSituations.tsx` (outils, repli texte), `substituts/PatientSubstituts.tsx` (produits),

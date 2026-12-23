@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images des six fiches</title>
+<meta name="claude:search" content="Planche de jugement de six illustrations pour les fiches d'une application d'aide à l'arrêt du tabac : obtenir des substituts, durée, gestes, grossesse, alcool, cannabis. Chaque image est montrée avec sa vignette. Des boutons permettent d'adopter, retoucher ou refaire chacune, puis de copier ses choix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f9f3ea,#1d1814);--card:light-dark(#fff,#2a231e);--ink:light-dark(#2a1f19,#f3ebe1);
+  --muted:light-dark(#6b5a4e,#bfae9f);--line:light-dark(#e8dccd,#4a3e35);--nav:light-dark(#2f6b85,#8cc3db);
+  --shadow:0 2px 10px light-dark(rgba(80,50,20,.10),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,42px)}h2{font-size:22px}
+header p{max-width:65ch;margin:.7em 0 24px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+article,footer{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.grande{width:100%;height:auto;aspect-ratio:3/2;border-radius:12px;display:block}
+.ligne{display:flex;align-items:center;gap:12px}
+.ligne img{width:44px;height:44px;border-radius:8px;flex:none}
+p{margin:0}.note{font-size:14px;color:var(--muted)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;font-size:15px}
+.opt:has(input:checked){border-color:var(--nav);background:light-dark(#eaf2f6,#23343d)}
+.reco{font-size:13px;color:var(--nav);font-weight:600}
+textarea{width:100%;min-height:60px;font:16px/1.4 'Work Sans',system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+footer{margin-top:20px}
+button{align-self:start;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--nav);color:light-dark(#fff,#10202a);font:600 17px 'Work Sans',sans-serif;cursor:pointer}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Six images à valider pour les fiches</h1>
+    <p>Même personnage et même style que les images déjà dans l'app. La petite image à côté du titre est la vignette, à sa taille réelle dans la liste « Situations courantes ». Rien n'entre dans l'app avant votre accord.</p>
+  </header>
+  <div id="grid"></div>
+  <footer>
+    <label for="remarque-generale"><b>Remarque générale</b></label>
+    <textarea id="remarque-generale"></textarea>
+    <button type="button" id="copier">Copier mes choix</button>
+    <p class="note" id="etat" role="status">À coller ensuite dans la conversation.</p>
+    <pre id="sortie" hidden></pre>
+  </footer>
+</main>
+<script>
+{
+const FICHES = [
+  ['obtenir-substituts', 'Obtenir des substituts', "Au comptoir de la pharmacie, la boîte passe d'une main à l'autre ; l'ordonnance est posée devant."],
+  ['duree-substituts', 'Combien de temps garder les substituts', "Un calendrier de plusieurs mois, et des patchs de plus en plus petits : on baisse peu à peu."],
+  ['gestes-formes-orales', 'Gommes, pastilles, spray : les bons gestes', "Les trois produits, et la gomme gardée contre la joue. Les gestes de la pastille et du spray ne sont pas montrés : le texte les porte."],
+  ['grossesse', 'Enceinte ou allaitante : se faire aider', "Un échange bienveillant avec une sage-femme. L'allaitement n'est pas montré."],
+  ['alcool', 'Alcool et envie de fumer', "Un verre sans alcool à la main, et un refus calme de la cigarette tendue."],
+  ['cannabis', 'Cannabis et envie de fumer', "La cigarette et le joint, éteints, sont repoussés ensemble. Seconde version : la main était à l'envers."],
+];
+const VERDICTS = ['Adopter', 'Retoucher', 'Refaire'];
+document.getElementById('grid').innerHTML = FICHES.map(([id, titre, note]) => `
+  <article>
+    <img class="grande" src="img/${id}.webp" alt="${note}" width="768" height="512">
+    <div class="ligne"><img src="img/${id}-vignette.webp" alt=""><h2>${titre}</h2></div>
+    <p class="note">${note}</p>
+    <fieldset><legend>Votre choix</legend>${VERDICTS.map((v, i) => `<label class="opt"><input type="radio" name="v-${id}" id="v-${id}-${i}" value="${v}"${i ? '' : ' checked'}> ${v}${i ? '' : ' <span class="reco">recommandé</span>'}</label>`).join('')}</fieldset>
+    <label class="note" for="r-${id}">Quoi changer ?</label>
+    <textarea id="r-${id}"></textarea>
+  </article>`).join('');
+const val = (id) => document.getElementById(id).value.trim();
+document.getElementById('copier').addEventListener('click', async () => {
+  const g = val('remarque-generale');
+  const texte = ['Images des six fiches :', ...FICHES.map(([id, t]) => {
+    const r = val(`r-${id}`);
+    return `- ${t} : ${document.querySelector(`input[name="v-${id}"]:checked`).value}${r ? ` (${r})` : ''}`;
+  }), ...(g ? [`Remarque générale : ${g}`] : [])].join('\n');
+  const s = document.getElementById('sortie');
+  s.textContent = texte; s.hidden = false;
+  let ok = true;
+  try { await navigator.clipboard.writeText(texte); } catch { ok = false; }
+  document.getElementById('etat').textContent = ok ? 'Copié : collez-le dans la conversation.' : 'Copie refusée : sélectionnez le texte ci-dessous.';
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={};document.querySelectorAll('input,textarea').forEach(e=>{was[e.id]=v(e)});addEventListener('input',e=>{t[e.target.id]=1;if(e.target.name)document.getElementsByName(e.target.name).forEach(x=>t[x.id]=1);h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,v($(i))])}))},true);h?.ready(d=>{d._?.forEach(([i,b])=>{const e=$(i);if(!e)return;if(b===!!b)e.checked=b;else e.value=b;t[i]=1})})</script>
+</body>
+</html>

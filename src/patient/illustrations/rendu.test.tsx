@@ -161,35 +161,23 @@ describe('la liste « Situations courantes »', () => {
   });
 });
 
-/** Les six fiches du 2026-12-22, sans image : nommées ici pour qu'un ajout ou un oubli se voie. */
-const SANS_IMAGE = [
-  'fiche-obtenir-substituts',
-  'fiche-duree-substituts',
-  'fiche-gestes-formes-orales',
-  'fiche-grossesse',
-  'fiche-alcool',
-  'fiche-cannabis',
-];
-const ILLUSTREES = FICHES.filter((f) => !SANS_IMAGE.includes(f.id));
-
-describe('les sept fiches illustrées (R5)', () => {
-  it('chaque fiche, sauf les six sans image, porte un identifiant présent à la liste', () => {
-    expect(ILLUSTREES).toHaveLength(7);
-    expect(FICHES.filter((f) => f.illustration === undefined).map((f) => f.id)).toEqual(SANS_IMAGE);
-    for (const fiche of ILLUSTREES) {
+describe('les treize fiches illustrées (R5, puis 2026-12-23)', () => {
+  it('chaque fiche porte un identifiant présent à la liste', () => {
+    expect(FICHES).toHaveLength(13);
+    for (const fiche of FICHES) {
       expect(fiche.illustration, `${fiche.id} : sans illustration`).toBeDefined();
       expect(illustrationPatientConnue(fiche.illustration!), `${fiche.id} : ${fiche.illustration} absent de la liste`).toBe(true);
     }
   });
 
   it('une image par fiche, jamais la même pour deux fiches', () => {
-    const rendus = ILLUSTREES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
-    expect(new Set(rendus).size).toBe(ILLUSTREES.length);
+    const rendus = FICHES.map((f) => renderToStaticMarkup(createElement(IllustrationPatient, { id: f.illustration })));
+    expect(new Set(rendus).size).toBe(FICHES.length);
   });
 
   it('chaque écran de fiche montre son image, et chaque ligne de la liste sa vignette', () => {
     const liste = listeFiches();
-    for (const fiche of ILLUSTREES) {
+    for (const fiche of FICHES) {
       expect(ecranFiche(fiche.id), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
       expect(ligne(liste, fiche.titre), fiche.id).toContain(`data-illustration="${fiche.illustration}"`);
     }
@@ -201,9 +189,9 @@ describe('les sept fiches illustrées (R5)', () => {
 });
 
 describe('la liste des illustrations', () => {
-  it('treize identifiants, sans doublon', () => {
-    expect(IDS_ILLUSTRATIONS_PATIENT).toHaveLength(13);
-    expect(new Set(IDS_ILLUSTRATIONS_PATIENT).size).toBe(13);
+  it('dix-neuf identifiants, sans doublon', () => {
+    expect(IDS_ILLUSTRATIONS_PATIENT).toHaveLength(19);
+    expect(new Set(IDS_ILLUSTRATIONS_PATIENT).size).toBe(19);
   });
 
   it('chaque identifiant a ses deux fichiers sur le disque (écran et vignette)', () => {

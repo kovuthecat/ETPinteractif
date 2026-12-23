@@ -84,3 +84,14 @@ Analyse des schémas : `schemas-dossiers-analyse.md`.
 - Pose incohérente d'un personnage vu de dos (« Dans le temps ») : corriger le geste seul ne suffit
   pas, changer l'angle (trois-quarts face) rend l'objet tenu lisible.
 - Toutes les illustrations de l'app patient sont validées par Thibault le 2026-12-19.
+
+## Les six fiches du 2026-12-22 (2026-12-23)
+
+- Six scènes générées, validées par Thibault le 2026-12-23 sur la planche
+  https://claude.ai/artifact/VeHrECCQYE3UkfHVFKc6ZN (source `planche-fiches/`) : `obtenir-substituts`,
+  `duree-substituts`, `gestes-formes-orales`, `grossesse`, `alcool`, `cannabis`. Originaux : `images/app/scenes/`.
+- Méthode : une conversation ChatGPT par image, avec la référence du personnage et une scène adoptée
+  comme exemple de style. Aucune dérive du personnage ; cinq images bonnes du premier coup.
+- Reprise : `cannabis-essai1`, main gauche paume vers nous avec le pouce du mauvais côté (vu par Thibault).
+  Vérifier chaque main : droite ou gauche, paume ou dos, puis de quel côté tombe le pouce.
+- Ouvrir les onglets ChatGPT un par un : cinq d'un coup ont donné une erreur de chargement.

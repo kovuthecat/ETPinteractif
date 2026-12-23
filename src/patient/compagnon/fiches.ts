@@ -122,7 +122,7 @@ export const FICHES: readonly Fiche[] = [
   },
   // Les six fiches du 2026-12-22 : textes validés par Thibault (G1), repris mot pour mot de
   // `docs/patient/fiches-a-relire-2026-12.md`, « Texte validé, à coder » (la 3ᵉ phrase de « Obtenir des
-  // substituts » vient de la décision du 2026-12-23, point 15). Sans image à ce jour. Les numéros
+  // substituts » vient de la décision du 2026-12-23, point 15). Images validées le 2026-12-23. Les numéros
   // d'appel portent des espaces insécables (`\u00a0`) : ils ne se coupent pas en fin de ligne.
   {
     id: 'fiche-obtenir-substituts',
@@ -133,6 +133,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-substituts' },
       { type: 'section', id: 'limites' },
     ],
+    illustration: 'obtenir-substituts',
   },
   {
     id: 'fiche-duree-substituts',
@@ -140,6 +141,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Les substituts se gardent en général plusieurs mois, au moins trois. Les arrêter trop tôt expose à reprendre la cigarette. Il n'y a pas de durée limite : on les arrête quand on se sent prêt·e. Pour le spray, voyez avec votre soignant. Utiliser un substitut longtemps est bien moins dangereux que fumer. Pour les arrêter, il est conseillé de baisser peu à peu.",
     renvois: [{ type: 'section', id: 'dans-le-temps' }],
+    illustration: 'duree-substituts',
   },
   {
     id: 'fiche-gestes-formes-orales',
@@ -150,6 +152,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-substituts' },
       { type: 'section', id: 'associer' },
     ],
+    illustration: 'gestes-formes-orales',
   },
   {
     id: 'fiche-grossesse',
@@ -157,6 +160,7 @@ export const FICHES: readonly Fiche[] = [
     corps:
       "Arrêter de fumer réduit les risques pour la grossesse, et c'est utile à tout moment. Les substituts nicotiniques sont possibles pendant la grossesse : c'est moins nocif que de continuer à fumer. Le choix et le réglage se font avec une sage-femme ou un médecin. La vapoteuse est déconseillée pendant la grossesse, mais elle reste moins nocive que la cigarette. Pendant l'allaitement, les substituts sont possibles aussi : demandez conseil avant. Si c'est difficile, dites-le : les soignants sont là pour aider, pas pour juger.",
     renvois: [{ type: 'section', id: 'limites' }],
+    illustration: 'grossesse',
   },
   {
     id: 'fiche-alcool',
@@ -167,6 +171,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-refus' },
       { type: 'outil', id: 'outil-si-alors' },
     ],
+    illustration: 'alcool',
   },
   {
     id: 'fiche-cannabis',
@@ -177,6 +182,7 @@ export const FICHES: readonly Fiche[] = [
       { type: 'outil', id: 'outil-refus' },
       { type: 'outil', id: 'outil-si-alors' },
     ],
+    illustration: 'cannabis',
   },
 ];
 
