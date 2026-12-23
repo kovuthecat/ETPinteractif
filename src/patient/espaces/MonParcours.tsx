@@ -149,7 +149,7 @@ interface MonParcoursProps {
   onNoter?: () => void;
   /** « Voir mon carnet › » de l'entrée du carnet : ouvre l'écran du carnet ; absent : pas de lien. */
   onOuvrirCarnet?: () => void;
-  /** L'accusé d'une cigarette notée depuis cette racine, au retour (`AccuseNote`), sous l'entrée du carnet. */
+  /** L'accusé d'une cigarette notée depuis cette racine, au retour (`AccuseNote`), sous le bandeau. */
   accuse?: ReactNode;
   /** Un premier pas qui mène à un dossier de Comprendre (P12/S14). */
   onOuvrirDossier?: (dossierId: string) => void;
@@ -163,13 +163,13 @@ interface MonParcoursProps {
  * Espace Mon parcours, racine, en chemin de pierres (P16/S4), rangé en trois rubriques (P22/S8 ;
  * planche 7-A de `design/maquettes/audit-2026-12.html`).
  *
+ * Au retour de « Noter une cigarette », son accusé, sous le bandeau (P23/S10).
  * Sous le bandeau (le titre de l'espace, la roue des réglages — Mon profil, Mes données et « À
  * propos » sont derrière elle, écran `Reglages` —, le dessin des pierres sous le titre), trois
  * pierres reliées par un trait :
  *  1. « Mon objectif » — « Choisir mon objectif » tant qu'il n'y en a pas ; ensuite « Changer
  *     d'objectif » et le repère de l'objectif déclaré (P7/S9) ;
- *  2. « Mon carnet » (P12/S9 — le carnet a son écran, comme la saisie), avec l'accusé d'une cigarette
- *     notée d'ici ;
+ *  2. « Mon carnet » (P12/S9 — le carnet a son écran, comme la saisie) ;
  *  3. « Ce que j'ai fait » : seulement ce qui est fait — les envies traversées avec l'entrée vers
  *     « Mes victoires » (P7/S14) ; rien encore, la phrase d'attente et « J'ai tenu face à une envie,
  *     sans l'app › » (`CarteEnvies`).
@@ -244,6 +244,8 @@ export default function MonParcours({
           )
         }
       />
+      {/* Au retour de « Noter une cigarette » (P23/S10) : sous le bandeau, vu sans défiler. */}
+      {accuse}
       {/* La bulle de l'espace, à la première arrivée (P22/S10). */}
       <Bulle espace="parcours" />
       <ol className={styles.chemin}>
@@ -285,7 +287,6 @@ export default function MonParcours({
         </PierreDuChemin>
         <PierreDuChemin pierre="carnet" etat={etats.carnet} titre={MON_CARNET}>
           <CarteCarnet entrees={entrees} onNoter={onNoter} onOuvrirCarnet={onOuvrirCarnet} />
-          {accuse}
         </PierreDuChemin>
         <PierreDuChemin pierre="fait" etat={etats.fait} titre={CE_QUE_J_AI_FAIT}>
           {/* Les envies traversées et « Mes victoires › », ou la phrase d'attente : avec ou sans objectif. */}

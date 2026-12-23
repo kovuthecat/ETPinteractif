@@ -30,7 +30,7 @@ interface PatientCarnetProps {
   onBack: () => void;
   /** « + Noter une cigarette » : ouvre l'écran « Noter une cigarette » (empilé sur le carnet). */
   onNoter: () => void;
-  /** L'accusé d'une cigarette notée depuis le carnet, au retour (`AccuseNote`) ; absent : rien. */
+  /** L'accusé d'une cigarette notée depuis le carnet, au retour (`AccuseNote`), sous le titre ; absent : rien. */
   accuse?: ReactNode;
   /** Ouvre l'outil proposé pour le moment le plus fréquent (identifiant de l'outil) ; absent : pas de bouton. */
   onOuvrirOutil?: (id: string) => void;
@@ -142,6 +142,8 @@ export default function PatientCarnet({ onBack, onNoter, accuse, onOuvrirOutil }
       <h1 className={styles.titre} ref={titreRef} tabIndex={-1}>
         Mon carnet
       </h1>
+      {/* Au retour de l'écran « Noter » (P23/S10) : sous le titre, vu sans défiler. */}
+      {accuse}
       {/* à revalider (Thibault) : phrase de cadrage auto-portante */}
       <p className={styles.intro}>
         Notez chaque cigarette pour mieux repérer vos moments à risque, à votre rythme.
@@ -194,9 +196,6 @@ export default function PatientCarnet({ onBack, onNoter, accuse, onOuvrirOutil }
           )}
         </div>
       )}
-
-      {/* Au retour de l'écran « Noter » : « C'est noté », ou la phrase après un écart quand elle est due. */}
-      {accuse}
 
       <button type="button" className={`btn btn--primary ${styles.noter}`} onClick={onNoter}>
         <Plus size={16} aria-hidden="true" />

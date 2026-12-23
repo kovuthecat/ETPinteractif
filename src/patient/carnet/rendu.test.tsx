@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OUTILS } from '../../content/tabac/outils';
 import { SITUATIONS } from '../../content/tabac/situations';
-import { ECART_ACCUSE, ECART_SUITE } from '../compagnon/regles';
+import { ECART_ACCUSE, ECART_SUITE, ECART_SUITE_COURTE, OUVRIR_PLAN_DE_SECOURS } from '../compagnon/regles';
 import MonParcours, { CARNET_VIDE_7_JOURS } from '../espaces/MonParcours';
 import type { CarnetEntry } from '../lib/carnetSynthese';
 import { MOMENTS } from '../lib/carnetSynthese';
@@ -194,33 +194,52 @@ describe('La phrase après un écart, après « Ajouter » (planche 5-A : sur l\
     aujourdhui();
     simulerStockage([entree('hier', '2026-12-12T18:00')], ARRETE);
     const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
-    expect(ecart).toBe(true);
-    const appels: string[] = [];
-    const html = renderToStaticMarkup(<AccuseNote accuse={{ ecart }} onOuvrirFiche={(id) => appels.push(id)} />);
+    expect(ecart).toBe('premiere');
+    const html = renderToStaticMarkup(<AccuseNote accuse={ecart} onOuvrirPlan={rien} onOuvrirFiche={rien} />);
     const t = texte(html);
     expect(html).toContain('role="status"');
     expect(t).toContain(`${ECART_ACCUSE} ${ECART_SUITE}`);
     expect(t).toContain("Lire « Un écart après l'arrêt »");
+    expect(t.indexOf(ECART_SUITE)).toBeLessThan(t.indexOf(OUVRIR_PLAN_DE_SECOURS));
+    expect(t.indexOf(OUVRIR_PLAN_DE_SECOURS)).toBeLessThan(t.indexOf('Lire «'));
     // La phrase commence par « C'est noté. » : la ligne d'accusé ne s'y ajoute pas.
     expect(t).not.toContain(ACCUSE_NOTE);
   });
 
-  it('une deuxième cigarette notée le même jour : plus de phrase, la ligne « C\'est noté » seule', () => {
+  it('une deuxième cigarette notée le même jour : la version courte et le plan de secours, sans le lien vers la fiche', () => {
     aujourdhui();
     simulerStockage([entree('matin', '2026-12-13T07:00')], ARRETE);
     const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
-    expect(ecart).toBe(false);
+    expect(ecart).toBe('suivante');
+    const t = texte(renderToStaticMarkup(<AccuseNote accuse={ecart} onOuvrirPlan={rien} onOuvrirFiche={rien} />)).trim();
+    expect(t).toBe(`${ECART_ACCUSE} ${ECART_SUITE_COURTE} ${OUVRIR_PLAN_DE_SECOURS}`);
+  });
+
+  it('datée d\'hier, où une autre est déjà notée : la version courte ; aujourd\'hui, la première garde la phrase entière', () => {
+    aujourdhui();
+    simulerStockage([entree('hier', '2026-12-12T18:00')], ARRETE);
+    const saisie = { contexte: '', ressenti: '', pensee: '' };
+    expect(noterCigarette({ ...saisie, dateHeure: '2026-12-12T21:00' }, ARRETE).ecart).toBe('suivante');
+    expect(noterCigarette({ ...saisie, dateHeure: '2026-12-13T10:30' }, ARRETE).ecart).toBe('premiere');
+  });
+
+  it('le jour de l\'arrêt : la ligne « C\'est noté » seule', () => {
+    aujourdhui();
+    const jourJ = { ...ARRETE, dateArret: '2026-12-13' };
+    simulerStockage([], jourJ);
+    expect(noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, jourJ).ecart).toBe('aucun');
   });
 
   it('« je diminue » : jamais de phrase, la ligne « C\'est noté : la cigarette est dans votre carnet. »', () => {
     aujourdhui();
     simulerStockage([], DIMINUE);
     const { ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, DIMINUE);
-    expect(ecart).toBe(false);
-    const t = texte(renderToStaticMarkup(<AccuseNote accuse={{ ecart }} onOuvrirFiche={rien} />));
+    expect(ecart).toBe('aucun');
+    const t = texte(renderToStaticMarkup(<AccuseNote accuse={ecart} onOuvrirPlan={rien} onOuvrirFiche={rien} />));
     expect(t).toContain("C'est noté : la cigarette est dans votre carnet.");
     expect(t).not.toContain(ECART_SUITE);
     expect(t).not.toContain('Lire «');
+    expect(t).not.toContain(OUVRIR_PLAN_DE_SECOURS);
   });
 
   it('avant le retour, la zone annoncée est montée vide (son contenu sera annoncé)', () => {
@@ -313,14 +332,13 @@ describe("L'écran « Mon carnet » (planche 6, A ; un seul nom, P18)", () => {
     expect(html).not.toContain('<form');
   });
 
-  it("l'accusé d'une cigarette notée depuis le carnet s'affiche au retour, au-dessus de « Noter »", () => {
+  it("l'accusé d'une cigarette notée depuis le carnet s'affiche au retour, sous le titre, avant tout le reste (P23/S10)", () => {
     aujourdhui();
     simulerStockage([entree('a', '2026-12-13T10:30')]);
     const t = texte(
-      renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} accuse={<AccuseNote accuse={{ ecart: false }} />} />),
+      renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} accuse={<AccuseNote accuse="aucun" />} />),
     );
-    expect(t.indexOf(ACCUSE_NOTE)).toBeGreaterThan(-1);
-    expect(t.indexOf(ACCUSE_NOTE)).toBeLessThan(t.indexOf('Historique'));
+    expect(t).toContain(`Mon carnet ${ACCUSE_NOTE} Notez chaque cigarette`);
   });
 });
 
@@ -330,7 +348,7 @@ describe('Stockage indisponible (invariant n° 1, repli)', () => {
     const m = simulerStockage([entree('a', '2026-12-12T18:00')], ARRETE, true);
     const { ok, entree: notee, ecart } = noterCigarette({ dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' }, ARRETE);
     expect(ok).toBe(false);
-    expect(ecart).toBe(true);
+    expect(ecart).toBe('premiere');
     // Rien n'a été écrit sur l'appareil…
     expect(carnetGarde(m)).toEqual([entree('a', '2026-12-12T18:00')]);
     // … mais le carnet, ouvert ensuite, la montre (mémoire de la session).

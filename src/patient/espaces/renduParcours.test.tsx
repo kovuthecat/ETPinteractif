@@ -228,8 +228,10 @@ describe('Trois rubriques, puis deux cartes repliées (P22/S8, planche 7-A)', ()
     expect(debut('objectif')).toBeLessThan(t('Changer d&#x27;objectif'));
     expect(t('Changer d&#x27;objectif')).toBeLessThan(debut('carnet'));
     expect(debut('carnet')).toBeLessThan(t('Noter une cigarette'));
-    expect(t('Voir mon carnet')).toBeLessThan(t('data-accuse-essai'));
-    expect(t('data-accuse-essai')).toBeLessThan(debut('fait'));
+    // L'accusé d'une cigarette notée : sous le bandeau, avant le chemin (P23/S10).
+    expect(t('Mon parcours</h1>')).toBeGreaterThan(-1);
+    expect(t('Mon parcours</h1>')).toBeLessThan(t('data-accuse-essai'));
+    expect(t('data-accuse-essai')).toBeLessThan(debut('objectif'));
     expect(debut('fait')).toBeLessThan(t('Mes victoires'));
     expect(t('Mes victoires')).toBeLessThan(t('data-carte-repliee="defi"'));
     // Le titre du carnet ne se répète pas dans sa carte.

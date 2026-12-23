@@ -9,7 +9,7 @@
  * reçoit `ok: false` et le dit à l'écran. Effacement ou restauration depuis « Mes données » : la
  * mémoire est oubliée, le disque fait foi.
  */
-import { phraseApresEcartDue } from '../compagnon/regles';
+import { ecartNote, type EcartNote } from '../compagnon/regles';
 import { estMoment, penseeACopier, texteMomentLibre, type CarnetEntry } from '../lib/carnetSynthese';
 import { noterPensee } from '../pensees/pensees';
 import { lireBrut, readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
@@ -84,20 +84,20 @@ function copierPenseeVersOutil(avant: string | undefined, apres: string | undefi
 /** Résultat d'une cigarette neuve notée. */
 export interface CigaretteNotee {
   entree: CarnetEntry;
-  /** La phrase après un écart est due (« j'ai arrêté », première saisie de son jour). */
-  ecart: boolean;
+  /** Pour « j'ai arrêté », le premier écart de son jour ou un suivant : la phrase à dire en dépend. */
+  ecart: EcartNote;
   /** `false` : l'appareil a refusé l'écriture, l'entrée ne vit que pour la session. */
   ok: boolean;
 }
 
 /**
- * Note une cigarette neuve (écran « Noter une cigarette ») : en tête du carnet, et dit si la phrase
- * après un écart est due — calculée ici seulement, jamais pour une modification.
+ * Note une cigarette neuve (écran « Noter une cigarette ») : en tête du carnet, et dit quel
+ * écart elle est (`ecartNote`) — calculé ici seulement, jamais pour une modification.
  */
 export function noterCigarette(saisie: SaisieCigarette, objectif: Pick<EtatObjectif, 'objectif' | 'dateArret'>): CigaretteNotee {
   const autres = lireEntrees();
   const entree: CarnetEntry = { id: genId(), ...ranger(saisie) };
-  const ecart = phraseApresEcartDue({ objectif: objectif.objectif, dateArret: objectif.dateArret, autres, saisie: entree });
+  const ecart = ecartNote({ objectif: objectif.objectif, dateArret: objectif.dateArret, autres, saisie: entree });
   const { ok } = ecrireEntrees([entree, ...autres]);
   copierPenseeVersOutil(undefined, entree.pensee);
   return { entree, ecart, ok };

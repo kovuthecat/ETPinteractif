@@ -5,6 +5,7 @@ import { favorisCourants } from './favoris/favoris';
 import { choisirExercice } from './outils/exerciceEnvie';
 import NoterCigarette, { AccuseNote } from './carnet/NoterCigarette';
 import PatientCarnet from './carnet/PatientCarnet';
+import type { EcartNote } from './compagnon/regles';
 import Aujourdhui from './espaces/Aujourdhui';
 import BarreOnglets from './espaces/BarreOnglets';
 import Fiche from './compagnon/Fiche';
@@ -34,6 +35,7 @@ import {
   changerEspace,
   changerExercice,
   direCeQuiSePasse,
+  estRacine,
   etatOuAccueil,
   lectureDe,
   lireEtat,
@@ -136,7 +138,7 @@ function PatientApp() {
    * se fixe sur l'écran où l'on revient, et vit le temps de cet écran — le premier écran suivant
    * l'oublie. En mémoire seulement, jamais dans l'historique.
    */
-  const [accuse, setAccuse] = useState<{ ecart: boolean; arrivee: Nav | null } | null>(null);
+  const [accuse, setAccuse] = useState<{ ecart: EcartNote; arrivee: Nav | null } | null>(null);
   useEffect(() => {
     setAccuse((a) => {
       if (a === null) return null;
@@ -236,15 +238,21 @@ function PatientApp() {
 
   // La zone de l'accusé est montée sur l'écran d'arrivée dès le retour, vide, puis remplie : son
   // contenu est ainsi annoncé (`role="status"`). Hors d'une saisie, rien n'est monté.
+  // Aujourd'hui, Mon parcours et le carnet lui font une place ; ailleurs (une envie lancée de Comprendre ou
+  // d'Outils, puis « Pas cette fois »), il se pose au-dessus de l'écran.
+  const placeAccuse = nav.espace === 'aujourdhui' || (nav.espace === 'parcours' && (nav.carnet === true || estRacine(nav)));
+  const ouvrirPlanDeSecours = () => empiler(ouvrirOutil(nav, OUTIL_ECART));
   const accuseIci =
-    accuse !== null && (accuse.arrivee === null || accuse.arrivee === nav) ? (
+    accuse !== null && !nav.noter && (accuse.arrivee === null || accuse.arrivee === nav) ? (
       <AccuseNote
-        accuse={accuse.arrivee === nav ? { ecart: accuse.ecart } : null}
+        accuse={accuse.arrivee === nav ? accuse.ecart : null}
+        horsEcran={!placeAccuse}
+        onOuvrirPlan={ouvrirPlanDeSecours}
         onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
       />
     ) : undefined;
   /** « Ajouter » sur l'écran Noter : la cigarette est gardée, on revient d'où l'on vient avec l'accusé. */
-  const apresNote = (ecart: boolean) => {
+  const apresNote = (ecart: EcartNote) => {
     setAccuse({ ecart, arrivee: null });
     back(1);
   };
@@ -268,6 +276,7 @@ function PatientApp() {
             onFermer={fermerPresentation}
           />
         )}
+        {presentation === null && !placeAccuse && accuseIci}
         {presentation === null && nav.espace === 'aujourdhui' && (
           <Aujourdhui
             onNoter={() => empiler(ouvrirNoter(nav))}
@@ -410,6 +419,7 @@ function PatientApp() {
               moment={nav.moment}
               onBack={() => back(1)}
               onNotee={apresNote}
+              onOuvrirPlan={ouvrirPlanDeSecours}
               onOuvrirFiche={(id) => empiler(ouvrirFiche(nav, id))}
             />
           ) : nav.carnet ? (

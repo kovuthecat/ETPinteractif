@@ -925,7 +925,11 @@ remplace la recommandation du doc quand elle diffère.
    chiffre a baissé, et c'est un comportement converti, jamais un bénéfice santé.
 4. **Outils candidats** : aucun outil nouveau ; la phrase de la planche 4 devient « C'est noté. Un
    écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la
-   prochaine envie. » (psychologie positive b, auto-compassion b).
+   prochaine envie. » (psychologie positive b, auto-compassion b). **Complété le 2026-12-23** (décision
+   « corrections avant la CPTS », point 19 ; `textes-p23.md`, points 5 et 6) : la phrase s'affiche en haut
+   de l'écran d'arrivée, avec « Ouvrir mon plan de secours ». Elle reste dite une fois par jour (le jour de
+   la cigarette) ; les suivantes du même jour ont une version courte : « C'est noté. Vous pouvez encore
+   choisir ce que vous faites de la prochaine envie. », même bouton, sans le lien vers la fiche.
 5. **« Surfer sur l'envie »** : les changements du tableau §P en bloc (option a) ; l'outil « 4D » est
    traité à part, plus tard.
 6. **Envie qui n'a pas baissé** : une seule phrase, la même quel que soit le résultat (option a).

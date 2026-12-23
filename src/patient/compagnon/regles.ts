@@ -221,7 +221,19 @@ export const ECART_ACCUSE = "C'est noté.";
 export const ECART_SUITE =
   "Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.";
 
-/** Ce que décide « la phrase doit-elle s'afficher juste après cette saisie ? ». */
+/** Après la première du jour, la version courte (P23/S10 ; `docs/patient/textes-p23.md`, point 6). */
+export const ECART_SUITE_COURTE = 'Vous pouvez encore choisir ce que vous faites de la prochaine envie.';
+
+/** Le bouton des deux phrases (`docs/patient/textes-p23.md`, points 5 et 6). */
+export const OUVRIR_PLAN_DE_SECOURS = 'Ouvrir mon plan de secours';
+
+/**
+ * Ce qu'une cigarette qu'on vient de noter est, au regard de l'arrêt : `aucun` (pas un écart),
+ * `premiere` (le premier écart de son jour au carnet), `suivante` (un autre y est déjà).
+ */
+export type EcartNote = 'aucun' | 'premiere' | 'suivante';
+
+/** Ce que décide « quelle phrase juste après cette saisie ? ». */
 export interface EntreesPhraseEcart {
   objectif: Objectif | null | undefined;
   dateArret: Jour | undefined;
@@ -232,15 +244,15 @@ export interface EntreesPhraseEcart {
 }
 
 /**
- * La phrase après un écart, au plus une fois par jour (§G point 4) : la saisie est un écart après
- * l'arrêt ET c'est la première de son jour au carnet. Une seconde cigarette notée le même jour ne
- * redit rien. Ni la durée, ni la frise, ni les points, ni les compteurs n'en dépendent : rien ne
- * baisse. Pour « je diminue », « je prépare » et sans objectif, jamais : le carnet note sans rien dire.
+ * La phrase entière au plus une fois par jour (§G point 4) : la saisie est un écart après l'arrêt ET la
+ * première de son jour au carnet ; les suivantes du même jour ont la version courte. « Jour » est celui de
+ * la saisie, pas celui où on la note. Ni la durée, ni les points, ni les compteurs n'en dépendent : rien ne
+ * baisse. Pour « je diminue », « je prépare » et sans objectif, `aucun` : le carnet note sans rien dire.
  */
-export function phraseApresEcartDue({ objectif, dateArret, autres, saisie }: EntreesPhraseEcart): boolean {
-  if (!estEcartApresArret(saisie, objectif, dateArret)) return false;
+export function ecartNote({ objectif, dateArret, autres, saisie }: EntreesPhraseEcart): EcartNote {
+  if (!estEcartApresArret(saisie, objectif, dateArret)) return 'aucun';
   const jour = jourDeSaisie(saisie);
-  return !autres.some((autre) => jourDeSaisie(autre) === jour);
+  return autres.some((autre) => jourDeSaisie(autre) === jour) ? 'suivante' : 'premiere';
 }
 
 // ---------------------------------------------------------------------------------------

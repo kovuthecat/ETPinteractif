@@ -27,13 +27,15 @@ import {
   DELAI_PREMIERE_CIGARETTE_TOT,
   ECART_ACCUSE,
   ECART_SUITE,
+  ECART_SUITE_COURTE,
   FICHE_ECART,
   MAX_PROPOSITIONS,
+  OUVRIR_PLAN_DE_SECOURS,
   REGLES_COMPAGNON,
   dossiersProposes,
+  ecartNote,
   estEcartApresArret,
   jourDeSaisie,
-  phraseApresEcartDue,
   proposer,
   toutesLesFiches,
   type EntreesCompagnon,
@@ -367,36 +369,54 @@ describe('estEcartApresArret', () => {
 });
 
 describe('phrase après une cigarette notée', () => {
-  const due = (saisie: CarnetEntry, autres: CarnetEntry[] = [], objectif: Objectif | null | undefined = 'arrete', dateArret = ARRET) =>
-    phraseApresEcartDue({ objectif, dateArret, autres, saisie });
+  const ecart = (saisie: CarnetEntry, autres: CarnetEntry[] = [], objectif: Objectif | null | undefined = 'arrete', dateArret = ARRET) =>
+    ecartNote({ objectif, dateArret, autres, saisie });
 
-  it("est due pour la première cigarette notée un jour après l'arrêt", () => {
-    expect(due(saisieLe('2026-12-07'))).toBe(true);
-    expect(due(saisieLe('2026-12-07'), [saisieLe('2026-12-02'), saisieLe('2026-12-06')])).toBe(true);
+  it("la première cigarette notée d'un jour après l'arrêt : `premiere`", () => {
+    expect(ecart(saisieLe('2026-12-07'))).toBe('premiere');
+    expect(ecart(saisieLe('2026-12-07'), [saisieLe('2026-12-02'), saisieLe('2026-12-06')])).toBe('premiere');
   });
 
-  it('au plus une fois par jour : une seconde cigarette le même jour ne redit rien', () => {
+  it('la deuxième et la troisième du même jour : `suivante` ; un autre jour, `premiere` de nouveau', () => {
     const premiere = saisieLe('2026-12-07', 9);
-    expect(due(saisieLe('2026-12-07', 18), [premiere])).toBe(false);
-    // Un autre jour, elle revient.
-    expect(due(saisieLe('2026-12-08', 9), [premiere])).toBe(true);
+    const deuxieme = saisieLe('2026-12-07', 18);
+    expect(ecart(deuxieme, [premiere])).toBe('suivante');
+    expect(ecart(saisieLe('2026-12-07', 20), [deuxieme, premiere])).toBe('suivante');
+    expect(ecart(saisieLe('2026-12-08', 9), [premiere])).toBe('premiere');
   });
 
-  it("n'est pas due avant l'arrêt, ni le jour de l'arrêt", () => {
-    expect(due(saisieLe('2026-12-04'))).toBe(false);
-    expect(due(saisieLe(ARRET, 23, 59))).toBe(false);
+  it('le jour qui compte est celui de la saisie : une cigarette datée d\'hier se compare à celles d\'hier', () => {
+    const aujourdhui = saisieLe('2026-12-09', 9);
+    expect(ecart(saisieLe('2026-12-08', 21), [aujourdhui])).toBe('premiere');
+    expect(ecart(saisieLe('2026-12-08', 21), [aujourdhui, saisieLe('2026-12-08', 10)])).toBe('suivante');
+  });
+
+  it("avant l'arrêt, ou le jour de l'arrêt : `aucun`, même la deuxième du jour", () => {
+    expect(ecart(saisieLe('2026-12-04'))).toBe('aucun');
+    expect(ecart(saisieLe(ARRET, 23, 59))).toBe('aucun');
+    expect(ecart(saisieLe(ARRET, 23, 59), [saisieLe(ARRET, 8)])).toBe('aucun');
   });
 
   it.each<[string, Objectif | null]>([
     ['je diminue', 'diminue'],
     ['je prépare', 'prepare'],
     ['sans objectif', null],
-  ])('n\'est jamais due pour %s : le carnet note sans rien dire', (_nom, objectif) => {
-    expect(due(saisieLe('2026-12-07'), [], objectif)).toBe(false);
+  ])('`aucun` pour %s : le carnet note sans rien dire', (_nom, objectif) => {
+    expect(ecart(saisieLe('2026-12-07'), [], objectif)).toBe('aucun');
+    expect(ecart(saisieLe('2026-12-07', 21), [saisieLe('2026-12-07', 9)], objectif)).toBe('aucun');
   });
 
-  it("n'est pas due sans date d'arrêt", () => {
-    expect(phraseApresEcartDue({ objectif: 'arrete', dateArret: undefined, autres: [], saisie: saisieLe('2026-12-07') })).toBe(false);
+  it("`aucun` sans date d'arrêt", () => {
+    expect(ecartNote({ objectif: 'arrete', dateArret: undefined, autres: [], saisie: saisieLe('2026-12-07') })).toBe('aucun');
+  });
+
+  it('dit la version courte et le bouton relus par Thibault, mot pour mot (`textes-p23.md`, points 5 et 6)', () => {
+    const doc = documentTextesP23.replace(/\s+/g, ' ');
+    const courte = `${ECART_ACCUSE} ${ECART_SUITE_COURTE}`;
+    expect(doc).toContain(`> ${courte} `);
+    expect(doc).toContain(`> ${OUVRIR_PLAN_DE_SECOURS} `);
+    expect(interditsDans(courte)).toEqual([]);
+    expect(courte).not.toMatch(/rechute|échec|bravo|faute|\d|%/i);
   });
 
   it("dit la phrase validée (G1 n° 4), mot pour mot, et passe le contrôle des interdits", () => {

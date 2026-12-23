@@ -9,6 +9,9 @@ import { act, createElement, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CLE_CARNET } from '../carnet/lireCarnet';
+import { ACCUSE_NOTE, NOTE_NON_GARDEE } from '../carnet/NoterCigarette';
+import { ECART_ACCUSE, ECART_SUITE, ECART_SUITE_COURTE, OUVRIR_PLAN_DE_SECOURS } from '../compagnon/regles';
 import { CLE_CRAINTES } from '../craintes/craintes';
 import { CLE_DOSSIERS } from '../dossiers/etat';
 import { effacerDonneesPatient } from '../lib/storage';
@@ -19,6 +22,7 @@ import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CHOISIR_MON_OBJECTIF, PHRASE_PLUS_TARD, PLUS_TARD, REPERE_REFLEXION } from '../objectif/textes';
 import { J_ARRETE_AUJOURD_HUI, JOUR_CHOISI } from '../objectif/textesCartesSuivi';
+import { J_AI_TERMINE, NOTER_CETTE_CIGARETTE } from '../envie/textes';
 import { CLE_PREMIERS_PAS, lireSourcesPas } from '../ouverture/etat';
 import { LignePremiersPas } from '../ouverture/CartePremiersPas';
 import {
@@ -39,6 +43,7 @@ import { contexteVictoires } from '../progression/useProgression';
 import { NOUVELLE_VICTOIRE, victoiresObtenues } from '../progression/victoires';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { questionAPoser } from '../questions/QuestionRepartie';
+import PatientApp from '../PatientApp';
 import PatientSituations from '../situations/PatientSituations';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_QUESTIONS_PASSEES, CLE_REPONSES } from '../tests/reponses';
@@ -244,8 +249,8 @@ class Noeud {
 
 let demonter: (() => void) | null = null;
 
-/** Monte un écran ; `quitter` le démonte (la visite est finie). */
-function monter(element: ReactElement) {
+/** Monte un écran ; `quitter` le démonte (la visite est finie). `fenetre` : ce que `window` a de plus. */
+function monter(element: ReactElement, fenetre: Record<string, unknown> = {}) {
   demonter?.();
   const g = globalThis as unknown as Record<string, unknown>;
   const doc = new Noeud(9, '#document');
@@ -259,7 +264,7 @@ function monter(element: ReactElement) {
   });
   Object.defineProperty(doc, 'activeElement', { get: () => Noeud.actif ?? corps });
   g.document = doc;
-  g.window = { document: doc, HTMLIFrameElement: class {}, addEventListener() {}, removeEventListener() {}, scrollTo() {} };
+  g.window = { document: doc, HTMLIFrameElement: class {}, addEventListener() {}, removeEventListener() {}, scrollTo() {}, ...fenetre };
   Object.assign(doc, { defaultView: g.window });
   g.IS_REACT_ACT_ENVIRONMENT = true;
   Noeud.actif = null;
@@ -294,6 +299,8 @@ function monter(element: ReactElement) {
         props(bouton).onClick!({});
       });
     },
+    /** Valide le formulaire de l'écran (« Ajouter »). */
+    envoyer: () => act(() => props(corps.tous().find((n) => n.nodeName === 'FORM')!).onSubmit!({ preventDefault() {} })),
     cocher: (rang: number) => act(() => props(cases()[rang]).onChange!({})),
     cochees: () => cases().map((n) => props(n).checked as unknown as boolean),
     /** Le texte de l'élément qui a le focus ; `null` : aucun. */
@@ -603,6 +610,130 @@ describe("Un premier pas se coche quand il est fait, pas visité (P23/S9)", () =
     expect(lieuFait()).toBe(true);
     l.cocher(0);
     expect(lieuFait()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Après une cigarette notée (P23/S10) : l'app entière, de « Noter une cigarette » au retour
+// ---------------------------------------------------------------------------------------
+
+/** L'app montée sur un historique simulé, comme celui du navigateur ; `precedent` : le bouton du téléphone. */
+function app() {
+  const pile: unknown[] = [null];
+  let ici = 0;
+  let surPop: ((e: { state: unknown }) => void) | null = null;
+  const history = {
+    get state() { return pile[ici]; },
+    replaceState: (s: unknown) => void (pile[ici] = s),
+    pushState: (s: unknown) => { pile.splice(++ici, pile.length, s); },
+    go: (n: number) => { ici += n; surPop?.({ state: structuredClone(pile[ici]) }); },
+  };
+  const ecran = monter(createElement(PatientApp), {
+    history,
+    innerHeight: 640,
+    setTimeout,
+    clearTimeout,
+    setInterval,
+    clearInterval,
+    addEventListener: (type: string, f: typeof surPop) => { if (type === 'popstate') surPop = f; },
+  });
+  return {
+    ...ecran,
+    precedent: () => act(() => history.go(-1)),
+    /** Les zones annoncées qui parlent d'une cigarette notée. */
+    accuses: () =>
+      ecran.corps.querySelectorAll('[role="status"]').map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter((t) => t.includes("C'est noté")),
+    noter() {
+      ecran.toucher('Noter une cigarette Ajoutez-la à votre carnet en quelques secondes.');
+      ecran.envoyer();
+    },
+  };
+}
+
+describe('Après une cigarette notée : le message et le plan de secours, en haut (P23/S10)', () => {
+  const PREMIERE = `${ECART_ACCUSE} ${ECART_SUITE} ${OUVRIR_PLAN_DE_SECOURS} Lire « Un écart après l'arrêt »`;
+  const SUIVANTE = `${ECART_ACCUSE} ${ECART_SUITE_COURTE} ${OUVRIR_PLAN_DE_SECOURS}`;
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('la première, puis la deuxième : sous le bandeau, avant le repère, un seul accusé à l\'écran', () => {
+    baseRang7();
+    const a = app();
+    expect(a.accuses()).toEqual([]);
+    for (const attendu of [PREMIERE, SUIVANTE, SUIVANTE]) {
+      a.noter();
+      expect(a.accuses()).toEqual([attendu]);
+      expect(a.dit()).toContain(`En chemin ${attendu}`);
+      expect(a.dit().indexOf(attendu)).toBeLessThan(a.dit().indexOf('10 jours'));
+    }
+    expect(JSON.parse(stockage.get(CLE_CARNET)!)).toHaveLength(3);
+  });
+
+  it('« Ouvrir mon plan de secours » l\'ouvre ; « précédent » ramène à l\'accueil', () => {
+    baseRang7();
+    const a = app();
+    a.noter();
+    a.toucher(OUVRIR_PLAN_DE_SECOURS);
+    expect(a.boutons(J_AI_TERMINE)).toBe(1);
+    expect(window.history.state).toMatchObject({ espace: 'outils', outil: 'outil-faux-pas' });
+    a.precedent();
+    expect(a.dit()).toContain('10 jours');
+    expect(a.accuses()).toEqual([]);
+  });
+
+  it('page remise au bas de l\'écran par le navigateur : l\'accusé est ramené dans la fenêtre ; déjà visible, rien ne bouge', () => {
+    baseRang7();
+    const place = vi.spyOn(Noeud.prototype, 'getBoundingClientRect').mockReturnValue({ top: 140, bottom: 371 } as { top: number });
+    const ramener = vi.spyOn(Noeud.prototype, 'scrollIntoView');
+    const a = app();
+    a.noter();
+    expect(ramener).not.toHaveBeenCalled();
+    place.mockReturnValue({ top: -1941, bottom: -1786 } as { top: number });
+    a.noter();
+    expect(ramener).toHaveBeenCalledTimes(1);
+    expect((ramener.mock.contexts[0] as unknown as Noeud).getAttribute('role')).toBe('status');
+  });
+
+  it('« Je diminue », ou le jour de l\'arrêt : la ligne d\'aujourd\'hui, sans plan de secours', () => {
+    for (const etat of [
+      changerObjectif(objectif(), 'diminue', '2026-12-05', { cigsParJour: 12 }),
+      changerObjectif(objectif(), 'arrete', JOUR, { dateArret: JOUR }),
+    ]) {
+      baseRang7();
+      poser(CLE_OBJECTIF, etat);
+      const a = app();
+      a.noter();
+      a.noter();
+      expect(a.accuses()).toEqual([ACCUSE_NOTE]);
+      expect(a.boutons(OUVRIR_PLAN_DE_SECOURS)).toBe(0);
+      a.quitter();
+    }
+  });
+
+  it.each(['Accueil', 'Comprendre', 'Outils', 'Parcours'])('« Envie » touché depuis %s, « Pas cette fois », noter : au retour, l\'accusé est là, une fois', (onglet) => {
+    baseRang7();
+    const a = app();
+    a.toucher(onglet);
+    a.toucher('Envie');
+    a.toucher(J_AI_TERMINE);
+    a.toucher('Pas cette fois');
+    a.toucher(NOTER_CETTE_CIGARETTE);
+    a.envoyer();
+    expect(a.accuses()).toEqual([PREMIERE]);
+    a.toucher(OUVRIR_PLAN_DE_SECOURS);
+    expect(window.history.state).toMatchObject({ outil: 'outil-faux-pas' });
+  });
+
+  it('écriture refusée par l\'appareil : on reste sur « Noter », même message, même bouton', () => {
+    baseRang7();
+    const a = app();
+    localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    a.noter();
+    expect(a.accuses()).toEqual([`${NOTE_NON_GARDEE} ${PREMIERE}`]);
+    a.toucher(OUVRIR_PLAN_DE_SECOURS);
+    expect(window.history.state).toMatchObject({ outil: 'outil-faux-pas' });
+    // La mémoire de session du carnet est oubliée, comme après un effacement.
+    act(() => effacerDonneesPatient());
   });
 });
 

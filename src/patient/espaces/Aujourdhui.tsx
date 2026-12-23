@@ -46,7 +46,7 @@ import styles from './Aujourdhui.module.css';
 interface AujourdhuiProps {
   /** « Noter une cigarette » : ouvre directement l'écran de saisie « Noter une cigarette » (P12/S9). */
   onNoter: () => void;
-  /** L'accusé d'une cigarette notée depuis l'accueil, au retour (`AccuseNote`), sous sa ligne. */
+  /** L'accusé d'une cigarette notée depuis l'accueil, au retour (`AccuseNote`), sous le bandeau. */
   accuse?: ReactNode;
   /** Une fiche proposée par le compagnon : ouvre son écran dans Comprendre. */
   onOuvrirFiche: (ficheId: string) => void;
@@ -134,11 +134,12 @@ function ReperePlusTard({ onChoisir }: { onChoisir: () => void }) {
 /**
  * Espace Aujourd'hui : l'accueil (P16/S1, planche 1 de `design/maquettes/patient-canevas.html` ;
  * P18/S2, planche 3 de `design/maquettes/corrections-revue.html`). De haut en bas : le bandeau
- * (chemin de pierres, date du jour, nom de l'app) · **en tête**, le repère de l'objectif choisi (le
+ * (chemin de pierres, date du jour, nom de l'app) · au retour de « Noter une cigarette », son accusé
+ * (P23/S10) · **en tête**, le repère de l'objectif choisi (le
  * compte à rebours de « Je prépare un arrêt ») · le jour de l'arrêt, « Mon premier jour » (P23/S9) ·
  * **une** carte, celle du moment (`carteDuMoment` : la première des huit qui a quelque chose à montrer —
  * « Mon prochain pas » au premier jour, le jour choisi pour arrêter quand il arrive) · la ligne
- * « Noter une cigarette » et son accusé · sous « Ensuite », **une** carte dépliée, la première chose
+ * « Noter une cigarette » · sous « Ensuite », **une** carte dépliée, la première chose
  * encore à faire, et « Voir le reste » qui déplie les suivantes (P22/S7, planche 3 de
  * `design/maquettes/audit-2026-12.html`). « Choisir mes repères » n'est plus ici : il vit dans Mon parcours.
  *
@@ -401,6 +402,8 @@ export default function Aujourdhui({
           )
         }
       />
+      {/* Au retour de « Noter une cigarette » (P23/S10) : sous le bandeau, vu sans défiler. */}
+      <div className={styles.accuse}>{accuse}</div>
       {/* La bulle du bouton « Envie », à la première arrivée (P22/S10). */}
       <Bulle espace="aujourdhui" occupe={moment.carte === 'choixCompagnon'} />
       {/* En tête, les repères (P18, planche 3 : le compte à rebours d'abord) — seulement une fois
@@ -476,8 +479,6 @@ export default function Aujourdhui({
             <Plus size={20} strokeWidth={2.4} />
           </span>
         </button>
-        {/* Au retour de « Noter une cigarette » : « C'est noté », ou la phrase après un écart (planche 5-A). */}
-        <div className={styles.accuse}>{accuse}</div>
       </div>
       {/* La suite du jour (P22/S7, planche 3 A) : une carte dépliée, les suivantes derrière « Voir le
           reste » — absentes de la page tant qu'il n'est pas ouvert. */}

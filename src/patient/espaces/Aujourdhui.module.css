@@ -140,9 +140,9 @@
   border: 0;
 }
 
-/* L'accusé de « Noter une cigarette », au retour, sous sa ligne : vide hors de là. */
+/* L'accusé de « Noter une cigarette », au retour, sous le bandeau : vide hors de là. */
 .accuse:not(:empty) {
-  margin: 4px 0 12px;
+  margin-top: 16px;
 }
 
 /* La suite du jour : l'intertitre, une carte, « Voir le reste » et ce qu'il déplie. Vide : pas de marge. */
