@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { SITUATIONS } from '../../content/tabac/situations';
-import { OUTILS, PREUVE_LABELS, type Outil } from '../../content/tabac/outils';
+import { OUTILS, type Outil } from '../../content/tabac/outils';
 import RespirationGuidee, { type SeanceRespiration } from '../../components/RespirationGuidee';
 import { OUTILS_INTERACTIFS } from '../../features/tabac/boite-a-outils/outils-interactifs/registry';
 import VagueCraving from '../../features/tabac/boite-a-outils/VagueCraving';
@@ -49,7 +49,7 @@ import { aUneReponseGardee, noterPensee } from '../pensees/pensees';
 import AidesEnvie from './AidesEnvie';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
-import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
+import { enVoixPatient, libellePatient, nuances, outilPourApp, preuvePourApp } from './libellesPatient';
 import { PHRASES, TITRE_RACINE_OUTILS, phraseDeSituation, sousTitrePhrase, trouverPhrase } from './phrases';
 import { usePatientStore } from './usePatientStore';
 import styles from './PatientSituations.module.css';
@@ -289,7 +289,7 @@ interface CarteOutilProps {
  * le titre, le principe, puis « Comment faire ⌄ » replié. Sans état : tout vient de l'écran.
  */
 export function CarteOutil({
-  outil,
+  outil: outilPartage,
   favori,
   onBasculerFavori,
   onDemarrer,
@@ -299,6 +299,8 @@ export function CarteOutil({
   presentation = null,
   enEnvie = false,
 }: CarteOutilProps) {
+  const outil = outilPourApp(outilPartage);
+  const preuve = preuvePourApp(outil);
   return (
     <article className={`${styles.card} card`}>
       <div className={styles.cardHead}>
@@ -308,7 +310,7 @@ export function CarteOutil({
         <div className={styles.cardHeadText}>
           <h2 className={styles.cardTitre}>{outil.titre}</h2>
           {presentation && <p className={styles.presentation}>{presentation}</p>}
-          {outil.preuve && <p className={styles.preuve}>{PREUVE_LABELS[outil.preuve]}</p>}
+          {preuve && <p className={styles.preuve}>{preuve}</p>}
         </div>
         <EtoileFavori titre={outil.titre} favori={favori} onBasculer={onBasculerFavori} />
       </div>
@@ -755,9 +757,11 @@ export default function PatientSituations({
           : null;
     // Un outil ouvert depuis un autre (P18/S4 : les gestes des 4D — Respirer, Jouer, Regarder) peut ne
     // pas être de la phrase : on le prend alors dans tous les outils, plutôt que de retomber sur la liste.
-    const activeOutil = activeOutilId
+    const outilOuvert = activeOutilId
       ? (outilsAdaptes.find((o) => o.id === activeOutilId) ?? OUTILS.find((o) => o.id === activeOutilId) ?? null)
       : null;
+    // Avec ses textes de l'app (P23/S5) : l'outil partagé affiche le `principe` qu'on lui donne.
+    const activeOutil = outilOuvert && outilPourApp(outilOuvert);
     const ActiveOutilComponent = activeOutil?.interactif
       ? OUTILS_INTERACTIFS[activeOutil.interactif]
       : undefined;
@@ -1353,7 +1357,7 @@ export default function PatientSituations({
                 <li key={outil.id}>
                   <button type="button" className={styles.pourVousOutil} onClick={() => ouvrirOutil(outil.id)}>
                     <span className={styles.pourVousOutilTitre}>{outil.titre}</span>
-                    <span className={styles.pourVousOutilAccroche}>{outil.accroche}</span>
+                    <span className={styles.pourVousOutilAccroche}>{outilPourApp(outil).accroche}</span>
                   </button>
                 </li>
               ))}

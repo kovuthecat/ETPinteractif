@@ -1,3 +1,4 @@
+import { PREUVE_LABELS, type Outil } from '../../content/tabac/outils';
 import { SITUATIONS, type SituationDef } from '../../content/tabac/situations';
 
 /**
@@ -55,6 +56,43 @@ export function libellePatient(id: string): string {
 /** Une situation, son nom remplacé par son libellé patient (ce que l'outil affichera, ex. le « SI »). */
 export function enVoixPatient(situation: SituationDef): SituationDef {
   return { ...situation, label: libellePatient(situation.id) };
+}
+
+/** Ce que l'app dit d'un outil à la place du texte partagé ; un champ absent garde le texte partagé. */
+interface TextesOutilApp {
+  principe?: string;
+  accroche?: string;
+  /** La ligne du niveau de preuve, à la place de `PREUVE_LABELS`. */
+  preuve?: string;
+}
+
+const PRINCIPE_BOUGER = "Dix minutes de marche peuvent faire baisser l'envie sur le moment.";
+
+/**
+ * Les textes d'outils propres à l'app (P23/S5 ; décision
+ * `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`), par identifiant. La consultation
+ * garde ceux de `src/content/tabac/outils.ts`, que ce fichier ne réécrit pas.
+ */
+export const TEXTES_OUTILS_APP: Readonly<Record<string, TextesOutilApp>> = {
+  // L'effet montré porte sur l'envie, à court terme : ni durée promise, ni « efficacité » sur l'arrêt.
+  'outil-bouger': {
+    principe: PRINCIPE_BOUGER,
+    accroche: PRINCIPE_BOUGER,
+    preuve: "Effet montré sur l'envie, à court terme",
+  },
+};
+
+/** Un outil tel que l'app le dit : principe et accroche de la table ; sans entrée, l'outil lui-même. */
+export function outilPourApp(outil: Outil): Outil {
+  const textes = TEXTES_OUTILS_APP[outil.id];
+  if (!textes) return outil;
+  return { ...outil, principe: textes.principe ?? outil.principe, accroche: textes.accroche ?? outil.accroche };
+}
+
+/** La ligne du niveau de preuve d'un outil dans l'app ; `null` si l'outil n'en porte pas. */
+export function preuvePourApp(outil: Outil): string | null {
+  if (!outil.preuve) return null;
+  return TEXTES_OUTILS_APP[outil.id]?.preuve ?? PREUVE_LABELS[outil.preuve];
 }
 
 /** L'ordre des nuances à l'écran : celui de la table (planche 7 : « L'envie est très forte » d'abord). */

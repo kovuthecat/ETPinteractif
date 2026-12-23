@@ -3,6 +3,7 @@ import { Check, ChevronLeft } from 'lucide-react';
 import type { Outil } from '../../content/tabac/outils';
 import { J_AI_TERMINE } from '../envie/textes';
 import { EtoileFavori } from '../favoris/AffichageFavoris';
+import { FERMER } from '../pensees/textes';
 import ecrans from './PatientSituations.module.css';
 import styles from './CadreOutil.module.css';
 
@@ -50,7 +51,7 @@ interface CadreOutilProps {
    * l'exercice a signalé sa fin : sort en comptant.
    */
   onTerminer: () => void;
-  /** « J'ai terminé » sans geste : ferme l'outil sans le compter (P18/S4). */
+  /** « J'ai terminé » sans geste (P18/S4), ou « Fermer » en fin d'exercice (P23/S5) : ferme sans compter. */
   onFermer: () => void;
   /** L'exercice a signalé sa fin : « J'ai terminé » passe de la pastille au bouton plein. */
   finAtteinte: boolean;
@@ -68,7 +69,8 @@ interface CadreOutilProps {
  * planche 6, « Proposition retenue ») : l'outil prend toute la hauteur de l'écran (`100dvh`), sans
  * barre d'onglets. En haut, une barre qui ne défile pas : le « ‹ » rond (sort sans compter), le
  * titre de l'outil et son étoile. En bas, « J'ai terminé » (sort en comptant après un geste, P18/S4) : une pastille discrète
- * tant que l'exercice n'a pas signalé sa fin, le bouton plein et ce qu'il fait ensuite.
+ * tant que l'exercice n'a pas signalé sa fin, le bouton plein et ce qu'il fait ensuite, puis « Fermer »,
+ * en lien discret, pour sortir sans compter (P23/S5).
  *
  * Un seul mot par effet : les sorties propres aux outils partagés (`data-sortie-outil`) sont
  * masquées dans le cadre (les outils partagés n'ont reçu que cet attribut : la consultation n'en voit
@@ -132,6 +134,10 @@ export default function CadreOutil({
               {J_AI_TERMINE}
             </button>
             <p className={styles.piedTexte}>{PIED_OUTIL}</p>
+            {/* Sortir sans compter, à la fin seulement (P23/S5) : avant elle, « J'ai terminé » sans geste le fait. */}
+            <button type="button" className={styles.fermerOutil} onClick={onFermer}>
+              {FERMER}
+            </button>
           </>
         ) : (
           <button type="button" className={`btn btn--ghost ${styles.pastille}`} onClick={terminer}>

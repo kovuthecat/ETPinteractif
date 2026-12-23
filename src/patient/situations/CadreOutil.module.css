@@ -16,9 +16,9 @@
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
-/* Bouton plein et sa phrase dessous (44 px + 4 + ~21 px + 2 × 10 px ≈ 92 px), plus 32 px d'air. */
+/* Bouton plein, sa phrase et « Fermer » dessous (128 px, mesuré), plus 32 px d'air. */
 .cadreFin {
-  padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  padding-bottom: calc(160px + env(safe-area-inset-bottom));
 }
 
 /* Barre du haut : le « ‹ » rond, le titre, l'étoile ; elle ne défile pas (D3). */
@@ -132,6 +132,30 @@
   text-align: center;
   font-size: 14px;
   color: var(--color-text-soft);
+}
+
+/* « Fermer » en fin d'exercice (P23/S5) : un lien discret, 44 px à toucher ; ses marges reprennent le
+   blanc du haut et du bas du bouton. */
+.fermerOutil {
+  align-self: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -4px 0 -6px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-nav);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fermerOutil:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 480px) {

@@ -10,7 +10,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OUTILS, outilsDeConsultation, selectionnerOutilsPertinents } from '../../content/tabac/outils';
+import { OUTILS, PREUVE_LABELS, outilsDeConsultation, selectionnerOutilsPertinents } from '../../content/tabac/outils';
 import { CLE_FAVORIS } from '../favoris/favoris';
 import { effacerDonneesPatient } from '../lib/storage';
 import { AUTRE_CHOSE, DIRE_CE_QUI_SE_PASSE, EN_FAVORI, QUESTION_ECHELLE, REPERE_MAX, REPERE_MIN } from '../envie/textes';
@@ -29,7 +29,8 @@ import { itemsDuTest } from '../tests/banque';
 import { TITRE_QUESTION } from '../questions/QuestionRepartie';
 import { CLE_REPONSES } from '../tests/reponses';
 import MesMotivations, { A_REGLER } from '../motivations/MesMotivations';
-import { LIBELLES_PATIENT, SANS_NUANCE, nuances } from './libellesPatient';
+import { LIBELLES_PATIENT, SANS_NUANCE, nuances, outilPourApp, preuvePourApp } from './libellesPatient';
+import { FERMER } from '../pensees/textes';
 import PatientSituations, {
   CarteOutil,
   LectureMesReponses,
@@ -289,9 +290,10 @@ describe('le cadre commun d\'un outil (planche 6 de P16, plein écran)', () => {
     const css = lireFichier('./CadreOutil.module.css').replace(/\r\n/g, '\n');
     const bloc = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)));
     expect(bloc('.cadreOutil')).toMatch(/min-height: 100dvh;/);
-    // Pastille : 44 + 2 × 10 = 64 px de pied ; bouton plein et sa phrase : ≈ 92 px. Plus 32 px d'air chacun.
+    // Pastille : 44 + 2 × 10 = 64 px de pied ; bouton plein, sa phrase et « Fermer » (P23/S5) : 128 px.
+    // Plus 32 px d'air chacun.
     expect(bloc('.cadreOutil')).toMatch(/padding-bottom: calc\(96px \+ env\(safe-area-inset-bottom\)\);/);
-    expect(bloc('.cadreFin')).toMatch(/padding-bottom: calc\(124px \+ env\(safe-area-inset-bottom\)\);/);
+    expect(bloc('.cadreFin')).toMatch(/padding-bottom: calc\(160px \+ env\(safe-area-inset-bottom\)\);/);
     expect(bloc('.piedOutil')).toMatch(/padding: 10px 24px calc\(10px \+ env\(safe-area-inset-bottom\)\);/);
     expect(bloc('.barreOutil')).toMatch(/env\(safe-area-inset-top\)/);
     expect(bloc('.piedOutil')).toMatch(/env\(safe-area-inset-bottom\)/);
@@ -1743,6 +1745,59 @@ describe('« Jouer » entre dans Mes outils (P13/S6, T1)', () => {
     }
   });
 
+  it('P23/S5 — Bouger dit ses mots de l\'app partout (carte, « Pour vous », outil ouvert) ; les autres outils, les leurs', () => {
+    const bouger = OUTILS.find((o) => o.id === 'outil-bouger')!;
+    const PRINCIPE = "Dix minutes de marche peuvent faire baisser l'envie sur le moment.";
+    const PREUVE = "Effet montré sur l'envie, à court terme";
+    const dits = outilPourApp(bouger);
+    expect(dits.principe).toBe(PRINCIPE);
+    expect(dits.accroche).toBe(PRINCIPE);
+    expect(preuvePourApp(bouger)).toBe(PREUVE);
+    // Rien d'autre ne change, et l'outil partagé n'est pas modifié.
+    expect({ ...dits, principe: bouger.principe, accroche: bouger.accroche }).toEqual(bouger);
+    expect(bouger.principe).toContain('20 à 30 minutes');
+    for (const o of OUTILS.filter((x) => x.id !== bouger.id)) {
+      expect(outilPourApp(o), o.id).toBe(o);
+      expect(preuvePourApp(o), o.id).toBe(o.preuve ? PREUVE_LABELS[o.preuve] : null);
+    }
+
+    const carte = texte(
+      renderToStaticMarkup(
+        createElement(CarteOutil, {
+          outil: bouger,
+          favori: false,
+          onBasculerFavori: rien,
+          onDemarrer: rien,
+          commentOuvert: true,
+          onBasculerComment: rien,
+        }),
+      ),
+    );
+    expect(carte).toContain(PRINCIPE);
+    expect(carte).toContain(PREUVE);
+    expect(carte).not.toContain(PREUVE_LABELS.demontree);
+
+    // Tous les écrans de Mes outils où Bouger peut paraître : l'ancien texte n'y est nulle part.
+    const ecrans = [ecran({}), ...[false, true].map((envie) => ecran({ outil: bouger.id, envie }))];
+    for (const envie of [false, true]) {
+      for (const s of SITUATIONS) ecrans.push(ecran({ situation: s.id, envie }));
+      for (const p of PHRASES) ecrans.push(ecran({ phrase: p.id, envie }));
+    }
+    for (const t of [carte, ...ecrans.map(texte)]) {
+      expect(t).not.toContain('20 à 30 minutes');
+      expect(t).not.toContain('nettement baisser');
+      expect(t).not.toContain('anti-envie le plus rapide');
+    }
+    for (const h of ecrans.slice(1, 3)) expect(texte(h)).toContain(PRINCIPE);
+  });
+
+  it('P23/S5 — « Pour vous » lit l\'accroche par la table de l\'app', () => {
+    // Aucune réponse aux questionnaires ne propose Bouger aujourd'hui (`tests/moteur.ts`) : rien à rendre,
+    // on vérifie le câblage, pour le jour où une règle le proposera.
+    expect(sourceSituations).toContain('{outilPourApp(outil).accroche}');
+    expect(sourceSituations).not.toContain('{outil.accroche}');
+  });
+
   it('« Jouer » a un départ : câblé par l\'app, sans entrée au registre partagé', () => {
     expect(JOUER.interactif).toBeUndefined();
     expect(aUnDepart(JOUER)).toBe(true);
@@ -2333,6 +2388,27 @@ describe('« J\'ai terminé » ne compte un outil qu\'après un geste (P18/S4, T
     return { sorties, props, rendu, zone, geste, terminer };
   }
   const corps = noeud('div');
+
+  it('P23/S5 — « Fermer » : à la fin de l\'exercice et là seulement, sous « J\'ai terminé » ; il ferme sans compter', () => {
+    const fermer = (rendu: () => unknown) => elements(rendu()).filter((e) => e.type === 'button' && texteElement(e).trim() === FERMER);
+    expect(fermer(cadreMonte().rendu)).toHaveLength(0);
+    const apresGeste = cadreMonte();
+    apresGeste.geste('onClickCapture', noeud('button', {}, corps));
+    expect(fermer(apresGeste.rendu)).toHaveLength(0);
+
+    const c = cadreMonte(BOUGER, true);
+    c.geste('onClickCapture', noeud('button', {}, corps));
+    expect(fermer(c.rendu)).toHaveLength(1);
+    fermer(c.rendu)[0].props.onClick?.();
+    expect(c.sorties).toEqual(['ferme']);
+    // « J'ai terminé », lui, compte toujours.
+    c.terminer();
+    expect(c.sorties).toEqual(['ferme', 'compte']);
+    const h = cadre(true);
+    const pied = h.slice(h.search(classe('piedOutil')));
+    expect(pied.indexOf(J_AI_TERMINE.replace("'", '&#x27;'))).toBeLessThan(pied.search(classe('fermerOutil')));
+    expect(texte(pied).indexOf(PIED_OUTIL)).toBeLessThan(texte(pied).indexOf(FERMER));
+  });
 
   it('ouvrir un outil puis « J\'ai terminé » : il ferme sans compter (`sortir(false)`)', () => {
     const c = cadreMonte();
