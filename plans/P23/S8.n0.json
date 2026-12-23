@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P23/S8",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "4c1624c58794687a5025d224fc1fb74e283fd7c3ba6a4bd36db6124754cd037d",
+  "nonSuivis": [
+    "public/soignants.html",
+    "src/content/pageSoignants.test.ts"
+  ],
+  "date": "2026-12-23T16:54:21.314Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16119
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 18951
+    }
+  ]
+}

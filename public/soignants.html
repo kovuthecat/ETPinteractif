@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  Page A4 pour les soignants (P23/S8) : à imprimer et à remettre à la main. Autonome, sans script, servie
+  telle quelle ; aucun lien n'y mène depuis l'app ni la consultation, et elle n'est pas précachée.
+  Phrases : docs/patient/textes-p23.md, points 13 à 20, mot pour mot (comparées par
+  src/content/pageSoignants.test.ts). Adresse : PATIENT_APP_URL (src/content/patientAppUrl.ts).
+  Couleurs et polices recopiées de src/styles/tokens.css et src/styles/global.css.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/patient/icons/favicon.svg" />
+    <title>« En chemin » : une app pour accompagner l'arrêt du tabac entre deux rendez-vous</title>
+    <style>
+      @font-face {
+        font-family: 'Source Serif 4';
+        font-weight: 500 700;
+        font-display: swap;
+        src: url('/fonts/SourceSerif4-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+          U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Work Sans';
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('/fonts/WorkSans-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+          U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --color-bg: oklch(97% 0.015 75);
+        --color-surface: #ffffff;
+        --color-text: oklch(24% 0.02 50);
+        --color-line: rgba(60, 40, 20, 0.14);
+        --color-nav: oklch(48% 0.08 230);
+        --color-nav-soft: oklch(48% 0.08 230 / 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: 'Work Sans', system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .feuille {
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 10mm;
+        background: var(--color-surface);
+      }
+
+      h1,
+      h2 {
+        font-family: 'Source Serif 4', Georgia, serif;
+        line-height: 1.2;
+      }
+
+      h1 {
+        font-size: 1.6em;
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      h2 {
+        margin-bottom: 0.3em;
+        padding-bottom: 0.15em;
+        border-bottom: 1px solid var(--color-line);
+        color: var(--color-nav);
+        font-size: 1.15em;
+        font-weight: 600;
+      }
+
+      .accroche {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1em;
+        margin-top: 0.8em;
+      }
+
+      .phrase {
+        flex: 1 1 18em;
+        padding: 0.8em 1em;
+        border-radius: 12px;
+        background: var(--color-nav-soft);
+        font-size: 1.15em;
+      }
+
+      /* L'image porte sa marge blanche : à 4 cm, le code lui-même en mesure un peu plus de 3. */
+      .qr {
+        flex: 0 0 auto;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .qr img {
+        display: block;
+        width: 4cm;
+        height: 4cm;
+        margin: 0 auto;
+      }
+
+      .qr a {
+        color: inherit;
+        font-size: 1em;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+      }
+
+      .colonnes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.6em;
+        margin-top: 1.1em;
+      }
+
+      section {
+        margin-bottom: 1em;
+        break-inside: avoid;
+      }
+
+      section p + p {
+        margin-top: 0.4em;
+      }
+
+      ul {
+        padding-left: 1.1em;
+      }
+
+      li + li {
+        margin-top: 0.25em;
+      }
+
+      footer {
+        padding-top: 0.6em;
+        border-top: 2px solid var(--color-nav);
+        break-inside: avoid;
+      }
+
+      footer h2 {
+        border-bottom: 0;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 0.15em 0.8em;
+      }
+
+      dt {
+        font-weight: 600;
+      }
+
+      @media screen and (max-width: 640px) {
+        .feuille {
+          padding: 16px;
+        }
+
+        .colonnes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        dl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        dd + dt {
+          margin-top: 0.4em;
+        }
+      }
+
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      @media print {
+        body {
+          background: none;
+          font-size: 10pt;
+        }
+
+        .feuille {
+          width: 190mm;
+          max-width: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .accroche {
+          flex-wrap: nowrap;
+        }
+
+        .phrase {
+          flex-basis: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="feuille">
+      <header>
+        <h1>«&nbsp;En chemin&nbsp;»&nbsp;: une app pour accompagner l'arrêt du tabac entre deux rendez-vous</h1>
+        <div class="accroche">
+          <p class="phrase">«&nbsp;En chemin&nbsp;» est une application gratuite, à garder sur votre téléphone. Elle aide à préparer un arrêt, à passer une envie, à bien utiliser les substituts et à noter où l'on en est. Rien n'est envoyé&nbsp;: ce que vous écrivez reste sur votre appareil.</p>
+          <figure class="qr">
+            <img src="/qr/patient.png" alt="QR code de l'app" width="151" height="151" />
+            <figcaption><a href="https://etp-interactif.vercel.app/patient/">https://etp-interactif.vercel.app/patient/</a></figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="colonnes">
+        <div>
+          <section>
+            <h2>Elle fait</h2>
+            <ul>
+              <li>Un exercice dès que l'envie monte.</li>
+              <li>Des explications sur chaque forme de substitut et son geste.</li>
+              <li>Des dossiers courts, avec leurs sources.</li>
+              <li>Un carnet, des objectifs, des plans pour les moments difficiles.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Elle ne fait pas</h2>
+            <ul>
+              <li>Elle ne pose pas de diagnostic, ne prescrit pas et ne choisit pas la dose de départ.</li>
+              <li>Elle ne remplace pas votre suivi.</li>
+              <li>Elle ne vous transmet rien et ne prévient personne si le patient va mal.</li>
+              <li>Elle n'a pas fait l'objet d'un essai&nbsp;: les applications utilisées seules n'ont pas d'efficacité démontrée sur l'arrêt.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Découpe et dose</h2>
+            <p>Le patient peut ajuster son patch par quart ou par demi, selon ce qu'il ressent. Les notices ne prévoient pas la découpe. Un accord d'experts réuni par la HAS l'admet (argumentaire d'octobre 2014, p.&nbsp;267).</p>
+            <p>L'app s'arrête à deux patchs, puis renvoie vers vous. Ce plafond est un choix de prudence de l'auteur&nbsp;: la HAS ne fixe pas de maximum. Si vous prescrivez deux patchs ou plus, réglez la dose avec le patient.</p>
+            <p>Ce dessin illustre la méthode&nbsp;: il ne limite pas le nombre de patchs qu'un soignant peut prescrire.</p>
+          </section>
+        </div>
+
+        <div>
+          <section>
+            <h2>La nuit</h2>
+            <p>L'app conseille de garder le patch la nuit, pour éviter le manque au réveil, et de le retirer au coucher si le sommeil est perturbé. La notice des patchs 16&nbsp;h demande de les retirer au coucher&nbsp;: si vous en prescrivez un, précisez la consigne au patient.</p>
+          </section>
+
+          <section>
+            <h2>Suivi</h2>
+            <p>La HAS recommande un suivi chaque semaine au début, puis chaque mois pendant trois à six mois. L'app ne le remplace pas.</p>
+          </section>
+
+          <section>
+            <h2>À voir avec vous d'abord</h2>
+            <p>Grossesse ou allaitement, moins de 18&nbsp;ans, problème cardiaque récent, trouble psychique suivi, épilepsie, maladie sévère des reins ou du foie.</p>
+            <p>Traitement par théophylline, clozapine, olanzapine, insuline, méthadone ou ropinirole&nbsp;: l'arrêt du tabac peut changer leur effet.</p>
+          </section>
+
+          <section>
+            <h2>Moins adaptée</h2>
+            <p>Personnes peu à l'aise avec la lecture ou sans smartphone&nbsp;: l'app est surtout écrite.</p>
+          </section>
+
+          <section>
+            <h2>Tout effacer</h2>
+            <p>Dans Mon parcours, toucher la roue, puis «&nbsp;Mes données&nbsp;», puis «&nbsp;Tout effacer&nbsp;». Rien n'est gardé ailleurs.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <h2>Qui est derrière l'app</h2>
+        <dl>
+          <dt>Écrite par</dt>
+          <dd>Thibault Galland, Infirmier en Pratique Avancée, Pathologies Chroniques Stabilisées&nbsp;; Prévention et Polypathologies Courantes en Soins Primaires</dd>
+          <dt>Relecture</dt>
+          <dd>Comité de relecture à créer au sein de la CPTS</dd>
+          <dt>Financement</dt>
+          <dd>Aucun pour l'instant</dd>
+          <dt>Contact</dt>
+          <dd>Sera renseigné au déploiement</dd>
+        </dl>
+      </footer>
+    </main>
+  </body>
+</html>
