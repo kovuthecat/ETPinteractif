@@ -7,7 +7,19 @@ import { itemsDuTest, type Valeurs } from '../tests/banque';
 import { observations } from '../tests/moteur';
 import { CLE_CARNET, lireCarnet } from '../carnet/lireCarnet';
 import type { CarnetEntry } from '../lib/carnetSynthese';
-import { A_PROPOS, SONS_REGARDER, TITRE_A_PROPOS } from './aPropos';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Reglages from '../espaces/Reglages';
+import {
+  A_PROPOS,
+  MENTIONS,
+  SONS_REGARDER,
+  TITRE_A_PROPOS,
+  TITRE_MENTIONS,
+  mentionsAffichees,
+  type Mention,
+} from './aPropos';
+import documentTextesP23 from '../../../docs/patient/textes-p23.md?raw';
 import { FICHES, SECTIONS_PROTOCOLE } from './fiches';
 import documentFiches from '../../../docs/patient/fiches-a-relire-2026-12.md?raw';
 import {
@@ -826,5 +838,42 @@ describe('« À propos »', () => {
   it('le contrôle rougit sur une phrase de promesse (anti-raccourci)', () => {
     expect(interditsDans('Cette application vous aide à arrêter de fumer.')).toContain('promesse de traitement');
     expect(interditsDans('Ce traitement supprime l’envie de fumer.')).toContain('promesse de traitement');
+  });
+});
+
+describe("« Qui est derrière l'app » (P23/S2)", () => {
+  const doc = documentTextesP23.replace(/\r\n/g, '\n');
+  const section = doc.slice(doc.indexOf("## 19. Qui est derrière l'app"), doc.indexOf('## 20.'));
+  const valides = [...section.matchAll(/^- \*\*(.+?)\*\* :\n {2}> (.+)$/gm)].map(([, libelle, contenu]) => [libelle, contenu]);
+
+  const reglages = (mentions?: readonly Mention[]) =>
+    renderToStaticMarkup(
+      createElement(Reglages, { onBack: () => {}, onOuvrirProfil: () => {}, onOuvrirDonnees: () => {}, mentions }),
+    ).replace(/&#x27;/g, "'");
+
+  it('les quatre lignes sont celles du document validé, mot pour mot', () => {
+    expect(valides).toHaveLength(4);
+    expect(MENTIONS).toEqual(valides);
+  });
+
+  it('les quatre lignes sont rendues sous leur titre, avant les phrases de présentation', () => {
+    const html = reglages();
+    expect(html.indexOf(TITRE_MENTIONS)).toBeGreaterThan(html.indexOf(TITRE_A_PROPOS));
+    for (const [libelle, contenu] of valides) expect(html).toContain(`<dt>${libelle}</dt><dd>${contenu}</dd>`);
+    expect(html.indexOf('</dl>')).toBeGreaterThan(html.indexOf(TITRE_MENTIONS));
+    expect(html.indexOf('</dl>')).toBeLessThan(html.indexOf(A_PROPOS[0]));
+  });
+
+  it('une mention sans contenu ne s’affiche pas ; sans aucune, pas de titre', () => {
+    const vide: Mention = ['Contact', '  '];
+    expect(mentionsAffichees([MENTIONS[0], vide])).toEqual([MENTIONS[0]]);
+    const html = reglages([MENTIONS[0], vide]);
+    expect(html).toContain('<dt>Écrite par</dt>');
+    expect(html).not.toContain('<dt>Contact</dt>');
+    expect(reglages([vide])).not.toContain(TITRE_MENTIONS);
+  });
+
+  it('n’annonce ni « Relue par » ni « Dernière relecture » : aucune relecture n’a eu lieu', () => {
+    expect(reglages()).not.toMatch(/Relue par|Dernière relecture/i);
   });
 });

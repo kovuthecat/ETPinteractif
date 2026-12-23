@@ -13,6 +13,30 @@ import { lignesAide, type SegmentAide } from '../pointDuJour/etatPointDuJour';
 
 export const TITRE_A_PROPOS = 'À propos';
 
+/**
+ * « Qui est derrière l'app », en tête d'« À propos » (plan P23, S2 ; texte validé à la G1 du
+ * 2026-12-23, recopié mot pour mot de `docs/patient/textes-p23.md` §19). Aucune date de relecture
+ * médicale : elle n'a pas été renseignée, et le comité de relecture n'existe pas encore.
+ */
+export const TITRE_MENTIONS = "Qui est derrière l'app";
+
+export type Mention = readonly [libelle: string, contenu: string];
+
+export const MENTIONS: readonly Mention[] = [
+  [
+    'Écrite par',
+    'Thibault Galland, Infirmier en Pratique Avancée, Pathologies Chroniques Stabilisées ; Prévention et Polypathologies Courantes en Soins Primaires',
+  ],
+  ['Relecture', 'Comité de relecture à créer au sein de la CPTS'],
+  ['Financement', "Aucun pour l'instant"],
+  ['Contact', 'Sera renseigné au déploiement'],
+];
+
+/** Les mentions à afficher : une ligne sans contenu ne s'affiche pas. */
+export function mentionsAffichees(mentions: readonly Mention[]): Mention[] {
+  return mentions.filter(([, contenu]) => contenu.trim() !== '');
+}
+
 // à revalider (Thibault)
 const PRESENTATION: readonly string[] = [
   "Cette application réunit des informations et des outils pour qui veut arrêter de fumer ou fumer moins, sans remplacer un professionnel de santé.",

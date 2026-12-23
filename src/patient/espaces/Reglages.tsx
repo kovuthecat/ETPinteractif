@@ -1,5 +1,12 @@
 import { ChevronDown, ChevronLeft, ChevronRight, DatabaseBackup, UserRound } from 'lucide-react';
-import { A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
+import {
+  A_PROPOS,
+  MENTIONS,
+  TITRE_A_PROPOS,
+  TITRE_MENTIONS,
+  mentionsAffichees,
+  type Mention,
+} from '../compagnon/aPropos';
 import { TITRE_REGLAGES } from '../navigation';
 import { REVOIR_LA_PRESENTATION } from '../ouverture/textes';
 import { LIEN_SOURCES } from '../sources/sources';
@@ -16,15 +23,18 @@ interface ReglagesProps {
   onRevoirPresentation?: () => void;
   /** « Sources », en bas d'« À propos » (P22/S3) : empilé sur les Réglages ; absent : pas de lien. */
   onOuvrirSources?: () => void;
+  /** Les lignes de « Qui est derrière l'app » ; par défaut `MENTIONS`. */
+  mentions?: readonly Mention[];
 }
 
 /**
  * L'écran derrière la roue de Mon parcours (P16/S4, planche 7 de `patient-canevas.html`) : « Mon
- * profil », « Mes données », puis « À propos » — ce que l'app est et ne démontre pas, les auteurs des
- * sons, « Sources », « Revoir la présentation » —, replié par défaut comme il l'était sur Mon parcours.
+ * profil », « Mes données », puis « À propos » — qui est derrière l'app (P23/S2), ce qu'elle est et ne
+ * démontre pas, les auteurs des sons, « Sources », « Revoir la présentation » —, replié par défaut
+ * comme il l'était sur Mon parcours.
  *
  * Les numéros d'aide ne passent PAS ici : ils restent en permanence sur Mon parcours (réponse G1
- * n° 7). Aucun texte d'« À propos » ne change (`aPropos.ts`) ; seul le nom de l'écran est neuf.
+ * n° 7).
  */
 export default function Reglages({
   onBack,
@@ -32,7 +42,9 @@ export default function Reglages({
   onOuvrirDonnees,
   onRevoirPresentation,
   onOuvrirSources,
+  mentions = MENTIONS,
 }: ReglagesProps) {
+  const lignes = mentionsAffichees(mentions);
   return (
     <div className={styles.screen}>
       <button type="button" className={`btn btn--ghost ${styles.back}`} onClick={onBack}>
@@ -62,6 +74,19 @@ export default function Reglages({
           <ChevronDown size={20} aria-hidden="true" className={styles.aproposChevron} />
         </summary>
         <div className={styles.aproposCorps}>
+          {lignes.length > 0 && (
+            <>
+              <h2 className={styles.mentionsTitre}>{TITRE_MENTIONS}</h2>
+              <dl className={styles.mentions}>
+                {lignes.map(([libelle, contenu]) => (
+                  <div key={libelle}>
+                    <dt>{libelle}</dt>
+                    <dd>{contenu}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
           {A_PROPOS.map((phrase) => (
             <p key={phrase} className={styles.aproposPhrase}>
               {phrase}

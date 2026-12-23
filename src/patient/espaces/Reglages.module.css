@@ -112,6 +112,35 @@
   padding: 0 var(--space-md) var(--space-md);
 }
 
+/* « Qui est derrière l'app » (P23/S2) : en tête du bloc, séparé des phrases par un filet. */
+.mentionsTitre {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mentions {
+  margin: 0;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 62ch;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.mentions dt {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.mentions dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .aproposPhrase {
   margin: 0;
   max-width: 62ch;
