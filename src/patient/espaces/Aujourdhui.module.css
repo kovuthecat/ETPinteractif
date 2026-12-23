@@ -51,6 +51,11 @@
   margin-top: 16px;
 }
 
+/* « Mon premier jour », sous le repère. */
+.premierJour {
+  margin-top: 16px;
+}
+
 /* La phrase de « Plus tard » (sortie de la présentation), l'accusé de « Ranger ». */
 .phrase {
   margin: 0;

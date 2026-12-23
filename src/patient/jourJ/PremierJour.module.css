@@ -1,0 +1,58 @@
+/* « Mon premier jour » : même famille que la carte du jour choisi (CartesSuivi.module.css), qu'elle suit. */
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-md) 20px;
+  background: var(--color-nav-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.titre {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.titre:focus {
+  outline: none;
+}
+
+.titre:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 4px;
+}
+
+.encouragement {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.gestes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.geste {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--target-min);
+  padding: 4px 0;
+  box-sizing: border-box;
+  font-size: 15.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.geste input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-nav);
+}

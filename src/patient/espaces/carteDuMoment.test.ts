@@ -15,7 +15,7 @@ import { contexteVictoires } from '../progression/useProgression';
 import { victoiresObtenues } from '../progression/victoires';
 import { questionFaiteLe } from '../questions/QuestionRepartie';
 import { ORDRE_QUESTIONS } from '../tests/moteur';
-import { carteDuMoment, ORDRE_CARTES, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { carteDuMoment, ORDRE_CARTES, ordreCartes, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 
 const JOUR = '2026-12-15';
 const FICHE = FICHES[0];
@@ -129,8 +129,18 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
     expect(m).toEqual({ carte: 'objectif', ensuite: ['annonce'], revue: false });
   });
 
-  it('premiers pas et suivi ensemble : premiers pas d\'abord, le suivi sous « Ensuite »', () => {
+  it('le jour choisi pour arrêter passe devant les premiers pas (P23/S9) ; le reste ne bouge pas', () => {
     const prepare = { ...JOUR_CHOISI };
+    expect(ordreCartes({ objectif: prepare, jour: JOUR })).toEqual([
+      'objectif',
+      'suivi',
+      'premiersPas',
+      'choixCompagnon',
+      'annonce',
+      'pointDuJour',
+      'aLire',
+      'question',
+    ]);
     const m = carteDuMoment(
       rien({
         objectif: prepare,
@@ -140,10 +150,21 @@ describe('carteDuMoment — l\'ordre de la décision du 2026-12-15', () => {
       }),
     );
     expect(m).toEqual({
-      carte: 'premiersPas',
-      ensuite: ['suivi', 'choixCompagnon'],
+      carte: 'suivi',
+      ensuite: ['premiersPas', 'choixCompagnon'],
       revue: false,
     });
+  });
+
+  it('la question de la semaine garde son rang, après les premiers pas ; sans suivi dû, l\'ordre est celui d\'avant', () => {
+    const diminue = changerObjectif(objectif(), 'diminue', '2026-12-01', { cigsParJour: 12 });
+    const s = rien({ objectif: diminue, premiersPas: { objectif: 'diminue', range: false } });
+    expect(ordreCartes(s)).toEqual(ORDRE_CARTES);
+    expect(carteDuMoment(s)).toEqual({ carte: 'premiersPas', ensuite: ['suivi'], revue: false });
+    expect(ordreCartes(rien({ objectif: ARRETE }))).toEqual(ORDRE_CARTES);
+    expect(ordreCartes(rien())).toEqual(ORDRE_CARTES);
+    // La veille du jour choisi : pas encore.
+    expect(ordreCartes({ objectif: JOUR_CHOISI, jour: '2026-12-14' })).toEqual(ORDRE_CARTES);
   });
 
   it('premiers pas rangés, ou d\'un autre objectif : rien à montrer', () => {

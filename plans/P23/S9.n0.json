@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "session": "P23/S9",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "f935a9d741679b0b2273d27f7ba18b1b7caebaa132dab03652cf8f9d3946bb8a",
+  "nonSuivis": [
+    "src/patient/jourJ/PremierJour.module.css",
+    "src/patient/jourJ/PremierJour.tsx",
+    "src/patient/jourJ/etatJourJ.test.ts",
+    "src/patient/jourJ/etatJourJ.ts"
+  ],
+  "date": "2026-12-23T17:13:43.223Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 14945
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 18559
+    }
+  ]
+}

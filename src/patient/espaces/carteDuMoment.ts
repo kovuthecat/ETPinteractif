@@ -15,6 +15,7 @@ import type { VueCompagnon } from '../monCompagnon/regles';
 import { carteSuiviAMontrer } from '../objectif/CartesSuivi';
 import type { EtatObjectif, Jour } from '../objectif/objectif';
 import { carteObjectifDue } from '../objectif/regles';
+import { carteSuiviDue } from '../objectif/textesCartesSuivi';
 import { carteAMontrer, type EtatPremiersPas } from '../ouverture/etat';
 import { pasFaitParUnGeste, prochainPas, type SourcesPasFaits } from '../ouverture/premiersPas';
 import type { EtatPointDuJour } from '../pointDuJour/etatPointDuJour';
@@ -25,7 +26,7 @@ import type { ContexteVictoires } from '../progression/victoires';
 import { questionAPoser } from '../questions/QuestionRepartie';
 import type { Valeurs } from '../tests/banque';
 
-/** Les huit cartes d'Aujourd'hui, dans l'ordre de la carte du moment. */
+/** Les huit cartes d'Aujourd'hui, dans l'ordre de la carte du moment (hors jour de l'arrêt : `ordreCartes`). */
 export type IdCarte =
   | 'objectif'
   | 'premiersPas'
@@ -135,9 +136,18 @@ export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
   }
 }
 
+/**
+ * L'ordre des cartes ce jour-là : le jour choisi pour arrêter passe devant « Mon prochain pas » (décision
+ * du 2026-12-23, point 18). Les autres cartes de suivi gardent leur rang.
+ */
+export function ordreCartes(s: Pick<SourcesCarte, 'objectif' | 'jour'>): readonly IdCarte[] {
+  if (carteSuiviDue(s.objectif, s.jour) !== 'jourChoisi') return ORDRE_CARTES;
+  return ORDRE_CARTES.flatMap((id): IdCarte[] => (id === 'premiersPas' ? ['suivi', id] : id === 'suivi' ? [] : [id]));
+}
+
 /** La carte du moment : la première qui a quelque chose à montrer ; les suivantes, sous « Ensuite ». */
 export function carteDuMoment(s: SourcesCarte): CarteDuMoment {
-  const [carte = null, ...ensuite] = ORDRE_CARTES.filter((id) => aMontrer(id, s));
+  const [carte = null, ...ensuite] = ordreCartes(s).filter((id) => aMontrer(id, s));
   return { carte, ensuite, revue: revueDue(s.objectif, s.jour) };
 }
 

@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { ChevronRight, Plus } from 'lucide-react';
 import Compagnon, { lirePropositions } from '../compagnon/Compagnon';
 import { NOM_APP } from '../identite';
+import { premierJour } from '../jourJ/etatJourJ';
+import PremierJour from '../jourJ/PremierJour';
 import CarteChoixCompagnon from '../monCompagnon/CarteChoixCompagnon';
 import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { detailChoisi } from '../monCompagnon/textes';
@@ -109,8 +111,9 @@ function PhraseApresChoix({ objectif, de, dateArret, jour, ecritureImpossible }:
  * Espace Aujourd'hui : l'accueil (P16/S1, planche 1 de `design/maquettes/patient-canevas.html` ;
  * P18/S2, planche 3 de `design/maquettes/corrections-revue.html`). De haut en bas : le bandeau
  * (chemin de pierres, date du jour, nom de l'app) · **en tête**, le repère de l'objectif choisi (le
- * compte à rebours de « Je prépare un arrêt ») · **une** carte, celle du moment (`carteDuMoment` : la
- * première des huit qui a quelque chose à montrer — « Mon prochain pas » au premier jour) · la ligne
+ * compte à rebours de « Je prépare un arrêt ») · le jour de l'arrêt, « Mon premier jour » (P23/S9) ·
+ * **une** carte, celle du moment (`carteDuMoment` : la première des huit qui a quelque chose à montrer —
+ * « Mon prochain pas » au premier jour, le jour choisi pour arrêter quand il arrive) · la ligne
  * « Noter une cigarette » et son accusé · sous « Ensuite », **une** carte dépliée, la première chose
  * encore à faire, et « Voir le reste » qui déplie les suivantes (P22/S7, planche 3 de
  * `design/maquettes/audit-2026-12.html`). « Choisir mes repères » n'est plus ici : il vit dans Mon parcours.
@@ -144,6 +147,8 @@ export default function Aujourdhui({
   );
   /** « Plus tard » sur le dernier écran de la présentation : sa phrase se dit une fois, ici. */
   const [plusTardDit] = useState(() => depuisPresentation === 'plus-tard');
+  /** « J'arrête aujourd'hui » touché pendant cette visite : « Mon premier jour » reçoit le focus. */
+  const [arretTouche, setArretTouche] = useState(false);
   // « Où en êtes-vous ? » du premier choix (aucun objectif) : elle prend la place de tout le reste.
   // Pour « je n'y suis pas encore », la carte des quatorze jours ne prend la place de rien (`moment.revue`).
   const due = etat.objectif === null && carteObjectifDue(etat, jour);
@@ -223,6 +228,9 @@ export default function Aujourdhui({
         return etat.semaine?.date === jour && arrivee.semaine !== jour ? SEMAINE_NOTEE : null;
       case 'annonce':
         return details.length > arrivee.details ? detailChoisi(details[details.length - 1]) : null;
+      case 'premiersPas':
+        // Le jour de l'arrêt, « Mon prochain pas » est dans la suite : retirée d'ici, l'accusé s'y dit.
+        return rangeIci ? ACCUSE_RANGE : null;
       default:
         return null;
     }
@@ -306,7 +314,10 @@ export default function Aujourdhui({
               modifier={modifier}
               choisir={choisir}
               onOuvrirMonObjectif={onOuvrirMonObjectif}
-              onObjectifChoisi={(objectif, de) => setReponse({ objectif, de })}
+              onObjectifChoisi={(objectif, de) => {
+                setReponse({ objectif, de });
+                setArretTouche(objectif === 'arrete');
+              }}
             />
           )
         );
@@ -370,6 +381,13 @@ export default function Aujourdhui({
           ) : (
             <Indicateurs etat={etat} jour={jour} onOuvrirParcours={onOuvrirParcours} />
           )}
+        </div>
+      )}
+      {/* Le jour de l'arrêt (P23/S9), jusqu'au soir : hors de la carte du moment, figée à l'arrivée, alors que
+          « J'arrête aujourd'hui » peut venir d'être touché. */}
+      {premierJour(etat, jour) && (
+        <div className={styles.premierJour}>
+          <PremierJour jour={jour} prendreFocus={arretTouche} />
         </div>
       )}
       {/* La carte du moment, et ce qui se dit à sa place : la phrase de « Plus tard » (sortie de la

@@ -2,18 +2,21 @@
  * Rendu d'Aujourd'hui (P16/S1) avec un stockage simulé et la date fixée au mardi 15 décembre 2026 :
  * pour chaque rang de l'ordre, la carte choisie est rendue et affiche quelque chose ; la ligne
  * « Noter une cigarette » est là, « J'ai une envie de fumer » n'y est plus ; la carte ne change pas
- * pendant la visite. L'ordre lui-même (fonction pure) est prouvé par `carteDuMoment.test.ts`.
+ * pendant la visite. Ce qui se joue pendant une visite (P23/S9) est monté pour de vrai (`monter`). L'ordre lui-même (fonction pure) est prouvé par `carteDuMoment.test.ts`.
  */
-import { createElement } from 'react';
+import { act, createElement, type ReactElement } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { effacerDonneesPatient } from '../lib/storage';
+import { CLE_JOUR_J, ENCOURAGEMENT, GESTES_PREMIER_JOUR, TITRE_PREMIER_JOUR } from '../jourJ/etatJourJ';
 import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
 import { QUESTION_HUMEUR, HUMEURS } from '../pointDuJour/etatPointDuJour';
 import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
-import { JOUR_CHOISI } from '../objectif/textesCartesSuivi';
+import { J_ARRETE_AUJOURD_HUI, JOUR_CHOISI } from '../objectif/textesCartesSuivi';
 import { CLE_PREMIERS_PAS } from '../ouverture/etat';
-import { RANGER, TITRE_CARTE_PREMIERS_PAS, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
+import { ACCUSE_RANGE, RANGER, TITRE_CARTE_PREMIERS_PAS, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
 import { CLE_POINT_DU_JOUR, lirePointDuJour, repondreEtGarder } from '../pointDuJour/etatPointDuJour';
 import { CLE_PROGRESSION, etatVide as progressionVide } from '../progression/gestes';
 import { progression as progressionDe } from '../progression/points';
@@ -156,6 +159,220 @@ function carteRendue(html: string): string | null {
 function cartesDeLaSuite(html: string): string[] {
   return [...html.matchAll(/data-suite="([^"]+)"/g)].map((m) => m[1]);
 }
+
+// ---------------------------------------------------------------------------------------
+// Un écran monté pour de vrai (P23/S9) : effets, abonnements et gestes, dans la même visite
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Le strict nécessaire de DOM pour que `react-dom/client` monte un écran sous Node, sans dépendance
+ * ajoutée : un arbre de nœuds, le focus, et `querySelector(All)` sur un attribut. Un geste appelle le
+ * gestionnaire que React a posé sur l'élément.
+ */
+class Noeud {
+  static actif: Noeud | null = null;
+  enfants: Noeud[] = [];
+  parentNode: Noeud | null = null;
+  attributs = new Map<string, string>();
+  style: Record<string, unknown> = { setProperty() {} };
+  namespaceURI = 'http://www.w3.org/1999/xhtml';
+  nodeType: number;
+  nodeName: string;
+  nodeValue: string;
+  constructor(nodeType: number, nodeName: string, nodeValue = '') {
+    this.nodeType = nodeType;
+    this.nodeName = nodeName;
+    this.nodeValue = nodeValue;
+  }
+  get tagName() { return this.nodeName; }
+  get ownerDocument(): Noeud { return (globalThis as unknown as { document: Noeud }).document; }
+  get firstChild(): Noeud | null { return this.enfants[0] ?? null; }
+  get lastChild(): Noeud | null { return this.enfants.at(-1) ?? null; }
+  get nextSibling(): Noeud | null {
+    const freres = this.parentNode?.enfants ?? [];
+    return freres[freres.indexOf(this) + 1] ?? null;
+  }
+  get textContent(): string { return this.nodeType === 3 ? this.nodeValue : this.enfants.map((e) => e.textContent).join(' '); }
+  set textContent(t: string) { this.enfants = []; if (t !== '') this.appendChild(new Noeud(3, '#text', t)); }
+  insertBefore(n: Noeud, avant: Noeud | null) {
+    n.parentNode?.removeChild(n);
+    this.enfants.splice(avant === null ? this.enfants.length : this.enfants.indexOf(avant), 0, n);
+    n.parentNode = this;
+    return n;
+  }
+  appendChild(n: Noeud) { return this.insertBefore(n, null); }
+  removeChild(n: Noeud) {
+    this.enfants = this.enfants.filter((e) => e !== n);
+    n.parentNode = null;
+    if (Noeud.actif !== null && n.contains(Noeud.actif)) Noeud.actif = null;
+    return n;
+  }
+  contains(n: Noeud | null): boolean { return n !== null && (n === this || this.contains(n.parentNode)); }
+  setAttribute(k: string, v: unknown) { this.attributs.set(k, String(v)); }
+  getAttribute(k: string) { return this.attributs.get(k) ?? null; }
+  hasAttribute(k: string) { return this.attributs.has(k); }
+  removeAttribute(k: string) { this.attributs.delete(k); }
+  addEventListener() {}
+  removeEventListener() {}
+  focus() { Noeud.actif = this; }
+  scrollIntoView() {}
+  getBoundingClientRect() { return { top: 0 }; }
+  tous(): Noeud[] { return this.enfants.flatMap((e) => [e, ...e.tous()]); }
+  querySelectorAll(selecteur: string): Noeud[] {
+    const m = selecteur.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/);
+    if (m === null) throw new Error(`sélecteur non pris en charge : ${selecteur}`);
+    return this.tous().filter((n) => n.attributs.has(m[1]) && (m[2] === undefined || n.attributs.get(m[1]) === m[2]));
+  }
+  querySelector(selecteur: string) { return this.querySelectorAll(selecteur)[0] ?? null; }
+}
+
+let demonter: (() => void) | null = null;
+
+/** Monte un écran ; `quitter` le démonte (la visite est finie). */
+function monter(element: ReactElement) {
+  demonter?.();
+  const g = globalThis as unknown as Record<string, unknown>;
+  const doc = new Noeud(9, '#document');
+  const corps = new Noeud(1, 'BODY');
+  Object.assign(doc, {
+    createElement: (n: string) => new Noeud(1, n.toUpperCase()),
+    createElementNS: (_: string, n: string) => new Noeud(1, n),
+    createTextNode: (t: string) => new Noeud(3, '#text', t),
+    documentElement: corps,
+    body: corps,
+  });
+  Object.defineProperty(doc, 'activeElement', { get: () => Noeud.actif ?? corps });
+  g.document = doc;
+  g.window = { document: doc, HTMLIFrameElement: class {}, addEventListener() {}, removeEventListener() {}, scrollTo() {} };
+  Object.assign(doc, { defaultView: g.window });
+  g.IS_REACT_ACT_ENVIRONMENT = true;
+  Noeud.actif = null;
+  const racine = createRoot(corps as unknown as Element);
+  act(() => racine.render(element));
+  const quitter = () => {
+    act(() => racine.unmount());
+    delete g.document;
+    delete g.window;
+    demonter = null;
+  };
+  demonter = quitter;
+  const dit = () => corps.textContent.replace(/\s+/g, ' ');
+  const props = (n: Noeud) =>
+    (n as unknown as Record<string, Record<string, ((e: unknown) => void) | undefined>>)[
+      Object.keys(n).find((k) => k.startsWith('__reactProps$'))!
+    ];
+  const boutonsDits = (libelle: string) =>
+    corps.tous().filter((n) => n.nodeName === 'BUTTON' && n.textContent.replace(/\s+/g, ' ').trim() === libelle);
+  const cases = () => corps.tous().filter((n) => n.nodeName === 'INPUT' && props(n).onChange !== undefined);
+  return {
+    corps,
+    dit,
+    quitter,
+    /** Combien de boutons portent exactement ce libellé. */
+    boutons: (libelle: string) => boutonsDits(libelle).length,
+    toucher(libelle: string, rang = 0) {
+      const bouton = boutonsDits(libelle)[rang];
+      if (bouton === undefined) throw new Error(`pas de bouton « ${libelle} » : ${dit()}`);
+      act(() => {
+        bouton.focus();
+        props(bouton).onClick!({});
+      });
+    },
+    cocher: (rang: number) => act(() => props(cases()[rang]).onChange!({})),
+    cochees: () => cases().map((n) => props(n).checked as unknown as boolean),
+    /** Le texte de l'élément qui a le focus ; `null` : aucun. */
+    focus: () => Noeud.actif?.textContent ?? null,
+  };
+}
+
+afterEach(() => demonter?.());
+
+/** L'accueil monté, avec ses ouvertures notées dans `ouvertures`. */
+function visite(props: Partial<Parameters<typeof Aujourdhui>[0]> = {}) {
+  const ouvertures: unknown[] = [];
+  const noter = (nom: string) => (x?: unknown) => void ouvertures.push([nom, x]);
+  const ecran = monter(
+    createElement(Aujourdhui, {
+      onNoter: rien,
+      onOuvrirFiche: rien,
+      onOuvrirOutil: noter('outil'),
+      onOuvrirDossier: noter('dossier'),
+      onOuvrirParcours: rien,
+      onOuvrirComprendre: noter('comprendre'),
+      onOuvrirModule: noter('module'),
+      onOuvrirMonObjectif: noter('objectif'),
+      ...props,
+    }),
+  );
+  return { ...ecran, ouvertures };
+}
+
+describe("Aujourd'hui — le jour de l'arrêt (P23/S9)", () => {
+  /** « Je prépare », date du jour, premiers pas proposés : le cas qui enterrait le bouton. */
+  function jourJ(): void {
+    baseRang7();
+    poser(CLE_OBJECTIF, PREPARE_JOUR_CHOISI);
+    poser(CLE_PREMIERS_PAS, { objectif: 'prepare', range: false });
+  }
+
+  it("« J'arrête aujourd'hui » est la première carte ; « Mon prochain pas » vient dans la suite ; pas encore de premier jour", () => {
+    jourJ();
+    const html = accueil();
+    expect(carteRendue(html)).toBe('suivi');
+    expect(cartesDeLaSuite(html)).toEqual(['premiersPas']);
+    expect(texte(html).indexOf(J_ARRETE_AUJOURD_HUI)).toBeLessThan(texte(html).indexOf(TITRE_CARTE_PREMIERS_PAS));
+    expect(texte(html)).not.toContain(TITRE_PREMIER_JOUR);
+  });
+
+  it('touché : « Mon premier jour » apparaît dans la même visite, sous le repère, et son titre a le focus', () => {
+    jourJ();
+    const v = visite();
+    v.toucher(J_ARRETE_AUJOURD_HUI);
+    const t = v.dit();
+    expect(t).not.toContain(JOUR_CHOISI);
+    expect(t).toContain(`${TITRE_PREMIER_JOUR} ${ENCOURAGEMENT} ${GESTES_PREMIER_JOUR.join(' ')}`);
+    expect(t.indexOf("J'ai arrêté")).toBeLessThan(t.indexOf(TITRE_PREMIER_JOUR));
+    expect(t.indexOf(TITRE_PREMIER_JOUR)).toBeLessThan(t.indexOf('Noter une cigarette'));
+    expect(v.focus()).toBe(TITRE_PREMIER_JOUR);
+  });
+
+  it('les gestes cochés sont gardés à la visite suivante, sans rien compter ; vides après « Tout effacer »', () => {
+    jourJ();
+    const v = visite();
+    v.toucher(J_ARRETE_AUJOURD_HUI);
+    const compte = stockage.get(CLE_PROGRESSION);
+    v.cocher(0);
+    v.cocher(3);
+    v.cocher(0);
+    v.cocher(2);
+    expect(v.cochees()).toEqual([false, false, true, true]);
+    expect(stockage.get(CLE_PROGRESSION)).toBe(compte);
+    v.quitter();
+    const retour = visite();
+    expect(retour.cochees()).toEqual([false, false, true, true]);
+    // Une visite de plus ne vole pas le focus.
+    expect(retour.focus()).toBeNull();
+    act(() => effacerDonneesPatient());
+    expect(stockage.has(CLE_JOUR_J)).toBe(false);
+    expect(retour.dit()).not.toContain(TITRE_PREMIER_JOUR);
+  });
+
+  it('le lendemain, ou pour un arrêt plus ancien : la carte est absente', () => {
+    jourJ();
+    visite().toucher(J_ARRETE_AUJOURD_HUI);
+    expect(texte(accueil())).toContain(TITRE_PREMIER_JOUR);
+    vi.setSystemTime(new Date(2026, 11, 16, 8, 0));
+    expect(texte(accueil())).not.toContain(TITRE_PREMIER_JOUR);
+  });
+
+  it('« Ne plus afficher ici » depuis la suite : la carte part, l\'accusé se dit', () => {
+    jourJ();
+    const v = visite();
+    v.toucher(RANGER);
+    expect(v.dit()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
+    expect(v.dit()).toContain(ACCUSE_RANGE);
+  });
+});
 
 describe("Aujourd'hui — la carte du moment, rang par rang", () => {
   for (const [id, { preparer, affiche }] of Object.entries(RANGS) as [IdCarte, (typeof RANGS)[IdCarte]][]) {
