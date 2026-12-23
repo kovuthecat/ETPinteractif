@@ -223,8 +223,15 @@ s'ouvrent au toucher ; aucun domaine n'est obligatoire (M5).
 | A-pistes | « Ou partez d'une piste : certaines personnes pensent à… » | M6 (formulation du rapport, « certaines personnes pensent à… ») |
 | A-une-seule | « Une seule raison suffit. » | M5 (ne pas exiger une raison par domaine) ; M6 (un seul domaine permis) |
 
-Mots d'interface : « Suivant », « Passer » (sans source). « Passer » mène au temps suivant s'il y a au
-moins une raison, sinon ferme le parcours sans rien dire.
+Mots d'interface : « Suivant », « Passer » (sans source). « Passer » mène à la suite : au temps suivant
+s'il y a au moins une raison ; sinon à la carte, vide, les temps « préciser » et « le plus important »
+n'ayant pas de sens sans raison.
+
+> **Amendé le 2026-12-23** (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 16).
+> Avant, « Passer » sans raison fermait le module. La carte vide montre le titre du module, « Une seule
+> raison suffit. » (A-une-seule), la phrase de §E et le lien « Repasser par les trois temps » ; « Retour »
+> revient à ce premier temps. Aucune phrase neuve, aucune raison écrite. La carte vide ne paraît que par ce
+> chemin : ouvrir le module sans raison notée montre toujours le premier temps.
 
 ### A2. Les domaines et leurs suggestions
 

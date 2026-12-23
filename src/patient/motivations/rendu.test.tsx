@@ -337,12 +337,44 @@ describe('étapes pilotées de l\'extérieur', () => {
     expect(onEtape).toHaveBeenCalledWith({ temps: 'preciser', rang: 1 });
   });
 
-  it('« Passer » au premier temps sans raison ferme le module (onBack), sans rien écrire', () => {
+  it('« Passer » au premier temps sans raison mène à la carte vide, qui se voit ; rien n\'est écrit', () => {
     const onBack = vi.fn();
-    const { arbre } = monter({ onBack });
+    const onEtape = vi.fn();
+    const { arbre } = monter({ onBack, onEtape });
     gestionnaire<() => void>(arbre, 'onSuivant')();
+    expect(onBack).not.toHaveBeenCalled();
+    expect(onEtape).toHaveBeenCalledWith({ temps: 'carte', apresParcours: true });
+
+    // L'écran rendu à l'étape demandée : un contenu, et non le premier temps resté là.
+    const t = texte(rendre({ etape: onEtape.mock.calls[0][0] as EtapeMotivations }));
+    for (const s of [TITRE_MODULE, A_UNE_SEULE, E_AIDES, REPASSER, RETOUR]) expect(t).toContain(s);
+    expect(t).not.toContain(A_TITRE);
+    expect(t).not.toContain(D_TITRE);
+    expect(stockage.has(CLE_MOTIVATIONS)).toBe(false);
+  });
+
+  it('carte vide : « Retour » revient au premier temps (jamais une boucle), d\'où « Retour » quitte', () => {
+    const onBack = vi.fn();
+    const onEtape = vi.fn();
+    /** Le geste du bouton « ‹ Retour » à cette étape : le premier `onClick` de l'écran. */
+    function retour(etape: EtapeMotivations) {
+      const { arbre } = monter({ etape, onBack, onEtape });
+      gestionnaire<() => void>(arbre, 'onClick')();
+    }
+    retour({ temps: 'carte', apresParcours: true });
+    expect(onEtape).toHaveBeenLastCalledWith({ temps: 'explorer' });
+    expect(onBack).not.toHaveBeenCalled();
+    retour({ temps: 'explorer' });
     expect(onBack).toHaveBeenCalledTimes(1);
     expect(stockage.has(CLE_MOTIVATIONS)).toBe(false);
+  });
+
+  it('avec une raison, « Passer » mène toujours à « Avec vos mots »', () => {
+    poser({ raisons: ['Ma santé'] });
+    const onEtape = vi.fn();
+    const { arbre } = monter({ etape: { temps: 'explorer' }, onEtape });
+    gestionnaire<() => void>(arbre, 'onSuivant')();
+    expect(onEtape).toHaveBeenCalledWith({ temps: 'preciser', rang: 0 });
   });
 });
 
@@ -378,6 +410,11 @@ describe('enchaînement des temps', () => {
     ]);
   });
 
+  it('sans raison : explorer, puis la carte vide, puis la sortie', () => {
+    expect(parcours(avec(0))).toEqual([{ temps: 'carte', apresParcours: true }, null]);
+    expect(etapePrecedente({ temps: 'carte', apresParcours: true }, avec(0))).toEqual({ temps: 'explorer' });
+  });
+
   it('« Retour » remonte les temps ; depuis la carte ou le premier temps sans raison, il quitte', () => {
     const m = avec(3);
     expect(etapePrecedente({ temps: 'essentiel' }, m)).toEqual({ temps: 'preciser', rang: 2 });
@@ -392,6 +429,11 @@ describe('enchaînement des temps', () => {
     expect(normaliserEtape({ temps: 'preciser', rang: 5 }, avec(2))).toEqual({ temps: 'essentiel' });
     expect(normaliserEtape({ temps: 'essentiel' }, avec(1))).toEqual({ temps: 'carte', apresParcours: true });
     expect(normaliserEtape({ temps: 'carte' }, avec(0))).toEqual({ temps: 'explorer' });
+    // L'exception ne vaut que pour la carte atteinte au bout du parcours (« Passer » sans raison).
+    expect(normaliserEtape({ temps: 'carte', apresParcours: true }, avec(0))).toEqual({
+      temps: 'carte',
+      apresParcours: true,
+    });
     expect(etapeDEntree(avec(0))).toEqual({ temps: 'explorer' });
     expect(etapeDEntree(avec(2))).toEqual({ temps: 'carte' });
   });

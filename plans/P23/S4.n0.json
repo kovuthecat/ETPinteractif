@@ -3,24 +3,21 @@
   "session": "P23/S4",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "dbbcebb42367b401fdffe46b884cd2796f68e9c42edbfccf3bc0b202db0efecc",
-  "nonSuivis": [
-    "src/patient/dossiers/quizFait.test.tsx",
-    "src/patient/dossiers/quizFaits.ts"
-  ],
-  "date": "2026-12-23T16:59:39.164Z",
+  "empreinte": "06c1ec1b1cdcf25bfe0e4e2b37412d2a3535ed23473d82cb855faeb5ac2141d3",
+  "nonSuivis": [],
+  "date": "2026-12-23T17:00:57.049Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 13195
+      "dureeMs": 13947
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 16765
+      "dureeMs": 16442
     }
   ]
 }

@@ -57,7 +57,8 @@ import styles from './MesMotivations.module.css';
  * - `explorer` : « Ce qui compte pour vous » ;
  * - `preciser` : « Avec vos mots », pour la raison de rang `rang` dans `raisons` ;
  * - `essentiel` : « Le plus important » (seulement s'il y a au moins deux raisons) ;
- * - `carte` : la carte « Mes raisons » ; `apresParcours` montre la phrase sur les aides (§E) ;
+ * - `carte` : la carte « Mes raisons » ; `apresParcours` montre la phrase sur les aides (§E). Atteinte
+ *   ainsi sans raison notée (« Passer » au premier temps), elle est vide : « Une seule raison suffit. » ;
  * - `modifier` : l'écran d'avant P17, inchangé.
  */
 export type EtapeMotivations =
@@ -80,12 +81,13 @@ function apresPreciser(n: number): EtapeMotivations {
 /**
  * Étape affichable pour ces données : un rang qui ne désigne plus de raison (raisons retirées
  * entre-temps) passe à la suite ; un temps qui n'a plus lieu d'être (carte ou précision sans
- * raison) ramène au premier temps.
+ * raison) ramène au premier temps. Une exception : la carte atteinte au bout du parcours
+ * (`apresParcours`) reste affichée sans raison, pour que « Passer » mène quelque part.
  */
 export function normaliserEtape(e: EtapeMotivations, m: Motivations): EtapeMotivations {
   const n = m.raisons.length;
   if (e.temps === 'modifier' || e.temps === 'explorer') return e;
-  if (n === 0) return { temps: 'explorer' };
+  if (n === 0) return e.temps === 'carte' && e.apresParcours ? e : { temps: 'explorer' };
   if (e.temps === 'preciser') return e.rang >= 0 && e.rang < n ? e : apresPreciser(n);
   if (e.temps === 'essentiel' && n < 2) return { temps: 'carte', apresParcours: true };
   return e;
@@ -97,8 +99,9 @@ export function etapeSuivante(etape: EtapeMotivations, m: Motivations): EtapeMot
   const n = m.raisons.length;
   switch (e.temps) {
     case 'explorer':
-      // §A1 : « Passer » mène au temps suivant s'il y a au moins une raison, sinon ferme le parcours.
-      return n > 0 ? { temps: 'preciser', rang: 0 } : null;
+      // §A1 : « Passer » mène à la suite. Sans raison, « préciser » et « le plus important » n'ont
+      // pas de sens : c'est la carte, vide (décision 2026-12-23, n° 16).
+      return n > 0 ? { temps: 'preciser', rang: 0 } : { temps: 'carte', apresParcours: true };
     case 'preciser':
       return e.rang + 1 < n ? { temps: 'preciser', rang: e.rang + 1 } : apresPreciser(n);
     case 'essentiel':
@@ -124,7 +127,8 @@ export function etapePrecedente(etape: EtapeMotivations, m: Motivations): EtapeM
     case 'modifier':
       return { temps: 'carte' };
     case 'carte':
-      return null;
+      // La carte vide n'a rien à garder : « Retour » ramène au premier temps, d'où il quitte.
+      return n > 0 ? null : { temps: 'explorer' };
   }
 }
 
@@ -235,6 +239,7 @@ export default function ParcoursMotivations({ onBack, etape: etapePilotee, onEta
         <>
           <h1 className={styles.titre}>{TITRE_MODULE}</h1>
           <CarteMesRaisons motivations={m} onModifier={() => aller({ temps: 'modifier' })} />
+          {m.raisons.length === 0 && <p className={styles.consigne}>{A_UNE_SEULE}</p>}
           {etape.apresParcours && <p className={styles.aidesPreuves}>{E_AIDES}</p>}
           <button type="button" className={styles.lien} onClick={() => aller({ temps: 'explorer' })}>
             {REPASSER} ›

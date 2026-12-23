@@ -212,6 +212,13 @@ describe('« Mes motivations » : chaque écran se passe', () => {
     }
   });
 
+  it('sans raison notée, la carte atteinte par « Passer » garde « Retour » et le retour aux trois temps', () => {
+    const etape: EtapeMotivations = { temps: 'carte', apresParcours: true };
+    const html = renderToStaticMarkup(createElement(ParcoursMotivations, { onBack: rien, etape }));
+    expect(boutonActif(html, textesMotivations.RETOUR)).toBe(true);
+    expect(boutonActif(html, `${textesMotivations.REPASSER} ›`)).toBe(true);
+  });
+
   it('aucun champ n’est obligatoire : ni « required » ni « aria-required » dans aucun écran', () => {
     for (const etape of [{ temps: 'explorer' }, { temps: 'preciser', rang: 0 }, { temps: 'essentiel' }, { temps: 'carte' }] as EtapeMotivations[]) {
       expect(rendre(etape), etape.temps).not.toMatch(/\brequired\b|aria-required/);
