@@ -109,7 +109,12 @@ Limite : des personnages simulés ne remplacent pas de vrais patients.
 28. **Page pour les soignants**, A4 : phrase de trente secondes, QR, ce que l'app fait et ne fait pas, position sur
     la découpe, le plafond et la nuit, quand rappeler, pour qui ne pas la proposer, comment tout effacer.
 
-Phrases neuves des points 18 à 21, 24 et 28 : à écrire dans le plan et à relire par Thibault avant d'être codées.
+Phrases neuves des points 13, 18 à 21, 24, 27 et 28 : **relues et validées par Thibault le 2026-12-23**, à recopier de
+`docs/patient/textes-p23.md`. Précisions données à cette relecture :
+- **Plafond (1)** : le dessin illustre la méthode, il ne limite pas le nombre de patchs prescrits ; une phrase le dit.
+- **« J'ai repris » (20)** : après « Pas maintenant » ou « Je continue », la question revient au bout de sept jours.
+- **« Plus tard » (21)** : aucune réponse n'est enregistrée, la question revient le lendemain.
+- **Premiers pas (27)** : les trois pas qui renvoient à une page à lire se cochent par « C'est fait ».
 
 ## Après la séance
 
@@ -146,4 +151,4 @@ présentés à la CPTS comme la suite.
 | résultat visé | READY | « Ce que ça change », choix de Thibault point par point |
 | vérification | READY | tests de logique (plafond, 72 h, trois jours sur sept, ordre des cartes) + N1 à 360 × 640 + N2 au téléphone |
 | périmètre | READY | partie « Avant la séance » ; consultation figée sauf le point 8 |
-| cohérence | OPEN | *tâche* (Thibault) : fournir les mentions du point 13 et la date de la séance. *Décision* (Thibault), pendant le plan : relire les phrases neuves avant leur codage. Aucune ne bloque l'écriture du plan |
+| cohérence | READY | phrases neuves et mentions du point 13 rendues le 2026-12-23 (`docs/patient/textes-p23.md`). La date de la séance reste inconnue, sans effet sur le plan |

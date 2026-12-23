@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Dernière mise à jour : 2026-12-23 — `cadrer`
+Dernière mise à jour : 2026-12-23 — `nouveau-plan P23`
 
 ## Vision
 
@@ -51,7 +51,7 @@ Jalon et ordre des lots : `PROJECT_BRIEF.md` (« Roadmap / jalons ») et les dé
 - [x] Illustrations validées le 2026-12-19 intégrées dans l'app patient — livré P20 (2026-12-19)
 - [x] Noter une pensée-piège sur le moment (envie, carnet) + libellé de l'échelle d'envie — livré P21 (2026-12-20) (`docs/decisions/2026-12-20-app-patient-noter-pensee-sur-le-moment.md`)
 - [x] Corrections de l'audit du 2026-12-22 (textes cliniques, écrans, sources, fiches à relire) — livré P22 (2026-12-22) (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`)
-- [ ] Corrections avant la présentation à la CPTS (sécurité, langage, moments clés, page soignants) — cadré → `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`
+- [ ] Corrections avant la présentation à la CPTS (sécurité, langage, moments clés, page soignants) — planifié → P23 · `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`
 - [ ] Après la présentation : écran « Pour mon rendez-vous », tentatives passées, craintes plus directes, pas à 1, 3 et 6 mois, taille du texte réglable, lecture plus facile — cadré → `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`
 - [ ] À proposer à la CPTS comme la suite : annuaire local et pilote — à cadrer après la séance
 
