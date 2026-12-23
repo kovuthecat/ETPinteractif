@@ -15,7 +15,7 @@ import { contexteVictoires } from '../progression/useProgression';
 import { victoiresObtenues } from '../progression/victoires';
 import { questionFaiteLe } from '../questions/QuestionRepartie';
 import { ORDRE_QUESTIONS } from '../tests/moteur';
-import { carteDuMoment, ORDRE_CARTES, ordreCartes, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
+import { carteDuMoment, ORDRE_CARTES, ordreCartes, plusTardAujourdhui, premierGesteFait, resteAFaire, type IdCarte, type SourcesCarte } from './carteDuMoment';
 
 const JOUR = '2026-12-15';
 const FICHE = FICHES[0];
@@ -27,9 +27,12 @@ function objectif(patch: Partial<EtatObjectif> = {}): EtatObjectif {
   return { ...OBJECTIF_VIDE, journeesSansTabac: [], silences: {}, ...patch };
 }
 
-/** Sans objectif, carte passée aujourd'hui, et rien d'autre : aucune carte n'a rien à montrer. */
+/** Un objectif choisi (« j'ai arrêté », depuis dix jours) : aucune carte de suivi n'est due. */
+const ARRETE = changerObjectif(objectif(), 'arrete', '2026-12-05', { dateArret: '2026-12-05' });
+
+/** « J'ai arrêté », sans premiers pas proposés, et rien d'autre : aucune carte n'a rien à montrer. */
 function rien(patch: Partial<SourcesCarte> = {}): SourcesCarte {
-  const obj = patch.objectif ?? objectif({ silences: { carteObjectif: JOUR } });
+  const obj = patch.objectif ?? ARRETE;
   return {
     objectif: obj,
     jour: JOUR,
@@ -47,8 +50,6 @@ function rien(patch: Partial<SourcesCarte> = {}): SourcesCarte {
   };
 }
 
-/** Un objectif choisi (« j'ai arrêté », depuis dix jours) : aucune carte de suivi n'est due. */
-const ARRETE = changerObjectif(objectif(), 'arrete', '2026-12-05', { dateArret: '2026-12-05' });
 /** « Je prépare », date prévue aujourd'hui : la carte du jour choisi est due. */
 const JOUR_CHOISI = changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: JOUR });
 
@@ -56,7 +57,7 @@ const JOUR_CHOISI = changerObjectif(objectif(), 'prepare', '2026-12-01', { dateP
  * Un outil mené au bout (« J'ai terminé ») — le premier geste qui ouvre le choix du compagnon (P18,
  * planche 3) —, ses victoires et son niveau déjà annoncés : il n'allume pas l'annonce.
  */
-function outilTermine(obj: EtatObjectif = objectif({ silences: { carteObjectif: JOUR } })): EtatProgression {
+function outilTermine(obj: EtatObjectif = ARRETE): EtatProgression {
   const p = { ...progressionVide(), outils: { 'outil-respiration': 1 } };
   const ctx = contexteVictoires(obj, JOUR);
   return {
@@ -236,6 +237,26 @@ describe('« Mon prochain pas » et le choix du compagnon (P18/S2, planche 3)', 
       sourcesPas: { ...SOURCES_PAS_VIDES, raisons: 2 },
     });
     expect(carteDuMoment(unPas)).toMatchObject({ carte: 'premiersPas', ensuite: ['choixCompagnon'] });
+  });
+});
+
+describe('« Plus tard » touché aujourd\'hui (P23/S9)', () => {
+  const PLUS_TARD = objectif({ silences: { carteObjectif: JOUR } });
+
+  it('les pas de « je n\'y suis pas encore », sans aucun premier pas enregistré ; tous faits, plus rien', () => {
+    expect(carteDuMoment(rien({ objectif: PLUS_TARD }))).toEqual({ carte: 'premiersPas', ensuite: [], revue: false });
+    const faits = { ...SOURCES_PAS_VIDES, raisons: 1, craintes: 1, dossiersLus: ['pourquoi-si-dur'] };
+    expect(carteDuMoment(rien({ objectif: PLUS_TARD, sourcesPas: faits })).carte).toBeNull();
+  });
+
+  it('ne vaut que ce jour-là, et sans objectif : le lendemain, la question seule', () => {
+    expect(plusTardAujourdhui(PLUS_TARD, JOUR)).toBe(true);
+    expect(plusTardAujourdhui(objectif(), JOUR)).toBe(false);
+    expect(plusTardAujourdhui({ ...ARRETE, silences: { carteObjectif: JOUR } }, JOUR)).toBe(false);
+    expect(plusTardAujourdhui(PLUS_TARD, '2026-12-16')).toBe(false);
+    const lendemain = carteDuMoment(rien({ objectif: PLUS_TARD, jour: '2026-12-16' }));
+    expect(lendemain.carte).toBe('objectif');
+    expect(lendemain.ensuite).not.toContain('premiersPas');
   });
 });
 

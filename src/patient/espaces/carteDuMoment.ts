@@ -96,6 +96,15 @@ export function revueDue(objectif: EtatObjectif, jour: Jour): boolean {
 }
 
 /**
+ * « Plus tard » touché aujourd'hui, sans objectif (P23/S9 ; décision du 2026-12-23, point 21) : l'accueil
+ * est celui de « je n'y suis pas encore », sans que cette réponse soit enregistrée. Le lendemain, la
+ * question revient et cet accueil s'efface de lui-même.
+ */
+export function plusTardAujourdhui(objectif: EtatObjectif, jour: Jour): boolean {
+  return objectif.objectif === null && !carteObjectifDue(objectif, jour);
+}
+
+/**
  * Un premier geste a-t-il eu lieu (P18, planche 3, « Compagnon le premier jour ») ? Un outil mené au
  * bout, une envie traversée, ou un premier pas fait — la date choisie en répondant à « Où en
  * êtes-vous ? » n'en est pas un. Avant, le choix du compagnon n'est pas proposé.
@@ -109,7 +118,9 @@ export function premierGesteFait(s: Pick<SourcesCarte, 'objectif' | 'progression
 /**
  * La carte a-t-elle quelque chose à montrer ? Les cartes de l'objectif (2 à 4) gardent la règle de
  * placement de l'accueil : jamais tant que « Où en êtes-vous ? » est due (une proposition à la fois).
- * « Mon prochain pas » : tant qu'il reste un pas à faire. Le choix du compagnon : après un premier geste.
+ * « Mon prochain pas » : tant qu'il reste un pas à faire ; après « Plus tard », les pas de « je n'y suis
+ * pas encore », sans état des premiers pas (rien n'est proposé, donc rien n'est écrit). Le choix du
+ * compagnon : après un premier geste.
  */
 export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
   const due = questionDue(s);
@@ -118,6 +129,7 @@ export function aMontrer(id: IdCarte, s: SourcesCarte): boolean {
     case 'objectif':
       return due;
     case 'premiersPas':
+      if (plusTardAujourdhui(s.objectif, s.jour)) return prochainPas('reflexion', s.sourcesPas) !== null;
       return (
         !due && objectif !== null && carteAMontrer(s.premiersPas, objectif) && prochainPas(objectif, s.sourcesPas) !== null
       );

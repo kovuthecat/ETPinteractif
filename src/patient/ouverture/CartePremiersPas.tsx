@@ -54,6 +54,8 @@ interface ListePasProps extends OuverturesPas {
   objectif: Objectif;
   etat: Pick<EtatObjectif, 'datePrevue'>;
   jour?: Jour;
+  /** Ouvrir un pas ne garde aucune trace (après « Plus tard » : aucun premier pas n'est proposé). */
+  sansTrace?: boolean;
 }
 
 /** Les sources des pas faits : celles reçues de l'écran, sinon relues une fois, au montage. */
@@ -67,6 +69,7 @@ interface UnPasProps extends OuverturesPas {
   pas: PasDebut;
   numero: number;
   fait: boolean;
+  sansTrace?: boolean;
 }
 
 /**
@@ -74,7 +77,7 @@ interface UnPasProps extends OuverturesPas {
  * visible, puis le nom de l'écran cible suivi de « › », qui l'ouvre (En attente n° 1, réponse
  * (1-i)). Toucher ce lien garde le pas « touché » (`toucherPas`) avant d'ouvrir son écran.
  */
-function UnPas({ objectif, pas, numero, fait, ...ouvertures }: UnPasProps) {
+function UnPas({ objectif, pas, numero, fait, sansTrace = false, ...ouvertures }: UnPasProps) {
   return (
     <li className={styles.unPas} data-pas-fait={fait ? '' : undefined}>
       {fait ? (
@@ -93,7 +96,7 @@ function UnPas({ objectif, pas, numero, fait, ...ouvertures }: UnPasProps) {
           type="button"
           className={`btn btn--tertiary ${styles.pasLien}`}
           onClick={() => {
-            toucherPas(clePas(pas.cible), objectif);
+            if (!sansTrace) toucherPas(clePas(pas.cible), objectif);
             ouvrirCiblePas(pas.cible, ouvertures);
           }}
         >
@@ -124,8 +127,8 @@ function ListePas({ objectif, etat, jour, faits, ...ouvertures }: ListePasProps 
 }
 
 interface CartePremiersPasProps extends ListePasProps {
-  /** « Ne plus afficher ici » : la carte quitte Aujourd'hui. */
-  onRanger: () => void;
+  /** « Ne plus afficher ici » : la carte quitte Aujourd'hui. Absent : pas de lien, et rien n'est écrit. */
+  onRanger?: () => void;
   /** Ce que l'écran a déjà lu des pas faits (la carte du moment s'en sert aussi) ; absent : relu ici. */
   sources?: SourcesPasFaits;
 }
@@ -135,7 +138,8 @@ interface CartePremiersPasProps extends ListePasProps {
  * **un seul** pas, le premier qui n'est pas fait, son rang (« 2 sur 5 »), puis « Voir tous mes
  * premiers pas », qui déplie la liste entière, les pas faits cochés. « Je n'y suis pas encore »
  * garde ses trois pas à la suite, sous « Pour commencer à y voir clair » (planche 2). La carte reste
- * tant que la personne ne la retire pas (« Ne plus afficher ici ») ; rien n'y est imposé.
+ * tant que la personne ne la retire pas (« Ne plus afficher ici ») ; rien n'y est imposé. Après « Plus
+ * tard », elle montre les mêmes trois pas sans ce lien : elle part d'elle-même le lendemain.
  */
 export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CartePremiersPasProps) {
   const id = useId();
@@ -151,10 +155,12 @@ export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CarteP
         <h2 id={`${id}-titre`} className={styles.carteTitre}>
           {titreCartePremiersPas(objectif)}
         </h2>
-        <ListePas {...liste} faits={faits} />
-        <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>
-          {RANGER}
-        </button>
+        <ListePas {...liste} faits={faits} sansTrace={onRanger === undefined} />
+        {onRanger && (
+          <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>
+            {RANGER}
+          </button>
+        )}
       </section>
     );
   }
@@ -187,9 +193,11 @@ export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CarteP
         {VOIR_TOUS_MES_PREMIERS_PAS}
         {deplie ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
       </button>
-      <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>
-        {RANGER}
-      </button>
+      {onRanger && (
+        <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>
+          {RANGER}
+        </button>
+      )}
     </section>
   );
 }

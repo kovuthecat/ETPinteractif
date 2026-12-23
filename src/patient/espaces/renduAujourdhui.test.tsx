@@ -2,21 +2,26 @@
  * Rendu d'Aujourd'hui (P16/S1) avec un stockage simulé et la date fixée au mardi 15 décembre 2026 :
  * pour chaque rang de l'ordre, la carte choisie est rendue et affiche quelque chose ; la ligne
  * « Noter une cigarette » est là, « J'ai une envie de fumer » n'y est plus ; la carte ne change pas
- * pendant la visite. Ce qui se joue pendant une visite (P23/S9) est monté pour de vrai (`monter`). L'ordre lui-même (fonction pure) est prouvé par `carteDuMoment.test.ts`.
+ * pendant la visite. Ce qui se joue pendant une visite (P23/S9) est monté pour de vrai (`monter`).
+ * L'ordre lui-même (fonction pure) est prouvé par `carteDuMoment.test.ts`.
  */
 import { act, createElement, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CLE_CRAINTES } from '../craintes/craintes';
+import { CLE_DOSSIERS } from '../dossiers/etat';
 import { effacerDonneesPatient } from '../lib/storage';
 import { CLE_JOUR_J, ENCOURAGEMENT, GESTES_PREMIER_JOUR, TITRE_PREMIER_JOUR } from '../jourJ/etatJourJ';
 import { CLE_COMPAGNON, etatCompagnonVide } from '../monCompagnon/etat';
 import { QUESTION_HUMEUR, HUMEURS } from '../pointDuJour/etatPointDuJour';
 import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
+import { CHOISIR_MON_OBJECTIF, PHRASE_PLUS_TARD, PLUS_TARD, REPERE_REFLEXION } from '../objectif/textes';
 import { J_ARRETE_AUJOURD_HUI, JOUR_CHOISI } from '../objectif/textesCartesSuivi';
 import { CLE_PREMIERS_PAS } from '../ouverture/etat';
-import { ACCUSE_RANGE, RANGER, TITRE_CARTE_PREMIERS_PAS, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
+import { ACCUSE_RANGE, RANGER, TITRE_CARTE_PREMIERS_PAS, titreCartePremiersPas, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
+import { terminerPlusTard } from '../ouverture/Presentation';
 import { CLE_POINT_DU_JOUR, lirePointDuJour, repondreEtGarder } from '../pointDuJour/etatPointDuJour';
 import { CLE_PROGRESSION, etatVide as progressionVide } from '../progression/gestes';
 import { progression as progressionDe } from '../progression/points';
@@ -67,13 +72,13 @@ function poser(cle: string, valeur: unknown): void {
 }
 
 /**
- * Un stockage où les cartes de rang 1 à 6 n'ont rien à montrer : sans objectif, carte passée
- * aujourd'hui ; « Choisir un compagnon » remis à plus tard ; aucune annonce ; point du jour passé.
+ * Un stockage où les cartes de rang 1 à 6 n'ont rien à montrer : « j'ai arrêté » depuis dix jours,
+ * sans premiers pas proposés ; « Choisir un compagnon » remis à plus tard ; aucune annonce ; point du jour passé.
  * Les réponses (le profil de `Compagnon.test.ts`) donnent « À lire aujourd'hui » (rang 7) et
  * laissent des questions (rang 8).
  */
 function baseRang7(): void {
-  poser(CLE_OBJECTIF, objectif({ silences: { carteObjectif: JOUR } }));
+  poser(CLE_OBJECTIF, ARRETE);
   poser(CLE_COMPAGNON, { ...etatCompagnonVide(), plusTard: true });
   poser(CLE_PROGRESSION, progressionVide());
   poser(CLE_POINT_DU_JOUR, { jour: JOUR, humeur: null, confiance: null, passe: true });
@@ -88,7 +93,7 @@ function baseRang7(): void {
  */
 function outilTermine() {
   const p = { ...progressionVide(), outils: { 'outil-respiration': 1 } };
-  const ctx = contexteVictoires(objectif({ silences: { carteObjectif: JOUR } }), JOUR);
+  const ctx = contexteVictoires(ARRETE, JOUR);
   return {
     ...p,
     victoiresAnnoncees: victoiresObtenues(p, ctx).map((v) => v.id),
@@ -371,6 +376,85 @@ describe("Aujourd'hui — le jour de l'arrêt (P23/S9)", () => {
     v.toucher(RANGER);
     expect(v.dit()).not.toContain(TITRE_CARTE_PREMIERS_PAS);
     expect(v.dit()).toContain(ACCUSE_RANGE);
+  });
+});
+
+describe("Aujourd'hui — « Plus tard » mène à un accueil pour qui hésite (P23/S9)", () => {
+  const TITRE_REFLEXION = titreCartePremiersPas('reflexion');
+  const TROIS_PAS = ['Ce qui compte pour moi', "Ce qui m'inquiète", 'Comprendre ma dépendance'];
+
+  /** Ni objectif, ni premiers pas enregistrés : « Plus tard » n'est pas une réponse. */
+  function rienDEcrit(): void {
+    expect(JSON.parse(stockage.get(CLE_OBJECTIF)!).objectif).toBeNull();
+    expect(stockage.has(CLE_PREMIERS_PAS)).toBe(false);
+  }
+
+  /** Le repère sans son libellé, puis les trois pas, sans « Ne plus afficher ici » ni la question. */
+  function accueilDeQuiHesite(t: string): void {
+    expect(t).toContain(`${REPERE_REFLEXION} ${CHOISIR_MON_OBJECTIF}`);
+    expect(t.indexOf(REPERE_REFLEXION)).toBeLessThan(t.indexOf(TITRE_REFLEXION));
+    for (const pas of TROIS_PAS) expect(t).toContain(pas);
+    for (const absent of ["Je n'y suis pas encore", 'Changer de réponse', RANGER, 'Où en êtes-vous']) expect(t).not.toContain(absent);
+  }
+
+  it('depuis la carte de l\'accueil, dans la même visite ; ouvrir un pas n\'écrit rien ; au retour, la carte est là', () => {
+    const v = visite();
+    expect(v.dit()).not.toContain(TITRE_REFLEXION);
+    v.toucher(PLUS_TARD);
+    accueilDeQuiHesite(v.dit());
+    rienDEcrit();
+    v.toucher('Mes motivations');
+    expect(v.ouvertures).toEqual([['module', 'motivations']]);
+    rienDEcrit();
+    v.quitter();
+    accueilDeQuiHesite(visite().dit());
+  });
+
+  it('depuis la présentation : le même accueil, et la phrase de « Plus tard » une fois', () => {
+    terminerPlusTard();
+    const html = renderToStaticMarkup(
+      createElement(Aujourdhui, {
+        onNoter: rien,
+        onOuvrirFiche: rien,
+        onOuvrirOutil: rien,
+        onOuvrirParcours: rien,
+        onOuvrirMonObjectif: rien,
+        depuisPresentation: 'plus-tard',
+      }),
+    );
+    accueilDeQuiHesite(texte(html));
+    expect(carteRendue(html)).toBe('premiersPas');
+    expect(texte(html).split(PHRASE_PLUS_TARD)).toHaveLength(2);
+    rienDEcrit();
+  });
+
+  it('« Choisir mon objectif » ouvre « Mon objectif », sans réponse pré-choisie', () => {
+    terminerPlusTard();
+    const v = visite();
+    v.toucher(`${REPERE_REFLEXION} ${CHOISIR_MON_OBJECTIF}`);
+    expect(v.ouvertures).toEqual([['objectif', undefined]]);
+  });
+
+  it('un pas fait se coche ; les trois faits, la carte s\'efface, le repère reste', () => {
+    terminerPlusTard();
+    poser(CLE_MOTIVATIONS, { raisons: ['Mon souffle'], confiance: null });
+    const v = visite();
+    expect(v.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(1);
+    v.quitter();
+    poser(CLE_CRAINTES, { cochees: [], libres: ['Grossir'], lignes: {} });
+    poser(CLE_DOSSIERS, { lus: { 'pourquoi-si-dur': '2026-12-15' } });
+    const t = texte(accueil());
+    expect(t).not.toContain(TITRE_REFLEXION);
+    expect(t).toContain(REPERE_REFLEXION);
+  });
+
+  it('le lendemain : la question, sans cet accueil', () => {
+    terminerPlusTard();
+    vi.setSystemTime(new Date(2026, 11, 16, 8, 0));
+    const html = accueil();
+    expect(carteRendue(html)).toBe('objectif');
+    expect(texte(html)).not.toContain(REPERE_REFLEXION);
+    expect(texte(html)).not.toContain(TITRE_REFLEXION);
   });
 });
 
