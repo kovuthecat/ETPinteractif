@@ -34,6 +34,7 @@ import {
   RANGER,
   TITRE_CARTE_PREMIERS_PAS,
   VOIR_TOUS_MES_PREMIERS_PAS,
+  SOURCES_PAS_VIDES,
 } from './premiersPas';
 import sourceEtat from './etat.ts?raw';
 import Presentation, { terminerPlusTard, terminerSurChoix } from './Presentation';
@@ -491,7 +492,14 @@ describe('« Mon prochain pas » sur Aujourd’hui (planche 3 A ; réponse (1-i)
     choisirObjectif('arrete', { dateArret: '2026-12-01' });
     const appels: string[] = [];
     const html = renderToStaticMarkup(
-      <CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={() => appels.push('ranger')} />,
+      <CartePremiersPas
+        objectif="arrete"
+        etat={{}}
+        sources={SOURCES_PAS_VIDES}
+        onOuvrirMonObjectif={rien}
+        onOuvrirOutil={rien}
+        onRanger={() => appels.push('ranger')}
+      />,
     );
     expect(boutons(html).at(-1)).toBe(RANGER);
     rangerPremiersPas('arrete');
@@ -608,7 +616,16 @@ describe('Un pas ouvre sa cible', () => {
   });
 
   it('chaque pas est un bouton qui porte le nom de son écran ; PatientApp câble les cinq ouvertures', () => {
-    const html = renderToStaticMarkup(<CartePremiersPas objectif="arrete" etat={{}} onOuvrirMonObjectif={rien} onOuvrirOutil={rien} onRanger={rien} />);
+    const html = renderToStaticMarkup(
+      <CartePremiersPas
+        objectif="arrete"
+        etat={{}}
+        sources={SOURCES_PAS_VIDES}
+        onOuvrirMonObjectif={rien}
+        onOuvrirOutil={rien}
+        onRanger={rien}
+      />,
+    );
     // Un pas à la fois (P18/S2) : son écran, le dépli de la liste, le retrait.
     expect(boutons(html)).toEqual(["Pourquoi c'est si dur", VOIR_TOUS_MES_PREMIERS_PAS, RANGER]);
     expect(html).toContain('aria-expanded="false"');

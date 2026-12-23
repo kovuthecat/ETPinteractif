@@ -26,10 +26,10 @@ import {
   REPERE_REFLEXION,
 } from '../objectif/textes';
 import { useObjectif } from '../objectif/useObjectif';
-import { carteAMontrer, lireSourcesPas, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
+import { carteAMontrer, rangerPremiersPas, usePremiersPas } from '../ouverture/etat';
 import Bulle from '../ouverture/Bulle';
 import type { FinPresentation } from '../ouverture/Presentation';
-import { CartePremiersPas } from '../ouverture/CartePremiersPas';
+import { CartePremiersPas, useSourcesPas } from '../ouverture/CartePremiersPas';
 import { ACCUSE_RANGE } from '../ouverture/premiersPas';
 import type { CibleComprendre, ModuleOutils } from '../navigation';
 import { aRepondu, lirePointDuJour } from '../pointDuJour/etatPointDuJour';
@@ -188,8 +188,8 @@ export default function Aujourdhui({
   /** « Voir le reste » déplié : replié à chaque arrivée, jamais gardé. */
   const [deplie, setDeplie] = useState(false);
   const [date] = useState(() => dateDuJour(new Date()));
-  /** Ce que l'appareil sait des pas faits, lu à l'arrivée : la carte du moment et « Mon prochain pas » le partagent. */
-  const [sourcesPas] = useState(() => lireSourcesPas(etat));
+  /** Ce que l'appareil sait des pas faits, « C'est fait » suivi : la carte du moment et « Mon prochain pas » le partagent. */
+  const sourcesPas = useSourcesPas(etat);
 
   // Lus à l'arrivée, puis tenus à jour par leur carte (`onFait`) : le point du jour et la question.
   const [pointDuJour, setPointDuJour] = useState(() => ({ etat: lirePointDuJour(), ecritureImpossible: false }));
@@ -286,7 +286,7 @@ export default function Aujourdhui({
   const pourLesPas = {
     etat,
     jour,
-    sources: { ...sourcesPas, datePrevue: etat.datePrevue },
+    sources: sourcesPas,
     onOuvrirMonObjectif,
     onOuvrirOutil,
     onOuvrirComprendre,

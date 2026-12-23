@@ -1,19 +1,21 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, ChevronUp } from 'lucide-react';
 import type { CibleComprendre, ModuleOutils } from '../navigation';
 import type { EtatObjectif, Jour, Objectif } from '../objectif/objectif';
-import { lireSourcesPas, toucherPas } from './etat';
+import { cocherPas, lireSourcesPas, usePremiersPas } from './etat';
 import {
-  clePas,
+  C_EST_FAIT,
   MES_PREMIERS_PAS,
   nomCible,
   PAS_FAIT,
   pasAMontrer,
+  pasApres,
   pasFaits,
   PREMIERS_PAS,
   prochainPas,
   RANGER,
   rangDuPas,
+  seCocheALaMain,
   titreCartePremiersPas,
   unPasALaFois,
   VOIR_TOUS_MES_PREMIERS_PAS,
@@ -54,30 +56,50 @@ interface ListePasProps extends OuverturesPas {
   objectif: Objectif;
   etat: Pick<EtatObjectif, 'datePrevue'>;
   jour?: Jour;
-  /** Ouvrir un pas ne garde aucune trace (après « Plus tard » : aucun premier pas n'est proposé). */
-  sansTrace?: boolean;
 }
 
-/** Les sources des pas faits : celles reçues de l'écran, sinon relues une fois, au montage. */
-function useSourcesPas(etat: Pick<EtatObjectif, 'datePrevue'>, recues?: SourcesPasFaits): SourcesPasFaits {
-  const [lues] = useState(() => recues ?? lireSourcesPas(etat));
-  return recues ?? { ...lues, datePrevue: etat.datePrevue };
+/**
+ * Les sources des pas faits, lues une fois, au montage — sauf ce qui change sans quitter l'écran : la date
+ * prévue, et les « C'est fait », suivis (`usePremiersPas`).
+ */
+export function useSourcesPas(etat: Pick<EtatObjectif, 'datePrevue'>): SourcesPasFaits {
+  const [lues] = useState(() => lireSourcesPas(etat));
+  const touches = usePremiersPas()?.touches ?? [];
+  return { ...lues, datePrevue: etat.datePrevue, touches };
+}
+
+/**
+ * « C'est fait » : coche le pas, et mène le focus au titre du pas qui suit — le bouton touché a disparu.
+ * `zone` se pose sur la carte, qui reste en place quand un pas y remplace l'autre.
+ */
+function useCocher(objectif: Objectif, faits: readonly boolean[]) {
+  const zone = useRef<HTMLElement>(null);
+  const [cible, setCible] = useState<{ index: number } | null>(null);
+  useEffect(() => {
+    if (cible !== null) zone.current?.querySelector<HTMLElement>(`[data-pas="${cible.index}"]`)?.focus();
+  }, [cible]);
+  const cocher = (index: number) => {
+    cocherPas(objectif, PREMIERS_PAS[objectif].pas[index].cible);
+    setCible({ index: pasApres(index, faits) });
+  };
+  return { zone, cocher };
 }
 
 interface UnPasProps extends OuverturesPas {
-  objectif: Objectif;
   pas: PasDebut;
-  numero: number;
+  /** Sa place dans la liste (0 pour le premier). */
+  index: number;
   fait: boolean;
-  sansTrace?: boolean;
+  onFait: (index: number) => void;
 }
 
 /**
  * Un pas : sa pastille (son numéro, ou une coche s'il est fait), son titre, son texte toujours
  * visible, puis le nom de l'écran cible suivi de « › », qui l'ouvre (En attente n° 1, réponse
- * (1-i)). Toucher ce lien garde le pas « touché » (`toucherPas`) avant d'ouvrir son écran.
+ * (1-i)). Ouvrir ne coche rien ; une page à lire, dont rien ne dit qu'elle a servi, a « C'est fait ».
  */
-function UnPas({ objectif, pas, numero, fait, sansTrace = false, ...ouvertures }: UnPasProps) {
+function UnPas({ pas, index, fait, onFait, ...ouvertures }: UnPasProps) {
+  const id = useId();
   return (
     <li className={styles.unPas} data-pas-fait={fait ? '' : undefined}>
       {fait ? (
@@ -86,23 +108,23 @@ function UnPas({ objectif, pas, numero, fait, sansTrace = false, ...ouvertures }
         </span>
       ) : (
         <span className={styles.pasNumero} aria-hidden="true">
-          {numero}
+          {index + 1}
         </span>
       )}
       <div className={styles.pasCorps}>
-        <strong className={styles.pasTitre}>{pas.titre}</strong>
+        <strong id={`${id}-pas`} className={styles.pasTitre} tabIndex={-1} data-pas={index}>
+          {pas.titre}
+        </strong>
         <p className={styles.pasTexte}>{pas.texte}</p>
-        <button
-          type="button"
-          className={`btn btn--tertiary ${styles.pasLien}`}
-          onClick={() => {
-            if (!sansTrace) toucherPas(clePas(pas.cible), objectif);
-            ouvrirCiblePas(pas.cible, ouvertures);
-          }}
-        >
+        <button type="button" className={`btn btn--tertiary ${styles.pasLien}`} onClick={() => ouvrirCiblePas(pas.cible, ouvertures)}>
           {nomCible(pas.cible)}
           <ChevronRight size={16} aria-hidden="true" />
         </button>
+        {!fait && seCocheALaMain(pas) && (
+          <button type="button" className="btn btn--ghost" aria-describedby={`${id}-pas`} onClick={() => onFait(index)}>
+            {C_EST_FAIT}
+          </button>
+        )}
       </div>
     </li>
   );
@@ -112,14 +134,20 @@ function UnPas({ objectif, pas, numero, fait, sansTrace = false, ...ouvertures }
  * La phrase d'entrée, puis les pas numérotés, tous à la suite (cinq, quatre pour « J'ai arrêté » :
  * maquette P17/S4, planche 4 ; trois pour « je n'y suis pas encore »), les pas faits cochés (P18).
  */
-function ListePas({ objectif, etat, jour, faits, ...ouvertures }: ListePasProps & { faits: readonly boolean[] }) {
+function ListePas({
+  objectif,
+  etat,
+  jour,
+  faits,
+  ...reste
+}: ListePasProps & { faits: readonly boolean[]; onFait: (index: number) => void }) {
   const entree = PREMIERS_PAS[objectif].entree;
   return (
     <>
       {entree && <p className={styles.pasEntree}>{entree}</p>}
       <ol className={styles.pas}>
         {pasAMontrer(objectif, etat, jour).map((pas, i) => (
-          <UnPas key={i} objectif={objectif} pas={pas} numero={i + 1} fait={faits[i] ?? false} {...ouvertures} />
+          <UnPas key={i} pas={pas} index={i} fait={faits[i] ?? false} {...reste} />
         ))}
       </ol>
     </>
@@ -127,10 +155,10 @@ function ListePas({ objectif, etat, jour, faits, ...ouvertures }: ListePasProps 
 }
 
 interface CartePremiersPasProps extends ListePasProps {
-  /** « Ne plus afficher ici » : la carte quitte Aujourd'hui. Absent : pas de lien, et rien n'est écrit. */
+  /** « Ne plus afficher ici » : la carte quitte Aujourd'hui. Absent : pas de lien. */
   onRanger?: () => void;
-  /** Ce que l'écran a déjà lu des pas faits (la carte du moment s'en sert aussi) ; absent : relu ici. */
-  sources?: SourcesPasFaits;
+  /** Ce que l'écran sait des pas faits (`useSourcesPas`) : la carte du moment s'en sert aussi. */
+  sources: SourcesPasFaits;
 }
 
 /**
@@ -141,21 +169,21 @@ interface CartePremiersPasProps extends ListePasProps {
  * tant que la personne ne la retire pas (« Ne plus afficher ici ») ; rien n'y est imposé. Après « Plus
  * tard », elle montre les mêmes trois pas sans ce lien : elle part d'elle-même le lendemain.
  */
-export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CartePremiersPasProps) {
+export function CartePremiersPas({ onRanger, sources, ...liste }: CartePremiersPasProps) {
   const id = useId();
   const [deplie, setDeplie] = useState(false);
-  const sources = useSourcesPas(liste.etat, recues);
   const faits = pasFaits(liste.objectif, sources);
+  const { zone, cocher } = useCocher(liste.objectif, faits);
   const prochain = prochainPas(liste.objectif, sources);
   const { objectif, etat, jour, ...ouvertures } = liste;
 
   if (!unPasALaFois(objectif) || prochain === null) {
     return (
-      <section className={`card ${styles.carte}`} aria-labelledby={`${id}-titre`}>
+      <section ref={zone} className={`card ${styles.carte}`} aria-labelledby={`${id}-titre`}>
         <h2 id={`${id}-titre`} className={styles.carteTitre}>
           {titreCartePremiersPas(objectif)}
         </h2>
-        <ListePas {...liste} faits={faits} sansTrace={onRanger === undefined} />
+        <ListePas {...liste} faits={faits} onFait={cocher} />
         {onRanger && (
           <button type="button" className={`btn btn--tertiary ${styles.ranger}`} onClick={onRanger}>
             {RANGER}
@@ -167,7 +195,7 @@ export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CarteP
 
   const pas = pasAMontrer(objectif, etat, jour)[prochain.index];
   return (
-    <section className={`card ${styles.carte}`} aria-labelledby={`${id}-titre`}>
+    <section ref={zone} className={`card ${styles.carte}`} aria-labelledby={`${id}-titre`}>
       <div className={styles.tete}>
         <h2 id={`${id}-titre`} className={styles.carteTitre}>
           {titreCartePremiersPas(objectif)}
@@ -176,11 +204,11 @@ export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CarteP
       </div>
       {deplie ? (
         <div id={`${id}-tous`}>
-          <ListePas {...liste} faits={faits} />
+          <ListePas {...liste} faits={faits} onFait={cocher} />
         </div>
       ) : (
         <ol className={styles.pas}>
-          <UnPas objectif={objectif} pas={pas} numero={prochain.rang} fait={false} {...ouvertures} />
+          <UnPas pas={pas} index={prochain.index} fait={false} onFait={cocher} {...ouvertures} />
         </ol>
       )}
       <button
@@ -209,9 +237,10 @@ export function CartePremiersPas({ onRanger, sources: recues, ...liste }: CarteP
 export function LignePremiersPas({ ouvertAuDepart = false, ...liste }: ListePasProps & { ouvertAuDepart?: boolean }) {
   const id = useId();
   const [ouvert, setOuvert] = useState(ouvertAuDepart);
-  const sources = useSourcesPas(liste.etat);
+  const faits = pasFaits(liste.objectif, useSourcesPas(liste.etat));
+  const { zone, cocher } = useCocher(liste.objectif, faits);
   return (
-    <section className={`card ${styles.ligne}`}>
+    <section ref={zone} className={`card ${styles.ligne}`}>
       <h2 className={styles.ligneTitre}>
         <button
           type="button"
@@ -226,7 +255,7 @@ export function LignePremiersPas({ ouvertAuDepart = false, ...liste }: ListePasP
       </h2>
       {ouvert && (
         <div id={`${id}-pas`} className={styles.ligneCorps}>
-          <ListePas {...liste} faits={pasFaits(liste.objectif, sources)} />
+          <ListePas {...liste} faits={faits} onFait={cocher} />
         </div>
       )}
     </section>

@@ -19,8 +19,18 @@ import { TITRE_CARTE_COMPAGNON } from '../monCompagnon/CarteChoixCompagnon';
 import { changerObjectif, CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { CHOISIR_MON_OBJECTIF, PHRASE_PLUS_TARD, PLUS_TARD, REPERE_REFLEXION } from '../objectif/textes';
 import { J_ARRETE_AUJOURD_HUI, JOUR_CHOISI } from '../objectif/textesCartesSuivi';
-import { CLE_PREMIERS_PAS } from '../ouverture/etat';
-import { ACCUSE_RANGE, RANGER, TITRE_CARTE_PREMIERS_PAS, titreCartePremiersPas, VOIR_TOUS_MES_PREMIERS_PAS } from '../ouverture/premiersPas';
+import { CLE_PREMIERS_PAS, lireSourcesPas } from '../ouverture/etat';
+import { LignePremiersPas } from '../ouverture/CartePremiersPas';
+import {
+  ACCUSE_RANGE,
+  C_EST_FAIT,
+  pasFait,
+  PREMIERS_PAS,
+  RANGER,
+  TITRE_CARTE_PREMIERS_PAS,
+  titreCartePremiersPas,
+  VOIR_TOUS_MES_PREMIERS_PAS,
+} from '../ouverture/premiersPas';
 import { terminerPlusTard } from '../ouverture/Presentation';
 import { CLE_POINT_DU_JOUR, lirePointDuJour, repondreEtGarder } from '../pointDuJour/etatPointDuJour';
 import { CLE_PROGRESSION, etatVide as progressionVide } from '../progression/gestes';
@@ -29,6 +39,7 @@ import { contexteVictoires } from '../progression/useProgression';
 import { NOUVELLE_VICTOIRE, victoiresObtenues } from '../progression/victoires';
 import { CLE_MOTIVATIONS } from '../motivations/motivations';
 import { questionAPoser } from '../questions/QuestionRepartie';
+import PatientSituations from '../situations/PatientSituations';
 import { itemsDuTest } from '../tests/banque';
 import { CLE_QUESTIONS_PASSEES, CLE_REPONSES } from '../tests/reponses';
 import Aujourdhui, { dateDuJour, ENSUITE, VOIR_LE_RESTE } from './Aujourdhui';
@@ -268,7 +279,7 @@ function monter(element: ReactElement) {
     ];
   const boutonsDits = (libelle: string) =>
     corps.tous().filter((n) => n.nodeName === 'BUTTON' && n.textContent.replace(/\s+/g, ' ').trim() === libelle);
-  const cases = () => corps.tous().filter((n) => n.nodeName === 'INPUT' && props(n).onChange !== undefined);
+  const cases = () => corps.tous().filter((n) => n.nodeName === 'INPUT' && (props(n).type as unknown) === 'checkbox');
   return {
     corps,
     dit,
@@ -310,6 +321,21 @@ function visite(props: Partial<Parameters<typeof Aujourdhui>[0]> = {}) {
     }),
   );
   return { ...ecran, ouvertures };
+}
+
+/** Un outil ouvert depuis Mes outils. */
+function ouvrirOutil(outil: string) {
+  return monter(
+    createElement(PatientSituations, {
+      onBack: rien,
+      onNavigate: rien,
+      outil,
+      onOpenOutil: rien,
+      onCloseOutil: rien,
+      onOtherSituation: rien,
+      onOpenMotivations: rien,
+    } as Parameters<typeof PatientSituations>[0]),
+  );
 }
 
 describe("Aujourd'hui — le jour de l'arrêt (P23/S9)", () => {
@@ -458,6 +484,128 @@ describe("Aujourd'hui — « Plus tard » mène à un accueil pour qui hésite (
   });
 });
 
+describe("Un premier pas se coche quand il est fait, pas visité (P23/S9)", () => {
+  const PHARMACIEN = 'Parler des substituts à un pharmacien';
+  const PAGE = 'Ajuster au quotidien';
+
+  /** « Je diminue », premiers pas proposés ; le premier, un outil, déjà mené au bout. */
+  function diminue(objectifs: Partial<EtatObjectif> = {}): void {
+    baseRang7();
+    poser(CLE_OBJECTIF, { ...changerObjectif(objectif(), 'diminue', '2026-12-14', { cigsParJour: 12 }), ...objectifs });
+    poser(CLE_PREMIERS_PAS, { objectif: 'diminue', range: false });
+    poser(CLE_PROGRESSION, { ...progressionVide(), outils: { 'outil-routine': 1 } });
+  }
+
+  /** Le parcours, « Mes premiers pas » ouvert. */
+  function parcours() {
+    return monter(
+      createElement(LignePremiersPas, {
+        ouvertAuDepart: true,
+        objectif: 'diminue',
+        etat: {},
+        jour: JOUR,
+        onOuvrirMonObjectif: rien,
+        onOuvrirOutil: rien,
+        onOuvrirComprendre: rien,
+      }),
+    );
+  }
+
+  it('ouvrir la page n\'écrit rien : au retour, le même pas, « 2 sur 5 »', () => {
+    diminue();
+    const avantOuverture = stockage.get(CLE_PREMIERS_PAS);
+    const v = visite();
+    v.toucher(PAGE);
+    expect(v.ouvertures).toEqual([['comprendre', { liste: 'protocole' }]]);
+    expect(stockage.get(CLE_PREMIERS_PAS)).toBe(avantOuverture);
+    v.quitter();
+    expect(visite().dit()).toContain(`${TITRE_CARTE_PREMIERS_PAS} 2 sur 5`);
+  });
+
+  it('« C\'est fait » sur l\'accueil : le pas suivant prend la place et le focus, sans quitter l\'écran', () => {
+    diminue();
+    const v = visite();
+    expect(v.dit()).toContain(PHARMACIEN);
+    v.toucher(C_EST_FAIT);
+    expect(v.dit()).toContain(`${TITRE_CARTE_PREMIERS_PAS} 3 sur 5`);
+    expect(v.dit()).not.toContain(PHARMACIEN);
+    expect(v.focus()).toBe('Un lieu sans tabac');
+    // Un outil ne se coche pas à la main.
+    expect(v.boutons(C_EST_FAIT)).toBe(0);
+    expect(v.ouvertures).toEqual([]);
+    v.quitter();
+    expect(visite().dit()).toContain(`${TITRE_CARTE_PREMIERS_PAS} 3 sur 5`);
+  });
+
+  it('« C\'est fait » dans « Voir tous mes premiers pas » : coché sur place, focus sur le suivant', () => {
+    diminue();
+    const v = visite();
+    v.toucher(VOIR_TOUS_MES_PREMIERS_PAS);
+    expect(v.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(1);
+    v.toucher(C_EST_FAIT);
+    expect(v.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(2);
+    expect(v.dit()).toContain(PHARMACIEN);
+    expect(v.focus()).toBe('Un lieu sans tabac');
+  });
+
+  it('« C\'est fait » dans Mon parcours : coché sur place, focus sur le suivant ; l\'accueil le sait', () => {
+    diminue();
+    const p = parcours();
+    expect(p.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(1);
+    p.toucher(C_EST_FAIT);
+    expect(p.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(2);
+    expect(p.boutons(C_EST_FAIT)).toBe(0);
+    expect(p.focus()).toBe('Un lieu sans tabac');
+    p.quitter();
+    expect(visite().dit()).toContain(`${TITRE_CARTE_PREMIERS_PAS} 3 sur 5`);
+  });
+
+  it('le dernier pas coché : la liste entière, tous faits, le focus sur lui', () => {
+    diminue();
+    poser('etp.tabac.outil-place-nette', ['Les cendriers']);
+    poser(CLE_MOTIVATIONS, { raisons: ['Mon souffle'], confiance: null });
+    poser(CLE_CRAINTES, { cochees: [], libres: ['Grossir'], lignes: {} });
+    const v = visite();
+    v.toucher(C_EST_FAIT);
+    expect(v.corps.querySelectorAll('[data-pas-fait]')).toHaveLength(5);
+    expect(v.focus()).toBe(PHARMACIEN);
+  });
+
+  it.each([
+    ['outil-routine', 'diminue'],
+    ['outil-place-nette', 'diminue'],
+    ['outil-si-alors', 'prepare'],
+    ['outil-faux-pas', 'arrete'],
+  ] as const)('%s : l\'ouvrir n\'enregistre rien, et ne fait pas le pas', (outil, pour) => {
+    const pas = PREMIERS_PAS[pour].pas.find((p) => p.cible.type === 'outil' && p.cible.id === outil)!;
+    const o = ouvrirOutil(outil);
+    // L'outil est bien là, prêt à servir.
+    expect(o.boutons("J'ai terminé")).toBe(1);
+    o.quitter();
+    expect([...stockage.keys()].filter((k) => k.startsWith('etp.tabac.'))).toEqual([]);
+    expect(pasFait(pour, pas, lireSourcesPas({}))).toBe(false);
+  });
+
+  it('un geste enregistré dans l\'outil, ouvert depuis Outils : le pas est fait ; tout décoché, il ne l\'est plus', () => {
+    diminue();
+    poser(CLE_PROGRESSION, progressionVide());
+    expect(texte(accueil())).toContain(`${TITRE_CARTE_PREMIERS_PAS} 1 sur 5`);
+    const o = ouvrirOutil('outil-routine');
+    o.toucher('Reprendre cette idée');
+    expect(JSON.parse(stockage.get('etp.tabac.outil-routine')!)).toHaveLength(1);
+    o.quitter();
+    expect(texte(accueil())).toContain(`${TITRE_CARTE_PREMIERS_PAS} 2 sur 5`);
+
+    const lieu = PREMIERS_PAS.diminue.pas[2];
+    const lieuFait = () => pasFait('diminue', lieu, lireSourcesPas({}));
+    const l = ouvrirOutil('outil-place-nette');
+    l.cocher(0);
+    expect(lieuFait()).toBe(true);
+    l.cocher(0);
+    expect(lieuFait()).toBe(false);
+  });
+});
+
 describe("Aujourd'hui — la carte du moment, rang par rang", () => {
   for (const [id, { preparer, affiche }] of Object.entries(RANGS) as [IdCarte, (typeof RANGS)[IdCarte]][]) {
     it(`« ${id} » en tête : elle est rendue, au-dessus de « Noter une cigarette », et affiche quelque chose`, () => {
@@ -562,10 +710,10 @@ describe("Aujourd'hui — « Je prépare un arrêt », date choisie (P18/S2, pla
     expect(sourceAccueil).toMatch(/renvoiSurAujourdhui\(objectif\)/);
   });
 
-  it('un pas fait par une autre source que la date (un écran de Comprendre ouvert depuis la carte) : la carte passe au suivant, « 3 sur 5 »', () => {
+  it('un pas fait par une autre source que la date (« C\'est fait » sur « Prévoir mes aides ») : la carte passe au suivant, « 3 sur 5 »', () => {
     baseRang7();
     poser(CLE_OBJECTIF, changerObjectif(objectif(), 'prepare', '2026-12-01', { datePrevue: '2026-12-28' }));
-    poser(CLE_PREMIERS_PAS, { objectif: 'prepare', range: false, touches: ['comprendre:liste=protocole'] });
+    poser(CLE_PREMIERS_PAS, { objectif: 'prepare', range: false, touches: ['fait:prepare:comprendre:liste=protocole'] });
     const t = texte(accueil());
     expect(t).toContain(`${TITRE_CARTE_PREMIERS_PAS} 3 sur 5`);
     expect(t).toContain('Mes plans “SI… ALORS…”');

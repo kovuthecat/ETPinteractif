@@ -3,21 +3,21 @@
   "session": "P23/S9",
   "portee": "complete",
   "resultat": "PASS",
-  "empreinte": "ba19a6bc72779d1179aebae6ba5271d1f75f9716af845fa1c9ffc26b48756f4d",
+  "empreinte": "5cde5ab5560e3c8d8dd9610997a0b37b81ce4b9409fef2f22998890398008130",
   "nonSuivis": [],
-  "date": "2026-12-23T17:19:18.170Z",
+  "date": "2026-12-23T17:25:27.448Z",
   "commandes": [
     {
       "nom": "build",
       "cmd": "npm run build",
       "code": 0,
-      "dureeMs": 16279
+      "dureeMs": 15866
     },
     {
       "nom": "test",
       "cmd": "npx vitest run",
       "code": 0,
-      "dureeMs": 17851
+      "dureeMs": 18000
     }
   ]
 }

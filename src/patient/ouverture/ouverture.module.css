@@ -292,6 +292,16 @@
   line-height: 1.35;
 }
 
+/* « C'est fait » : le focus vient au pas suivant. */
+.pasTitre:focus {
+  outline: none;
+}
+
+.pasTitre:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: 4px;
+}
+
 .pasTexte {
   margin: 0;
   font-size: 15px;

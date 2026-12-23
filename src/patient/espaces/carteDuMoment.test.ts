@@ -206,9 +206,12 @@ describe('« Mon prochain pas » et le choix du compagnon (P18/S2, planche 3)', 
       outilsTermines: { 'outil-si-alors': 1 },
       raisons: 1,
       craintes: 1,
-      touches: ['comprendre:liste=protocole'],
+      touches: ['fait:prepare:comprendre:liste=protocole'],
     };
     expect(carteDuMoment({ ...avecPas, sourcesPas: tousFaits }).carte).toBeNull();
+    // La page à lire seulement ouverte (trace d'avant P23) : elle reste à faire.
+    const visitee = { ...tousFaits, touches: ['comprendre:liste=protocole'] };
+    expect(carteDuMoment({ ...avecPas, sourcesPas: visitee }).carte).toBe('premiersPas');
   });
 
   it('sans geste, pas de carte du compagnon : ni carte du moment, ni sous « Ensuite »', () => {

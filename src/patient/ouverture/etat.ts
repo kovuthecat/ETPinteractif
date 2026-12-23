@@ -8,11 +8,12 @@
  *    ouverture. La porte se décide **une fois, au lancement** (`presentationAMontrer`), et vit en
  *    mémoire dans `PatientApp` : ce module n'offre aucun abonnement pour elle.
  * 2. **Les premiers pas proposés** (`CLE_PREMIERS_PAS`) : l'objectif pour lequel la carte « Mon
- *    prochain pas » est proposée, s'il a été retiré d'Aujourd'hui (§C, §G.2), et — P18/S2 — les pas
- *    **touchés** depuis la carte (`touches`, clés `clePas`), seule source de « fait » des pas qui
- *    n'en ont pas d'autre. Aucune clé nouvelle : la même clé, donc sauvegardée et effacée avec le
- *    reste. Écrit à chaque **changement** d'objectif (`choisirObjectif`, `objectif/useObjectif.ts`),
- *    et à chaque pas touché (`toucherPas`).
+ *    prochain pas » est proposée, s'il a été retiré d'Aujourd'hui (§C, §G.2), et les « C'est fait »
+ *    touchés (`touches`, clés `cleFait`, P23/S9), seule source de « fait » des pages à lire. Aucune clé
+ *    nouvelle : la même clé, donc sauvegardée et effacée avec le reste. Écrit à chaque **changement**
+ *    d'objectif (`choisirObjectif`, `objectif/useObjectif.ts`), et à chaque « C'est fait »
+ *    (`cocherPas`) ; ouvrir un pas n'écrit rien. Les clés posées par une visite avant P23 restent dans
+ *    `touches`, ignorées.
  * 3. **Les bulles vues** (`CLE_BULLES`, P22/S10) : clé facultative, posée vide à la fin de la
  *    présentation. Absente, l'ouverture a été faite avant les bulles : elles valent toutes « vues ».
  */
@@ -20,12 +21,12 @@ import { useEffect, useState } from 'react';
 import { lireCraintes } from '../craintes/craintes';
 import { lireDossiers } from '../dossiers/etat';
 import { CLE_VERSION, type EtatDonnees } from '../lib/donnees';
-import { ecrireBrut, lireBrut, listerClesDonnees, surChangementDonnees } from '../lib/storage';
+import { ecrireBrut, lireBrut, listerClesDonnees, readJSON, surChangementDonnees } from '../lib/storage';
 import { lireMotivations } from '../motivations/motivations';
 import { OBJECTIFS, type EtatObjectif, type Objectif } from '../objectif/objectif';
 import { lireProgression } from '../progression/gestes';
 import { bullesVuesDe, ESPACES_BULLES, marquerVue, type EspaceBulle } from './bulles';
-import type { SourcesPasFaits } from './premiersPas';
+import { cleFait, PREMIERS_PAS, type CiblePas, type SourcesPasFaits } from './premiersPas';
 
 // ---------------------------------------------------------------------------------------
 // La présentation vue
@@ -85,7 +86,7 @@ export interface EtatPremiersPas {
   objectif: Objectif;
   /** « Ne plus afficher ici » : la carte a quitté Aujourd'hui (elle reste dans Mon parcours). */
   range: boolean;
-  /** Les pas touchés depuis la carte (`clePas`), sans doublon ; absent tant qu'aucun ne l'est. */
+  /** Les « C'est fait » touchés (`cleFait`), sans doublon ; absent tant qu'aucun ne l'est. */
   touches?: string[];
 }
 
@@ -93,7 +94,7 @@ function estObjectif(x: unknown): x is Objectif {
   return typeof x === 'string' && (OBJECTIFS as readonly string[]).includes(x);
 }
 
-/** Les pas touchés, lus avec tolérance : des chaînes non vides, sans doublon ; rien → champ absent. */
+/** Les « C'est fait », lus avec tolérance : des chaînes non vides, sans doublon ; rien → champ absent. */
 function lireTouches(x: unknown): Pick<EtatPremiersPas, 'touches'> {
   if (!Array.isArray(x)) return {};
   const touches = [...new Set(x.filter((t): t is string => typeof t === 'string' && t !== ''))];
@@ -135,7 +136,7 @@ function ecrire(etat: EtatPremiersPas): void {
   abonnes.forEach((rappel) => rappel(etat));
 }
 
-/** Les pas déjà touchés : ils le restent d'un objectif à l'autre (un écran vu reste vu). */
+/** Les « C'est fait » : gardés d'un objectif à l'autre (revenir à un objectif retrouve ses pas faits). */
 function touchesGardees(): Pick<EtatPremiersPas, 'touches'> {
   const touches = lirePremiersPas()?.touches;
   return touches === undefined ? {} : { touches };
@@ -152,15 +153,33 @@ export function rangerPremiersPas(objectif: Objectif): void {
 }
 
 /**
- * Un pas touché depuis la carte (son écran va s'ouvrir) : sa clé est gardée, une fois. Sans
- * premiers pas proposés (personne d'avant P12/S14, qui les ouvre depuis Mon parcours), l'état
- * s'écrit rangé : la carte n'apparaît pas pour autant sur Aujourd'hui.
+ * « C'est fait » touché sur un pas : gardé, une fois. Sans premiers pas proposés (personne d'avant
+ * P12/S14, qui les ouvre depuis Mon parcours), l'état s'écrit rangé : la carte n'apparaît pas pour
+ * autant sur Aujourd'hui.
  */
-export function toucherPas(cle: string, objectif: Objectif): void {
+export function cocherPas(objectif: Objectif, cible: CiblePas): void {
+  const cle = cleFait(objectif, cible);
   const etat = lirePremiersPas();
   const touches = etat?.touches ?? [];
-  if (cle === '' || touches.includes(cle)) return;
+  if (touches.includes(cle)) return;
   ecrire({ objectif: etat?.objectif ?? objectif, range: etat?.range ?? true, touches: [...touches, cle] });
+}
+
+/** Les outils vers lesquels mènent les premiers pas. */
+const OUTILS_DES_PAS: readonly string[] = [
+  ...new Set(Object.values(PREMIERS_PAS).flatMap(({ pas }) => pas.flatMap((p) => (p.cible.type === 'outil' ? [p.cible.id] : [])))),
+];
+
+/**
+ * Ceux où quelque chose est enregistré : chaque outil garde une liste de textes sous `etp.tabac.<id>`
+ * (`situations/usePatientStore.ts`), écrite seulement par un geste, et vide quand tout est décoché. Le
+ * plan de secours n'enregistre rien : seul « J'ai terminé » le fait.
+ */
+function lireOutilsRemplis(): string[] {
+  return OUTILS_DES_PAS.filter((id) => {
+    const liste = readJSON<unknown>(`etp.tabac.${id}`, null);
+    return Array.isArray(liste) && liste.some((x) => typeof x === 'string' && x.trim() !== '');
+  });
 }
 
 /**
@@ -173,6 +192,7 @@ export function lireSourcesPas(objectif: Pick<EtatObjectif, 'datePrevue'>): Sour
   return {
     datePrevue: objectif.datePrevue,
     outilsTermines: lireProgression().outils,
+    outilsRemplis: lireOutilsRemplis(),
     raisons: lireMotivations().raisons.length,
     craintes: craintes.cochees.length + craintes.libres.length,
     dossiersLus: Object.keys(lireDossiers().lus),

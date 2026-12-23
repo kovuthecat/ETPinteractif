@@ -35,6 +35,8 @@ export const VOIR_TOUS_MES_PREMIERS_PAS = 'Voir tous mes premiers pas';
 /** Le mot d'un pas fait, pour le lecteur d'écran (la coche le montre). */
 // à revalider (Thibault)
 export const PAS_FAIT = 'Fait';
+/** Sur un pas qui mène à une page à lire : la personne dit elle-même qu'il est fait (`docs/patient/textes-p23.md`, point 4). */
+export const C_EST_FAIT = "C'est fait";
 /** Le rang du pas montré : « 2 sur 5 » (P18, planche 3). */
 export function rangDuPas(rang: number, total: number): string {
   return `${rang} sur ${total}`;
@@ -255,28 +257,38 @@ export function pasAMontrer(objectif: Objectif, etat: Pick<EtatObjectif, 'datePr
 /**
  * Ce que l'appareil garde déjà et qui dit qu'un pas est fait — aucune clé nouvelle : la date
  * d'arrêt choisie, les outils menés au bout (`progression.outils`), les raisons de « Mes
- * motivations », les craintes cochées ou écrites, les dossiers lus. Seule chose ajoutée, dans la
- * clé déjà existante des premiers pas (`etp.patient.premiersPas`) : les pas **touchés** depuis la
- * carte — un outil ainsi ouvert, ou un pas qui n'a aucune autre source (un écran de Comprendre).
+ * motivations », les craintes cochées ou écrites, les dossiers lus, et — P23/S9 — les outils où quelque
+ * chose est enregistré. Seule chose ajoutée, dans la clé déjà existante des premiers pas
+ * (`etp.patient.premiersPas`) : « C'est fait », touché par la personne sur un pas qui mène à une page à
+ * lire. Ouvrir un écran ne fait aucun pas.
  */
 export interface SourcesPasFaits {
   datePrevue?: Jour | null;
   /** Outils menés au bout : identifiant → nombre de fois. */
   outilsTermines: Readonly<Record<string, number>>;
+  /** Outils où la personne a coché ou écrit quelque chose, d'où qu'elle vienne. */
+  outilsRemplis: readonly string[];
   /** Raisons retenues dans « Mes motivations ». */
   raisons: number;
   /** Craintes cochées ou écrites dans « Je dépasse mes craintes ». */
   craintes: number;
   /** Identifiants des dossiers lus. */
   dossiersLus: readonly string[];
-  /** Pas touchés depuis la carte (`clePas`). */
+  /** « C'est fait » touchés (`cleFait`) ; les clés d'avant P23, posées par une simple visite, n'y valent plus rien. */
   touches: readonly string[];
 }
 
 /** Aucune source : rien n'est fait. */
-export const SOURCES_PAS_VIDES: SourcesPasFaits = { outilsTermines: {}, raisons: 0, craintes: 0, dossiersLus: [], touches: [] };
+export const SOURCES_PAS_VIDES: SourcesPasFaits = {
+  outilsTermines: {},
+  outilsRemplis: [],
+  raisons: 0,
+  craintes: 0,
+  dossiersLus: [],
+  touches: [],
+};
 
-/** La clé d'un pas touché : son écran cible (deux pas qui ouvrent le même écran se touchent ensemble). */
+/** La clé d'un pas : son écran cible. */
 export function clePas(cible: CiblePas): string {
   switch (cible.type) {
     case 'objectif':
@@ -298,17 +310,30 @@ export function clePas(cible: CiblePas): string {
 }
 
 /**
- * Un pas est-il fait ? Selon son écran : la date choisie (« Mon objectif ») ; l'outil mené au bout,
- * ou ouvert depuis la carte ; une raison écrite ; une crainte cochée ou écrite ; le dossier lu ;
- * un écran de Comprendre, qui n'a pas d'autre source, ouvert depuis la carte.
+ * La clé de « C'est fait », gardée dans `touches` : propre à l'objectif, car deux objectifs mènent à la
+ * même page pour deux choses différentes (« Prévoir mes aides », « Parler des substituts à un pharmacien »).
  */
-export function pasFait(pas: PasDebut, s: SourcesPasFaits): boolean {
+export function cleFait(objectif: Objectif, cible: CiblePas): string {
+  return `fait:${objectif}:${clePas(cible)}`;
+}
+
+/** Le pas se coche-t-il par « C'est fait » ? Une page à lire : rien d'autre ne dit qu'il est fait. */
+export function seCocheALaMain(pas: PasDebut): boolean {
+  return pas.cible.type === 'comprendre';
+}
+
+/**
+ * Un pas est-il fait ? Selon son écran : la date choisie (« Mon objectif ») ; l'outil mené au bout, ou
+ * quelque chose d'enregistré dedans ; une raison écrite ; une crainte cochée ou écrite ; le dossier lu ;
+ * pour un écran de Comprendre, « C'est fait » touché. Jamais une simple visite (P23/S9).
+ */
+export function pasFait(objectif: Objectif, pas: PasDebut, s: SourcesPasFaits): boolean {
   const cible = pas.cible;
   switch (cible.type) {
     case 'objectif':
       return dateChoisie(s.datePrevue);
     case 'outil':
-      return (s.outilsTermines[cible.id] ?? 0) > 0 || s.touches.includes(clePas(cible));
+      return (s.outilsTermines[cible.id] ?? 0) > 0 || s.outilsRemplis.includes(cible.id);
     case 'motivations':
       return s.raisons > 0;
     case 'craintes':
@@ -316,13 +341,24 @@ export function pasFait(pas: PasDebut, s: SourcesPasFaits): boolean {
     case 'dossier':
       return s.dossiersLus.includes(cible.id);
     case 'comprendre':
-      return s.touches.includes(clePas(cible));
+      return s.touches.includes(cleFait(objectif, cible));
   }
 }
 
 /** Les pas de l'objectif, faits ou non, dans l'ordre. */
 export function pasFaits(objectif: Objectif, s: SourcesPasFaits): boolean[] {
-  return PREMIERS_PAS[objectif].pas.map((p) => pasFait(p, s));
+  return PREMIERS_PAS[objectif].pas.map((p) => pasFait(objectif, p, s));
+}
+
+/**
+ * Le pas qui reçoit le focus quand celui de rang `index` vient d'être coché : le suivant à faire, sinon
+ * le premier qui reste, sinon lui-même (tout est fait).
+ */
+export function pasApres(index: number, faits: readonly boolean[]): number {
+  const suivant = faits.findIndex((fait, i) => i > index && !fait);
+  if (suivant !== -1) return suivant;
+  const premier = faits.findIndex((fait, i) => i !== index && !fait);
+  return premier === -1 ? index : premier;
 }
 
 export interface ProchainPas {
@@ -345,7 +381,7 @@ export function prochainPas(objectif: Objectif, s: SourcesPasFaits): ProchainPas
  * choisie ne compte pas — elle vient de la réponse à « Où en êtes-vous ? », pas d'un pas.
  */
 export function pasFaitParUnGeste(objectif: Objectif, s: SourcesPasFaits): boolean {
-  return PREMIERS_PAS[objectif].pas.some((p) => p.cible.type !== 'objectif' && pasFait(p, s));
+  return PREMIERS_PAS[objectif].pas.some((p) => p.cible.type !== 'objectif' && pasFait(objectif, p, s));
 }
 
 /**

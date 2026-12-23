@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import doc from '../../../docs/patient/premier-lancement.md?raw';
+import textesP23 from '../../../docs/patient/textes-p23.md?raw';
 import decision from '../../../docs/decisions/2026-12-18-app-patient-corrections-revue.md?raw';
 import { trouverDossier } from '../../content/tabac/dossiers';
 import { controlerTexte } from '../../content/tabac/controleTextes';
@@ -31,6 +32,10 @@ import {
   RANGER,
   rangDuPas,
   SOURCES_PAS_VIDES,
+  C_EST_FAIT,
+  cleFait,
+  pasApres,
+  seCocheALaMain,
   TITRE_CARTE_PREMIERS_PAS,
   titreCartePremiersPas,
   unPasALaFois,
@@ -278,31 +283,56 @@ describe('Les pas faits (P18/S2) : chaque source fait avancer le pas montré', (
     const p = prochainPas('prepare', vide({ datePrevue: '2026-12-28' }));
     expect(p).toEqual({ index: 1, rang: 2, total: 5 });
     expect(PREMIERS_PAS.prepare.pas[p!.index].titre).toBe('Prévoir mes aides');
-    expect(pasFait(PREMIERS_PAS.prepare.pas[0], vide({ datePrevue: '' }))).toBe(false);
+    expect(pasFait('prepare', PREMIERS_PAS.prepare.pas[0], vide({ datePrevue: '' }))).toBe(false);
   });
 
-  it('chaque source, pas par pas : outil ouvert depuis la carte, raison écrite, crainte cochée, écran de Comprendre touché', () => {
+  it('chaque source, pas par pas : outil mené au bout ou rempli, raison écrite, crainte cochée, « C\'est fait » sur une page à lire', () => {
     const [, aides, siAlors, raisons, craintes] = PREMIERS_PAS.prepare.pas;
-    // Outil : mené au bout, ou ouvert depuis la carte (touché).
-    expect(pasFait(siAlors, vide())).toBe(false);
-    expect(pasFait(siAlors, vide({ outilsTermines: { 'outil-si-alors': 2 } }))).toBe(true);
-    expect(pasFait(siAlors, vide({ outilsTermines: { 'outil-si-alors': 0 } }))).toBe(false);
-    expect(pasFait(siAlors, vide({ touches: [clePas(siAlors.cible)] }))).toBe(true);
+    const fait = (p: (typeof PREMIERS_PAS.prepare.pas)[number], patch: Partial<SourcesPasFaits> = {}) => pasFait('prepare', p, vide(patch));
+    // Outil : mené au bout, ou quelque chose d'enregistré dedans ; jamais seulement ouvert (P23/S9).
+    expect(fait(siAlors)).toBe(false);
+    expect(fait(siAlors, { outilsTermines: { 'outil-si-alors': 2 } })).toBe(true);
+    expect(fait(siAlors, { outilsTermines: { 'outil-si-alors': 0 } })).toBe(false);
+    expect(fait(siAlors, { outilsRemplis: ['outil-si-alors'] })).toBe(true);
+    expect(fait(siAlors, { outilsRemplis: ['outil-routine'] })).toBe(false);
+    expect(fait(siAlors, { touches: [clePas(siAlors.cible)] })).toBe(false);
     // Motivations : au moins une raison.
-    expect(pasFait(raisons, vide({ raisons: 1 }))).toBe(true);
+    expect(fait(raisons, { raisons: 1 })).toBe(true);
     // Craintes : au moins une cochée ou écrite.
-    expect(pasFait(craintes, vide({ craintes: 1 }))).toBe(true);
-    // Comprendre : seul le toucher le fait (aucune autre source).
-    expect(pasFait(aides, vide({ outilsTermines: { 'outil-si-alors': 1 }, raisons: 1 }))).toBe(false);
-    expect(pasFait(aides, vide({ touches: ['comprendre:liste=protocole'] }))).toBe(true);
+    expect(fait(craintes, { craintes: 1 })).toBe(true);
+    // Comprendre : seul « C'est fait » le fait — ni une visite, ni le même écran coché pour un autre objectif.
+    expect(fait(aides, { outilsTermines: { 'outil-si-alors': 1 }, raisons: 1 })).toBe(false);
+    expect(fait(aides, { touches: ['comprendre:liste=protocole'] })).toBe(false);
+    expect(fait(aides, { touches: [cleFait('diminue', aides.cible)] })).toBe(false);
+    expect(fait(aides, { touches: [cleFait('prepare', aides.cible)] })).toBe(true);
     // Ordre libre : le pas montré est le premier qui reste.
     expect(prochainPas('prepare', vide({ datePrevue: '2026-12-28', raisons: 1, craintes: 1 }))?.rang).toBe(2);
   });
 
-  it('un pas sans source reste à faire tant qu\'il n\'est pas touché ; tous faits : plus de prochain pas', () => {
+  it('« C\'est fait » : le texte du doc, sur les seuls pas qui mènent à une page à lire (trois)', () => {
+    const point4 = textesP23.slice(textesP23.indexOf('## 4.'), textesP23.indexOf('## 5.'));
+    expect(point4).toContain(`> ${C_EST_FAIT}`);
+    expect(controlerTexte(C_EST_FAIT)).toEqual([]);
+    const cochables = OBJECTIFS.flatMap((o) => PREMIERS_PAS[o].pas.filter(seCocheALaMain).map((p) => cleFait(o, p.cible)));
+    expect([...cochables].sort()).toEqual([
+      'fait:arrete:comprendre:section=dans-le-temps',
+      'fait:diminue:comprendre:liste=protocole',
+      'fait:prepare:comprendre:liste=protocole',
+    ]);
+  });
+
+  it('le focus après « C\'est fait » : le pas à faire qui suit, sinon le premier qui reste, sinon lui-même', () => {
+    expect(pasApres(1, [true, false, false, false])).toBe(2);
+    expect(pasApres(1, [false, false, true, false])).toBe(3);
+    expect(pasApres(2, [true, false, false, true])).toBe(1);
+    expect(pasApres(1, [true, false, true, true])).toBe(1);
+  });
+
+  it('une page à lire reste à faire tant qu\'on ne dit pas « C\'est fait » ; tous faits : plus de prochain pas', () => {
     const tous = vide({
       datePrevue: '2026-12-28',
-      touches: PREMIERS_PAS.prepare.pas.map((p) => clePas(p.cible)),
+      outilsRemplis: ['outil-si-alors'],
+      touches: [cleFait('prepare', PREMIERS_PAS.prepare.pas[1].cible)],
       raisons: 1,
       craintes: 1,
     });
@@ -310,7 +340,7 @@ describe('Les pas faits (P18/S2) : chaque source fait avancer le pas montré', (
     expect(prochainPas('prepare', tous)).toBeNull();
   });
 
-  it('les clés de pas touchés : une par écran, stables', () => {
+  it('les clés de pas : une par écran, stables', () => {
     expect(clePas({ type: 'outil', id: 'outil-routine' })).toBe('outil:outil-routine');
     expect(clePas({ type: 'comprendre', cible: { section: 'dans-le-temps' } })).toBe('comprendre:section=dans-le-temps');
     expect(clePas({ type: 'dossier', id: 'pourquoi-si-dur' })).toBe('dossier:pourquoi-si-dur');
