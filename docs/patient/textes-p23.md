@@ -225,5 +225,6 @@ Remarque de Thibault, saisie au point 19 et rattachée au plafond (point 15) : �
 illustration de la méthode, pas une limite du nombre de patchs. » Le plafond du réglage reste (décision, point 1).
 Phrase ajoutée sous le patch à régler et sur la page soignants, **formulation à confirmer par Thibault** :
 
-- **Phrase** :
-  > Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu'un soignant peut prescrire.
+- **Phrase sous le patch à régler** : « Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu'un soignant peut prescrire. »
+- **Phrase de la page soignants**, qui n'a pas de dessin (reformulée après P23, à la demande de Thibault, 2026-12-23) :
+  > Ce plafond ne vaut que pour l'app : il ne limite pas le nombre de patchs qu'un soignant peut prescrire.

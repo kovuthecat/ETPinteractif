@@ -42,8 +42,8 @@ describe('Page des soignants : les textes validés, mot pour mot', () => {
     }
   });
 
-  it('place la phrase sur le dessin juste après le paragraphe sur le plafond', () => {
-    expect(texte).toContain('réglez la dose avec le patient. Ce dessin illustre la méthode');
+  it('dit, juste après le paragraphe sur le plafond, qu’il ne vaut que pour l’app', () => {
+    expect(texte).toContain("réglez la dose avec le patient. Ce plafond ne vaut que pour l'app");
   });
 
   it('n’annonce ni recommandation ni relecture qui n’ont pas eu lieu', () => {

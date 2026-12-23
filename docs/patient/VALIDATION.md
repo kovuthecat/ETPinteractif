@@ -13,7 +13,7 @@ Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`. L
 ### 1. À confirmer (trois points laissés ouverts à la relecture des textes)
 
 - [ ] **Le libellé « Relecture »** (à la place de « Relue par », qui aurait affirmé une relecture qui n'a pas eu lieu) suivi de « Comité de relecture à créer au sein de la CPTS » — « À propos » et bas de la page soignants.
-- [ ] **La phrase du dessin** : « Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu'un soignant peut prescrire. » — sous le patch à régler et sur la page soignants. La page soignants n'a pas de dessin : « Ce dessin » s'y comprend-il, ou faut-il une autre tournure là ?
+- [ ] **La phrase du dessin** : sous le patch à régler, « Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu'un soignant peut prescrire. » ; sur la page soignants, qui n'a pas de dessin, « Ce plafond ne vaut que pour l'app : il ne limite pas le nombre de patchs qu'un soignant peut prescrire. » Les deux tournures conviennent-elles ?
 - [ ] **« Contact : Sera renseigné au déploiement »** s'affiche tel quel (« À propos » et page soignants) : le montrer à la CPTS ainsi, ou retirer la ligne tant qu'il n'y a pas de contact ?
 
 ### 2. Jugements au téléphone
