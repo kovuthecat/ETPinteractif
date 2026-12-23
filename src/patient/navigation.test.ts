@@ -793,7 +793,7 @@ describe('ouverture directe d\'un outil (sans situation)', () => {
 
 describe('Sommaire de Comprendre — trois listes empilées', () => {
   it.each([
-    ['substituts', 'Les six formes'],
+    ['substituts', 'Les cinq formes'],
     ['protocole', 'Ajuster au quotidien'],
     ['fiches', 'Situations courantes'],
   ] as const)('liste %s : EMPILE, survit à un aller-retour JSON, n\'est pas la racine, titre « %s »', (liste, titre) => {
@@ -802,6 +802,15 @@ describe('Sommaire de Comprendre — trois listes empilées', () => {
     expect(lireEtat(JSON.parse(JSON.stringify(ouvert)))).toEqual(ouvert);
     expect(estRacine(ouvert)).toBe(false);
     expect(titrePage(ouvert)).toBe(`${titre} — ${NOM_APP}`);
+  });
+
+  it('« Les cinq formes » → la vapoteuse : son dossier s\'empile ; l\'ancienne adresse de sa fiche se relit', () => {
+    const liste = ouvrirSousEcran(racine('comprendre'), { liste: 'substituts' });
+    const dossier = ouvrirDossier(liste, 'vapoteuse');
+    expect(dossier).toEqual({ espace: 'comprendre', dossier: 'vapoteuse', phase: 'ecran', ecran: 0, idx: 2 });
+    expect(titrePage(dossier)).toBe(`La vapoteuse pour arrêter — ${NOM_APP}`);
+    const ancienne = { espace: 'comprendre', forme: 'vapoteuse', idx: 2 };
+    expect(lireEtat(ancienne)).toEqual(ancienne);
   });
 
   it('sommaire → liste → détail → retours : chaque détail ne garde pas la liste, un retour = une entrée', () => {
@@ -1339,7 +1348,7 @@ describe('titrePage', () => {
       ...SECTIONS_PROTOCOLE.map((s) => titrePage(ouvrirSousEcran(racine('comprendre'), { section: s.id }))),
     ];
     for (const titre of titres) for (const ancien of anciens) expect(titre).not.toContain(ancien);
-    expect(listes.map(titreListe)).toEqual(['Les six formes', 'Ajuster au quotidien', 'Situations courantes']);
+    expect(listes.map(titreListe)).toEqual(['Les cinq formes', 'Ajuster au quotidien', 'Situations courantes']);
   });
 });
 

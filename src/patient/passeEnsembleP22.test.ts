@@ -245,12 +245,20 @@ describe('P22 — « Écrans » de la décision, lus dans le rendu', () => {
   it('5 · les noms neufs sont à leur place', () => {
     prepare();
     const comprendre = lu(app({ espace: 'comprendre' }));
-    for (const nom of ['Les six formes', 'Ajuster au quotidien', 'Situations courantes', 'Pour comprendre']) {
+    for (const nom of ['Les cinq formes', 'Ajuster au quotidien', 'Situations courantes', 'Pour comprendre']) {
       expect(comprendre).toContain(nom);
     }
     const parcours = app({ espace: 'parcours' });
     expect(parcours).toMatch(/<h1[^>]*>Mon parcours<\/h1>/);
     expect(lu(parcours)).toContain('Combien de cigarettes par jour cette semaine ?');
+  });
+
+  it('« Les cinq formes » (P23/S1) : « six formes » nulle part, et l\'ancienne fiche de la vapoteuse s\'ouvre encore', () => {
+    prepare();
+    for (const [nom, texte] of tousLesEcrans()) expect(texte, nom).not.toMatch(/six formes/i);
+    const ancienne = app({ espace: 'comprendre', forme: 'vapoteuse' });
+    expect(ancienne).toMatch(/<h1[^>]*>Vapoteuse<\/h1>/);
+    for (const item of FORMES_DATA.vapoteuse.bonnesPratiques) expect(lu(ancienne)).toContain(lu(item));
   });
 
   it("5 · aucun ancien nom sur aucun écran, et « Parcours » seul n'est dit que par la barre du bas", () => {

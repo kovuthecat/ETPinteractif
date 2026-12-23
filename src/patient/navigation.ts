@@ -586,7 +586,7 @@ function titreEcranPresentation(ecran: number): string {
 }
 
 const TITRES_LISTE: Record<ListeComprendre, string> = {
-  substituts: 'Les six formes',
+  substituts: 'Les cinq formes',
   protocole: 'Ajuster au quotidien',
   fiches: 'Situations courantes',
 };

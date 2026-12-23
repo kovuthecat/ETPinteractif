@@ -1,5 +1,5 @@
 /**
- * Les images des substituts dans l'app patient (plan P20/S2) : les produits de « Les six formes »
+ * Les images des substituts dans l'app patient (plan P20/S2) : les produits de « Les cinq formes »
  * (T1) et le carrousel des étapes de la fiche d'une forme (T2). Rendu en chaîne
  * (`renderToStaticMarkup`), sans navigateur : le défilement lui-même se vérifie à l'écran (N1).
  * Les légendes se comparent au fichier de décision, lu sur le disque, jamais à une copie ici.
@@ -7,12 +7,14 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { trouverDossier } from '../../content/tabac/dossiers';
 import { FORMES_DATA, type FormeId } from '../../content/tabac/substituts';
 import decision from '../../../docs/decisions/2026-12-19-app-patient-integration-illustrations.md?raw';
 import PatientSubstituts from './PatientSubstituts';
 import { ETAPES_SUBSTITUT } from './etapesSubstitut.ts';
 
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
+const LISTEES: FormeId[] = ['patch', 'gomme', 'pastille', 'sublingual', 'spray'];
 const rien = () => {};
 
 /** Existence d'un fichier sur le disque : `getBuiltinModule`, comme les autres tests de lecture de fichiers voisins. */
@@ -23,7 +25,7 @@ function existe(cheminRelatif: string): boolean {
   return fs.existsSync(new URL(cheminRelatif, import.meta.url));
 }
 
-function rendre(props: { liste?: 'substituts' | null; forme?: string | null }): string {
+function rendre(props: { liste?: 'substituts' | null; forme?: string | null; onOpenDossier?: (id: string) => void }): string {
   return renderToStaticMarkup(
     createElement(PatientSubstituts, {
       liste: props.liste ?? null,
@@ -33,17 +35,17 @@ function rendre(props: { liste?: 'substituts' | null; forme?: string | null }): 
       onBack: rien,
       onOpenSection: rien,
       onOpenFiche: rien,
+      onOpenDossier: props.onOpenDossier,
     }),
   );
 }
 
 const texte = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
 
-describe('« Les six formes » : les produits en images validées (T1)', () => {
+describe('« Les cinq formes » : les produits en images validées (T1)', () => {
   it('chaque forme a son image sur le disque, et la liste rend ce fichier', () => {
-    expect(FORME_IDS).toHaveLength(6);
     const html = rendre({ liste: 'substituts' });
-    for (const forme of FORME_IDS) {
+    for (const forme of LISTEES) {
       expect(existe(`../../../public/patient/illustrations/produits/produit-${forme}.webp`), forme).toBe(true);
       expect(html, forme).toContain(`src="${import.meta.env.BASE_URL}patient/illustrations/produits/produit-${forme}.webp"`);
     }
@@ -52,9 +54,47 @@ describe('« Les six formes » : les produits en images validées (T1)', () => {
 
   it('le texte de remplacement du produit reste le libellé de la forme', () => {
     const html = rendre({ liste: 'substituts' });
-    for (const forme of FORME_IDS) {
+    for (const forme of LISTEES) {
       expect(html, forme).toContain(`alt="${FORMES_DATA[forme].label}"`);
     }
+  });
+});
+
+describe('la vapoteuse, à part (P23/S1)', () => {
+  const produits = (html: string) => [...html.matchAll(/produits\/produit-([a-z]+)\.webp/g)].map((m) => m[1]);
+  /** Libellés des boutons, « Retour » compris, dans l'ordre. */
+  const boutons = (html: string) => [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => texte(m[1]).trim());
+
+  it('cinq cartes, dans l\'ordre, et la vapoteuse n\'en est pas une', () => {
+    const html = rendre({ liste: 'substituts', onOpenDossier: rien });
+    expect(produits(html)).toEqual(LISTEES);
+    expect(boutons(html)).toEqual(['Retour', ...LISTEES.map((f) => FORMES_DATA[f].label), 'La vapoteuse']);
+  });
+
+  it('sans rappel d\'ouverture de dossier : cinq cartes, pas de ligne', () => {
+    const html = rendre({ liste: 'substituts' });
+    expect(boutons(html)).toEqual(['Retour', ...LISTEES.map((f) => FORMES_DATA[f].label)]);
+    expect(texte(html)).not.toMatch(/vapoteuse/i);
+  });
+
+  it('la ligne ouvre le dossier « vapoteuse », qui existe', () => {
+    const ouverts: string[] = [];
+    const arbre = PatientSubstituts({
+      liste: 'substituts',
+      onOpenListe: rien,
+      forme: null,
+      onOpenForme: rien,
+      onBack: rien,
+      onOpenSection: rien,
+      onOpenFiche: rien,
+      onOpenDossier: (id) => ouverts.push(id),
+    });
+    const enfants = (arbre.props as { children: unknown[] }).children;
+    const ligne = enfants.at(-1) as { type: string; props: { onClick: () => void } };
+    expect(ligne.type).toBe('button');
+    ligne.props.onClick();
+    expect(ouverts).toEqual(['vapoteuse']);
+    expect(trouverDossier('vapoteuse')).toBeDefined();
   });
 });
 

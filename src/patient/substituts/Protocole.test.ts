@@ -464,10 +464,10 @@ describe('Sommaire de Comprendre', () => {
 
   it('montre les trois entrées, avec les nombres calculés, et la question en bas', () => {
     const rendu = texte(rendre(null));
-    expect(rendu).toContain('Les six formes');
+    expect(rendu).toContain('Les cinq formes');
     expect(rendu).toContain('Ajuster au quotidien');
     expect(rendu).toContain('Situations courantes');
-    expect(rendu).toContain('Six formes, et comment utiliser chacune.');
+    expect(rendu).toContain('Cinq formes, et comment utiliser chacune.');
     expect(rendu).toContain('Treize situations');
     // Les listes elles-mêmes ne sont plus au sommaire.
     expect(rendu).not.toContain('Patch (24 h / 16 h)');

@@ -68,7 +68,7 @@ interface PatientSubstitutsProps {
    */
   onOpenDossier?: (dossierId: string) => void;
   /**
-   * Pleine envie (P18/S6) : la liste « Les six formes » dit d'abord qu'une forme rapide conseillée par un
+   * Pleine envie (P18/S6) : la liste « Les cinq formes » dit d'abord qu'une forme rapide conseillée par un
    * professionnel, c'est le moment de la prendre. Absent ou faux : l'écran est celui d'avant.
    */
   enEnvie?: boolean;
@@ -77,10 +77,18 @@ interface PatientSubstitutsProps {
 const FORME_IDS = Object.keys(FORMES_DATA) as FormeId[];
 
 /**
+ * La vapoteuse n'est pas un médicament : elle sort de la liste des formes et mène à son dossier (P23/S1).
+ * Le filtre est ici, `FORMES_DATA` étant partagé avec la consultation. Sa fiche reste lisible par une
+ * ancienne entrée d'historique (`forme: 'vapoteuse'`), jamais par un bouton.
+ */
+const VAPOTEUSE: FormeId = 'vapoteuse';
+const FORMES_LISTEES = FORME_IDS.filter((forme) => forme !== VAPOTEUSE);
+
+/**
  * Produit d'une forme, propre à l'app patient : `IllustrationSlot` (src/features/tabac/components/)
  * n'est pas importée ici pour ne jamais faire dépendre le bundle patient de l'arbre
  * `src/features/**` (contrainte dure du plan aide-patient, cf. index.md §Architecture cible).
- * Visuel produit carré, lisible à 72 px (grille « Les six formes »), cible
+ * Visuel produit carré, lisible à 72 px (grille « Les cinq formes »), cible
  * `public/patient/illustrations/produits/produit-<forme>.webp` par `ImagePatient` (P20/S2).
  * Les étapes d'une forme (écran de détail) vivent dans `EtapesSubstitut`. Fallback discret si
  * l'image manque.
@@ -109,7 +117,7 @@ function FormeIllustration({ forme, label }: { forme: FormeId; label: string }) 
 
 const CHIFFRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize'];
 
-/** Nombre en lettres (« six »), pour que les sous-titres suivent la longueur des listes. */
+/** Nombre en lettres (« cinq »), pour que les sous-titres suivent la longueur des listes. */
 function enLettres(n: number): string {
   return CHIFFRES[n] ?? String(n);
 }
@@ -186,9 +194,9 @@ function Retour({ onBack }: { onBack: () => void }) {
 }
 
 /**
- * Écran patient de Comprendre : un sommaire à trois entrées (« Les six formes », « Ajuster au
+ * Écran patient de Comprendre : un sommaire à trois entrées (« Les cinq formes », « Ajuster au
  * quotidien », « Situations courantes »), chacune ouvrant sa liste en sous-écran empilé ; la fiche d'une forme
- * est un détail de « Les six formes ». Auto-portant (lisible sans soignant à côté). Contenu clinique
+ * est un détail de « Les cinq formes ». Auto-portant (lisible sans soignant à côté). Contenu clinique
  * repris tel quel de `src/content/tabac/substituts.ts` ; seul l'habillage est ajouté ici.
  */
 export default function PatientSubstituts({
@@ -237,7 +245,7 @@ export default function PatientSubstituts({
     return (
       <div className={styles.screen}>
         <Retour onBack={onBack} />
-        <h1 className={styles.titre}>Les six formes</h1>
+        <h1 className={styles.titre}>Les cinq formes</h1>
         {/* Pleine envie : la forme rapide d'abord, avant de chercher laquelle revoir (P18/S6). */}
         {enEnvie && (
           <p className={styles.formeRapide} data-substituts="forme-rapide">
@@ -247,7 +255,7 @@ export default function PatientSubstituts({
         {/* validé (Thibault, 2026-12-23) */}
         <p className={styles.intro}>Choisissez la forme que vous utilisez.</p>
         <div className={styles.grid}>
-          {FORME_IDS.map((forme) => (
+          {FORMES_LISTEES.map((forme) => (
             <button key={forme} type="button" className={styles.card} onClick={() => onOpenForme(forme)}>
               <span className={styles.cardIllustration}>
                 <FormeIllustration forme={forme} label={FORMES_DATA[forme].label} />
@@ -256,6 +264,17 @@ export default function PatientSubstituts({
             </button>
           ))}
         </div>
+        {/* À part, sous la grille ; sans rappel d'ouverture (rendus isolés), pas de ligne. */}
+        {onOpenDossier && (
+          <button
+            type="button"
+            className={`${styles.sectionCard} ${styles.aPart}`}
+            onClick={() => onOpenDossier(VAPOTEUSE)}
+          >
+            <span className={styles.sectionTitre}>La vapoteuse</span>
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        )}
       </div>
     );
   }
@@ -311,7 +330,7 @@ export default function PatientSubstituts({
   // Sommaire : les trois contenus d'un regard. Les nombres se calculent depuis les listes.
   // à revalider (Thibault) : titres et sous-titres des trois entrées
   const entrees: { liste: ListeComprendre; titre: string; sousTitre: string }[] = [
-    { liste: 'substituts', titre: 'Les six formes', sousTitre: `${majuscule(enLettres(FORME_IDS.length))} formes, et comment utiliser chacune.` },
+    { liste: 'substituts', titre: 'Les cinq formes', sousTitre: `${majuscule(enLettres(FORMES_LISTEES.length))} formes, et comment utiliser chacune.` },
     { liste: 'protocole', titre: 'Ajuster au quotidien', sousTitre: 'Associer, observer, ajuster, dans le temps.' },
     {
       liste: 'fiches',

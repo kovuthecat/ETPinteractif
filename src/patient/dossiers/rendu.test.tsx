@@ -198,7 +198,7 @@ describe('la liste des dossiers dans Comprendre', () => {
     expect(avec.indexOf('Situations courantes')).toBeLessThan(avec.indexOf('Pour comprendre'));
     expect(avec).toContain(ESSAI.titre);
     // Les trois entrées ne changent pas.
-    for (const entree of ['Les six formes', 'Ajuster au quotidien', 'Situations courantes']) expect(avec).toContain(entree);
+    for (const entree of ['Les cinq formes', 'Ajuster au quotidien', 'Situations courantes']) expect(avec).toContain(entree);
     // Sans le rappel d'ouverture (rendus isolés d'avant S12) : le sommaire d'avant.
     expect(texte(renderToStaticMarkup(createElement(PatientSubstituts, props)))).not.toContain('Pour comprendre');
   });

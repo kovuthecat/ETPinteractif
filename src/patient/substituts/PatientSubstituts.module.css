@@ -253,7 +253,7 @@
   line-height: 1.6;
 }
 
-/* Renvoi « cf. titration » dans le texte d'une fiche : un lien dans la phrase. */
+/* Renvoi vers « Ajuster mon patch » dans le texte d'une fiche : un lien dans la phrase. */
 .lien {
   display: inline;
   padding: 0;
@@ -300,6 +300,11 @@
 .sectionCard:focus-visible {
   border-color: var(--color-confort);
   box-shadow: var(--shadow-2);
+}
+
+/* « La vapoteuse », sous la grille des formes : un blanc de plus, elle n'en fait pas partie. */
+.aPart {
+  margin-top: var(--space-sm);
 }
 
 .sectionTexte {
