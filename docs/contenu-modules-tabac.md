@@ -446,7 +446,7 @@ modules Substituts, Addiction, Stratégies & outils et Motivation).
 
 | # | Échéance | Zones | Texte du bénéfice |
 | --- | --- | --- | --- |
-| 1 | 20 minutes | cœur | La pression artérielle et la fréquence cardiaque redeviennent normales. |
+| 1 | 20 minutes | cœur | La pression artérielle et la fréquence cardiaque baissent. *(corrigé 2026-12-23)* |
 | 2 | 8 heures | sang | Le monoxyde de carbone dans le sang diminue de moitié. L'oxygénation des cellules redevient normale. |
 | 3 | 24 heures | poumons, cœur | Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée. *(corrigé 2026-12-11)* |
 | 4 | 48 heures | bouche | Le goût et l'odorat reviennent peu à peu. *(corrigé 2026-12-11)* |
@@ -460,9 +460,11 @@ modules Substituts, Addiction, Stratégies & outils et Motivation).
 *(Les cinq jalons marqués « corrigé 2026-12-11 » ont été ramenés à ce que les sources étayent
 (arbitrage n° 9 de `docs/patient/L3-tenir-ajouts.md`, plan P7/S5) : avant / après, source de chaque
 affirmation gardée et alternative pour 5 ans et 10 à 15 ans dans `docs/patient/L3-tenir-ajouts.md`
-§R ; relecture clinique en attente (`docs/patient/VALIDATION.md`, « Jalons corrigés »). Les cinq
-autres sont inchangés. Le texte commun vit dans `src/content/tabac/jalons.ts`, lu aussi par l'app
-patient ; les textes par zone (jambes, peau), sans source, restent propres à la consultation.)*
+§R ; relecture clinique en attente (`docs/patient/VALIDATION.md`, « Jalons corrigés »). « 20 minutes »,
+corrigé 2026-12-23 : « redeviennent normales » → « baissent »
+(`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 8). Les quatre autres sont
+inchangés. Le texte commun vit dans `src/content/tabac/jalons.ts`, lu aussi par l'app patient ; les
+textes par zone (jambes, peau), sans source, restent propres à la consultation.)*
 
 **Message transverse permanent** : « Ces étapes se déclenchent quel que soit l'âge, le nombre d'années de tabac ou de tentatives précédentes. Il n'est jamais trop tard — ni trop tôt. »
 
@@ -496,7 +498,7 @@ ajoutées le 2026-07-10, BO4, issues des rapports OE poids et cigarette électro
 | 10 | `vf-volonte` | « Arrêter de fumer, c'est juste une question de volonté. » | FAUX | La dépendance est un mécanisme neurobiologique, pas un trait de caractère. Un accompagnement et des substituts bien dosés multiplient par 1,5 à 2 les chances de réussite. | HAS · Cochrane | Addiction |
 | 11 | `vf-patch-marche-pas` | « J'ai déjà essayé les patchs : ça ne marche pas sur moi. » | FAUX *(nuancé)* | Le plus souvent, ce n'est pas le patch qui a échoué : c'est la dose trop faible, ou la durée trop courte. Une tentative « ratée » renseigne surtout sur le bon réglage pour la prochaine. | HAS | Substituts |
 | 12 | `vf-faux-pas` | « Si je craque pour une cigarette, c'est un échec — tout est à refaire. » *(reformulée BO4)* | FAUX | Un écart n'est pas une rechute : il n'efface ni les bénéfices déjà acquis, ni ce que vous avez appris. Il faut en moyenne plusieurs tentatives — souvent 5 ou 6 — avant un arrêt durable, et repartir immédiatement après un écart multiplie les chances de réussite. Ce qui compte : jeter le paquet, continuer les substituts, comprendre le déclencheur. | Tabac Info Service · JAMA 2022 *(à revalider Thibault)* | Stratégies & outils |
-| 13 | `vf-20min` | « Le corps commence à se réparer moins d'une heure après la dernière cigarette. » | VRAI | Dès 20 minutes, la pression artérielle et la fréquence cardiaque redeviennent normales. En 24 à 48 heures, le monoxyde de carbone est éliminé, le goût et l'odorat reviennent. | Tabac Info Service | Ce que l'arrêt répare |
+| 13 | `vf-20min` | « Le corps commence à se réparer moins d'une heure après la dernière cigarette. » | VRAI | Dès 20 minutes, la pression artérielle et la fréquence cardiaque baissent. En 24 à 48 heures, le monoxyde de carbone est éliminé, le goût et l'odorat reviennent. | Tabac Info Service | Ce que l'arrêt répare |
 | 14 | `vf-combinaison` | « On peut utiliser un patch et une gomme en même temps. » | VRAI | C'est même recommandé quand les envies persistent : le patch assure un fond stable, la forme orale répond aux pics d'envie. | HAS · Cochrane | Substituts |
 | 15 | `vf-tentatives` | « Il faut souvent plusieurs tentatives avant d'arrêter pour de bon. » | VRAI | La plupart des ex-fumeurs ont fait plusieurs tentatives avant l'arrêt durable. Chaque tentative est un entraînement qui augmente les chances de la suivante. | Tabac Info Service | Motivation |
 | 16 | `vf-vague` | « Une envie de fumer finit toujours par passer, même sans fumer. » | VRAI | Une envie est une vague de quelques minutes : elle monte, culmine, puis retombe d'elle-même — qu'on fume ou non. Les vagues s'espacent avec le temps. | Tabac Info Service | Stratégies & outils |
