@@ -1,18 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import { JALONS_ARRET } from './jalons';
 import { JALONS } from '../../features/tabac/benefices-arret/data';
+import { CARDS } from '../../features/tabac/idees-recues/data';
 
 /**
  * Les dix jalons de l'arrêt, figés mot pour mot. T1 (P7/S5) : test écrit sur le code d'avant le
  * déplacement (lu dans `benefices-arret/data.ts`), vert avant puis après le passage des jalons
- * dans le contenu partagé. T2 : cinq textes corrigés (arbitrage n° 9, `L3-tenir-ajouts.md` §R),
- * les cinq autres figés à l'identique.
+ * dans le contenu partagé. T2 : cinq textes corrigés (arbitrage n° 9, `L3-tenir-ajouts.md` §R).
+ * P23/S7 : un sixième (« 20 minutes », décision du 2026-12-23, point 8). Les quatre autres sont
+ * figés à l'identique.
  */
 type Attendu = { echeance: string; texte: string };
 
 /** Jalons « Inchangé » du tableau de §R : pas un caractère ne bouge. */
 const INCHANGES: Record<string, string> = {
-  '20 minutes': 'La pression artérielle et la fréquence cardiaque redeviennent normales.',
   '8 heures':
     "Le monoxyde de carbone dans le sang diminue de moitié. L'oxygénation des cellules redevient normale.",
   '2 semaines à 3 mois':
@@ -21,8 +22,9 @@ const INCHANGES: Record<string, string> = {
   '1 an': "Le risque d'infarctus du myocarde diminue de moitié.",
 };
 
-/** Jalons « À corriger » / « À discuter » de §R, réécrits le 2026-12-11. */
+/** Jalons « À corriger » / « À discuter » de §R (2026-12-11), et « 20 minutes » (2026-12-23). */
 const CORRIGES: Record<string, string> = {
+  '20 minutes': 'La pression artérielle et la fréquence cardiaque baissent.',
   '24 heures':
     'Le monoxyde de carbone est totalement éliminé. Les poumons commencent à évacuer le mucus et les résidus de fumée.',
   '48 heures': "Le goût et l'odorat reviennent peu à peu.",
@@ -55,9 +57,9 @@ const ATTENDUS: Attendu[] = ORDRE.map((echeance) => ({
 const RETIREES = ['commence déjà à baisser', 'terminaisons nerveuses', "l'énergie augmente"];
 
 describe('jalons de l’arrêt : textes figés', () => {
-  it('cinq jalons inchangés et cinq corrigés, dix en tout, sans recouvrement', () => {
-    expect(Object.keys(INCHANGES)).toHaveLength(5);
-    expect(Object.keys(CORRIGES)).toHaveLength(5);
+  it('quatre jalons inchangés et six corrigés, dix en tout, sans recouvrement', () => {
+    expect(Object.keys(INCHANGES)).toHaveLength(4);
+    expect(Object.keys(CORRIGES)).toHaveLength(6);
     expect(ATTENDUS.every((a) => typeof a.texte === 'string')).toBe(true);
   });
 
@@ -67,6 +69,12 @@ describe('jalons de l’arrêt : textes figés', () => {
 
   it('la consultation (`JALONS` de data.ts) porte les mêmes dix échéances et textes', () => {
     expect(JALONS.map(({ echeance, texte }) => ({ echeance, texte }))).toEqual(ATTENDUS);
+  });
+
+  it('« Idées reçues » dit la même chose que le jalon « 20 minutes » : « baissent »', () => {
+    expect(CARDS.find((c) => c.id === 'vf-20min')?.explication).toContain(
+      'Dès 20 minutes, la pression artérielle et la fréquence cardiaque baissent.',
+    );
   });
 
   it('aucune affirmation retirée ne revient, ni dans le texte commun ni dans un texte par zone', () => {

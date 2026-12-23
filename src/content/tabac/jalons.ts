@@ -36,8 +36,10 @@ const AN = 365 * JOUR;
 
 export const JALONS_ARRET: readonly JalonArret[] = [
   {
+    // Corrigé 2026-12-23 (décision app patient, point 8) : la tension d'une personne hypertendue ne
+    // redevient pas normale en 20 minutes ; l'OMS Europe écrit « diminuent ».
     echeance: '20 minutes',
-    texte: 'La pression artérielle et la fréquence cardiaque redeviennent normales.',
+    texte: 'La pression artérielle et la fréquence cardiaque baissent.',
     delaiMinutes: 20,
   },
   {

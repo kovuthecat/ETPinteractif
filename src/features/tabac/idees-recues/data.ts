@@ -157,7 +157,7 @@ export const CARDS: IdeeRecue[] = [
     affirmation: "« Le corps commence à se réparer moins d'une heure après la dernière cigarette. »",
     verdict: 'vrai',
     explication:
-      "Dès 20 minutes, la pression artérielle et la fréquence cardiaque redeviennent normales. En 24 à 48 heures, le monoxyde de carbone est éliminé, le goût et l'odorat reviennent. La réparation démarre tout de suite — et continue pendant des années.",
+      "Dès 20 minutes, la pression artérielle et la fréquence cardiaque baissent. En 24 à 48 heures, le monoxyde de carbone est éliminé, le goût et l'odorat reviennent. La réparation démarre tout de suite — et continue pendant des années.",
     source: 'Tabac Info Service',
     renvoi: 'benefices-arret',
     actif: true,
