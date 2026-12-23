@@ -11,7 +11,8 @@
  * restriction par objectif, aucun écran propre à « je diminue » (B3, B4 et B7 le disent dans leur
  * texte, rien n'y est promis à la diminution seule).
  *
- * Le lien de sécurité de B8 (cible `securite`, existante) est le seul lien du dossier (n° 6 c).
+ * Aucun lien : le lien de sécurité de B8 (n° 6 c) est retiré, il est réservé au dossier des
+ * substituts (décision 2026-12-23, n° 16). Le texte de B8 renvoie à un professionnel.
  *
  * Aucun chiffre sauf le 39 89 de B8 (décision n° 3 a : aucun chiffre d'efficacité).
  */
@@ -103,7 +104,6 @@ export const VAPOTEUSE: Dossier = {
       // La même que L4 A7 (un chemin en montée, deux rampes de part et d'autre) : le doc le dit (B8),
       // comme D7 le fait déjà dans le dossier 3. La seule illustration reprise d'un autre dossier.
       illustration: 'psd-a7',
-      lien: { cible: 'securite' },
     },
   ],
   // Quiz B-1 à B-4, validé en propre (G1 du 2026-12-13). Le choix juste est `c1` dans chaque question

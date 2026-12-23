@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "session": "P23/S4",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "dbbcebb42367b401fdffe46b884cd2796f68e9c42edbfccf3bc0b202db0efecc",
+  "nonSuivis": [
+    "src/patient/dossiers/quizFait.test.tsx",
+    "src/patient/dossiers/quizFaits.ts"
+  ],
+  "date": "2026-12-23T16:59:39.164Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 13195
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 16765
+    }
+  ]
+}

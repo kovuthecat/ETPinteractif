@@ -7,7 +7,8 @@
  * doc : `src/patient/dossiers/rendu.test.tsx` vérifie que chaque texte s'y trouve tel quel.
  *
  * Les écrans valent pour les trois objectifs (doc, ligne « Objectifs » de chaque écran) : aucune
- * restriction. Le lien de sécurité part de A3 et A6 (G1 n° 12).
+ * restriction. Aucun lien : le lien de sécurité de A3 et A6 (G1 n° 12) est retiré, il est réservé
+ * au dossier des substituts (décision 2026-12-23, n° 16).
  */
 import type { Dossier } from './types';
 
@@ -45,7 +46,6 @@ export const POURQUOI_SI_DUR: Dossier = {
         'Ils montrent que le corps se réadapte, et il existe des aides contre eux : un pharmacien ou un médecin peut vous conseiller.',
       ],
       illustration: 'psd-a3',
-      lien: { cible: 'securite' },
     },
     {
       id: 'a4',
@@ -76,7 +76,6 @@ export const POURQUOI_SI_DUR: Dossier = {
         'En moyenne, les personnes qui ont arrêté se sentent moins stressées et moins anxieuses que celles qui continuent.',
       ],
       illustration: 'psd-a6',
-      lien: { cible: 'securite' },
     },
     {
       id: 'a7',

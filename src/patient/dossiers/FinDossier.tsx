@@ -3,8 +3,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DOSSIERS, type Dossier } from '../../content/tabac/dossiers';
 import LigneSources from '../sources/LigneSources';
 import { aUnQuiz } from './lecture';
+import { quizFait } from './quizFaits';
 import {
   AUTRES_DOSSIERS,
+  FAIRE_LE_QUIZ,
   REFAIRE_LE_QUIZ,
   RETOUR_AUX_DOSSIERS,
   RETOUR_COMPRENDRE,
@@ -19,7 +21,7 @@ interface FinDossierProps {
   dossier: Dossier;
   /** « ‹ Comprendre » et « Retour aux dossiers » : ramènent à Comprendre. */
   onRetour: () => void;
-  /** « Refaire le quiz » : rouvre la première question (dossier avec quiz seulement). */
+  /** « Faire le quiz » ou « Refaire le quiz » : rouvre la première question (dossier avec quiz seulement). */
   onRefaire: () => void;
   /** Un des autres dossiers, ouvert à son premier écran. */
   onOuvrirDossier: (id: string) => void;
@@ -58,7 +60,7 @@ export default function FinDossier({ dossier, onRetour, onRefaire, onOuvrirDossi
         </button>
         {aUnQuiz(dossier) && (
           <button type="button" className="btn btn--ghost" onClick={onRefaire}>
-            {REFAIRE_LE_QUIZ}
+            {quizFait(dossier.id) ? REFAIRE_LE_QUIZ : FAIRE_LE_QUIZ}
           </button>
         )}
       </div>

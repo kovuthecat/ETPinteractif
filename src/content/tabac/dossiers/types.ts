@@ -25,7 +25,8 @@ export type IdIllustration = string;
 
 /**
  * Liste fermée des liens qu'un écran peut porter :
- *  - `securite` : la section « Les limites » de « Ajuster au quotidien » (A3, A6, B7) ;
+ *  - `securite` : la section « Les limites » de « Ajuster au quotidien ». Réservé au dossier des
+ *    substituts (écran B7, « Associer deux formes » ; décision 2026-12-23, n° 16) ;
  *  - `frise` : Mon parcours, où la frise des jalons est affichée (D5).
  */
 export type CibleLien = 'securite' | 'frise';

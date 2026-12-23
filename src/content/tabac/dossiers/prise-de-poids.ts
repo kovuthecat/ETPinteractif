@@ -14,7 +14,10 @@
  *  - la phrase 3 de A5 et la phrase 3 de A6 (« preuve à compléter » : repères de `mangerbouger.fr`
  *    non relevés au navigateur) — A5 et A6 s'affichent avec leurs deux premières phrases ;
  *  - les liens de A3 et A6 vers un outil (décision n° 6 a) : le type des dossiers ne connaît pas
- *    encore de cible « outil ». Le lien de sécurité de A8, lui, existe déjà (n° 6 c).
+ *    encore de cible « outil ».
+ *
+ * Aucun lien : le lien de sécurité de A8 (n° 6 c) est retiré, il est réservé au dossier des
+ * substituts (décision 2026-12-23, n° 16).
  *
  * Les seuls chiffres du dossier : « 4 à 5 kilos » (A2, décision n° 3 a) et le 39 89.
  */
@@ -117,7 +120,6 @@ export const PRISE_DE_POIDS: Dossier = {
         'Si votre poids vous inquiète beaucoup, ou si vous sautez souvent des repas pour le contrôler, parlez-en à un médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89.',
       ],
       illustration: 'pdp-p8',
-      lien: { cible: 'securite' },
     },
   ],
   // Quiz A-1 à A-4, validé en propre (G1 du 2026-12-13). Le choix juste est `c1` dans chaque question

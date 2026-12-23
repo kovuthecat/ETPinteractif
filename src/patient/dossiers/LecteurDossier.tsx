@@ -18,6 +18,7 @@ import {
   type ObjectifLecture,
 } from './lecture';
 import QuizDossier, { PropositionQuiz } from './QuizDossier';
+import { noterQuizFait } from './quizFaits';
 import { PRECEDENT, RETOUR_COMPRENDRE, SUIVANT, TERMINER, compteurEcran } from './textes';
 import { useDossiersLus } from './useDossiersLus';
 import styles from './dossiers.module.css';
@@ -139,7 +140,8 @@ interface LecteurDossierProps {
  * retirée par `PatientApp`).
  *
  * « Lu » s'écrit à l'affichage du dernier écran, quiz fait ou non (« Forme arrêtée » §5) ; rien
- * d'autre n'est gardé — ni écran en cours, ni réponse.
+ * d'autre n'est gardé — ni écran en cours, ni réponse. Le quiz mené jusqu'à « Terminer » n'est
+ * retenu qu'en mémoire, le temps de la séance (`quizFaits.ts`).
  */
 export default function LecteurDossier({
   dossier,
@@ -177,7 +179,11 @@ export default function LecteurDossier({
     );
   }
   if (affiche.phase === 'quiz') {
-    return <QuizDossier titre={dossier.titre} quiz={dossier.quiz} onRetour={onPrecedent} onTermine={() => pas('quiz-termine')} />;
+    const terminer = () => {
+      noterQuizFait(dossier.id);
+      pas('quiz-termine');
+    };
+    return <QuizDossier titre={dossier.titre} quiz={dossier.quiz} onRetour={onPrecedent} onTermine={terminer} />;
   }
   if (affiche.phase === 'fin') {
     return <FinDossier dossier={dossier} onRetour={onQuitter} onRefaire={() => pas('refaire')} onOuvrirDossier={onOuvrirDossier} />;

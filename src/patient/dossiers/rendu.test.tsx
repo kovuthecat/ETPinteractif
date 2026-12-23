@@ -34,9 +34,9 @@ import type { EtatQuiz } from './quiz';
 import {
   CHOISIR_A_NOUVEAU,
   COMMENCER,
+  FAIRE_LE_QUIZ,
   PLUS_TARD,
   QUESTION_SUIVANTE,
-  REFAIRE_LE_QUIZ,
   RETOUR_AUX_DOSSIERS,
   TITRE_PROPOSITION,
   texteFinLu,
@@ -353,13 +353,14 @@ describe('la fin d’un dossier — branche « dossier lu »', () => {
     );
   }
 
-  it('dossier marqué « Lu » : la phrase de la marque, « Retour aux dossiers », « Refaire le quiz », les autres dossiers', () => {
+  it('dossier marqué « Lu » : la phrase de la marque, « Retour aux dossiers », « Faire le quiz », les autres dossiers', () => {
     simulerStockage({ [CLE_DOSSIERS]: { lus: { [ESSAI.id]: '2026-12-12' } } });
     const t = texte(fin(ESSAI));
     expect(t).toContain('Fin du dossier');
     expect(t).toContain(texte(texteFinLu(ESSAI.titre)));
     expect(t).toContain(RETOUR_AUX_DOSSIERS);
-    expect(t).toContain(REFAIRE_LE_QUIZ);
+    // « Lu » ne dit rien du quiz : il n'a pas été fait pendant cette séance (`quizFait.test.tsx`).
+    expect(t).toContain(FAIRE_LE_QUIZ);
     expect(t).toContain('Les autres dossiers');
     expect(t).toContain(SANS_QUIZ.titre);
     // Le dossier lu n'est pas proposé parmi « les autres ».
@@ -372,9 +373,9 @@ describe('la fin d’un dossier — branche « dossier lu »', () => {
     expect(t).not.toContain('marqué');
   });
 
-  it('dossier sans quiz : pas de « Refaire le quiz »', () => {
+  it('dossier sans quiz : ni « Faire le quiz » ni « Refaire le quiz »', () => {
     simulerStockage();
-    expect(texte(fin(SANS_QUIZ))).not.toContain(REFAIRE_LE_QUIZ);
+    expect(texte(fin(SANS_QUIZ))).not.toMatch(/faire le quiz/i);
   });
 
   it('le lecteur rend la fin à la phase « fin », avec ses deux boutons', () => {
@@ -610,6 +611,13 @@ describe('le dossier 2, « Nicotine et fumée » (P11/S13, T1)', () => {
     // Cinq flammes sur la cigarette (une par creux du dessin au trait d'encre, P20/S5 ; quatre avant),
     // deux sous le patch : plus rares, jamais absentes.
     expect(html.match(/d="M0 -18 C5 -12/g)).toHaveLength(7);
+  });
+
+  it('tous dossiers confondus, un seul écran porte le lien de sécurité : B7, « Associer deux formes »', () => {
+    const porteurs = DOSSIERS_REELS().flatMap((d) =>
+      d.ecrans.filter((e) => e.lien?.cible === 'securite').map((e) => [d.id, e.id, e.titre]),
+    );
+    expect(porteurs).toEqual([['nicotine-et-fumee', 'b7', 'Associer deux formes']]);
   });
 
   it('le lien de sécurité part de B7, et de lui seul', () => {
@@ -859,11 +867,12 @@ describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
     expect(ecran('p6').texte).toHaveLength(2);
     const tout = JSON.stringify(dossier);
     expect(tout).not.toMatch(/repères habituels|légumes secs|30 minutes|repère national/i);
-    // Le seul lien du dossier est le lien de sécurité de A8 (aucune cible « outil » n'existe encore).
-    expect(dossier.ecrans.filter((e) => e.lien !== undefined).map((e) => [e.id, e.lien])).toEqual([['p8', { cible: 'securite' }]]);
+    // Aucun lien : celui de sécurité de A8 est réservé aux substituts (2026-12-23, n° 16), et aucune
+    // cible « outil » n'existe encore.
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined)).toEqual([]);
     simulerStockage();
     const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
-    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).toContain(texte(accroche));
+    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).not.toContain(texte(accroche));
   });
 
   it('A0 n’est montré qu’à « je diminue », avant A1 ; ni pour les autres objectifs, ni sans objectif déclaré', () => {
@@ -946,7 +955,7 @@ describe('le dossier 5, « Et le poids ? » (P12/S16, T2)', () => {
     const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
     expect(fin).toContain('Fin du dossier');
     expect(fin).toContain(RETOUR_AUX_DOSSIERS);
-    expect(fin).toContain(REFAIRE_LE_QUIZ);
+    expect(fin).toContain(FAIRE_LE_QUIZ);
   });
 
   it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {
@@ -981,16 +990,16 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
     verifierRecopie(dossier, DOC_SUITE, repereB);
   });
 
-  it('huit écrans pour les trois objectifs : aucune restriction ; le seul lien est le lien de sécurité de B8', () => {
+  it('huit écrans pour les trois objectifs : aucune restriction ; aucun lien, pas même celui de sécurité', () => {
     simulerStockage();
     const dossier = vapoteuse();
     expect(dossier.ecrans.filter((e) => e.pourObjectifs !== undefined)).toEqual([]);
     for (const objectif of ['prepare', 'diminue', 'arrete', null] as const) {
       expect(texte(lecteur({ phase: 'ecran', ecran: 0 }, objectif, dossier)), String(objectif)).toContain('1 sur 8');
     }
-    expect(dossier.ecrans.filter((e) => e.lien !== undefined).map((e) => [e.id, e.lien])).toEqual([['v8', { cible: 'securite' }]]);
+    expect(dossier.ecrans.filter((e) => e.lien !== undefined)).toEqual([]);
     const accroche = SECTIONS_PROTOCOLE.find((s) => s.id === 'limites')!.accroche;
-    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).toContain(texte(accroche));
+    expect(texte(lecteur({ phase: 'ecran', ecran: 7 }, null, dossier))).not.toContain(texte(accroche));
   });
 
   it('chaque écran a son dessin et la vignette le sien, tous dans la table ; seul B8 reprend un dessin, celui de A7, comme le doc le dit', () => {
@@ -1063,7 +1072,7 @@ describe('le dossier 6, « La vapoteuse pour arrêter » (P12/S17, T1)', () => {
     const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
     expect(fin).toContain('Fin du dossier');
     expect(fin).toContain(RETOUR_AUX_DOSSIERS);
-    expect(fin).toContain(REFAIRE_LE_QUIZ);
+    expect(fin).toContain(FAIRE_LE_QUIZ);
   });
 
   it('B3 rendu dit que le vapotage dure souvent, juste après la phrase sur l’efficacité (décision 2026-12-22, n° 15)', () => {
@@ -1192,7 +1201,7 @@ describe('le dossier 7, « Hypnose, acupuncture et autres » (P12/S17, T1)', () 
     const fin = texte(lecteur({ phase: 'fin', ecran: 0 }, null, dossier));
     expect(fin).toContain('Fin du dossier');
     expect(fin).toContain(RETOUR_AUX_DOSSIERS);
-    expect(fin).toContain(REFAIRE_LE_QUIZ);
+    expect(fin).toContain(FAIRE_LE_QUIZ);
   });
 
   it('le dossier ne lit rien de la personne : son contenu n’importe que ses types', () => {

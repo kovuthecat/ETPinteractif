@@ -128,6 +128,10 @@ Les règles du §0 de `L4-apprendre.md` valent ici telles quelles ; celles qui j
   l'allaitement, le problème cardiaque récent, les médicaments dont l'élimination change à l'arrêt —
   insuline comprise — et les signes d'urgence). Les nommer à l'écran parlerait d'une catégorie de
   personne ; le lien les porte sans que le dossier les nomme (même choix qu'en L4, écran B7).
+  **Amendé le 2026-12-23** (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 16) : le
+  lien de sécurité est réservé aux pages des substituts (L4, écran B7). **Il ne part plus de A8 ni de B8** ;
+  les deux écrans renvoient à un professionnel par leur texte, inchangé. Les autres mentions de ce lien
+  ci-dessous valent histoire.
 - **Les trois objectifs** : chaque écran dit s'il vaut pour « je prépare un arrêt », « je diminue »,
   « j'ai arrêté ». Ici, tous les écrans valent pour les trois : ils parlent de l'arrêt, que la
   personne qui diminue lit comme un arrêt à venir. Seule exception : le dossier « Et le poids ? »
@@ -306,8 +310,8 @@ France ; « je diminue » non étudié (Q1, dernier paragraphe).
   au 39 89. » [Q1 §8 [8, 25] ; Q1 messages, « Orientation » ; S1-b ; liste de `RENVOI_ARRET`] —
   formulation du repérage tranchée (n° 7 a).
 - *Illustration* : une porte s'entrouvre sur un cabinet ; un combiné de téléphone affiche « 39 89 ».
-- *Lien* : **lien de sécurité** (cible `securite`, existante ; libellé « Quand demander conseil avant
-  d'ajuster seul. ») — n° 6 (c), libellé actuel gardé.
+- *Lien* : aucun depuis le 2026-12-23 (point 16 : lien de sécurité réservé aux substituts ; retenu
+  auparavant au n° 6 c).
 - *Objectifs* : les trois.
 
 ### Le quiz — texte validé (G1 du 2026-12-13)
@@ -530,7 +534,8 @@ d'urgence. La fiche « grossesse » (backlog, ta décision du 2026-12-13) dira l
   médecin, une sage-femme, un infirmier ou un pharmacien, ou appelez Tabac Info Service au 39 89. »
   [`RENVOI_ARRET`, mot pour mot (L3-aj G1 n° 8) ; Q2 §9]
 - *Illustration* : la même que L4 A7 (un chemin en montée, deux rampes de part et d'autre).
-- *Lien* : **lien de sécurité** (cible `securite`, existante) — n° 6 (c), libellé actuel gardé.
+- *Lien* : aucun depuis le 2026-12-23 (point 16 : lien de sécurité réservé aux substituts ; retenu
+  auparavant au n° 6 c).
 - *Objectifs* : les trois (même phrase que L3 et L4 A7, déjà validée pour tous).
 
 ### Le quiz — texte validé (G1 du 2026-12-13)
@@ -798,7 +803,7 @@ Qu'en penser ? »
 - **Sept tuiles au lieu de quatre** dans Comprendre, deux par rangée : la dernière rangée n'a qu'une
   tuile. L'écran de fin d'un dossier (« Les autres dossiers ») en listera six au lieu de trois
   (`L4-apprendre.md`, « Forme arrêtée » §4 et §6) — conséquence mécanique, à juger à l'écran (S18).
-- **Le lien de sécurité** part de A8 et B8 : cible existante, aucun changement de type.
+- **Le lien de sécurité** partait de A8 et B8 ; retiré des deux le 2026-12-23 (point 16, voir plus haut).
 - **Les liens vers un outil** (A3, A6, C5) n'existent pas dans le type (`CibleLien` =
   `'securite' | 'frise'`) : retenus (n° 6 a), ils demandent d'étendre le type, le lecteur et
   l'ouverture des liens de `PatientApp.tsx` — hors du plan P12 (« En attente », point 2).

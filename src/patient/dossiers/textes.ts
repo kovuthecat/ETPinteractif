@@ -65,5 +65,7 @@ export function texteFinNonRetenu(titre: string): string {
 }
 /** Ramène à Comprendre (§4, ajusté : pas d'écran « Dossiers » à part). */
 export const RETOUR_AUX_DOSSIERS = 'Retour aux dossiers';
+/** Le quiz n'a pas été mené jusqu'au bout pendant cette séance (`quizFaits.ts`). */
+export const FAIRE_LE_QUIZ = 'Faire le quiz';
 export const REFAIRE_LE_QUIZ = 'Refaire le quiz';
 export const AUTRES_DOSSIERS = 'Les autres dossiers';

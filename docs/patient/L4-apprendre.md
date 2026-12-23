@@ -236,6 +236,12 @@ Titre définitif (tranché, G1 n° 5 : option a).
   lien : une ligne sous le texte, avec un petit pictogramme (tranché sur la maquette, « Forme
   arrêtée », §1). **à revalider** (choix du libellé fait en S5).
 
+> **Amendé le 2026-12-23** (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 16) :
+> le lien « Quand demander conseil avant d'ajuster seul. » est réservé aux pages des substituts. Il quitte
+> **A3 et A6** (et, dans `L4-apprendre-suite.md`, A8 « Et le poids ? » et B8 « La vapoteuse ») ; un seul écran
+> de dossier le porte, **B7 « Associer deux formes »** du dossier 2. Les écrans qui le perdent renvoient déjà à
+> un professionnel par leur texte, inchangé. Les mentions « A3, A6 » ci-dessous valent histoire.
+
 ### Les écrans — texte validé (G1 du 2026-12-12)
 
 **A1 — Ce n'est pas une question de volonté**
@@ -1507,7 +1513,8 @@ des sections A à G, avec leurs points ouverts (En attente, n° 1, 5, 6 et 10).
   puis le libellé « Quand demander conseil avant d'ajuster seul. » (**à revalider**, En attente
   point n° 6). Il ouvre la section « Les limites » de « Bien utiliser mes substituts » (id `limites`
   de `SECTIONS_PROTOCOLE`, `src/content/tabac/modulation.ts` ; dans la navigation de l'app, la cible
-  `section` de Comprendre). Il part de **A3, A6 et B7** — B7, pas B5 (tranché ici).
+  `section` de Comprendre). Il part de **B7 seul** (B7, pas B5 ; A3 et A6 ne le portent plus depuis le
+  2026-12-23, voir §A).
 - **Deux écrans qui dépendent de l'objectif déclaré** (texte validé, rappelé ici parce que le lecteur
   doit le savoir) : **F0** n'est montré qu'à « je diminue » ; le **bouton de D5** vers la frise des
   jalons n'est montré qu'à « j'ai arrêté ». Le lecteur lit l'objectif (`useObjectif`,
@@ -1556,7 +1563,9 @@ des sections A à G, avec leurs points ouverts (En attente, n° 1, 5, 6 et 10).
 - Écran « Fin du dossier », **avec** la barre des quatre espaces : le texte « « <titre> » est marqué
   « Lu » dans les dossiers : vous pouvez y revenir quand vous voulez. » ; le bouton « Retour aux
   dossiers » (plein), qui ramène à Comprendre (**ajusté** : il n'y a pas d'écran « Dossiers » à part,
-  §6) ; le bouton « Refaire le quiz » (contour), qui rouvre la première question ; puis l'intertitre
+  §6) ; le bouton « Faire le quiz » (contour), qui ouvre la première question, devenu « Refaire le quiz »
+  une fois le quiz mené jusqu'à « Terminer » **pendant la séance** (mémoire seule : après un rechargement,
+  « Faire le quiz » ; rien sur l'appareil — décision du 2026-12-23, point 16) ; puis l'intertitre
   « Les autres dossiers » et les trois autres, titre et chevron, chacun ouvre son dossier.
 
 ### 5. Ce que l'app retient — planche 4, B : le dossier est marqué « Lu », sans réponses gardées
@@ -1637,7 +1646,8 @@ Déduit des §1 à §7, pour que S12 à S15 n'aient rien à deviner :
 - **Pas d'accroche** : aucun écran n'en montre (tuiles, « Pour vous », carte : le titre seul) et le
   texte validé n'en a écrit aucune. Le champ `accroche` du point de départ de S10 ne se crée pas.
 - **Une vignette par dossier** : un identifiant d'illustration (§6).
-- **Par écran, en option** : un lien pris dans une liste fermée — « sécurité » (A3, A6, B7) ou
+- **Par écran, en option** : un lien pris dans une liste fermée — « sécurité » (B7 seul depuis le
+  2026-12-23) ou
   « frise » (D5) — et une restriction aux objectifs pour lesquels l'écran ou son lien est montré
   (F0 : « je diminue » ; lien de D5 : « j'ai arrêté »). Les trois valeurs sont celles de `OBJECTIFS`
   (`'prepare'`, `'diminue'`, `'arrete'`), recopiées dans le type de contenu : `src/content/`

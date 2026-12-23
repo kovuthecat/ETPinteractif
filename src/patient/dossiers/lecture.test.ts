@@ -160,7 +160,7 @@ describe('le passage au quiz', () => {
     expect(e.phase).toBe('fin');
   });
 
-  it('« Refaire le quiz » rouvre le quiz depuis la fin, que le quiz ait été fait ou non', () => {
+  it('« Faire le quiz » ou « Refaire le quiz » rouvre le quiz depuis la fin, que le quiz ait été fait ou non', () => {
     const fait = jouer(DOSSIER, 'prepare', ['suivant', 'suivant', 'suivant', 'commencer', 'quiz-termine', 'refaire']);
     expect(fait.phase).toBe('quiz');
     const plusTard = jouer(DOSSIER, 'prepare', ['suivant', 'suivant', 'suivant', 'plus-tard', 'refaire']);
