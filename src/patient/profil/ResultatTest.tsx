@@ -40,8 +40,8 @@ function ResultatCds({ passation }: { passation: Passation }) {
         </h2>
         {/* à revalider (Thibault) : phrase « sans résultat » */}
         <p className={styles.texte}>
-          Ce questionnaire a été conçu pour les personnes qui fument chaque jour des cigarettes
-          manufacturées. Ce n'est pas votre cas : il ne donne donc pas de résultat.
+          Ce questionnaire a été conçu pour les personnes qui fument chaque jour des cigarettes. Ce n'est
+          pas votre cas : il ne donne donc pas de résultat.
         </p>
       </section>
     );

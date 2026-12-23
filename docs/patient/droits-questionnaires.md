@@ -25,6 +25,15 @@ sentez-vous dépendant(e) de la cigarette ? » (décision de Thibault,
 dans `L1-banque-items.md` §1). L'app utilise donc une version modifiée du questionnaire : à dire si l'on
 écrit à J.-F. Etter, et à ne pas présenter comme le CDS-12 validé.
 
+## Public visé : les cigarettes roulées comptent (2026-12-23)
+
+La question posée avant le questionnaire n'est pas celle de ses auteurs : l'app l'a écrite. Elle dit
+désormais « manufacturées ou roulées » (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`,
+point 16). L'étude d'origine (Etter, Le Houezec, Perneger, 2003) recrutait des « fumeurs de cigarettes »,
+sans condition vue sur le type ; aucune donnée propre aux roulées n'est au dépôt. Si l'on écrit à
+J.-F. Etter, le lui demander ; en attendant, ne pas présenter le CDS-12 comme validé chez qui roule ses
+cigarettes.
+
 ## Ce qui est déduit, pas écrit
 
 - **CDS** : conçu et validé sur internet par son auteur, publié par lui sur stop-tabac.ch, décrit par le

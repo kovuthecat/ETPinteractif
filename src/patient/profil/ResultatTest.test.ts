@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DIMENSIONS_HORN, itemsDuTest, type TestId } from '../tests/banque';
 import { EN_MOTS_CDS, EN_MOTS_HORN, scoreCds, sousScoresHorn } from '../tests/moteur';
 import type { Passation } from '../tests/reponses';
+import PassationTest from './PassationTest';
 import ResultatTest from './ResultatTest';
 
 /** Rend le texte visible (balises retirées) d'un résultat, pour des vérifications de contenu. */
@@ -58,9 +59,20 @@ describe('ResultatTest — restitution d\'une passation stockée', () => {
   it('CDS, conditions « non » : pas de résultat, une phrase d\'explication, le message d\'aide', () => {
     const t = texte('cds', passation('cds', 2, false));
     expect(t).not.toContain('Ce qui pèse le plus pour vous');
-    expect(t).toContain('il ne donne donc pas de résultat');
+    expect(t).toContain(
+      'Ce questionnaire a été conçu pour les personnes qui fument chaque jour des cigarettes. Ce n\'est pas votre cas : il ne donne donc pas de résultat.',
+    );
+    expect(t).not.toContain('manufacturées');
     expect(t).toContain('Une aide peut vous être utile');
     expect(sansDateNiNumero(t)).not.toMatch(/\d|score|\btests?\b/i);
+  });
+
+  it('CDS : la question préalable compte les cigarettes roulées, avec « Oui » et « Non »', () => {
+    const html = renderToStaticMarkup(
+      createElement(PassationTest, { test: 'cds', onReponse: () => {}, onTerminer: () => ({ ok: false as const, motif: 'incomplet' as const }), onTermine: () => {} }),
+    );
+    expect(html).toMatch(/<legend[^>]*>Fumez-vous des cigarettes, manufacturées ou roulées, tous les jours \?<\/legend>/);
+    expect(html).toMatch(/<span>Oui<\/span>[\s\S]*<span>Non<\/span>/);
   });
 
   it('Horn : les deux dimensions dominantes en mots, sans nombre ni nom de dimension', () => {

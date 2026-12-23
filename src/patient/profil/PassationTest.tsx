@@ -24,7 +24,8 @@ interface PassationTestProps {
 export default function PassationTest({ test, onReponse, onTerminer, onTermine }: PassationTestProps) {
   const items = itemsDuTest(test);
   const [valeurs, setValeurs] = useState<Valeurs>({});
-  // CDS seulement : question de conditions de validité (« non » : pas de score).
+  // CDS seulement : question de conditions de validité (« non » : pas de score). Les cigarettes roulées
+  // comptent comme les manufacturées (décision 2026-12-23, n° 16).
   const [conditions, setConditions] = useState<boolean | undefined>(undefined);
   const [erreur, setErreur] = useState(false);
 
@@ -52,7 +53,7 @@ export default function PassationTest({ test, onReponse, onTerminer, onTermine }
       {conditionsRequises && (
         // à revalider (Thibault) : question de conditions de validité (formulation de l'app, pas d'un test)
         <fieldset className={`${styles.questionCarte} card`}>
-          <legend className={styles.blocTitre}>Fumez-vous des cigarettes manufacturées, tous les jours ?</legend>
+          <legend className={styles.blocTitre}>Fumez-vous des cigarettes, manufacturées ou roulées, tous les jours ?</legend>
           <div className={styles.choixConditions}>
             {([true, false] as const).map((reponse) => (
               <label

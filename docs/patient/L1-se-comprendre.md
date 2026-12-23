@@ -172,6 +172,14 @@ Source principale : Q1. Compléments : Q3 §1, §3, §5, §6.
   (« fumez-vous des cigarettes manufacturées, tous les jours ? »), qui conduit, sinon, à restituer *sans
   score*. Sa formulation est de nous : elle n'est pas une formulation d'origine d'un test, elle est à
   rédiger et à relire en G1.
+  > **Amendé le 2026-12-23** (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 16). La
+  > question devient « Fumez-vous des cigarettes, manufacturées ou roulées, tous les jours ? », et la phrase
+  > « sans résultat » : « Ce questionnaire a été conçu pour les personnes qui fument chaque jour des
+  > cigarettes. Ce n'est pas votre cas : il ne donne donc pas de résultat. » Calcul inchangé.
+  > **Ce que l'étude dit** : Etter, 2003 recrutait des « fumeurs de cigarettes », sans condition vue sur le
+  > type de cigarette. **Ce qu'elle ne dit pas** : aucune donnée propre aux cigarettes roulées n'est au dépôt
+  > (Q1 §5, ci-dessus) ; rien ne dit que le questionnaire y a été validé, ni qu'il ne l'a pas été. Le
+  > résultat n'affirme donc rien de particulier pour elles.
 - **Usage clinique → auto-passation** : le CDS a été conçu pour l'auto-passation sur internet : **ce n'est
   pas ici une transposition hasardeuse** (Q1 synthèse).
 

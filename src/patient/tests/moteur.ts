@@ -105,6 +105,11 @@ export function recoder(item: Item, valeur: number | undefined): number | null {
  * Score du CDS-12 : somme des 12 items recodés (12 à 60). Rendu SEULEMENT pour une passation
  * complète dont la question de conditions vaut « oui » (`conditions === true`) ; sinon `null`.
  * Pas d'imputation, pas de CDS-5.
+ *
+ * La question de conditions porte sur les cigarettes, manufacturées **ou roulées**, chaque jour
+ * (décision 2026-12-23, n° 16) : l'étude d'origine (Etter, 2003) recrutait des « fumeurs de
+ * cigarettes » sans condition vue sur le type, et aucune donnée propre aux roulées n'est au dépôt. Le
+ * calcul est le même pour les deux, et le résultat n'affirme rien de particulier sur les roulées.
  */
 export function scoreCds(valeurs: Valeurs, conditions: boolean | null | undefined): number | null {
   if (conditions !== true) return null;
