@@ -98,19 +98,56 @@ describe("Mon parcours, « j'ai arrêté » (T1)", () => {
     expect(texte(rendu())).toContain("Mon arrêt : aujourd'hui");
   });
 
-  it('une cigarette notée au carnet ne change ni la durée ni la frise', () => {
+  /** Les états des dix jalons, dans l'ordre de la frise. */
+  const etatsFrise = (html: string) => [...html.matchAll(/data-etat="(\w+)"/g)].map((m) => m[1]);
+  const cigarette = (dateHeure: string) => ({ id: dateHeure, dateHeure, contexte: '', ressenti: '' });
+  const rendreAvec = (dateArret: string, carnet: unknown[]) => {
+    simulerStockage(arrete(dateArret), carnet);
+    return rendu();
+  };
+
+  it('cigarette notée : les repères des trois premiers jours disent « En cours », la durée ne change pas', () => {
     aujourdhui();
-    simulerStockage(arrete('2026-11-28'));
-    const sans = rendu();
-    simulerStockage(arrete('2026-11-28'), [
-      { id: 'a', dateHeure: '2026-12-10T18:30', contexte: 'Soirée', ressenti: '' },
-      { id: 'b', dateHeure: '2026-12-11T08:00', contexte: '', ressenti: '' },
-    ]);
-    const avec = rendu();
-    expect(texte(avec)).toContain('13 jours depuis mon arrêt, le 28 novembre');
-    expect(compter(avec, 'data-etat="atteint"')).toBe(compter(sans, 'data-etat="atteint"'));
-    const frise = (h: string) => h.slice(h.indexOf('Mes repères'), h.indexOf('</ol>'));
-    expect(frise(avec)).toBe(frise(sans));
+    const sans = rendreAvec('2026-11-28', []);
+    const avec = rendreAvec('2026-11-28', [cigarette('2026-12-10T18:30'), cigarette('2026-12-11T08:00')]);
+    for (const html of [sans, avec]) expect(texte(html)).toContain('13 jours depuis mon arrêt, le 28 novembre');
+    expect(etatsFrise(sans).slice(0, 5)).toEqual(Array(5).fill('atteint'));
+    expect(etatsFrise(avec).slice(0, 5)).toEqual(Array(5).fill('encours'));
+    // Le prochain repère et ceux à venir sont les mêmes.
+    expect(etatsFrise(avec).slice(5)).toEqual(etatsFrise(sans).slice(5));
+    // « En cours » se voit, et remplace « Atteint », lu au lecteur d'écran.
+    expect(texte(avec)).toContain('24 heures — En cours Le monoxyde de carbone est totalement éliminé.');
+    expect(texte(avec)).not.toContain('Atteint');
+    expect(texte(sans)).not.toContain('En cours');
+  });
+
+  it('vingt jours d\'arrêt : « 2 semaines à 3 mois » reste atteint', () => {
+    aujourdhui();
+    const avec = rendreAvec('2026-11-21', [cigarette('2026-12-11T08:00')]);
+    expect(etatsFrise(avec).slice(0, 7)).toEqual([...Array(5).fill('encours'), 'atteint', 'prochain']);
+  });
+
+  it.each([
+    ['il y a 1 h', '2026-12-11T09:00', 5],
+    ['il y a 71 h', '2026-12-08T11:00', 5],
+    ['il y a 73 h', '2026-12-08T09:00', 0],
+    ['datée du futur', '2026-12-11T11:00', 0],
+  ])('cigarette %s : %i ligne(s) « En cours »', (_, dateHeure, attendu) => {
+    aujourdhui();
+    expect(compter(rendreAvec('2026-11-28', [cigarette(dateHeure)]), 'data-etat="encours"')).toBe(attendu);
+  });
+
+  it('une cigarette du jour même de l\'arrêt n\'est pas un écart : aucune coche retirée', () => {
+    aujourdhui();
+    const avec = rendreAvec('2026-12-10', [cigarette('2026-12-10T23:00')]);
+    expect(compter(avec, 'data-etat="encours"')).toBe(0);
+    expect(compter(avec, 'data-etat="atteint"')).toBe(3);
+  });
+
+  it('une saisie future ne masque pas la cigarette notée avant elle', () => {
+    aujourdhui();
+    const avec = rendreAvec('2026-11-28', [cigarette('2026-12-20T09:00'), cigarette('2026-12-11T08:00')]);
+    expect(compter(avec, 'data-etat="encours"')).toBe(5);
   });
 
   it("sans chiffres : l'invitation à les donner, jamais un montant ni les valeurs de la tirelire", () => {

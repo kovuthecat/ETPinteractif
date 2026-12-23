@@ -14,8 +14,9 @@
  * - les chiffres viennent de la personne seule : sans prix ni cigarettes par jour donnés, aucune
  *   économie et aucune cigarette en moins — **jamais les valeurs par défaut de la tirelire**
  *   (10 cigarettes, 12 €) ;
- * - une cigarette notée au carnet ne change aucune de ces règles : aucune ne lit le carnet
- *   (G1 n° 10 : la durée depuis l'arrêt part de la date d'arrêt).
+ * - aucune de ces règles ne lit le carnet, et une cigarette notée ne fait reculer aucun compteur
+ *   (G1 n° 10 : la durée depuis l'arrêt part de la date d'arrêt). Une seule la prend en compte,
+ *   `jalonsEnCours` (décision du 2026-12-23, point 9), qui reçoit sa date de l'appelant.
  */
 import { joursEntre, type EtatObjectif, type Jour } from './objectif';
 
@@ -286,6 +287,31 @@ export const MINUTES_PAR_JOUR = 24 * 60;
 export function jalonsAtteints<T extends { delaiMinutes: number }>(dureeMinutes: number, jalons: readonly T[]): T[] {
   if (!Number.isFinite(dureeMinutes) || dureeMinutes <= 0) return [];
   return jalons.filter((j) => j.delaiMinutes <= dureeMinutes);
+}
+
+/** Les repères « des trois premiers jours » : ceux dont le délai ne dépasse pas 72 h. */
+export const DELAI_MAX_REPERE_EN_COURS = 72 * 60;
+/** Combien de temps une cigarette notée les laisse « En cours » : 72 h. */
+export const MINUTES_EN_COURS_APRES_CIGARETTE = 72 * 60;
+
+/**
+ * Parmi les jalons **déjà atteints**, ceux qui disent « En cours » au lieu d'« Atteint » : pendant
+ * 72 h après une cigarette notée, les repères des trois premiers jours (décision du 2026-12-23,
+ * point 9, qui amende la G1 n° 10 de `L3-tenir.md`). Aucun compteur ne recule, et un jalon non
+ * atteint reste ce qu'il était.
+ *
+ * `dernierEcart` : date et heure de la dernière cigarette qui est un écart après l'arrêt, calculée
+ * par l'appelant (`estEcartApresArret`). Absente, illisible ou datée du futur → aucun.
+ */
+export function jalonsEnCours<T extends { delaiMinutes: number }>(
+  atteints: readonly T[],
+  dernierEcart: Date | undefined,
+  maintenant: Date,
+): T[] {
+  if (dernierEcart === undefined) return [];
+  const minutes = (maintenant.getTime() - dernierEcart.getTime()) / 60_000;
+  if (!(minutes >= 0 && minutes < MINUTES_EN_COURS_APRES_CIGARETTE)) return [];
+  return atteints.filter((j) => j.delaiMinutes <= DELAI_MAX_REPERE_EN_COURS);
 }
 
 /**

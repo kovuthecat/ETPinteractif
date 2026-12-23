@@ -20,6 +20,7 @@ import MonParcours, {
   A_ESSAYER,
   CarteRepliee,
   CE_QUE_J_AI_FAIT,
+  dernierEcartNote,
   etatPierres,
   IL_GRANDIT_AVEC_VOS_PAS,
   MON_CARNET,
@@ -501,6 +502,51 @@ describe('Rien n\'est perdu : chaque bloc de l\'ancienne racine est encore là',
     expect(ordre.every((i) => i >= 0)).toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
     expect(html).not.toContain('tel:');
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Une cigarette notée après l'arrêt (P23/S7)
+// ---------------------------------------------------------------------------------------
+
+describe('dernierEcartNote — la cigarette qui met les premiers repères « En cours »', () => {
+  const saisie = (dateHeure: string) => ({ id: dateHeure, dateHeure, contexte: '', ressenti: '' });
+  const dernier = (entrees: ReturnType<typeof saisie>[], objectif: EtatObjectif['objectif'] = 'arrete') =>
+    dernierEcartNote(entrees, objectif, '2026-11-28', JOUR);
+
+  it('la plus récente, quel que soit l\'ordre du carnet ; une saisie future ou illisible ne compte pas', () => {
+    const entrees = [
+      saisie('2026-12-01T08:00'),
+      saisie('2026-12-10T18:30'),
+      saisie('2026-12-11T10:30'),
+      saisie('2026-12-11Tfaux'),
+    ];
+    expect(dernier(entrees)).toEqual(new Date(2026, 11, 10, 18, 30));
+  });
+
+  it('aucune : carnet vide, jour même de l\'arrêt, avant l\'arrêt, autre objectif', () => {
+    expect(dernier([])).toBeUndefined();
+    expect(dernier([saisie('2026-11-28T22:00'), saisie('2026-11-20T08:00')])).toBeUndefined();
+    expect(dernier([saisie('2026-12-10T18:30')], 'diminue')).toBeUndefined();
+  });
+});
+
+describe('Une cigarette notée ne fait reculer ni le compteur, ni les victoires', () => {
+  it('mêmes durée, envies traversées, victoires et niveau, avec et sans cigarette', () => {
+    aujourdhui();
+    const rendre = (carnet: unknown[]) => {
+      simulerStockage({ progression: GESTES, objectif: ARRETE, carnet, compagnon: compagnon({ choisi: 'plante-1' }) });
+      return parcours(true);
+    };
+    /** La pierre « Ce que j'ai fait » et la carte du compagnon (niveau et points dépliés). */
+    const fait = (html: string) => html.slice(html.indexOf('data-pierre="fait"'), html.indexOf('data-numeros-aide'));
+    const sans = rendre([]);
+    const avec = rendre([CIGARETTE]);
+    expect(avec).toContain('data-etat="encours"');
+    for (const html of [sans, avec]) expect(texte(html)).toContain('13 jours depuis mon arrêt, le 28 novembre');
+    // Les identifiants générés par React mis de côté.
+    const sansId = (h: string) => h.replace(/(id|aria-controls|aria-labelledby)="[^"]*"/g, '');
+    expect(sansId(fait(avec))).toBe(sansId(fait(sans)));
   });
 });
 

@@ -336,6 +336,26 @@
   background: var(--color-confort);
 }
 
+/* En cours (72 h après une cigarette notée) : même vert, rond creux, sans coche. */
+.jalon_encours .rond {
+  background: var(--color-confort-soft);
+  border: 3px solid var(--color-confort);
+}
+
+.jalon_encours::before {
+  background: var(--color-confort);
+}
+
+.etiquetteEnCours {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-confort-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .jalon_prochain .rond {
   background: var(--color-surface);
   border: 3px solid var(--color-nav);

@@ -89,6 +89,8 @@ d'arrêt**, et une cigarette notée ne la change pas. Après un écart, la frise
 plus vrais ce jour-là. Je ne corrige pas ce choix : il protège la personne d'un compteur qui punit, et
 c'est à toi de dégeler ou non. Tranché (G1, n° 10) : la frise reste ancrée sur la date d'arrêt, avec
 en tête la phrase « Ces repères décrivent ce qui se passe quand on ne fume plus. » (§D point 3).
+Amendé le 2026-12-23 : une cigarette notée met les repères des trois premiers jours « En cours » pendant
+72 h (« Décisions tranchées », n° 10).
 
 ### Le reste
 
@@ -420,7 +422,8 @@ revalider (Thibault) — source : Tabac Info Service / OMS », texte à ne pas r
    zone (`textesParZone`), qui sont sans source.
 3. **Une ligne en tête de la frise**, pour l'écart (critère 3, §1) : « Ces repères décrivent ce qui se
    passe quand on ne fume plus. » Tranché (G1, n° 10) : la frise reste ancrée sur la date d'arrêt,
-   avec cette phrase en tête.
+   avec cette phrase en tête. Amendé le 2026-12-23 : « En cours » pendant 72 h après une cigarette notée
+   (« Décisions tranchées », n° 10).
 4. **Contrainte pour le code** : l'app patient **ne peut pas importer** `data.ts` (ce fichier de la
    consultation n'est pas dans la liste figée de `src/patient/grapheImports.test.ts`). Pour qu'une
    correction se fasse une seule fois pour les deux (principe du brief), les jalons doivent passer dans
@@ -767,6 +770,10 @@ Réponses de Thibault aux arbitrages de la section Z. Chacune remplace la recomm
 8. **Rappel de l'arrêt** : au plus une fois par mois, seuils à fixer (option a).
 9. **Ordre des réponses de la carte** : je prépare un arrêt, je diminue, j'ai arrêté (option b).
 10. **Jalons après un écart** : on garde la frise depuis la date d'arrêt, avec la phrase en tête (option a).
+    **Amendé le 2026-12-23** (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 9), sans
+    la renverser : pendant 72 h après une cigarette notée, les repères des trois premiers jours (délai de 72 h au
+    plus) déjà atteints disent « En cours » au lieu d'« Atteint ». Seule une cigarette qui est un écart compte (notée
+    un jour après celui de l'arrêt). Compteur de jours, victoires et autres repères inchangés.
 11. **Textes des jalons** : mot pour mot, après lecture de la page Tabac Info Service avant le code (option a).
 12. **Liste des défis** : la liste proposée, « prévenir l'entourage » gardé. Ce défi n'a **aucune source** dans les documents lus : à marquer comme tel.
 13. **Tableau §H** : validé ligne à ligne, recommandations comprises.

@@ -20,6 +20,7 @@ import {
   dateArretParDefaut,
   economies,
   jalonsAtteints,
+  jalonsEnCours,
   joursAvantDatePrevue,
   joursDepuisArret,
   journeesCompteesDepuis,
@@ -455,6 +456,40 @@ describe('jalons atteints (frise de « j\'ai arrêté », P7/S9)', () => {
       avant = n;
     }
     expect(jalonsAtteints(minutes(20 * 365), JALONS_ARRET)).toEqual([...JALONS_ARRET]);
+  });
+});
+
+describe('repères « En cours » après une cigarette notée (P23/S7)', () => {
+  const MAINTENANT = new Date(2026, 11, 11, 10, 0);
+  /** Vingt jours d'arrêt : les cinq premiers jalons et « 2 semaines à 3 mois » sont atteints. */
+  const atteints = jalonsAtteints(20 * MINUTES_PAR_JOUR, JALONS_ARRET);
+  const ilYA = (heures: number) => new Date(MAINTENANT.getTime() - heures * 3_600_000);
+  const enCours = (dernierEcart: Date | undefined) =>
+    jalonsEnCours(atteints, dernierEcart, MAINTENANT).map((j) => j.echeance);
+  const TROIS_PREMIERS_JOURS = ['20 minutes', '8 heures', '24 heures', '48 heures', '72 heures'];
+
+  it.each([0, 1, 71])('cigarette il y a %i h : les repères des trois premiers jours, et eux seuls', (heures) => {
+    expect(enCours(ilYA(heures))).toEqual(TROIS_PREMIERS_JOURS);
+  });
+
+  it.each([72, 73, 24 * 30])('cigarette il y a %i h : plus aucun', (heures) => {
+    expect(enCours(ilYA(heures))).toEqual([]);
+  });
+
+  it('aucune cigarette, une cigarette datée du futur ou illisible : aucun', () => {
+    expect(enCours(undefined)).toEqual([]);
+    expect(enCours(ilYA(-1))).toEqual([]);
+    expect(enCours(new Date('pas une date'))).toEqual([]);
+  });
+
+  it('un jalon non atteint reste ce qu\'il était ; la liste des atteints n\'est pas modifiée', () => {
+    const unJour = jalonsAtteints(MINUTES_PAR_JOUR, JALONS_ARRET);
+    expect(jalonsEnCours(unJour, ilYA(1), MAINTENANT).map((j) => j.echeance)).toEqual([
+      '20 minutes',
+      '8 heures',
+      '24 heures',
+    ]);
+    expect(atteints).toHaveLength(6);
   });
 });
 

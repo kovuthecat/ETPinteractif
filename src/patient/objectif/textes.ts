@@ -285,6 +285,11 @@ export const ENTETE_FRISE = 'Ces repères décrivent ce qui se passe quand on ne
 /** État d'un jalon, lu au lecteur d'écran seulement (la frise le montre par la forme du rond). */
 // à revalider (Thibault)
 export const JALON_ATTEINT = 'Atteint';
+/**
+ * Affiché à côté de l'échéance, à la place d'« Atteint », pendant 72 h après une cigarette notée
+ * (`jalonsEnCours` ; décision du 2026-12-23, point 9, mot de la décision).
+ */
+export const JALON_EN_COURS = 'En cours';
 // à revalider (Thibault)
 export const JALON_PROCHAIN = 'Prochain repère';
 // à revalider (Thibault)

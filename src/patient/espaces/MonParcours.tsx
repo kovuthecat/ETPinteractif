@@ -5,13 +5,14 @@ import { lireEntrees } from '../carnet/entreesCarnet';
 import { entreesSur7Jours, type CarnetEntry } from '../lib/carnetSynthese';
 import { surChangementDonnees } from '../lib/storage';
 import { NUMEROS_A_PROPOS, TITRE_A_PROPOS } from '../compagnon/aPropos';
+import { estEcartApresArret } from '../compagnon/regles';
 import Defis from '../defis/Defis';
 import { ImageCompagnon } from '../monCompagnon/ChoixCompagnon';
 import CompagnonEnTete from '../monCompagnon/CompagnonEnTete';
 import { CHANGER_DE_COMPAGNON, CHOISIR_MON_COMPAGNON } from '../monCompagnon/EcranCompagnon';
 import { useVueCompagnon } from '../monCompagnon/useCompagnon';
 import { TITRE_REGLAGES, type CibleComprendre, type ModuleOutils } from '../navigation';
-import { enregistrerPrix, type Objectif, type SaisiePrix } from '../objectif/objectif';
+import { enregistrerPrix, type Jour, type Objectif, type SaisiePrix } from '../objectif/objectif';
 import { RepereReflexion } from '../objectif/RepereAccueil';
 import RepereArrete from '../objectif/RepereArrete';
 import RepereDiminue from '../objectif/RepereDiminue';
@@ -73,6 +74,29 @@ export function pierresFaites(donnees: {
     carnet: donnees.entreesCarnet.length > 0 || donnees.journeesSansTabac.length > 0,
     fait: Object.keys(donnees.gestes.outils).length > 0 || donnees.gestes.enviesTraversees > 0,
   };
+}
+
+/**
+ * La date et l'heure de la plus récente cigarette du carnet qui est un écart après l'arrêt
+ * (`estEcartApresArret` : jamais une cigarette du jour même de l'arrêt) ; une saisie datée du futur
+ * ou illisible ne compte pas. Sert aux seuls repères « En cours » de la frise (décision du
+ * 2026-12-23, point 9). Lecture seule.
+ */
+export function dernierEcartNote(
+  entrees: readonly CarnetEntry[],
+  objectif: Objectif | null,
+  dateArret: Jour | undefined,
+  maintenant: Date,
+): Date | undefined {
+  let dernier: Date | undefined;
+  for (const saisie of entrees) {
+    // `lireEntrees` ne filtre pas les formes retouchées à la main : sans date, rien à comparer.
+    if (typeof saisie.dateHeure !== 'string' || !estEcartApresArret(saisie, objectif, dateArret)) continue;
+    const quand = new Date(saisie.dateHeure);
+    if (!(quand.getTime() <= maintenant.getTime())) continue;
+    if (dernier === undefined || quand > dernier) dernier = quand;
+  }
+  return dernier;
 }
 
 /**
@@ -158,7 +182,8 @@ interface MonParcoursProps {
  *    point (ou un compagnon déjà choisi) ; avant, pas de carte.
  * Puis le choix des repères de l'accueil (P7/S15), « Ce que j'ai remarqué », les numéros d'aide (en
  * permanence, réponse G1 n° 7). Sans objectif : aucun repère, ni premier pas, ni défi.
- * Une cigarette notée ne change ni les points, ni le niveau, ni le compteur.
+ * Une cigarette notée ne change ni les points, ni le niveau, ni le compteur ; seuls les repères des
+ * trois premiers jours de la frise disent « En cours » pendant 72 h (`dernierEcartNote`).
  */
 export default function MonParcours({
   onOuvrirReglages,
@@ -238,7 +263,14 @@ export default function MonParcours({
             </button>
           )}
           {/* Le repère de l'objectif (une seule branche montée). */}
-          {etat.objectif === 'arrete' && <RepereArrete etat={etat} jour={jour} onEnregistrerPrix={enregistrerChiffres} />}
+          {etat.objectif === 'arrete' && (
+            <RepereArrete
+              etat={etat}
+              jour={jour}
+              dernierEcart={dernierEcartNote(entrees, etat.objectif, etat.dateArret, new Date())}
+              onEnregistrerPrix={enregistrerChiffres}
+            />
+          )}
           {etat.objectif === 'diminue' && (
             <RepereDiminue etat={etat} jour={jour} modifier={ecrire} onOuvrirComprendre={onOuvrirComprendre} />
           )}

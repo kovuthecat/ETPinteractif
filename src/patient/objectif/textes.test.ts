@@ -47,6 +47,7 @@ import {
   INVITATION_ECONOMIES_DIMINUE,
   JALON_A_VENIR,
   JALON_ATTEINT,
+  JALON_EN_COURS,
   JALON_PROCHAIN,
   JE_NE_SAIS_PAS_ENCORE,
   MODIFIER_MES_CHIFFRES,
@@ -224,6 +225,10 @@ describe('Mon parcours, « j\'ai arrêté » (P7/S9/T1)', () => {
     expect(ENTETE_FRISE).toBe('Ces repères décrivent ce qui se passe quand on ne fume plus.');
   });
 
+  it('après une cigarette notée : « En cours », mot de la décision du 2026-12-23 (point 9)', () => {
+    expect(JALON_EN_COURS).toBe('En cours');
+  });
+
   it('les euros : « 132 € non dépensés », et la phrase « par mois » de L3 §B point 1', () => {
     expect(`${euros(132)} ${NON_DEPENSES}`).toBe('132 € non dépensés');
     expect(economiesParMois(110)).toBe("Au rythme de cette semaine, environ 110 € de moins par mois qu'au départ.");
@@ -352,6 +357,7 @@ function phrases(): Array<{ texte: string; pour: Destination }> {
     { texte: TITRE_FRISE, pour: 'arrete' },
     { texte: ENTETE_FRISE, pour: 'arrete' },
     { texte: JALON_ATTEINT, pour: 'arrete' },
+    { texte: JALON_EN_COURS, pour: 'arrete' },
     { texte: JALON_PROCHAIN, pour: 'arrete' },
     { texte: JALON_A_VENIR, pour: 'arrete' },
     { texte: `${euros(132)} ${NON_DEPENSES}`, pour: 'arrete' },
