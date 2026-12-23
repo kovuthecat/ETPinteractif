@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choix avant la CPTS</title>
+<meta name="claude:search" content="Page de choix pour l'app « En chemin » (aide à l'arrêt du tabac) avant sa présentation : trente-deux corrections et améliorations avec texte actuel, texte proposé, options à cocher, lot avant ou après la séance, remarques, et un bouton qui copie tous les choix. Quatre écrans de téléphone dessinés, dont un réglage de patch manipulable.">
+<style>
+/* Esthétique de l'app patient (src/styles/tokens.css) : papier chaud, titres à empattements, cartes blanches, bleu de navigation. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(97% 0.015 75), oklch(21% 0.012 60));
+  --surface: light-dark(#ffffff, oklch(27% 0.014 60));
+  --text: light-dark(oklch(24% 0.02 50), oklch(93% 0.012 75));
+  --soft: light-dark(oklch(42% 0.02 50), oklch(77% 0.015 70));
+  --line: light-dark(oklch(86% 0.018 70), oklch(40% 0.015 60));
+  --nav: light-dark(oklch(48% 0.08 230), oklch(76% 0.08 225));
+  --on-nav: light-dark(#ffffff, oklch(20% 0.02 230));
+  --nav-soft: light-dark(oklch(94% 0.02 230), oklch(32% 0.03 230));
+  --sage: light-dark(oklch(91% 0.035 135), oklch(34% 0.035 140));
+  --miel: light-dark(oklch(94% 0.045 85), oklch(35% 0.04 80));
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Work Sans', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); overflow-x: clip; }
+main, header, footer { max-width: 1040px; margin: 0 auto; padding: 28px 18px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 44px); }
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+header { display: grid; gap: 14px; padding-top: 44px; }
+header p { max-width: 68ch; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav div { max-width: 1040px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 8px; overflow-x: auto; }
+nav a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 0 14px; color: var(--nav); font-weight: 600; text-decoration: none; }
+.partie { display: grid; gap: 18px; margin-bottom: 52px; }
+.partie > p { max-width: 68ch; color: var(--soft); }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.vu { font-size: 14px; color: var(--soft); }
+.point p { max-width: 72ch; }
+.textes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.textes div { padding: 12px 14px; border-radius: 12px; background: var(--bg); display: grid; gap: 4px; align-content: start; }
+.textes .neuf { background: var(--nav-soft); }
+.textes b { font-size: 14px; }
+.textes span { font-family: var(--serif); font-size: 17px; line-height: 1.45; white-space: pre-line; }
+.revers { background: var(--miel); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+legend { padding: 0; font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+fieldset label:has(input:checked) { background: var(--nav-soft); }
+input[type=radio], input[type=checkbox] { width: 21px; height: 21px; margin: 2px 0 0; flex: none; accent-color: var(--nav); }
+.reco { font-size: 13px; font-weight: 600; background: var(--sage); border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.lot { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+.lot legend { float: left; margin: 0 6px 0 0; }
+textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-height: 48px; resize: vertical; }
+.rem { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.rem textarea { font-weight: 400; font-size: 16px; }
+:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+button { font: inherit; }
+.bouton { font-weight: 700; color: var(--on-nav); background: var(--nav); border: 0; border-radius: 99px; padding: 12px 24px; min-height: 48px; cursor: pointer; justify-self: start; }
+footer { display: grid; gap: 14px; padding-bottom: 72px; }
+#sortie { min-height: 260px; font: 14px/1.5 ui-monospace, Consolas, monospace; }
+#etat { min-height: 24px; font-weight: 600; }
+/* Écrans de téléphone, 330 px */
+.avec-tel { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.avec-tel > div { display: grid; gap: 14px; }
+@media (max-width: 720px) { .avec-tel { grid-template-columns: minmax(0, 1fr); } .tel { justify-self: center; } }
+.tel { width: 100%; max-width: 330px; border: 6px solid light-dark(oklch(26% 0.02 240), oklch(55% 0.015 60)); border-radius: 30px; background: var(--bg); padding: 20px 16px; display: grid; gap: 12px; align-content: start; font-size: 15px; }
+.tel h4 { font: 600 22px/1.2 var(--serif); margin: 0; }
+.tel .c { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+.tel .c.s { background: var(--sage); border: 0; }
+.tel .c.n { background: var(--nav-soft); border: 0; }
+.tel .b { border: 1.5px solid var(--nav); color: var(--nav); border-radius: 99px; text-align: center; padding: 9px 12px; font-weight: 700; }
+.tel .b.p { background: var(--nav); color: var(--on-nav); }
+.tel small { font-size: 14px; color: var(--soft); }
+.tel .rond { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--nav); background: var(--nav-soft); display: grid; place-items: center; justify-self: center; font: 600 20px var(--serif); }
+.tel dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.tel dd { margin: 0; font-weight: 700; text-align: right; }
+.patchs { display: flex; gap: 12px; flex-wrap: wrap; min-height: 74px; }
+.patch { width: 70px; height: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.patch i { border: 1.5px solid var(--nav); border-radius: 5px; }
+.patch i.on { background: var(--nav); }
+.regl { display: flex; gap: 8px; flex-wrap: wrap; }
+.regl button { flex: 1 1 48px; padding: 0 4px; min-height: 44px; border-radius: 99px; border: 1.5px solid var(--nav); background: transparent; color: var(--nav); font-weight: 700; cursor: pointer; }
+.regl button:disabled { opacity: .4; cursor: not-allowed; }
+a { color: var(--nav); }
+</style>
+</head>
+<body>
+<header>
+  <h1>« En chemin » avant la CPTS : ce qu'on corrige, ce qu'on ajoute</h1>
+  <p>Trente-deux points issus de la revue du 23 décembre 2026 par six relecteurs simulés. La recommandation est déjà cochée, sauf au point 31 : vous ne touchez que ce que vous voulez changer. À la fin, « Copier mes choix » donne le texte à coller dans la conversation.</p>
+  <p>« Avant » veut dire : codé et vérifié avant la séance. « Après » veut dire : gardé sur la feuille de route, à montrer comme la suite prévue.</p>
+</header>
+<nav aria-label="Parties"><div>
+  <a href="#securite">Sécurité</a><a href="#confiance">Langage et confiance</a><a href="#moments">Moments clés</a><a href="#seance">Séance et suite</a><a href="#copie">Copier</a>
+</div></nav>
+<main>
+  <section class="partie" id="securite"><h2>Sécurité et exactitude</h2><p>Textes médicaux : rien n'est codé sans votre accord. Plusieurs de ces textes sont partagés avec l'outil de consultation ; le point 3 le demande.</p></section>
+  <section class="partie" id="confiance"><h2>Langage et confiance</h2><p>Ce qu'un confrère ou un patient seul relève dans les cinq premières minutes.</p></section>
+  <section class="partie" id="moments"><h2>Moments clés du patient</h2><p>Le traitement au moment de l'envie, le jour de l'arrêt, la reprise, le retour en consultation.</p></section>
+  <section class="partie" id="seance"><h2>La séance et la suite</h2><p>Ce qui prépare la décision de la CPTS, y compris ce que le code ne peut pas faire à votre place.</p></section>
+</main>
+<footer id="copie">
+  <h2>Copier mes choix</h2>
+  <label class="rem" for="rg">Remarque générale<textarea id="rg"></textarea></label>
+  <button class="bouton" id="copier" type="button">Copier mes choix</button>
+  <p id="etat" role="status"></p>
+  <label class="rem" for="sortie">Texte à coller dans la conversation<textarea id="sortie" readonly></textarea></label>
+</footer>
+<script>
+{
+const V = [['Validé tel quel', 1], ['À reformuler (voir remarque)'], ['Ne pas changer']];
+const F = [['On le fait', 1], ['On ne le fait pas']];
+const tel = {
+patch: `<div class="tel"><h4>Ajuster mon patch</h4><small>Écran manipulable : essayez le plafond.</small><div class="c"><b>Le jour</b><div class="patchs" id="demo-p"></div><div class="regl"><button type="button" data-q="-2">− ½</button><button type="button" data-q="-1">− ¼</button><button type="button" data-q="1">+ ¼</button><button type="button" data-q="2">+ ½</button></div></div><div class="c n" id="demo-m" role="status"></div></div>`,
+envie: `<div class="tel"><h4>Respirer pour redescendre</h4><div class="c s">Si un professionnel vous a conseillé une forme rapide (gomme, pastille, spray), c'est le moment de la prendre.<span class="b">Voir le geste</span></div><div class="rond">Inspirez…</div><div class="c"><b>Mon plan</b><small>SI une soirée avec de l'alcool, ALORS je garde un verre sans alcool.</small></div><span class="b p">J'ai terminé</span></div>`,
+reprise: `<div class="tel"><h4>Où en êtes-vous ?</h4><div class="c">Vous avez noté des cigarettes plusieurs jours cette semaine. Ça arrive souvent, et ce que vous avez appris reste.<span class="b p">Je continue mon arrêt</span><span class="b">Je choisis une nouvelle date</span><span class="b">Je diminue pour l'instant</span><span class="b">Pas maintenant</span></div><div class="c s"><b>Ce que je garde</b><small>Tentative précédente : 10 jours sans tabac</small></div><small>Pour en parler : Tabac Info Service, 39 89.</small></div>`,
+rdv: `<div class="tel"><h4>Pour mon rendez-vous</h4><small>Du 9 au 23 décembre. Exemple.</small><div class="c"><dl><dt>Mon objectif</dt><dd>J'ai arrêté, 13 déc.</dd><dt>Cigarettes notées, semaine 1</dt><dd>0</dd><dt>Cigarettes notées, semaine 2</dt><dd>3</dd><dt>Moments notés</dt><dd>avec d'autres, stress</dd></dl></div><div class="c"><b>Ce que je prends</b><small>Patch le matin, gommes. (écrit par moi)</small><b>Mes questions</b><small>Je dors mal, est-ce le patch ?</small></div><small>Ce sont mes notes, sans interprétation de l'app.</small></div>`
+};
+/* p partie · t titre · vu · a actuel · n proposé · x explication · r revers · o options · q question · m cases · e écran · l lot : 1 avant, 0 après, null sans objet · champ */
+const P = [
+{p:'securite',t:'Plafond du réglage du patch',vu:'Médecin, CPTS, addictologue. Vérifié : 16 patchs atteints sans blocage.',x:"Vous gardez le réglage par quart et demi-patch, avec une limite. L'app ne connaît pas l'ordonnance : la limite se compte donc depuis le point de départ. Au plafond, les boutons « + » s'éteignent et l'écran renvoie au soignant.",r:"La HAS ne fixe aucune dose maximale : ce chiffre est un choix de prudence, pas une donnée sourcée. Trop bas, il gêne les gros fumeurs, à qui plusieurs patchs sont parfois prescrits.",q:'Jusqu\'où peut-on monter seul ?',o:[["Un patch de plus que le point de départ",1],["Un demi-patch de plus"],["Deux patchs de plus"]],e:'patch',l:1},
+{p:'securite',t:'Dire l\'appui de la HAS sur la découpe',vu:'Médecin, CPTS, addictologue.',a:"La plupart des patchs se découpent, mais certains font exception : demandez à votre pharmacien.",n:"Les notices ne prévoient pas de couper les patchs. Des experts réunis par la HAS l'admettent pour ajuster la dose (2014). Certains patchs ne se coupent pas : demandez à votre pharmacien.",x:"Citation vérifiée le 23 décembre : argumentaire scientifique HAS, octobre 2014, chapitre des recommandations, accord d'experts : « Il est possible de fractionner les doses de patchs […] couper les patchs en deux ou plus. » Le livret court de la recommandation ne reprend pas cette phrase.",r:"Écrire seulement « la HAS le recommande » serait contesté en séance : c'est une possibilité admise, au plus faible niveau de preuve. Tabac Info Service déconseille la découpe.",o:V,l:1},
+{p:'securite',t:'Patch 16 h et patch 24 h',vu:'Médecin, addictologue. Vérifié sur la notice Nicoretteskin 16 h.',a:"Gardez-le la nuit, pour ne pas manquer de nicotine au réveil.",n:"Patch 24 h : gardez-le la nuit, si vous dormez bien avec.\nPatch 16 h : retirez-le au coucher.\nLa durée est écrite sur la boîte.",o:V,m:['Corriger aussi le même conseil dans l\'outil de consultation'],l:1},
+{p:'securite',t:'Idées suicidaires dans « Les limites »',vu:'Addictologue. Vérifié.',a:"Voyez rapidement un médecin ou un pharmacien : […] humeur très basse ou idées suicidaires",n:"Idées suicidaires : appelez le 3114, gratuit, jour et nuit. En danger immédiat : le 15 ou le 112.\n(« humeur très basse » reste dans « Voyez rapidement un médecin »)",o:V,l:1},
+{p:'securite',t:'Réponse à « Très mal »',vu:'Addictologue. Vérifié : même texte pour qui fume encore.',a:"Les premières semaines, l'humeur peut être plus fragile : c'est un signe de manque, et il passe. Ensuite, les personnes qui ont arrêté se sentent en général moins anxieuses et moins tristes qu'avant. Si vous vous sentez très mal, ou depuis plusieurs jours, parlez-en à votre médecin.",n:"Vous n'allez pas bien, et cela compte. Quand on arrête de fumer, l'humeur peut baisser un temps, mais ce n'est pas forcément la seule cause. Parlez-en à un médecin, sans attendre que ça dure.",x:"Remplace le texte que vous aviez validé le 22 décembre. Les numéros d'aide restent dessous.",o:V,l:1},
+{p:'securite',t:'Médicaments à signaler',vu:'Médecin, addictologue.',a:"Ne modifiez rien vous-même : prévenez votre médecin ou votre pharmacien dans les jours qui suivent l'arrêt, ou si vous fumez nettement moins.",n:"Prévenez votre médecin ou votre pharmacien avant d'arrêter, ou si vous fumez nettement moins. Ne modifiez rien vous-même. Cette liste n'est pas complète : dites-lui tout ce que vous prenez, surtout un traitement psychiatrique.",x:"« Avant » est l'avis des deux relecteurs ; aucun texte officiel trouvé sur le moment exact. La notice du patch 16 h cite aussi ropinirole, flécaïnide, tacrine et pentazocine.",o:V,m:['Ajouter méthadone et ropinirole à la liste, après relecture des notices'],l:1},
+{p:'securite',t:'Maximum des formes orales',vu:'Médecin, patient motivé.',a:"Une ou deux pulvérisations à chaque fois que l'envie de fumer se fait sentir.",n:"(ajout sous chaque forme orale) Ne dépassez pas le maximum par jour indiqué sur la notice.",x:"Aucun chiffre dans l'app : il varie selon le produit.",o:V,l:1},
+{p:'securite',t:'Repère « 20 minutes »',vu:'Addictologue, d\'après l\'OMS.',a:"La pression artérielle et la fréquence cardiaque redeviennent normales.",n:"La pression artérielle et la fréquence cardiaque baissent.",x:"Ce n'est pas une erreur : ameli écrit « redeviennent normales » (2025), l'OMS Europe « diminuent » (2018). « Baissent » est vrai selon les deux. Texte partagé avec la consultation : les deux changeraient.",o:V,l:1},
+{p:'securite',t:'Repères « Atteint » après une cigarette',vu:'Médecin, patient aux échecs répétés. Vérifié.',x:"Aujourd'hui, « Le monoxyde de carbone est totalement éliminé — Atteint » reste affiché après une cigarette notée le matin même. Vous aviez choisi que rien ne recule.",r:"Avec la première option, trois ou quatre lignes perdent leur coche pendant trois jours. Le compteur de jours et tout le reste ne bougent pas.",o:[["Pendant 72 h après une cigarette notée, les repères des trois premiers jours disent « En cours » au lieu de « Atteint »",1],["Garder tel quel, avec la phrase d'en-tête actuelle"]],l:1},
+{p:'securite',t:'Promesse de « Bouger 10 minutes »',vu:'Addictologue.',a:"L'effet anti-envie le plus rapide : le corps en mouvement.",n:"Dix minutes de marche peuvent faire baisser l'envie sur le moment.",x:"L'effet est étudié sur l'envie, pas sur l'arrêt du tabac. L'étiquette « Efficacité démontrée dans les études » deviendrait « Effet montré sur l'envie, à court terme ».",o:V,l:1},
+
+{p:'confiance',t:'Mots de soignant restés dans l\'app',vu:'Quatre relecteurs. Vérifié.',a:"Choisissez le substitut qu'on a vu ensemble pour revoir comment l'utiliser.\ncf. titration\nlipothymies\ncéphalées\nfébrilité",n:"Choisissez la forme que vous utilisez.\nvoir « Ajuster mon patch »\nimpression de malaise, tête qui tourne\nmaux de tête\nnervosité, agitation",x:"Les listes de signes étaient recopiées mot pour mot de la HAS : on garde le sens, on change les mots.",o:V,l:1},
+{p:'confiance',t:'Place de la vapoteuse',vu:'Médecin, CPTS, addictologue.',x:"Elle est aujourd'hui la sixième des « six formes » de substituts, alors qu'elle n'est ni un médicament ni un substitut.",r:"Le nom « Les six formes », choisi le 22 décembre, devient « Les cinq formes ».",o:[["La sortir de la liste : « Les cinq formes », puis « La vapoteuse » à part, avec le lien vers son dossier",1],["La laisser dans la liste, avec la mention « n'est pas un médicament »"],["Ne rien changer"]],l:1},
+{p:'confiance',t:'Qui est derrière l\'app',vu:'Médecin, CPTS. Vérifié : « À propos » ne nomme personne.',x:"Nouveau bloc en tête d'« À propos » : auteur et métier, relecteurs, date de dernière relecture, financement, contact. Remplissez ce que vous acceptez de rendre public ; laissez vide ce qui reste à décider.",champ:'Auteur, métier, relecteur, financement, adresse de contact',o:F,l:1},
+{p:'confiance',t:'Sources retrouvables',vu:'Médecin, CPTS, addictologue.',a:"HAS, 2014",n:"HAS, « Arrêt de la consommation de tabac : du dépistage individuel au maintien de l'abstinence en premier recours », octobre 2014. has-sante.fr",x:"Titres complets sur la page « Sources » seulement ; la ligne « D'après » reste courte. L'année 2020 du texte SPLF et SFT sera revérifiée.",o:F,l:1},
+{p:'confiance',t:'Ce qui est payé pour les personnes à faibles revenus',vu:'CPTS.',a:"[…] l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux.",n:"(ajout) Avec la complémentaire santé solidaire et une ordonnance, les substituts remboursables sont pris en charge sans rien avancer.",x:"Source à relire sur ameli.fr avant de coder.",o:V,l:1},
+{p:'confiance',t:'Petits défauts à corriger d\'un bloc',vu:'Relecteurs patients et addictologue.',x:"Décochez ce que vous ne voulez pas.",m:["« Refaire le quiz » s'affiche alors qu'il n'a pas été fait : « Faire le quiz »","« Ces numéros restent… » pour un seul numéro : « Ce numéro reste… »","« Plus tard » semble désactivé à la présentation : bouton contouré","« Passer » dans Mes motivations quitte l'outil : il passe à l'écran suivant","« + ¼ » et « + ½ » grisés sans raison dite : « Cochez d'abord ce que vous ressentez »","« Quand demander conseil avant d'ajuster seul » apparaît dans des dossiers sans rapport : réservé aux pages sur les substituts","Fin d'exercice sans sortie : ajouter « Fermer »","Questionnaire de dépendance : compter aussi les cigarettes roulées, après vérification de la validation d'origine"],l:1},
+
+{p:'moments',t:'La gomme au moment de l\'envie',vu:'Patient motivé. Vérifié : absente de l\'écran.',x:"Votre phrase validée remonte en tête de l'exercice, avec un lien vers le geste. Vos plans SI… ALORS… y apparaissent aussi, dès qu'il y en a un.",r:"Une carte de plus au-dessus du cercle : sur un petit téléphone, l'exercice descend un peu.",o:[["La phrase et mes plans",1],["La phrase seule"],["Ne rien changer"]],e:'envie',l:1},
+{p:'moments',t:'Le jour de l\'arrêt',vu:'Patient motivé. Cause trouvée : « Mon prochain pas » passe avant.',x:"Ce jour-là, « J'arrête aujourd'hui » passe toujours en premier. Après l'avoir touché : un mot d'encouragement et quatre gestes à cocher (patch posé si j'en ai un, gommes ou pastilles sur moi, tabac et briquet hors de vue, quelqu'un prévenu).",o:[["L'ordre et les quatre gestes",1],["L'ordre seulement"],["Ne rien changer"]],l:1},
+{p:'moments',t:'Après une cigarette notée',vu:'Patient aux échecs répétés.',x:"Le message de soutien existe mais il s'affiche plus bas que l'écran, et seulement pour la première cigarette du jour. Il passerait en haut, visible tout de suite, avec le plan de secours. Dès la deuxième, une version courte resterait.",o:F,l:1},
+{p:'moments',t:'« J\'ai repris »',vu:'Patient aux échecs répétés : sa seule demande.',x:"L'app pose la question sans juger, garde la durée de la tentative précédente et propose de continuer, changer de date ou diminuer. Accessible aussi à la main dans Mon parcours.",r:"« Trois jours différents sur sept » est un seuil de bon sens, sans étude derrière. L'app compte des saisies ; elle ne conclut rien sur la personne.",q:'Quand la proposer ?',o:[["Après des cigarettes notées trois jours différents sur sept, et à la main",1],["À la main seulement"],["Ne pas le faire"]],e:'reprise',l:1},
+{p:'moments',t:'« Plus tard » à la présentation',vu:'Patient hésitant : la minute où il ferme l\'app. Vérifié.',x:"Aujourd'hui, l'accueil lui montre une jauge de dépendance. Il verrait l'accueil de « Je n'y suis pas encore » : rien ne presse, et l'entrée « Je dépasse mes craintes ». Le premier écran dirait : « Que vous ayez décidé ou non d'arrêter… ».",o:F,l:1},
+{p:'moments',t:'Écran « Pour mon rendez-vous »',vu:'Médecin, addictologue.',x:"Une page à montrer sur son téléphone : objectif, cigarettes par semaine, moments notés, traitement et questions écrits par le patient. Rien n'est envoyé.",r:"Pour limiter le risque « dispositif médical », l'app recopie et compte, sans commenter.",o:F,e:'rdv',l:0},
+{p:'moments',t:'Ce que j\'ai déjà essayé',vu:'Patient aux échecs répétés, addictologue.',x:"Trois questions facultatives : avez-vous déjà arrêté, qu'est-ce qui a aidé, qu'est-ce qui a fait reprendre. Les réponses remplissent un plan SI… ALORS….",o:F,l:0},
+{p:'moments',t:'L\'alcool et « autre » dans les listes',vu:'Patients motivé et aux échecs répétés. Vérifié : absents.',x:"Dans « Noter une cigarette » et « SI… ALORS… » : ajouter « avec de l'alcool » et « autre », en texte libre.",o:F,l:1},
+{p:'moments',t:'Les craintes, plus directes',vu:'Patient hésitant.',x:"La réponse s'affiche dès qu'on choisit une crainte. Une neuvième s'ajoute : « J'ai peur de remplacer une dépendance par une autre », à partir du texte déjà validé dans les idées fausses.",o:[["Les deux",1],["La réponse immédiate seulement"],["Ne rien changer"]],l:0},
+{p:'moments',t:'Tenir après le premier mois',vu:'Patients motivé et aux échecs répétés.',x:"À trois mois, l'accueil parle encore des premiers jours. Des pas à 1, 3 et 6 mois : soirées, « juste une », fin des substituts. Contenu à sourcer avant d'écrire.",o:F,l:0},
+{p:'moments',t:'Premiers pas cochés à juste titre',vu:'Patient motivé.',x:"Un pas se coche aujourd'hui après une simple visite, et reste à faire si l'action a été menée depuis Outils. Il se cocherait sur l'action réelle, d'où qu'elle vienne.",o:F,l:1},
+
+{p:'seance',t:'Page pour les soignants',vu:'Médecin, CPTS. Déjà prévue au lot « Diffuser ».',x:"Une page A4 : la phrase de trente secondes, le QR, ce que l'app fait et ne fait pas, la position sur la découpe, quand rappeler, pour qui ne pas la proposer, comment tout effacer.",o:F,l:1},
+{p:'seance',t:'Taille du texte réglable',vu:'CPTS. Vérifié : plus de 300 tailles fixes.',x:"L'app suivrait la taille de texte choisie dans le téléphone.",r:"Touche presque tous les écrans : à refaire vérifier un par un. Risqué juste avant une séance.",o:F,l:0},
+{p:'seance',t:'Lecture plus facile',vu:'Patient hésitant, CPTS.',x:"« L'essentiel en trois lignes » au début de chaque dossier. Sept textes courts à relire.",o:F,l:0},
+{p:'seance',t:'Ce que vous seul pouvez faire',vu:'CPTS.',libre:1,x:"Rien n'est coché d'avance. Cochez ce que vous comptez mener avant la séance ; le reste s'annonce comme « à faire ».",m:["Demander un avis écrit sur le statut de dispositif médical, réglage du patch compris","Trouver un second relecteur médical","Essayer l'app sur un vrai téléphone, iPhone compris, avec et sans réseau","La faire essayer à deux ou trois vrais patients"],l:null},
+{p:'seance',t:'Annuaire local et pilote',vu:'CPTS.',x:"Pharmacies, infirmiers, CSAPA et consultations du territoire dans l'app ; pilote d'une centaine de patients. À proposer à la CPTS comme son apport, plutôt qu'à faire avant elle.",o:[["Le présenter comme la suite",1],["Ne pas en parler"]],l:null},
+];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $ = i => document.getElementById(i);
+const reco = '<span class="reco">recommandé</span>';
+P.forEach((d, i) => {
+  const n = i + 1;
+  let h = `<h3>${n}. ${esc(d.t)}</h3><p class="vu">Vu par : ${esc(d.vu)}</p>`;
+  if (d.n) h += `<div class="textes"><div><b>Aujourd'hui</b><span>${esc(d.a)}</span></div><div class="neuf"><b>Proposé</b><span>${esc(d.n)}</span></div></div>`;
+  if (d.x) h += `<p>${esc(d.x)}</p>`;
+  if (d.r) h += `<p class="revers"><b>Revers.</b> ${esc(d.r)}</p>`;
+  if (d.champ) h += `<label class="rem" for="ch${n}">${esc(d.champ)}<textarea id="ch${n}"></textarea></label>`;
+  if (d.o) h += `<fieldset><legend>${esc(d.q || 'Votre choix')}</legend>${d.o.map((o, k) => `<label for="o${n}-${k}"><input type="radio" id="o${n}-${k}" name="o${n}" value="${esc(o[0])}"${o[1] ? ' checked' : ''}><span>${esc(o[0])} ${o[1] ? reco : ''}</span></label>`).join('')}</fieldset>`;
+  if (d.m) h += `<fieldset><legend>${d.o ? 'En plus' : 'À retenir'}</legend>${d.m.map((m, k) => `<label for="m${n}-${k}"><input type="checkbox" id="m${n}-${k}" value="${esc(m)}"${d.libre ? '' : ' checked'}><span>${esc(m)}</span></label>`).join('')}</fieldset>`;
+  if (d.l !== null) h += `<fieldset class="lot"><legend>Quand</legend>${[['Avant la séance', 1], ['Après la séance', 0]].map(([t, v]) => `<label for="l${n}-${v}"><input type="radio" id="l${n}-${v}" name="l${n}" value="${t}"${d.l === v ? ' checked' : ''}><span>${t} ${d.l === v ? reco : ''}</span></label>`).join('')}</fieldset>`;
+  h += `<label class="rem" for="r${n}">Remarque sur le point ${n}<textarea id="r${n}" rows="1"></textarea></label>`;
+  const s = document.createElement('article');
+  s.className = 'point';
+  s.innerHTML = d.e ? `<div class="avec-tel">${tel[d.e]}<div>${h}</div></div>` : h;
+  $(d.p).append(s);
+});
+
+/* Démonstration du plafond : suit l'option choisie au point 1 */
+let quarts = 4;
+const plafond = () => 4 + [4, 2, 8][[0, 1, 2].find(k => $('o1-' + k).checked) ?? 0];
+function dessiner() {
+  const max = plafond();
+  quarts = Math.min(quarts, max);
+  $('demo-p').innerHTML = Array.from({ length: Math.max(1, Math.ceil(quarts / 4)) }, (_, p) => `<div class="patch">${[0, 1, 2, 3].map(k => `<i class="${p * 4 + k < quarts ? 'on' : ''}"></i>`).join('')}</div>`).join('');
+  document.querySelectorAll('[data-q]').forEach(b => { const v = quarts + Number(b.dataset.q); b.disabled = v > max || v < 0; });
+  $('demo-m').textContent = quarts >= max ? "C'est le maximum à régler seul. Si l'envie persiste, voyez votre soignant avant d'aller plus loin." : "Après un changement, attendez deux à trois jours avant de juger.";
+}
+document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { quarts += Number(b.dataset.q); dessiner(); }));
+
+function texte() {
+  const L = ['Choix — revue avant la CPTS (23 décembre 2026)', ''];
+  P.forEach((d, i) => {
+    const n = i + 1, o = document.querySelector(`input[name=o${n}]:checked`), l = document.querySelector(`input[name=l${n}]:checked`);
+    L.push(`${n}. ${d.t} : ${[o && o.value, l && l.value].filter(Boolean).join(' · ') || 'voir cases'}`);
+    if (d.m) d.m.forEach((m, k) => L.push(`   ${$(`m${n}-${k}`).checked ? 'oui' : 'NON'} — ${m}`));
+    if (d.champ && $('ch' + n).value.trim()) L.push('   À afficher : ' + $('ch' + n).value.trim());
+    if ($('r' + n).value.trim()) L.push('   Remarque : ' + $('r' + n).value.trim());
+  });
+  if ($('rg').value.trim()) L.push('', 'Remarque générale : ' + $('rg').value.trim());
+  return L.join('\n');
+}
+/* Brouillon gardé dans ce navigateur : un rechargement ne perd rien */
+const CLE = 'revue-cpts-2026-12';
+const champs = () => [...document.querySelectorAll('input,textarea')].filter(e => e.id && e.id !== 'sortie');
+try {
+  const g = JSON.parse(localStorage.getItem(CLE) || '{}');
+  champs().forEach(e => { if (e.id in g) { if (e.type === 'radio' || e.type === 'checkbox') e.checked = g[e.id]; else e.value = g[e.id]; } });
+} catch {}
+function maj() {
+  $('sortie').value = texte(); $('etat').textContent = ''; dessiner();
+  try { localStorage.setItem(CLE, JSON.stringify(Object.fromEntries(champs().map(e => [e.id, e.type === 'radio' || e.type === 'checkbox' ? e.checked : e.value])))); } catch {}
+}
+document.addEventListener('input', maj);
+document.addEventListener('change', maj);
+$('copier').addEventListener('click', async () => {
+  $('sortie').value = texte();
+  try { await navigator.clipboard.writeText($('sortie').value); $('etat').textContent = 'Copié. Collez-le dans la conversation.'; }
+  catch { $('sortie').focus(); $('sortie').select(); $('etat').textContent = 'Copie refusée par le navigateur : le texte est sélectionné, faites Ctrl+C.'; }
+});
+$('sortie').value = texte(); dessiner();
+}
+</script>
+</body>
+</html>
