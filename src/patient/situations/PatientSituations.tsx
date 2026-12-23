@@ -46,6 +46,7 @@ import { destinationRetour } from '../jouer/etat';
 import Regarder from '../regarder/Regarder';
 import MesPenseesPieges, { etapePrecedente, type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
 import { aUneReponseGardee, noterPensee } from '../pensees/pensees';
+import AidesEnvie from './AidesEnvie';
 import CadreOutil from './CadreOutil';
 import { aUnDepart } from './depart';
 import { enVoixPatient, libellePatient, nuances } from './libellesPatient';
@@ -149,6 +150,9 @@ export function signaleSaFin(outil: Outil, envie: boolean): boolean {
     outil.interactif === 'respiration'
   );
 }
+
+/** L'outil « Mes plans “SI… ALORS…” » : sa clé au magasin de l'app est son identifiant. */
+export const OUTIL_PLANS = 'outil-si-alors';
 
 /** L'outil « Mes raisons » (P17/S7) : la carte de Mes motivations, en outil à part. */
 export const OUTIL_MES_RAISONS = 'outil-mes-raisons';
@@ -631,6 +635,9 @@ export default function PatientSituations({
   const [penseeNoteePour, setPenseeNoteePour] = useState<string | null>(null);
   const [fenetrePensee, setFenetrePensee] = useState<string | null>(null);
   const finRetenue = useRef(false);
+  // « Voir le geste » (P23/S5) : l'outil dont la fenêtre des formes rapides est ouverte, ou `null`. Même
+  // règle que `fenetrePensee` : une fin automatique attend sa fermeture.
+  const [fenetreGeste, setFenetreGeste] = useState<string | null>(null);
   // Respirer pendant une envie (P22/S5) : où en est la séance, pour la retrouver au retour de « Dire ce
   // qui se passe » (l'écran des phrases démonte l'exercice). Une référence : elle change chaque seconde
   // et ne redessine rien ici. En mémoire le temps de l'envie, jamais enregistrée.
@@ -645,6 +652,7 @@ export default function PatientSituations({
       setEtapePensees(null);
       setFinPour(null);
       setFenetrePensee(null);
+      setFenetreGeste(null);
       finRetenue.current = false;
     }
   }, [activeOutilId]);
@@ -860,6 +868,7 @@ export default function PatientSituations({
       // La pensée notée et sa fenêtre ne survivent pas à l'exercice (P21/S2).
       setPenseeNoteePour(null);
       setFenetrePensee(null);
+      setFenetreGeste(null);
       finRetenue.current = false;
       seanceRespirer.current = null;
       if (pas.etat.etape === 'fini') {
@@ -911,15 +920,34 @@ export default function PatientSituations({
     // « Noter une pensée-piège » (P21/S2) : la fenêtre de l'outil ouvert, et une fin automatique de
     // l'exercice retenue tant qu'elle est ouverte, jouée à sa fermeture (« Garder » ou « Fermer »).
     const fenetreIci = fenetrePensee !== null && fenetrePensee === activeOutil?.id;
+    // « Voir le geste » (P23/S5) suit la même règle.
+    const gesteIci = fenetreGeste !== null && fenetreGeste === activeOutil?.id;
     const finAutomatique = () => {
-      if (fenetreIci) finRetenue.current = true;
+      if (fenetreIci || gesteIci) finRetenue.current = true;
       else sortir(true);
     };
-    const fermerFenetrePensee = () => {
+    const fermerFenetre = () => {
       const jouerLaFin = finRetenue.current;
       finRetenue.current = false;
       setFenetrePensee(null);
+      setFenetreGeste(null);
       if (jouerLaFin) sortir(true);
+    };
+    // La forme rapide, son geste et mes plans, avant l'exercice (P23/S5). Dans l'outil des plans, la liste
+    // est déjà en haut de l'outil : elle n'est pas répétée. Une valeur abîmée au stockage vaut « aucun plan ».
+    const aidesIci = (outil: Outil) => {
+      const plans = outil.id === OUTIL_PLANS ? [] : patientStore.get(OUTIL_PLANS);
+      return (
+        <AidesEnvie
+          plans={Array.isArray(plans) ? plans.filter((p) => typeof p === 'string') : []}
+          gesteOuvert={gesteIci}
+          onVoirGeste={() => {
+            finRetenue.current = false;
+            setFenetreGeste(outil.id);
+          }}
+          onFermerGeste={fermerFenetre}
+        />
+      );
     };
     const noterPenseeIci = (outil: Outil) => (
       <NoterPensee
@@ -929,11 +957,11 @@ export default function PatientSituations({
           finRetenue.current = false;
           setFenetrePensee(outil.id);
         }}
-        onFermer={fermerFenetrePensee}
+        onFermer={fermerFenetre}
         onGarder={(texte) => {
           noterPensee(texte);
           setPenseeNoteePour(outil.id);
-          fermerFenetrePensee();
+          fermerFenetre();
         }}
       />
     );
@@ -948,14 +976,16 @@ export default function PatientSituations({
         finAtteinte={finPour === outil.id}
         zoneFavoris={zoneFavoris}
         // Pendant une envie (P16/S7, planche 3) : l'échelle facultative en haut, « Autre chose ? » en bas.
+        // Au-dessus de l'échelle (P23/S5), la forme rapide et mes plans.
         // Sous l'échelle (P21/S2, planche 1-A), « Noter une pensée-piège » : hors de la zone de l'outil,
         // il ne compte pas un geste de l'exercice.
         enTete={
           envie ? (
-            <>
+            <div className={styles.enTeteEnvie}>
+              {aidesIci(outil)}
               <EchelleEnvie valeur={avant} onChoisir={setAvant} />
               {noterPenseeIci(outil)}
-            </>
+            </div>
           ) : undefined
         }
         pied={

@@ -1057,3 +1057,108 @@
   flex-direction: column;
   gap: var(--space-sm);
 }
+
+/* --- En tête de l'exercice pendant une envie (P23/S5) : la forme rapide, mes plans, l'échelle --- */
+
+.enTeteEnvie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.aidesEnvie {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 0;
+  border-radius: var(--radius);
+  background: var(--color-nav-soft);
+}
+
+.aidesPhrase {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* « Voir le geste » et « Mes plans (n) » sur une ligne : avoir des plans ne descend pas l'exercice. Les
+   marges reprennent le blanc des boutons (44 px à toucher pour ~20 px de texte). */
+.aidesActions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  margin: -8px 0;
+}
+
+.aidesLien {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 600 15px 'Work Sans', sans-serif;
+  color: var(--color-nav);
+  cursor: pointer;
+}
+
+.aidesLien:focus-visible {
+  outline: 3px solid var(--color-nav);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.aidesLien[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.aidesPlans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 8px 0 12px;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* La fenêtre « Voir le geste » : les trois formes, puis les étapes de celle qu'on touche. */
+.gesteFormes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* L'image est carrée : sa largeur suit la hauteur de l'écran, pour que « Fermer » reste visible. */
+.gesteEtapes {
+  width: 100%;
+  max-width: max(200px, calc(100dvh - 350px));
+  margin: 0 auto;
+}
+
+/* Écran court (même seuil que `RespirationGuidee.module.css`) : l'en-tête se serre, pour que le cercle et
+   « Pause » tiennent à l'écran dès l'arrivée, avec ou sans plans (mesuré à 360 × 640). */
+@media (max-height: 720px) {
+  .enTeteEnvie {
+    gap: 4px;
+    margin: -14px 0;
+  }
+
+  .aidesEnvie {
+    padding-top: 8px;
+  }
+
+  .aidesPhrase {
+    line-height: 1.3;
+  }
+
+  /* La question de l'échelle tient sur une ligne, « (facultatif) » compris. */
+  .enTeteEnvie [role='group'] > p,
+  .enTeteEnvie [role='group'] > p > span {
+    font-size: 13px;
+  }
+}

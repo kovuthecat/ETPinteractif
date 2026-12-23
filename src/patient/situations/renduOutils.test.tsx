@@ -37,6 +37,7 @@ import PatientSituations, {
   NOM_NUANCES,
   NuancesPhrase,
   OUTIL_ECART,
+  OUTIL_PLANS,
   SOUS_TITRE_ECART,
   TITRE_ECART,
   TOUS_LES_OUTILS,
@@ -73,6 +74,7 @@ import {
 } from '../outils/tempsOutils';
 import NommerDabord from '../envie/NommerDabord';
 import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
+import { VOIR_LE_GESTE } from './AidesEnvie';
 import { PHRASES, TITRE_RACINE_OUTILS } from './phrases';
 import sourceSituations from './PatientSituations.tsx?raw';
 import MesPenseesPieges, { type Etape as EtapePensees } from '../pensees/MesPenseesPieges';
@@ -955,8 +957,42 @@ describe('l\'écran de l\'app câble les effets de l\'Objectif (P18/S6, correcti
     expect(texte(enEnvie)).toContain(LIGNE_FORME_RAPIDE);
     expect(enEnvie).toContain('data-substituts="forme-rapide"');
     expect(texte(ecran({ outil: substituts.id }))).not.toContain(LIGNE_FORME_RAPIDE);
-    // Seule la carte des substituts la porte : un autre outil, même en envie, ne la dit pas.
-    expect(texte(ecran({ outil: PLACE_NETTE.id, envie: true }))).not.toContain(LIGNE_FORME_RAPIDE);
+    // Une seule fois sur cette carte : l'en-tête des exercices (P23/S5) ne s'y ajoute pas.
+    expect(texte(enEnvie).split(LIGNE_FORME_RAPIDE)).toHaveLength(2);
+    expect(texte(enEnvie)).not.toContain(VOIR_LE_GESTE);
+  });
+
+  it('P23/S5 — en envie, chaque exercice est précédé de la forme rapide et de « Voir le geste » ; hors envie, rien', () => {
+    for (const o of ['outil-respiration', 'outil-bouger', VAGUE.id, PLACE_NETTE.id].map((id) => OUTILS.find((x) => x.id === id)!)) {
+      const h = ecran({ outil: o.id, envie: true });
+      const t = texte(h);
+      expect(t.split(LIGNE_FORME_RAPIDE), o.id).toHaveLength(2);
+      expect(h.indexOf('data-substituts="forme-rapide"'), o.id).toBeLessThan(h.indexOf(VOIR_LE_GESTE));
+      expect(h.indexOf(VOIR_LE_GESTE), o.id).toBeLessThan(h.search(classe('echelleBloc')));
+      expect(h.search(classe('echelleBloc')), o.id).toBeLessThan(h.search(classe('corpsOutil')));
+      // Fenêtre fermée à l'ouverture ; aucun plan gardé : aucune ligne.
+      expect(h, o.id).not.toContain('role="dialog"');
+      expect(t, o.id).not.toContain('Mes plans');
+      const hors = texte(ecran({ outil: o.id }));
+      expect(hors, o.id).not.toContain(LIGNE_FORME_RAPIDE);
+      expect(hors, o.id).not.toContain(VOIR_LE_GESTE);
+    }
+  });
+
+  it('P23/S5 — des plans gardés : « Mes plans (2) », repliés, en envie seulement ; dans leur outil, pas de doublon', () => {
+    const plans = ['SI je bois mon café, ALORS je sors marcher.', 'SI on me propose une cigarette, ALORS je dis non merci.'];
+    localStorage.setItem('etp.tabac.outil-si-alors', JSON.stringify(plans));
+    const respirer = 'outil-respiration';
+    const h = ecran({ outil: respirer, envie: true });
+    expect(h).toMatch(/aria-expanded="false"[^>]*>Mes plans \(2\)/);
+    for (const plan of plans) expect(texte(h)).not.toContain(plan);
+    expect(texte(ecran({ outil: respirer }))).not.toContain('Mes plans');
+    expect(texte(ecran({ outil: OUTIL_PLANS, envie: true })).split('Mes plans (2)')).toHaveLength(2);
+    // Une valeur abîmée au stockage : l'exercice s'ouvre, sans plan.
+    for (const abime of ['"un texte"', '{"a":1}', 'null', '[{"a":1}]']) {
+      localStorage.setItem('etp.tabac.outil-si-alors', abime);
+      expect(texte(ecran({ outil: respirer, envie: true })), abime).not.toContain('Mes plans');
+    }
   });
 
   it('Surfer : le mot nommé avant de commencer arrive au minuteur (l\'invite de 30 s le garde en tête)', () => {

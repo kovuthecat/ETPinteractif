@@ -7,6 +7,7 @@ import { createElement, isValidElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OUTILS } from '../../content/tabac/outils';
+import AidesEnvie, { FORMES_RAPIDES, FenetreGeste, VOIR_LE_GESTE } from '../situations/AidesEnvie';
 import CadreOutil from '../situations/CadreOutil';
 import PatientSituations, { ListePhrases } from '../situations/PatientSituations';
 import { PHRASES, TITRE_RACINE_OUTILS } from '../situations/phrases';
@@ -18,6 +19,8 @@ import FinEnvie from './FinEnvie';
 import NoterPensee, { FenetrePensee } from './NoterPensee';
 import Regarder from '../regarder/Regarder';
 import { lirePensees } from '../pensees/pensees';
+import EtapesSubstitut from '../substituts/EtapesSubstitut.tsx';
+import { LIGNE_FORME_RAPIDE } from '../substituts/formeRapide';
 import { CONSIGNE_NOTER_PENSEE, FERMER, INVITE_NOTER_PENSEE, NOTER_UNE_PENSEE, PENSEE_NOTEE } from '../pensees/textes';
 import { avancer, enregistrerGestes, sortirOutil, type EtatFin } from './parcours';
 import {
@@ -994,5 +997,135 @@ describe('P21/S2 — « Noter une pensée-piège » en pleine envie', () => {
     trouver<PropsFin>(rendu('outil-respiration'), FinEnvie).onFini();
     expect(noter().notee).toBe(false);
     expect(noter().ouvert).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// P23/S5 · T1 — la forme rapide, « Voir le geste » et mes plans, en tête de l'exercice
+// ---------------------------------------------------------------------------------------------
+
+type PropsAides = Parameters<typeof AidesEnvie>[0];
+type PropsGeste = Parameters<typeof FenetreGeste>[0];
+const CLE_PLANS = 'etp.tabac.outil-si-alors';
+const DEUX_PLANS = ['SI je bois mon café, ALORS je sors marcher.', "SI on m'en propose une, ALORS je dis non merci."];
+
+describe('P23/S5 — « Voir le geste » et mes plans pendant une envie', () => {
+  const montage = (outil: string) => {
+    const rendu = monterEnvie();
+    return { rendu: () => rendu(outil), aides: () => trouver<PropsAides>(rendu(outil), AidesEnvie) };
+  };
+  const enFin = (arbre: unknown) => [...elements(arbre)].some((e) => e.type === FinEnvie);
+
+  it('dans l\'en-tête du cadre, avant l\'échelle, hors de la zone de l\'outil ; les plans tels que gardés', () => {
+    simulerStockage({ [CLE_PLANS]: DEUX_PLANS });
+    const { rendu, aides } = montage('outil-respiration');
+    const cadre = trouver<PropsCadre>(rendu(), CadreOutil);
+    const enTete = [...elements(cadre.enTete)];
+    const iAides = enTete.findIndex((e) => e.type === AidesEnvie);
+    expect(iAides).toBeGreaterThanOrEqual(0);
+    expect(iAides).toBeLessThan(enTete.findIndex((e) => e.type === EchelleEnvie));
+    expect([...elements(cadre.children)].some((e) => e.type === AidesEnvie)).toBe(false);
+    expect(aides().plans).toEqual(DEUX_PLANS);
+    expect(aides().gesteOuvert).toBe(false);
+  });
+
+  it('« Mes plans (2) » se déplie et se replie ; les plans se lisent, sans champ ; sans plan, pas de ligne', () => {
+    const props: PropsAides = { plans: DEUX_PLANS, gesteOuvert: false, onVoirGeste: rien, onFermerGeste: rien };
+    const rendre = monterComposant(AidesEnvie, () => props);
+    const ligne = () => [...elements(rendre())].find((e) => e.type === 'button' && texteDe(e) === 'Mes plans (2)')!;
+    const lus = () => [...elements(rendre())].filter((e) => e.type === 'li').map(texteDe);
+    expect(ligne().props['aria-expanded']).toBe(false);
+    expect(lus()).toEqual([]);
+    (ligne().props.onClick as () => void)();
+    expect(ligne().props['aria-expanded']).toBe(true);
+    expect(lus()).toEqual(DEUX_PLANS);
+    expect([...elements(rendre())].some((e) => e.type === 'input' || e.type === 'textarea')).toBe(false);
+    (ligne().props.onClick as () => void)();
+    expect(lus()).toEqual([]);
+    const sans = texte(renderToStaticMarkup(createElement(AidesEnvie, { ...props, plans: [] })));
+    expect(sans).toContain(LIGNE_FORME_RAPIDE);
+    expect(sans).not.toContain('Mes plans');
+  });
+
+  it('la fenêtre : dialogue modal titré, les trois formes rapides, puis les étapes de celle qu\'on touche', () => {
+    const html = renderToStaticMarkup(createElement(FenetreGeste, { onFermer: rien }));
+    const idTitre = /role="dialog" aria-modal="true" aria-labelledby="([^"]+)"/.exec(html)![1];
+    expect(html).toContain(`<h2 id="${idTitre}"`);
+    expect(texte(html).trim()).toBe(`${VOIR_LE_GESTE} Gomme Pastille Spray buccal ${FERMER}`);
+    expect(modale.derniere?.open).toBe(true);
+    // Chaque forme nommée par la phrase, et elles seules.
+    for (const id of FORMES_RAPIDES) expect(LIGNE_FORME_RAPIDE).toContain(id);
+
+    const rendre = monterComposant(FenetreGeste, () => ({ onFermer: rien }));
+    for (const [id, nom] of [['gomme', 'Gomme'], ['pastille', 'Pastille'], ['spray', 'Spray buccal']]) {
+      const bouton = () => [...elements(rendre())].find((e) => e.type === 'button' && texteDe(e) === nom)!;
+      (bouton().props.onClick as () => void)();
+      expect(bouton().props['aria-pressed'], id).toBe(true);
+      const etapes = [...elements(rendre())].filter((e) => e.type === EtapesSubstitut);
+      expect(etapes.map((e) => e.props.forme), id).toEqual([id]);
+    }
+  });
+
+  it('ouvrir puis fermer (« Fermer », Échap) : même exercice, même note, même phrase ; rien n\'est compté', () => {
+    const disque = simulerStockage();
+    const { rendu, aides } = montage('outil-respiration');
+    trouver<PropsEchelle>(rendu(), EchelleEnvie).onChoisir(6);
+    for (const fermer of ['bouton', 'echap'] as const) {
+      aides().onVoirGeste();
+      expect(aides().gesteOuvert).toBe(true);
+      const ouvertes = aides();
+      const fenetre = [...elements(monterComposant(AidesEnvie, () => ouvertes)())].find((e) => e.type === FenetreGeste)!;
+      const rendre = monterComposant(FenetreGeste, () => fenetre.props as unknown as PropsGeste);
+      const bouton = [...elements(rendre())].find((e) => e.type === 'button' && texteDe(e) === FERMER)!;
+      if (fermer === 'bouton') (bouton.props.onClick as () => void)();
+      else modale.derniere!.onClose();
+      expect(aides().gesteOuvert, fermer).toBe(false);
+      expect(trouver<PropsEchelle>(rendu(), EchelleEnvie).valeur, fermer).toBe(6);
+      expect(trouver<PropsCadre>(rendu(), CadreOutil).outil.id, fermer).toBe('outil-respiration');
+      expect(enFin(rendu()), fermer).toBe(false);
+    }
+    expect(disque.size).toBe(0);
+  });
+
+  it('la pensée notée avant « Voir le geste » reste notée après', () => {
+    simulerStockage();
+    const { rendu, aides } = montage('outil-respiration');
+    const noter = () => trouver<PropsNoter>(rendu(), NoterPensee);
+    noter().onOuvrir();
+    const f = fenetreDe(noter());
+    f.ecrire('Juste une');
+    f.garder();
+    aides().onVoirGeste();
+    aides().onFermerGeste();
+    expect(noter().notee).toBe(true);
+  });
+
+  it('« Voir le geste » seul, puis « J\'ai terminé » : la sortie ne compte pas', () => {
+    simulerStockage({ [CLE_PLANS]: DEUX_PLANS });
+    const { rendu, aides } = montage('outil-bouger');
+    aides().onVoirGeste();
+    aides().onFermerGeste();
+    const termine = vi.fn();
+    const ferme = vi.fn();
+    const cadreProps = trouver<PropsCadre>(rendu(), CadreOutil);
+    const cadre = monterComposant(CadreOutil, () => ({ ...cadreProps, onTerminer: termine, onFermer: ferme }));
+    // La zone qui écoute les gestes ne contient ni la phrase, ni la fenêtre, ni les plans.
+    const zone = [...elements(cadre())].find((e) => e.type === 'div' && typeof e.props.onInputCapture === 'function')!;
+    expect([...elements(zone)].some((e) => e.type === AidesEnvie)).toBe(false);
+    const pastille = [...elements(cadre())].find((e) => e.type === 'button' && texteDe(e).includes(J_AI_TERMINE))!;
+    (pastille.props.onClick as () => void)();
+    expect(ferme).toHaveBeenCalledTimes(1);
+    expect(termine).not.toHaveBeenCalled();
+  });
+
+  it('« Regarder » arrive au bout pendant que la fenêtre est ouverte : la fin attend « Fermer »', () => {
+    simulerStockage();
+    const { rendu, aides } = montage('outil-regarder');
+    aides().onVoirGeste();
+    trouver<PropsRegarder>(rendu(), Regarder).surTermine();
+    expect(enFin(rendu())).toBe(false);
+    expect(aides().gesteOuvert).toBe(true);
+    aides().onFermerGeste();
+    expect(enFin(rendu())).toBe(true);
   });
 });

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P23/S5",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "aa9b56d998f055de9fb7b10e2a441028d6605caed149f239c6e2b5c479e722b9",
+  "nonSuivis": [
+    "src/patient/situations/AidesEnvie.tsx"
+  ],
+  "date": "2026-12-23T16:26:58.279Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 15360
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 15810
+    }
+  ]
+}
