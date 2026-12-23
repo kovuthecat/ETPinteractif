@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrases à relire avant P23</title>
+<meta name="claude:search" content="Page de relecture des phrases neuves de l'app « En chemin » (aide à l'arrêt du tabac) avant leur codage : premier écran, jour de l'arrêt, cigarette notée, reprise, page A4 pour les soignants. Chaque phrase se corrige sur place, puis un bouton copie le résultat.">
+<style>
+/* Esthétique de l'app patient (src/styles/tokens.css) : papier chaud, titres à empattements, cartes blanches, bleu de navigation. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(97% 0.015 75), oklch(21% 0.012 60));
+  --surface: light-dark(#ffffff, oklch(27% 0.014 60));
+  --text: light-dark(oklch(24% 0.02 50), oklch(93% 0.012 75));
+  --soft: light-dark(oklch(42% 0.02 50), oklch(77% 0.015 70));
+  --line: light-dark(oklch(86% 0.018 70), oklch(40% 0.015 60));
+  --nav: light-dark(oklch(48% 0.08 230), oklch(76% 0.08 225));
+  --on-nav: light-dark(#ffffff, oklch(20% 0.02 230));
+  --nav-soft: light-dark(oklch(94% 0.02 230), oklch(32% 0.03 230));
+  --sage: light-dark(oklch(91% 0.035 135), oklch(34% 0.035 140));
+  --miel: light-dark(oklch(94% 0.045 85), oklch(35% 0.04 80));
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Work Sans', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); overflow-x: clip; }
+main, header, footer { max-width: 1040px; margin: 0 auto; padding: 28px 18px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 44px); }
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+header { display: grid; gap: 14px; padding-top: 44px; }
+header p { max-width: 68ch; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav div { max-width: 1040px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 8px; overflow-x: auto; }
+nav a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 0 14px; color: var(--nav); font-weight: 600; text-decoration: none; }
+.partie { display: grid; gap: 18px; margin-bottom: 52px; }
+.partie > p { max-width: 68ch; color: var(--soft); }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.vu { font-size: 14px; color: var(--soft); }
+.point p { max-width: 72ch; }
+.textes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.textes div { padding: 12px 14px; border-radius: 12px; background: var(--bg); display: grid; gap: 4px; align-content: start; }
+.textes .neuf { background: var(--nav-soft); }
+.textes b { font-size: 14px; }
+.textes span { font-family: var(--serif); font-size: 17px; line-height: 1.45; white-space: pre-line; }
+.revers { background: var(--miel); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+legend { padding: 0; font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+fieldset label:has(input:checked) { background: var(--nav-soft); }
+input[type=radio], input[type=checkbox] { width: 21px; height: 21px; margin: 2px 0 0; flex: none; accent-color: var(--nav); }
+.reco { font-size: 13px; font-weight: 600; background: var(--sage); border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.lot { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+.lot legend { float: left; margin: 0 6px 0 0; }
+textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-height: 48px; resize: vertical; }
+.rem { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.rem textarea { font-weight: 400; font-size: 16px; }
+:focus-visible { outline: 3px solid var(--nav); outline-offset: 2px; }
+button { font: inherit; }
+.bouton { font-weight: 700; color: var(--on-nav); background: var(--nav); border: 0; border-radius: 99px; padding: 12px 24px; min-height: 48px; cursor: pointer; justify-self: start; }
+footer { display: grid; gap: 14px; padding-bottom: 72px; }
+#sortie { min-height: 260px; font: 14px/1.5 ui-monospace, Consolas, monospace; }
+#etat { min-height: 24px; font-weight: 600; }
+/* Écrans de téléphone, 330 px */
+.avec-tel { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.avec-tel > div { display: grid; gap: 14px; }
+@media (max-width: 720px) { .avec-tel { grid-template-columns: minmax(0, 1fr); } .tel { justify-self: center; } }
+.tel { width: 100%; max-width: 330px; border: 6px solid light-dark(oklch(26% 0.02 240), oklch(55% 0.015 60)); border-radius: 30px; background: var(--bg); padding: 20px 16px; display: grid; gap: 12px; align-content: start; font-size: 15px; }
+.tel h4 { font: 600 22px/1.2 var(--serif); margin: 0; }
+.tel .c { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+.tel .c.s { background: var(--sage); border: 0; }
+.tel .c.n { background: var(--nav-soft); border: 0; }
+.tel .b { border: 1.5px solid var(--nav); color: var(--nav); border-radius: 99px; text-align: center; padding: 9px 12px; font-weight: 700; }
+.tel .b.p { background: var(--nav); color: var(--on-nav); }
+.tel small { font-size: 14px; color: var(--soft); }
+.tel .rond { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--nav); background: var(--nav-soft); display: grid; place-items: center; justify-self: center; font: 600 20px var(--serif); }
+.tel dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.tel dd { margin: 0; font-weight: 700; text-align: right; }
+.patchs { display: flex; gap: 12px; flex-wrap: wrap; min-height: 74px; }
+.patch { width: 70px; height: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.patch i { border: 1.5px solid var(--nav); border-radius: 5px; }
+.patch i.on { background: var(--nav); }
+.regl { display: flex; gap: 8px; flex-wrap: wrap; }
+.regl button { flex: 1 1 48px; padding: 0 4px; min-height: 44px; border-radius: 99px; border: 1.5px solid var(--nav); background: transparent; color: var(--nav); font-weight: 700; cursor: pointer; }
+.regl button:disabled { opacity: .4; cursor: not-allowed; }
+a { color: var(--nav); }
+.ph { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.ph textarea { font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.45; field-sizing: content; }
+.ph textarea.modifie { border-color: var(--nav); border-width: 2px; }
+.ph em { font-style: normal; font-weight: 600; color: var(--nav); }
+.manque { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Les phrases neuves, à relire avant de coder</h1>
+  <p>Chaque phrase est dans un champ : corrigez-la directement, ou laissez-la telle quelle si elle vous convient. Vingt points, dont six pour la page des soignants. À la fin, « Copier mes choix » donne le texte à coller dans la conversation.</p>
+</header>
+<nav aria-label="Parties"><div>
+  <a href="#accueil">Accueil</a><a href="#jour">Jour J</a><a href="#ecart">Écart et reprise</a><a href="#moments">Moments</a><a href="#soignant">Page soignants</a><a href="#apropos">Vous et le plan</a><a href="#copie">Copier</a>
+</div></nav>
+<main>
+  <section class="partie" id="accueil"><h2>Première ouverture</h2><p>Ce que lit la personne avant d'avoir rien décidé.</p></section>
+  <section class="partie" id="jour"><h2>Le jour de l'arrêt et les premiers pas</h2><p>Un vrai écran pour le premier jour.</p></section>
+  <section class="partie" id="ecart"><h2>Après une cigarette, et si on a repris</h2><p>Jamais les mots « échec » ni « rechute » dans ces écrans.</p></section>
+  <section class="partie" id="moments"><h2>L'alcool et « autre »</h2><p>Deux listes à compléter.</p></section>
+  <section class="partie" id="soignant"><h2>La page A4 pour les soignants</h2><p>Elle sera imprimable et remise en séance. C'est la page que vos confrères liront en premier.</p></section>
+  <section class="partie" id="apropos"><h2>Vous, et la façon de travailler</h2><p>Deux points que vous seul pouvez remplir.</p></section>
+</main>
+<footer id="copie">
+  <h2>Copier mes choix</h2>
+  <p id="manque" class="manque"></p>
+  <label class="rem" for="rg">Remarque générale<textarea id="rg"></textarea></label>
+  <button class="bouton" id="copier" type="button">Copier mes choix</button>
+  <p id="etat" role="status"></p>
+  <label class="rem" for="sortie">Texte à coller dans la conversation<textarea id="sortie" readonly></textarea></label>
+</footer>
+<script>
+{
+const P = [
+{p:'accueil',t:'Premier écran',x:"Remplace la première phrase de « Bienvenue ». Le reste de l'écran ne change pas.",f:[["Phrase","Que vous ayez décidé ou non d'arrêter, cette application réunit des informations et des outils, à votre rythme."]]},
+{p:'accueil',t:'Après « Plus tard »',x:"La personne voit le même accueil que « Je n'y suis pas encore », sans que l'app enregistre une réponse qu'elle n'a pas donnée.",q:'Quand la question « Où en êtes-vous ? » revient-elle ?',o:[["Le lendemain, comme aujourd'hui",1],["Après quatorze jours, comme pour « Je n'y suis pas encore »"]],r:"Le lendemain convient à qui était pressé ; quatorze jours, à qui hésite vraiment."},
+
+{p:'jour',t:'Mon premier jour',e:'jour',x:"S'affiche dès que la personne touche « J'arrête aujourd'hui », et reste sur l'accueil jusqu'au soir. Cocher ne sert qu'à elle : rien n'est compté.",f:[["Titre","Mon premier jour"],["Encouragement","C'est parti. Une journée à la fois, et une envie à la fois."],["Geste 1","Le patch est posé, si j'en utilise un."],["Geste 2","J'ai mes gommes ou mes pastilles sur moi, si on m'en a conseillé."],["Geste 3","Tabac, briquet et cendrier sont hors de vue."],["Geste 4","Quelqu'un sait que j'arrête aujourd'hui."]]},
+{p:'jour',t:'Premiers pas sur les substituts',x:"Trois pas renvoient à des pages à lire (« Prévoir mes aides », par exemple). Rien n'y prouve une action : aujourd'hui, une simple visite les coche.",o:[["Un bouton « C'est fait » que la personne touche elle-même",1],["Garder la visite pour ces trois pas seulement"]],f:[["Bouton","C'est fait"]]},
+
+{p:'ecart',t:'Première cigarette notée de la journée',e:'ecart',x:"Pour qui a arrêté. La phrase est déjà validée et ne change pas ; elle passe en haut de l'écran, avec un accès direct au plan de secours.",a:"C'est noté. Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.",f:[["Bouton","Ouvrir mon plan de secours"]]},
+{p:'ecart',t:'Cigarettes suivantes, le même jour',x:"Version courte, avec le même bouton.",f:[["Phrase","C'est noté. Vous pouvez encore choisir ce que vous faites de la prochaine envie."]]},
+{p:'ecart',t:'« J\'ai repris » : quand l\'app le propose',e:'reprise',x:"Après des cigarettes notées trois jours différents sur sept.",r:"L'app compte des saisies. Elle ne dit donc jamais « vous avez repris ».",f:[["Titre","Où en êtes-vous ?"],["Phrase","Vous avez noté des cigarettes plusieurs jours cette semaine. Ça arrive souvent, et ce que vous avez appris reste."],["Choix 1","Je continue mon arrêt"],["Choix 2","Je choisis une nouvelle date"],["Choix 3","Je diminue pour l'instant"],["Choix 4","Pas maintenant"]]},
+{p:'ecart',t:'« J\'ai repris » : à la main',x:"Un lien dans Mon parcours, pour qui n'a rien noté. L'app demande depuis quand, puis propose les mêmes choix.",f:[["Lien","J'ai repris"],["Phrase","Reprendre arrive souvent, et ce que vous avez appris reste."],["Question","Depuis quand ?"]]},
+{p:'ecart',t:'Ce que l\'app garde de la tentative',x:"La durée va de la date d'arrêt au premier des jours où des cigarettes ont été notées cette semaine-là, ou au jour donné à la main. « 12 » est un exemple.",f:[["Phrase","Vous avez tenu 12 jours. Ce chemin reste à vous."],["Ligne dans Mon parcours","Mon arrêt précédent : 12 jours"]]},
+{p:'ecart',t:'« Pas maintenant » et « Je continue »',q:'Quand l\'app repose-t-elle la question, si des cigarettes sont encore notées ?',o:[["Après sept jours",1],["Après quatorze jours"],["Jamais : le lien de Mon parcours suffit"]]},
+
+{p:'moments',t:'« Noter une cigarette »',x:"Deux pastilles de plus après « C'était plutôt… ». Le texte libre reste sur l'appareil.",f:[["Pastille","avec de l'alcool"],["Pastille","autre chose"],["Champ sous « autre chose »","Avec vos mots, si vous voulez"]]},
+{p:'moments',t:'« SI… ALORS… »',x:"Un moment de plus dans la liste. « Autre » y existe déjà : la personne peut écrire son propre moment.",f:[["Moment","je bois de l'alcool"]]},
+
+{p:'soignant',t:'La phrase de trente secondes',x:"À dire en consultation, en remettant le QR code.",f:[["Titre de la page","« En chemin » : une app pour accompagner l'arrêt du tabac entre deux rendez-vous"],["Phrase","« En chemin » est une application gratuite, à garder sur votre téléphone. Elle aide à préparer un arrêt, à passer une envie, à bien utiliser les substituts et à noter où l'on en est. Rien n'est envoyé : ce que vous écrivez reste sur votre appareil."]]},
+{p:'soignant',t:'Ce qu\'elle fait, ce qu\'elle ne fait pas',f:[["Elle fait","Un exercice dès que l'envie monte.\nDes explications sur chaque forme de substitut et son geste.\nDes dossiers courts, avec leurs sources.\nUn carnet, des objectifs, des plans pour les moments difficiles."],["Elle ne fait pas","Elle ne pose pas de diagnostic, ne prescrit pas et ne choisit pas la dose de départ.\nElle ne remplace pas votre suivi.\nElle ne vous transmet rien et ne prévient personne si le patient va mal.\nElle n'a pas fait l'objet d'un essai : les applications utilisées seules n'ont pas d'efficacité démontrée sur l'arrêt."]]},
+{p:'soignant',t:'Position sur la découpe et le plafond',x:"L'app part toujours d'un patch entier affiché : le plafond vaut donc deux patchs, quelle que soit l'ordonnance.",r:"Un patient à qui vous prescrivez déjà deux patchs lira « C'est le maximum à régler seul » à sa dose de départ. C'est prudent ; la page le dit pour qu'il ne s'en inquiète pas.",f:[["Texte","Le patient peut ajuster son patch par quart ou par demi, selon ce qu'il ressent. Les notices ne prévoient pas la découpe. Un accord d'experts réuni par la HAS l'admet (argumentaire d'octobre 2014, p. 267).\nL'app s'arrête à deux patchs, puis renvoie vers vous. Ce plafond est un choix de prudence de l'auteur : la HAS ne fixe pas de maximum. Si vous prescrivez deux patchs ou plus, réglez la dose avec le patient."]]},
+{p:'soignant',t:'Position sur la nuit',x:"Vous avez choisi de ne pas changer « Gardez-le la nuit ». La question viendra : voici une réponse à corriger si elle ne dit pas votre position.",f:[["Texte","L'app conseille de garder le patch la nuit, pour éviter le manque au réveil, et de le retirer au coucher si le sommeil est perturbé. La notice des patchs 16 h demande de les retirer au coucher : si vous en prescrivez un, précisez la consigne au patient."]]},
+{p:'soignant',t:'Quand le revoir, et pour qui rester prudent',x:"La fréquence vient de la HAS (2014, grade B). Les situations sont celles où l'app demande déjà un avis avant d'ajuster seul.",f:[["Suivi","La HAS recommande un suivi chaque semaine au début, puis chaque mois pendant trois à six mois. L'app ne le remplace pas."],["À voir avec vous d'abord","Grossesse ou allaitement, moins de 18 ans, problème cardiaque récent, trouble psychique suivi, épilepsie, maladie sévère des reins ou du foie.\nTraitement par théophylline, clozapine, olanzapine, insuline, méthadone ou ropinirole : l'arrêt du tabac peut changer leur effet."],["Moins adaptée","Personnes peu à l'aise avec la lecture ou sans smartphone : l'app est surtout écrite."]]},
+{p:'soignant',t:'Tout effacer',f:[["Texte","Dans Mon parcours, toucher la roue, puis « Mes données », puis « Tout effacer ». Rien n'est gardé ailleurs."]]},
+
+{p:'apropos',t:'Qui est derrière l\'app',x:"S'affiche en tête d'« À propos » et en bas de la page soignants. L'app est publique : n'écrivez que ce que vous acceptez de voir en ligne. Une ligne laissée vide ne s'affiche pas.",f:[["Écrite par (nom et métier)",""],["Relue par",""],["Dernière relecture médicale (date)",""],["Financement",""],["Contact",""]]},
+{p:'apropos',t:'Façon de travailler sur ce plan',x:"Ne change rien au résultat. En parallèle, plusieurs lots avancent en même temps. Revers : votre quota part plus vite, et une limite atteinte coupe tous les lots en cours.",q:'Sessions parallèles (sans recommandation)',o:[["Activées"],["Désactivées"]]},
+];
+const tel = {
+jour:`<div class="tel"><h4>Mon premier jour</h4><div class="c s">C'est parti. Une journée à la fois, et une envie à la fois.</div><div class="c"><span>☐ Le patch est posé, si j'en utilise un.</span><span>☐ J'ai mes gommes ou mes pastilles sur moi, si on m'en a conseillé.</span><span>☐ Tabac, briquet et cendrier sont hors de vue.</span><span>☐ Quelqu'un sait que j'arrête aujourd'hui.</span></div></div>`,
+ecart:`<div class="tel"><div class="c s"><span><b>C'est noté.</b> Un écart n'efface pas le chemin fait : vos repères restent. Ce qui compte maintenant, c'est la prochaine envie.</span><span class="b p">Ouvrir mon plan de secours</span></div><h4>Aujourd'hui</h4><div class="c"><small>10 jours depuis mon arrêt</small></div></div>`,
+reprise:`<div class="tel"><h4>Où en êtes-vous ?</h4><div class="c">Vous avez noté des cigarettes plusieurs jours cette semaine. Ça arrive souvent, et ce que vous avez appris reste.<span class="b p">Je continue mon arrêt</span><span class="b">Je choisis une nouvelle date</span><span class="b">Je diminue pour l'instant</span><span class="b">Pas maintenant</span></div></div>`,
+};
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $ = i => document.getElementById(i);
+P.forEach((d, i) => {
+  const n = i + 1;
+  let h = `<h3>${n}. ${esc(d.t)}</h3>`;
+  if (d.x) h += `<p>${esc(d.x)}</p>`;
+  if (d.a) h += `<div class="textes"><div><b>Déjà validé, inchangé</b><span>${esc(d.a)}</span></div></div>`;
+  if (d.r) h += `<p class="revers"><b>À savoir.</b> ${esc(d.r)}</p>`;
+  if (d.o) h += `<fieldset><legend>${esc(d.q || 'Votre choix')}</legend>${d.o.map((o, k) => `<label for="o${n}-${k}"><input type="radio" id="o${n}-${k}" name="o${n}" value="${esc(o[0])}"${o[1] ? ' checked' : ''}><span>${esc(o[0])} ${o[1] ? '<span class="reco">recommandé</span>' : ''}</span></label>`).join('')}</fieldset>`;
+  (d.f || []).forEach((f, k) => h += `<label class="ph" for="f${n}-${k}"><span>${esc(f[0])} <em id="e${n}-${k}"></em></span><textarea id="f${n}-${k}" rows="${Math.max(1, Math.ceil(f[1].length / 62), f[1].split('\n').length)}">${esc(f[1])}</textarea></label>`);
+  h += `<label class="rem" for="r${n}">Remarque sur le point ${n}<textarea id="r${n}" rows="1"></textarea></label>`;
+  const s = document.createElement('article');
+  s.className = 'point';
+  s.innerHTML = d.e ? `<div class="avec-tel">${tel[d.e]}<div>${h}</div></div>` : h;
+  $(d.p).append(s);
+});
+function texte() {
+  const L = ['Relecture — phrases neuves avant P23 (23 décembre 2026)', ''];
+  P.forEach((d, i) => {
+    const n = i + 1, o = document.querySelector(`input[name=o${n}]:checked`);
+    const change = (d.f || []).map((f, k) => [f, $(`f${n}-${k}`).value.trim()]).filter(([f, v]) => v !== f[1].trim());
+    const etat = [];
+    if (d.o) etat.push(o ? o.value : 'PAS DE RÉPONSE');
+    if (d.f && d.p !== 'apropos') etat.push(change.length ? 'corrigé' : 'textes validés tels quels');
+    if (d.p === 'apropos' && d.f && !change.length) etat.push('rien à afficher pour l\'instant');
+    L.push(`${n}. ${d.t} : ${etat.join(' · ') || 'voir lignes'}`);
+    change.forEach(([f, v]) => L.push(`   ${f[0]} → ${v || '(supprimé)'}`));
+    if ($('r' + n).value.trim()) L.push('   Remarque : ' + $('r' + n).value.trim());
+  });
+  if ($('rg').value.trim()) L.push('', 'Remarque générale : ' + $('rg').value.trim());
+  return L.join('\n');
+}
+function dessiner() {
+  P.forEach((d, i) => (d.f || []).forEach((f, k) => {
+    const m = $(`f${i + 1}-${k}`).value.trim() !== f[1].trim();
+    $(`f${i + 1}-${k}`).classList.toggle('modifie', m);
+    $(`e${i + 1}-${k}`).textContent = m && f[1] ? '· modifié' : '';
+  }));
+  $('manque').textContent = document.querySelector(`input[name=o${P.length}]:checked`) ? '' : `Il reste une réponse à donner : le point ${P.length} (sessions parallèles).`;
+}
+/* Brouillon gardé dans ce navigateur : un rechargement ne perd rien */
+const CLE = 'relecture-p23-2026-12';
+const champs = () => [...document.querySelectorAll('input,textarea')].filter(e => e.id && e.id !== 'sortie');
+try {
+  const g = JSON.parse(localStorage.getItem(CLE) || '{}');
+  champs().forEach(e => { if (e.id in g) { if (e.type === 'radio' || e.type === 'checkbox') e.checked = g[e.id]; else e.value = g[e.id]; } });
+} catch {}
+function maj() {
+  $('sortie').value = texte(); $('etat').textContent = ''; dessiner();
+  try { localStorage.setItem(CLE, JSON.stringify(Object.fromEntries(champs().map(e => [e.id, e.type === 'radio' || e.type === 'checkbox' ? e.checked : e.value])))); } catch {}
+}
+document.addEventListener('input', maj);
+document.addEventListener('change', maj);
+$('copier').addEventListener('click', async () => {
+  $('sortie').value = texte();
+  try { await navigator.clipboard.writeText($('sortie').value); $('etat').textContent = 'Copié. Collez-le dans la conversation.'; }
+  catch { $('sortie').focus(); $('sortie').select(); $('etat').textContent = 'Copie refusée par le navigateur : le texte est sélectionné, faites Ctrl+C.'; }
+});
+$('sortie').value = texte(); dessiner();
+}
+</script>
+</body>
+</html>
