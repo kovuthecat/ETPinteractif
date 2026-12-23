@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import textesP23 from '../../../docs/patient/textes-p23.md?raw';
 import TitrationPatch, { DEFAULT_TITRATION_DOSE } from '../../components/TitrationPatch';
 import { controlerTexte } from '../../content/tabac/controleTextes';
 import {
@@ -15,7 +16,12 @@ import { IllustrationPatient, ILLUSTRATION_SECTION, illustrationPatientConnue } 
 import PatientSubstituts from './PatientSubstituts';
 import Protocole, { CorpsAjuster } from './Protocole';
 import {
+  PHRASE_COCHER,
+  PHRASE_DESSIN,
+  PHRASE_PLAFOND,
   PHRASE_RAPPEL_SOIGNANT,
+  PLAFOND_QUARTS,
+  PROPS_TITRATION_PATIENT,
   SUIVI_VIDE,
   gesteEntre,
   rappelAtteint,
@@ -217,16 +223,25 @@ describe('Ajuster mon patch — le rappel après trois hausses de suite', () => 
     const rendrePatch = monter(TitrationPatch);
     const corps = SECTIONS_PROTOCOLE.find((s) => s.id === 'ajuster')!.corps;
     const arbre = () => elements(rendreCorps({ corps, onOuvrirOutil: rien }));
+    /** Un tour de rendu des deux : le patch, puis les phrases de l'écran, comme à l'œil. */
     const patch = () => {
       const pose = arbre().find((e) => e.type === TitrationPatch)!;
       return elements(rendrePatch(pose.props as unknown as Parameters<typeof TitrationPatch>[0]));
     };
     const bouton = (nom: string) => patch().find((e) => e.type === 'button' && e.props.children === nom)!;
     // « L'envie de fumer persiste » (première case) rend les hausses possibles.
-    const caseEnvie = patch().find((e) => e.type === 'input')!;
-    (caseEnvie.props.onChange as (e: unknown) => void)({ target: { checked: true } });
+    const cocher = (rang: number, coche: boolean) =>
+      (patch().filter((e) => e.type === 'input')[rang].props.onChange as (e: unknown) => void)({ target: { checked: coche } });
+    cocher(0, true);
     return {
       bouton,
+      cocherEnvie: (coche: boolean) => cocher(0, coche),
+      cocherExces: (coche: boolean) => cocher(1, coche),
+      /** Celles des phrases du « + » éteint que l'écran montre, patch compris. */
+      phrases: () => {
+        const visibles = [...arbre(), ...patch()].filter((e) => e.type === 'p').map((e) => e.props.children);
+        return [PHRASE_COCHER, PHRASE_PLAFOND, PROPS_TITRATION_PATIENT.labels.alerte].filter((p) => visibles.includes(p));
+      },
       toucher: (nom: string) => {
         expect(bouton(nom).props.disabled, `${nom} inactif`).toBe(false);
         (bouton(nom).props.onClick as () => void)();
@@ -238,8 +253,9 @@ describe('Ajuster mon patch — le rappel après trois hausses de suite', () => 
     };
   }
 
-  it('à l\'écran : absent jusqu\'à la deuxième hausse, présent à la troisième, boutons toujours actifs', () => {
+  it('à l\'écran : absent jusqu\'à la deuxième hausse, présent à la troisième, boutons toujours actifs sous le plafond', () => {
     const { toucher, rappel, bouton } = ecran();
+    toucher('− ½');
     toucher('+ ¼');
     toucher('+ ½');
     expect(rappel()).toEqual([]);
@@ -247,19 +263,77 @@ describe('Ajuster mon patch — le rappel après trois hausses de suite', () => 
     expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
     expect(bouton('+ ¼').props.disabled).toBe(false);
     expect(bouton('+ ½').props.disabled).toBe(false);
-    toucher('+ ½');
+    toucher('+ ¼');
     expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
   });
 
   it('à l\'écran : une baisse retire le rappel et remet le compte à zéro', () => {
     const { toucher, rappel } = ecran();
-    for (const nom of ['+ ¼', '+ ¼', '+ ¼', '− ¼']) toucher(nom);
+    for (const nom of ['− ½', '+ ¼', '+ ¼', '+ ¼', '− ¼']) toucher(nom);
     expect(rappel()).toEqual([]);
     toucher('+ ¼');
     toucher('+ ¼');
     expect(rappel()).toEqual([]);
     toucher('+ ¼');
     expect(rappel()).toEqual([PHRASE_RAPPEL_SOIGNANT]);
+  });
+
+  it('le plafond : un patch de plus que le départ, et ses trois phrases mot pour mot, sans interdit', () => {
+    expect(PLAFOND_QUARTS).toBe(8);
+    expect(PROPS_TITRATION_PATIENT.plafondQuarts).toBe(PLAFOND_QUARTS);
+    expect(PHRASE_PLAFOND).toBe(
+      'C’est le maximum à régler seul. Si l’envie persiste, voyez votre soignant avant d’aller plus loin.',
+    );
+    expect(PHRASE_COCHER).toBe('Cochez d’abord ce que vous ressentez');
+    expect(compact(textesP23)).toContain(compact(PHRASE_DESSIN));
+    for (const phrase of [PHRASE_PLAFOND, PHRASE_COCHER, PHRASE_DESSIN]) expect(controlerTexte(phrase)).toEqual([]);
+  });
+
+  it('au plafond : sa phrase à 8 quarts, absente à 7, et elle repart après « − ¼ »', () => {
+    const { toucher, rappel, bouton } = ecran();
+    for (const nom of ['+ ½', '+ ¼']) toucher(nom);
+    expect(rappel()).toEqual([]);
+    toucher('+ ¼');
+    // Troisième hausse, mais au plafond : la phrase la plus forte, seule.
+    expect(rappel()).toEqual([PHRASE_PLAFOND]);
+    expect(bouton('+ ¼').props.disabled).toBe(true);
+    expect(bouton('+ ½').props.disabled).toBe(true);
+    toucher('− ¼');
+    expect(rappel()).toEqual([]);
+    expect(bouton('+ ¼').props.disabled).toBe(false);
+  });
+
+  it('« + » éteint : une seule phrase à la fois, celle de la cause', () => {
+    const { toucher, phrases, rappel, cocherEnvie, cocherExces } = ecran();
+    const alerte = PROPS_TITRATION_PATIENT.labels.alerte;
+    expect(phrases()).toEqual([]);
+    // La case n'est pas cochée.
+    cocherEnvie(false);
+    expect(phrases()).toEqual([PHRASE_COCHER]);
+    // Des signes d'excès : l'alerte, avec ou sans l'envie cochée.
+    cocherExces(true);
+    expect(phrases()).toEqual([alerte]);
+    cocherEnvie(true);
+    expect(phrases()).toEqual([alerte]);
+    cocherExces(false);
+    // Le plafond, l'envie cochée ou non.
+    toucher('+ ½');
+    toucher('+ ½');
+    expect(phrases()).toEqual([PHRASE_PLAFOND]);
+    cocherEnvie(false);
+    expect(phrases()).toEqual([PHRASE_PLAFOND]);
+    // Le plafond ET des signes d'excès : on baisse, l'alerte parle seule.
+    cocherExces(true);
+    expect(phrases()).toEqual([alerte]);
+    expect(rappel()).toEqual([]);
+  });
+
+  it('la phrase sur le dessin est sous le patch dès l’arrivée, une seule fois', () => {
+    const visible = texte(html('ajuster'));
+    expect(visible.split(PHRASE_DESSIN)).toHaveLength(2);
+    expect(visible.indexOf(PHRASE_DESSIN)).toBeGreaterThan(visible.indexOf('+ ½'));
+    expect(visible).toContain(PHRASE_COCHER);
+    expect(visible).not.toContain(PHRASE_PLAFOND);
   });
 });
 

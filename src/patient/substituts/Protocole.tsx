@@ -10,10 +10,13 @@ import {
 } from '../../content/tabac/modulation';
 import { IllustrationPatient, ILLUSTRATION_SECTION } from '../illustrations';
 import {
+  PHRASE_DESSIN,
   PHRASE_DOUTE,
+  PHRASE_PLAFOND,
   PHRASE_RAPPEL_SOIGNANT,
   PROPS_TITRATION_PATIENT,
   SUIVI_VIDE,
+  plafondAtteint,
   rappelAtteint,
   suivreGeste,
 } from './titrationPatient';
@@ -138,12 +141,17 @@ function CorpsLimites({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: 
 
 /**
  * « Ajuster » : les règles et la phrase sur la découpe, puis le patch manipulable (non contrôlé : rien
- * n'est retenu en quittant l'écran), puis la phrase de doute et la précaution pour les enfants. Après
- * trois hausses de suite, un rappel s'affiche sous le patch ; le compte disparaît avec l'écran.
+ * n'est retenu en quittant l'écran), ce que le dessin ne dit pas, la phrase de doute et la précaution pour
+ * les enfants. Sous le patch, une phrase au plus : au plafond, le renvoi au soignant (sauf signes d'excès
+ * cochés : l'alerte du patch parle déjà) ; avant le plafond, le rappel après trois hausses de suite.
  * Exporté pour le test, qui y joue les gestes.
  */
 export function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrirOutil: (id: string) => void }) {
   const [suivi, setSuivi] = useState(SUIVI_VIDE);
+  const [exces, setExces] = useState(false);
+  let phrase: string | null = null;
+  if (plafondAtteint(suivi.dose)) phrase = exces ? null : PHRASE_PLAFOND;
+  else if (rappelAtteint(suivi.gestes)) phrase = PHRASE_RAPPEL_SOIGNANT;
   const regles = corps.find((b) => b.type === 'liste');
   const decoupe = corps.find((b) => b.type === 'paragraphe' && b.texte === PHRASE_DECOUPE);
   const reste = corps.filter((b) => b !== regles && b !== decoupe);
@@ -155,16 +163,18 @@ export function CorpsAjuster({ corps, onOuvrirOutil }: { corps: Bloc[]; onOuvrir
         <TitrationPatch
           {...PROPS_TITRATION_PATIENT}
           onChange={(dose) => setSuivi((precedent) => suivreGeste(precedent, dose))}
+          onExcesChange={setExces}
         />
         {/* La zone est là dès l'arrivée, vide : un lecteur d'écran n'annonce que ce qui y entre. */}
         <div aria-live="polite">
-          {rappelAtteint(suivi.gestes) && (
+          {phrase && (
             <p className={styles.paragraphe} style={{ marginTop: 'var(--space-md)' }}>
-              {PHRASE_RAPPEL_SOIGNANT}
+              {phrase}
             </p>
           )}
         </div>
       </div>
+      <p className={styles.paragraphe}>{PHRASE_DESSIN}</p>
       <p className={styles.doute}>{PHRASE_DOUTE}</p>
       {reste.map((bloc, idx) => (
         <BlocRendu key={idx} bloc={bloc} onOuvrirOutil={onOuvrirOutil} />

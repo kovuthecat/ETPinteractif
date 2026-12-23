@@ -1,5 +1,6 @@
 import {
   DEFAULT_TITRATION_DOSE,
+  QUARTS_PAR_PATCH,
   type TitrationDose,
   type TitrationPatchProps,
 } from '../../components/TitrationPatch';
@@ -13,9 +14,33 @@ import { SECTIONS_PROTOCOLE } from '../../content/tabac/modulation';
  * l'écran (`Protocole.tsx`) et le test de contrôle des interdits lisent exactement les mêmes props.
  *
  * Le composant reste non contrôlé : pas de `value` — le réglage du patch n'est ni enregistré ni lu
- * ailleurs (l'app ne connaît pas le traitement de la personne). L'écran écoute `onChange` pour une
- * seule chose : compter les hausses de suite, en mémoire, le temps qu'il est ouvert (P22/S2).
+ * ailleurs (l'app ne connaît pas le traitement de la personne). L'écran écoute `onChange` pour deux
+ * choses, en mémoire, le temps qu'il est ouvert : compter les hausses de suite (P22/S2) et voir le
+ * plafond atteint (P23/S1).
  */
+
+// ---------------------------------------------------------------------------
+// Le plafond : un patch de plus que le point de départ
+// (`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 1).
+// Aucune source ne donne ce chiffre (la HAS ne fixe pas de maximum) : c'est un choix de prudence. Il
+// borne ce que la personne règle seule, relativement au patch affiché à l'arrivée ; il ne dit rien du
+// nombre de patchs qu'un soignant prescrit, d'où `PHRASE_DESSIN`, toujours affichée.
+// ---------------------------------------------------------------------------
+
+export const PLAFOND_QUARTS = DEFAULT_TITRATION_DOSE.quartsJour + QUARTS_PAR_PATCH;
+
+// validé (Thibault, 2026-12-23)
+export const PHRASE_PLAFOND =
+  'C’est le maximum à régler seul. Si l’envie persiste, voyez votre soignant avant d’aller plus loin.';
+
+/** Sous le patch, en permanence (`docs/patient/textes-p23.md`, point 20). */
+// formulation à confirmer (Thibault)
+export const PHRASE_DESSIN =
+  'Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu’un soignant peut prescrire.';
+
+/** « + » éteint parce que « L’envie de fumer persiste » n’est pas cochée (décision, point 16). */
+// validé (Thibault, 2026-12-23)
+export const PHRASE_COCHER = 'Cochez d’abord ce que vous ressentez';
 
 /** La règle « signes d'excès → revenir à l'étape précédente », telle qu'écrite dans `modulation.ts`. */
 function regleExces(): string {
@@ -33,6 +58,7 @@ export const PROPS_TITRATION_PATIENT = {
   variant: 'patient',
   pasDemi: true,
   afficherChiffres: false,
+  plafondQuarts: PLAFOND_QUARTS,
   labels: {
     doseJourTitre: 'Le jour',
     doseNuitTitre: 'La nuit',
@@ -48,6 +74,7 @@ export const PROPS_TITRATION_PATIENT = {
     plusQuartNuit: '+ ¼',
     plusDemi: '+ ½',
     moinsDemi: '− ½',
+    cocherEnvie: PHRASE_COCHER,
     legendeJour: '',
     legendeNuit: '',
   },
@@ -59,7 +86,7 @@ export const PHRASE_DOUTE = 'En cas de doute, voyez votre soignant.';
 
 // ---------------------------------------------------------------------------
 // Le rappel après trois hausses de suite (`docs/decisions/2026-12-22-app-patient-corrections-audit.md`,
-// « Textes » 11). Il n'interdit rien : les boutons restent actifs.
+// « Textes » 11). Il n'interdit rien ; au plafond, la phrase du plafond prend sa place.
 // ---------------------------------------------------------------------------
 
 // validé (Thibault, 2026-12-22)
@@ -93,6 +120,11 @@ export interface SuiviGestes {
 
 /** Départ : le réglage d'arrivée de `TitrationPatch`, aucun geste. */
 export const SUIVI_VIDE: SuiviGestes = { dose: DEFAULT_TITRATION_DOSE, gestes: [] };
+
+/** Le réglage de jour est au plafond : les deux « + » de jour sont éteints. */
+export function plafondAtteint(dose: TitrationDose): boolean {
+  return dose.quartsJour >= PLAFOND_QUARTS;
+}
 
 export function suivreGeste(suivi: SuiviGestes, dose: TitrationDose): SuiviGestes {
   const geste = gesteEntre(suivi.dose, dose);

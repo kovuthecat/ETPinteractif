@@ -17,7 +17,8 @@ import styles from './TitrationPatch.module.css';
  *
  * Extension pour le patient (P4/S3) : toute additive, valeurs par défaut inchangées — le rendu de la
  * consultation est figé par `TitrationPatch.test.ts`. `labels` couvre tous les textes, `pasDemi`
- * ajoute les boutons d'un demi, `afficherChiffres={false}` retire la légende chiffrée.
+ * ajoute les boutons d'un demi, `afficherChiffres={false}` retire la légende chiffrée, `plafondQuarts`
+ * arrête les hausses du jour (P23/S1).
  */
 
 export const QUARTS_PAR_PATCH = 4;
@@ -111,7 +112,8 @@ export const DEFAULT_TITRATION_DOSE: TitrationDose = {
 
 /**
  * Tous les textes du composant. Les défauts sont ceux de la consultation, à l'identique ; la variante
- * patient les surcharge. Une chaîne vide masque l'élément concerné (`aide`, `message`, légendes).
+ * patient les surcharge. Une chaîne vide masque l'élément concerné (`aide`, `message`,
+ * `cocherEnvie`, légendes).
  */
 export interface TitrationPatchLabels {
   doseJourTitre: string;
@@ -134,6 +136,8 @@ export interface TitrationPatchLabels {
   /** Boutons d'un demi (seulement avec `pasDemi`). */
   plusDemi: string;
   moinsDemi: string;
+  /** Sous les boutons de jour, quand « + » n'est éteint que parce que « l'envie persiste » n'est pas cochée. */
+  cocherEnvie: string;
   /** Étiquettes sous les quarts de jour et de nuit. */
   legendeJour: string;
   legendeNuit: string;
@@ -155,6 +159,7 @@ const DEFAULT_LABELS: TitrationPatchLabels = {
   plusQuartNuit: '+ ¼',
   plusDemi: '+ ½',
   moinsDemi: '− ½',
+  cocherEnvie: '',
   legendeJour: 'Jour',
   legendeNuit: 'Nuit',
 };
@@ -173,6 +178,13 @@ export interface TitrationPatchProps {
   pasDemi?: boolean;
   /** `false` : les quarts se voient, aucun compteur ne se lit (variante patient). Défaut `true`. */
   afficherChiffres?: boolean;
+  /**
+   * Quarts de jour à ne pas dépasser : une hausse qui irait au-delà est sans effet, et son bouton s'éteint.
+   * La nuit est déjà bornée par le jour. Absent : aucune limite.
+   */
+  plafondQuarts?: number;
+  /** La case « signes d'excès » vient d'être cochée ou décochée. */
+  onExcesChange?: (coche: boolean) => void;
   /** Forme choisie pour la prise ponctuelle ajoutée à la fiche (consultation uniquement). */
   onFicheFormeChange?: (forme: FormeId | null) => void;
   /** Clic sur « Imprimer ma méthode » (consultation uniquement : ouverture de la fiche par le parent). */
@@ -188,6 +200,8 @@ export default function TitrationPatch({
   labels,
   pasDemi = false,
   afficherChiffres = true,
+  plafondQuarts = Infinity,
+  onExcesChange,
   onFicheFormeChange,
   onImprimer,
 }: TitrationPatchProps) {
@@ -201,12 +215,16 @@ export default function TitrationPatch({
 
   const quartsNuitAffiche = Math.min(dose.quartsNuit, dose.quartsJour);
 
+  const quartPossible = dose.quartsJour + 1 <= plafondQuarts;
+  const demiPossible = dose.quartsJour + 2 <= plafondQuarts;
+
   function updateDose(next: TitrationDose) {
     if (value === undefined) setInternalDose(next);
     onChange?.(next);
   }
 
   function ajouterQuart() {
+    if (!quartPossible) return;
     updateDose({ ...dose, quartsJour: dose.quartsJour + 1 });
   }
 
@@ -215,6 +233,7 @@ export default function TitrationPatch({
   }
 
   function ajouterDemi() {
+    if (!demiPossible) return;
     updateDose({ ...dose, quartsJour: dose.quartsJour + 2 });
   }
 
@@ -242,6 +261,11 @@ export default function TitrationPatch({
     updateDose({ ...dose, quartsNuit: Math.min(dose.quartsJour, quartsNuitAffiche + 2) });
   }
 
+  function cocherExces(coche: boolean) {
+    setSurdosage(coche);
+    onExcesChange?.(coche);
+  }
+
   function choisirFicheForme(forme: FormeId | null) {
     setFicheForme(forme);
     onFicheFormeChange?.(forme);
@@ -267,7 +291,7 @@ export default function TitrationPatch({
             type="checkbox"
             className={styles.stateInput}
             checked={surdosage}
-            onChange={(e) => setSurdosage(e.target.checked)}
+            onChange={(e) => cocherExces(e.target.checked)}
           />
           <AlertTriangle size={20} aria-hidden="true" />
           <span>{texts.exces}</span>
@@ -333,7 +357,7 @@ export default function TitrationPatch({
                 type="button"
                 className={styles.btn}
                 onClick={ajouterQuart}
-                disabled={!envie || surdosage}
+                disabled={!envie || surdosage || !quartPossible}
               >
                 {texts.plusQuart}
               </button>
@@ -341,7 +365,7 @@ export default function TitrationPatch({
                 type="button"
                 className={styles.btn}
                 onClick={ajouterDemi}
-                disabled={!envie || surdosage}
+                disabled={!envie || surdosage || !demiPossible}
               >
                 {texts.plusDemi}
               </button>
@@ -352,7 +376,7 @@ export default function TitrationPatch({
                 type="button"
                 className={styles.btn}
                 onClick={ajouterQuart}
-                disabled={!envie || surdosage}
+                disabled={!envie || surdosage || !quartPossible}
               >
                 {texts.plusQuart}
               </button>
@@ -365,6 +389,9 @@ export default function TitrationPatch({
                 {texts.moinsQuart}
               </button>
             </div>
+          )}
+          {texts.cocherEnvie && !envie && !surdosage && quartPossible && (
+            <p className={styles.message}>{texts.cocherEnvie}</p>
           )}
           {texts.aide && <p className={styles.titrationAide}>{texts.aide}</p>}
         </div>
