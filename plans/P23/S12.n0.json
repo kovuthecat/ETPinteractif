@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "session": "P23/S12",
+  "portee": "complete",
+  "resultat": "PASS",
+  "empreinte": "94172a3d6ced6f02905ccdd1429e7351516c97c39c43e5f45f18729323a72314",
+  "nonSuivis": [
+    "docs/workflow/incidents/2026-12-23-preuve-n0-fichiers-d-une-autre-session.md"
+  ],
+  "date": "2026-12-23T18:14:11.057Z",
+  "commandes": [
+    {
+      "nom": "build",
+      "cmd": "npm run build",
+      "code": 0,
+      "dureeMs": 16248
+    },
+    {
+      "nom": "test",
+      "cmd": "npx vitest run",
+      "code": 0,
+      "dureeMs": 21243
+    }
+  ]
+}

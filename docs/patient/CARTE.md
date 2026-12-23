@@ -174,7 +174,7 @@ Plan P22 (corrections de l'audit du 2026-12-22 ; décision `docs/decisions/2026-
 - Présentation en trois écrans (bienvenue et vie privée · « Où trouver de l'aide », sans le 3114 · « Où en êtes-vous ? ») ;
   trois bulles vues une fois (`ouverture/bulles.ts`, `Bulle.tsx` : Aujourd'hui, Comprendre, Mon parcours ; clé
   `etp.patient.bulles` : absente, l'ouverture date d'avant et aucune bulle ne s'affiche).
-- Noms : Comprendre montre « Les six formes », « Ajuster au quotidien », « Situations courantes », « Pour comprendre » ;
+- Noms : Comprendre montre « Les cinq formes » (« Les six formes » avant P23), « Ajuster au quotidien », « Situations courantes », « Pour comprendre » ;
   la barre dit « Accueil · Comprendre · Envie · Outils · Parcours » à 13 px (cases de largeurs inégales).
 - Aujourd'hui : une carte « Ensuite » et « Voir le reste » (`espaces/carteDuMoment.ts`, `Aujourdhui.tsx`) ; la question de
   profil n'est plus posée ailleurs. Mon parcours : « Mon objectif », « Mon carnet », « Ce que j'ai fait », puis « À essayer »
@@ -187,6 +187,22 @@ Plan P22 (corrections de l'audit du 2026-12-22 ; décision `docs/decisions/2026-
   curseur sans valeur dans `tests/Question.tsx`. Butée : `substituts/titrationPatient.ts` (rien n'est enregistré).
 - Passe d'ensemble : `src/patient/passeEnsembleP22.test.ts` (un cas par point de la décision, lu dans le rendu). Texte
   validé des six fiches du 2026-12-22 : `docs/patient/fiches-a-relire-2026-12.md`.
+Plan P23 (corrections avant la présentation à la CPTS, 2026-12-23 ; décision `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md` ;
+textes validés `docs/patient/textes-p23.md`, recopiés mot pour mot) :
+- Patch : `substituts/titrationPatient.ts` (`PLAFOND_QUARTS` = un patch de plus, `PHRASE_PLAFOND`, `PHRASE_DESSIN`, `PHRASE_COCHER`),
+  `components/TitrationPatch.tsx` (props facultatives ; sans elles, la consultation ne change pas), `Protocole.tsx`.
+- Vapoteuse : filtrée de la liste dans `substituts/PatientSubstituts.tsx` (`FORMES_DATA` reste partagé) ; « La vapoteuse » ouvre son dossier.
+- « Envie » : `situations/AidesEnvie.tsx` (forme rapide, « Voir le geste », mes plans), `situations/CadreOutil.tsx` (« Fermer » en fin).
+- Quiz : `dossiers/quizFaits.ts` (en mémoire le temps de la séance : « Faire » ou « Refaire »).
+- Jour de l'arrêt : `jourJ/` (`PremierJour.tsx`, `etatJourJ.ts` : clé `etp.patient.jourJ`, `{ jour, gestes }`) ; ordre des cartes
+  dans `espaces/carteDuMoment.ts` ; premiers pas cochés sur l'action réelle (`ouverture/`, « C'est fait »).
+- Cigarette notée et reprise : `carnet/NoterCigarette.tsx` (`AccuseNote`, en haut de l'écran d'arrivée), `lib/carnetSynthese.ts`
+  (« avec de l'alcool », « autre chose », texte libre `momentLibre`), `objectif/Reprise.tsx` (« Où en êtes-vous ? » et « J'ai repris » ;
+  `arretPrecedent` et `silences.reprise` dans `objectif/objectif.ts`).
+- Qui est derrière l'app : `compagnon/aPropos.ts` (`MENTIONS`) ; « Sources » détaillées : `sources/sources.ts`, `PageSources.tsx`.
+- Page des soignants : `public/soignants.html` (A4, servie telle quelle à `/soignants.html`), tenue au texte et à l'adresse par
+  `src/content/pageSoignants.test.ts` ; rien ne la génère.
+- Passe d'ensemble : `src/patient/passeEnsembleP23.test.ts` (un cas par point, lu dans le rendu ; une donnée d'avant P23 s'ouvre sans perte).
 
 ## Détail déplacé depuis PROJECT_MAP.md (purge du 2026-12-20)
 

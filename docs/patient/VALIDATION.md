@@ -4,6 +4,52 @@
 > `VALIDATION.md` à la racine : rien de ce qu'un navigateur constate seul, et un bloc entièrement
 > `[x]` se supprime.
 
+## P23 — corrections avant la présentation à la CPTS (2026-12-23)
+
+Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`. Les textes validés en G1 (`docs/patient/textes-p23.md`) ne sont pas repris. La passe d'ensemble (S12) a joué les quatre parcours au navigateur à 360 × 640, les boutons côte à côte à 320 px, les écrans neufs en sombre : il reste ce qu'un navigateur ne tranche pas.
+
+À juger **au téléphone**, en navigation privée.
+
+### 1. À confirmer (trois points laissés ouverts à la relecture des textes)
+
+- [ ] **Le libellé « Relecture »** (à la place de « Relue par », qui aurait affirmé une relecture qui n'a pas eu lieu) suivi de « Comité de relecture à créer au sein de la CPTS » — « À propos » et bas de la page soignants.
+- [ ] **La phrase du dessin** : « Ce dessin illustre la méthode : il ne limite pas le nombre de patchs qu'un soignant peut prescrire. » — sous le patch à régler et sur la page soignants. La page soignants n'a pas de dessin : « Ce dessin » s'y comprend-il, ou faut-il une autre tournure là ?
+- [ ] **« Contact : Sera renseigné au déploiement »** s'affiche tel quel (« À propos » et page soignants) : le montrer à la CPTS ainsi, ou retirer la ligne tant qu'il n'y a pas de contact ?
+
+### 2. Jugements au téléphone
+
+Patch et « Les limites » :
+- [ ] **Les trois phrases autour du patch** (au plafond : « C'est le maximum à régler seul… », puis « Ce dessin illustre… », puis « En cas de doute, voyez votre soignant. ») : se lisent-elles bien ensemble, ou se répètent-elles ?
+- [ ] **Clinique — « impression de malaise, tête qui tourne »** (signe d'excès, « Observer ») se distingue-t-il assez de « malaise » (appelez le 15, « Les limites ») ?
+- [ ] **Clinique — le geste de la vapoteuse** n'a plus d'écran depuis qu'elle est sortie de la liste des formes (tirer lentement, bouffées longues et espacées ; vapoter dès les premiers signes ; réduire le dosage plus tard ; matériel aux normes UE/AFNOR) : le remettre dans le dossier, ou s'en passer ?
+
+« Qui est derrière l'app » et « Sources » :
+- [ ] **Les quatre mentions suffisent-elles** pour présenter l'app à la CPTS ?
+- [ ] **La page « Sources »** (« À propos » → « Sources ») : lisible repliée, ou trop longue ?
+
+Premier lancement et « Plus tard » :
+- [ ] **« Plus tard » contouré**, au dernier écran de la présentation : pousse-t-il à ne pas répondre ?
+
+Mes motivations :
+- [ ] **La carte vide** (« Passer » partout, sans rien noter) : que vaut « Une seule raison suffit. » pour qui n'en a écrit aucune, et « Repasser par les trois temps » pour qui n'est pas passé ?
+
+« Envie » :
+- [ ] **La phrase sur la forme rapide** en tête de l'exercice, avec « Voir le geste » et les plans : aide-t-elle, ou retarde-t-elle l'exercice ?
+
+Jour de l'arrêt, cigarette notée, reprise :
+- [ ] **« C'est parti. Une journée à la fois, et une envie à la fois. »** sonne-t-il juste ce jour-là ?
+- [ ] **La version courte à la troisième cigarette du jour** (« C'est noté. Vous pouvez encore choisir ce que vous faites de la prochaine envie. ») : le ton reste-t-il juste ?
+- [ ] **« En cours » à la place d'« Atteint »** (Mon parcours, après une cigarette notée) se lit-il comme une perte ? Le message dit « vos repères restent » pendant que les premiers repères changent : les deux se lisent-ils ensemble ?
+- [ ] **La question « Où en êtes-vous ? »** (trois jours de cigarettes sur sept) arrive-t-elle trop tôt, trop tard ?
+- [ ] **Le lien gris « J'ai repris »** sous « Changer d'objectif » : trop visible pour qui tient ?
+
+Page des soignants :
+- [ ] **Imprimer `/soignants.html`** (pas fait : aucune imprimante en session) : une seule feuille A4, lisible, et le QR code reconnu par un téléphone ?
+
+### 3. Ce qui reste dû et n'est pas fait (décision, point 31)
+
+À annoncer en séance comme « à faire », jamais comme fait : avis écrit sur le statut de dispositif médical · second relecteur médical · essai sur un vrai téléphone (iPhone, hors ligne), à faire **avant de remettre la version de test aux collègues** · essai par de vrais patients.
+
 ## P22 — corrections de l'audit (2026-12-22)
 
 Décision : `docs/decisions/2026-12-22-app-patient-corrections-audit.md`. Les textes validés en G1 ce jour-là (points 9 à 16 et les nouveaux noms) ne sont pas repris. Passe d'ensemble de S9 jouée au navigateur à 360 × 640, les écrans à boutons côte à côte aussi à 320 px : il reste ce qu'un navigateur ne tranche pas.
@@ -45,7 +91,6 @@ Chaque phrase est citée mot pour mot, avec son écran.
   - CDS-12 : « Ce n'est pas une note : c'est ce qui ressort de vos réponses. »
   - Horn : « Ce n'est pas une prédiction : ces réponses servent seulement à repérer des situations à explorer. »
   - toutes réponses égales : « Dans vos réponses, rien ne ressort plus que le reste. »
-  - qui ne fume pas chaque jour des cigarettes manufacturées : « Ce questionnaire a été conçu pour les personnes qui fument chaque jour des cigarettes manufacturées. Ce n'est pas votre cas : il ne donne donc pas de résultat. »
 - [ ] **« Questionnaire » remplace « test »** (« Mon profil » et les écrans des questionnaires) : « Questionnaire de Horn » · « Les questionnaires, en entier » · « Passer le questionnaire » · « Repasser le questionnaire » · « Votre profil se construit à partir de vos réponses, au fil des questions. Il est encore vide : vous pouvez aussi passer un questionnaire en entier, plus bas. » · « Le questionnaire n'a pas pu être enregistré. Vérifiez que chaque question a une réponse, puis réessayez. »
 - [ ] **Les sources** (fin de dossier et de fiche, puis « À propos » → « Sources ») : « D'après : » · « Sources » · « Les sources citées à la fin des dossiers et des fiches. »
 - [x] **Les cinq fiches neuves** (G1) : relues et validées par Thibault le 2026-12-22, devenues six (alcool et cannabis séparés). Texte validé : `docs/patient/fiches-a-relire-2026-12.md`. Codées le 2026-12-22.
@@ -56,7 +101,6 @@ Chaque phrase est citée mot pour mot, avec son écran.
 Présentation :
 - [ ] **La bienvenue** porte l'accueil et la vie privée : est-ce trop de texte pour un premier écran ?
 - [ ] **Clinique — le 15 et le 112** : ils étaient dans la même phrase que le 3114, ils sortent avec elle de l'écran « Où trouver de l'aide » (ils restent sur Mon parcours). Voulu, ou garder « En cas de danger immédiat : le 15 ou le 112. » ?
-- [ ] **« Ces numéros restent dans Mon parcours, « À propos ». »** suit désormais un seul numéro (39 89), et les numéros sont sur Mon parcours même, « À propos » étant derrière la roue : à reformuler ?
 
 Aujourd'hui et les bulles :
 - [ ] **Trois bulles, est-ce trop ?**
@@ -84,7 +128,7 @@ Ajuster mon patch (Comprendre → « Ajuster au quotidien » → « Ajuster », 
 - [ ] **Clinique — la portée du compte** : il repart de zéro à chaque ouverture de l'écran, comme décidé (rien n'est enregistré). Quelqu'un qui monte d'un quart tous les trois jours, en rouvrant l'écran à chaque fois, ne verra donc pas le rappel. Acceptable ?
 
 Noms, barre et Mon parcours :
-- [ ] **« Les six formes » et « Ajuster au quotidien »** se comprennent-ils sans le mot « substituts » à côté ? Sous le premier, la ligne d'avant est restée : « Six formes, et comment utiliser chacune. » — elle répète le titre ; y mettre « substituts » réglerait les deux.
+- [ ] **« Les cinq formes » et « Ajuster au quotidien »** se comprennent-ils sans le mot « substituts » à côté ? Sous le premier, la ligne d'avant est restée : « Cinq formes, et comment utiliser chacune. » — elle répète le titre ; y mettre « substituts » réglerait les deux.
 - [ ] **Le compagnon replié se remarque-t-il encore ?** Il reste visible en petit à côté du titre ; ses détails à choisir et son niveau demandent un toucher.
 - [ ] **« Accueil »** dans la barre, alors que les textes et la décision parlent d'« Aujourd'hui » : naturel ?
 
@@ -106,7 +150,7 @@ Noms, barre et Mon parcours :
 - [ ] **Le départ seul vaut pendant toute l'envie** : aussi quand on revient à Respirer par « Autre chose ? », par une phrase ou par « Se détendre » des 4D.
 - [ ] **Une réponse qui dit le contraire n'est jamais citée** (« Plutôt pas d'accord », « Plutôt facile »… au CDS-12 ; « Jamais » partout au Horn) : la liste peut n'avoir qu'une ligne, ou céder la place à la phrase neutre.
 - [ ] **« Mon profil » rappelle le résultat en mots** sous chaque questionnaire déjà passé : utile, ou trop long ?
-- [ ] **Une année par organisme** aux sources : la plus récente des pages datées citées par le texte (Tabac Info Service sort donc en « 2021 », « 2022 » ou « 2026 » selon le dossier, et la page les regroupe).
+- [ ] **Une année par organisme** aux sources : la plus récente des pages datées citées par le texte (Tabac Info Service sort donc en « 2021 », « 2022 » ou « 2026 » selon le dossier).
 - [ ] **La carte du défi s'appelle « À essayer »**, pas « Mon défi » comme sur la maquette : elle contient aussi « Mes premiers pas », et pour « Je n'y suis pas encore » il n'y a pas de défi du tout. Revers : le mot « défi » ne se voit plus sans déplier.
 - [ ] **Les cases de la barre n'ont plus la même largeur** : à 13 px, « Comprendre » (79 px) ne tenait pas dans une case égale (72 px). « Envie » est donc un peu à droite du milieu (13 px à 360 px de large).
 - [ ] **La coche verte et la pierre claire restent** devant les trois rubriques de Mon parcours, sans leurs mots (« Fait », « Prochain pas »), dits au seul lecteur d'écran.
@@ -142,7 +186,7 @@ Choix pris sans toi (aspect, l'option la plus sobre, aux bilans de `plans/P21/S2
 
 **Carrousel des substituts**
 
-- [ ] **Le carrousel aide-t-il à comprendre le geste ?** Une image et une légende par étape, six formes, 15 étapes ; à faire défiler au doigt.
+- [ ] **Le carrousel aide-t-il à comprendre le geste ?** Une image et une légende par étape, cinq formes ; à faire défiler au doigt.
 - [ ] **Les légendes sont-elles justes et lisibles ?** Mot pour mot celles de la décision ; aucune ne contredit `substituts.ts`. Écart pris sans toi : pas de gestion propre des flèches du clavier (le test de la passe d'ensemble P18 l'interdit dans `src/patient/`) ; la piste défile aux flèches par le navigateur.
 
 **Netteté et harmonie**
@@ -222,7 +266,7 @@ Choix pris sans toi (aspect, l'option la plus sobre, aux bilans de `plans/P21/S2
 - [ ] **Le ton du repère** — « Je n'y suis pas encore » / « Prenez le temps qu'il faut. Rien ne presse ici. » / « Changer de réponse › », sur Aujourd'hui et dans Mon parcours (à la place du compte à rebours) : rassurant, ou trop vague ? « Rien ne presse ici » peut-il se lire comme « l'app ne sert à rien tant que je n'ai pas décidé » ?
 - [ ] **La carte des quatorze jours** — « Où en êtes-vous aujourd'hui ? » sous la carte du moment, les quatre réponses, sans « Plus tard » (elle ne revient que dans quatorze jours de toute façon) : discrète comme voulu, ou ressentie comme une relance (revers dit sur la planche 2) ?
 - [ ] **Choix sobres pris sans arrêt** (à confirmer) : après « Je n'y suis pas encore », **aucune phrase de renvoi** vers un professionnel ; **aucune phrase de passage** (« C'est noté. … ») vers ou depuis elle ; **aucun repère à épingler** (« Choisir mes repères » absent) ; dans « Mes motivations », la question du premier temps reste « Pourquoi fumer moins ou arrêter, pour vous ? » (celle de « je prépare » et « je diminue ») — juste pour qui n'a rien décidé ?
-- [ ] **« Plus tard » en lien discret** — sur la carte d'Aujourd'hui et au dernier écran de la présentation : se trouve-t-il encore ?
+- [ ] **« Plus tard » en lien discret** — sur la carte d'Aujourd'hui (à la présentation, P23 l'a contouré) : se trouve-t-il encore ?
 
 ## P17 — Mes motivations et Je dépasse mes craintes (S5 à S8, 2026-12-15)
 

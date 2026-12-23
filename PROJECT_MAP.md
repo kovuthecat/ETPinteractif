@@ -129,6 +129,7 @@ Deux dossiers « compagnon », à ne pas confondre : `src/patient/compagnon/` (c
 fiches et règles, sans dessin) et `src/patient/monCompagnon/` (le compagnon choisi : `catalogue.ts`, `etat.ts`,
 `regles.ts`, `dessins/` dont `generes/`, généré par `scripts/generer-compagnons.mjs`, ne pas éditer).
 P22 : `src/patient/sources/` (« D'après : … » des dossiers et fiches, page « Sources ») ; bulles d'explication dans `src/patient/ouverture/` (`bulles.ts`, `Bulle.tsx`).
+P23 : `src/patient/jourJ/` (« Mon premier jour », clé `etp.patient.jourJ`), `objectif/Reprise.tsx` (« J'ai repris ») ; page A4 des soignants `public/soignants.html`, écrite à la main et servie à `/soignants.html` (texte et adresse tenus par `src/content/pageSoignants.test.ts`).
 Fichiers clés : `patient/index.html`, `src/patient/**` (espaces dans `src/patient/espaces/`),
 `src/patient/lib/donnees.ts` (magasin versionné), `src/patient/lib/storage.ts` et
 `src/patient/situations/usePatientStore.ts` (persistance `localStorage`), `vite/pwaPatient.ts`

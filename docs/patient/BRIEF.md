@@ -28,12 +28,15 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 > Depuis le plan P22 (2026-12-22), la présentation tient en trois écrans, des bulles expliquent le reste, six noms
 > changent, Mon parcours a trois rubriques, « Envie » lance la respiration seule, les questionnaires rendent leur
 > résultat en mots et les dossiers et fiches citent leurs sources : voir « Codé par le plan P22 » plus bas.
+> Depuis le plan P23 (2026-12-23), le patch a un plafond, « Envie » rappelle le traitement, le jour de l'arrêt et la
+> reprise ont leur moment, la vapoteuse est à part et l'app dit qui en répond : voir les puces « Le jour de
+> l'arrêt », « Après une cigarette notée », « J'ai repris » et « Codé par le plan P23 » plus bas.
 
 - Une app installable sur le téléphone (« Ajouter à l'écran d'accueil »), qui s'ouvre sans réseau
   après une première visite. Une nouvelle version s'applique au lancement suivant, jamais en cours d'usage.
 - Quatre espaces : **Aujourd'hui** (la carte du moment, « Noter une cigarette », une seule carte
   « Ensuite » et « Voir le reste » ; « Une question pour mieux vous connaître » n'est posée que là) ·
-  **Comprendre** (« Les six formes », « Ajuster au quotidien », « Situations courantes », « Pour
+  **Comprendre** (« Les cinq formes » puis « La vapoteuse » à part, « Ajuster au quotidien », « Situations courantes », « Pour
   comprendre ») · **Outils** (les situations et leurs outils, « Mes favoris », « Mes motivations »,
   « Je dépasse mes craintes », un bloc « Pour vous ») · **Mon parcours** (trois rubriques : « Mon
   objectif », « Mon carnet », « Ce que j'ai fait » ; puis « À essayer » et « Mon compagnon », repliées ;
@@ -41,10 +44,13 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   Comprendre · Envie · Outils · Parcours ».
 - **La première ouverture** : sur un appareil neuf, une présentation de trois écrans, plein écran (ni
   « Passer », ni barre des espaces ; « Précédent » et « Suivant » en bas, « Précédent » absent du
-  premier) : la bienvenue et la vie privée (« Elle ne fixe pas la dose : elle vous aide à l'ajuster,
-  avec votre soignant. ») ; où trouver de l'aide (les médicaments sur ordonnance, le 39 89 en lien
+  premier) : la bienvenue et la vie privée (« Que vous ayez décidé ou non d'arrêter, cette application
+  réunit des informations et des outils, à votre rythme. », puis « Elle ne fixe pas la dose : elle vous
+  aide à l'ajuster, avec votre soignant. ») ; où trouver de l'aide (les médicaments sur ordonnance, le 39 89 en lien
   d'appel ; le 3114 n'y est plus, il reste sur Mon parcours et après « Très mal ») ; « Où en
-  êtes-vous ? », ses quatre réponses et « Plus tard ». Un objectif ouvre sur place sa question de suite
+  êtes-vous ? », ses quatre réponses et « Plus tard » (bouton contouré). « Plus tard » n'enregistre
+  aucune réponse : la personne voit ce jour-là le même accueil que « Je n'y suis pas encore », et la
+  question revient le lendemain. Un objectif ouvre sur place sa question de suite
   (la date avec « Je ne sais pas encore » à côté de « Valider », ou le chiffre), puis l'app s'ouvre sur
   Aujourd'hui. Elle ne revient pas aux ouvertures suivantes, mais **revient après « Tout effacer »**
   (l'appareil est comme neuf). En bas d'« À propos », « Revoir la présentation » la rouvre en deux
@@ -59,7 +65,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   « j'ai arrêté ». La phrase d'entrée ne dit aucun nombre (« Quelques premiers pas… »). Chacun ouvre
   l'écran qu'il nomme (Mon objectif, un outil, un dossier, une section du protocole, l'un des deux
   modules). Proposés d'office, jamais imposés : rien ne bloque la suite, et les deux modules restent
-  ouverts à tous depuis Outils. « Ranger dans Mon parcours » retire la carte d'Aujourd'hui (« C'est rangé : vos premiers
+  ouverts à tous depuis Outils. Depuis P23, un pas se coche quand la chose est faite (outil terminé ou
+  rempli, d'où qu'on y vienne), jamais sur une simple visite ; les trois pas qui renvoient à une page à
+  lire se cochent par « C'est fait ». « Ne plus afficher ici » retire la carte d'Aujourd'hui (« C'est rangé : vos premiers
   pas restent dans Mon parcours. ») ; les pas restent dans Mon parcours, à la ligne « Mes premiers
   pas », qui les déplie sur place, juste au-dessus du défi. Changer d'objectif propose ceux du nouvel
   objectif ; qui avait déjà un objectif avant ce plan n'a pas de carte. Pour « je prépare », choisir
@@ -75,18 +83,32 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   - **« Noter une cigarette »**, écran à part, ouvert par Aujourd'hui, par la carte et par le carnet :
     « ‹ Retour » (rien n'est noté), la saisie préremplie à maintenant (date et heure, contexte,
     ressenti, et en dernier, facultative, « Une pensée juste avant ? » : 120 caractères au plus, avec sa
-    ligne d'aide), « Ajouter » et « Annuler », la mention de confidentialité. La pensée reste sur la
+    ligne d'aide), « Ajouter » et « Annuler », la mention de confidentialité. Depuis P23, deux moments de
+    plus, « avec de l'alcool » et « autre chose » (un champ libre sous lui). La pensée reste sur la
     cigarette (« Pensée — … » dans le carnet) et **une copie part dans « Mes pensées-pièges »** (l'ajouter ou
     la modifier la copie ; ré-enregistrer sans y toucher ne copie rien, pour qu'une pensée retirée de
     l'outil n'y revienne pas ; supprimer la cigarette n'enlève rien à l'outil). Après « Ajouter », retour
-    d'où l'on vient avec « C'est noté : la cigarette est dans votre carnet. » ; pour qui a arrêté, une
-    cigarette notée un jour après la date d'arrêt, la première de ce jour, dit en plus la phrase
-    validée sur l'écart, avec « Lire « Un écart après l'arrêt » ›». Si l'appareil refuse l'écriture,
+    d'où l'on vient avec « C'est noté : la cigarette est dans votre carnet. » ; pour qui a arrêté, voir
+    « Après une cigarette notée » ci-dessous. Si l'appareil refuse l'écriture,
     l'écran reste, le dit, et la cigarette vit en mémoire le temps de la séance.
   - **« Mon carnet de suivi »**, écran à part : « ‹ Retour », la phrase du carnet, la confidentialité,
     les tendances des sept derniers jours (dès cinq saisies), « Noter une cigarette », l'historique avec
     « Effacer le carnet » (confirmé), « Modifier » sur place sous l'entrée. L'outil « Une semaine
     d'observation » y mène par « Ouvrir mon carnet ».
+- **Le jour de l'arrêt** (P23) : la date venue, « J'arrête aujourd'hui » est la première carte de
+  l'accueil ; la toucher affiche « Mon premier jour » jusqu'au soir : un mot d'encouragement et quatre
+  gestes à cocher (patch posé, gommes ou pastilles sur soi, tabac hors de vue, quelqu'un prévenu). Cocher
+  ne sert qu'à la personne : rien n'est compté.
+- **Après une cigarette notée** (P23), pour qui a arrêté : le message est en haut de l'écran d'arrivée,
+  visible sans défiler, avec « Ouvrir mon plan de secours » ; la première du jour dit la phrase validée
+  sur l'écart, les suivantes une version courte. Pendant 72 h, les repères des trois premiers jours disent
+  « En cours » au lieu de « Atteint » ; compteur de jours, victoires et autres repères ne reculent pas.
+- **« J'ai repris »** (P23) : après des cigarettes notées trois jours différents sur sept, l'accueil demande
+  « Où en êtes-vous ? » (continuer, choisir une nouvelle date, diminuer pour l'instant, pas maintenant) ;
+  « Pas maintenant » et « Je continue » la font revenir sept jours plus tard. La même chose se dit à la
+  main, par le lien « J'ai repris » de Mon parcours, qui demande « Depuis quand ? ». La durée de la
+  tentative précédente est gardée et dite (« Mon arrêt précédent : 12 jours »). Le seuil de trois jours
+  est de bon sens, sans étude : l'app compte des saisies, elle ne conclut rien sur la personne.
 - **Les favoris** : une étoile marque un outil, sur sa carte dans l'écran d'une situation et dans la
   barre de l'outil ouvert (« Ajouter aux favoris » / « Retirer des favoris », mêmes états aux deux
   endroits). Marquer n'est pas essayer : cela ne compte pas comme un outil. Dans Mes outils, « Mes
@@ -109,6 +131,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   de ce réglage. L'ajustement par quart ou demi-patch est contraire aux notices (découpe hors AMM) :
   décision assumée par Thibault, rappelée dans `L2-agir.md` §H. Depuis P22, après trois hausses de suite, une phrase
   propose d'en parler à un soignant (rien n'est enregistré : le compte repart à chaque ouverture de l'écran).
+  Depuis P23, le réglage **s'arrête à un patch de plus** que le point de départ (« C'est le maximum à régler
+  seul… ») ; une phrase dit que le dessin n'est pas une limite à ce qu'un soignant prescrit. Ce plafond est
+  un choix de prudence, sans source : la HAS ne fixe pas de maximum.
 - **Le compagnon** : sur Aujourd'hui, une carte « À lire aujourd'hui » propose au plus trois fiches,
   outils ou dossiers, choisis par des règles (réponses de L1, confiance, heure des cigarettes notées sur
   sept jours) ; elle n'apparaît pas s'il n'y a rien à proposer et ne dit jamais pourquoi. Les treize fiches
@@ -219,8 +244,10 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   et les mots guident seuls. La consultation garde le rendu d'avant, à l'octet près. Les dessins des
   dossiers sont dans `src/patient/dossiers/illustrations/`, ceux des fiches et du protocole dans
   `src/patient/illustrations/`.
-- **À propos** : trois phrases, derrière la roue de Mon parcours. L'app s'y dit d'information et
-  d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone. S'y ouvre la page « Sources » ;
+- **À propos** : derrière la roue de Mon parcours. En tête, depuis P23, « Qui est derrière l'app »
+  (écrite par, relecture, financement, contact) ; puis trois phrases où l'app se dit d'information et
+  d'éducation, sans essai à son appui, et dit que rien ne quitte le téléphone. S'y ouvre la page « Sources »
+  (titre, organisme, date et site de chaque document) ;
   chaque dossier et chaque fiche finit par « D'après : … » (deux fiches sans source établie n'ont pas la ligne).
 - **Se comprendre** : trois questionnaires (dépendance CDS-12, raisons de fumer de Horn, motivation Q-MAT),
   que l'on peut passer **en entier** depuis « Mon profil » ou dont on répond aux questions **une à une**,
@@ -277,7 +304,9 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
   juge la pensée, de chiffre ni de promesse. Gardé sur l'appareil (clé `etp.patient.pensees`), sauvegardé et effacé avec le
   reste de « Mes données ». Décision : `docs/decisions/2026-12-19-app-patient-pensees-pieges.md` ; textes :
   `docs/patient/pensees-pieges.md`.
-- **En pleine envie** (plan P21, 2026-12-20) : l'échelle de l'exercice, facultative et jamais enregistrée, demande « Votre
+- **En pleine envie** (plan P21, 2026-12-20) : depuis P23, en tête de l'exercice, qui part toujours seul,
+  le rappel de la forme rapide avec « Voir le geste » et les plans « SI… ALORS… » de la personne ; en fin
+  d'exercice, « Fermer ». L'échelle de l'exercice, facultative et jamais enregistrée, demande « Votre
   envie de fumer, en ce moment ? (facultatif) » avec « aucune » sous le 0 et « très forte » sous le 10, au début comme à la
   fin de l'envie (« Et maintenant ? »). Sous elle, sur tous les exercices, « Noter une pensée-piège » ouvre une **fenêtre par-dessus
   l'exercice**, qui continue derrière (la respiration, le minuteur, « Regarder » ne s'arrêtent pas ni ne repartent) : un
@@ -310,7 +339,8 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 - **Ce que L1 n'affiche jamais** : un palier ou une catégorie de dépendance ou de motivation, un
   pronostic (« vos chances de réussir »), un « type de fumeur », une dose ou une forme de substitut
   conseillée, une courbe de score dans le temps.
-- **Ce que L2 n'affiche jamais** : une dose en mg, une dose de départ ou cible, un plafond ; un constat
+- **Ce que L2 n'affiche jamais** : une dose en mg, une dose de départ ou cible, un plafond en mg ou en
+  nombre prescrit (le seul plafond est relatif, celui du réglage depuis P23) ; un constat
   sur la personne ou son traitement (« vos envies persistent malgré le patch ») : l'app ne le connaît
   pas et ne le demande pas ; une marque de substitut ; une phrase qui dit pourquoi une fiche est
   proposée. Le compagnon ne lit du carnet que l'heure des cigarettes notées.
@@ -341,6 +371,8 @@ Deux usages, et elle ne suppose **jamais** qu'une consultation a eu lieu :
 
 ## Où elle vit
 
+- **Page pour les soignants** (P23) : `https://etp-interactif.vercel.app/soignants.html`, A4 à imprimer, avec le
+  QR de l'app.
 - **Adresse de test** : `https://etp-interactif.vercel.app/patient/` (sous-chemin du déploiement de la
   consultation). L'adresse remise à de vrais patients se décidera à la diffusion.
 - **Nom** : « En chemin », écrit en italique à empattements (Thibault, 2026-12-14 ; remplace
@@ -797,6 +829,23 @@ rédigées pendant le plan puis validées y sont entrées après lui (`docs/pati
 `src/patient/passeEnsembleP22.test.ts`, et le parcours joué au navigateur in-app à 360 × 640 puis 320 px. **Reste
 ouvert** : les phrases non relues et les jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P22 ») ; les
 défauts relevés (`docs/backlog-revues.md`, plan P22).
+
+**Codé par le plan P23 (2026-12-23).** Décision :
+`docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, prise après une revue par six relecteurs
+**simulés** (cela ne remplace pas de vrais patients) ; textes neufs : `docs/patient/textes-p23.md`. Fait, avant
+la présentation à la CPTS : le plafond du patch et la découpe dite hors notice ; le 3114 partout où il est
+question d'idées suicidaires et « Très mal » reformulé ; méthadone et ropinirole aux médicaments ; « Les cinq
+formes », la vapoteuse à part ; les sources détaillées et « Qui est derrière l'app » ; la forme rapide et les
+plans à l'envie ; le jour de l'arrêt, la cigarette notée, « J'ai repris » ; l'accueil après « Plus tard » ; les
+premiers pas cochés sur l'action réelle ; « avec de l'alcool » et « autre chose » ; une **page A4 pour les
+soignants**. La consultation ne change que sur la phrase du repère « 20 minutes » (« La pression artérielle et
+la fréquence cardiaque baissent. »). Passe d'ensemble : `src/patient/passeEnsembleP23.test.ts`, et quatre
+parcours joués au navigateur in-app à 360 × 640 et 320 px. **Reste ouvert** : trois points à confirmer et les
+jugements au téléphone (`docs/patient/VALIDATION.md`, bloc « P23 ») ; les défauts relevés
+(`docs/backlog-revues.md`, plan P23) ; et, **pas faits** : avis écrit sur le statut de dispositif médical,
+second relecteur médical, essai sur un vrai téléphone, essai par de vrais patients. Reportés après la séance :
+écran « Pour mon rendez-vous », tentatives passées, craintes, repères à 1, 3 et 6 mois, taille du texte,
+résumé des dossiers, annuaire local et pilote.
 
 ## Points ouverts
 
