@@ -115,7 +115,9 @@ const LIGNES: Readonly<Record<string, string>> = {
   'fiche-sommeil': HAS,
   'fiche-apres-cigarette': HAS,
   'fiche-faire-le-point': HAS,
-  'fiche-obtenir-substituts': 'Assurance maladie (ameli), 2025 · Tabac Info Service, 2026',
+  // La C2S s'est ajoutée en P23/S2/T3 (décision du 2026-12-23, point 15).
+  'fiche-obtenir-substituts':
+    'Assurance maladie (ameli), 2025 · Tabac Info Service, 2026 · Complémentaire santé solidaire, 2026',
   'fiche-duree-substituts': `${HAS} · Tabac Info Service, 2026 · SFT, 2023`,
   'fiche-gestes-formes-orales': 'Notices des médicaments (ANSM), 2025',
   'fiche-grossesse': `${HAS} · HCSP, 2021 · Assurance maladie (ameli), 2025 · Tabac Info Service, 2026`,

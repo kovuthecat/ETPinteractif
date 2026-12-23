@@ -13,7 +13,9 @@ import sourceApp from '../PatientApp.tsx?raw';
 import { CLE_POINT_DU_JOUR } from '../pointDuJour/etatPointDuJour';
 import { CLE_REPONSES } from '../tests/reponses';
 import { ETIQUETTE_DOSSIER, ouvrirProposition } from './Compagnon';
+import Fiche from './Fiche';
 import { FICHES } from './fiches';
+import decisionP23 from '../../../docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md?raw';
 import { FICHE_ECART } from './regles';
 
 /**
@@ -190,5 +192,23 @@ describe("compagnon sur l'accueil : un dossier à la place réservée", () => {
   it("PatientApp câble le rappel sur l'ouverture d'un dossier, et l'accueil le passe à la carte", () => {
     expect(sourceApp).toMatch(/<Aujourdhui[\s\S]*?onOuvrirDossier=\{\(id\) => empiler\(ouvrirDossier\(nav, id\)\)\}[\s\S]*?\/>/);
     expect(sourceAccueil).toMatch(/<Compagnon[\s\S]*?onOuvrirDossier=\{onOuvrirDossier\}[\s\S]*?\/>/);
+  });
+});
+
+describe("« Obtenir des substituts » et la complémentaire santé solidaire (P23/S2)", () => {
+  const PHRASE =
+    "Avec la complémentaire santé solidaire et une ordonnance, les substituts remboursables sont pris en charge sans rien avancer.";
+  const html = () =>
+    renderToStaticMarkup(
+      createElement(Fiche, { ficheId: "fiche-obtenir-substituts", onBack: rien, onOuvrirOutil: rien, onOuvrirSection: rien }),
+    ).replace(/&#x27;/g, "'");
+
+  it("dit la phrase de la décision, mot pour mot, juste après celle sur le remboursement", () => {
+    expect(decisionP23.replace(/\s+/g, " ")).toContain(`« ${PHRASE} »`);
+    expect(html()).toContain(`la plupart d'entre eux. ${PHRASE} `);
+  });
+
+  it("cite la complémentaire santé solidaire en pied de fiche", () => {
+    expect(html()).toMatch(/D’après : [^<]*Complémentaire santé solidaire, 2026/);
   });
 });

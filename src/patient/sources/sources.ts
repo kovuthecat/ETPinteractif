@@ -159,6 +159,13 @@ export const DOCUMENTS = {
   'inca-risque': inca('Le tabac, premier facteur de risque évitable de cancers', 'mis à jour le 22 octobre 2025', 2025),
   'inca-arreter': inca('Arrêter de fumer', 'mis à jour le 30 mars 2023', 2023),
 
+  // `docs/patient/fiches-a-relire-2026-12.md`, fiche 1, phrase 3 (décision du 2026-12-23, point 15).
+  'c2s-garanties': editeur('Complémentaire santé solidaire', 'complementaire-sante-solidaire.gouv.fr')(
+    'Tableau de garanties C2S',
+    'janvier 2026',
+    2026,
+  ),
+
   // D, D5.
   hcsp: editeur('HCSP', 'hcsp.fr')('Avis relatif aux bénéfices-risques de la cigarette électronique', '26 novembre 2021', 2021),
   // Q1, référence 5.
@@ -250,7 +257,8 @@ export const SOURCES: Readonly<Record<string, readonly Cle[]>> = {
   'fiche-faire-le-point': ['has-recommandation'],
   // Les six suivantes : `docs/patient/fiches-a-relire-2026-12.md`, sources entre crochets et décisions G1.
   // Prescripteurs et remboursement : page ameli D6. Achat sans ordonnance : Tabac Info Service.
-  'fiche-obtenir-substituts': ['ameli-prise-en-charge', 'tis-sans-ordonnance'],
+  // Complémentaire santé solidaire : son tableau de garanties.
+  'fiche-obtenir-substituts': ['ameli-prise-en-charge', 'tis-sans-ordonnance', 'c2s-garanties'],
   // HAS p. 23 et 37 ; D17 et D13 (Tabac Info Service) ; D18 (SFT).
   'fiche-duree-substituts': ['has-recommandation', 'tis-traitement-adapte', 'tis-dosage-patch', 'sft'],
   // Notices de la pastille et du spray (base publique des médicaments, mises à jour de 2025).

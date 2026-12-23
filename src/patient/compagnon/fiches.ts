@@ -121,13 +121,14 @@ export const FICHES: readonly Fiche[] = [
     illustration: 'confiance',
   },
   // Les six fiches du 2026-12-22 : textes validés par Thibault (G1), repris mot pour mot de
-  // `docs/patient/fiches-a-relire-2026-12.md`, « Texte validé, à coder ». Sans image à ce jour. Les
-  // numéros d'appel portent des espaces insécables (`\u00a0`) : ils ne se coupent pas en fin de ligne.
+  // `docs/patient/fiches-a-relire-2026-12.md`, « Texte validé, à coder » (la 3ᵉ phrase de « Obtenir des
+  // substituts » vient de la décision du 2026-12-23, point 15). Sans image à ce jour. Les numéros
+  // d'appel portent des espaces insécables (`\u00a0`) : ils ne se coupent pas en fin de ligne.
   {
     id: 'fiche-obtenir-substituts',
     titre: 'Obtenir des substituts',
     corps:
-      "Un médecin, une sage-femme, un infirmier, un chirurgien-dentiste ou un masseur-kinésithérapeute peut prescrire des substituts nicotiniques. Avec cette ordonnance, l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement. Pour une question, Tabac Info Service répond au 39\u00a089.",
+      "Un médecin, une sage-femme, un infirmier, un chirurgien-dentiste ou un masseur-kinésithérapeute peut prescrire des substituts nicotiniques. Avec cette ordonnance, l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux. Avec la complémentaire santé solidaire et une ordonnance, les substituts remboursables sont pris en charge sans rien avancer. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement. Pour une question, Tabac Info Service répond au 39\u00a089.",
     renvois: [
       { type: 'outil', id: 'outil-substituts' },
       { type: 'section', id: 'limites' },

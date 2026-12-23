@@ -313,9 +313,15 @@ risque en OFF §2 (formulation plus prudente que la source). Ajout proposé :
 **« Obtenir des substituts »**
 1. Un médecin, une sage-femme, un infirmier, un chirurgien-dentiste ou un masseur-kinésithérapeute peut prescrire des substituts nicotiniques.
 2. Avec cette ordonnance, l'Assurance maladie rembourse une partie du prix de la plupart d'entre eux.
-3. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre.
-4. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement.
-5. Pour une question, Tabac Info Service répond au 39 89.
+3. Avec la complémentaire santé solidaire et une ordonnance, les substituts remboursables sont pris en charge sans rien avancer.
+4. Certains produits, dont certains sprays, ne sont pas remboursés, et leur prix varie d'une pharmacie à l'autre.
+5. Les substituts s'achètent aussi en pharmacie sans ordonnance, mais sans remboursement.
+6. Pour une question, Tabac Info Service répond au 39 89.
+
+Phrase 3 ajoutée le 2026-12-23 (décision `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`,
+point 15, validée mot pour mot). Source : « Tableau de garanties C2S », janvier 2026, ligne « Sevrage
+tabagique », reste à payer 0 € (complementaire-sante-solidaire.gouv.fr). La réserve ci-dessus sur la
+Complémentaire santé solidaire (« non confirmée sur une page officielle ») est levée.
 
 **« Combien de temps garder les substituts »**
 1. Les substituts se gardent en général plusieurs mois, au moins trois.
