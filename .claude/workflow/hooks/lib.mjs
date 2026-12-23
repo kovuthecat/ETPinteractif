@@ -38,6 +38,7 @@ export function gitBrut(cwd, ...args) {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       windowsHide: true,
+      maxBuffer: 256 * 1024 * 1024, // défaut Node : 1 Mo, et `ENOBUFS` rend `null` (constat 2026-12-20)
     });
   } catch {
     return null;

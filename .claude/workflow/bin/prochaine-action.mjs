@@ -243,8 +243,13 @@ function gitBrut(...a) {
       stdio: ['ignore', 'pipe', 'ignore'],
       windowsHide: true,
       timeout: 8000,
+      // Sans `maxBuffer`, Node coupe à 1 Mo : le journal complet d'un projet qui a quelques dizaines de plans le
+      // dépasse (constat 2026-12-20, EBM-MSPv2 : `ENOBUFS` avalé, repères `Plan:` perdus, session faite relancée).
+      maxBuffer: 256 * 1024 * 1024,
     });
-  } catch {
+  } catch (e) {
+    // Jamais bloquant, mais jamais muet sur ce cas : un `null` ici fait relancer une session déjà faite.
+    if (e?.code === 'ENOBUFS') process.stderr.write(`prochaine-action : git ${a[0]} a dépassé le tampon de lecture — état possiblement faux\n`);
     return null;
   }
 }
