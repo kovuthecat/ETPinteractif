@@ -10,7 +10,7 @@
  * mémoire est oubliée, le disque fait foi.
  */
 import { phraseApresEcartDue } from '../compagnon/regles';
-import { estMoment, penseeACopier, type CarnetEntry } from '../lib/carnetSynthese';
+import { estMoment, penseeACopier, texteMomentLibre, type CarnetEntry } from '../lib/carnetSynthese';
 import { noterPensee } from '../pensees/pensees';
 import { lireBrut, readJSON, surChangementDonnees, writeJSON } from '../lib/storage';
 import type { EtatObjectif } from '../objectif/objectif';
@@ -56,15 +56,17 @@ export function ecrireEntrees(entrees: CarnetEntry[]): { ok: boolean } {
 
 /**
  * Ce qu'une saisie donne une fois rangée : date telle quelle, contexte et ressenti sans espaces autour,
- * le moment seulement s'il est connu (P18/S5) et la pensée seulement si elle n'est pas vide (P21/S3) —
- * sans moment ni pensée, l'entrée garde la forme d'avant.
+ * le moment seulement s'il est connu (P18/S5), son texte libre seulement sous « autre chose » (P23/S6) et
+ * la pensée seulement si elle n'est pas vide (P21/S3) — sans moment ni pensée, l'entrée garde la forme d'avant.
  */
 function ranger(saisie: SaisieCigarette): Omit<CarnetEntry, 'id'> {
+  const momentLibre = texteMomentLibre(saisie.moment, saisie.momentLibre);
   return {
     dateHeure: saisie.dateHeure,
     contexte: saisie.contexte.trim(),
     ressenti: saisie.ressenti.trim(),
     ...(estMoment(saisie.moment) ? { moment: saisie.moment } : {}),
+    ...(momentLibre !== undefined ? { momentLibre } : {}),
     ...(saisie.pensee.trim() !== '' ? { pensee: saisie.pensee.trim() } : {}),
   };
 }
@@ -119,6 +121,7 @@ export function saisieDepuisEntree(entree: CarnetEntry): SaisieCigarette {
     contexte: entree.contexte,
     ressenti: entree.ressenti,
     moment: entree.moment,
+    momentLibre: entree.momentLibre,
     pensee: entree.pensee ?? '',
   };
 }

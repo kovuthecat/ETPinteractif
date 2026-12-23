@@ -95,7 +95,7 @@
   width: 100%;
 }
 
-/* « C'était plutôt… » (P18/S5, planche 5) : sept pastilles facultatives, qui passent à la ligne. */
+/* « C'était plutôt… » (P18/S5, planche 5 ; P23/S6) : des pastilles facultatives, qui passent à la ligne. */
 .facultatif {
   text-transform: none;
   font-weight: 500;
@@ -137,6 +137,11 @@
 .moment:focus-visible {
   outline: 3px solid var(--color-nav);
   outline-offset: 2px;
+}
+
+/* Le champ sous « autre chose » (P23/S6), un peu détaché des pastilles. */
+.momentLibre {
+  margin-top: var(--space-sm);
 }
 
 /* Le moment le plus fréquent de la semaine, et l'outil qui va avec (P18/S5). */
@@ -393,6 +398,7 @@
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 .entryLabel {

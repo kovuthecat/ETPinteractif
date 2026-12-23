@@ -6,6 +6,7 @@ import {
   libelleMoment,
   momentFrequent,
   syntheseCarnet,
+  texteMomentLibre,
   TRANCHE_ORDER,
   TRANCHE_LABELS,
   type CarnetEntry,
@@ -278,8 +279,11 @@ export function EntreeCarnet({
   premierChampRef,
 }: EntreeCarnetProps) {
   const date = formatDateHeure(entree.dateHeure);
-  // Un identifiant de moment inconnu (sauvegarde retouchée) ne s'affiche pas.
-  const libelleMomentEntree = entree.moment === undefined ? undefined : libelleMoment(entree.moment);
+  // Les mots de la personne remplacent « autre chose » (P23/S6). Un identifiant de moment inconnu
+  // (sauvegarde retouchée) ne s'affiche pas.
+  const libelleMomentEntree =
+    texteMomentLibre(entree.moment, entree.momentLibre) ??
+    (entree.moment === undefined ? undefined : libelleMoment(entree.moment));
   return (
     <li className={styles.entryBloc}>
       <div className={`${styles.entry} card`}>

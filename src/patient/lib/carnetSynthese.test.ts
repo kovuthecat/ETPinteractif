@@ -4,6 +4,7 @@ import {
   entreesSur7Jours,
   momentFrequent,
   penseeACopier,
+  texteMomentLibre,
   VOLUME_MIN_SYNTHESE,
   type CarnetEntry,
 } from './carnetSynthese';
@@ -143,6 +144,32 @@ describe('momentFrequent — le moment le plus fréquent de la semaine (P18/S5)'
   it('un moment l\'emporte sur un autre d\'une entrée', () => {
     const entrees = [avec('1', '2026-08-05T08:00', 'ennui'), avec('2', '2026-08-05T09:00', 'ennui'), avec('3', '2026-08-05T10:00', 'stress')];
     expect(momentFrequent(entrees, MAINTENANT)).toMatchObject({ id: 'ennui', count: 2 });
+  });
+
+  it('« autre chose » ne concourt pas : trois fois « autre » et deux fois le stress → le stress (P23/S6)', () => {
+    const entrees = [
+      avec('1', '2026-08-05T08:00', 'autre'),
+      avec('2', '2026-08-05T09:00', 'autre'),
+      avec('3', '2026-08-05T10:00', 'autre'),
+      avec('4', '2026-08-05T11:00', 'stress'),
+      avec('5', '2026-08-05T12:00', 'stress'),
+    ];
+    expect(momentFrequent(entrees, MAINTENANT)).toEqual({ id: 'stress', libelle: 'le stress', count: 2 });
+    // Ni au total : une seule entrée qui dit quelque chose ne suffit pas.
+    expect(momentFrequent(entrees.slice(0, 4), MAINTENANT)).toBeNull();
+  });
+
+  it("l'alcool concourt comme les autres (P23/S6)", () => {
+    const entrees = [avec('1', '2026-08-05T08:00', 'alcool'), avec('2', '2026-08-05T09:00', 'alcool'), avec('3', '2026-08-05T10:00', 'stress')];
+    expect(momentFrequent(entrees, MAINTENANT)).toEqual({ id: 'alcool', libelle: "avec de l'alcool", count: 2 });
+  });
+});
+
+describe('texteMomentLibre (P23/S6)', () => {
+  it('sous « autre chose » seulement, rogné ; vide ou non textuel : rien', () => {
+    expect(texteMomentLibre('autre', '  les courses ')).toBe('les courses');
+    for (const moment of ['stress', 'alcool', undefined]) expect(texteMomentLibre(moment, 'les courses')).toBeUndefined();
+    for (const texte of ['', '   ', 42, null, undefined]) expect(texteMomentLibre('autre', texte)).toBeUndefined();
   });
 });
 

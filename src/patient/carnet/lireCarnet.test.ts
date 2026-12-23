@@ -131,6 +131,30 @@ describe('lireCarnet — le moment (P18/S5)', () => {
   });
 });
 
+describe('lireCarnet — « autre chose » et son texte (P23/S6)', () => {
+  const BASE = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: '', ressenti: '' };
+
+  it('les deux moments neufs sont lus, avec le texte libre', () => {
+    const ecrit = [{ ...BASE, moment: 'alcool' }, { ...BASE, id: 'b', moment: 'autre', momentLibre: 'les courses' }];
+    fake.setItem(CLE_CARNET, JSON.stringify(ecrit));
+    expect(lireCarnet()).toEqual(ecrit);
+  });
+
+  it("un texte sous un autre moment, vide ou mal typé est ignoré, l'entrée reste", () => {
+    for (const cas of [
+      { moment: 'stress', momentLibre: 'les courses' },
+      { momentLibre: 'les courses' },
+      { moment: 'autre', momentLibre: '   ' },
+      { moment: 'autre', momentLibre: 42 },
+    ]) {
+      fake.setItem(CLE_CARNET, JSON.stringify([{ ...BASE, ...cas }]));
+      const lu = lireCarnet();
+      expect(lu, JSON.stringify(cas)).toHaveLength(1);
+      expect('momentLibre' in lu[0], JSON.stringify(cas)).toBe(false);
+    }
+  });
+});
+
 describe('lireCarnet — la pensée (P21/S3)', () => {
   it("une entrée d'avant (sans pensée) est relue telle quelle, sans champ en plus", () => {
     const ancienne = { id: 'a', dateHeure: '2026-12-13T08:00', contexte: 'Café', ressenti: 'Envie' };

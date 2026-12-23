@@ -331,6 +331,7 @@ describe('SI…ALORS dans l\'app (P18/S6, planche 9)', () => {
     const t = texteDe(html);
     for (const moment of MOMENTS_APP) expect(t).toContain(moment);
     expect(MOMENTS_APP.length).toBeGreaterThanOrEqual(5);
+    expect(t).toContain("je bois de l'alcool"); // P23/S6
     expect(t).not.toContain('Envie irrépressible');
     expect(html).not.toContain('aria-checked="true"');
     expect(html).toContain('aria-label="Choisir un moment"');

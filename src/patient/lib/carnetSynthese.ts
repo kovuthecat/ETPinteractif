@@ -18,11 +18,16 @@ export interface CarnetEntry {
   contexte: string;
   ressenti: string;
   /**
-   * Le moment touché sur « C'était plutôt… » (P18/S5, planche 5) : l'identifiant d'une des sept phrases
-   * de « Qu'est-ce qui se passe ? » (`MOMENTS`). Facultatif : une entrée plus ancienne n'en a pas, un
-   * identifiant inconnu est écarté à la lecture (`lireCarnet`).
+   * Le moment touché sur « C'était plutôt… » (P18/S5, planche 5) : un identifiant de `MOMENTS_CARNET`.
+   * Facultatif : une entrée plus ancienne n'en a pas, un identifiant inconnu est écarté à la lecture
+   * (`lireCarnet`).
    */
   moment?: string;
+  /**
+   * Ce que la personne écrit sous « autre chose » (P23/S6). Facultatif : présent seulement si le moment est
+   * `autre` et le texte non vide (`texteMomentLibre`).
+   */
+  momentLibre?: string;
   /**
    * La pensée juste avant la cigarette (P21/S3) : facultative, absente si vide. Gardée sur la cigarette
    * pour la relire avec le soignant ; une copie part dans « Mes pensées-pièges » (`penseeACopier`), les
@@ -60,14 +65,34 @@ export const MOMENTS: readonly { id: string; libelle: string }[] = [
   { id: 'sommeil', libelle: 'fatigue, faim' },
 ];
 
+/** « Autre chose » : le seul moment qui s'accompagne d'un texte libre (P23/S6). */
+export const MOMENT_AUTRE = 'autre';
+
+/**
+ * Les pastilles d'une cigarette : les sept moments, puis l'alcool et « autre chose » (P23/S6,
+ * `docs/patient/textes-p23.md`, point 11). `MOMENTS` reste à sept, liée aux sept phrases.
+ */
+export const MOMENTS_CARNET: readonly { id: string; libelle: string }[] = [
+  ...MOMENTS,
+  { id: 'alcool', libelle: "avec de l'alcool" },
+  { id: MOMENT_AUTRE, libelle: 'autre chose' },
+];
+
 /** Un identifiant de moment connu ? */
 export function estMoment(x: unknown): x is string {
-  return typeof x === 'string' && MOMENTS.some((m) => m.id === x);
+  return typeof x === 'string' && MOMENTS_CARNET.some((m) => m.id === x);
 }
 
 /** Le libellé de la pastille d'un moment, ou `undefined` si l'identifiant est inconnu. */
 export function libelleMoment(id: string): string | undefined {
-  return MOMENTS.find((m) => m.id === id)?.libelle;
+  return MOMENTS_CARNET.find((m) => m.id === id)?.libelle;
+}
+
+/** Le texte libre d'« autre chose », rogné ; `undefined` sous un autre moment, vide ou non textuel. */
+export function texteMomentLibre(moment: unknown, texte: unknown): string | undefined {
+  if (moment !== MOMENT_AUTRE || typeof texte !== 'string') return undefined;
+  const rogne = texte.trim();
+  return rogne === '' ? undefined : rogne;
 }
 
 export type TrancheHoraire = 'matin' | 'midi' | 'apres-midi' | 'soir';
@@ -129,7 +154,7 @@ export function entreesSur7Jours(entries: CarnetEntry[], maintenant: Date): Carn
 export const ENTREES_AVEC_MOMENT_MIN = 2;
 
 export interface MomentFrequent {
-  /** Identifiant du moment (`MOMENTS`). */
+  /** Identifiant du moment (`MOMENTS_CARNET`). */
   id: string;
   libelle: string;
   /** Nombre d'entrées des 7 derniers jours qui portent ce moment. */
@@ -140,18 +165,19 @@ export interface MomentFrequent {
  * Le moment le plus fréquent des 7 derniers jours (P18/S5), à partir de `ENTREES_AVEC_MOMENT_MIN`
  * entrées qui en portent un — indépendant du volume minimal de `syntheseCarnet` : deux entrées
  * suffisent à le dire. `null` s'il y en a moins, ou si deux moments sont à égalité en tête (rien ne se
- * détache : le carnet ne tranche pas). Les entrées sans moment, ou au moment inconnu, ne comptent pas.
+ * détache : le carnet ne tranche pas). Les entrées sans moment, au moment inconnu ou « autre chose »
+ * (il ne dit rien, P23/S6) ne comptent ni au total ni au classement.
  */
 export function momentFrequent(entries: CarnetEntry[], maintenant: Date = new Date()): MomentFrequent | null {
   const comptes = new Map<string, number>();
   let avecMoment = 0;
   for (const entry of entreesSur7Jours(entries, maintenant)) {
-    if (!estMoment(entry.moment)) continue;
+    if (!estMoment(entry.moment) || entry.moment === MOMENT_AUTRE) continue;
     avecMoment += 1;
     comptes.set(entry.moment, (comptes.get(entry.moment) ?? 0) + 1);
   }
   if (avecMoment < ENTREES_AVEC_MOMENT_MIN) return null;
-  const classes = MOMENTS.map((m) => ({ id: m.id, libelle: m.libelle, count: comptes.get(m.id) ?? 0 }))
+  const classes = MOMENTS_CARNET.map((m) => ({ id: m.id, libelle: m.libelle, count: comptes.get(m.id) ?? 0 }))
     .filter((m) => m.count > 0)
     .sort((a, b) => b.count - a.count);
   if (classes.length === 0) return null;

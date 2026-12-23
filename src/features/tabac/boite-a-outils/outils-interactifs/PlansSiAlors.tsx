@@ -44,6 +44,8 @@ export const MOMENTS_APP: string[] = [
   'je suis en voiture',
   "je suis avec d'autres",
   'je stresse',
+  // P23/S6 (`docs/patient/textes-p23.md`, point 12).
+  "je bois de l'alcool",
 ];
 
 /** Ce qui manque au « SI » dans l'app : un moment, plus une situation (P18/S6). */

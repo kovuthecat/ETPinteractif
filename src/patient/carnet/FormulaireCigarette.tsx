@@ -1,6 +1,6 @@
 import { useId, type FormEvent, type Ref } from 'react';
 import { Plus, ShieldCheck, X } from 'lucide-react';
-import { estMoment, MOMENTS } from '../lib/carnetSynthese';
+import { estMoment, MOMENT_AUTRE, MOMENTS_CARNET } from '../lib/carnetSynthese';
 import { MAX_PENSEE_LIBRE } from '../pensees/pensees';
 import { AIDE_PENSEE_CARNET, EXEMPLE_PENSEE_CARNET, TITRE_PENSEE_CARNET } from '../pensees/textes';
 import styles from './PatientCarnet.module.css';
@@ -22,8 +22,13 @@ export interface SaisieCigarette {
   dateHeure: string;
   contexte: string;
   ressenti: string;
-  /** Le moment touché (identifiant de `MOMENTS`), ou absent : facultatif (P18/S5). */
+  /** Le moment touché (identifiant de `MOMENTS_CARNET`), ou absent : facultatif (P18/S5). */
   moment?: string;
+  /**
+   * Le texte écrit sous « autre chose » (P23/S6). Il reste dans la saisie si l'on change de pastille, mais
+   * n'est rangé que sous « autre chose » (`texteMomentLibre`).
+   */
+  momentLibre?: string;
   /**
    * La pensée juste avant (P21/S3), vide si rien. **Obligatoire** à dessein : chaque endroit qui construit
    * une saisie (`saisieVide`, la modification d'une entrée) doit la fournir, sinon changer l'heure d'une
@@ -35,6 +40,8 @@ export interface SaisieCigarette {
 // Mots de la planche 5 : le titre du groupe de pastilles (le « (facultatif) » est écrit à côté).
 export const TITRE_MOMENTS = "C'était plutôt…";
 export const FACULTATIF = 'facultatif';
+/** Le champ sous « autre chose » (P23/S6, `docs/patient/textes-p23.md`, point 11). */
+export const LIBELLE_MOMENT_LIBRE = 'Avec vos mots, si vous voulez';
 
 /** `datetime-local` attend `YYYY-MM-DDTHH:mm` en heure locale (jamais UTC). */
 export function maintenantLocal(): string {
@@ -110,14 +117,14 @@ export default function FormulaireCigarette({
           required
         />
       </label>
-      {/* Sept moments à toucher (P18/S5, planche 5), un par phrase de « Qu'est-ce qui se passe ? » :
-          facultatifs, un seul à la fois, le toucher de nouveau le décoche. */}
+      {/* Les moments à toucher (P18/S5, planche 5 ; P23/S6) : les sept phrases de « Qu'est-ce qui se passe ? »,
+          puis l'alcool et « autre chose » — facultatifs, un seul à la fois, le toucher de nouveau le décoche. */}
       <div className={styles.field} role="group" aria-labelledby={idMoments}>
         <span id={idMoments} className={styles.fieldLabel}>
           {TITRE_MOMENTS} <span className={styles.facultatif}>({FACULTATIF})</span>
         </span>
         <div className={styles.moments}>
-          {MOMENTS.map((m) => {
+          {MOMENTS_CARNET.map((m) => {
             const choisi = valeur.moment === m.id;
             return (
               <button
@@ -132,6 +139,17 @@ export default function FormulaireCigarette({
             );
           })}
         </div>
+        {valeur.moment === MOMENT_AUTRE && (
+          <label className={`${styles.field} ${styles.momentLibre}`}>
+            <span className={styles.fieldLabel}>{LIBELLE_MOMENT_LIBRE}</span>
+            <input
+              type="text"
+              className={styles.input}
+              value={valeur.momentLibre ?? ''}
+              onChange={(e) => onChange({ ...valeur, momentLibre: e.target.value })}
+            />
+          </label>
+        )}
       </div>
       <label className={styles.field}>
         <span className={styles.fieldLabel}>Contexte</span>

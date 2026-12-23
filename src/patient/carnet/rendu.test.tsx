@@ -15,6 +15,7 @@ import { ECART_ACCUSE, ECART_SUITE } from '../compagnon/regles';
 import MonParcours, { CARNET_VIDE_7_JOURS } from '../espaces/MonParcours';
 import type { CarnetEntry } from '../lib/carnetSynthese';
 import { MOMENTS } from '../lib/carnetSynthese';
+import { exporterDonnees, importerDonnees } from '../lib/donnees';
 import { notifierChangementDonnees } from '../lib/storage';
 import { CLE_OBJECTIF, OBJECTIF_VIDE, type EtatObjectif } from '../objectif/objectif';
 import { rangerPourSituations } from '../outils/tempsOutils';
@@ -23,7 +24,7 @@ import { lirePensees, MAX_PENSEE_LIBRE } from '../pensees/pensees';
 import { PREFIXE_PENSEE_CARNET } from '../pensees/textes';
 import { PHRASES } from '../situations/phrases';
 import { ecrireEntrees, lireEntrees, modifierCigarette, modifierEtCopier, noterCigarette, saisieDepuisEntree } from './entreesCarnet';
-import { CLE_CARNET } from './lireCarnet';
+import { CLE_CARNET, lireCarnet } from './lireCarnet';
 import NoterCigarette, { ACCUSE_NOTE, AccuseNote } from './NoterCigarette';
 import { outilDuMoment } from './outilDuMoment';
 import PatientCarnet, { EntreeCarnet, OUTIL_QUI_VA_AVEC } from './PatientCarnet';
@@ -414,14 +415,16 @@ function pastilles(html: string): Array<{ libelle: string; touchee: boolean }> {
 }
 
 const SEPT_LIBELLES = ['le manque', "un moment d'habitude", 'le stress', "l'ennui", "avec d'autres", 'un plaisir', 'fatigue, faim'];
+/** Les pastilles d'une cigarette : les sept, puis les deux de P23/S6. */
+const NEUF_LIBELLES = [...SEPT_LIBELLES, "avec de l'alcool", 'autre chose'];
 
-describe('« Noter une cigarette » : sept moments à toucher, le texte libre en plus (P18/S5, planche 5)', () => {
-  it('sept pastilles facultatives « C\'était plutôt… », aucune touchée à l\'ouverture, et le texte libre toujours là', () => {
+describe('« Noter une cigarette » : les moments à toucher, le texte libre en plus (P18/S5, planche 5 ; P23/S6)', () => {
+  it('neuf pastilles facultatives « C\'était plutôt… », aucune touchée à l\'ouverture, et le texte libre toujours là', () => {
     aujourdhui();
     simulerStockage([]);
     const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} />);
     const t = texte(html);
-    expect(pastilles(html).map((p) => p.libelle)).toEqual(SEPT_LIBELLES);
+    expect(pastilles(html).map((p) => p.libelle)).toEqual(NEUF_LIBELLES);
     expect(pastilles(html).every((p) => !p.touchee)).toBe(true);
     expect(t).toContain("C'était plutôt… (facultatif)");
     // Le texte libre : « Contexte » et « Ressenti », après les pastilles, avant « Ajouter ».
@@ -570,6 +573,98 @@ describe('Mon carnet : le moment le plus fréquent de la semaine, et l\'outil qu
       </ul>,
     );
     expect(pastilles(html).filter((p) => p.touchee).map((p) => p.libelle)).toEqual(["l'ennui"]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// « Avec de l'alcool » et « autre chose » avec ses mots (P23/S6, `docs/patient/textes-p23.md`, point 11)
+// ---------------------------------------------------------------------------------------
+
+describe('« Noter une cigarette » : avec de l\'alcool, ou autre chose (P23/S6)', () => {
+  const MOTS = 'en sortant des courses';
+  const SAISIE = { dateHeure: '2026-12-13T10:30', contexte: '', ressenti: '', pensee: '' };
+  const AUTRE = { ...SAISIE, moment: 'autre', momentLibre: `  ${MOTS} ` };
+
+  const carnet = () => texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} />));
+
+  it('le champ « Avec vos mots, si vous voulez » ne vient que sous « autre chose » touché', () => {
+    aujourdhui();
+    simulerStockage([]);
+    const autre = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} moment="autre" />);
+    expect(texte(autre)).toContain('Avec vos mots, si vous voulez');
+    expect(autre.match(/type="text"/g)).toHaveLength(4);
+    for (const moment of [undefined, 'alcool', 'stress']) {
+      const html = renderToStaticMarkup(<NoterCigarette onBack={rien} onNotee={rien} moment={moment} />);
+      expect(texte(html), String(moment)).not.toContain('Avec vos mots');
+    }
+  });
+
+  it('noter : le texte est gardé, rogné, et la liste le montre à la place de « autre chose »', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    noterCigarette(AUTRE, DIMINUE);
+    expect(carnetGarde(m)[0]).toMatchObject({ moment: 'autre', momentLibre: MOTS });
+    expect(carnet()).toContain(`C'était plutôt — ${MOTS}`);
+    expect(carnet()).not.toContain('autre chose');
+  });
+
+  it('sans mots : « autre chose » seul, aucune clé `momentLibre`', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    noterCigarette({ ...AUTRE, momentLibre: '   ' }, DIMINUE);
+    expect('momentLibre' in carnetGarde(m)[0]).toBe(false);
+    expect(carnet()).toContain("C'était plutôt — autre chose");
+  });
+
+  it('changer de pastille après avoir écrit : le texte n\'est pas gardé', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    noterCigarette({ ...AUTRE, moment: 'alcool' }, DIMINUE);
+    noterCigarette({ ...AUTRE, moment: undefined }, DIMINUE);
+    for (const e of carnetGarde(m)) expect('momentLibre' in e).toBe(false);
+  });
+
+  it('modifier l\'heure seule garde le texte ; choisir une autre pastille le retire', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    const { entree: notee } = noterCigarette(AUTRE, DIMINUE);
+    const rouverte = saisieDepuisEntree(lireEntrees()[0]);
+    expect(rouverte.momentLibre).toBe(MOTS);
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...rouverte, dateHeure: '2026-12-13T11:45' }));
+    expect(carnetGarde(m)[0]).toMatchObject({ dateHeure: '2026-12-13T11:45', moment: 'autre', momentLibre: MOTS });
+    ecrireEntrees(modifierEtCopier(lireEntrees(), notee.id, { ...saisieDepuisEntree(lireEntrees()[0]), moment: 'alcool' }));
+    expect(carnetGarde(m)[0].moment).toBe('alcool');
+    expect('momentLibre' in carnetGarde(m)[0]).toBe(false);
+  });
+
+  it('relire et restaurer une sauvegarde gardent le texte', () => {
+    aujourdhui();
+    const m = simulerStockage([], DIMINUE);
+    noterCigarette(AUTRE, DIMINUE);
+    expect(lireCarnet()[0]).toMatchObject({ moment: 'autre', momentLibre: MOTS });
+    const sauvegarde = JSON.parse(JSON.stringify(exporterDonnees()));
+    m.clear();
+    expect(lireCarnet()).toEqual([]);
+    expect(importerDonnees(sauvegarde)).toEqual({ ok: true });
+    expect(lireCarnet()[0]).toMatchObject({ moment: 'autre', momentLibre: MOTS });
+    expect(carnet()).toContain(`C'était plutôt — ${MOTS}`);
+  });
+
+  it('une sauvegarde retouchée (texte non textuel) ne casse pas l\'écran', () => {
+    aujourdhui();
+    simulerStockage([{ ...entree('a', '2026-12-13T08:00'), moment: 'autre', momentLibre: { x: 1 } }]);
+    expect(carnet()).toContain("C'était plutôt — autre chose");
+  });
+
+  it('l\'alcool fréquent propose les plans « SI… ALORS… » ; « autre chose » ne propose rien', () => {
+    aujourdhui();
+    simulerStockage(['08:00', '09:00'].map((h, i) => ({ ...entree(`a${i}`, `2026-12-13T${h}`), moment: 'alcool' })));
+    const outil = outilDuMoment('alcool');
+    expect(outil?.id).toBe('outil-si-alors');
+    const t = texte(renderToStaticMarkup(<PatientCarnet onBack={rien} onNoter={rien} onOuvrirOutil={rien} />));
+    expect(t).toContain("Le plus souvent cette semaine : avec de l'alcool (2 fois)");
+    expect(t).toContain(`${OUTIL_QUI_VA_AVEC} ${outil!.titre}`);
+    expect(outilDuMoment('autre')).toBeNull();
   });
 });
 
