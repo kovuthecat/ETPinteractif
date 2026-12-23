@@ -15,8 +15,9 @@
  *   économie et aucune cigarette en moins — **jamais les valeurs par défaut de la tirelire**
  *   (10 cigarettes, 12 €) ;
  * - aucune de ces règles ne lit le carnet, et une cigarette notée ne fait reculer aucun compteur
- *   (G1 n° 10 : la durée depuis l'arrêt part de la date d'arrêt). Une seule la prend en compte,
- *   `jalonsEnCours` (décision du 2026-12-23, point 9), qui reçoit sa date de l'appelant.
+ *   (G1 n° 10 : la durée depuis l'arrêt part de la date d'arrêt). Deux la prennent en compte et
+ *   reçoivent ses dates de l'appelant : `jalonsEnCours` (décision du 2026-12-23, point 9) et
+ *   `repriseDue` (même décision, point 20), qui pose une question et ne change aucun nombre.
  */
 import { joursEntre, type EtatObjectif, type Jour } from './objectif';
 
@@ -125,6 +126,46 @@ export function rappelArretDu(etat: EtatObjectif, jour: Jour): boolean {
 export function noterRappelArretMontre(etat: EtatObjectif, jour: Jour): EtatObjectif {
   if (!auMoinsNJours(etat.rappelArretMontreLe, jour, JOURS_SILENCE_RAPPEL)) return etat;
   return { ...etat, rappelArretMontreLe: jour };
+}
+
+// ---------------------------------------------------------------------------------------
+// « J'ai repris » (P23/S11 ; décision du 2026-12-23, point 20)
+// ---------------------------------------------------------------------------------------
+
+/** La question se pose après des cigarettes notées trois jours différents… (seuil de bon sens, sans étude) */
+export const JOURS_AVANT_REPRISE = 3;
+/** … parmi les sept derniers, aujourd'hui compris. */
+export const FENETRE_REPRISE = 7;
+/** Après « Je continue mon arrêt » ou « Pas maintenant », elle se tait sept jours. */
+export const JOURS_SILENCE_REPRISE = 7;
+
+/**
+ * Parmi les jours des écarts après l'arrêt (calculés par l'appelant, `estEcartApresArret`), ceux des
+ * sept derniers jours civils, sans doublon, du plus ancien au plus récent.
+ */
+function joursRecents(joursEcart: readonly Jour[], jour: Jour): Jour[] {
+  return [...new Set(joursEcart)]
+    .filter((j) => joursEntre(j, jour) >= 0 && joursEntre(j, jour) < FENETRE_REPRISE)
+    .sort();
+}
+
+/** « Où en êtes-vous ? » après des cigarettes notées : « j'ai arrêté », assez de jours, pas de réponse récente. */
+export function repriseDue(etat: EtatObjectif, joursEcart: readonly Jour[], jour: Jour): boolean {
+  return (
+    etat.objectif === 'arrete' &&
+    joursRecents(joursEcart, jour).length >= JOURS_AVANT_REPRISE &&
+    auMoinsNJours(etat.silences.reprise, jour, JOURS_SILENCE_REPRISE)
+  );
+}
+
+/** La fin de l'arrêt quand l'app pose la question : le premier de ces jours. Aucun → `undefined`. */
+export function finDeReprise(joursEcart: readonly Jour[], jour: Jour): Jour | undefined {
+  return joursRecents(joursEcart, jour)[0];
+}
+
+/** La durée de la tentative d'avant, en jours (1 au moins) ; aucune gardée → `undefined`. */
+export function dureeArretPrecedent(etat: EtatObjectif): number | undefined {
+  return etat.arretPrecedent && joursEntre(etat.arretPrecedent.debut, etat.arretPrecedent.fin);
 }
 
 // ---------------------------------------------------------------------------------------

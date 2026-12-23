@@ -8,6 +8,7 @@ import {
   lireObjectif,
   lirePreremplissagePrix,
   noterRevueMontree,
+  noterSilence,
   preremplissageDepuisTirelire,
   type EtatObjectif,
 } from './objectif';
@@ -18,7 +19,9 @@ import {
   cigarettesDeMoinsParJour,
   cigarettesEnMoinsEstimees,
   dateArretParDefaut,
+  dureeArretPrecedent,
   economies,
+  finDeReprise,
   jalonsAtteints,
   jalonsEnCours,
   joursAvantDatePrevue,
@@ -31,6 +34,7 @@ import {
   prixCigarette,
   questionSemaineDue,
   rappelArretDu,
+  repriseDue,
 } from './regles';
 
 /** Toutes les dates sont injectées : aucune règle ne lit l'horloge. */
@@ -536,5 +540,50 @@ describe('« depuis le … » des journées sans tabac (P7/S9)', () => {
       '2026-11-02',
     );
     expect(journeesCompteesDepuis(vide())).toBeUndefined();
+  });
+});
+
+describe("« J'ai repris » : quand la question se pose (P23/S11)", () => {
+  // Aujourd'hui : le 11 décembre ; les sept derniers jours vont du 5 au 11.
+  const ARRETE = vide({ objectif: 'arrete', dateArret: '2026-11-28' });
+  const TROIS = ['2026-12-07', '2026-12-09', '2026-12-11'];
+
+  it('deux jours : non ; trois : oui', () => {
+    expect(repriseDue(ARRETE, [], J)).toBe(false);
+    expect(repriseDue(ARRETE, ['2026-12-09', '2026-12-11'], J)).toBe(false);
+    expect(repriseDue(ARRETE, TROIS, J)).toBe(true);
+  });
+
+  it('trois cigarettes le même jour, ou cinq sur deux jours : non', () => {
+    expect(repriseDue(ARRETE, ['2026-12-11', '2026-12-11', '2026-12-11'], J)).toBe(false);
+    expect(repriseDue(ARRETE, ['2026-12-10', '2026-12-11', '2026-12-10', '2026-12-11', '2026-12-10'], J)).toBe(false);
+  });
+
+  it('le troisième jour au bord de la fenêtre compte, hors de la fenêtre ou à venir il ne compte pas', () => {
+    expect(repriseDue(ARRETE, ['2026-12-05', '2026-12-09', '2026-12-11'], J)).toBe(true);
+    expect(repriseDue(ARRETE, ['2026-12-04', '2026-12-09', '2026-12-11'], J)).toBe(false);
+    expect(repriseDue(ARRETE, ['2026-12-09', '2026-12-11', '2026-12-12'], J)).toBe(false);
+  });
+
+  it('seulement pour « j’ai arrêté »', () => {
+    for (const objectif of ['reflexion', 'prepare', 'diminue', null] as const) {
+      expect(repriseDue({ ...ARRETE, objectif }, TROIS, J), String(objectif)).toBe(false);
+    }
+  });
+
+  it('après une réponse : pas à six jours, de nouveau à sept', () => {
+    expect(repriseDue(noterSilence(ARRETE, 'reprise', J), TROIS, J)).toBe(false);
+    expect(repriseDue(noterSilence(ARRETE, 'reprise', '2026-12-05'), TROIS, J)).toBe(false);
+    expect(repriseDue(noterSilence(ARRETE, 'reprise', '2026-12-04'), TROIS, J)).toBe(true);
+  });
+
+  it('la fin de l’arrêt : le premier des jours de la fenêtre, quel que soit l’ordre reçu', () => {
+    expect(finDeReprise(['2026-12-11', '2026-12-07', '2026-12-09', '2026-12-01'], J)).toBe('2026-12-07');
+    expect(finDeReprise(['2026-12-01'], J)).toBeUndefined();
+  });
+
+  it('la durée de l’arrêt précédent', () => {
+    expect(dureeArretPrecedent(ARRETE)).toBeUndefined();
+    expect(dureeArretPrecedent({ ...ARRETE, arretPrecedent: { debut: '2026-11-28', fin: '2026-12-10' } })).toBe(12);
   });
 });

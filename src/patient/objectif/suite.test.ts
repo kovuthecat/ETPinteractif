@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { OBJECTIF_VIDE, changerObjectif, type EtatObjectif } from './objectif';
+import { OBJECTIF_VIDE, changerApresReprise, changerObjectif, type EtatObjectif } from './objectif';
 import {
   cigarettesProposees,
   dateArretAcceptee,
   dateArretProposee,
   datePrevueAcceptee,
   datePrevueProposee,
+  dateRepriseAcceptee,
   lireCigarettes,
 } from './suite';
 
@@ -51,6 +52,17 @@ describe('dates acceptées', () => {
   });
 });
 
+describe("« J'ai repris », « Depuis quand ? »", () => {
+  it("entre la date d'arrêt et aujourd'hui, bornes comprises", () => {
+    const e: EtatObjectif = { ...vide(), objectif: 'arrete', dateArret: '2026-11-28' };
+    expect(dateRepriseAcceptee('2026-11-28', e, JOUR)).toBe(true);
+    expect(dateRepriseAcceptee(JOUR, e, JOUR)).toBe(true);
+    expect(dateRepriseAcceptee('2026-11-27', e, JOUR)).toBe(false);
+    expect(dateRepriseAcceptee('2026-12-12', e, JOUR)).toBe(false);
+    expect(dateRepriseAcceptee('', e, JOUR)).toBe(false);
+  });
+});
+
 describe('dates proposées', () => {
   it("date prévue : celle déjà donnée si elle est à venir, sinon rien", () => {
     expect(datePrevueProposee(vide(), JOUR)).toBeUndefined();
@@ -75,5 +87,26 @@ describe('dates proposées', () => {
     const diminue = changerObjectif(arrete, 'diminue', '2026-12-05', { cigsParJour: 4 });
     expect(diminue.dateArret).toBe('2026-11-28');
     expect(dateArretProposee(diminue, 'diminue', JOUR)).toBe('2026-11-28');
+  });
+
+  it("après « J'ai repris » : la date de l'arrêt gardé n'est plus reproposée, d'où qu'on vienne", () => {
+    const arrete = changerObjectif(vide(), 'arrete', '2026-11-28', { dateArret: '2026-11-28' });
+    const diminue = changerApresReprise(arrete, 'diminue', '2026-12-05', '2026-12-06', { cigsParJour: 4 });
+    expect(dateArretProposee(diminue, 'diminue', JOUR)).toBe(JOUR);
+    const prepare = changerApresReprise(arrete, 'prepare', '2026-12-05', '2026-12-06', { datePrevue: null });
+    expect(dateArretProposee(prepare, 'prepare', JOUR)).toBe(JOUR);
+    // Une nouvelle date prévue, passée depuis : c'est elle.
+    const datee = changerApresReprise(arrete, 'prepare', '2026-12-05', '2026-12-06', { datePrevue: '2026-12-09' });
+    expect(dateArretProposee(datee, 'prepare', JOUR)).toBe('2026-12-09');
+  });
+
+  it("corriger la date de l'arrêt en cours : toujours celle enregistrée, même égale à l'arrêt gardé", () => {
+    const e: EtatObjectif = {
+      ...vide(),
+      objectif: 'arrete',
+      dateArret: '2026-11-28',
+      arretPrecedent: { debut: '2026-11-28', fin: '2026-12-05' },
+    };
+    expect(dateArretProposee(e, 'arrete', JOUR)).toBe('2026-11-28');
   });
 });

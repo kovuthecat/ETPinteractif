@@ -4,6 +4,7 @@ import {
   OBJECTIF_VIDE,
   activerSuiviHebdo,
   ajouterJourneeSansTabac,
+  changerApresReprise,
   changerObjectif,
   ecrireObjectif,
   enregistrerChiffreSemaine,
@@ -60,11 +61,12 @@ afterEach(() => {
   else g.localStorage = original;
 });
 
-/** État plein : date d'arrêt, date prévue, chiffres, journées, prix, suivi, silences. */
+/** État plein : date d'arrêt, arrêt précédent, date prévue, chiffres, journées, prix, suivi, silences. */
 const PLEIN: EtatObjectif = {
   objectif: 'diminue',
   choisiLe: '2026-11-18',
   dateArret: '2026-10-01',
+  arretPrecedent: { debut: '2026-06-01', fin: '2026-06-20' },
   datePrevue: '2026-12-20',
   depart: { valeur: 15, date: '2026-11-18' },
   semaine: { valeur: 9, date: '2026-12-02' },
@@ -74,7 +76,7 @@ const PLEIN: EtatObjectif = {
   cigsParPaquet: 20,
   suiviHebdo: true,
   rappelArretMontreLe: '2026-12-05',
-  silences: { carteObjectif: '2026-11-10', questionSemaine: '2026-11-25', rappelArret: '2026-12-05' },
+  silences: { carteObjectif: '2026-11-10', questionSemaine: '2026-11-25', rappelArret: '2026-12-05', reprise: '2026-10-20' },
 };
 
 /** Aucun champ défini avant ne disparaît ni ne se vide ; les journées ne raccourcissent pas. */
@@ -426,5 +428,113 @@ describe('ce que la tirelire sait de l\'objectif (P18/S6, planche 9)', () => {
     expect(reperesTirelire(vide())).toEqual({});
     expect(reperesTirelire({ ...vide(), objectif: 'arrete', dateArret: '2026-12-02' })).toEqual({ depuisLe: '2026-12-02' });
     expect(fake.length).toBe(0);
+  });
+});
+
+describe("« J'ai repris » : l'arrêt gardé et le nouvel objectif, d'un seul geste (P23/S11)", () => {
+  const J = '2026-12-15';
+  const DEBUT = '2026-12-03';
+  const FIN = '2026-12-10';
+  /** « J'ai arrêté » le 3 décembre, après une date prévue le même jour. */
+  const arrete = (): EtatObjectif => ({
+    ...OBJECTIF_VIDE,
+    objectif: 'arrete',
+    choisiLe: DEBUT,
+    dateArret: DEBUT,
+    datePrevue: DEBUT,
+    journeesSansTabac: ['2026-11-25'],
+    silences: { rappelArret: '2026-12-04' },
+  });
+  /** Écrit puis relit : un champ que `normaliserObjectif` oublierait disparaîtrait ici. */
+  const parLeDisque = (e: EtatObjectif): EtatObjectif => {
+    expect(ecrireObjectif(e)).toEqual({ ok: true });
+    return lireObjectif();
+  };
+  beforeEach(() => {
+    installer();
+  });
+
+  it("« je diminue pour l'instant » : la tentative est gardée, l'objectif change, rien d'autre ne se perd", () => {
+    const e = parLeDisque(changerApresReprise(arrete(), 'diminue', FIN, J, { cigsParJour: 6 }));
+    expect(e.objectif).toBe('diminue');
+    expect(e.choisiLe).toBe(J);
+    expect(e.arretPrecedent).toEqual({ debut: DEBUT, fin: FIN });
+    expect(e.depart).toEqual({ valeur: 6, date: J });
+    aucunChampPerdu({ ...arrete(), depart: e.depart }, e);
+  });
+
+  it('« je choisis une nouvelle date » : la date prévue passée est remplacée, ou retirée', () => {
+    const avec = parLeDisque(changerApresReprise(arrete(), 'prepare', FIN, J, { datePrevue: '2027-01-05' }));
+    expect(avec.objectif).toBe('prepare');
+    expect(avec.datePrevue).toBe('2027-01-05');
+    for (const saisie of [{ datePrevue: null }, {}, { datePrevue: 'demain' }]) {
+      const sans = parLeDisque(changerApresReprise(arrete(), 'prepare', FIN, J, saisie));
+      expect(sans.objectif).toBe('prepare');
+      expect(sans).not.toHaveProperty('datePrevue');
+      expect(sans.arretPrecedent).toEqual({ debut: DEBUT, fin: FIN });
+    }
+  });
+
+  it('un jour : gardé ; le jour même de l’arrêt : rien de gardé, l’objectif change quand même', () => {
+    const un = parLeDisque(changerApresReprise(arrete(), 'diminue', '2026-12-04', J));
+    expect(un.arretPrecedent).toEqual({ debut: DEBUT, fin: '2026-12-04' });
+    const zero = parLeDisque(changerApresReprise(arrete(), 'diminue', DEBUT, J));
+    expect(zero.objectif).toBe('diminue');
+    expect(zero).not.toHaveProperty('arretPrecedent');
+  });
+
+  it("fin impossible (avant l'arrêt, à venir, hors calendrier) ou arrêt sans date : rien de gardé", () => {
+    for (const fin of ['2026-12-02', '2026-12-16', '2026-02-30', '']) {
+      const e = parLeDisque(changerApresReprise(arrete(), 'diminue', fin, J));
+      expect(e.objectif, fin).toBe('diminue');
+      expect(e, fin).not.toHaveProperty('arretPrecedent');
+    }
+    const { dateArret: _sansDate, ...reste } = arrete();
+    expect(parLeDisque(changerApresReprise(reste, 'diminue', FIN, J))).not.toHaveProperty('arretPrecedent');
+  });
+
+  it('validée deux fois : une seule tentative, et la seconde fois ne change rien', () => {
+    const une = parLeDisque(changerApresReprise(arrete(), 'diminue', FIN, J, { cigsParJour: 6 }));
+    const deux = changerApresReprise(une, 'prepare', '2026-12-14', J, { datePrevue: null });
+    expect(deux).toBe(une);
+    expect(parLeDisque(deux)).toEqual(une);
+  });
+
+  it('un nouvel arrêt puis une nouvelle reprise : seule la dernière tentative reste ; 0 jour ne l’efface pas', () => {
+    let e = parLeDisque(changerApresReprise(arrete(), 'diminue', FIN, J));
+    e = parLeDisque(changerObjectif(e, 'arrete', '2027-01-10', { dateArret: '2027-01-10' }));
+    expect(e.arretPrecedent).toEqual({ debut: DEBUT, fin: FIN });
+    expect(changerApresReprise(e, 'diminue', '2027-01-10', '2027-01-12').arretPrecedent).toEqual({ debut: DEBUT, fin: FIN });
+    expect(parLeDisque(changerApresReprise(e, 'diminue', '2027-01-15', '2027-01-16')).arretPrecedent).toEqual({
+      debut: '2027-01-10',
+      fin: '2027-01-15',
+    });
+  });
+
+  it('« je continue » et « pas maintenant » : le silence s’écrit et se relit, rien d’autre ne change', () => {
+    expect(parLeDisque(noterSilence(arrete(), 'reprise', J))).toEqual({
+      ...arrete(),
+      silences: { rappelArret: '2026-12-04', reprise: J },
+    });
+  });
+
+  it('donnée abîmée : écartée, le reste se lit', () => {
+    const abimes = [
+      'hier',
+      [],
+      { debut: DEBUT },
+      { debut: 'x', fin: FIN },
+      { debut: FIN, fin: DEBUT },
+      { debut: DEBUT, fin: DEBUT },
+      { debut: DEBUT, fin: '2026-02-30' },
+    ];
+    for (const arretPrecedent of abimes) {
+      const e = normaliserObjectif({ ...arrete(), arretPrecedent, silences: { reprise: 12, rappelArret: '2026-12-04' } });
+      expect(e, JSON.stringify(arretPrecedent)).toEqual(arrete());
+    }
+    expect(normaliserObjectif({ ...arrete(), arretPrecedent: { debut: DEBUT, fin: FIN, note: 'x' } }).arretPrecedent).toEqual({
+      debut: DEBUT,
+      fin: FIN,
+    });
   });
 });

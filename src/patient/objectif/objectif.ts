@@ -14,7 +14,8 @@
  *   est toujours un paramètre (jamais `new Date()` ici, sauf `jourLocal` qui la reçoit).
  * - **Changer d'objectif n'efface rien** (L3 §0 n° 6, §E) : aucune fonction de ce fichier ne
  *   supprime un champ, à une exception près, voulue par la personne : « Je ne sais pas encore »
- *   comme date prévue (`datePrevue: null`), qui est sa réponse et remplace l'ancienne date.
+ *   comme date prévue (`datePrevue: null`), qui est sa réponse et remplace l'ancienne date. Quand elle
+ *   change de cap après avoir repris (`changerApresReprise`), son arrêt est gardé dans `arretPrecedent`.
  * - Pas d'historique des semaines : deux chiffres seulement, départ et semaine (G1 n° 4).
  * - Les journées sans tabac déclarées sont un ensemble de dates, seule source du compteur ; il
  *   ne raccourcit jamais par une action de l'app.
@@ -95,7 +96,13 @@ export interface ChiffreDate {
   date: Jour;
 }
 
-/** Les trois « passer » de L3, chacun avec le jour où il a été choisi. */
+/** La dernière tentative d'arrêt, gardée quand la personne change de cap (P23/S11) : `fin` est après `debut`. */
+export interface ArretPrecedent {
+  debut: Jour;
+  fin: Jour;
+}
+
+/** Les « passer » de L3, chacun avec le jour où il a été choisi. */
 export interface Silences {
   /** Carte de l'objectif : « Plus tard ». */
   carteObjectif?: Jour;
@@ -103,6 +110,8 @@ export interface Silences {
   questionSemaine?: Jour;
   /** Rappel de l'arrêt : « Pas maintenant ». */
   rappelArret?: Jour;
+  /** « J'ai repris » : « Je continue mon arrêt » ou « Pas maintenant » (P23/S11). */
+  reprise?: Jour;
 }
 
 export type Silence = keyof Silences;
@@ -114,6 +123,8 @@ export interface EtatObjectif {
   choisiLe?: Jour;
   /** Date d'arrêt (« j'ai arrêté ») ; gardée quand l'objectif change. */
   dateArret?: Jour;
+  /** La tentative d'avant, la dernière seulement ; gardée quel que soit l'objectif. */
+  arretPrecedent?: ArretPrecedent;
   /** Date prévue (« je prépare ») ; absente = « je ne sais pas encore » ; gardée quand l'objectif change. */
   datePrevue?: Jour;
   /** Chiffre de départ (cigarettes par jour) et son jour. */
@@ -181,6 +192,14 @@ function chiffreDate(v: unknown): ChiffreDate | undefined {
   return valeur !== undefined && date !== undefined ? { valeur, date } : undefined;
 }
 
+/** Deux jours valides, la fin après le début (un arrêt de 0 jour ne se garde pas). */
+function arretPrecedent(v: unknown): ArretPrecedent | undefined {
+  if (!estObjet(v)) return undefined;
+  const debut = jourOuRien(v.debut);
+  const fin = jourOuRien(v.fin);
+  return debut !== undefined && fin !== undefined && joursEntre(debut, fin) > 0 ? { debut, fin } : undefined;
+}
+
 /** Ensemble de jours : valides, sans doublon, triés. */
 function ensembleDeJours(v: unknown): Jour[] {
   if (!Array.isArray(v)) return [];
@@ -206,6 +225,7 @@ export function normaliserObjectif(brut: unknown): EtatObjectif {
     objectif,
     choisiLe: jourOuRien(brut.choisiLe),
     dateArret: jourOuRien(brut.dateArret),
+    arretPrecedent: arretPrecedent(brut.arretPrecedent),
     datePrevue: jourOuRien(brut.datePrevue),
     depart: chiffreDate(brut.depart),
     semaine: chiffreDate(brut.semaine),
@@ -220,6 +240,7 @@ export function normaliserObjectif(brut: unknown): EtatObjectif {
       carteObjectif: jourOuRien(s.carteObjectif),
       questionSemaine: jourOuRien(s.questionSemaine),
       rappelArret: jourOuRien(s.rappelArret),
+      reprise: jourOuRien(s.reprise),
     }),
   });
 }
@@ -330,6 +351,38 @@ export function changerObjectif(
   if (nouvel === 'reflexion' && estJour(jour)) suivant.revueLe = jour;
 
   return suivant;
+}
+
+/** Les deux caps possibles après avoir repris : « Je choisis une nouvelle date », « Je diminue pour l'instant ». */
+export type ObjectifApresReprise = Extract<Objectif, 'prepare' | 'diminue'>;
+
+/**
+ * Changer de cap après avoir repris (P23/S11 ; décision du 2026-12-23, point 20) : garde l'arrêt en
+ * cours dans `arretPrecedent`, de la date d'arrêt à `fin` (le jour de la reprise), **et** change
+ * d'objectif, d'un seul geste. S'applique à la validation de la question de suite, jamais avant : un
+ * arrêt n'est pas à la fois en cours et « précédent ».
+ *
+ * - `fin` le jour même de l'arrêt, absente du calendrier, avant l'arrêt ou à venir : rien n'est gardé
+ *   (une tentative d'avant reste), l'objectif change quand même ;
+ * - « je prépare » : la date prévue d'avant est passée et rouvrirait aussitôt la carte du jour choisi.
+ *   Elle est remplacée par la saisie, ou retirée ;
+ * - hors de « j'ai arrêté » : rien. Une seconde validation ne garde donc pas une seconde tentative.
+ */
+export function changerApresReprise(
+  etat: EtatObjectif,
+  nouvel: ObjectifApresReprise,
+  fin: Jour,
+  jour: Jour,
+  saisie: SaisieObjectif = {},
+): EtatObjectif {
+  if (etat.objectif !== 'arrete') return etat;
+  const depart: EtatObjectif = { ...etat };
+  const debut = etat.dateArret;
+  if (debut !== undefined && joursEntre(debut, fin) > 0 && joursEntre(fin, jour) >= 0) {
+    depart.arretPrecedent = { debut, fin };
+  }
+  if (nouvel === 'prepare') delete depart.datePrevue;
+  return changerObjectif(depart, nouvel, jour, saisie);
 }
 
 /**
@@ -456,7 +509,7 @@ export function activerSuiviHebdo(etat: EtatObjectif, actif: boolean): EtatObjec
   return { ...etat, suiviHebdo: actif };
 }
 
-/** Enregistre un « passer » (« Plus tard », « Pas cette semaine », « Pas maintenant ») au jour donné. */
+/** Enregistre un « passer » (« Plus tard », « Pas cette semaine », « Pas maintenant », « Je continue mon arrêt ») au jour donné. */
 export function noterSilence(etat: EtatObjectif, silence: Silence, jour: Jour): EtatObjectif {
   if (!estJour(jour)) return etat;
   return { ...etat, silences: { ...etat.silences, [silence]: jour } };

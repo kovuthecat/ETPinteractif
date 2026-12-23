@@ -49,7 +49,8 @@ Reprises de la décision du 2026-12-10, sauf mention :
    comportement (« 6 cigarettes en moins par jour »).
 6. **Changer d'objectif n'efface rien.** Passer à « j'ai arrêté » demande la date (aujourd'hui par
    défaut) ; revenir à « je diminue » garde la date, l'historique et les journées sans tabac, sans
-   compteur remis à zéro sous les yeux de la personne.
+   compteur remis à zéro sous les yeux de la personne. Complété le 2026-12-23 (§E, « J'ai repris ») : la
+   durée du dernier arrêt est gardée à part, pour qu'un nouvel arrêt ne l'écrase plus.
 7. **Hors L3, les textes qui supposent l'arrêt sont réécrits une seule fois**, valables pour tous. Le
    compagnon gagne une seule règle : les fiches sur l'écart ne se proposent qu'à qui a déclaré avoir
    arrêté. Les défis de diminution se limitent à ce que les sources étayent.
@@ -481,7 +482,24 @@ Ce qui ne s'affiche pas : un compteur remis à zéro sous les yeux de la personn
 L3 (variante A, retenue) — une phrase et la fiche sur l'écart (§G). Je n'y ajoute pas les deux options
 du rapport (nouvelle tentative ou réduction temporaire) : proposer « je diminue » à chaud reviendrait
 à poser la question de la date que la planche 4-C, écartée, posait. Le changement d'objectif reste
-dans Mon parcours.
+dans Mon parcours. Complété le 2026-12-23 : pas à chaud, mais après trois jours, voir ci-dessous.
+
+### « J'ai repris » (P23/S11, ajout du 2026-12-23)
+
+Décision : `docs/decisions/2026-12-23-app-patient-corrections-avant-cpts.md`, point 20. Textes mot pour mot :
+`docs/patient/textes-p23.md`, points 7 à 10. Les seuils sont **de bon sens, sans étude** ; l'app compte des
+saisies et ne conclut rien sur la personne.
+
+- **Proposé sur l'accueil** : « j'ai arrêté », et des cigarettes notées (après le jour de l'arrêt) au moins trois
+  jours civils différents parmi les sept derniers, aujourd'hui compris. Trois cigarettes le même jour ne comptent
+  que pour un jour.
+- **À la main**, dans Mon parcours, pour qui a déclaré avoir arrêté ; la personne dit depuis quand.
+- **« Je continue mon arrêt » et « Pas maintenant »** : rien ne change ; la question se tait sept jours.
+- **« Je choisis une nouvelle date » et « Je diminue pour l'instant »** : l'objectif change à la validation de la
+  question de suite, jamais avant. L'ancienne date prévue est remplacée ou retirée.
+- **Ce qui se garde** : la dernière tentative seulement, de la date d'arrêt au premier des jours notés cette
+  semaine-là, ou au jour donné à la main. 0 jour : rien n'est gardé, l'objectif change quand même. Sa date de
+  début n'est plus proposée à « J'ai arrêté ».
 
 ## F. Défis
 

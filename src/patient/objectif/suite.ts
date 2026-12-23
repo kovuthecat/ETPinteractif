@@ -36,6 +36,11 @@ export function dateArretAcceptee(j: string, jour: Jour): boolean {
   return estJour(j) && joursEntre(j, jour) >= 0;
 }
 
+/** « J'ai repris », « Depuis quand ? » : entre la date d'arrêt et le jour même. */
+export function dateRepriseAcceptee(j: string, etat: EtatObjectif, jour: Jour): boolean {
+  return dateArretAcceptee(j, jour) && (etat.dateArret === undefined || joursEntre(etat.dateArret, j) >= 0);
+}
+
 /** Date prévue proposée : celle déjà donnée si elle est à venir, sinon rien (champ vide). */
 export function datePrevueProposee(etat: EtatObjectif, jour: Jour): Jour | undefined {
   return etat.datePrevue !== undefined && datePrevueAcceptee(etat.datePrevue, jour) ? etat.datePrevue : undefined;
@@ -47,9 +52,12 @@ export function datePrevueProposee(etat: EtatObjectif, jour: Jour): Jour | undef
  * - Sinon : la date d'arrêt déjà donnée, si elle existe — changer d'objectif n'efface rien, et un
  *   aller-retour arrêté → diminue → arrêté repropose la date d'origine (plan P7/S8, N1) — ;
  *   à défaut, aujourd'hui (L3 §A point 5).
+ * - La date d'un arrêt déjà gardé comme « précédent » (« J'ai repris », P23/S11) n'est pas reproposée :
+ *   aujourd'hui. Corriger la date de l'arrêt en cours montre toujours celle qui est enregistrée.
  */
 export function dateArretProposee(etat: EtatObjectif, de: Objectif | null, jour: Jour): Jour {
-  if (de === 'prepare') return dateArretParDefaut(etat, jour);
-  if (etat.dateArret !== undefined && dateArretAcceptee(etat.dateArret, jour)) return etat.dateArret;
-  return jour;
+  const enregistree = etat.dateArret !== undefined && dateArretAcceptee(etat.dateArret, jour) ? etat.dateArret : jour;
+  if (de === 'arrete') return enregistree;
+  const proposee = de === 'prepare' ? dateArretParDefaut(etat, jour) : enregistree;
+  return proposee === etat.arretPrecedent?.debut ? jour : proposee;
 }

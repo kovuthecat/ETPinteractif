@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { surChangementDonnees } from '../lib/storage';
 import { proposerPremiersPas } from '../ouverture/etat';
 import {
+  changerApresReprise,
   changerObjectif,
   ecrireObjectif,
   jourLocal,
@@ -10,6 +11,7 @@ import {
   type EtatObjectif,
   type Jour,
   type Objectif,
+  type ObjectifApresReprise,
   type ResultatEcriture,
   type SaisieObjectif,
 } from './objectif';
@@ -68,6 +70,21 @@ export function choisirObjectif(objectif: Objectif, saisie: SaisieObjectif = {})
   return resultat;
 }
 
+/**
+ * « J'ai repris », une fois la question de suite validée : l'arrêt est gardé et l'objectif change
+ * (`changerApresReprise`), avec les premiers pas du nouveau. Déjà fait (double appui) : rien.
+ */
+export function choisirApresReprise(
+  objectif: ObjectifApresReprise,
+  fin: Jour,
+  saisie: SaisieObjectif = {},
+): ResultatEcriture {
+  const avant = lireCourant().objectif;
+  const resultat = appliquerObjectif((e, jour) => changerApresReprise(e, objectif, fin, jour, saisie));
+  if (avant === 'arrete') proposerPremiersPas(objectif);
+  return resultat;
+}
+
 /** « Plus tard » sur la question de l'objectif : elle revient le lendemain (règle de S6). */
 export function passerCarteObjectif(): ResultatEcriture {
   return appliquerObjectif((e, jour) => noterSilence(e, 'carteObjectif', jour));
@@ -110,6 +127,13 @@ export function useObjectif() {
     [],
   );
 
+  /** « J'ai repris » : garder l'arrêt et changer de cap (`choisirApresReprise`). */
+  const reprendre = useCallback((objectif: ObjectifApresReprise, fin: Jour, saisie: SaisieObjectif = {}) => {
+    const resultat = choisirApresReprise(objectif, fin, saisie);
+    setEcritureImpossible(!resultat.ok);
+    return resultat;
+  }, []);
+
   /** « Plus tard » sur la carte « Où en êtes-vous ? » : elle revient le lendemain (règle de S6). */
   const passerCarte = useCallback(() => {
     const resultat = passerCarteObjectif();
@@ -117,5 +141,5 @@ export function useObjectif() {
     return resultat;
   }, []);
 
-  return { etat, jour: aujourdhui(), ecritureImpossible, modifier, choisir, passerCarte };
+  return { etat, jour: aujourdhui(), ecritureImpossible, modifier, choisir, reprendre, passerCarte };
 }
